@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="nb">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kretstegner – fysikklab.no</title>
+  <meta name="description" content="Tegn koblingsskjemaer til oppgaver og prøver: batterier, motstander, lyspærer, brytere, måleinstrumenter, dioder og mer, med etiketter og automatiske knutepunkter. Lagre som SVG eller PNG, eller kopier rett inn i Word.">
+  <script src="../js/tema.js"></script>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+  <a class="hopp" href="#innhold">Hopp til innholdet</a>
+  <header class="topp">
+    <div class="ramme">
+      <a class="logo" href="../index.html">fysikklab<span>.no</span></a>
+      <nav aria-label="Hovedmeny"><ul class="meny">
+        <li><a href="../simuleringer.html" aria-current="page">Simuleringer</a></li>
+        <li><a href="../undervisningsopplegg.html">Undervisningsopplegg</a></li>
+        <li><a href="../programmering.html">Programmering</a></li>
+        <li><a href="../om-meg.html">Om meg</a></li>
+      </ul></nav>
+      <button id="tema-knapp" class="tema-knapp" type="button" aria-label="Bytt mellom lys og mørk modus">
+        <svg class="ikon-sol" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9L7 7M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg>
+        <svg class="ikon-mane" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg>
+      </button>
+    </div>
+  </header>
+  <main id="innhold">
+    <section class="side sim-side">
+      <div class="ramme">
+        <p class="brodsmuler"><a href="../simuleringer.html">Simuleringer</a> / <a href="../simuleringer.html?tema=laererverktoy">Lærerverktøy</a></p>
+        <h1>Kretstegner</h1>
+        <p class="ingress">Tegn koblingsskjemaer til oppgaver, prøver og tavla. Velg en komponent og dra fra punkt til punkt i rutenettet. Knutepunktene tegnes automatisk. Lagre kretsen som SVG (vektor) eller PNG, eller kopier den rett inn i Word. For figurer med krefter, felt og bevegelse, bruk <a href="figurgenerator.html">figurgeneratoren</a>.</p>
+
+        <div id="kt-app" class="fg-app kt-app">
+          <div class="fg-verktoy" role="toolbar" aria-label="Velg hva du vil tegne">
+            <button type="button" data-ny="velg" aria-pressed="true"><svg viewBox="0 0 24 16" aria-hidden="true"><path d="M7 2L7 14L10 11L13 15L15 14L12 10L16 10Z"/></svg>Velg og flytt</button>
+            <button type="button" data-ny="ledning"><svg viewBox="0 0 24 16" aria-hidden="true"><path d="M2 12H12V4H22"/></svg>Ledning</button>
+            <button type="button" data-ny="motstand"><svg viewBox="0 0 24 16" aria-hidden="true"><path d="M1 8H6M18 8H23"/><rect x="6" y="5" width="12" height="6"/></svg>Motstand</button>
+            <button type="button" data-ny="reostat"><svg viewBox="0 0 24 16" aria-hidden="true"><path d="M1 8H6M18 8H23M6 14L18 2"/><rect x="6" y="5" width="12" height="6"/></svg>Variabel motstand</button>
+            <button type="button" data-ny="lampe"><svg viewBox="0 0 24 16" aria-hidden="true"><path d="M1 8H7M17 8H23M8.5 3.5L15.5 12.5M15.5 3.5L8.5 12.5"/><circle cx="12" cy="8" r="5.5"/></svg>Lyspære</button>
+            <button type="button" data-ny="batteri"><svg viewBox="0 0 24 16" aria-hidden="true"><path d="M1 8H10M14 8H23M10 2V14"/><path d="M14 5V11" stroke-width="3"/></svg>Batteri</button>
+            <button type="button" data-ny="batterier"><svg viewBox="0 0 24 16" aria-hidden="true"><path d="M1 8H6M18 8H23M6 2V14M14 2V14"/><path d="M9 5V11M17 5V11" stroke-width="2.5"/></svg>Flere celler</button>
+            <button type="button" data-ny="likspenning"><svg viewBox="0 0 24 16" aria-hidden="true"><path d="M1 8H23"/><circle cx="12" cy="8" r="6"/></svg>Spenningskilde</button>
+            <button type="button" data-ny="veksel"><svg viewBox="0 0 24 16" aria-hidden="true"><path d="M1 8H6M18 8H23M8.5 8C9.5 4 11 4 12 8S14.5 12 15.5 8"/><circle cx="12" cy="8" r="6"/></svg>Vekselspenning</button>
+            <button type="button" data-ny="bryter"><svg viewBox="0 0 24 16" aria-hidden="true"><path d="M1 10H6M18 10H23M6 10L17 3"/><circle cx="6" cy="10" r="1.3"/><circle cx="18" cy="10" r="1.3"/></svg>Bryter</button>
+            <button type="button" data-ny="ampere"><svg viewBox="0 0 24 16" aria-hidden="true"><path d="M1 8H6M18 8H23M9.5 11L12 4L14.5 11M10.3 9H13.7"/><circle cx="12" cy="8" r="6"/></svg>Amperemeter</button>
+            <button type="button" data-ny="volt"><svg viewBox="0 0 24 16" aria-hidden="true"><path d="M1 8H6M18 8H23M9.5 4.5L12 11L14.5 4.5"/><circle cx="12" cy="8" r="6"/></svg>Voltmeter</button>
+            <button type="button" data-ny="diode"><svg viewBox="0 0 24 16" aria-hidden="true"><path d="M1 8H23M15 3V13"/><path d="M9 3V13L15 8Z" fill="currentColor"/></svg>Diode</button>
+            <button type="button" data-ny="lysdiode"><svg viewBox="0 0 24 16" aria-hidden="true"><path d="M1 10H23M15 5V15M14 4L18 0M17 5L21 1"/><path d="M9 5V15L15 10Z" fill="currentColor"/></svg>Lysdiode</button>
+            <button type="button" data-ny="kondensator"><svg viewBox="0 0 24 16" aria-hidden="true"><path d="M1 8H10M14 8H23M10 2V14M14 2V14"/></svg>Kondensator</button>
+            <button type="button" data-ny="spole"><svg viewBox="0 0 24 16" aria-hidden="true"><path d="M1 10H4A2.5 2.5 0 0 1 9 10A2.5 2.5 0 0 1 14 10A2.5 2.5 0 0 1 19 10H23"/></svg>Spole</button>
+            <button type="button" data-ny="sikring"><svg viewBox="0 0 24 16" aria-hidden="true"><path d="M1 8H23"/><rect x="6" y="5.5" width="12" height="5"/></svg>Sikring</button>
+            <button type="button" data-ny="motor"><svg viewBox="0 0 24 16" aria-hidden="true"><path d="M1 8H6M18 8H23M9.5 11V5L12 8.5L14.5 5V11"/><circle cx="12" cy="8" r="6"/></svg>Motor</button>
+            <button type="button" data-ny="spenningspil"><svg viewBox="0 0 24 16" aria-hidden="true"><path d="M2 8H20M16 4L21 8L16 12"/></svg>Spenningspil</button>
+            <button type="button" data-ny="strompil"><svg viewBox="0 0 24 16" aria-hidden="true"><path d="M1 10H23"/><path d="M9 6L16 10L9 14Z" fill="currentColor"/></svg>Strømpil</button>
+            <button type="button" data-ny="knute"><svg viewBox="0 0 24 16" aria-hidden="true"><path d="M1 8H23M12 8V16"/><circle cx="12" cy="8" r="2" fill="currentColor"/></svg>Knutepunkt</button>
+            <button type="button" data-ny="klemme"><svg viewBox="0 0 24 16" aria-hidden="true"><path d="M1 10H9"/><circle cx="12" cy="10" r="3"/></svg>Tilkoblingspunkt</button>
+            <button type="button" data-ny="tekst"><svg viewBox="0 0 24 16" aria-hidden="true"><path d="M5 3H19M12 3V14"/></svg>Tekst</button>
+          </div>
+
+          <div class="fg-midt">
+            <div class="fg-linje">
+              <select id="kt-mal" aria-label="Start fra en mal"><option value="">Start fra en mal …</option></select>
+              <button id="kt-angre" class="knapp lys" type="button" title="Angre (Ctrl/Cmd + Z)">Angre</button>
+              <button id="kt-gjorom" class="knapp lys" type="button" title="Gjør om (Ctrl/Cmd + Shift + Z)">Gjør om</button>
+              <button id="kt-tom" class="knapp lys" type="button">Tøm</button>
+            </div>
+            <div class="fg-lerret">
+              <svg id="kt-svg" viewBox="0 0 1000 625" role="img" aria-label="Tegneflate for koblingsskjemaet">
+                <defs>
+                  <pattern id="kt-rute-liten" width="25" height="25" patternUnits="userSpaceOnUse"><circle cx="0" cy="0" r="1.3" fill="#c8c8c8"/><circle cx="25" cy="0" r="1.3" fill="#c8c8c8"/><circle cx="0" cy="25" r="1.3" fill="#c8c8c8"/><circle cx="25" cy="25" r="1.3" fill="#c8c8c8"/></pattern>
+                </defs>
+                <rect width="1000" height="625" fill="#ffffff"/>
+                <rect id="kt-rutenett" width="1000" height="625" fill="url(#kt-rute-liten)" pointer-events="none"/>
+                <g id="kt-innhold"></g>
+                <g id="kt-valg"></g>
+              </svg>
+            </div>
+            <p id="kt-status" class="fg-status" aria-live="polite"></p>
+            <div class="fg-linje">
+              <label><input id="kt-vis-rutenett" type="checkbox" checked> Rutenett</label>
+              <label><input id="kt-fest" type="checkbox" checked> Fest til rutenettet</label>
+              <label><input id="kt-rett" type="checkbox" checked> Bare vannrett og loddrett</label>
+              <label><input id="kt-auto" type="checkbox" checked> Automatiske knutepunkter</label>
+              <label for="kt-lw">Strektykkelse <select id="kt-lw"><option value="1.5">tynn</option><option value="2" selected>vanlig</option><option value="2.6">tykk</option></select></label>
+            </div>
+            <div class="fg-linje">
+              <button id="kt-last-svg" class="knapp" type="button">Last ned SVG</button>
+              <button id="kt-last-png" class="knapp" type="button">Last ned PNG</button>
+              <button id="kt-kopier" class="knapp" type="button">Kopier bilde</button>
+              <label for="kt-pngskala">Oppløsning <select id="kt-pngskala"><option value="2">2×</option><option value="3" selected>3×</option><option value="4">4×</option></select></label>
+              <label><input id="kt-hvit" type="checkbox" checked> Hvit bakgrunn</label>
+              <span class="skille" aria-hidden="true"></span>
+              <button id="kt-lagre" class="knapp lys" type="button">Lagre krets</button>
+              <button id="kt-apne" class="knapp lys" type="button">Åpne krets</button>
+              <input id="kt-fil" type="file" accept=".json,application/json" hidden>
+            </div>
+          </div>
+
+          <aside id="kt-egenskaper" class="fg-egenskaper" aria-label="Egenskaper"></aside>
+        </div>
+
+        <section class="oppgaver" aria-labelledby="bruk-tittel">
+          <h2 id="bruk-tittel">Slik bruker du kretstegneren</h2>
+          <ul>
+            <li><strong>Tegn:</strong> Velg en komponent i lista og dra fra et punkt til et annet. Symbolet havner midt mellom punktene, og resten blir ledning. Et klikk gir en komponent med standard lengde. Verktøyet er valgt til du trykker Esc eller «Velg og flytt», så du kan tegne mange ledninger etter hverandre.</li>
+            <li><strong>Endre:</strong> Med «Velg og flytt» klikker du på en komponent for å endre etiketten, snu den, rotere den eller flytte den. Dra de blå håndtakene for å flytte endepunktene.</li>
+            <li><strong>Etiketter:</strong> Skriv <code>R_1</code> for R₁, <code>\varepsilon</code> for ε og <code>\Omega</code> for Ω. Én eller to bokstaver først i etiketten blir kursive, som symboler skal være: <code>R_1 = 10 \Omega</code> gir R₁ = 10 Ω med kursiv R.</li>
+            <li><strong>Maler med tall fra oppgaven:</strong> Malene merket «med tall» lar deg skrive inn ems og resistanser. Strømmene og det amperemetre og voltmetre viser, regnes ut. Kryss av for verdiene som skal stå i figuren, og la det elevene skal regne ut, stå uten kryss. Da står bare symbolet, for eksempel <em>I</em>. Trykk «Endre tallene i malen» for å komme tilbake til tallene.</li>
+            <li><strong>Knutepunkter</strong> tegnes automatisk der tre ledninger møtes, eller der en ledning ender midt på en annen. To ledninger som krysser hverandre uten knutepunkt, er ikke koblet sammen.</li>
+            <li><strong>Lagre:</strong> SVG er en vektorfil som blir skarp i alle størrelser, og PNG passer overalt. «Kopier bilde» legger kretsen på utklippstavla. Kretsen beholdes i nettleseren til neste gang, og med «Lagre krets» får du en fil du kan åpne igjen senere.</li>
+          </ul>
+        </section>
+      </div>
+    </section>
+  </main>
+  <footer class="bunn">
+    <div class="ramme">
+      <span>© 2026 fysikklab.no</span>
+      <span>Ingen innlogging, informasjonskapsler eller sporing.</span>
+    </div>
+  </footer>
+  <script src="../js/felles.js"></script>
+  <script src="../js/kretstegner.js"></script>
+</body>
+</html>
