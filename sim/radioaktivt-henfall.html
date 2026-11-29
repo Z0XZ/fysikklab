@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="nb">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Radioaktivt henfall – fysikklab.no</title>
+  <meta name="description" content="Simulering med oppgaver i Fysikk 1: Kjerner henfaller én og én helt tilfeldig, men antallet som er igjen, halveres likevel med fast halveringstid. Prøv ekte nuklider eller terninger, og se aktiviteten avta.">
+  <script src="../js/tema.js"></script>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+  <a class="hopp" href="#innhold">Hopp til innholdet</a>
+  <header class="topp">
+    <div class="ramme">
+      <a class="logo" href="../index.html">fysikklab<span>.no</span></a>
+      <nav aria-label="Hovedmeny"><ul class="meny">
+        <li><a href="../simuleringer.html" aria-current="page">Simuleringer</a></li>
+        <li><a href="../undervisningsopplegg.html">Undervisningsopplegg</a></li>
+        <li><a href="../programmering.html">Programmering</a></li>
+        <li><a href="../om-meg.html">Om meg</a></li>
+      </ul></nav>
+      <button id="tema-knapp" class="tema-knapp" type="button" aria-label="Bytt mellom lys og mørk modus">
+        <svg class="ikon-sol" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9L7 7M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg>
+        <svg class="ikon-mane" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg>
+      </button>
+    </div>
+  </header>
+  <main id="innhold">
+    <section class="side sim-side">
+      <div class="ramme">
+        <p class="brodsmuler"><a href="../simuleringer.html">Simuleringer</a> / <a href="../simuleringer.html?tema=kjerner-og-stjerner">Fysikk 1 · Kjerner og stjerner</a></p>
+        <h1>Radioaktivt henfall</h1>
+        <p class="ingress">Ingen kan si når en bestemt radioaktiv kjerne kommer til å henfalle. Det er helt tilfeldig. Likevel henfaller halvparten av kjernene i en prøve i løpet av en bestemt tid, halveringstiden. Her kan du se det skje med ekte nuklider, eller med terninger, der hver terning som viser seks, «henfaller».</p>
+
+        <figure class="sim sim-bred">
+          <canvas id="hf-prove" class="statisk forhold-ror" role="img" aria-label="En prøve med radioaktive kjerner vist som fylte prikker. Kjerner som henfaller, blir til hule sirkler."></canvas>
+          <dl class="sim-tall">
+            <div><dt>tid t</dt><dd id="hf-t"></dd></div>
+            <div><dt>antall halveringstider t/T</dt><dd id="hf-halv"></dd></div>
+            <div><dt>kjerner igjen N</dt><dd id="hf-n"></dd></div>
+            <div><dt>andel igjen</dt><dd id="hf-andel"></dd></div>
+            <div><dt>N₀ · (1/2)<sup>t/T</sup></dt><dd id="hf-teori-n"></dd></div>
+            <div><dt>aktivitet, målt</dt><dd id="hf-a"></dd></div>
+            <div><dt>aktivitet, A = λN</dt><dd id="hf-a-teori"></dd></div>
+          </dl>
+          <canvas id="hf-graf" class="statisk forhold-lav" role="img" aria-label="Graf over antall kjerner som er igjen, mot tiden. En stiplet kurve viser N₀ · (1/2)^(t/T)."></canvas>
+          <div class="sim-styring mange">
+            <label for="hf-kilde">Prøve <output id="hf-t-ut" for="hf-kilde"></output><select id="hf-kilde">
+              <option value="terning">terninger (seks = henfall)</option>
+              <option value="rn220" selected>radon-220 (α)</option>
+              <option value="f18">fluor-18 (β⁺), brukt i PET</option>
+              <option value="i131">jod-131 (β⁻)</option>
+              <option value="co60">kobolt-60 (β⁻)</option>
+              <option value="cs137">cesium-137 (β⁻)</option>
+              <option value="ra226">radium-226 (α)</option>
+              <option value="c14">karbon-14 (β⁻)</option>
+            </select></label>
+            <label for="hf-antall">Antall kjerner N₀<select id="hf-antall"><option value="100">100</option><option value="400" selected>400</option><option value="2500">2500</option></select></label>
+            <label for="hf-tempo">Tempo<select id="hf-tempo"><option value="0.5">sakte</option><option value="1" selected>vanlig</option><option value="3">raskt</option></select></label>
+            <label class="avkrysning" for="hf-teori"><input id="hf-teori" type="checkbox" checked> Vis N₀ · (1/2)<sup>t/T</sup></label>
+            <label class="avkrysning" for="hf-ln"><input id="hf-ln" type="checkbox"> Vis ln N i stedet for N</label>
+            <div class="sim-knapper"><button id="hf-start" class="knapp" type="button">Start</button><button id="hf-steg" class="knapp lys" type="button">Hopp fram én halveringstid</button><button id="hf-null" class="knapp lys" type="button">Nullstill</button></div>
+          </div>
+          <figcaption class="sim-hint">Hver kjerne har samme sannsynlighet for å henfalle i et lite tidsrom, uansett hvor gammel den er. Halveringstidene er hentet fra IAEA. De stiplede loddrette linjene viser hele halveringstider. Den målte aktiviteten er antall henfall den siste femdelen av en halveringstid (for terningene de tre siste kastene), delt på tiden. Simuleringen stopper etter seks halveringstider.</figcaption>
+        </figure>
+
+        <section class="oppgaver" aria-labelledby="oppgaver-tittel">
+          <h2 id="oppgaver-tittel">Oppgaver</h2>
+          <ol class="oppgaveliste">
+          <li><span class="fase tipp">Gjett</span><div><p>En prøve har 400 radioaktive kjerner. Etter én halveringstid er omtrent 200 igjen. Hvor mange er igjen etter to halveringstider? Etter tre?</p></div></li>
+          <li><span class="fase test">Test</span><div><p>Velg radon-220 og 400 kjerner. Bruk «Hopp fram én halveringstid», og skriv ned N etter 1, 2, 3 og 4 halveringstider. Sammenlign med N₀ · (1/2)<sup>t/T</sup>. Nullstill og gjør det en gang til. Får du de samme tallene?</p></div></li>
+          <li><span class="fase forklar">Forklar</span><div><p>Kan du se på prøven hvilken kjerne som kommer til å henfalle neste gang? Hvorfor følger antallet likevel kurven N₀ · (1/2)<sup>t/T</sup> så godt?</p></div></li>
+          <li><span class="fase test">Test</span><div><p>Kjør simuleringen med 100 og med 2500 kjerner. Når ligger den målte kurven nærmest den stiplede? Hva skjer helt på slutten, når det bare er noen få kjerner igjen?</p></div></li>
+          <li><span class="fase forklar">Forklar</span><div><p>Velg terningene. Hver terning som viser seks, tas ut. Vis at halveringstiden blir omtrent 3,8 kast. Hint: Hvor stor andel er igjen etter n kast?</p></div></li>
+          <li><span class="fase forklar">Forklar</span><div><p>Se på aktiviteten mens simuleringen går. Hva skjer med aktiviteten etter én halveringstid? Forklar med A = λN.</p></div></li>
+          <li><span class="fase test">Regn</span><div><p>Et trestykke fra en gammel boplass inneholder 30 % så mye ¹⁴C som levende tre. Hvor gammelt er det? Bruk simuleringen med karbon-14 til å sjekke svaret.</p></div></li>
+          <li><span class="fase test">Regn</span><div><p>Jod-131 slippes ut ved en reaktorulykke. Hvor lang tid tar det før under 1 % er igjen?</p></div></li>
+          <li><span class="fase forklar">Vurder</span><div><p>Mye av det radioaktive nedfallet i Norge etter Tsjernobyl-ulykken i 1986 var ¹³⁷Cs. Hvor stor andel av dette cesiumet er igjen i 2026? Hvorfor var ¹³¹I et stort problem de første ukene, men ikke senere?</p></div></li>
+          <li><span class="fase utfordring">Utfordring</span><div><p>Kryss av for ln N. Hvorfor blir grafen en rett linje? Vis at stigningstallet er −λ, og finn halveringstiden fra grafen.</p></div></li>
+          </ol>
+
+          <details class="fasit">
+            <summary>Løsningsforslag og tips til læreren</summary>
+            <ol>
+              <li>Omtrent 100 etter to halveringstider og 50 etter tre. Hver halveringstid halverer det som er igjen. Det er ikke slik at alt er borte etter to halveringstider.</li>
+              <li>I gjennomsnitt 200, 100, 50 og 25, men tallene varierer litt fra gang til gang. Henfallene er tilfeldige, så hver kjøring blir litt forskjellig.</li>
+              <li>Nei. Alle kjernene er like, og hver kjerne har samme sannsynlighet for å henfalle uansett hvor lenge den har eksistert. Med mange kjerner jevner tilfeldighetene seg ut, akkurat som når du kaster mange mynter.</li>
+              <li>Med 2500 kjerner følger den målte kurven den stiplede tett. Med 100 er avvikene mye større. De relative avvikene er omtrent 1/√N, så de blir store helt på slutten når det er få kjerner igjen. Da kan ingen si om den siste kjernen henfaller nå eller om lang tid.</li>
+              <li>Etter n kast er andelen (5/6)<sup>n</sup> igjen. (5/6)<sup>n</sup> = 1/2 gir n = ln 2 / ln(6/5) ≈ 3,8 kast. Dette passer som klasseromsforsøk med ekte terninger.</li>
+              <li>Aktiviteten er proporsjonal med antall kjerner som er igjen, A = λN. Når N halveres, halveres også aktiviteten. Med 400 kjerner radon-220 er aktiviteten i starten A = ln 2 / 55,6 s · 400 ≈ 5 henfall per sekund. Den målte aktiviteten svinger rundt λN.</li>
+              <li>(1/2)<sup>t/T</sup> = 0,30 gir t = T · ln(1/0,30) / ln 2 = 5700 år · 1,74 ≈ 9900 år.</li>
+              <li>(1/2)<sup>t/T</sup> = 0,01 gir t/T = ln 100 / ln 2 ≈ 6,64, altså t ≈ 6,64 · 8,025 døgn ≈ 53 døgn, nesten to måneder.</li>
+              <li>Etter 40 år er (1/2)<sup>40/30,08</sup> ≈ 0,40 igjen, altså omtrent 40 %. ¹³¹I har en halveringstid på bare 8 døgn. Det gir høy aktivitet de første ukene, men etter noen måneder er nesten alt borte.</li>
+              <li>N = N₀ · e<sup>−λt</sup> gir ln N = ln N₀ − λt, som er en rett linje med stigningstall −λ. Halveringstiden er T = ln 2 / λ. Med radon-220 blir stigningstallet omtrent −0,0125 s⁻¹, som gir T ≈ 55,6 s.</li>
+            </ol>
+            <p><strong>Bruk i timen:</strong> 30–45 minutter. Kan gjerne kombineres med terningforsøket i klassen: Hver elev kaster for eksempel ti terninger, og klassen teller hvor mange som er igjen etter hvert kast. Simuleringen viser hva som skjer med mye flere terninger. Nuklidetabellen i <a href="../opplegg/formelsamling.html#nuklidetabell">formelsamlingen</a> har halveringstider for flere nuklider.</p>
+          </details>
+        </section>
+      </div>
+    </section>
+  </main>
+  <footer class="bunn">
+    <div class="ramme">
+      <span>© 2026 fysikklab.no</span>
+      <span>Ingen innlogging, informasjonskapsler eller sporing.</span>
+    </div>
+  </footer>
+  <script src="../js/felles.js"></script>
+  <script src="../js/henfall.js"></script>
+</body>
+</html>

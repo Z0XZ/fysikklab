@@ -1,0 +1,54 @@
+tittel: Bindingsenergi, fusjon og fisjon – fysikklab.no
+beskrivelse: Simulering med oppgaver i Fysikk 1: Bindingsenergi per nukleon for alle nuklider i naturen, regnet ut fra atommassene. Se hvorfor fusjon av lette kjerner og fisjon av tunge kjerner frigjør energi, og hvorfor stjernene ikke kan lage grunnstoffer tyngre enn jern ved fusjon.
+fagside: simuleringer.html
+fag: Simuleringer
+tema: <a href="../simuleringer.html?tema=kjerner-og-stjerner">Fysikk 1 · Kjerner og stjerner</a>
+script: bindingsdata.js,bindingsenergi.js
+meny: simuleringer.html
+---
+<h1>Bindingsenergi, fusjon og fisjon</h1>
+<p class="ingress">En atomkjerne veier litt mindre enn protonene og nøytronene den er bygd av. Massen som mangler, tilsvarer bindingsenergien, E = mc². Grafen viser bindingsenergien per nukleon for alle nuklidene som finnes i naturen. Kjerner som slår seg sammen eller deler seg, frigjør energi når de havner høyere opp på kurven.</p>
+
+<figure class="sim sim-bred">
+  <canvas id="be-graf" class="forhold-graf" role="img" aria-label="Bindingsenergi per nukleon mot nukleontallet for omtrent 300 nuklider. Kurven stiger bratt for de letteste kjernene, har toppen ved jern og nikkel, og synker sakte mot uran."></canvas>
+  <dl class="sim-tall">
+    <div><dt>valgt nuklide</dt><dd id="be-nuk" class="bryt"></dd></div>
+    <div><dt>bindingsenergi B</dt><dd id="be-b"></dd></div>
+    <div><dt>B per nukleon</dt><dd id="be-ba"></dd></div>
+    <div><dt>energi frigjort i reaksjonen Q</dt><dd id="be-q">–</dd></div>
+    <div><dt>Q per nukleon</dt><dd id="be-qn">–</dd></div>
+  </dl>
+  <div class="sim-styring mange">
+    <label for="be-sok">Finn en nuklide (for eksempel U-235)<input id="be-sok" type="text" placeholder="Fe-56" autocomplete="off"></label>
+    <label for="be-reak" class="hel-rad">Reaksjon<select id="be-reak"><option value="">ingen</option><option value="sol">Fusjon i sola: 4 ¹H → ⁴He</option><option value="dt">Fusjon i fusjonsreaktor: ²H + ³H → ⁴He + n</option><option value="he3">Fusjon i røde kjemper: 3 ⁴He → ¹²C</option><option value="co">Fusjon i store stjerner: ¹²C + ⁴He → ¹⁶O</option><option value="fisjon">Fisjon i kjernekraftverk: ²³⁵U + n → ¹⁴¹Ba + ⁹²Kr + 3n</option></select></label>
+  </div>
+  <p id="be-merk" class="sim-hint"></p>
+  <figcaption class="sim-hint">Trykk på et punkt for å velge nukliden. Fylte punkter finnes i naturen, åpne punkter er radioaktive nuklider som brukes i oppgavene. Bindingsenergien er B = (Z · m(¹H) + N · m<sub>n</sub> − M) · c², der M er atommassen. Atommassene er fra NIST, og 1 u = 931,494 MeV/c². Q er regnet ut fra massene før og etter reaksjonen.</figcaption>
+</figure>
+
+<section class="oppgaver" aria-labelledby="oppgaver-tittel">
+  <h2 id="oppgaver-tittel">Oppgaver</h2>
+  <ol class="oppgaveliste">
+  <li><span class="fase tipp">Gjett</span><div><p>Hvilken kjerne tror du er mest stabil, altså har størst bindingsenergi per nukleon?</p></div></li>
+  <li><span class="fase test">Test</span><div><p>Finn toppen av kurven. Hvilke nuklider ligger der? Les av B/A for ²H, ⁴He, ⁵⁶Fe og ²³⁸U.</p></div></li>
+  <li><span class="fase forklar">Regn</span><div><p>Atommassen til ⁴He er 4,002603 u. Regn ut bindingsenergien med m(¹H) = 1,007825 u og m<sub>n</sub> = 1,008665 u. Sjekk svaret i simuleringen.</p></div></li>
+  <li><span class="fase forklar">Forklar</span><div><p>Velg fusjonen i en fusjonsreaktor. Hvorfor frigjøres det energi når ²H og ³H slår seg sammen til ⁴He? Bruk kurven.</p></div></li>
+  <li><span class="fase test">Test</span><div><p>Velg fisjonen av ²³⁵U. Hvor mye energi frigjøres? Sammenlign Q per nukleon for fisjonen og for fusjonen i sola.</p></div></li>
+  <li><span class="fase forklar">Forklar</span><div><p>Store stjerner lager stadig tyngre grunnstoffer ved fusjon: hydrogen til helium, helium til karbon og oksygen, og videre opp til jern. Hvorfor stopper det ved jern? Hvordan kan da grunnstoffer som gull og uran ha blitt dannet?</p></div></li>
+  <li><span class="fase utfordring">Utfordring</span><div><p>Regn ut hvor mye energi som frigjøres per kilogram brensel ved fisjon av ²³⁵U og ved fusjon av ²H og ³H. Sammenlign med forbrenning av bensin, som gir omtrent 46 MJ/kg.</p></div></li>
+  </ol>
+
+  <details class="fasit">
+    <summary>Løsningsforslag og tips til læreren</summary>
+    <ol>
+      <li>Kjerner rundt jern og nikkel.</li>
+      <li>Toppen er ⁶²Ni med 8,795 MeV per nukleon, rett foran ⁵⁸Fe (8,792 MeV) og ⁵⁶Fe (8,790 MeV). ²H: 1,11 MeV, ⁴He: 7,07 MeV, ⁵⁶Fe: 8,79 MeV, ²³⁸U: 7,57 MeV. ⁴He ligger høyt over naboene, så heliumkjernen er svært stabil. Det er derfor alfapartikler sendes ut som en enhet.</li>
+      <li>Δm = 2 · 1,007825 u + 2 · 1,008665 u − 4,002603 u = 0,030377 u. B = 0,030377 · 931,5 MeV ≈ 28,3 MeV, som er 7,07 MeV per nukleon.</li>
+      <li>⁴He har mye større bindingsenergi per nukleon (7,07 MeV) enn ²H (1,11 MeV) og ³H (2,83 MeV). Nukleonene blir sterkere bundet, og forskjellen i bindingsenergi, 28,30 − 2,22 − 8,48 = 17,6 MeV, frigjøres som bevegelsesenergi til heliumkjernen og nøytronet.</li>
+      <li>Fisjonen gir Q ≈ 173 MeV, men det er bare omtrent 0,73 MeV per nukleon, fordi ²³⁵U har 235 nukleoner og kurven er slak der. Fusjonen i sola gir 26,7 MeV fra fire nukleoner, omtrent 6,7 MeV per nukleon. Per masse gir fusjon mye mer energi enn fisjon.</li>
+      <li>Fusjon av kjerner som er lettere enn jern, gir kjerner høyere oppe på kurven og frigjør energi. Fusjon forbi jern og nikkel gir kjerner lenger ned på kurven og krever energi. Da får ikke stjernen lenger energi fra fusjon i kjernen, og en stor stjerne kollapser og eksploderer som supernova. Tyngre grunnstoffer dannes for det meste ved at kjerner fanger nøytroner og deretter betahenfaller, blant annet i supernovaer og når nøytronstjerner kolliderer. Det ble observert i 2017.</li>
+      <li>Fisjon: 173 MeV per ²³⁵U-kjerne gir 173 · 1,60 · 10⁻¹³ J · 6,02 · 10²³ / 0,235 kg ≈ 7,1 · 10¹³ J/kg. Fusjon: 17,6 MeV per 5 u gir ≈ 3,4 · 10¹⁴ J/kg. Fisjon gir omtrent 1,5 millioner ganger så mye energi per kilogram som bensin, og fusjon omtrent 7 millioner ganger så mye.</li>
+    </ol>
+    <p><strong>Bruk i timen:</strong> 30–45 minutter. Passer sammen med <a href="radioaktivt-henfall.html">Radioaktivt henfall</a> og <a href="hr-diagram.html">Stjernenes liv og HR-diagrammet</a>. Nuklidetabellen i <a href="../opplegg/formelsamling.html#nuklidetabell">formelsamlingen</a> har atommassene til flere nuklider. Energien fra fisjonen er regnet for én bestemt måte uran kan dele seg på. Andre spaltningsprodukter gir litt andre verdier, i gjennomsnitt omtrent 200 MeV når også energien fra de radioaktive spaltningsproduktene er med.</p>
+  </details>
+</section>

@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="nb">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kretsbygger – fysikklab.no</title>
+  <meta name="description" content="Simulering med oppgaver i Fysikk 1: Bygg elektriske kretser med batterier, motstander, lyspærer, brytere, amperemeter og voltmeter. Se strømmen og potensialet, og utforsk serie- og parallellkobling og Kirchhoffs lover.">
+  <script src="../js/tema.js"></script>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+  <a class="hopp" href="#innhold">Hopp til innholdet</a>
+  <header class="topp">
+    <div class="ramme">
+      <a class="logo" href="../index.html">fysikklab<span>.no</span></a>
+      <nav aria-label="Hovedmeny"><ul class="meny">
+        <li><a href="../simuleringer.html" aria-current="page">Simuleringer</a></li>
+        <li><a href="../undervisningsopplegg.html">Undervisningsopplegg</a></li>
+        <li><a href="../programmering.html">Programmering</a></li>
+        <li><a href="../om-meg.html">Om meg</a></li>
+      </ul></nav>
+      <button id="tema-knapp" class="tema-knapp" type="button" aria-label="Bytt mellom lys og mørk modus">
+        <svg class="ikon-sol" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9L7 7M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg>
+        <svg class="ikon-mane" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg>
+      </button>
+    </div>
+  </header>
+  <main id="innhold">
+    <section class="side sim-side">
+      <div class="ramme">
+        <p class="brodsmuler"><a href="../simuleringer.html">Simuleringer</a> / <a href="../simuleringer.html?tema=elektrisitet">Fysikk 1 · Elektrisitet</a></p>
+        <h1>Kretsbygger</h1>
+        <p class="ingress">Bygg dine egne kretser og mål strøm og spenning. Prikkene viser strømmen, og fargen på ledningene viser potensialet: rødt er høyt og blått er lavt. Start med en ferdig krets, eller tegn din egen ved å velge en komponent og trykke mellom to punkter.</p>
+
+        <figure class="sim sim-bred">
+          <canvas id="kb-krets" class="forhold-graf" role="img" aria-label="Et rutenett med punkter der komponenter er koblet sammen til en elektrisk krets. Lyspærene lyser sterkere jo større effekten er."></canvas>
+          <dl class="sim-tall">
+            <div><dt>valgt komponent</dt><dd id="kb-valgt" class="bryt"></dd></div>
+            <div><dt>spenning over</dt><dd id="kb-u"></dd></div>
+            <div><dt>strøm gjennom</dt><dd id="kb-i"></dd></div>
+            <div><dt>effekt</dt><dd id="kb-p"></dd></div>
+            <div><dt>voltmeteret viser</dt><dd id="kb-vm" class="bryt"></dd></div>
+          </dl>
+          <p id="kb-varsel" class="sim-hint" hidden><strong>Kortslutning!</strong> Strømmen gjennom batteriet er svært stor. I en ekte krets blir ledningene og batteriet varme.</p>
+          <div class="sim-styring mange">
+            <div class="hel-rad"><span class="sim-etikett">Verktøy: velg, og trykk mellom to punkter i rutenettet</span>
+              <div id="kb-verktoy" class="knapperad">
+                <button class="knapp lys" type="button" data-v="ledning" aria-pressed="true">Ledning</button><button class="knapp lys" type="button" data-v="motstand" aria-pressed="false">Motstand</button><button class="knapp lys" type="button" data-v="lampe" aria-pressed="false">Lyspære</button><button class="knapp lys" type="button" data-v="batteri" aria-pressed="false">Batteri</button><button class="knapp lys" type="button" data-v="bryter" aria-pressed="false">Bryter</button><button class="knapp lys" type="button" data-v="ampere" aria-pressed="false">Amperemeter</button><button class="knapp lys" type="button" data-v="voltmeter" aria-pressed="false">Voltmeter</button><button class="knapp lys" type="button" data-v="velg" aria-pressed="false">Velg og endre</button><button class="knapp lys" type="button" data-v="viske" aria-pressed="false">Viskelær</button>
+              </div>
+            </div>
+            <label for="kb-ferdig">Ferdig krets<select id="kb-ferdig"><option value="serie">to lyspærer i serie</option><option value="parallell">to lyspærer i parallell</option><option value="blandet">blandet kobling med bryter</option><option value="tom">tomt rutenett</option></select></label>
+            <label id="kb-endre" for="kb-verdi" hidden><span id="kb-verdi-navn">Verdi</span> <output id="kb-verdi-ut" for="kb-verdi"></output><input id="kb-verdi" type="range" min="1" max="100" step="1" value="10"></label>
+            <div class="sim-knapper"><button id="kb-snu" class="knapp lys" type="button" hidden>Snu batteriet</button><button id="kb-slett" class="knapp lys" type="button" hidden>Fjern komponenten</button></div>
+            <label class="avkrysning" for="kb-pot"><input id="kb-pot" type="checkbox" checked> Vis potensialet med farger</label>
+            <label class="avkrysning" for="kb-elektron"><input id="kb-elektron" type="checkbox"> Vis elektronene i stedet for strømretningen</label>
+          </div>
+          <figcaption class="sim-hint">Med «Velg og endre» kan du trykke på en komponent for å se spenningen over den, strømmen gjennom den og effekten, og endre resistansen eller emsen. Trykk på en bryter for å åpne eller lukke den. Voltmeteret måler potensialforskjellen mellom to punkter du trykker på. Batteriene har en indre resistans på 0,2 Ω, og lyspærene har fast resistans. Ledninger og amperemetre har nesten ingen resistans, og voltmeteret trekker ingen strøm.</figcaption>
+        </figure>
+
+        <section class="oppgaver" aria-labelledby="oppgaver-tittel">
+          <h2 id="oppgaver-tittel">Oppgaver</h2>
+          <ol class="oppgaveliste">
+          <li><span class="fase tipp">Gjett</span><div><p>To like lyspærer er koblet i serie til et batteri. Lyser den første lyspæra sterkere enn den andre, fordi strømmen kommer dit først?</p></div></li>
+          <li><span class="fase test">Test</span><div><p>Last inn seriekoblingen. Flytt amperemeteret til ulike steder i kretsen. Hva ser du? Mål spenningen over hver lyspære og over batteriet med voltmeteret.</p></div></li>
+          <li><span class="fase forklar">Forklar</span><div><p>Hvordan henger spenningene i seriekoblingen sammen? Bruk fargene på ledningene og forklar Kirchhoffs spenningslov.</p></div></li>
+          <li><span class="fase test">Test</span><div><p>Last inn parallellkoblingen. Lyser lyspærene sterkere eller svakere enn i seriekoblingen? Mål strømmen gjennom batteriet og gjennom hver lyspære. Hvordan henger strømmene sammen?</p></div></li>
+          <li><span class="fase test">Regn</span><div><p>Regn ut strømmen, spenningen over hver lyspære og effekten i hver lyspære for både serie- og parallellkoblingen. Batteriet har ems 6,0 V og indre resistans 0,2 Ω, og lyspærene har resistans 10 Ω. Sjekk svarene i simuleringen.</p></div></li>
+          <li><span class="fase test">Test</span><div><p>Last inn den blandede koblingen. Hva skjer med lyspæra til venstre når du åpner bryteren? Forklar.</p></div></li>
+          <li><span class="fase forklar">Forklar</span><div><p>Lag en kortslutning ved å koble en ledning rett over batteriet. Hvor stor blir strømmen? Hvorfor er det den indre resistansen som bestemmer strømmen?</p></div></li>
+          <li><span class="fase utfordring">Utfordring</span><div><p>Bygg en krets med to batterier, slik at det ene lader det andre. Hva skjer med strømmen hvis du snur det ene batteriet?</p></div></li>
+          </ol>
+
+          <details class="fasit">
+            <summary>Løsningsforslag og tips til læreren</summary>
+            <ol>
+              <li>Nei. Strømmen er den samme overalt i en seriekobling, så like lyspærer lyser like sterkt. Strømmen «brukes» ikke opp, det er energien som omsettes i lyspærene.</li>
+              <li>Amperemeteret viser 0,297 A overalt. Hver lyspære har 2,97 V, og polspenningen over batteriet er 5,94 V.</li>
+              <li>Summen av spenningene over lyspærene er lik polspenningen. Potensialet faller gjennom hver lyspære og øker gjennom batteriet. Går du rundt hele kretsen, kommer du tilbake til samme potensial, så summen av spenningene rundt en lukket sløyfe er null.</li>
+              <li>Lyspærene lyser mye sterkere i parallell. Strømmen gjennom batteriet er 1,15 A, og den deler seg likt mellom lyspærene, med 0,577 A gjennom hver. Kirchhoffs strømlov: Strømmen inn mot et punkt er lik strømmen ut.</li>
+              <li>Serie: I = 6,0 V / (20 Ω + 0,2 Ω) = 0,297 A, U = 2,97 V og P = I²R = 0,88 W per lyspære. Parallell: Ytre resistans er 5,0 Ω, så I = 6,0 / 5,2 A = 1,15 A, U = 5,77 V og P = U²/R = 3,3 W per lyspære, nesten fire ganger så mye.</li>
+              <li>Lyspæra til venstre lyser sterkere når bryteren åpnes. Med bryteren lukket er de to lyspærene i parallell (5 Ω), og strømmen er 9,0 V / 25,2 Ω = 0,36 A. Spenningen over hver lyspære er bare 1,8 V. Med bryteren åpen er den ytre resistansen 30 Ω, strømmen er 0,30 A, og alt går gjennom én lyspære. Den får 3,0 V og 0,89 W, mot 0,32 W før.</li>
+              <li>Med 6 V blir strømmen omtrent 6,0 V / 0,2 Ω = 30 A. Ledningen har nesten ingen resistans, så bare den indre resistansen begrenser strømmen. Nesten all energien blir til varme i batteriet.</li>
+              <li>Kobles to batterier med plusspol mot plusspol, virker emsene mot hverandre. Det går strøm fra batteriet med størst ems gjennom det andre, i feil retning, og det andre batteriet lades. Snus det ene batteriet, virker emsene sammen, og strømmen blir mye større.</li>
+            </ol>
+            <p><strong>Bruk i timen:</strong> 45 minutter eller mer. Passer før forsøk med ekte koblingsbrett, og som støtte til regneoppgaver om serie- og parallellkobling. Se også <a href="polspenning.html">Polspenning og indre resistans</a> og <a href="resistans.html">Resistans og Ohms lov</a>.</p>
+          </details>
+        </section>
+      </div>
+    </section>
+  </main>
+  <footer class="bunn">
+    <div class="ramme">
+      <span>© 2026 fysikklab.no</span>
+      <span>Ingen innlogging, informasjonskapsler eller sporing.</span>
+    </div>
+  </footer>
+  <script src="../js/felles.js"></script>
+  <script src="../js/kretsbygger.js"></script>
+</body>
+</html>

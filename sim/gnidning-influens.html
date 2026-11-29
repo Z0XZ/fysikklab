@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="nb">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ladning ved gnidning og influens – fysikklab.no</title>
+  <meta name="description" content="Simulering i Fysikk 1 og 2: Gni en stav med en duk og se elektronene flytte seg, og lad en elektrostatisk pendel ved berøring og ved influens. Sammenlign en leder og en isolator.">
+  <script src="../js/tema.js"></script>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+  <a class="hopp" href="#innhold">Hopp til innholdet</a>
+  <header class="topp">
+    <div class="ramme">
+      <a class="logo" href="../index.html">fysikklab<span>.no</span></a>
+      <nav aria-label="Hovedmeny"><ul class="meny">
+        <li><a href="../simuleringer.html" aria-current="page">Simuleringer</a></li>
+        <li><a href="../undervisningsopplegg.html">Undervisningsopplegg</a></li>
+        <li><a href="../programmering.html">Programmering</a></li>
+        <li><a href="../om-meg.html">Om meg</a></li>
+      </ul></nav>
+      <button id="tema-knapp" class="tema-knapp" type="button" aria-label="Bytt mellom lys og mørk modus">
+        <svg class="ikon-sol" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9L7 7M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg>
+        <svg class="ikon-mane" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg>
+      </button>
+    </div>
+  </header>
+  <main id="innhold">
+    <section class="side sim-side">
+      <div class="ramme">
+        <p class="brodsmuler"><a href="../simuleringer.html">Simuleringer</a> / <a href="../simuleringer.html?tema=elektriske-felt-og-krefter">Fysikk 2 · Elektriske felt og krefter</a></p>
+        <h1>Ladning ved gnidning og influens</h1>
+        <p class="ingress">Når du gnir en ebonittstav med en skinnduk, flytter elektroner seg fra duken til staven. Her kan du se ladningene: de positive ionene står fast, mens elektronene flytter seg. Gni staven, før den mot en elektrostatisk pendel, og lad kula ved berøring eller ved influens. Simuleringen følger stasjon 1–4 i forsøket <a href="../opplegg/statisk-elektrisitet.html">Statisk elektrisitet</a>.</p>
+
+        <figure class="sim sim-bred">
+          <canvas id="gni" class="forhold-gni" role="img" aria-label="En stav og en duk på et bord, og en elektrostatisk pendel med en kule i en tråd. Alle gjenstandene viser positive ioner som plusstegn og elektroner som små sirkler med minustegn. Staven og duken kan dras med musa eller fingeren."></canvas>
+          <dl class="sim-tall tre">
+            <div><dt>staven</dt><dd id="gi-stav" class="bryt"></dd></div>
+            <div><dt>duken</dt><dd id="gi-duk" class="bryt"></dd></div>
+            <div><dt>kula</dt><dd id="gi-kule" class="bryt"></dd></div>
+          </dl>
+          <div class="sim-styring mange">
+            <label for="gi-stavvalg">Stav og duk<select id="gi-stavvalg"><option value="ebonitt">ebonittstav og skinnduk</option><option value="glass">glasstav og silkeduk</option><option value="pleksi">pleksiglasstav og silkeduk</option></select></label>
+            <label for="gi-kulevalg">Kula i pendelen<select id="gi-kulevalg"><option value="folie">aluminiumsfolie (leder)</option><option value="isopor">isopor (isolator)</option></select></label>
+            <label class="avkrysning" for="gi-kraft"><input id="gi-kraft" type="checkbox"> Vis den elektriske kraften på kula</label>
+            <div class="sim-knapper"><button id="gi-gni" class="knapp" type="button">Gni staven med duken</button><button id="gi-nær" class="knapp lys" type="button">Før staven nær kula</button><button id="gi-bort" class="knapp lys" type="button">Ta staven bort</button><button id="gi-finger" class="knapp lys" type="button" aria-pressed="false">Ta på kula med fingeren</button><button id="gi-nullstill" class="knapp lys" type="button">Nullstill</button></div>
+          </div>
+          <figcaption class="sim-hint">Dra staven og duken med musa eller fingeren. Du kan også gni selv ved å dra duken fram og tilbake over staven. Rødt + er et positivt ion, og en sirkel med − er et elektron. I staven, duken og isoporkula er elektronene bundet til hvert sitt ion. De kan bare forskyves litt, og ekstra elektroner blir liggende der de havnet. I aluminiumsfolien beveger elektronene seg fritt. Fingeren holder kula i ro og kobler den til jorda gjennom kroppen. Modellen er forenklet: Hvert symbol står for svært mange ladninger, og forskyvningen av elektronene i lederen er overdrevet, så den synes.</figcaption>
+        </figure>
+
+        <section class="oppgaver" aria-labelledby="oppgaver-tittel">
+          <h2 id="oppgaver-tittel">Oppgaver</h2>
+          <p class="del-inngang">Start med ebonittstav og skinnduk, og kula av aluminiumsfolie.</p>
+          <ol class="oppgaveliste">
+          <li><span class="fase tipp">Gjett</span><div><p>Du gnir ebonittstaven med skinnduken. Blir bare staven ladd, eller blir duken også ladd? Får de i så fall samme eller motsatt ladning?</p></div></li>
+          <li><span class="fase test">Test</span><div><p>Trykk på «Gni staven med duken». Hvilken vei går elektronene? Hvilken ladning får staven og duken? Sammenlign tallene under figuren. Gjør det samme med glasstaven og pleksiglasstaven.</p></div></li>
+          <li><span class="fase forklar">Forklar</span><div><p>Hvorfor er det bare elektronene som flytter seg? Hvorfor blir staven og duken like sterkt ladd, med motsatt fortegn?</p></div></li>
+          <li><span class="fase forklar">Forklar</span><div><p>Se på staven etter at du har gnidd den. Er hele staven ladd, eller bare en del av den? Hva sier det om stoffet staven er laget av?</p></div></li>
+          <li><span class="fase test">Test</span><div><p>Kryss av for kraften. Dra den ladde staven sakte mot den nøytrale kula, uten å røre den. Hva skjer med elektronene i kula? Hvorfor tiltrekkes kula, selv om den er nøytral? Gjør det samme med isoporkula, og sammenlign.</p></div></li>
+          <li><span class="fase test">Test</span><div><p>Trykk på «Før staven nær kula», eller dra staven helt inntil kula. Hva skjer når kula rører staven, og hva skjer etterpå? Hvilken ladning får kula? Prøv også med isoporkula. Hvor havner ladningen på den?</p></div></li>
+          <li><span class="fase test">Test</span><div><p>Lad kula ved influens: Nullstill og gni staven på nytt. Hold staven et stykke fra kula, så den ikke rører staven. Ta på kula med fingeren. Ta bort fingeren, og ta så bort staven. Hvilken ladning har kula nå? Hvor ble det av elektronene?</p></div></li>
+          <li><span class="fase forklar">Forklar</span><div><p>Gjør det samme med glasstaven. Forklar hvorfor kula får motsatt ladning av staven ved influens, men samme ladning ved berøring.</p></div></li>
+          <li><span class="fase forklar">Vurder</span><div><p>Hva skjer hvis du tar bort staven før du tar bort fingeren? Hvorfor virker ikke influens på isoporkula?</p></div></li>
+          <li><span class="fase utfordring">Utfordring</span><div><p>Du har bare glasstaven og silkeduken. Finn to måter å gjøre aluminiumskula negativ på.</p></div></li>
+          </ol>
+
+          <details class="fasit">
+            <summary>Løsningsforslag og tips til læreren</summary>
+            <ol>
+              <li>Begge blir ladd, med motsatt ladning. Elektronene som staven får, kommer fra duken.</li>
+              <li>Elektronene går fra skinnduken til ebonittstaven. Staven blir negativ og duken positiv. Med glass og pleksiglass gnidd med silke går elektronene fra staven til duken. Staven blir positiv og silken negativ. Hvilken vei elektronene går, avhenger av hvilke stoffer som gnis mot hverandre. Fortegnene i simuleringen følger bruksanvisningen til det elektrostatiske settet.</li>
+              <li>De positive ionene sitter fast i stoffet, mens de ytterste elektronene kan rives løs når to stoffer gnis mot hverandre. Ladning er bevart. Hvert elektron som forsvinner fra duken, havner på staven. Derfor har duken like mange elektroner for lite som staven har for mye.</li>
+              <li>Bare den delen av staven som ble gnidd, er ladd. Stavene er isolatorer, så elektronene kan ikke flytte seg bortover i staven.</li>
+              <li>I aluminiumsfolien skyver den negative staven elektronene over til den andre siden av kula. Siden nærmest staven blir positiv og den andre siden negativ. Kraften avtar med avstanden, så tiltrekningen på den nære siden er større enn frastøtingen på den fjerne. Kula polariseres og tiltrekkes. I isopor kan elektronene bare forskyves litt innenfor hvert atom, så polariseringen og tiltrekningen blir mye svakere.</li>
+              <li>Kula tiltrekkes og rører staven. Noen elektroner fra staven går over til kula, så kula blir negativ som staven og frastøtes. Med glasstaven går elektroner fra kula til staven, og kula blir positiv. I aluminiumsfolien sprer ladningen seg over hele kula. På isoporkula blir ladningen liggende der kula rørte staven.</li>
+              <li>Kula blir positiv. Den negative staven skyver elektroner ut av kula, gjennom fingeren og ned i jorda. Når fingeren tas bort, kan ikke elektronene komme tilbake. Når staven fjernes, fordeler den positive ladningen seg over kula. Står staven for nær, kan kula svinge inn mot staven og røre den når fingeren tas bort. Da mister kula noe av ladningen.</li>
+              <li>Med glasstaven trekkes elektroner fra jorda opp gjennom fingeren og inn i kula, og kula blir negativ. Ved influens er det jorda som gir eller tar imot elektronene, og staven bare skyver eller trekker på dem. Derfor får kula motsatt ladning av staven. Ved berøring går ladning fra staven til kula, og da får kula samme fortegn.</li>
+              <li>Tas staven bort først, går elektronene tilbake gjennom fingeren, og kula blir nesten nøytral igjen. Den lille ladningen som blir igjen, kommer av at staven og duken på bordet fortsatt påvirker kula. Isopor er en isolator. Elektronene kan ikke flytte seg gjennom kula til eller fra fingeren, så bare ladningen akkurat der fingeren rører kula, går til jorda.</li>
+              <li>Influens med glasstaven gir negativ kule. Kula kan også bli negativ ved å røre silkeduken, som er negativ etter gnidningen.</li>
+            </ol>
+            <p><strong>Bruk i timen:</strong> 20–30 minutter. Passer før eller etter stasjon 1–4 i forsøket <a href="../opplegg/statisk-elektrisitet.html">Statisk elektrisitet</a>, eller som erstatning når lufta er for fuktig til at forsøket virker. Simuleringen er kvalitativ. Antall elektroner i simuleringen er ikke det samme som i et ekte forsøk, der det er snakk om milliarder av elektroner.</p>
+          </details>
+        </section>
+      </div>
+    </section>
+  </main>
+  <footer class="bunn">
+    <div class="ramme">
+      <span>© 2026 fysikklab.no</span>
+      <span>Ingen innlogging, informasjonskapsler eller sporing.</span>
+    </div>
+  </footer>
+  <script src="../js/felles.js"></script>
+  <script src="../js/gnidning.js"></script>
+</body>
+</html>

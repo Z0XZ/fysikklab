@@ -1,0 +1,58 @@
+tittel: Rutherfords spredningsforsøk – fysikklab.no
+beskrivelse: Simulering med oppgaver i Fysikk 1: Skyt alfapartikler mot gullfolie og sammenlign Thomsons og Rutherfords atommodell. Hvorfor spretter noen få alfapartikler rett tilbake?
+fagside: simuleringer.html
+fag: Simuleringer
+tema: <a href="../simuleringer.html?tema=atommodeller">Fysikk 1 · Atommodeller</a>
+script: rutherford.js
+meny: simuleringer.html
+---
+<h1>Rutherfords spredningsforsøk</h1>
+<p class="ingress">I 1909 skjøt Hans Geiger og Ernest Marsden alfapartikler mot en svært tynn gullfolie. Nesten alle gikk rett gjennom, men noen få ble bøyd av mye, og noen kom nesten rett tilbake. Ifølge Thomsons atommodell skulle det ikke skje. Rutherford forklarte det med at atomet har en liten, tung kjerne. Her kan du teste begge modellene.</p>
+
+<figure class="sim sim-bred">
+  <canvas id="ru-bilde" class="statisk forhold-lav" role="img" aria-label="Alfapartikler kommer inn fra venstre mot et atom. Banene tegnes etter hvert som partiklene beveger seg."></canvas>
+  <dl class="sim-tall tre">
+    <div><dt>minste avstand ved sentralt støt d</dt><dd id="ru-d"></dd></div>
+    <div><dt>spredt mer enn 90°</dt><dd id="ru-over90">–</dd></div>
+    <div><dt>andel spredt mer enn 90°</dt><dd id="ru-andel">–</dd></div>
+  </dl>
+  <canvas id="ru-hist" class="statisk forhold-ror" role="img" aria-label="Søylediagram over antall alfapartikler i hvert intervall av spredningsvinkel, med logaritmisk akse."></canvas>
+  <div class="sim-styring mange">
+    <label for="ru-modell">Atommodell<select id="ru-modell"><option value="thomson">Thomson (jevnt fordelt ladning)</option><option value="rutherford">Rutherford (liten kjerne)</option></select></label>
+    <label for="ru-zoom">Utsnitt<select id="ru-zoom"><option value="kjerne">nær sentrum av atomet (600 fm)</option><option value="atom">hele atomet (0,36 nm)</option></select></label>
+    <label for="ru-maal">Folie<select id="ru-maal"><option value="gull">gull (Z = 79)</option><option value="solv">sølv (Z = 47)</option><option value="aluminium">aluminium (Z = 13)</option></select></label>
+    <label for="ru-e">Energi til alfapartiklene <output id="ru-e-ut" for="ru-e"></output><input id="ru-e" type="range" min="2" max="10" step="0.1" value="5"></label>
+    <label for="ru-lag">Tykkelse på folien (atomlag) <output id="ru-lag-ut" for="ru-lag"></output><input id="ru-lag" type="range" min="100" max="5000" step="100" value="1000"></label>
+    <div class="sim-knapper"><button id="ru-en" class="knapp" type="button">Skyt én</button><button id="ru-ti" class="knapp lys" type="button">Skyt ti</button><button id="ru-tom" class="knapp lys" type="button">Fjern banene</button><button id="ru-mange" class="knapp lys" type="button">Skyt en million gjennom folien</button></div>
+  </div>
+  <figcaption class="sim-hint">1 fm = 10⁻¹⁵ m. Atomet har radius 0,144 nm. I utsnittet nær sentrum kommer alfapartiklene inn med tilfeldig avstand fra sentrum, og banen regnes ut fra Coulombs lov. «Skyt en million» regner ut spredningsvinkelen for en million alfapartikler gjennom hele folien. I Rutherfords modell er det det nærmeste atomet som bestemmer vinkelen. I Thomsons modell legges mange små avbøyninger sammen. Søylediagrammet har logaritmisk akse: en søyle med høyde 3 betyr omtrent 1000 alfapartikler. Elektronene er så lette at de ikke bøyer av alfapartiklene.</figcaption>
+</figure>
+
+<section class="oppgaver" aria-labelledby="oppgaver-tittel">
+  <h2 id="oppgaver-tittel">Oppgaver</h2>
+  <ol class="oppgaveliste">
+  <li><span class="fase tipp">Gjett</span><div><p>I Thomsons modell er atomet en kule med jevnt fordelt positiv ladning, med elektronene inni som rosiner i en bolle. Hva tror du skjer med alfapartikler som skytes gjennom et slikt atom?</p></div></li>
+  <li><span class="fase test">Test</span><div><p>Velg Thomsons modell, og skyt mange alfapartikler i begge utsnittene. Blir noen bøyd av? Skyt en million gjennom folien. Hvor stor er den største spredningsvinkelen?</p></div></li>
+  <li><span class="fase test">Test</span><div><p>Velg Rutherfords modell og utsnittet nær sentrum. Skyt mange alfapartikler. Hvilke blir bøyd av mest? Hvordan ser banene ut?</p></div></li>
+  <li><span class="fase test">Test</span><div><p>Skyt en million alfapartikler gjennom folien med Rutherfords modell. Hvor stor andel blir spredt mer enn 90°? Sammenlign med Thomsons modell.</p></div></li>
+  <li><span class="fase forklar">Forklar</span><div><p>Bytt til utsnittet med hele atomet. Hvorfor går nesten alle alfapartiklene rett gjennom, også i Rutherfords modell? Hva sier det om hvor stor kjernen er i forhold til atomet?</p></div></li>
+  <li><span class="fase test">Regn</span><div><p>En alfapartikkel med 5,0 MeV skytes rett mot en gullkjerne. Vis at den snur i avstanden d = k · 2e · 79e / E ≈ 45 fm. Hint: k e² = 1,44 MeV · fm. Hva sier det om radien til gullkjernen?</p></div></li>
+  <li><span class="fase test">Test</span><div><p>Hvordan endres andelen som spres mer enn 90°, når du øker energien, bytter til aluminium eller gjør folien tykkere?</p></div></li>
+  <li><span class="fase forklar">Vurder</span><div><p>Rutherford skal ha sagt at resultatet var som å skyte en granat mot silkepapir og få den tilbake. Forklar hvorfor resultatet var så overraskende, og hvorfor det tvang fram en ny atommodell.</p></div></li>
+  </ol>
+
+  <details class="fasit">
+    <summary>Løsningsforslag og tips til læreren</summary>
+    <ol>
+      <li>Ladningen er spredt over hele atomet, så kreftene blir små. Alfapartiklene blir bare bøyd svært lite av.</li>
+      <li>Nesten ingen bøyes synlig av. Gjennom ett atom er avbøyningen typisk under 0,01°. Gjennom 1000 atomlag legges de små avbøyningene sammen tilfeldig, og den typiske vinkelen blir omtrent 0,2–0,3°. Ingen blir spredt mer enn noen få grader.</li>
+      <li>De som kommer nærmest kjernen, bøyes mest av. Banene er hyperbler. En alfapartikkel som kommer nesten rett mot kjernen, bremses opp og snur.</li>
+      <li>Med 5 MeV, gull og 1000 atomlag blir omtrent 1 av 40 000 spredt mer enn 90°. Det tilsvarer rundt 25 av en million. I Thomsons modell blir ingen spredt så mye.</li>
+      <li>Kjernen er omtrent 10 000–100 000 ganger mindre enn atomet. Nesten hele atomet er tomt rom, og bare alfapartikler som kommer svært nær kjernen, blir bøyd merkbart av. For å bli bøyd 10° av en gullkjerne må alfapartikkelen passere innenfor omtrent 260 fm, som er under en hundredel av en prosent av atomradien.</li>
+      <li>Ved vendepunktet er all bevegelsesenergien blitt elektrisk potensiell energi: E = k · 2e · 79e / d, så d = 2 · 79 · 1,44 MeV · fm / 5,0 MeV ≈ 45 fm. Kjernen må være mindre enn dette, ellers ville alfapartikkelen truffet den. Den faktiske radien til gullkjernen er omtrent 7 fm.</li>
+      <li>Høyere energi gir mindre d og færre store vinkler. Aluminium har mindre kjerneladning og gir også færre store vinkler. Andelen er omtrent proporsjonal med Z²/E² og med tykkelsen på folien.</li>
+      <li>Ifølge Thomsons modell kunne ingenting i atomet gi så store krefter at en rask alfapartikkel ble kastet tilbake. At noen få alfapartikler kom tilbake, viste at den positive ladningen og nesten hele massen måtte være samlet i et svært lite område: kjernen. Det ble grunnlaget for Rutherfords atommodell (1911), og senere Bohrs modell.</li>
+    </ol>
+    <p><strong>Bruk i timen:</strong> 30 minutter. Passer før <a href="bohr-spekter.html">Bohrs atommodell og spektrallinjer</a>. Tallene for folien er omtrentlige: 1000 atomlag gull er omtrent 0,3 µm, som er samme størrelsesorden som folien Geiger og Marsden brukte. Simuleringen ser bort fra at alfapartiklene også bremses og spres litt av elektronene.</p>
+  </details>
+</section>

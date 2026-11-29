@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="nb">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Stjernenes liv og HR-diagrammet – fysikklab.no</title>
+  <meta name="description" content="Simulering med oppgaver i Fysikk 1: Plasser kjente stjerner i HR-diagrammet, finn radiusen med Stefan–Boltzmanns lov, og følg livet til stjerner med ulik masse fra hovedserien til hvit dverg eller supernova.">
+  <script src="../js/tema.js"></script>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+  <a class="hopp" href="#innhold">Hopp til innholdet</a>
+  <header class="topp">
+    <div class="ramme">
+      <a class="logo" href="../index.html">fysikklab<span>.no</span></a>
+      <nav aria-label="Hovedmeny"><ul class="meny">
+        <li><a href="../simuleringer.html" aria-current="page">Simuleringer</a></li>
+        <li><a href="../undervisningsopplegg.html">Undervisningsopplegg</a></li>
+        <li><a href="../programmering.html">Programmering</a></li>
+        <li><a href="../om-meg.html">Om meg</a></li>
+      </ul></nav>
+      <button id="tema-knapp" class="tema-knapp" type="button" aria-label="Bytt mellom lys og mørk modus">
+        <svg class="ikon-sol" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9L7 7M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg>
+        <svg class="ikon-mane" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg>
+      </button>
+    </div>
+  </header>
+  <main id="innhold">
+    <section class="side sim-side">
+      <div class="ramme">
+        <p class="brodsmuler"><a href="../simuleringer.html">Simuleringer</a> / <a href="../simuleringer.html?tema=kjerner-og-stjerner">Fysikk 1 · Kjerner og stjerner</a></p>
+        <h1>Stjernenes liv og HR-diagrammet</h1>
+        <p class="ingress">Hertzsprung–Russell-diagrammet viser lysstyrken til stjerner mot temperaturen på overflaten. De fleste stjernene ligger langs en bred stripe, hovedserien, der de fusjonerer hydrogen til helium. Når hydrogenet i kjernen tar slutt, flytter stjernen seg i diagrammet. Hvor den ender, avhenger av massen.</p>
+
+        <figure class="sim sim-bred">
+          <canvas id="hr-graf" class="forhold-graf" role="img" aria-label="HR-diagram med lysstyrke mot overflatetemperatur, med høy temperatur til venstre. Kjente stjerner er tegnet inn, og hovedserien er markert som et bånd."></canvas>
+          <dl class="sim-tall">
+            <div><dt>stjerne</dt><dd id="hr-navn" class="bryt"></dd></div>
+            <div><dt>overflatetemperatur T</dt><dd id="hr-t"></dd></div>
+            <div><dt>lysstyrke L</dt><dd id="hr-l"></dd></div>
+            <div><dt>radius R = √(L/L☉) · (T☉/T)² R☉</dt><dd id="hr-r"></dd></div>
+            <div><dt>toppen av spekteret λ<sub>maks</sub></dt><dd id="hr-lam"></dd></div>
+            <div><dt>tid på hovedserien</dt><dd id="hr-tid"></dd></div>
+          </dl>
+          <p class="sim-hint"><strong>Hva skjer nå:</strong> <span id="hr-fase">–</span></p>
+          <div class="sim-styring mange">
+            <label for="hr-masse">Følg livet til en stjerne med<select id="hr-masse"><option value="1">1 solmasse (som sola)</option><option value="5">5 solmasser</option><option value="20">20 solmasser</option></select></label>
+            <label class="avkrysning" for="hr-radius"><input id="hr-radius" type="checkbox" checked> Vis linjer med samme radius</label>
+            <div class="sim-knapper"><button id="hr-start" class="knapp" type="button">Vis livet til stjernen</button></div>
+          </div>
+          <figcaption class="sim-hint">Trykk på en stjerne for å se tallene. L☉ og R☉ er lysstyrken og radiusen til sola i dag, og T☉ = 5772 K. Begge aksene er logaritmiske, og temperaturen synker mot høyre, slik HR-diagrammet tradisjonelt tegnes. Verdiene for stjernene er omtrentlige, og flere av dem er usikre. Utviklingsveiene er skjematiske. De viser hovedtrekkene, ikke nøyaktige modeller.</figcaption>
+        </figure>
+
+        <section class="oppgaver" aria-labelledby="oppgaver-tittel">
+          <h2 id="oppgaver-tittel">Oppgaver</h2>
+          <ol class="oppgaveliste">
+          <li><span class="fase tipp">Gjett</span><div><p>Betelgeuse er kaldere enn sola, men mye mer lyssterk. Hvordan kan det ha seg?</p></div></li>
+          <li><span class="fase test">Test</span><div><p>Trykk på Betelgeuse, Sirius B og Proxima Centauri. Hvor store er de sammenlignet med sola? Plasser dem i gruppene hovedserien, kjemper og hvite dverger.</p></div></li>
+          <li><span class="fase forklar">Regn</span><div><p>Vis at R/R☉ = √(L/L☉) · (T☉/T)² følger av Stefan–Boltzmanns lov, L = 4πR²σT⁴. Regn ut radiusen til Sirius B i kilometer (R☉ = 6,96 · 10⁵ km). Hva kan du sammenligne den med?</p></div></li>
+          <li><span class="fase forklar">Forklar</span><div><p>Hvilken farge har Betelgeuse og Rigel? Bruk λ<sub>maks</sub> til å forklare forskjellen.</p></div></li>
+          <li><span class="fase test">Test</span><div><p>Følg livet til en stjerne som sola. Hvilke fusjonsprosesser skjer underveis? Hva blir igjen til slutt?</p></div></li>
+          <li><span class="fase test">Test</span><div><p>Følg livet til en stjerne med 20 solmasser. Hvordan slutter den? Hvorfor stopper fusjonen ved jern? Se gjerne simuleringen <a href="bindingsenergi.html">Bindingsenergi, fusjon og fisjon</a>.</p></div></li>
+          <li><span class="fase forklar">Forklar</span><div><p>En stjerne med 20 solmasser har mye mer brensel enn sola, men lever bare omtrent ti millioner år. Hvorfor?</p></div></li>
+          <li><span class="fase forklar">Vurder</span><div><p>Jern i blodet ditt og kalsium i skjelettet er laget i stjerner. Forklar hvordan grunnstoffene fra en stjerne kan havne i en ny stjerne med planeter.</p></div></li>
+          </ol>
+
+          <details class="fasit">
+            <summary>Løsningsforslag og tips til læreren</summary>
+            <ol>
+              <li>Hver kvadratmeter av overflaten stråler mindre enn på sola, men Betelgeuse har en enorm overflate. L = 4πR²σT⁴, så en stor radius kan veie opp for lav temperatur.</li>
+              <li>Med verdiene i simuleringen: Betelgeuse ≈ 800 R☉ (rød superkjempe), Sirius B ≈ 0,013 R☉ (hvit dverg), Proxima Centauri ≈ 0,14 R☉ (liten rød dverg på hovedserien). Lysstyrken til Betelgeuse er usikker, så radiusen er også usikker.</li>
+              <li>L = 4πR²σT⁴ for stjernen og L☉ = 4πR☉²σT☉⁴ for sola. Del de to likningene: L/L☉ = (R/R☉)² (T/T☉)⁴, som gir R/R☉ = √(L/L☉) · (T☉/T)². Sirius B: √0,056 · (5772/25 000)² ≈ 0,0126, altså R ≈ 0,0126 · 6,96 · 10⁵ km ≈ 8800 km. Det er omtrent like stort som jorda, men med omtrent like stor masse som sola.</li>
+              <li>Betelgeuse (omtrent 3600 K) har λ<sub>maks</sub> ≈ 800 nm i det nære infrarøde. Den stråler mest rødt av det synlige lyset og ser oransjerød ut. Rigel (omtrent 12 100 K) har λ<sub>maks</sub> ≈ 240 nm i ultrafiolett, og stråler mer blått enn rødt av det synlige lyset. Den ser blåhvit ut.</li>
+              <li>På hovedserien fusjonerer hydrogen til helium i kjernen. Etterpå fortsetter hydrogenfusjonen i et skall, og stjernen sveller opp til en rød kjempe. Så fusjonerer helium til karbon og oksygen. De ytre lagene blåses av som en planetarisk tåke, og igjen blir en hvit dverg av karbon og oksygen, som sakte kjøles ned.</li>
+              <li>Stjernen blir en rød superkjempe der stadig tyngre grunnstoffer fusjonerer, til kjernen er jern. Fusjon av jern frigjør ikke energi, fordi jern og nikkel har størst bindingsenergi per nukleon. Kjernen kollapser, og stjernen eksploderer som supernova. Igjen blir en nøytronstjerne eller et svart hull.</li>
+              <li>Lysstyrken øker mye raskere enn massen, omtrent som L ∝ M<sup>3,5</sup> på hovedserien. En stjerne med 20 solmasser har 20 ganger så mye brensel, men bruker det mange tusen ganger så raskt. Høyere trykk og temperatur i kjernen gir mye raskere fusjon.</li>
+              <li>Grunnstoffene dannes ved fusjon i stjernene og ved nøytroninnfanging i supernovaer og kolliderende nøytronstjerner. Ved slutten av livet blåses de ut i verdensrommet som planetariske tåker og supernovarester. De blandes med gass og støv som senere trekker seg sammen til nye stjerner og planeter. Solsystemet ble dannet av slikt materiale for omtrent 4,6 milliarder år siden.</li>
+            </ol>
+            <p><strong>Bruk i timen:</strong> 30 minutter. Bygger på <a href="svart-legeme.html">Stråling fra et svart legeme</a> og <a href="bindingsenergi.html">Bindingsenergi, fusjon og fisjon</a>. Viten.no har et eget opplegg om kjerner og stjerner med nøytronstjernekollisjonen i 2017.</p>
+          </details>
+        </section>
+      </div>
+    </section>
+  </main>
+  <footer class="bunn">
+    <div class="ramme">
+      <span>© 2026 fysikklab.no</span>
+      <span>Ingen innlogging, informasjonskapsler eller sporing.</span>
+    </div>
+  </footer>
+  <script src="../js/felles.js"></script>
+  <script src="../js/hrdiagram.js"></script>
+</body>
+</html>

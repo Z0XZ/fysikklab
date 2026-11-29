@@ -1,0 +1,70 @@
+tittel: Resistans og Ohms lov – fysikklab.no
+beskrivelse: Simulering med oppgaver i Fysikk 1: Hvordan resistansen i en ledning avhenger av materiale, lengde og tverrsnitt, og U–I-karakteristikken til en motstand, en glødelampe og en lysdiode.
+fagside: simuleringer.html
+fag: Simuleringer
+tema: <a href="../simuleringer.html?tema=elektrisitet">Fysikk 1 · Elektrisitet</a>
+script: resistans.js
+meny: simuleringer.html
+---
+<h1>Resistans og Ohms lov</h1>
+<p class="ingress">En lang, tynn ledning har større resistans enn en kort og tykk, og noen materialer leder mye bedre enn andre. Men ikke alle komponenter følger Ohms lov. I en glødelampe øker resistansen når tråden blir varm, og en lysdiode slipper nesten ikke gjennom strøm før spenningen er stor nok.</p>
+
+<figure class="sim sim-bred">
+  <h2>Del 1: Resistansen i en ledning</h2>
+  <canvas id="rs-ledning" class="statisk forhold-ror" role="img" aria-label="En ledning tegnet i målestokk langs en skala fra 0 til 10 m. Tykkelsen viser diameteren."></canvas>
+  <dl class="sim-tall">
+    <div><dt>resistivitet ρ</dt><dd id="rs-rho"></dd></div>
+    <div><dt>tverrsnittsareal A</dt><dd id="rs-a"></dd></div>
+    <div><dt>resistans R = ρL/A</dt><dd id="rs-r"></dd></div>
+  </dl>
+  <div class="sim-styring mange">
+    <label for="rs-mat">Materiale<select id="rs-mat"><option value="solv">sølv</option><option value="kobber" selected>kobber</option><option value="aluminium">aluminium</option><option value="wolfram">wolfram</option><option value="jern">jern</option><option value="konstantan">konstantan</option><option value="nikrom">nikrom</option></select></label>
+    <label for="rs-l">Lengde L <output id="rs-l-ut" for="rs-l"></output><input id="rs-l" type="range" min="0.1" max="10" step="0.1" value="1"></label>
+    <label for="rs-d">Diameter d <output id="rs-d-ut" for="rs-d"></output><input id="rs-d" type="range" min="0.1" max="2" step="0.05" value="1"></label>
+  </div>
+  <figcaption class="sim-hint">Resistivitetene er typiske verdier ved 20 °C. Tverrsnittsarealet er A = πd²/4. Ledningen er tegnet i målestokk i lengden, men tykkelsen er overdrevet.</figcaption>
+</figure>
+
+<figure class="sim sim-bred">
+  <h2>Del 2: U–I-karakteristikk</h2>
+  <canvas id="rs-graf" class="statisk forhold-lav" role="img" aria-label="Graf over strømmen I mot spenningen U for valgt komponent. Målepunktene er prikker, og det nåværende punktet er markert med en ring."></canvas>
+  <dl class="sim-tall tre">
+    <div><dt>strøm I</dt><dd id="rs-i" class="bryt"></dd></div>
+    <div><dt>R = U/I</dt><dd id="rs-ru"></dd></div>
+  </dl>
+  <div class="sim-styring mange">
+    <label for="rs-komp">Komponent<select id="rs-komp"><option value="motstand">motstand</option><option value="lampe">glødelampe</option><option value="diode">rød lysdiode</option></select></label>
+    <label for="rs-u">Spenning U <output id="rs-u-ut" for="rs-u"></output><input id="rs-u" type="range" min="-6" max="6" step="0.05" value="3"></label>
+    <div class="sim-knapper"><button id="rs-lagre" class="knapp" type="button">Lagre punktet</button><button id="rs-sveip" class="knapp lys" type="button">Mål hele kurven</button><button id="rs-tom" class="knapp lys" type="button">Fjern punktene</button></div>
+  </div>
+  <figcaption class="sim-hint">Glødelampen og lysdioden er matematiske modeller som ligner ekte komponenter. Resistansen R = U/I er forholdet mellom spenning og strøm i hvert punkt. Negativ spenning betyr at komponenten er koblet motsatt vei.</figcaption>
+</figure>
+
+<section class="oppgaver" aria-labelledby="oppgaver-tittel">
+  <h2 id="oppgaver-tittel">Oppgaver</h2>
+  <ol class="oppgaveliste">
+  <li><span class="fase tipp">Gjett</span><div><p>Hva skjer med resistansen hvis ledningen blir dobbelt så lang? Hva om diameteren blir dobbelt så stor?</p></div></li>
+  <li><span class="fase test">Test</span><div><p>Sjekk gjetningene dine med en kobberledning på 1 m med diameter 1 mm. Forklar hvorfor diameteren betyr så mye.</p></div></li>
+  <li><span class="fase test">Regn</span><div><p>Regn ut resistansen i en kobberledning som er 10 m lang og har diameter 0,50 mm. Sjekk svaret i simuleringen.</p></div></li>
+  <li><span class="fase forklar">Forklar</span><div><p>Varmeelementer lages ofte av nikrom. Hvor lang må en nikromtråd med diameter 0,50 mm være for å få resistansen 10 Ω? Hvorfor brukes ikke kobber?</p></div></li>
+  <li><span class="fase forklar">Vurder</span><div><p>Kraftledninger lages ofte av aluminium, selv om kobber leder bedre. Aluminium har tetthet 2,70 g/cm³ og kobber 8,96 g/cm³. Sammenlign massen til to ledninger med samme lengde og samme resistans.</p></div></li>
+  <li><span class="fase test">Test</span><div><p>Del 2: Mål hele kurven for motstanden. Hvorfor er grafen en rett linje gjennom origo? Hva er stigningstallet?</p></div></li>
+  <li><span class="fase test">Test</span><div><p>Mål kurven for glødelampen. Les av R = U/I ved 0,5 V og ved 6 V. Hvorfor øker resistansen? Følger glødelampen Ohms lov?</p></div></li>
+  <li><span class="fase test">Test</span><div><p>Mål kurven for lysdioden. Hva skjer når spenningen er negativ? Omtrent ved hvilken spenning begynner det å gå strøm? Hvorfor må en lysdiode alltid kobles i serie med en motstand?</p></div></li>
+  </ol>
+
+  <details class="fasit">
+    <summary>Løsningsforslag og tips til læreren</summary>
+    <ol>
+      <li>Dobbel lengde gir dobbel resistans. Dobbel diameter gir fire ganger så stort tverrsnitt og derfor en firedel av resistansen.</li>
+      <li>1 m og 1 mm gir 0,0214 Ω. 2 m gir 0,0428 Ω, og 2 mm gir 0,00535 Ω. Arealet er proporsjonalt med d², så diameteren teller i andre potens.</li>
+      <li>A = π · (0,50 · 10⁻³ m)² / 4 = 1,96 · 10⁻⁷ m². R = 1,68 · 10⁻⁸ Ω m · 10 m / 1,96 · 10⁻⁷ m² ≈ 0,86 Ω.</li>
+      <li>L = RA/ρ = 10 Ω · 1,96 · 10⁻⁷ m² / 1,10 · 10⁻⁶ Ω m ≈ 1,8 m. En kobbertråd med samme resistans måtte vært over 100 m lang. Nikrom har stor resistivitet, tåler høy temperatur og oksiderer lite.</li>
+      <li>Samme resistans og lengde krever at arealet er proporsjonalt med ρ. Aluminium trenger 2,65 / 1,68 ≈ 1,58 ganger så stort tverrsnitt. Massen blir 1,58 · 2,70 / 8,96 ≈ 0,48 av massen til kobberledningen, altså under halvparten. Aluminium er også billigere.</li>
+      <li>Strømmen er proporsjonal med spenningen, I = U/R. Stigningstallet er 1/R = 1/100 Ω = 10 mA/V. Komponenten følger Ohms lov.</li>
+      <li>Ved 0,5 V er R ≈ 4,5 Ω, og ved 6 V er R = 20 Ω. Ved høyere spenning blir glødetråden varmere, og resistiviteten til metaller øker med temperaturen. Lampen følger ikke Ohms lov, fordi resistansen ikke er konstant.</li>
+      <li>Ved negativ spenning går det nesten ingen strøm. Lysdioden leder bare én vei. Strømmen blir merkbar fra omtrent 1,7–1,8 V og øker svært raskt: fra 3 mA ved 1,9 V til 20 mA ved 2,0 V og over 100 mA ved 2,1 V. En liten økning i spenningen gir en enorm økning i strømmen. En seriemotstand begrenser strømmen.</li>
+    </ol>
+    <p><strong>Bruk i timen:</strong> 30–45 minutter. Del 2 kan gjøres som forsøk med reostat eller spenningskilde, amperemeter og voltmeter, eller med strøm- og spenningssensorer. Pass på at lysdioden alltid har seriemotstand i det ekte forsøket.</p>
+  </details>
+</section>

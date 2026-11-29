@@ -1,0 +1,68 @@
+tittel: Polspenning og indre resistans – fysikklab.no
+beskrivelse: Simulering med oppgaver i Fysikk 1: Mål polspenning og strøm for et batteri med ulike ytre motstander, og finn ems og indre resistans fra grafen. Når er effekten i den ytre motstanden størst?
+fagside: simuleringer.html
+fag: Simuleringer
+tema: <a href="../simuleringer.html?tema=elektrisitet">Fysikk 1 · Elektrisitet</a>
+script: polspenning.js
+meny: simuleringer.html
+---
+<h1>Polspenning og indre resistans</h1>
+<p class="ingress">Et batteri gir ikke alltid like stor spenning. Når strømmen øker, synker spenningen mellom polene, fordi batteriet selv har en indre resistans. Her kan du endre den ytre motstanden, lagre målinger av spenning og strøm, og finne ems og indre resistans fra grafen, slik du gjør i forsøket på laben.</p>
+
+<figure class="sim sim-bred">
+  <canvas id="pl-krets" class="statisk forhold-lav" role="img" aria-label="Koblingsskjema: et batteri med ems og indre resistans i en stiplet boks, en variabel motstand, et amperemeter i serie og et voltmeter over polene. Små prikker viser elektronene som beveger seg i ledningene."></canvas>
+  <dl class="sim-tall">
+    <div><dt>polspenning U</dt><dd id="pl-u"></dd></div>
+    <div><dt>strøm I</dt><dd id="pl-i"></dd></div>
+    <div><dt>effekt i R, P = I²R</dt><dd id="pl-p"></dd></div>
+    <div><dt>batteriet</dt><dd id="pl-fasit" class="bryt"></dd></div>
+  </dl>
+  <div class="sim-styring mange">
+    <label for="pl-batteri">Batteri<select id="pl-batteri"><option value="flatt">flatt batteri</option><option value="aa">AA-batteri</option><option value="ni">brukt 9 V-batteri</option><option value="ukjent">ukjent batteri</option></select></label>
+    <label for="pl-r">Ytre motstand R <output id="pl-r-ut" for="pl-r"></output><input id="pl-r" type="range" min="0" max="1" step="0.005" value="0.6"></label>
+    <label class="avkrysning" for="pl-vis"><input id="pl-vis" type="checkbox"> Vis ε og r for det ukjente batteriet</label>
+    <div class="sim-knapper"><button id="pl-lagre" class="knapp" type="button">Lagre målingen</button><button id="pl-tom" class="knapp lys" type="button">Tøm tabellen</button><button id="pl-ny" class="knapp lys" type="button">Nytt ukjent batteri</button><button id="pl-kopier" class="knapp lys" type="button">Kopier målingene</button></div>
+  </div>
+  <figcaption class="sim-hint">Batteriet er modellert som en ideell spenningskilde med ems ε i serie med en indre resistans r (den stiplede boksen). Strømmen er I = ε / (R + r), og polspenningen er U = ε − rI. Instrumentene har en liten tilfeldig målefeil. Prikkene i ledningene er elektroner, som går motsatt vei av strømretningen. Verdiene for batteriene er eksempler.</figcaption>
+</figure>
+
+<figure class="sim">
+  <h2>Målingene dine</h2>
+  <canvas id="pl-graf" class="statisk forhold-lav" role="img" aria-label="Graf over polspenningen U mot strømmen I for målingene, med en stiplet regresjonslinje."></canvas>
+  <dl class="sim-tall">
+    <div><dt>konstantledd (ems ε)</dt><dd id="pl-e-fit">–</dd></div>
+    <div><dt>minus stigningstallet (r)</dt><dd id="pl-r-fit">–</dd></div>
+  </dl>
+  <div class="tabell-ramme"><table class="sim-tabell"><thead><tr><th>nr.</th><th>R (Ω)</th><th>U (V)</th><th>I (A)</th><th>P = UI (W)</th></tr></thead><tbody id="pl-tabell"></tbody></table></div>
+  <figcaption class="sim-hint">Linja er tilpasset målingene med minste kvadraters metode (lineær regresjon).</figcaption>
+</figure>
+
+<section class="oppgaver" aria-labelledby="oppgaver-tittel">
+  <h2 id="oppgaver-tittel">Oppgaver</h2>
+  <p class="del-inngang">Start med det flate batteriet.</p>
+  <ol class="oppgaveliste">
+  <li><span class="fase tipp">Gjett</span><div><p>Du gjør den ytre motstanden mindre. Hva skjer med strømmen? Hva skjer med spenningen mellom polene på batteriet?</p></div></li>
+  <li><span class="fase test">Test</span><div><p>Lagre målinger for minst seks ulike verdier av R. Beskriv grafen av U mot I.</p></div></li>
+  <li><span class="fase forklar">Forklar</span><div><p>Vis at U = ε − rI. Hva betyr konstantleddet og stigningstallet i grafen? Sammenlign med ε og r for batteriet.</p></div></li>
+  <li><span class="fase forklar">Forklar</span><div><p>Hvor går den «manglende» spenningen ε − U? Hva skjer med energien i batteriet når strømmen er stor?</p></div></li>
+  <li><span class="fase test">Regn</span><div><p>Hvor stor blir strømmen hvis polene kortsluttes (R = 0)? Regn ut kortslutningsstrømmen for alle tre batteriene. Hvorfor er det farlig å kortslutte et bilbatteri?</p></div></li>
+  <li><span class="fase test">Test</span><div><p>Finn den verdien av R som gir størst effekt i den ytre motstanden. Sammenlign med den indre resistansen.</p></div></li>
+  <li><span class="fase test">Mål</span><div><p>Velg det ukjente batteriet. Finn ems og indre resistans fra målingene. Kryss av for å se fasiten. Hvor nøyaktig ble resultatet?</p></div></li>
+  <li><span class="fase utfordring">Utfordring</span><div><p>Vis at effekten P = I²R er størst når R = r, og at den største effekten er ε² / (4r).</p></div></li>
+  </ol>
+
+  <details class="fasit">
+    <summary>Løsningsforslag og tips til læreren</summary>
+    <ol>
+      <li>Strømmen øker, og polspenningen synker.</li>
+      <li>Punktene ligger på en rett linje som synker. For det flate batteriet går linja fra omtrent 4,5 V ved I = 0 ned mot 0 V ved I = 3,75 A.</li>
+      <li>Ems er energien per ladning som batteriet gir. Spenningsfallet over den indre resistansen er rI, så polspenningen er U = ε − rI. Konstantleddet er ε = 4,5 V, og stigningstallet er −r = −1,2 Ω.</li>
+      <li>Spenningen ε − U = rI ligger over den indre resistansen. Der blir elektrisk energi til varme inne i batteriet. Effekten som går tapt, er rI². Derfor blir batterier varme ved store strømmer.</li>
+      <li>I = ε/r. Flatt batteri: 4,5 / 1,2 = 3,75 A. AA-batteri: 1,5 / 0,25 = 6,0 A. Brukt 9 V-batteri: 8,6 / 3,5 = 2,5 A. Et bilbatteri har svært liten indre resistans, så kortslutningsstrømmen blir flere hundre ampere. Ledninger kan bli glødende, og det kan oppstå brann eller gnister som antenner gass fra batteriet.</li>
+      <li>Effekten er størst når R = r. For det flate batteriet er det ved R = 1,2 Ω, der P = 4,2 W. Da er polspenningen halvparten av ems.</li>
+      <li>Linja gir ε og r direkte. Med instrumentfeil på ±0,5 % blir ε vanligvis riktig på noen hundredels volt, og r på noen prosent, hvis målingene spres over et stort område av strømmer.</li>
+      <li>P = I²R = ε²R / (R + r)². Den deriverte er dP/dR = ε²(r − R) / (R + r)³, som er null når R = r. Da er P = ε²r / (2r)² = ε² / (4r). Uten derivasjon: Lag en tabell eller graf av P(R) og se hvor toppen er.</li>
+    </ol>
+    <p><strong>Bruk i timen:</strong> 30 minutter, gjerne før eller etter det samme forsøket med ekte batterier, en reostat og multimetre. Kopier målingene til et regneark eller Python for å gjøre regresjonen selv. Det ukjente batteriet får tilfeldig ems mellom 1,5 V og 12 V og indre resistans mellom 0,3 Ω og 5 Ω.</p>
+  </details>
+</section>

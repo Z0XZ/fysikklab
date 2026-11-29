@@ -1,0 +1,59 @@
+tittel: Temperatur og varme i partikkelmodellen – fysikklab.no
+beskrivelse: Simulering med oppgaver i Fysikk 1: To gasser med ulik temperatur skilt av en vegg. Se at temperatur er bevegelsesenergi, at varme går fra varmt til kaldt, og hvorfor det aldri skjer motsatt vei av seg selv.
+fagside: simuleringer.html
+fag: Simuleringer
+tema: <a href="../simuleringer.html?tema=termofysikk">Fysikk 1 · Termofysikk</a>
+script: partikler.js
+meny: simuleringer.html
+---
+<h1>Temperatur og varme i partikkelmodellen</h1>
+<p class="ingress">Molekylene i en gass farer rundt og støter i hverandre. Jo høyere temperatur, desto raskere beveger de seg i gjennomsnitt. Her er to gasser med ulik temperatur skilt av en vegg. Molekylene kan ikke komme gjennom veggen, men de kan dytte på atomene i den. Se hvordan energien vandrer fra den varme til den kalde siden.</p>
+
+<figure class="sim sim-bred">
+  <canvas id="pm-boks" class="statisk forhold-lav" role="img" aria-label="En boks med molekyler som beveger seg, farget fra blått (langsomme) til rødt (raske). En vegg av atomer deler boksen i to. Ett molekyl er merket med en ring."></canvas>
+  <dl class="sim-tall">
+    <div><dt>temperatur til venstre</dt><dd id="pm-tv-n"></dd></div>
+    <div><dt>temperatur til høyre</dt><dd id="pm-th-n"></dd></div>
+    <div><dt>gjennomsnitt for alle</dt><dd id="pm-snitt"></dd></div>
+    <div><dt>antall molekyler</dt><dd id="pm-ant" class="bryt"></dd></div>
+  </dl>
+  <canvas id="pm-graf" class="statisk forhold-ror" role="img" aria-label="Graf over temperaturen på venstre og høyre side mot tiden."></canvas>
+  <div class="sim-styring mange">
+    <label for="pm-vegg">Veggen<select id="pm-vegg"><option value="leder">leder varme (atomene svinger)</option><option value="isolator">isolerer (atomene står stille)</option><option value="ingen">ingen vegg, gassene blandes</option></select></label>
+    <label for="pm-tv">Starttemperatur til venstre <output id="pm-tv-ut" for="pm-tv"></output><input id="pm-tv" type="range" min="100" max="1000" step="50" value="800"></label>
+    <label for="pm-th">Starttemperatur til høyre <output id="pm-th-ut" for="pm-th"></output><input id="pm-th" type="range" min="100" max="1000" step="50" value="200"></label>
+    <label for="pm-n">Molekyler på hver side<select id="pm-n"><option value="30">30</option><option value="60" selected>60</option><option value="100">100</option></select></label>
+    <label for="pm-tempo">Tempo<select id="pm-tempo"><option value="1">vanlig</option><option value="4">4 ganger raskere</option></select></label>
+    <div class="sim-knapper"><button id="pm-start" class="knapp" type="button">Start</button><button id="pm-null" class="knapp lys" type="button">Nullstill</button><button id="pm-snu" class="knapp lys" type="button">Snu alle fartene</button></div>
+  </div>
+  <figcaption class="sim-hint">Molekylene er harde skiver i to dimensjoner som støter elastisk. Fargen viser farten, fra blått (langsom) til rødt (rask). Temperaturen på hver side er regnet ut fra den gjennomsnittlige bevegelsesenergien til molekylene på den siden. Temperaturskalaen er valgt slik at tallene ligner vanlige temperaturer. Ekte molekyler er mye mindre, raskere og flere.</figcaption>
+</figure>
+
+<section class="oppgaver" aria-labelledby="oppgaver-tittel">
+  <h2 id="oppgaver-tittel">Oppgaver</h2>
+  <ol class="oppgaveliste">
+  <li><span class="fase tipp">Gjett</span><div><p>Venstre side er 800 K og høyre side 200 K. Hva tror du skjer med temperaturene når veggen leder varme?</p></div></li>
+  <li><span class="fase test">Test</span><div><p>Start simuleringen. Hva skjer med temperaturene og med fargene på molekylene? Hvilken temperatur ender begge sidene på?</p></div></li>
+  <li><span class="fase forklar">Forklar</span><div><p>Molekylene kommer aldri gjennom veggen. Hvordan kan energien likevel gå fra venstre til høyre side? Følg med på atomene i veggen.</p></div></li>
+  <li><span class="fase test">Test</span><div><p>Se på det merkede molekylet. Har det samme fart hele tiden? Har alle molekylene på én side samme fart? Hva betyr det at temperaturen er et gjennomsnitt?</p></div></li>
+  <li><span class="fase test">Test</span><div><p>Velg en isolerende vegg. Hva skjer nå? Hvorfor? Gi et eksempel på hvor vi bruker isolasjon i hverdagen.</p></div></li>
+  <li><span class="fase forklar">Forklar</span><div><p>Begynn med en varmeledende vegg og like starttemperaturer. Skjer det at den ene siden blir varm og den andre kald av seg selv? Hvorfor er det så usannsynlig?</p></div></li>
+  <li><span class="fase forklar">Vurder</span><div><p>Kjør en stund med varmeledende vegg, og trykk på «Snu alle fartene». I teorien skal alt da gå baklengs. Hva skjer i simuleringen? Hva sier termofysikkens andre hovedsetning om varme som går fra kaldt til varmt?</p></div></li>
+  <li><span class="fase utfordring">Utfordring</span><div><p>Velg ingen vegg. Gassene blandes, og temperaturen blir lik. Hva er forskjellen på denne utjevningen og utjevningen gjennom veggen? Er gjennomsnittstemperaturen den samme som med vegg?</p></div></li>
+  </ol>
+
+  <details class="fasit">
+    <summary>Løsningsforslag og tips til læreren</summary>
+    <ol>
+      <li>Varme går fra den varme til den kalde siden til temperaturene er like.</li>
+      <li>Molekylene til venstre blir gradvis langsommere og mer blå, og de til høyre raskere og mer røde. Begge sidene ender rundt 500 K, gjennomsnittet av 800 K og 200 K, fordi sidene har like mange molekyler. Temperaturene svinger litt rundt likevekten, fordi det er få molekyler.</li>
+      <li>Raske molekyler på venstre side dytter atomene i veggen så de svinger kraftig. Atomene dytter igjen på molekylene på høyre side og gjør dem raskere. Energien går gjennom veggen som varme, uten at noe stoff flytter seg. Slik leder faste stoffer varme.</li>
+      <li>Nei. Det merkede molekylet får ny fart i hvert støt. Molekylene på samme side har svært ulike farter. Temperaturen er knyttet til den gjennomsnittlige bevegelsesenergien, ikke til farten til ett molekyl.</li>
+      <li>Temperaturene holder seg på hver sin verdi (bortsett fra små tilfeldige svingninger). Atomene står stille, så molekylene spretter tilbake med samme fart, og ingen energi går gjennom. Isolasjon i vegger, termoser og dunjakker hindrer varme i å gå gjennom.</li>
+      <li>Nei, temperaturene svinger bare litt rundt den felles temperaturen. Det finnes enormt mange flere måter å fordele energien jevnt på enn måter der den samles på én side. Med 10²³ molekyler er en merkbar skjevfordeling så usannsynlig at den i praksis aldri skjer.</li>
+      <li>Rett etter at fartene er snudd, kan forskjellen begynne å øke igjen litt, fordi bevegelsen går baklengs. Men små avrundingsfeil i beregningene vokser raskt i alle støtene, og etter kort tid går utviklingen mot likevekt igjen. Andre hovedsetning sier at varme ikke går fra et kaldt til et varmt legeme av seg selv. Entropien til et isolert system øker til den er størst mulig, i likevekt.</li>
+      <li>Uten vegg går energien over både ved at molekylene støter direkte, og ved at molekylene selv flytter seg og blandes. Sluttemperaturen er den samme, omtrent 500 K, fordi den totale bevegelsesenergien er bevart. Blandingen er også irreversibel: Molekylene går ikke tilbake til hver sin side av seg selv.</li>
+    </ol>
+    <p><strong>Bruk i timen:</strong> 20–30 minutter. Passer som innledning til temperatur, varme og termofysikkens andre hovedsetning, før <a href="oppvarmingskurve.html">Oppvarmingskurve og blandingsforsøk</a>. Veggatomene tar også opp litt energi, så sluttemperaturen kan avvike litt fra gjennomsnittet.</p>
+  </details>
+</section>

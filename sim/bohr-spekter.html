@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="nb">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bohrs atommodell og spektrallinjer – fysikklab.no</title>
+  <meta name="description" content="Simulering med oppgaver i Fysikk 1: Energinivåene i hydrogen, fotoner som sendes ut eller absorberes når elektronet hopper, og hvordan linjene i spekteret oppstår.">
+  <script src="../js/tema.js"></script>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+  <a class="hopp" href="#innhold">Hopp til innholdet</a>
+  <header class="topp">
+    <div class="ramme">
+      <a class="logo" href="../index.html">fysikklab<span>.no</span></a>
+      <nav aria-label="Hovedmeny"><ul class="meny">
+        <li><a href="../simuleringer.html" aria-current="page">Simuleringer</a></li>
+        <li><a href="../undervisningsopplegg.html">Undervisningsopplegg</a></li>
+        <li><a href="../programmering.html">Programmering</a></li>
+        <li><a href="../om-meg.html">Om meg</a></li>
+      </ul></nav>
+      <button id="tema-knapp" class="tema-knapp" type="button" aria-label="Bytt mellom lys og mørk modus">
+        <svg class="ikon-sol" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9L7 7M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg>
+        <svg class="ikon-mane" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg>
+      </button>
+    </div>
+  </header>
+  <main id="innhold">
+    <section class="side sim-side">
+      <div class="ramme">
+        <p class="brodsmuler"><a href="../simuleringer.html">Simuleringer</a> / <a href="../simuleringer.html?tema=atommodeller">Fysikk 1 · Atommodeller</a></p>
+        <h1>Bohrs atommodell og spektrallinjer</h1>
+        <p class="ingress">Lyset fra en hydrogenlampe inneholder bare noen få bestemte farger. Niels Bohr forklarte det i 1913: Elektronet kan bare ha bestemte energier, og når det hopper fra et høyere til et lavere nivå, sendes det ut et foton med energien som tilsvarer forskjellen. Her kan du eksitere atomet, se fotonene og bygge opp spekteret linje for linje.</p>
+
+        <figure class="sim sim-bred">
+          <canvas id="bo-niva" class="statisk forhold-graf" role="img" aria-label="Energinivådiagram for hydrogen med nivåene n = 1 til 6. Et elektron hopper mellom nivåene, og fotoner vises som bølgetog i fargen til lyset."></canvas>
+          <canvas id="bo-spekter" class="statisk forhold-spekter" role="img" aria-label="Spekteret fra 80 nm til 2000 nm. Linjene som er sendt ut eller absorbert, vises som streker."></canvas>
+          <dl class="sim-tall">
+            <div><dt>elektronet er i nivå</dt><dd id="bo-n"></dd></div>
+            <div><dt>energien til nivået</dt><dd id="bo-e"></dd></div>
+            <div><dt>siste foton, energi</dt><dd id="bo-df">–</dd></div>
+            <div><dt>bølgelengde λ</dt><dd id="bo-l">–</dd></div>
+            <div><dt>frekvens f</dt><dd id="bo-f">–</dd></div>
+            <div><dt>område</dt><dd id="bo-om" class="bryt">–</dd></div>
+          </dl>
+          <div class="sim-styring mange">
+            <label for="bo-modus" class="hel-rad">Hva vil du se?<select id="bo-modus"><option value="emisjon">utsending av lys (emisjon)</option><option value="absorpsjon">absorpsjon av lys</option></select></label>
+            <div class="bo-emisjon hel-rad"><span class="sim-etikett">Eksiter atomet til</span><div id="bo-eks" class="knapperad"></div></div>
+            <label class="avkrysning bo-emisjon" for="bo-auto"><input id="bo-auto" type="checkbox"> Gassutladningsrør (eksiterer atomer hele tiden)</label>
+            <label class="bo-absorpsjon" for="bo-start" hidden>Atomene er i<select id="bo-start"><option value="1">n = 1 (kald gass)</option><option value="2">n = 2 (svært varm gass, som i en stjerne)</option></select></label>
+            <label class="bo-absorpsjon" for="bo-foton" hidden>Fotonenergi <output id="bo-foton-ut" for="bo-foton"></output><input id="bo-foton" type="range" min="0.5" max="15" step="0.01" value="1.89"></label>
+            <div class="sim-knapper bo-absorpsjon" hidden><button id="bo-send" class="knapp" type="button">Send ett foton</button><button id="bo-hvitt" class="knapp lys" type="button">Send hvitt lys</button><button id="bo-grunn" class="knapp lys" type="button">Tilbake til startnivået</button></div>
+            <div class="sim-knapper"><button id="bo-tom" class="knapp lys" type="button">Tøm spekteret</button></div>
+          </div>
+          <figcaption class="sim-hint">Energinivåene er E<sub>n</sub> = −13,6 eV / n². Fotonet har energien E<sub>foton</sub> = E<sub>m</sub> − E<sub>n</sub> = hf, og bølgelengden λ = hc / E<sub>foton</sub>, der hc = 1240 eV · nm. Et elektron i et høyere nivå faller tilbake til et tilfeldig lavere nivå etter kort tid. I simuleringen tar det under et sekund, i virkeligheten omtrent 10⁻⁸ s. I absorpsjonsmodus treffer hvert foton et nytt atom i gassen. Spekteret har logaritmisk akse, og nivåene over n = 6 er ikke tatt med.</figcaption>
+        </figure>
+
+        <section class="oppgaver" aria-labelledby="oppgaver-tittel">
+          <h2 id="oppgaver-tittel">Oppgaver</h2>
+          <ol class="oppgaveliste">
+          <li><span class="fase tipp">Gjett</span><div><p>Elektronet hopper fra n = 3 til n = 2. Blir fotonet rødt eller blått? Hva tror du om fotonet fra n = 2 til n = 1?</p></div></li>
+          <li><span class="fase test">Test</span><div><p>Eksiter atomet til n = 3 noen ganger. Hvilke hopp kan elektronet gjøre på vei ned? Les av energien og bølgelengden til fotonene.</p></div></li>
+          <li><span class="fase forklar">Regn</span><div><p>Regn ut energien og bølgelengden til fotonet når elektronet hopper fra n = 3 til n = 2. Sjekk svaret i simuleringen.</p></div></li>
+          <li><span class="fase test">Test</span><div><p>Kryss av for gassutladningsrøret og la det gå en stund. Hvor mange linjer er det i det synlige området? Hvilket nivå ender elektronet i for de synlige linjene?</p></div></li>
+          <li><span class="fase forklar">Forklar</span><div><p>Hvorfor gir alle hopp ned til n = 1 ultrafiolett lys, og hopp ned til n = 3 infrarødt lys? Bruk energinivådiagrammet.</p></div></li>
+          <li><span class="fase test">Test</span><div><p>Velg absorpsjon og atomer i n = 1. Send fotoner med energiene 1,89 eV, 10,2 eV og 11,0 eV. Hvilke fotoner absorberes? Hvorfor?</p></div></li>
+          <li><span class="fase test">Test</span><div><p>Send hvitt lys gjennom kald gass (n = 1) og gjennom svært varm gass (n = 2). Hvor havner absorpsjonslinjene? Hvorfor ser vi mørke linjer i det synlige spekteret fra stjerner, men ikke fra kald hydrogengass?</p></div></li>
+          <li><span class="fase forklar">Forklar</span><div><p>Send et foton med 15 eV mot et atom i n = 1. Hva skjer? Hvor mye energi trengs for å ionisere hydrogen fra grunntilstanden, og hvor mye bevegelsesenergi får elektronet?</p></div></li>
+          <li><span class="fase forklar">Vurder</span><div><p>Hvilke observasjoner støtter Bohrs modell? Hva klarer den ikke å forklare? Tenk for eksempel på atomer med flere elektroner, og på at elektronet ifølge modellen går i bane rundt kjernen.</p></div></li>
+          <li><span class="fase utfordring">Utfordring</span><div><p>Linjene i Balmer-serien kommer tettere og tettere mot kortere bølgelengde. Hvilken bølgelengde nærmer de seg? Vis at svaret er λ = hc / 3,4 eV.</p></div></li>
+          </ol>
+
+          <details class="fasit">
+            <summary>Løsningsforslag og tips til læreren</summary>
+            <ol>
+              <li>Fra n = 3 til n = 2 blir fotonet rødt (656 nm). Fra n = 2 til n = 1 er energiforskjellen mye større (10,2 eV), så bølgelengden blir mye kortere (122 nm), langt inn i det ultrafiolette. Dette lyset kan vi ikke se.</li>
+              <li>Elektronet kan hoppe 3 → 1 direkte (12,09 eV, 103 nm), eller 3 → 2 (1,89 eV, 656 nm) og så 2 → 1 (10,2 eV, 122 nm).</li>
+              <li>E = E<sub>3</sub> − E<sub>2</sub> = −13,6/9 eV + 13,6/4 eV = 1,89 eV. λ = hc/E = 1240 eV · nm / 1,89 eV = 656 nm, som er rødt lys. Frekvensen er f = c/λ = 4,57 · 10¹⁴ Hz.</li>
+              <li>Fire synlige linjer: 656 nm (rød), 486 nm (blågrønn), 434 nm (blå) og 410 nm (fiolett). Alle ender i n = 2. Det er Balmer-serien.</li>
+              <li>Avstanden ned til n = 1 er minst 10,2 eV. Det er mer enn energien til synlige fotoner (omtrent 1,7–3,3 eV), så alle linjene havner i ultrafiolett (Lyman-serien). Hopp ned til n = 3 er på høyst 1,51 eV, som gir bølgelengder lengre enn 820 nm, altså infrarødt (Paschen-serien).</li>
+              <li>Bare fotonet på 10,2 eV absorberes, fordi det passer akkurat med hoppet fra n = 1 til n = 2. 1,89 eV passer med hoppet fra n = 2 til n = 3, men atomene er i n = 1. 11,0 eV passer ikke med noe hopp og går rett gjennom.</li>
+              <li>Kald gass gir absorpsjonslinjer bare i ultrafiolett (Lyman-serien), fordi atomene er i grunntilstanden. I svært varm gass er noen atomer i n = 2. Da blir de synlige Balmer-linjene absorbert, og vi ser mørke linjer i det synlige spekteret. Det skjer i atmosfæren til varme stjerner. Mønsteret av linjer forteller hvilke grunnstoffer stjernen inneholder.</li>
+              <li>Atomet blir ionisert, og elektronet blir fritt. Det trengs 13,6 eV (hc / 13,6 eV = 91 nm). Resten av energien, 15 − 13,6 = 1,4 eV, blir bevegelsesenergi for elektronet. Fotoner med nok energi absorberes alltid, ikke bare ved bestemte energier.</li>
+              <li>Modellen forklarer linjespekteret til hydrogen, ioniseringsenergien og at linjeseriene passer med formelen. Franck–Hertz-forsøket viste også at atomer har bestemte energinivåer. Modellen klarer ikke å forutsi spekteret til atomer med flere elektroner, og den forklarer ikke hvorfor elektronet ikke stråler ut energi mens det går i bane. Ifølge kvantefysikken har elektronet ingen bestemt bane.</li>
+              <li>Når m blir svært stor, går E<sub>m</sub> mot 0. Da går fotonenergien mot 0 − E<sub>2</sub> = 3,4 eV, og λ = 1240 eV · nm / 3,4 eV ≈ 365 nm. Det er i det nære ultrafiolette.</li>
+            </ol>
+            <p><strong>Bruk i timen:</strong> 30–45 minutter. Passer godt sammen med spektroskop og gassutladningsrør for hydrogen, eller med forsøket <a href="../opplegg/planck-lysdioder.html">Plancks konstant med lysdioder</a>. Energiene er regnet med E<sub>n</sub> = −13,6 eV / n², som gir 656 nm for den røde linjen. Målt bølgelengde i luft er 656,3 nm.</p>
+          </details>
+        </section>
+      </div>
+    </section>
+  </main>
+  <footer class="bunn">
+    <div class="ramme">
+      <span>© 2026 fysikklab.no</span>
+      <span>Ingen innlogging, informasjonskapsler eller sporing.</span>
+    </div>
+  </footer>
+  <script src="../js/felles.js"></script>
+  <script src="../js/bohr.js"></script>
+</body>
+</html>

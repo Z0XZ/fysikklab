@@ -1,0 +1,78 @@
+tittel: Oppvarmingskurve og blandingsforsøk – fysikklab.no
+beskrivelse: Simulering med oppgaver i Fysikk 1: Varm opp is til vann og damp og se temperaturen stå stille ved faseovergangene. Bland vann og is og finn sluttemperaturen med energibevaring.
+fagside: simuleringer.html
+fag: Simuleringer
+tema: <a href="../simuleringer.html?tema=termofysikk">Fysikk 1 · Termofysikk</a>
+script: oppvarming.js
+meny: simuleringer.html
+---
+<h1>Oppvarmingskurve og blandingsforsøk</h1>
+<p class="ingress">Når du varmer is på en kokeplate, stiger ikke temperaturen jevnt. Mens isen smelter og mens vannet koker, står temperaturen stille, selv om du hele tiden tilfører energi. Her kan du se hele oppvarmingskurven, og bruke energibevaring til å finne temperaturen når du blander varmt vann med is eller kaldt vann.</p>
+
+<figure class="sim sim-bred">
+  <h2>Del 1: Oppvarmingskurve</h2>
+  <canvas id="ov-figur" class="statisk forhold-lav" role="img" aria-label="En lukket beholder med is og vann på en kokeplate, og et termometer. Isbitene smelter, vannstanden stiger, og det kommer bobler når vannet koker."></canvas>
+  <dl class="sim-tall">
+    <div><dt>tid t</dt><dd id="ov-t"></dd></div>
+    <div><dt>temperatur T</dt><dd id="ov-temp"></dd></div>
+    <div><dt>tilført energi Q = Pt</dt><dd id="ov-q"></dd></div>
+    <div><dt>fase</dt><dd id="ov-fase"></dd></div>
+    <div><dt>innhold</dt><dd id="ov-andel" class="bryt"></dd></div>
+  </dl>
+  <canvas id="ov-graf" class="statisk forhold-lav" role="img" aria-label="Graf over temperaturen mot tiden. Kurven har to vannrette deler, ved 0 °C og ved 100 °C."></canvas>
+  <div class="sim-styring mange">
+    <label for="ov-m">Masse m <output id="ov-m-ut" for="ov-m"></output><input id="ov-m" type="range" min="0.1" max="1" step="0.05" value="0.5"></label>
+    <label for="ov-p">Effekt P <output id="ov-p-ut" for="ov-p"></output><input id="ov-p" type="range" min="200" max="2000" step="50" value="1000"></label>
+    <label for="ov-t0">Starttemperatur for isen <output id="ov-t0-ut" for="ov-t0"></output><input id="ov-t0" type="range" min="-30" max="0" step="1" value="-20"></label>
+    <label for="ov-tempo">Tempo<select id="ov-tempo"><option value="10">10 ganger raskere</option><option value="50" selected>50 ganger raskere</option><option value="200">200 ganger raskere</option></select></label>
+    <div class="sim-knapper"><button id="ov-start" class="knapp" type="button">Start</button><button id="ov-null" class="knapp lys" type="button">Nullstill</button></div>
+  </div>
+  <figcaption class="sim-hint">All energien fra kokeplata går til innholdet i beholderen, og ingenting går tapt til omgivelsene. Beholderen er lukket, så dampen blir værende og varmes videre. Konstanter: c<sub>is</sub> = 2,1 kJ/(kg K), c<sub>vann</sub> = 4,18 kJ/(kg K), c<sub>damp</sub> = 2,0 kJ/(kg K), smeltevarme L<sub>s</sub> = 334 kJ/kg og fordampningsvarme L<sub>f</sub> = 2260 kJ/kg.</figcaption>
+</figure>
+
+<figure class="sim sim-bred">
+  <h2>Del 2: Blandingsforsøk</h2>
+  <dl class="sim-tall tre">
+    <div><dt>sluttemperatur</dt><dd id="bl-t"></dd></div>
+    <div><dt>blandingen</dt><dd id="bl-fase" class="bryt"></dd></div>
+    <div><dt>energi avgitt av det varme vannet</dt><dd id="bl-q"></dd></div>
+  </dl>
+  <div class="sim-styring mange">
+    <label for="bl-m1">Varmt vann, masse m₁ <output id="bl-m1-ut" for="bl-m1"></output><input id="bl-m1" type="range" min="0.05" max="1" step="0.05" value="0.3"></label>
+    <label for="bl-t1">Temperatur T₁ <output id="bl-t1-ut" for="bl-t1"></output><input id="bl-t1" type="range" min="0" max="100" step="1" value="80"></label>
+    <label for="bl-stoff">Det du blander inn<select id="bl-stoff"><option value="is">is</option><option value="vann">kaldt vann</option></select></label>
+    <label for="bl-m2">Masse m₂ <output id="bl-m2-ut" for="bl-m2"></output><input id="bl-m2" type="range" min="0" max="1" step="0.05" value="0.1"></label>
+    <label for="bl-t2">Temperatur T₂ <output id="bl-t2-ut" for="bl-t2"></output><input id="bl-t2" type="range" min="-30" max="0" step="1" value="-10"></label>
+  </div>
+  <figcaption class="sim-hint">Ingen energi går til eller fra omgivelsene eller beholderen. Energien det varme vannet gir fra seg, er lik energien det kalde stoffet tar opp.</figcaption>
+</figure>
+
+<section class="oppgaver" aria-labelledby="oppgaver-tittel">
+  <h2 id="oppgaver-tittel">Oppgaver</h2>
+  <p class="del-inngang">Start med 0,50 kg is ved −20 °C og effekten 1000 W.</p>
+  <ol class="oppgaveliste">
+  <li><span class="fase tipp">Gjett</span><div><p>Skisser hvordan du tror temperaturen endrer seg med tiden, fra is ved −20 °C til damp.</p></div></li>
+  <li><span class="fase test">Test</span><div><p>Start simuleringen. Hvor lenge varer hver av de fem delene av kurven? Hvorfor står temperaturen stille ved 0 °C og 100 °C, selv om kokeplata hele tiden tilfører energi?</p></div></li>
+  <li><span class="fase forklar">Regn</span><div><p>Regn ut hvor lang tid det tar å smelte isen og å koke bort vannet. Sjekk svarene i simuleringen.</p></div></li>
+  <li><span class="fase forklar">Forklar</span><div><p>Hvorfor er den vannrette delen ved 100 °C mye lengre enn den ved 0 °C? Hva skjer med molekylene i de to faseovergangene?</p></div></li>
+  <li><span class="fase forklar">Forklar</span><div><p>Hvorfor er kurven brattere for is enn for vann? Hva forteller stigningstallet om den spesifikke varmekapasiteten?</p></div></li>
+  <li><span class="fase test">Regn</span><div><p>Del 2: Du blander 0,30 kg vann ved 70 °C med 0,20 kg vann ved 20 °C. Regn ut sluttemperaturen, og sjekk svaret.</p></div></li>
+  <li><span class="fase test">Regn</span><div><p>Bland 0,30 kg vann ved 80 °C med 0,10 kg is ved −10 °C. Regn ut sluttemperaturen. Hvor mye av energien går med til å smelte isen?</p></div></li>
+  <li><span class="fase utfordring">Utfordring</span><div><p>Du heller 0,20 kg vann ved 20 °C over 0,20 kg is ved 0 °C. Smelter all isen? Hvor mye is er igjen?</p></div></li>
+  </ol>
+
+  <details class="fasit">
+    <summary>Løsningsforslag og tips til læreren</summary>
+    <ol>
+      <li>Kurven har fem deler: is varmes opp, isen smelter ved 0 °C, vannet varmes opp, vannet koker ved 100 °C, og dampen varmes opp.</li>
+      <li>Med 0,50 kg og 1000 W: is fra −20 °C til 0 °C tar 21 s, smeltingen 167 s, vann fra 0 °C til 100 °C 209 s, og kokingen 1130 s. Under faseovergangene går energien til å bryte bindinger mellom molekylene, ikke til å øke bevegelsesenergien deres. Temperaturen er et mål på den gjennomsnittlige bevegelsesenergien, så den endrer seg ikke.</li>
+      <li>Smelting: t = mL<sub>s</sub>/P = 0,50 · 334 000 / 1000 s = 167 s. Koking: t = mL<sub>f</sub>/P = 0,50 · 2 260 000 / 1000 s = 1130 s, nesten 19 minutter.</li>
+      <li>L<sub>f</sub> er nesten sju ganger så stor som L<sub>s</sub>. Når is smelter, løsner molekylene fra krystallgitteret, men de er fortsatt nær hverandre. Når vann fordamper, må molekylene rives helt løs fra hverandre og flytte seg langt fra hverandre. Det krever mye mer energi.</li>
+      <li>Stigningstallet er ΔT/Δt = P/(mc). Isen har omtrent halvparten så stor spesifikk varmekapasitet som vann (2,1 mot 4,18 kJ/(kg K)), så temperaturen stiger dobbelt så fort.</li>
+      <li>Med samme stoff er avgitt energi lik mottatt energi: 0,30 · c · (70 − T) = 0,20 · c · (T − 20). Det gir T = (0,30 · 70 + 0,20 · 20)/0,50 = 50 °C.</li>
+      <li>Isen må først varmes til 0 °C (0,10 · 2100 · 10 = 2,1 kJ), så smelte (0,10 · 334 000 = 33,4 kJ), og så varmes som vann. Energibalansen 0,30 · 4180 · (80 − T) = 2100 + 33 400 + 0,10 · 4180 · T gir T ≈ 38,8 °C. Det varme vannet gir fra seg omtrent 51 kJ, og 33,4 kJ av det, omtrent to tredeler, går med til smeltingen.</li>
+      <li>For å kjøle vannet til 0 °C kan det gi fra seg 0,20 · 4180 · 20 = 16,7 kJ. Det smelter 16 700 / 334 000 = 0,050 kg is. Det er igjen 0,15 kg is, og blandingen er 0 °C.</li>
+    </ol>
+    <p><strong>Bruk i timen:</strong> 30–45 minutter. Del 1 passer sammen med et forsøk der elevene måler temperaturen i is som smelter på en kokeplate eller med et dyppkoker. I et ekte forsøk går energi tapt til omgivelsene, og kurven blir ikke helt flat i smeltefasen hvis isen ikke røres om. Del 2 passer med blandingsforsøk i en isolert kopp.</p>
+  </details>
+</section>

@@ -466,6 +466,20 @@ h1, h2 { overflow-wrap: break-word; hyphens: auto; }
 @media (max-width: 760px) {
   .sim canvas.forhold-avboyning { aspect-ratio: 16 / 11; }
 }
+/* Ladning ved gnidning og influens (js/gnidning.js): staven og duken dras, så lerretet tar alle berøringer */
+.sim canvas.forhold-gni { aspect-ratio: 5 / 3; touch-action: none; }
+.sim canvas.forhold-gni.drar { cursor: grabbing; }
+/* Etikett over en rad med knapper i styringen (for eksempel i bohr.js) */
+.sim-styring .sim-etikett { display: block; font-size: .875rem; margin-bottom: .35rem; }
+.sim-styring .hel-rad { grid-column: 1 / -1; }
+.sim-styring .hel-rad select { max-width: 34rem; }
+.sim-styring .knapperad { display: flex; flex-wrap: wrap; gap: .4rem; }
+.sim-styring .knapperad .knapp[aria-pressed="true"] { background: var(--blekk); color: var(--papir); border-color: var(--blekk); }
+.sl-farge { display: inline-block; min-width: 4.5rem; min-height: 1.2rem; border-radius: 4px; border: 1px solid var(--rute-sterk); font-size: .8rem; color: var(--dempet); white-space: normal; }
+.sim canvas.forhold-spekter { aspect-ratio: 16 / 3.2; }
+@media (max-width: 760px) {
+  .sim canvas.forhold-spekter { aspect-ratio: 16 / 6; }
+}
 .sim canvas.forhold-mbane { aspect-ratio: 16 / 8.5; }
 @media (max-width: 760px) {
   .sim canvas.forhold-mbane { aspect-ratio: 16 / 10; }

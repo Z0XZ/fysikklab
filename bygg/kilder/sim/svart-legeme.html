@@ -1,0 +1,58 @@
+tittel: Stråling fra et svart legeme – fysikklab.no
+beskrivelse: Simulering med oppgaver i Fysikk 1: Hvordan spekteret, fargen og den utstrålte effekten avhenger av temperaturen og overflaten. Wiens forskyvningslov og Stefan–Boltzmanns lov for mennesker, jorda, glødelamper og stjerner.
+fagside: simuleringer.html
+fag: Simuleringer
+tema: <a href="../simuleringer.html?tema=straling-og-klima">Fysikk 1 · Stråling og klima</a>
+script: svartlegeme.js
+meny: simuleringer.html
+---
+<h1>Stråling fra et svart legeme</h1>
+<p class="ingress">Alt som har en temperatur, sender ut elektromagnetisk stråling. Kroppen din stråler mest i infrarødt, en glødende kokeplate gløder rødt, og sola er så varm at toppen av spekteret havner midt i det synlige lyset. Her kan du endre temperaturen og overflaten, og se hvordan spekteret, fargen og den utstrålte effekten endrer seg.</p>
+
+<figure class="sim sim-bred">
+  <canvas id="sl-graf" class="statisk forhold-graf" role="img" aria-label="Graf over utstrålt effekt per bølgelengde for et legeme med valgt temperatur. Det synlige området er farget, og toppen av kurven er merket."></canvas>
+  <dl class="sim-tall">
+    <div><dt>temperatur</dt><dd id="sl-c"></dd></div>
+    <div><dt>toppen av spekteret λ<sub>maks</sub></dt><dd id="sl-lmax"></dd></div>
+    <div><dt>utstrålt effekt per m², M = εσT⁴</dt><dd id="sl-m"></dd></div>
+    <div><dt>andel synlig lys (380–750 nm)</dt><dd id="sl-andel"></dd></div>
+    <div><dt>fargen vi ser</dt><dd><span id="sl-farge" class="sl-farge"></span></dd></div>
+  </dl>
+  <div class="sim-styring mange">
+    <label for="sl-forh">Velg et objekt<select id="sl-forh"><option value="">egen temperatur</option><option value="jorda">jordoverflaten, 288 K</option><option value="menneske">menneskehud, omtrent 310 K</option><option value="kokeplate">glødende kokeplate, omtrent 1000 K</option><option value="lampe">glødetråd i lyspære, omtrent 2700 K</option><option value="betelgeuse">Betelgeuse, omtrent 3600 K</option><option value="sola">overflaten til sola, 5772 K</option><option value="sirius">Sirius, omtrent 9940 K</option><option value="rigel">Rigel, omtrent 12 100 K</option></select></label>
+    <label for="sl-t">Temperatur T <output id="sl-t-ut" for="sl-t"></output><input id="sl-t" type="range" min="0" max="1" step="0.001" value="0.6"></label>
+    <label for="sl-eps">Emissivitet ε <output id="sl-eps-ut" for="sl-eps"></output><input id="sl-eps" type="range" min="0.05" max="1" step="0.05" value="1"></label>
+    <label for="sl-sml">Sammenlign med<select id="sl-sml"><option value="">ingen</option><option value="jorda">jordoverflaten</option><option value="menneske">menneskehud</option><option value="lampe">glødetråd</option><option value="sola">sola</option><option value="sirius">Sirius</option></select></label>
+    <label class="avkrysning" for="sl-log"><input id="sl-log" type="checkbox"> Logaritmisk bølgelengdeakse (0,1–100 µm)</label>
+  </div>
+  <figcaption class="sim-hint">Kurven er Plancks strålingslov for et svart legeme, ganget med emissiviteten ε. Arealet under kurven er den totale utstrålte effekten per m². Toppen ligger ved λ<sub>maks</sub> = b/T, med b = 2,898 · 10⁻³ m K. Andreaksen skaleres etter den høyeste kurven. Temperaturene til stjernene er omtrentlige overflatetemperaturer. Under omtrent 800 K er strålingen i det synlige området for svak til at vi ser gløden.</figcaption>
+</figure>
+
+<section class="oppgaver" aria-labelledby="oppgaver-tittel">
+  <h2 id="oppgaver-tittel">Oppgaver</h2>
+  <ol class="oppgaveliste">
+  <li><span class="fase tipp">Gjett</span><div><p>Du skrur opp temperaturen. Flytter toppen av spekteret seg mot kortere eller lengre bølgelengder? Hvordan endrer fargen seg?</p></div></li>
+  <li><span class="fase test">Test</span><div><p>Velg sola. Hvor ligger toppen av spekteret, og hvor stor andel av strålingen er synlig lys? Sjekk at λ<sub>maks</sub> = b/T.</p></div></li>
+  <li><span class="fase test">Test</span><div><p>Velg menneskehud og jordoverflaten. Hvor ligger toppen nå? Hvorfor kan et varmesøkende kamera se mennesker i mørket?</p></div></li>
+  <li><span class="fase forklar">Regn</span><div><p>Hvor mange ganger så mye effekt per m² sender et legeme ut hvis den absolutte temperaturen dobles? Hvor mange ganger så mye sender overflaten til sola ut per m² som jordoverflaten?</p></div></li>
+  <li><span class="fase test">Test</span><div><p>Velg glødetråden i en lyspære. Hvor stor andel av strålingen er synlig lys? Hvorfor er glødelamper blitt erstattet av lysdioder?</p></div></li>
+  <li><span class="fase forklar">Forklar</span><div><p>Sammenlign Betelgeuse, sola og Sirius. Hva forteller fargen på en stjerne om temperaturen? Hvorfor finnes det ingen grønne stjerner?</p></div></li>
+  <li><span class="fase forklar">Forklar</span><div><p>Sett emissiviteten til 0,1, som for blankt metall. Hva skjer med spekteret og den utstrålte effekten? Hvorfor er redningsfolie blank?</p></div></li>
+  <li><span class="fase utfordring">Utfordring</span><div><p>Sola har radius 6,96 · 10⁸ m. Bruk den utstrålte effekten per m² til å regne ut den totale effekten sola stråler ut.</p></div></li>
+  </ol>
+
+  <details class="fasit">
+    <summary>Løsningsforslag og tips til læreren</summary>
+    <ol>
+      <li>Toppen flytter seg mot kortere bølgelengder. Et legeme som varmes opp, gløder først mørkt rødt, så oransje og gult, og blir hvitt og til slutt blåhvitt ved svært høye temperaturer.</li>
+      <li>λ<sub>maks</sub> = 2,898 · 10⁻³ m K / 5772 K = 5,02 · 10⁻⁷ m = 502 nm, som er grønt lys. Omtrent 44 % av strålingen er synlig lys. Resten er mest infrarødt, og litt er ultrafiolett.</li>
+      <li>Hud: λ<sub>maks</sub> = 2,898 · 10⁻³ / 310 m ≈ 9,3 µm. Jordoverflaten: ≈ 10 µm. Begge stråler nesten bare infrarødt, og ingenting av det er synlig. Et varmekamera registrerer infrarød stråling, og varme kropper stråler mer enn omgivelsene.</li>
+      <li>M = σT⁴, så dobbel temperatur gir 2⁴ = 16 ganger så mye effekt. Sola og jorda: (5772 / 288)⁴ ≈ 1,6 · 10⁵. Sola sender ut 6,3 · 10⁷ W/m², jordoverflaten 390 W/m².</li>
+      <li>Bare omtrent 7 % er synlig lys. Resten er infrarødt, som merkes som varme. Lysdioder lager lys på en annen måte og gir mye mer synlig lys per watt.</li>
+      <li>Betelgeuse (omtrent 3600 K) er rødlig, sola (5772 K) er hvit med et snev av gult, og Sirius (omtrent 9940 K) er blåhvit. Jo høyere temperatur, desto blåere. Spekteret er bredt og dekker hele det synlige området. Når toppen ligger i det grønne, er det også mye rødt og blått lys, og blandingen ser hvit ut.</li>
+      <li>Kurven blir lavere, men toppen ligger på samme sted. Den utstrålte effekten blir 10 % av det et svart legeme sender ut. En overflate som stråler dårlig, absorberer også dårlig. Redningsfolie er blank, så den stråler ut lite infrarødt fra kroppen og reflekterer det meste tilbake.</li>
+      <li>P = 4πR² · σT⁴ = 4π · (6,96 · 10⁸ m)² · 6,29 · 10⁷ W/m² ≈ 3,8 · 10²⁶ W.</li>
+    </ol>
+    <p><strong>Bruk i timen:</strong> 30 minutter. Passer før simuleringen <a href="energibalanse.html">Jordas energibalanse</a>. Kombiner gjerne med et IR-termometer eller varmekamera og en lyspære med dimmer, der elevene ser fargen endre seg med temperaturen. Fargen er regnet ut fra spekteret og vist med normalisert lysstyrke, så selv svake kilder vises med full styrke.</p>
+  </details>
+</section>

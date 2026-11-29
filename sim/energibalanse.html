@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="nb">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Jordas energibalanse – fysikklab.no</title>
+  <meta name="description" content="Simulering med oppgaver i Fysikk 1: En modell av strålingsbalansen til jorda med ett atmosfærelag. Endre solinnstrålingen, albedoen og drivhuseffekten, og se temperaturen finne en ny likevekt.">
+  <script src="../js/tema.js"></script>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+  <a class="hopp" href="#innhold">Hopp til innholdet</a>
+  <header class="topp">
+    <div class="ramme">
+      <a class="logo" href="../index.html">fysikklab<span>.no</span></a>
+      <nav aria-label="Hovedmeny"><ul class="meny">
+        <li><a href="../simuleringer.html" aria-current="page">Simuleringer</a></li>
+        <li><a href="../undervisningsopplegg.html">Undervisningsopplegg</a></li>
+        <li><a href="../programmering.html">Programmering</a></li>
+        <li><a href="../om-meg.html">Om meg</a></li>
+      </ul></nav>
+      <button id="tema-knapp" class="tema-knapp" type="button" aria-label="Bytt mellom lys og mørk modus">
+        <svg class="ikon-sol" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9L7 7M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg>
+        <svg class="ikon-mane" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg>
+      </button>
+    </div>
+  </header>
+  <main id="innhold">
+    <section class="side sim-side">
+      <div class="ramme">
+        <p class="brodsmuler"><a href="../simuleringer.html">Simuleringer</a> / <a href="../simuleringer.html?tema=straling-og-klima">Fysikk 1 · Stråling og klima</a></p>
+        <h1>Jordas energibalanse</h1>
+        <p class="ingress">Jorda får energi fra sola og stråler energi ut i verdensrommet som infrarød stråling. Når det kommer like mye inn som ut, er temperaturen stabil. Her er en enkel modell med ett lag atmosfære. Endre albedoen eller drivhuseffekten, start tiden, og se hvordan temperaturen finner en ny likevekt.</p>
+
+        <figure class="sim sim-bred">
+          <canvas id="eb-figur" class="statisk forhold-graf" role="img" aria-label="Strålingsbalansen til jorda med piler for sollys inn og reflektert, infrarød stråling fra bakken og fra atmosfæren. Tykkelsen på pilene viser hvor stor strømmen er, i W/m²."></canvas>
+          <dl class="sim-tall">
+            <div><dt>temperatur ved bakken</dt><dd id="eb-t"></dd></div>
+            <div><dt>likevektstemperatur</dt><dd id="eb-teq"></dd></div>
+            <div><dt>inn minus ut ved bakken</dt><dd id="eb-ubal"></dd></div>
+            <div><dt>tid</dt><dd id="eb-tid"></dd></div>
+          </dl>
+          <canvas id="eb-graf" class="statisk forhold-ror" role="img" aria-label="Graf over temperaturen ved bakken mot tiden i år. En stiplet linje viser likevektstemperaturen."></canvas>
+          <div class="sim-styring mange">
+            <label for="eb-forh">Velg et utgangspunkt<select id="eb-forh"><option value="idag">jorda i dag</option><option value="uten">jorda uten drivhuseffekt</option><option value="mer">jorda med sterkere drivhuseffekt</option><option value="sno">jorda dekket av snø og is</option><option value="mars">Mars</option><option value="venus">Venus</option><option value="">egne verdier</option></select></label>
+            <label for="eb-s">Solinnstråling S <output id="eb-s-ut" for="eb-s"></output><input id="eb-s" type="range" min="500" max="2700" step="1" value="1361"></label>
+            <label for="eb-a">Albedo α <output id="eb-a-ut" for="eb-a"></output><input id="eb-a" type="range" min="0" max="0.9" step="0.01" value="0.3"></label>
+            <label for="eb-f">Andel IR absorbert i atmosfæren f <output id="eb-f-ut" for="eb-f"></output><input id="eb-f" type="range" min="0" max="1" step="0.01" value="0.78"></label>
+            <label for="eb-tempo">Tempo<select id="eb-tempo"><option value="1">1 år per sekund</option><option value="5" selected>5 år per sekund</option></select></label>
+            <div class="sim-knapper"><button id="eb-start" class="knapp" type="button">Start tiden</button><button id="eb-null" class="knapp lys" type="button">Start i likevekt</button></div>
+          </div>
+          <figcaption class="sim-hint">Alle tall er gjennomsnitt over hele kloden, i W/m². Sollyset fordeles over hele kuleflaten, så i gjennomsnitt kommer S/4 inn per m². Atmosfæren slipper gjennom sollyset, men absorberer andelen f av den infrarøde strålingen fra bakken og stråler like mye opp som ned. Likevektstemperaturen er T = ((1 − α)S / (4σ(1 − f/2)))<sup>1/4</sup>. Bakken og havets øverste 100 m varmes opp sammen, så temperaturen bruker noen år på å nå likevekt. Modellen har ingen tilbakekoblinger, skyer, vind eller havstrømmer. Verdiene for Mars og Venus er solinnstrålingen og albedoen fra NASA.</figcaption>
+        </figure>
+
+        <section class="oppgaver" aria-labelledby="oppgaver-tittel">
+          <h2 id="oppgaver-tittel">Oppgaver</h2>
+          <ol class="oppgaveliste">
+          <li><span class="fase tipp">Gjett</span><div><p>Uten drivhuseffekt, hvor kald tror du jorda ville vært i gjennomsnitt? Kaldere eller varmere enn 0 °C?</p></div></li>
+          <li><span class="fase test">Test</span><div><p>Velg «jorda uten drivhuseffekt». Hva blir likevektstemperaturen? Vis med Stefan–Boltzmanns lov at (1 − α)S/4 = σT⁴ gir samme svar.</p></div></li>
+          <li><span class="fase forklar">Forklar</span><div><p>Hvorfor er det S/4 og ikke S som kommer inn per m² i gjennomsnitt? Hint: Sammenlign arealet av skyggen til jorda med arealet av hele kuleflaten.</p></div></li>
+          <li><span class="fase test">Test</span><div><p>Velg «jorda i dag». Følg pilene og sjekk at det kommer like mye energi inn som ut, både ved bakken, i atmosfæren og øverst. Hvorfor kan bakken stråle ut mer enn den får fra sola?</p></div></li>
+          <li><span class="fase test">Test</span><div><p>Start i likevekt med jorda i dag. Øk f fra 0,78 til 0,80, og start tiden. Hvor stor blir ubalansen i starten? Hvor mye varmere blir det, og hvor lang tid tar det?</p></div></li>
+          <li><span class="fase forklar">Forklar</span><div><p>Velg «jorda dekket av snø og is». Hvorfor blir det så mye kaldere? Forklar hvorfor smelting av snø og is i Arktis kan forsterke en oppvarming.</p></div></li>
+          <li><span class="fase forklar">Vurder</span><div><p>Prøv Mars og Venus. Den målte gjennomsnittstemperaturen på Mars er omtrent −60 °C, og på Venus omtrent 460 °C. Hvor godt passer modellen? Hva mangler i modellen for Venus?</p></div></li>
+          <li><span class="fase forklar">Vurder</span><div><p>Hvilke forenklinger gjør modellen? Hvorfor gir modellen mindre oppvarming enn klimamodellene for samme økning i drivhuseffekten?</p></div></li>
+          </ol>
+
+          <details class="fasit">
+            <summary>Løsningsforslag og tips til læreren</summary>
+            <ol>
+              <li>Omtrent −19 °C. Drivhuseffekten gjør jorda over 30 °C varmere.</li>
+              <li>255 K = −19 °C. (1 − 0,30) · 1361 W/m² / 4 = 238 W/m² = σT⁴ gir T = (238 / 5,67 · 10⁻⁸)<sup>1/4</sup> K ≈ 255 K.</li>
+              <li>Jorda fanger opp sollyset på en sirkel med areal πR², men energien fordeles over hele kuleflaten 4πR² når jorda roterer. Derfor blir gjennomsnittet S/4 ≈ 340 W/m².</li>
+              <li>Inn 340 W/m², og ut 102 W/m² reflektert + 86 W/m² infrarødt rett ut + 152 W/m² fra atmosfæren = 340 W/m². Bakken får 238 W/m² fra sola og 152 W/m² tilbake fra atmosfæren, til sammen 390 W/m², og stråler ut 390 W/m² (288 K = 15 °C). Strålingen tilbake fra atmosfæren er grunnen til at bakken kan stråle mer enn den får fra sola.</li>
+              <li>Ubalansen blir omtrent +3,9 W/m² i starten og avtar etter hvert som bakken blir varmere. Likevektstemperaturen øker med omtrent 1,2 K. Etter omtrent 4 år er det meste av oppvarmingen nådd, og etter 10–15 år er temperaturen nesten i likevekt. 3,9 W/m² er omtrent det samme som IPCC anslår at en dobling av CO₂ i atmosfæren gir.</li>
+              <li>Albedoen øker fra 0,30 til 0,60, så mye mer sollys reflekteres. Likevektstemperaturen faller til omtrent −23 °C. Motsatt gir mindre is lavere albedo, mer absorbert sollys og mer oppvarming, som smelter mer is. Dette er en positiv tilbakekobling.</li>
+              <li>Mars: modellen gir omtrent −63 °C, som passer godt. Mars har svært tynn atmosfære og nesten ingen drivhuseffekt. Venus: modellen gir omtrent 0 °C, langt fra 460 °C. Atmosfæren på Venus er så tykk at den absorberer IR mange ganger på vei ut. Ett lag er ikke nok, og selv med f = 1 kan modellen bare gi T⁴ = 2 ganger temperaturen uten drivhuseffekt.</li>
+              <li>Modellen har bare ett lag atmosfære, ingen skyer, ingen konveksjon, ingen forskjeller mellom dag og natt eller mellom polene og ekvator, og albedoen og f endrer seg ikke av seg selv. I virkeligheten gir oppvarming mer vanndamp i lufta (mer drivhuseffekt) og mindre snø og is (lavere albedo). Disse tilbakekoblingene forsterker oppvarmingen, så klimamodellene gir omtrent 3 °C for en dobling av CO₂, mens denne modellen gir omtrent 1,2 °C.</li>
+            </ol>
+            <p><strong>Bruk i timen:</strong> 30–45 minutter, gjerne etter simuleringen <a href="svart-legeme.html">Stråling fra et svart legeme</a>. Andelen f er en modellparameter og ikke noe som kan måles direkte. Verdien 0,78 er valgt slik at modellen gir dagens gjennomsnittstemperatur på omtrent 15 °C.</p>
+          </details>
+        </section>
+      </div>
+    </section>
+  </main>
+  <footer class="bunn">
+    <div class="ramme">
+      <span>© 2026 fysikklab.no</span>
+      <span>Ingen innlogging, informasjonskapsler eller sporing.</span>
+    </div>
+  </footer>
+  <script src="../js/felles.js"></script>
+  <script src="../js/energibalanse.js"></script>
+</body>
+</html>
