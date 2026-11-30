@@ -44,12 +44,14 @@ def lag(sti):
         if tekst:
             celler.append({"cell_type": "markdown", "metadata": {}, "source": "\n\n".join(tekst)})
             tekst.clear()
-    for d in re.finditer(r'<h2>(.*?)</h2>|<h3>(.*?)</h3>|<p>(.*?)</p>|<div class="py-boks"[^>]*><pre class="kode"><code>(.*?)</code></pre></div>', kropp, re.S):
-        h2, h3, p, kode = d.groups()
+    for d in re.finditer(r'<h2>(.*?)</h2>|<h3>(.*?)</h3>|<p>(.*?)</p>|<ol>(.*?)</ol>|<div class="py-boks"[^>]*><pre class="kode"><code>(.*?)</code></pre></div>', kropp, re.S):
+        h2, h3, p, ol, kode = d.groups()
         if h2: tøm(); tekst.append("## " + markdown(h2, mappe))
         elif h3: tøm(); tekst.append("### " + markdown(h3, mappe))
         elif p and 'class="knapp' not in p:
             tekst.append(markdown(p, mappe).replace("Kjør boksen under. ", "").replace("Legg til dette nederst. ", ""))
+        elif ol:
+            tekst.append("\n".join(f"{i}. " + markdown(li, mappe) for i, li in enumerate(re.findall(r"<li>(.*?)</li>", ol, re.S), 1)))
         elif kode is not None:
             tøm()
             celler.append({"cell_type": "code", "metadata": {}, "execution_count": None, "outputs": [],

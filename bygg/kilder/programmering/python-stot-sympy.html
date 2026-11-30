@@ -1,0 +1,77 @@
+tittel: Støt med sympy – fysikklab.no
+beskrivelse: Programmeringsøving i Fysikk 1: Bruk sympy til å sette opp og løse likningene for energibevaring og bevaring av bevegelsesmengde, og regn ut farten etter et støt.
+fagside: programmering.html
+fag: Programmering
+tema: Fysikk 1 · Bevegelsesmengde og støt
+script: -
+meny: programmering.html
+---
+<h1>Støt med sympy</h1>
+<p class="ingress">I støtoppgaver setter vi opp likninger for energi og bevegelsesmengde og løser dem. Med biblioteket sympy kan Python gjøre selve løsningen. Du skriver likningene nesten slik du ville gjort på papiret, og sympy finner de ukjente. Vi løser oppgavene til simuleringen <a href="../sim/bakkestot.html">Vogn ned bakke og støt</a>.</p>
+
+<div class="tekst opplegg">
+  <h2>Slik er programmene bygd opp</h2>
+  <p>Alle programmene følger de samme trinnene:</p>
+  <ol>
+    <li>Importere det vi trenger fra sympy: <code>Eq</code> lager en likning, <code>symbols</code> lager ukjente og <code>solve</code> løser likningene.</li>
+    <li>Definere konstanter, kjente størrelser og symboler for de ukjente.</li>
+    <li>Skrive uttrykk for energi eller bevegelsesmengde.</li>
+    <li>Sette opp likningene og løse dem.</li>
+    <li>Presentere løsningen.</li>
+  </ol>
+  <p><code>solve</code> gir alltid en liste med løsninger, også når det bare er én. Derfor skriver vi <code>[0]</code> for å hente den første. Kodeboksene på siden deler variablene, slik cellene i en notatbok gjør. Kjør dem i rekkefølge.</p>
+
+  <h2>Steg 1: Farten før støtet</h2>
+  <p>Vogn A slippes fra høyden h<sub>0</sub> = 0,30 m. Uten friksjon er den mekaniske energien bevart i bakken: m<sub>A</sub>gh<sub>0</sub> = ½m<sub>A</sub>v<sub>A</sub>². Vi sier at v<sub>A</sub> er positiv. Da gir sympy bare løsningen vi vil ha.</p>
+@@stot_1.py@@
+
+  <h2>Steg 2: Støt med borrelås</h2>
+  <p>Med borrelås henger vognene sammen etter støtet og får den samme farten u. Den kinetiske energien er ikke bevart, men bevegelsesmengden er det: m<sub>A</sub>v<sub>A</sub> + m<sub>B</sub>v<sub>B</sub> = (m<sub>A</sub> + m<sub>B</sub>)u. Dette er oppgave 3 i simuleringen.</p>
+@@stot_2.py@@
+
+  <h2>Steg 3: Elastisk støt</h2>
+  <p>I et elastisk støt er både bevegelsesmengden og den kinetiske energien bevart. Da har vi to ukjente og to likninger. Vi lager en funksjon som løser likningssettet, så kan vi bruke den om igjen med andre tall. Dette er oppgave 4 i simuleringen, med m<sub>A</sub> = 0,25 kg og m<sub>B</sub> = 0,75 kg.</p>
+@@stot_3.py@@
+</div>
+
+<section class="oppgaver" aria-labelledby="oppgaver-tittel">
+  <h2 id="oppgaver-tittel">Oppgaver</h2>
+  <ol class="oppgaveliste">
+  <li><span class="fase test">Kjør</span><div><p>Kjør steg 1 og sammenlign med oppgave 2 i simuleringen. Endre m<sub>A</sub> til 1,00 kg og kjør på nytt. Endrer farten seg? Forklar med likningen. Sett m<sub>A</sub> tilbake til 0,50 kg etterpå.</p></div></li>
+  <li><span class="fase test">Regn</span><div><p>Kjør steg 2. Dette er svaret på oppgave 3 i simuleringen. Sjekk felles fart med simuleringen. Hvor stor del av energien er blitt til indre energi i støtet?</p></div></li>
+  <li><span class="fase test">Undersøk</span><div><p>Endre m<sub>B</sub> i steg 1 til 0,50 kg og så til 2,00 kg, og kjør steg 1 og 2 hver gang. Hvordan henger andelen energi som er igjen, sammen med massene?</p></div></li>
+  <li><span class="fase test">Undersøk</span><div><p>Oppgave 6 i simuleringen: Med borrelås, m<sub>A</sub> = 0,50 kg, m<sub>B</sub> = 1,00 kg og h = 0,20 m, hvilken startfart må B ha for at begge vognene skal stå stille etter støtet? Lag et nytt program der v<sub>B</sub> er det ukjente symbolet og u = 0.</p></div></li>
+  <li><span class="fase test">Regn</span><div><p>Kjør steg 3. Dette er oppgave 4 i simuleringen. Sjekk med simuleringen. Hvorfor har farten til A negativt fortegn?</p></div></li>
+  <li><span class="fase forklar">Forklar</span><div><p>Skriv ut <code>løsninger</code> inne i funksjonen <code>elastisk_støt</code>. Likningssettet har to løsninger. Hva betyr den løsningen vi ikke bruker? Hvorfor får vi to løsninger her, men bare én i steg 2?</p></div></li>
+  <li><span class="fase utfordring">Utfordring</span><div><p>Sympy kan også regne med bokstaver. Lag m<sub>A</sub>, m<sub>B</sub> og v til symboler i stedet for tall, og løs likningene for det elastiske støtet. Bruk <code>simplify</code> på svaret. Hva blir farten til A og B etter støtet når B står i ro? Hva skjer når m<sub>A</sub> = m<sub>B</sub>?</p></div></li>
+  </ol>
+
+  <details class="fasit">
+    <summary>Løsningsforslag og tips til læreren</summary>
+    <ol>
+      <li>v<sub>A</sub> = 2,43 m/s, det samme som i simuleringen. Farten blir den samme med m<sub>A</sub> = 1,00 kg, fordi massen står på begge sider av likningen og forkortes bort: v = √(2gh).</li>
+      <li>Felles fart 0,809 m/s. E<sub>p</sub> = 1,47 J på toppen og E<sub>k</sub> = 0,490 J etter støtet, altså en tredel. To tredeler, 0,98 J, blir indre energi i støtet.</li>
+      <li>Med m<sub>B</sub> = 0,50 kg er andelen 0,500, og med m<sub>B</sub> = 2,00 kg er den 0,200. Andelen er m<sub>A</sub> / (m<sub>A</sub> + m<sub>B</sub>). Jo tyngre B er, jo mer energi går tapt.</li>
+      <li>v<sub>B</sub> ≈ −0,990 m/s, altså 0,990 m/s mot A. Et mulig program:
+<pre class="kode fasit-kode"><code>from sympy import Eq, symbols, solve
+g = 9.81
+m_A, m_B, h_0 = 0.50, 1.00, 0.20
+v_A_0 = (2 * g * h_0) ** 0.5
+v_B_0 = symbols("v_B_0", real=True)
+u = 0
+bevegelsesmengde = Eq(m_A * v_A_0 + m_B * v_B_0, (m_A + m_B) * u)
+print(solve(bevegelsesmengde, v_B_0))</code></pre></li>
+      <li>u<sub>A</sub> = −1,21 m/s, u<sub>B</sub> = 1,21 m/s og h = 0,0750 m, en firedel av starthøyden. Fortegnet er negativt fordi A spretter tilbake, mot den positive retningen vi valgte.</li>
+      <li>Den andre løsningen er u<sub>A</sub> = v<sub>A</sub> og u<sub>B</sub> = v<sub>B</sub>. Også da er bevegelsesmengden og energien den samme før og etter, men vognene har ikke truffet hverandre. Energilikningen har fartene i andre potens, så vi får en andregradslikning med to løsninger. I steg 2 bruker vi bare bevegelsesmengden, som er en førstegradslikning, så der får vi én løsning.</li>
+      <li>u<sub>A</sub> = (m<sub>A</sub> − m<sub>B</sub>) / (m<sub>A</sub> + m<sub>B</sub>) · v og u<sub>B</sub> = 2m<sub>A</sub> / (m<sub>A</sub> + m<sub>B</sub>) · v. Med like masser blir u<sub>A</sub> = 0 og u<sub>B</sub> = v, så vognene bytter fart. Et mulig program:
+<pre class="kode fasit-kode"><code>from sympy import Eq, symbols, solve, simplify
+m_A, m_B, v = symbols("m_A m_B v", positive=True)
+u_A, u_B = symbols("u_A u_B", real=True)
+bevegelsesmengde = Eq(m_A * v, m_A * u_A + m_B * u_B)
+energibevaring = Eq(m_A * v**2 / 2, m_A * u_A**2 / 2 + m_B * u_B**2 / 2)
+for svar in solve((bevegelsesmengde, energibevaring), (u_A, u_B)):
+    print(simplify(svar[0]), "   ", simplify(svar[1]))</code></pre></li>
+    </ol>
+    <p><strong>Bruk i timen:</strong> 45 minutter. Passer etter at elevene har regnet oppgave 2–4 i <a href="../sim/bakkestot.html">Vogn ned bakke og støt</a> for hånd, eller som en annen måte å løse dem på. Pass på at elevene velger positiv retning før de setter opp likningene, og at de ser hvilken bevaringslov som gjelder i hver del av forløpet. Første gang en elev kjører en kodeboks, tar det litt tid å laste sympy. Se også <a href="../programmering/python-rakett.html">Rakett med bevegelsesmengde</a>.</p>
+  </details>
+</section>
