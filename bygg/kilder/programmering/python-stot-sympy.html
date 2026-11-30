@@ -30,8 +30,22 @@ meny: programmering.html
 @@stot_2.py@@
 
   <h2>Steg 3: Elastisk støt</h2>
-  <p>I et elastisk støt er både bevegelsesmengden og den kinetiske energien bevart. Da har vi to ukjente og to likninger. Vi lager en funksjon som løser likningssettet, så kan vi bruke den om igjen med andre tall. Dette er oppgave 4 i simuleringen, med m<sub>A</sub> = 0,25 kg og m<sub>B</sub> = 0,75 kg.</p>
+  <p>Dette er oppgave 4 i simuleringen: m<sub>A</sub> = 0,25 kg og m<sub>B</sub> = 0,75 kg, A slippes fra 0,30 m, og støtet er elastisk. Programmet løser hele oppgaven fra start, i tre deler:</p>
+  <ol>
+    <li>A triller ned bakken. Energibevaring gir farten v<sub>A</sub> før støtet.</li>
+    <li>Det elastiske støtet. Både bevegelsesmengden og den kinetiske energien er bevart, så vi har to likninger og to ukjente, u<sub>A</sub> og u<sub>B</sub>.</li>
+    <li>A spretter tilbake og triller opp bakken. Energibevaring gir høyden h<sub>A</sub>.</li>
+  </ol>
+  <p>Likningssettet i del 2 har to løsninger, og programmet skriver ut begge. Vi må selv velge den som passer.</p>
 @@stot_3.py@@
+
+  <h2>Steg 4: Regne med bokstaver</h2>
+  <p>Sympy kan også regne symbolsk, med bokstaver i stedet for tall, slik du gjør på papiret. Da får vi en formel som gjelder for alle massene og fartene. Med <code>display</code> fra IPython vises likningene som formler. Til slutt bytter vi ut bokstavene med tall med <code>subs</code>. Her løser vi oppgave 3 på nytt.</p>
+@@stot_4.py@@
+
+  <h2>Steg 5: Elastisk støt med bokstaver</h2>
+  <p>Det samme for det elastiske støtet i oppgave 4. Nå ser vi begge løsningene av likningssettet som formler, og vi finner en formel for hvor høyt A kommer opp i bakken.</p>
+@@stot_5.py@@
 </div>
 
 <section class="oppgaver" aria-labelledby="oppgaver-tittel">
@@ -41,9 +55,12 @@ meny: programmering.html
   <li><span class="fase test">Regn</span><div><p>Kjør steg 2. Dette er svaret på oppgave 3 i simuleringen. Sjekk felles fart med simuleringen. Hvor stor del av energien er blitt til indre energi i støtet?</p></div></li>
   <li><span class="fase test">Undersøk</span><div><p>Endre m<sub>B</sub> i steg 1 til 0,50 kg og så til 2,00 kg, og kjør steg 1 og 2 hver gang. Hvordan henger andelen energi som er igjen, sammen med massene?</p></div></li>
   <li><span class="fase test">Undersøk</span><div><p>Oppgave 6 i simuleringen: Med borrelås, m<sub>A</sub> = 0,50 kg, m<sub>B</sub> = 1,00 kg og h = 0,20 m, hvilken startfart må B ha for at begge vognene skal stå stille etter støtet? Lag et nytt program der v<sub>B</sub> er det ukjente symbolet og u = 0.</p></div></li>
-  <li><span class="fase test">Regn</span><div><p>Kjør steg 3. Dette er oppgave 4 i simuleringen. Sjekk med simuleringen. Hvorfor har farten til A negativt fortegn?</p></div></li>
-  <li><span class="fase forklar">Forklar</span><div><p>Skriv ut <code>løsninger</code> inne i funksjonen <code>elastisk_støt</code>. Likningssettet har to løsninger. Hva betyr den løsningen vi ikke bruker? Hvorfor får vi to løsninger her, men bare én i steg 2?</p></div></li>
-  <li><span class="fase utfordring">Utfordring</span><div><p>Sympy kan også regne med bokstaver. Lag m<sub>A</sub>, m<sub>B</sub> og v til symboler i stedet for tall, og løs likningene for det elastiske støtet. Bruk <code>simplify</code> på svaret. Hva blir farten til A og B etter støtet når B står i ro? Hva skjer når m<sub>A</sub> = m<sub>B</sub>?</p></div></li>
+  <li><span class="fase test">Regn</span><div><p>Kjør steg 3. Dette er oppgave 4 i simuleringen. Sjekk farten og høyden med simuleringen. Hvorfor har farten til A negativt fortegn?</p></div></li>
+  <li><span class="fase forklar">Forklar</span><div><p>Se på «Alle løsningene» i utskriften fra steg 3. Hva betyr den løsningen vi ikke bruker? Hvorfor får vi to løsninger her, men bare én i steg 2? Hvorfor står det ikke nøyaktig 0 i den løsningen?</p></div></li>
+  <li><span class="fase test">Undersøk</span><div><p>Endre m<sub>B</sub> i steg 3. Hvor høyt kommer A når m<sub>B</sub> = 0,25 kg, og når m<sub>B</sub> = 2,50 kg? Hvor tung må B være for at A skal komme helt tilbake til starthøyden?</p></div></li>
+  <li><span class="fase forklar">Forklar</span><div><p>Kjør steg 4. Bruk formelen for andelen energi som er igjen til å forklare svaret ditt i oppgave 3. Hvorfor er ikke g og h<sub>0</sub> med i formelen?</p></div></li>
+  <li><span class="fase forklar">Forklar</span><div><p>Kjør steg 5. Se på de to løsningene. Hvilken av dem er farten før støtet? Bruk formelen for h<sub>A</sub> til å forklare svarene i oppgave 7. Hva skjer når m<sub>A</sub> = m<sub>B</sub>?</p></div></li>
+  <li><span class="fase utfordring">Utfordring</span><div><p>Oppgave 8 i simuleringen spør om A kan ta igjen B etter at den har vært oppe i bakken. Det skjer når A får minst like stor fart som B. Legg til noen linjer nederst i steg 5 som finner hvor tung B må være for at A og B skal få like stor fart etter støtet. Tips: <code>solve(Eq(-u_A_uttrykk, u_B_uttrykk), m_B)</code>.</p></div></li>
   </ol>
 
   <details class="fasit">
@@ -61,17 +78,16 @@ v_B_0 = symbols("v_B_0", real=True)
 u = 0
 bevegelsesmengde = Eq(m_A * v_A_0 + m_B * v_B_0, (m_A + m_B) * u)
 print(solve(bevegelsesmengde, v_B_0))</code></pre></li>
-      <li>u<sub>A</sub> = −1,21 m/s, u<sub>B</sub> = 1,21 m/s og h = 0,0750 m, en firedel av starthøyden. Fortegnet er negativt fordi A spretter tilbake, mot den positive retningen vi valgte.</li>
-      <li>Den andre løsningen er u<sub>A</sub> = v<sub>A</sub> og u<sub>B</sub> = v<sub>B</sub>. Også da er bevegelsesmengden og energien den samme før og etter, men vognene har ikke truffet hverandre. Energilikningen har fartene i andre potens, så vi får en andregradslikning med to løsninger. I steg 2 bruker vi bare bevegelsesmengden, som er en førstegradslikning, så der får vi én løsning.</li>
-      <li>u<sub>A</sub> = (m<sub>A</sub> − m<sub>B</sub>) / (m<sub>A</sub> + m<sub>B</sub>) · v og u<sub>B</sub> = 2m<sub>A</sub> / (m<sub>A</sub> + m<sub>B</sub>) · v. Med like masser blir u<sub>A</sub> = 0 og u<sub>B</sub> = v, så vognene bytter fart. Et mulig program:
-<pre class="kode fasit-kode"><code>from sympy import Eq, symbols, solve, simplify
-m_A, m_B, v = symbols("m_A m_B v", positive=True)
-u_A, u_B = symbols("u_A u_B", real=True)
-bevegelsesmengde = Eq(m_A * v, m_A * u_A + m_B * u_B)
-energibevaring = Eq(m_A * v**2 / 2, m_A * u_A**2 / 2 + m_B * u_B**2 / 2)
-for svar in solve((bevegelsesmengde, energibevaring), (u_A, u_B)):
-    print(simplify(svar[0]), "   ", simplify(svar[1]))</code></pre></li>
+      <li>v<sub>A</sub> = 2,43 m/s før støtet, u<sub>A</sub> = −1,21 m/s og u<sub>B</sub> = 1,21 m/s etter støtet, og A kommer h<sub>A</sub> = 0,0750 m opp, en firedel av starthøyden. Fortegnet er negativt fordi A spretter tilbake, mot den positive retningen vi valgte.</li>
+      <li>Den andre løsningen er u<sub>A</sub> = 2,43 m/s og u<sub>B</sub> = 0, altså fartene før støtet. Også da er bevegelsesmengden og energien den samme før og etter, men vognene har ikke truffet hverandre. Energilikningen har fartene i andre potens, så vi får en andregradslikning med to løsninger. I steg 2 bruker vi bare bevegelsesmengden, som er en førstegradslikning, så der får vi én løsning. Det står 1,9 · 10⁻¹⁶ i stedet for 0 fordi datamaskinen regner med desimaltall og får små avrundingsfeil. Derfor sjekker programmet om u<sub>B</sub> er større enn 10⁻⁹, ikke om den er lik 0.</li>
+      <li>Med m<sub>B</sub> = 0,25 kg (like tunge vogner) stopper A helt, og B får hele farten, 2,43 m/s. Programmet skriver u<sub>A</sub> ≈ 5,6 · 10⁻¹⁶ m/s og h<sub>A</sub> ≈ 1,6 · 10⁻³² m. Det er avrundingsfeil, og svaret er 0. Med m<sub>B</sub> = 2,50 kg blir u<sub>A</sub> = −1,98 m/s og h<sub>A</sub> = 0,201 m, to tredeler av starthøyden. Høyden blir h<sub>A</sub> = ((m<sub>B</sub> − m<sub>A</sub>) / (m<sub>A</sub> + m<sub>B</sub>))² · h<sub>0</sub>, så A kommer bare helt tilbake til 0,30 m hvis B er uendelig tung, som en vegg.</li>
+      <li>Formelen er E<sub>k</sub>/E<sub>p</sub> = m<sub>A</sub> / (m<sub>A</sub> + m<sub>B</sub>), som gir 0,50 / 1,50 = 1/3 i oppgave 3. Både E<sub>p</sub> og E<sub>k</sub> er proporsjonale med gh<sub>0</sub>, så de forkortes bort. Andelen avhenger bare av massene.</li>
+      <li>Løsningen (v<sub>A0</sub>, 0) er farten før støtet. Den andre er u<sub>A</sub> = (m<sub>A</sub> − m<sub>B</sub>) / (m<sub>A</sub> + m<sub>B</sub>) · v<sub>A0</sub> og u<sub>B</sub> = 2m<sub>A</sub> / (m<sub>A</sub> + m<sub>B</sub>) · v<sub>A0</sub>. Høyden er h<sub>A</sub> = h<sub>0</sub> · (m<sub>A</sub> − m<sub>B</sub>)² / (m<sub>A</sub> + m<sub>B</sub>)². Med m<sub>B</sub> = 0,25 kg blir telleren 0, så h<sub>A</sub> = 0. Med m<sub>B</sub> = 2,50 kg blir h<sub>A</sub> = 0,30 · (2,25 / 2,75)² ≈ 0,201 m. Med like masser stopper A, og B får hele farten.</li>
+      <li>Sympy gir m<sub>B</sub> = 3m<sub>A</sub>, altså 0,75 kg når m<sub>A</sub> = 0,25 kg. Det er akkurat innstillingene i oppgave 4, og derfor tar ikke A igjen B der: Avstanden holder seg konstant. Med m<sub>B</sub> større enn 3m<sub>A</sub> får A størst fart og tar igjen B hvis banen er lang nok. Linjene som kan legges til:
+<pre class="kode fasit-kode"><code>m_B_lik = solve(Eq(-u_A_uttrykk, u_B_uttrykk), m_B)
+print("Like store farter når")
+display(Eq(m_B, m_B_lik[0]))</code></pre></li>
     </ol>
-    <p><strong>Bruk i timen:</strong> 45 minutter. Passer etter at elevene har regnet oppgave 2–4 i <a href="../sim/bakkestot.html">Vogn ned bakke og støt</a> for hånd, eller som en annen måte å løse dem på. Pass på at elevene velger positiv retning før de setter opp likningene, og at de ser hvilken bevaringslov som gjelder i hver del av forløpet. Første gang en elev kjører en kodeboks, tar det litt tid å laste sympy. Se også <a href="../programmering/python-rakett.html">Rakett med bevegelsesmengde</a>.</p>
+    <p><strong>Bruk i timen:</strong> 45–60 minutter. Steg 4 og 5 kan tas en annen time, eller brukes som utvidelse for elever som blir tidlig ferdige. Steg 1–3 passer etter at elevene har regnet oppgave 2–4 i <a href="../sim/bakkestot.html">Vogn ned bakke og støt</a> for hånd, eller som en annen måte å løse dem på. Pass på at elevene velger positiv retning før de setter opp likningene, og at de ser hvilken bevaringslov som gjelder i hver del av forløpet. Første gang en elev kjører en kodeboks, tar det litt tid å laste sympy. Se også <a href="../programmering/python-rakett.html">Rakett med bevegelsesmengde</a>.</p>
   </details>
 </section>

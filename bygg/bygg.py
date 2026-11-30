@@ -35,7 +35,7 @@ PY_SIDER = {
     "python-elektrisk-felt": dict(filnavn="elektrisk_felt.py"),
     "python-energi-friksjon": dict(filnavn="energi_friksjon.py", ny=[2], notatbok="energi-friksjon.ipynb"),
     "python-rakett": dict(filnavn="rakett.py", ny=[1], notatbok="rakett.ipynb"),
-    "python-stot-sympy": dict(filnavn="stot_sympy.py", ny=[2], notatbok="stot-sympy.ipynb"),
+    "python-stot-sympy": dict(filnavn="stot_sympy.py", ny=[2, 3, 4], notatbok="stot-sympy.ipynb"),
     "python-monte-carlo": dict(filnavn="monte_carlo.py", ny=[2], notatbok="monte-carlo.ipynb"),
     "python-biot-savart": dict(filnavn="biot_savart.py", notatbok="biot-savart.ipynb"),
     "robot": dict(filnavn="robotbil.py", filer="robot.py", ny=[1, 2, 3, 4, 5]),   # utdanningsvalg/robot.html

@@ -7,6 +7,7 @@ import { loadPyodide } from "https://cdn.jsdelivr.net/pyodide/v314.0.6/full/pyod
 const PYODIDE = "https://cdn.jsdelivr.net/pyodide/v314.0.6/full/";
 
 let py, rom, hjelp;
+self.visFormel = (latex, tekst) => postMessage({ type: "formel", latex, tekst });
 const klar = (async () => {
   py = await loadPyodide({ indexURL: PYODIDE });
   py.setStdout({ batched: (t) => postMessage({ type: "ut", tekst: t + "\n" }) });
@@ -30,6 +31,34 @@ def figurer():
         bilder.append(base64.b64encode(b.getvalue()).decode())
     plt.close("all")
     return bilder
+
+# display() som i Jupyter: from IPython.display import display, Math. Formler sendes som LaTeX til siden og vises med KaTeX.
+import sys, types, builtins, js
+class Math:
+    def __init__(self, latex): self.latex = str(latex).strip().strip("$")
+    def _repr_latex_(self): return "$" + self.latex + "$"
+Latex = Math
+def display(*objekter, **_):
+    for o in objekter:
+        latex = None
+        if "sympy" in sys.modules:
+            import sympy
+            if isinstance(o, sympy.Basic) or (isinstance(o, (list, tuple, dict)) and o):
+                try: latex, tekst = sympy.latex(o), sympy.pretty(o, use_unicode=True)
+                except Exception: latex = None
+        if latex is None and hasattr(o, "_repr_latex_"):
+            latex = (o._repr_latex_() or "").strip().strip("$").removeprefix(r"\displaystyle").strip()
+            tekst = getattr(o, "latex", latex)
+        if latex:
+            sys.stdout.flush()
+            js.visFormel(latex, tekst)
+        else:
+            print(o)
+ipy = types.ModuleType("IPython"); ipy_d = types.ModuleType("IPython.display")
+ipy_d.display, ipy_d.Math, ipy_d.Latex = display, Math, Latex
+ipy.display = ipy_d
+sys.modules.setdefault("IPython", ipy); sys.modules.setdefault("IPython.display", ipy_d)
+builtins.display = display
 `, { globals: hjelp });
   nyttRom();
 })();

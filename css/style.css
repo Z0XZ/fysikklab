@@ -546,6 +546,10 @@ h1, h2 { overflow-wrap: break-word; hyphens: auto; }
 .py-tekst { margin: 0; white-space: pre-wrap; word-break: break-word; font-family: var(--mono); font-size: .8125rem; line-height: 1.5; background: none; border: 0; padding: 0; }
 .py-feil { color: var(--f1); }
 .py-bilde { display: block; max-width: 100%; height: auto; margin: .5rem 0; background: #fff; border-radius: 4px; }
+.py-formel { margin: .4rem 0; overflow-x: auto; overflow-y: hidden; white-space: pre; font-family: var(--mono); font-size: .8125rem; color: var(--blekk); }
+.py-formel .katex-display { margin: .2rem 0; text-align: left; }
+.py-formel .katex-display > .katex { text-align: left; }
+.py-formel .katex { font-size: 1.15em; }
 .py-knapper [hidden], .py-panel [hidden] { display: none; }
 .py-panel > p:last-child { margin-bottom: 0; }
 /* Nye simuleringer: e/m og Millikan */

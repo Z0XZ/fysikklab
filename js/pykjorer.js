@@ -57,6 +57,7 @@
       const m = e.data;
       if (m.type === "ut" || m.type === "feilut") { if (pågår) pågår.skriv(m.tekst, m.type === "feilut"); return; }
       if (m.type === "bilde") { if (pågår) pågår.bilde(m.png); return; }
+      if (m.type === "formel") { if (pågår) pågår.formel(m.latex, m.tekst); return; }
       if (m.type === "ferdig") { const f = vent.get(m.id); vent.delete(m.id); if (f) f(m); }
     };
     arbeider.onerror = (e) => {
@@ -72,6 +73,23 @@
     for (const [id, f] of vent) { vent.delete(id); f({ ok: false, stoppet: true }); }
     panelStatus.textContent = tekst;
   }
+  // KaTeX (MIT-lisens) lastes fra jsDelivr første gang koden viser en formel med display()
+  const KATEX = "https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/";
+  let katexLaster = null;
+  function lastKatex() {
+    if (window.katex) return Promise.resolve(window.katex);
+    if (!katexLaster) katexLaster = new Promise((ok, feil) => {
+      const css = document.createElement("link");
+      css.rel = "stylesheet"; css.href = KATEX + "katex.min.css";
+      const js = document.createElement("script");
+      js.src = KATEX + "katex.min.js";
+      js.onload = () => ok(window.katex);
+      js.onerror = () => { katexLaster = null; feil(new Error("KaTeX ble ikke lastet")); };
+      document.head.append(css, js);
+    });
+    return katexLaster;
+  }
+
   async function send(melding) {
     startArbeider();
     const id = nesteId++;
@@ -161,6 +179,14 @@
           siste = lag("pre", feil ? "py-tekst py-feil" : "py-tekst"); ut.append(siste);
         }
         siste.textContent += tekst;
+      },
+      formel(latex, tekst) {
+        // display() i Python. Formelen vises med KaTeX, eller som tekst hvis KaTeX ikke kan lastes.
+        ut.hidden = false;
+        const f = lag("div", "py-formel");
+        f.textContent = tekst;
+        ut.append(f);
+        lastKatex().then((katex) => katex.render(latex, f, { displayMode: true, throwOnError: false })).catch(() => {});
       },
       bilde(png) {
         ut.hidden = false;
