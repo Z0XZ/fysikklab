@@ -82,10 +82,12 @@
       </div>`;
     b.innerHTML = `
       ${ny ? `<div class="jk-ny-kode"><p>${esc(ny.lagnavn)} er påmeldt i ${FAGNAVN[ny.fag]}. Klassekoden er</p><p class="jk-kode">${esc(ny.kode)}</p>
-        <p>Skriv ned koden. Du trenger den for å levere svar fra en annen datamaskin eller nettleser. Den er lagret i denne nettleseren.</p></div>` : ""}
+        <p>Skriv ned koden. Du trenger den for å levere svar fra en annen datamaskin eller nettleser. Den er lagret i denne nettleseren.</p>
+        ${ny.godkjent === false ? `<p><strong>Klassen må godkjennes før du ser oppgavene.</strong> Påmeldingene godkjennes for hånd, så elever ikke kan melde seg på selv og se oppgavene på forhånd. Når klassen er godkjent, ser du oppgavene her når du er logget inn.</p>` : ""}
+        <p>Ikke del koden med elevene. Med koden kan man se oppgavene før timen.</p></div>` : ""}
       ${klasser.length ? `<div class="jk-innlogget"><h2>Klassene dine</h2><ul>${klasser.map((k) => `<li>
         <span><strong>${esc(k.lagnavn)}</strong> · ${esc(k.skole)} · ${FAGNAVN[k.fag]}</span>
-        <span class="jk-dempet">Kode <code>${esc(k.kode)}</code></span>
+        <span class="jk-dempet">Kode <code>${esc(k.kode)}</code>${k.godkjent === false ? " · venter på godkjenning" : ""}</span>
         <button type="button" class="knapp lys liten" data-ut="${esc(k.kode)}" aria-label="Logg ut ${esc(k.lagnavn)}">Logg ut</button></li>`).join("")}</ul>
         <details class="jk-flere"><summary>Legg til en klasse til</summary>${skjema}</details></div>` : skjema}`;
     for (const k of b.querySelectorAll("[data-ut]")) k.onclick = () => {
@@ -141,7 +143,10 @@
     try {
       const [k, t] = await Promise.all([JK_API.kalender(fag, klasse()?.kode), JK_API.poengtavle(fag)]);
       if (fagNa !== fag) return;
-      kal = k; visLuker(); visLuke(); visTavle(t);
+      kal = k;
+      const kl = klasse();   // er klassen blitt godkjent siden siden ble lastet?
+      if (kl && k.tilgang && (k.tilgang === "godkjent") !== (kl.godkjent !== false)) { kl.godkjent = k.tilgang === "godkjent"; visKlasse(); }
+      visLuker(); visLuke(); visTavle(t);
     } catch (err) { melding(err.message, "feil"); }
     $("jk-luker").removeAttribute("aria-busy");
   }
@@ -150,7 +155,7 @@
     if (l.status === "stengt") return { kl: "stengt", tekst: "Åpner " + dato(l.aapner) };
     const n = l.oppgaver.length, lev = l.oppgaver.filter((o) => o.svar).length;
     if (l.status === "aapen") {
-      const merke = klasse() ? (lev === n && n ? "Levert ✓" : lev ? `Levert ${lev} av ${n}` : "Ikke levert") : "";
+      const merke = kal.tilgang === "venter" ? "Venter på godkjenning" : klasse() && n ? (lev === n ? "Levert ✓" : lev ? `Levert ${lev} av ${n}` : "Ikke levert") : "";
       return { kl: lev === n && n ? "levert" : "aapen", tekst: "Åpen til " + datoKl(l.frist), merke };
     }
     const sum = l.oppgaver.reduce((s, o) => s + (o.poeng || 0), 0), maks = l.oppgaver.reduce((s, o) => s + Number(o.maks), 0);
@@ -231,6 +236,15 @@
       ut.innerHTML = html; return;
     }
 
+    // Mens luka er åpen, får bare godkjente klasser oppgavene (se jk_kalender i Supabase)
+    if (kal.tilgang && kal.tilgang !== "godkjent" && !l.innhold && !l.oppgaver.length && !l.bilder.length) {
+      ut.innerHTML = html + `<p class="jk-merknad">${kal.tilgang === "venter"
+        ? "Klassen venter på godkjenning. Påmeldingene godkjennes for hånd, og oppgavene vises her når klassen er godkjent."
+        : klasser.length ? `Oppgavene vises bare for lærere med en godkjent klasse i ${FAGNAVN[fag]}. Logg inn med klassekoden eller meld på en klasse øverst på siden.`
+        : "Oppgavene vises bare for lærere med en påmeldt klasse, så elevene ikke kan se dem før timen. Logg inn med klassekoden eller meld på klassen øverst på siden."}
+        Når fristen er ute, kan alle se oppgavene og fasiten.</p>`;
+      return;
+    }
     const merk = egen ? "" : !klasser.length ? "Logg inn med klassekoden eller meld på klassen for å levere svar."
       : `Ingen av klassene dine er påmeldt i ${FAGNAVN[fag]}. Meld på en klasse eller logg inn med koden øverst på siden.`;
     html += `<form id="jk-svarskjema" class="jk-svar" novalidate>
