@@ -864,6 +864,8 @@ h2[data-tid]::after { content: attr(data-tid); display: inline-block; vertical-a
 .jk-figur { margin: 1rem 0; padding: .75rem; background: #fff; border-radius: 6px; border: 1px solid var(--rute); }
 .jk-figur svg { display: block; width: 100%; height: auto; max-height: 22rem; }
 .jk-visste { margin: 1rem 0 0; padding: .8rem 1rem; border: 1px dashed var(--f2); border-radius: 6px; font-size: .9375rem; }
+.jk-utskrift { display: flex; flex-wrap: wrap; align-items: center; gap: .3rem .75rem; margin: .5rem 0 0; }
+.jk-utskrift .jk-dempet { font-size: .875rem; }
 .jk-visste strong { color: var(--f2); }
 .jk-oppgavetekst { margin-top: .75rem; }
 .jk-oppgavetekst summary { cursor: pointer; font-weight: 600; color: var(--f2); }

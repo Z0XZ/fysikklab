@@ -222,6 +222,8 @@
     const bilder = l.bilder.map((b, i) => `<a href="${esc(b)}" target="_blank" rel="noopener"><img src="${esc(b)}" alt="Oppgaveteksten til luke ${l.nr}${l.bilder.length > 1 ? ", side " + (i + 1) : ""}" loading="lazy"></a>`).join("");
     let html = `<h2>Luke ${l.nr}${l.tittel ? ": " + esc(l.tittel) : ""}</h2>
       <p class="jk-dempet">${l.status === "aapen" ? "Frist " + datoKl(l.frist) + ". Svaret kan endres fram til fristen." : "Fristen var " + datoKl(l.frist) + "."}</p>
+      ${(l.innhold || l.bilder.length) && window.JK_UTSKRIFT ? `<p class="jk-utskrift"><button type="button" class="knapp lys liten" id="jk-pdf">Skriv ut / lagre som PDF</button>
+        <span class="jk-dempet">Et A4-ark med oppgaven og et felt for klassens svar, til å dele ut i timen.</span></p>` : ""}
       ${l.innhold ? (l.status === "ferdig" ? `<details class="jk-oppgavetekst"><summary>Vis oppgaveteksten</summary><div class="jk-innhold">${l.innhold}</div></details>` : `<div class="jk-innhold">${l.innhold}</div>`) : ""}
       ${bilder ? `<div class="jk-bilder">${bilder}</div>` : ""}`;
     // innhold er HTML som bare kan skrives i databasen av deg (via Supabase-dashbordet), så den settes inn som den er
@@ -233,7 +235,7 @@
         ${egen ? `<dt>Svaret deres</dt><dd>${svarTekst(o, o.svar)}</dd><dt>Poeng</dt><dd>${poengT(o.poeng || 0)} av ${poengT(o.maks)}</dd>` : ""}</dl>
         ${o.type !== "tall" ? `<ul class="jk-alt">${o.alternativer.map((a, i) => `<li><b>${BOKST[i]}</b> ${esc(a)}</li>`).join("")}</ul>` : ""}
         ${o.forklaring ? `<p class="jk-forklaring">${esc(o.forklaring)}</p>` : ""}</div>`).join("")}</div>`;
-      ut.innerHTML = html; return;
+      ut.innerHTML = html; koblePdf(l); return;
     }
 
     // Mens luka er åpen, får bare godkjente klasser oppgavene (se jk_kalender i Supabase)
@@ -257,6 +259,7 @@
       ${kanSvare ? '<button class="knapp" type="submit">Lever svar</button>' : ""}
     </form>`;
     ut.innerHTML = html;
+    koblePdf(l);
 
     const skjema = $("jk-svarskjema");
     for (const inp of skjema.querySelectorAll(".jk-tallfelt input")) {
@@ -275,6 +278,12 @@
       k.focus();
     });
     if (kanSvare) skjema.onsubmit = (e) => { e.preventDefault(); lever(l, skjema); };
+  }
+
+  // Knappen for utskrift (js/jk-utskrift.js)
+  function koblePdf(l) {
+    const k = $("jk-pdf");
+    if (k) k.onclick = () => JK_UTSKRIFT.skrivUt(l, FAGNAVN[fag], kal.aar, datoKl(l.frist));
   }
 
   async function lever(l, skjema) {
