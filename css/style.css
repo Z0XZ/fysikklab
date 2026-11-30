@@ -686,6 +686,10 @@ h2[data-tid]::after { content: attr(data-tid); display: inline-block; vertical-a
 .fg-verktoy h2 { display: none; }
 .fg-verktoy button { display: flex; align-items: center; gap: .45rem; font: inherit; font-size: .875rem; line-height: 1.2; padding: .35rem .5rem; border: 1px solid var(--rute-sterk); border-radius: 6px; background: var(--flate); color: var(--blekk); cursor: pointer; }
 .fg-verktoy button:hover { border-color: var(--f1); color: var(--f1); }
+/* Kretstegneren (js/kretstegner.js) bruker oppsettet til figurgeneratoren. Valgt verktøy er markert. */
+.fg-verktoy button[aria-pressed="true"] { border-color: var(--f1); color: var(--f1); background: var(--flate); box-shadow: inset 0 0 0 1px var(--f1); }
+.kt-verdiliste { display: grid; gap: .1rem; margin-top: .4rem; }
+.kt-verdiliste label.avkrysning { margin-top: .3rem; font-family: var(--serif); font-size: .95rem; }
 .fg-verktoy svg { width: 24px; height: 16px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
 .fg-lerret { border: 1px solid var(--rute-sterk); border-radius: 8px; overflow: hidden; background: #ffffff; }
 .fg-lerret svg { display: block; width: 100%; height: auto; touch-action: none; user-select: none; -webkit-user-select: none; }

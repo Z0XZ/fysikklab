@@ -65,28 +65,29 @@
 
   // ---------- Komponentene ----------
   // h er halve lengden av symbolet langs ledningen, d er hvor langt etiketten skal stå fra ledningen.
+  // enhet og verdinavn: størrelsen læreren kan skrive inn. beregnet: verdien regnes ut fra kretsen.
   const T = {
     ledning: { navn: "Ledning", h: 0, d: 14, etikett: false },
-    motstand: { navn: "Motstand", h: 30, d: 22, std: "R" },
-    reostat: { navn: "Variabel motstand", h: 30, d: 28, std: "R" },
-    lampe: { navn: "Lyspære", h: 16, d: 24, std: "" },
-    batteri: { navn: "Batteri (celle)", h: 7, d: 34, std: "", retning: true, pm: true },
-    batterier: { navn: "Batteri med flere celler", h: 21, d: 34, std: "", retning: true, pm: true },
-    likspenning: { navn: "Spenningskilde", h: 18, d: 28, std: "", retning: true, pm: true },
-    veksel: { navn: "Vekselspenningskilde", h: 18, d: 28, std: "" },
+    motstand: { navn: "Motstand", h: 30, d: 22, std: "R", enhet: "Ω", verdinavn: "Resistans" },
+    reostat: { navn: "Variabel motstand", h: 30, d: 28, std: "R", enhet: "Ω", verdinavn: "Resistans" },
+    lampe: { navn: "Lyspære", h: 16, d: 24, std: "", enhet: "Ω", verdinavn: "Resistans" },
+    batteri: { navn: "Batteri (celle)", h: 7, d: 34, std: "\\varepsilon", retning: true, pm: true, enhet: "V", verdinavn: "Ems", indre: true },
+    batterier: { navn: "Batteri med flere celler", h: 21, d: 34, std: "\\varepsilon", retning: true, pm: true, enhet: "V", verdinavn: "Ems", indre: true },
+    likspenning: { navn: "Spenningskilde", h: 18, d: 28, std: "U", retning: true, pm: true, enhet: "V", verdinavn: "Spenning", indre: true },
+    veksel: { navn: "Vekselspenningskilde", h: 18, d: 28, std: "U", enhet: "V", verdinavn: "Spenning (effektivverdi)" },
     bryter: { navn: "Bryter", h: 22, d: 28, std: "", bryter: true },
-    ampere: { navn: "Amperemeter", h: 16, d: 24, std: "" },
-    volt: { navn: "Voltmeter", h: 16, d: 24, std: "" },
+    ampere: { navn: "Amperemeter", h: 16, d: 24, std: "", enhet: "A", beregnet: true },
+    volt: { navn: "Voltmeter", h: 16, d: 24, std: "", enhet: "V", beregnet: true },
     diode: { navn: "Diode", h: 12, d: 22, std: "", retning: true },
     lysdiode: { navn: "Lysdiode", h: 12, d: 30, std: "", retning: true },
-    kondensator: { navn: "Kondensator", h: 7, d: 26, std: "C" },
-    spole: { navn: "Spole", h: 28, d: 20, std: "L" },
-    sikring: { navn: "Sikring", h: 24, d: 18, std: "" },
+    kondensator: { navn: "Kondensator", h: 7, d: 26, std: "C", enhet: "µF", verdinavn: "Kapasitans" },
+    spole: { navn: "Spole", h: 28, d: 20, std: "L", enhet: "H", verdinavn: "Induktans" },
+    sikring: { navn: "Sikring", h: 24, d: 18, std: "", enhet: "A", verdinavn: "Merkestrøm" },
     motor: { navn: "Motor", h: 18, d: 28, std: "" },
-    spenningspil: { navn: "Spenningspil", h: 0, d: 16, std: "U", retning: true },
+    spenningspil: { navn: "Spenningspil", h: 0, d: 16, std: "U", retning: true, enhet: "V", verdinavn: "Spenning" },
     knute: { navn: "Knutepunkt", punkt: true },
     klemme: { navn: "Tilkoblingspunkt", punkt: true, std: "A" },
-    strompil: { navn: "Strømpil", punkt: true, std: "I" },
+    strompil: { navn: "Strømpil", punkt: true, std: "I", enhet: "A", beregnet: true },
     tekst: { navn: "Tekst", punkt: true, std: "Tekst" },
   };
 
@@ -154,19 +155,23 @@
         const pp = [mx - ux * avst * sn + nx * ut2, my - uy * avst * sn + ny * ut2], pm = [mx + ux * avst * sn + nx * ut2, my + uy * avst * sn + ny * ut2];
         ut += tekstSVG("+", pp[0], pp[1], 18) + tekstSVG("−", pm[0], pm[1], 18);
       }
-      if (t.etikett !== false && e.etikett) { const S = e.str || 20, p = etikettPos(e, S); ut += tekstSVG(e.etikett, p.x, p.y, S, p.anker); }
+      const et = t.etikett === false ? "" : etikettTekst(e);
+      if (et) { const S = e.str || 20, p = etikettPos(e, S); ut += tekstSVG(et, p.x, p.y, S, p.anker); }
     } else {
       const [x, y] = e.p, S = e.str || 20;
       if (e.type === "knute") ut += `<circle cx="${f(x)}" cy="${f(y)}" r="${f(lw * 2.4)}" fill="#000"/>`;
       if (e.type === "klemme") { ut += `<circle cx="${f(x)}" cy="${f(y)}" r="5" fill="#fff" stroke="#000" stroke-width="${lw}"/>`; if (e.etikett) ut += tekstSVG(e.etikett, x + (e.side === 1 ? 12 : -12), y - 14, S, e.side === 1 ? "venstre" : "hoyre"); }
       if (e.type === "strompil") {
-        const v = (e.vinkel || 0) * Math.PI / 180, ux = Math.cos(v), uy = Math.sin(v), nx = -uy, ny = ux;
+        // Pila snus automatisk hvis strømmen går motsatt vei (kan slås av)
+        const Ip = e.folg !== false ? pilStrom(e) : null, vinkel = (e.vinkel || 0) + (Ip !== null && Ip < 0 ? 180 : 0);
+        const v = vinkel * Math.PI / 180, ux = Math.cos(v), uy = Math.sin(v), nx = -uy, ny = ux;
         ut += `<path d="M${f(x + ux * 8)} ${f(y + uy * 8)}L${f(x - ux * 8 + nx * 6)} ${f(y - uy * 8 + ny * 6)}L${f(x - ux * 8 - nx * 6)} ${f(y - uy * 8 - ny * 6)}Z" fill="#000"/>`;
         // Etiketten står over en vannrett pil og til høyre for en loddrett (side = 1 gir motsatt side), uansett pilretning
-        if (e.etikett) {
+        const et = etikettTekst(e).replace(/= −/, "= ");
+        if (et) {
           const sd = e.side === 1 ? 1 : -1, loddrett = Math.abs(uy) > 0.7;
           const px = loddrett ? x - sd * 14 : x, py = loddrett ? y : y + sd * 20;
-          ut += tekstSVG(e.etikett, px, py, S, loddrett ? (px > x ? "venstre" : "hoyre") : "midt");
+          ut += tekstSVG(et, px, py, S, loddrett ? (px > x ? "venstre" : "hoyre") : "midt");
         }
       }
       if (e.type === "tekst") ut += tekstSVG(e.tekst || "", x, y, S, "midt");
@@ -195,6 +200,132 @@
     return [...teller].filter(([, n]) => n >= 3).map(([k]) => k.split(",").map(Number));
   }
 
+  // ---------- Utregning av strømmer og spenninger ----------
+  // Modifisert nodeanalyse: Ukjente er potensialet i hvert punkt og strømmen gjennom hver spenningskilde.
+  // Ledninger, amperemetre, lukkede brytere, sikringer og spoler har resistans 10⁻⁶ Ω. Voltmetre og kondensatorer
+  // leder ikke (likestrøm i likevekt). En spenningskilde med indre resistans r er en ideell kilde i serie med r.
+  // Ledninger deles der en annen ende eller et knutepunkt ligger midt på dem. I hver del av kretsen som henger
+  // sammen, settes potensialet i ett punkt til null.
+  const LEDER = new Set(["ledning", "ampere", "bryter", "sikring", "spole"]);
+  const MOTST = new Set(["motstand", "reostat", "lampe"]);
+  const KILDE = new Set(["batteri", "batterier", "likspenning"]);
+  const IKKE_LINEAER = { diode: "en diode", lysdiode: "en lysdiode", motor: "en motor", veksel: "en vekselspenningskilde" };
+  const RLED = 1e-6;
+  const tall = (v) => { const t = String(v ?? "").trim().replace(",", ".").replace("−", "-"); if (!t) return null; const x = Number(t); return isFinite(x) ? x : null; };
+  let res = { ok: false, melding: "" };
+  function los() {
+    const deler = krets.el.filter((e) => !T[e.type].punkt && e.type !== "spenningspil");
+    if (!deler.some((e) => KILDE.has(e.type))) return { ok: false, melding: "Kretsen har ingen spenningskilde, så strømmene regnes ikke ut." };
+    for (const e of deler) {
+      if (IKKE_LINEAER[e.type]) return { ok: false, melding: `Kretsen inneholder ${IKKE_LINEAER[e.type]}, så strømmene regnes ikke ut. Skriv inn verdiene selv med tekst.` };
+      if (MOTST.has(e.type) && !(tall(e.verdi) > 0)) return { ok: false, melding: "Skriv inn resistansen til alle motstandene og lyspærene, så regnes strømmene ut." };
+      if (KILDE.has(e.type) && tall(e.verdi) === null) return { ok: false, melding: "Skriv inn emsen til alle batteriene, så regnes strømmene ut." };
+    }
+    const nk = (p) => Math.round(p[0]) + "," + Math.round(p[1]);
+    const punkter = deler.flatMap((e) => [e.a, e.b]).concat(krets.el.filter((e) => e.type === "knute").map((e) => e.p));
+    const greiner = [];
+    for (const e of deler) {
+      if (e.type !== "ledning") { greiner.push({ e, a: e.a, b: e.b }); continue; }
+      const dx = e.b[0] - e.a[0], dy = e.b[1] - e.a[1], L2 = dx * dx + dy * dy || 1, us = [0, 1];
+      for (const p of punkter) {
+        const u = ((p[0] - e.a[0]) * dx + (p[1] - e.a[1]) * dy) / L2;
+        if (u > 1e-3 && u < 1 - 1e-3 && Math.hypot(e.a[0] + u * dx - p[0], e.a[1] + u * dy - p[1]) < 0.5) us.push(u);
+      }
+      us.sort((x, y) => x - y);
+      const pt = (u) => [e.a[0] + u * dx, e.a[1] + u * dy];
+      for (let i = 0; i + 1 < us.length; i++) if (us[i + 1] - us[i] > 1e-6) greiner.push({ e, a: pt(us[i]), b: pt(us[i + 1]) });
+    }
+    const idx = new Map(), node = (p) => { const k = nk(p); if (!idx.has(k)) idx.set(k, idx.size); return idx.get(k); };
+    for (const g of greiner) { g.na = node(g.a); g.nb = node(g.b); }
+    let n = idx.size;
+    const kilder = [];
+    for (const g of greiner) if (KILDE.has(g.e.type)) {
+      // Plusspolen (den lange plata) ligger mot a, eller mot b hvis komponenten er snudd
+      const pl = g.e.snudd ? g.nb : g.na, mi = g.e.snudd ? g.na : g.nb, r = Math.max(0, tall(g.e.r) || 0);
+      kilder.push({ g, pl, mi, E: tall(g.e.verdi), r, inn: r > 0 ? n++ : mi });
+    }
+    const M = n + kilder.length, G = Array.from({ length: M }, () => new Float64Array(M)), b = new Float64Array(M);
+    const forelder = Array.from({ length: n }, (_, k) => k), rot = (k) => (forelder[k] === k ? k : (forelder[k] = rot(forelder[k])));
+    const knytt = (x, y) => { forelder[rot(x)] = rot(y); };
+    const leggR = (x, y, R) => { const g = 1 / R; G[x][x] += g; G[y][y] += g; G[x][y] -= g; G[y][x] -= g; knytt(x, y); };
+    for (const g of greiner) {
+      const t = g.e.type;
+      if (LEDER.has(t)) { if (!(t === "bryter" && g.e.apen)) leggR(g.na, g.nb, RLED); }
+      else if (MOTST.has(t)) leggR(g.na, g.nb, tall(g.e.verdi));
+    }
+    kilder.forEach((k, i) => {
+      const j = n + i;
+      if (k.r > 0) leggR(k.inn, k.mi, k.r);
+      // V(pluss) − V(inn) = ε. Strømmen j går inn i kilden ved plusspolen.
+      G[k.pl][j] += 1; G[k.inn][j] -= 1; G[j][k.pl] += 1; G[j][k.inn] -= 1; b[j] = k.E; knytt(k.pl, k.inn);
+    });
+    const referanse = new Set(); for (let x = 0; x < n; x++) referanse.add(rot(x));
+    for (const x of referanse) { G[x].fill(0); G[x][x] = 1; b[x] = 0; }
+    for (let c = 0; c < M; c++) {
+      let piv = c; for (let rr = c + 1; rr < M; rr++) if (Math.abs(G[rr][c]) > Math.abs(G[piv][c])) piv = rr;
+      if (Math.abs(G[piv][c]) < 1e-12) return { ok: false, melding: "Kretsen kan ikke regnes ut. Er et ideelt batteri kortsluttet, eller koblet i parallell med et annet?" };
+      [G[c], G[piv]] = [G[piv], G[c]]; [b[c], b[piv]] = [b[piv], b[c]];
+      for (let rr = c + 1; rr < M; rr++) { const fk = G[rr][c] / G[c][c]; if (!fk) continue; for (let cc = c; cc < M; cc++) G[rr][cc] -= fk * G[c][cc]; b[rr] -= fk * b[c]; }
+    }
+    const x = new Float64Array(M);
+    for (let rr = M - 1; rr >= 0; rr--) { let sum = b[rr]; for (let cc = rr + 1; cc < M; cc++) sum -= G[rr][cc] * x[cc]; x[rr] = sum / G[rr][rr]; }
+    // Strøm fra a til b i hver grein
+    let maks = 0;
+    for (const g of greiner) {
+      const t = g.e.type;
+      if (LEDER.has(t)) g.I = t === "bryter" && g.e.apen ? 0 : (x[g.na] - x[g.nb]) / RLED;
+      else if (MOTST.has(t)) g.I = (x[g.na] - x[g.nb]) / tall(g.e.verdi);
+      else g.I = 0;
+      maks = Math.max(maks, Math.abs(g.I));
+    }
+    kilder.forEach((k, i) => { const j = x[n + i]; k.g.I = k.pl === k.g.na ? j : -j; maks = Math.max(maks, Math.abs(j)); });
+    if (maks > 1e4) return { ok: false, melding: "Kretsen er kortsluttet, så strømmen blir svært stor." };
+    const I = new Map(), U = new Map();
+    for (const g of greiner) { if (!I.has(g.e.id)) I.set(g.e.id, g.I); }
+    for (const e of deler) U.set(e.id, x[idx.get(nk(e.a))] - x[idx.get(nk(e.b))]);
+    return { ok: true, I, U, greiner, melding: "" };
+  }
+  // Strømmen i pilas retning, fra greina pila ligger på
+  function pilStrom(e) {
+    if (!res.ok) return null;
+    const v = (e.vinkel || 0) * Math.PI / 180, ux = Math.cos(v), uy = Math.sin(v);
+    for (const g of res.greiner) {
+      const dx = g.b[0] - g.a[0], dy = g.b[1] - g.a[1], L = Math.hypot(dx, dy); if (!L) continue;
+      const u = ((e.p[0] - g.a[0]) * dx + (e.p[1] - g.a[1]) * dy) / (L * L);
+      if (u < -1e-3 || u > 1 + 1e-3 || Math.hypot(g.a[0] + u * dx - e.p[0], g.a[1] + u * dy - e.p[1]) > 1) continue;
+      const prikk = (ux * dx + uy * dy) / L;
+      if (Math.abs(prikk) < 0.5) continue;
+      return g.I * Math.sign(prikk);
+    }
+    return null;
+  }
+  function beregn(e) {
+    if (!res.ok) return null;
+    if (e.type === "ampere") return res.I.has(e.id) ? Math.abs(res.I.get(e.id)) : null;
+    if (e.type === "volt") return res.U.has(e.id) ? Math.abs(res.U.get(e.id)) : null;
+    if (e.type === "strompil") return pilStrom(e);
+    return null;
+  }
+  const kommaTekst = (v) => String(v).trim().replace(".", ",").replace("-", "−");
+  // Tre gjeldende siffer (avrundes først, så 0,99999 blir 1,00 og ikke 1,000)
+  const tre = (x) => { const a = Number(Math.abs(x).toPrecision(3)); if (a < 1e-9) return "0"; const d = Math.max(0, 2 - Math.floor(Math.log10(a))); return kommaTekst(a >= 100 ? Math.round(a) : a.toFixed(d)); };
+  // Verditeksten til et element, for eksempel «10 Ω», eller null hvis den ikke finnes
+  function verdiTekst(e) {
+    const t = T[e.type];
+    if (!t.enhet) return null;
+    if (t.beregnet) { const v = beregn(e); return v === null ? null : tre(v) + " " + t.enhet; }
+    if (tall(e.verdi) === null) return null;
+    let s = kommaTekst(e.verdi) + " " + t.enhet;
+    if (t.indre && tall(e.r) > 0) s += ", r = " + kommaTekst(e.r) + " Ω";
+    return s;
+  }
+  function etikettTekst(e) {
+    const navn = e.etikett || "";
+    if (!e.vis) return navn;
+    const v = verdiTekst(e);
+    return v === null ? navn : navn ? `${navn} = ${v}` : v;
+  }
+
   // ---------- Tilstand ----------
   let krets = { el: [], neste: 1 }, valgt = null, verktoy = "velg", drag = null, hist = [], hpos = -1;
   const lw = () => Number($("kt-lw").value) || 2;
@@ -202,6 +333,7 @@
   const fest = (v) => ($("kt-fest").checked ? Math.round(v / RUTE) * RUTE : Math.round(v));
 
   function tegnAlt() {
+    res = los();
     const w = lw();
     let s = krets.el.map((e) => elementSVG(e, true, w)).join("");
     if ($("kt-auto").checked) s += knutepunkter().map(([x, y]) => `<circle cx="${x}" cy="${y}" r="${f(w * 2.4)}" fill="#000" pointer-events="none"/>`).join("");
@@ -238,20 +370,41 @@
   $("kt-gjorom").addEventListener("click", gjorOm);
 
   // ---------- Panel ----------
+  // Symbolet som HTML, for eksempel R_1 → R<sub>1</sub>
+  const symHTML = (t) => tolk(t).map((d) => (d.niv < 0 ? `<sub>${esc(d.t)}</sub>` : d.niv > 0 ? `<sup>${esc(d.t)}</sup>` : d.k ? `<i>${esc(d.t)}</i>` : esc(d.t))).join("");
+  const harVerdi = (e) => T[e.type].enhet && (T[e.type].beregnet || tall(e.verdi) !== null);
   function visPanel() {
     const e = finn(valgt);
-    if (!e && krets.mal && malApen && MALER[krets.mal.k]) { visMalPanel(); return; }
     if (!e) {
-      panel.innerHTML = (krets.mal && MALER[krets.mal.k] && verktoy === "velg" ? `<div class="fg-knapperad" style="margin:0 0 .8rem"><button type="button" class="knapp liten" data-mal="apne">Endre tallene i malen</button></div>` : "") + `<h3>${verktoy === "velg" ? "Ingen ting valgt" : T[verktoy].navn}</h3>` + (verktoy === "velg"
-        ? `<p>Klikk på noe i kretsen for å endre det, eller velg en komponent fra listen og tegn den.</p>`
-        : T[verktoy].punkt ? `<p>Klikk der du vil sette den.</p>` : `<p>Dra fra et punkt til et annet i rutenettet. ${verktoy === "ledning" ? "" : "Et klikk gir en komponent med standard lengde."} Hold inne Shift for å tegne på skrå.</p>`) +
-        `<p class="fg-hjelp"><strong>Hurtigtaster:</strong> Delete sletter, piltastene flytter, R roterer, Ctrl/Cmd + D dupliserer, Ctrl/Cmd + Z angrer og Esc går tilbake til «Velg».</p>`;
+      let h = `<h3>${verktoy === "velg" ? "Tallverdier i figuren" : T[verktoy].navn}</h3>`;
+      if (verktoy !== "velg") {
+        h += T[verktoy].punkt ? `<p>Klikk der du vil sette den.</p>` : `<p>Dra fra et punkt til et annet i rutenettet. ${verktoy === "ledning" ? "" : "Et klikk gir en komponent med standard lengde."} Hold inne Shift for å tegne på skrå.</p>`;
+      } else {
+        const liste = krets.el.filter(harVerdi);
+        if (liste.length) {
+          h += `<p class="fg-hjelp">Kryss av for verdiene som skal stå i figuren. Det elevene skal regne ut, lar du stå uten kryss.</p><div class="kt-verdiliste">`;
+          for (const x of liste) {
+            const v = verdiTekst(x), navn = x.etikett ? symHTML(x.etikett) : T[x.type].navn.toLowerCase();
+            h += `<label class="avkrysning"><input type="checkbox" data-vis="${x.id}"${x.vis ? " checked" : ""}><span>${navn}${v ? ` = ${esc(v.replace(/\*/g, ""))}` : " (ikke regnet ut)"}</span></label>`;
+          }
+          h += `</div><div class="fg-knapperad"><button type="button" class="knapp liten lys" data-alle="1">Vis alle</button><button type="button" class="knapp liten lys" data-alle="0">Skjul alle</button></div>`;
+        } else h += `<p>Klikk på en komponent for å gi den navn og verdi, eller start fra en mal.</p>`;
+        if (!res.ok && res.melding && krets.el.length) h += `<p class="fg-hjelp">${esc(res.melding)}</p>`;
+        else if (res.ok) h += `<p class="fg-hjelp">Strømmene i amperemetre og strømpiler og spenningene i voltmetre er regnet ut fra kretsen.</p>`;
+      }
+      h += `<p class="fg-hjelp"><strong>Hurtigtaster:</strong> Delete sletter, piltastene flytter, R roterer, Ctrl/Cmd + D dupliserer, Ctrl/Cmd + Z angrer og Esc går tilbake til «Velg».</p>`;
+      panel.innerHTML = h;
       return;
     }
     const t = T[e.type];
     let h = `<h3>${t.navn}</h3>`;
     if (e.type === "tekst") h += `<label for="kt-f-tekst">Tekst<input id="kt-f-tekst" data-k="tekst" type="text" value="${esc(e.tekst || "")}" autocomplete="off" spellcheck="false"></label>`;
-    else if (t.etikett !== false && e.type !== "knute") h += `<label for="kt-f-etikett">Etikett<input id="kt-f-etikett" data-k="etikett" type="text" value="${esc(e.etikett || "")}" autocomplete="off" spellcheck="false"></label><span class="fg-hjelp">R_1 gir R₁, \\varepsilon gir ε, \\Omega gir Ω. For eksempel R_1 = 10 \\Omega.</span>`;
+    else if (t.etikett !== false && e.type !== "knute") h += `<label for="kt-f-etikett">Navn<input id="kt-f-etikett" data-k="etikett" type="text" value="${esc(e.etikett || "")}" autocomplete="off" spellcheck="false"></label><span class="fg-hjelp">R_1 gir R₁, \\varepsilon gir ε og \\Omega gir Ω.</span>`;
+    if (t.enhet && !t.beregnet) h += `<label for="kt-f-verdi">${t.verdinavn} (${t.enhet})<input id="kt-f-verdi" data-k="verdi" type="text" inputmode="decimal" value="${esc(e.verdi ?? "")}" autocomplete="off"></label>`;
+    if (t.indre) h += `<label for="kt-f-r">Indre resistans r (Ω)<input id="kt-f-r" data-k="r" type="text" inputmode="decimal" value="${esc(e.r ?? "")}" placeholder="0" autocomplete="off"></label>`;
+    if (t.beregnet) { const v = verdiTekst(e); h += `<p>${v ? `Regnet ut: <strong>${esc(v)}</strong>` : esc(res.melding || "Verdien kan ikke regnes ut her.")}</p>`; }
+    if (t.enhet) h += `<label class="avkrysning" for="kt-f-vis"><input id="kt-f-vis" data-k="vis" type="checkbox"${e.vis ? " checked" : ""}>Vis verdien i figuren</label>`;
+    if (e.type === "strompil") h += `<label class="avkrysning" for="kt-f-folg"><input id="kt-f-folg" data-k="folg" type="checkbox"${e.folg !== false ? " checked" : ""}>Pila følger strømretningen</label><span class="fg-hjelp">Legg pila på en ledning eller ved siden av en komponent, så regnes strømmen ut.</span>`;
     if (e.type !== "knute" && e.type !== "ledning") h += `<label for="kt-f-str">Skriftstørrelse<input id="kt-f-str" data-k="str" type="number" min="10" max="40" step="1" value="${e.str || 20}"></label>`;
     if (t.bryter) h += `<label class="avkrysning" for="kt-f-apen"><input id="kt-f-apen" data-k="apen" type="checkbox"${e.apen ? " checked" : ""}>Åpen bryter</label>`;
     if (t.pm) h += `<label class="avkrysning" for="kt-f-pm"><input id="kt-f-pm" data-k="pm" type="checkbox"${e.pm !== false ? " checked" : ""}>Vis + og −</label>`;
@@ -264,13 +417,26 @@
     h += `<div class="fg-knapperad">${knapper.map(([k, n]) => `<button type="button" class="knapp liten lys" data-gjor="${k}">${n}</button>`).join("")}</div>`;
     panel.innerHTML = h;
   }
+  // Oppdaterer de utregnede tallene i panelet uten å bygge det på nytt (så feltet beholder fokus)
+  function oppdaterTallIPanel() {
+    const e = finn(valgt);
+    if (e && T[e.type].beregnet) { const p = panel.querySelector("p"); const v = verdiTekst(e); if (p) p.innerHTML = v ? `Regnet ut: <strong>${esc(v)}</strong>` : esc(res.melding || "Verdien kan ikke regnes ut her."); }
+  }
   panel.addEventListener("input", (ev) => {
-    const e = finn(valgt), k = ev.target.dataset.k; if (!e || !k) return;
-
-    if (ev.target.type === "checkbox") e[k] = ev.target.checked;
-    else if (ev.target.type === "number") { const v = Number(ev.target.value); if (v > 0) e[k] = v; }
-    else e[k] = ev.target.value;
-    tegnAlt();
+    const t = ev.target;
+    if (t.dataset.vis) { const x = finn(+t.dataset.vis); if (x) { x.vis = t.checked; tegnAlt(); lagre(); } return; }
+    const e = finn(valgt), k = t.dataset.k; if (!e || !k) return;
+    if (t.type === "checkbox") e[k] = t.checked;
+    else if (t.type === "number") { const v = Number(t.value); if (v > 0) e[k] = v; }
+    else e[k] = t.value;
+    // Når læreren skriver inn en verdi, vises den i figuren
+    if (k === "verdi" && e.vis === undefined) { e.vis = true; const c = $("kt-f-vis"); if (c) c.checked = true; }
+    tegnAlt(); oppdaterTallIPanel();
+  });
+  panel.addEventListener("click", (ev) => {
+    const b = ev.target.closest("[data-alle]"); if (!b) return;
+    for (const x of krets.el) if (harVerdi(x)) x.vis = b.dataset.alle === "1";
+    tegnAlt(); lagre(); visPanel();
   });
   panel.addEventListener("change", lagre);
   panel.addEventListener("click", (ev) => { const b = ev.target.closest("[data-gjor]"); if (b) gjor(b.dataset.gjor); });
@@ -316,7 +482,7 @@
     if (hd && finn(valgt)) drag = { modus: "h", h: hd.dataset.h, endret: false };
     else {
       const g = ev.target.closest("[data-id]");
-      if (g) { malApen = false; valgt = +g.dataset.id; drag = { modus: "flytt", start: q, orig: kopi(finn(valgt)), endret: false }; }
+      if (g) { valgt = +g.dataset.id; drag = { modus: "flytt", start: q, orig: kopi(finn(valgt)), endret: false }; }
       else { valgt = null; drag = null; }
       visPanel();
     }
@@ -346,6 +512,8 @@
     const endret = drag.endret; drag = null;
     if (endret) lagre();
     tegnAlt();
+    // Tallene kan ha endret seg når noe er flyttet
+    if (endret) { if (finn(valgt)) oppdaterTallIPanel(); else visPanel(); }
   }
   svg.addEventListener("pointerup", slipp);
   svg.addEventListener("pointercancel", slipp);
@@ -380,171 +548,87 @@
   for (const b of app.querySelectorAll("[data-ny]")) b.addEventListener("click", () => velgVerktoy(b.dataset.ny));
 
   // ---------- Maler ----------
-  // En mal har en liste med tall (param) og en funksjon el(v, L) som lager elementene. L(symbol) gir etiketten:
-  // «R_1 = 4,0 Ω» hvis verdien skal vises, ellers bare «R_1». regn(v) gir størrelsene elevene kan regne ut
-  // (strømmer og det måleinstrumentene viser). Som i figurgeneratoren velger læreren hvilke verdier som står i figuren.
-  const k = (type, a, b, etikett = "", x = {}) => Object.assign({ type, a, b, etikett, side: -1 }, x);
+  // k(type, a, b, navn, verdi, ekstra). Gitte verdier vises fra start, utregnede (måleinstrumenter og strømpiler) ikke.
+  const k = (type, a, b, etikett = "", verdi, x = {}) => Object.assign({ type, a, b, etikett, side: -1 }, verdi !== undefined && verdi !== null ? { verdi: String(verdi), vis: true } : {}, x);
   const lin = (...pts) => pts.slice(1).map((p, i) => k("ledning", pts[i], p));
-  const pil = (p, vinkel, etikett, side = -1) => ({ type: "strompil", p, vinkel, etikett, side });
-  const P = (k2, navn, std, enhet, sym, step = 0.5) => ({ k: k2, navn, std, enhet, sym, step });
-  const komma = (x) => String(x).replace(".", ",").replace("-", "−");
-  // Beregnede verdier med tre gjeldende siffer
-  const tre = (x) => { if (!isFinite(x)) return "–"; const a = Math.abs(x); return komma(a >= 100 ? Math.round(x) : Number(x.toPrecision(3)).toFixed(Math.max(0, 2 - Math.floor(Math.log10(a || 1))))); };
-  const pilVinkel = (I, v) => (I < 0 ? (v + 180) % 360 : v);
+  const pil = (p, vinkel, etikett, side = -1) => ({ type: "strompil", p, vinkel, etikett, side, vis: false });
+  const instr = (type, a, b, etikett = "", x = {}) => Object.assign({ type, a, b, etikett, side: -1, vis: false }, x);
   const MALER = {
-    serie: { navn: "To motstander i serie", param: [P("e", "Ems ε", 12, "V", "\\varepsilon"), P("R1", "R₁", 4, "Ω", "R_1"), P("R2", "R₂", 8, "Ω", "R_2")],
-      regn: (v) => { const I = v.e / (v.R1 + v.R2); return [["I", I, "A"], ["U_1", I * v.R1, "V"], ["U_2", I * v.R2, "V"]]; },
-      el: (v, L) => [
-        k("batteri", [200, 250], [200, 350], L("\\varepsilon"), { side: 1 }), ...lin([200, 250], [200, 200], [275, 200]), k("motstand", [275, 200], [375, 200], L("R_1")),
-        ...lin([375, 200], [450, 200]), k("motstand", [450, 200], [550, 200], L("R_2")), ...lin([550, 200], [625, 200], [625, 400], [475, 400]),
-        k("ampere", [475, 400], [375, 400], L("I"), { side: 1 }), ...lin([375, 400], [200, 400], [200, 350])] },
-    serie3: { navn: "Tre motstander i serie, med voltmeter", param: [P("e", "Ems ε", 9, "V", "\\varepsilon"), P("R1", "R₁", 10, "Ω", "R_1"), P("R2", "R₂", 20, "Ω", "R_2"), P("R3", "R₃", 30, "Ω", "R_3")],
-      regn: (v) => { const I = v.e / (v.R1 + v.R2 + v.R3); return [["I", I, "A"], ["U_2", I * v.R2, "V"]]; },
-      el: (v, L) => [
-        k("batteri", [175, 250], [175, 350], L("\\varepsilon"), { side: 1 }), ...lin([175, 250], [175, 200], [225, 200]), k("motstand", [225, 200], [325, 200], L("R_1"), { side: 1 }),
-        ...lin([325, 200], [375, 200]), k("motstand", [375, 200], [475, 200], L("R_2"), { side: 1 }), ...lin([475, 200], [525, 200]), k("motstand", [525, 200], [625, 200], L("R_3"), { side: 1 }),
-        ...lin([625, 200], [675, 200], [675, 400], [475, 400]), k("ampere", [475, 400], [375, 400], L("I"), { side: 1 }), ...lin([375, 400], [175, 400], [175, 350]),
-        ...lin([375, 200], [375, 125], [400, 125]), k("volt", [400, 125], [450, 125], L("U_2")), ...lin([450, 125], [475, 125], [475, 200])] },
-    parallell: { navn: "To motstander i parallell", param: [P("e", "Ems ε", 12, "V", "\\varepsilon"), P("R1", "R₁", 6, "Ω", "R_1"), P("R2", "R₂", 12, "Ω", "R_2"), { k: "piler", navn: "Strømpiler i greinene", av: true, std: true }],
-      regn: (v) => { const I1 = v.e / v.R1, I2 = v.e / v.R2; return [["I", I1 + I2, "A"], ["I_1", I1, "A"], ["I_2", I2, "A"]]; },
-      el: (v, L) => [
-        k("batteri", [200, 250], [200, 350], L("\\varepsilon"), { side: 1 }), ...lin([200, 250], [200, 200], [250, 200]), k("ampere", [250, 200], [350, 200], L("I")),
-        ...lin([350, 200], [450, 200], [600, 200]), k("motstand", [450, 225], [450, 375], L("R_1"), { side: 1 }), k("motstand", [600, 225], [600, 375], L("R_2"), { side: -1 }),
-        ...lin([450, 200], [450, 225]), ...lin([600, 200], [600, 225]), ...lin([450, 375], [450, 400]), ...lin([600, 375], [600, 400]),
-        ...lin([600, 400], [450, 400], [200, 400], [200, 350]),
-        ...(v.piler ? [pil([450, 237], 90, L("I_1"), 1), pil([600, 237], 90, L("I_2"), -1)] : [])] },
-    parallell3: { navn: "Tre motstander i parallell", param: [P("e", "Ems ε", 6, "V", "\\varepsilon"), P("R1", "R₁", 10, "Ω", "R_1"), P("R2", "R₂", 20, "Ω", "R_2"), P("R3", "R₃", 30, "Ω", "R_3"), { k: "piler", navn: "Strømpiler i greinene", av: true, std: true }],
-      regn: (v) => { const I1 = v.e / v.R1, I2 = v.e / v.R2, I3 = v.e / v.R3; return [["I", I1 + I2 + I3, "A"], ["I_1", I1, "A"], ["I_2", I2, "A"], ["I_3", I3, "A"]]; },
-      el: (v, L) => [
-        k("batteri", [175, 250], [175, 350], L("\\varepsilon"), { side: 1 }), ...lin([175, 250], [175, 200], [225, 200]), k("ampere", [225, 200], [325, 200], L("I")),
-        ...lin([325, 200], [400, 200], [525, 200], [650, 200]),
-        ...[[400, "R_1"], [525, "R_2"], [650, "R_3"]].flatMap(([x, s]) => [...lin([x, 200], [x, 225]), k("motstand", [x, 225], [x, 375], L(s), { side: -1 }), ...lin([x, 375], [x, 400])]),
-        ...lin([650, 400], [525, 400], [400, 400], [175, 400], [175, 350]),
-        ...(v.piler ? [pil([400, 237], 90, L("I_1"), 1), pil([525, 237], 90, L("I_2"), 1), pil([650, 237], 90, L("I_3"), 1)] : [])] },
-    blandet: { navn: "Serie og parallell (R₁ i serie med R₂ ∥ R₃)", param: [P("e", "Ems ε", 12, "V", "\\varepsilon"), P("R1", "R₁", 4, "Ω", "R_1"), P("R2", "R₂", 6, "Ω", "R_2"), P("R3", "R₃", 12, "Ω", "R_3"), { k: "piler", navn: "Strømpiler i greinene", av: true, std: true }],
-      regn: (v) => { const Rp = v.R2 * v.R3 / (v.R2 + v.R3), I = v.e / (v.R1 + Rp), U = I * Rp; return [["I", I, "A"], ["I_2", U / v.R2, "A"], ["I_3", U / v.R3, "A"], ["U_1", I * v.R1, "V"]]; },
-      el: (v, L) => [
-        k("batteri", [175, 250], [175, 350], L("\\varepsilon"), { side: 1 }), ...lin([175, 250], [175, 200], [225, 200]), k("motstand", [225, 200], [325, 200], L("R_1")),
-        ...lin([325, 200], [450, 200], [600, 200]), ...lin([450, 200], [450, 225]), k("motstand", [450, 225], [450, 375], L("R_2"), { side: 1 }), ...lin([450, 375], [450, 400]),
-        ...lin([600, 200], [600, 225]), k("motstand", [600, 225], [600, 375], L("R_3"), { side: -1 }), ...lin([600, 375], [600, 400]),
-        ...lin([600, 400], [450, 400], [375, 400]), k("ampere", [375, 400], [275, 400], L("I"), { side: 1 }), ...lin([275, 400], [175, 400], [175, 350]),
-        ...(v.piler ? [pil([450, 237], 90, L("I_2"), 1), pil([600, 237], 90, L("I_3"), -1)] : [])] },
-    deler: { navn: "Spenningsdeler med voltmeter", param: [P("e", "Spenning U₀", 9, "V", "U_0"), P("R1", "R₁", 100, "Ω", "R_1", 10), P("R2", "R₂", 50, "Ω", "R_2", 10)],
-      regn: (v) => { const I = v.e / (v.R1 + v.R2); return [["I", I, "A"], ["U_2", I * v.R2, "V"]]; },
-      el: (v, L) => [
-        k("batteri", [200, 250], [200, 350], L("U_0"), { side: 1 }), ...lin([200, 250], [200, 175], [450, 175]), k("motstand", [450, 175], [450, 275], L("R_1"), { side: 1 }),
-        k("motstand", [450, 275], [450, 375], L("R_2"), { side: 1 }), ...lin([450, 375], [450, 425], [200, 425], [200, 350]),
-        ...lin([450, 275], [600, 275]), k("volt", [600, 275], [600, 425], L("U_2"), { side: -1 }), ...lin([600, 425], [450, 425])] },
-    polspenning: { navn: "Batteri med indre resistans", param: [P("e", "Ems ε", 4.5, "V", "\\varepsilon"), P("r", "Indre resistans r", 1.5, "Ω", "r", 0.1), P("R", "Ytre resistans R", 7.5, "Ω", "R")],
-      regn: (v) => { const I = v.e / (v.R + v.r); return [["I", I, "A"], ["U", I * v.R, "V"]]; },
-      el: (v, L) => [
-        k("batteri", [200, 225], [200, 275], L("\\varepsilon"), { side: 1 }), k("motstand", [200, 275], [200, 375], L("r"), { side: 1 }),
-        ...lin([200, 225], [200, 175], [300, 175], [400, 175]), k("ampere", [400, 175], [500, 175], L("I")), ...lin([500, 175], [600, 175]),
-        k("reostat", [600, 175], [600, 425], L("R"), { side: -1 }), ...lin([600, 425], [300, 425], [200, 425], [200, 375]),
-        ...lin([300, 175], [300, 250]), k("volt", [300, 250], [300, 350], L("U"), { side: -1 }), ...lin([300, 350], [300, 425])] },
-    wheatstone: { navn: "Wheatstones bro", param: [P("e", "Ems ε", 10, "V", "\\varepsilon"), P("R1", "R₁", 100, "Ω", "R_1", 10), P("R2", "R₂", 200, "Ω", "R_2", 10), P("R3", "R₃", 150, "Ω", "R_3", 10), P("R4", "R₄", 150, "Ω", "R_4", 10)],
-      // Voltmeteret måler V_A − V_B, der A er punktet mellom R₁ og R₂, og B punktet mellom R₃ og R₄
-      regn: (v) => { const VA = v.e * v.R2 / (v.R1 + v.R2), VB = v.e * v.R4 / (v.R3 + v.R4); return [["U", VA - VB, "V"], ["I_1", v.e / (v.R1 + v.R2), "A"], ["I_3", v.e / (v.R3 + v.R4), "A"]]; },
-      el: (v, L) => [
-        k("batteri", [175, 250], [175, 350], L("\\varepsilon"), { side: 1 }), ...lin([175, 250], [175, 150], [350, 150], [550, 150]), ...lin([175, 350], [175, 450], [350, 450], [550, 450]),
-        ...lin([350, 150], [350, 175]), k("motstand", [350, 175], [350, 275], L("R_1"), { side: 1 }), ...lin([350, 275], [350, 325]), k("motstand", [350, 325], [350, 425], L("R_2"), { side: 1 }), ...lin([350, 425], [350, 450]),
-        ...lin([550, 150], [550, 175]), k("motstand", [550, 175], [550, 275], L("R_3"), { side: -1 }), ...lin([550, 275], [550, 325]), k("motstand", [550, 325], [550, 425], L("R_4"), { side: -1 }), ...lin([550, 425], [550, 450]),
-        ...lin([350, 300], [400, 300]), k("volt", [400, 300], [500, 300], L("U")), ...lin([500, 300], [550, 300]),
-        { type: "tekst", p: [328, 285], tekst: "A" }, { type: "tekst", p: [572, 285], tekst: "B" }] },
-    led: { navn: "Lysdiode med formotstand", param: [P("e", "Ems ε", 5, "V", "\\varepsilon"), P("R", "Formotstand R", 150, "Ω", "R", 10), P("Ud", "Spenning over lysdioden", 2, "V", "U_D", 0.1)],
-      regn: (v) => [["I", (v.e - v.Ud) / v.R, "A"]],
-      el: (v, L) => [
-        k("batteri", [200, 250], [200, 350], L("\\varepsilon"), { side: 1 }), ...lin([200, 250], [200, 200], [275, 200]), k("motstand", [275, 200], [400, 200], L("R")),
-        ...lin([400, 200], [475, 200]), k("lysdiode", [475, 200], [575, 200], L("U_D"), { side: 1 }), ...lin([575, 200], [625, 200], [625, 400], [475, 400]),
-        k("ampere", [475, 400], [375, 400], L("I"), { side: 1 }), ...lin([375, 400], [200, 400], [200, 350])] },
-    tobatt: { navn: "To batterier i serie", param: [P("e1", "Ems ε₁", 1.5, "V", "\\varepsilon_1", 0.1), P("e2", "Ems ε₂", 1.5, "V", "\\varepsilon_2", 0.1), P("R", "R", 6, "Ω", "R")],
-      regn: (v) => [["I", (v.e1 + v.e2) / v.R, "A"]],
-      el: (v, L) => [
-        ...lin([175, 150], [175, 175]), k("batteri", [175, 175], [175, 250], L("\\varepsilon_1"), { side: 1 }), ...lin([175, 250], [175, 275]),
-        k("batteri", [175, 275], [175, 350], L("\\varepsilon_2"), { side: 1 }), ...lin([175, 350], [175, 425]),
-        ...lin([175, 150], [575, 150], [575, 225]), k("motstand", [575, 225], [575, 350], L("R"), { side: -1 }), ...lin([575, 350], [575, 425], [425, 425]),
-        k("ampere", [425, 425], [325, 425], L("I"), { side: 1 }), ...lin([325, 425], [175, 425])] },
-    kirchhoff: { navn: "To spenningskilder (Kirchhoffs lover)", param: [P("e1", "Ems ε₁", 12, "V", "\\varepsilon_1"), P("e2", "Ems ε₂", 6, "V", "\\varepsilon_2"), P("R1", "R₁", 4, "Ω", "R_1"), P("R2", "R₂", 2, "Ω", "R_2"), P("R3", "R₃", 6, "Ω", "R_3"), { k: "piler", navn: "Strømpiler", av: true, std: true }],
-      // Potensialet i knutepunktet øverst, med nedre ledning som null: V = (ε₁/R₁ + ε₂/R₂) / (1/R₁ + 1/R₂ + 1/R₃)
-      regn: (v) => { const V = (v.e1 / v.R1 + v.e2 / v.R2) / (1 / v.R1 + 1 / v.R2 + 1 / v.R3); return [["I_1", (v.e1 - V) / v.R1, "A"], ["I_2", (v.e2 - V) / v.R2, "A"], ["I_3", V / v.R3, "A"]]; },
-      el: (v, L, r) => [
-        k("batteri", [175, 250], [175, 350], L("\\varepsilon_1"), { side: 1 }), ...lin([175, 250], [175, 200], [225, 200]), k("motstand", [225, 200], [350, 200], L("R_1")), ...lin([350, 200], [400, 200]),
-        ...lin([400, 200], [450, 200]), k("motstand", [450, 200], [575, 200], L("R_2")), ...lin([575, 200], [625, 200], [625, 250]),
-        k("batteri", [625, 250], [625, 350], L("\\varepsilon_2"), { side: -1 }), ...lin([625, 350], [625, 425], [400, 425], [175, 425], [175, 350]),
-        ...lin([400, 200], [400, 250]), k("motstand", [400, 250], [400, 375], L("R_3"), { side: -1 }), ...lin([400, 375], [400, 425]),
-        ...(v.piler ? [pil([175, 225], pilVinkel(r.I_1, 270), L("I_1"), 1), pil([625, 225], pilVinkel(r.I_2, 270), L("I_2"), -1), pil([400, 225], pilVinkel(r.I_3, 90), L("I_3"), 1)] : [])] },
+    serie: { navn: "To motstander i serie", el: () => [
+      k("batteri", [200, 250], [200, 350], "\\varepsilon", 12, { side: 1 }), ...lin([200, 250], [200, 200], [275, 200]), k("motstand", [275, 200], [375, 200], "R_1", 4),
+      ...lin([375, 200], [450, 200]), k("motstand", [450, 200], [550, 200], "R_2", 8), ...lin([550, 200], [625, 200], [625, 400], [475, 400]),
+      instr("ampere", [475, 400], [375, 400], "I", { side: 1 }), ...lin([375, 400], [200, 400], [200, 350])] },
+    serie3: { navn: "Tre motstander i serie, med voltmeter", el: () => [
+      k("batteri", [175, 250], [175, 350], "\\varepsilon", 9, { side: 1 }), ...lin([175, 250], [175, 200], [225, 200]), k("motstand", [225, 200], [325, 200], "R_1", 10, { side: 1 }),
+      ...lin([325, 200], [375, 200]), k("motstand", [375, 200], [475, 200], "R_2", 20, { side: 1 }), ...lin([475, 200], [525, 200]), k("motstand", [525, 200], [625, 200], "R_3", 30, { side: 1 }),
+      ...lin([625, 200], [675, 200], [675, 400], [475, 400]), instr("ampere", [475, 400], [375, 400], "I", { side: 1 }), ...lin([375, 400], [175, 400], [175, 350]),
+      ...lin([375, 200], [375, 125], [400, 125]), instr("volt", [400, 125], [450, 125], "U_2"), ...lin([450, 125], [475, 125], [475, 200])] },
+    parallell: { navn: "To motstander i parallell", el: () => [
+      k("batteri", [200, 250], [200, 350], "\\varepsilon", 12, { side: 1 }), ...lin([200, 250], [200, 200], [250, 200]), instr("ampere", [250, 200], [350, 200], "I"),
+      ...lin([350, 200], [450, 200], [600, 200]), k("motstand", [450, 225], [450, 375], "R_1", 6, { side: 1 }), k("motstand", [600, 225], [600, 375], "R_2", 12, { side: -1 }),
+      ...lin([450, 200], [450, 225]), ...lin([600, 200], [600, 225]), ...lin([450, 375], [450, 400]), ...lin([600, 375], [600, 400]),
+      ...lin([600, 400], [450, 400], [200, 400], [200, 350]), pil([450, 237], 90, "I_1", 1), pil([600, 237], 90, "I_2", -1)] },
+    parallell3: { navn: "Tre motstander i parallell", el: () => [
+      k("batteri", [175, 250], [175, 350], "\\varepsilon", 6, { side: 1 }), ...lin([175, 250], [175, 200], [225, 200]), instr("ampere", [225, 200], [325, 200], "I"),
+      ...lin([325, 200], [400, 200], [525, 200], [650, 200]),
+      ...[[400, "R_1", 10], [525, "R_2", 20], [650, "R_3", 30]].flatMap(([x, n, v]) => [...lin([x, 200], [x, 225]), k("motstand", [x, 225], [x, 375], n, v, { side: -1 }), ...lin([x, 375], [x, 400])]),
+      ...lin([650, 400], [525, 400], [400, 400], [175, 400], [175, 350]), pil([400, 237], 90, "I_1", 1), pil([525, 237], 90, "I_2", 1), pil([650, 237], 90, "I_3", 1)] },
+    blandet: { navn: "Serie og parallell (R₁ i serie med R₂ ∥ R₃)", el: () => [
+      k("batteri", [175, 250], [175, 350], "\\varepsilon", 12, { side: 1 }), ...lin([175, 250], [175, 200], [225, 200]), k("motstand", [225, 200], [325, 200], "R_1", 4),
+      ...lin([325, 200], [450, 200], [600, 200]), ...lin([450, 200], [450, 225]), k("motstand", [450, 225], [450, 375], "R_2", 6, { side: 1 }), ...lin([450, 375], [450, 400]),
+      ...lin([600, 200], [600, 225]), k("motstand", [600, 225], [600, 375], "R_3", 12, { side: -1 }), ...lin([600, 375], [600, 400]),
+      ...lin([600, 400], [450, 400], [375, 400]), instr("ampere", [375, 400], [275, 400], "I", { side: 1 }), ...lin([275, 400], [175, 400], [175, 350]),
+      pil([450, 237], 90, "I_2", 1), pil([600, 237], 90, "I_3", -1)] },
+    deler: { navn: "Spenningsdeler med voltmeter", el: () => [
+      k("batteri", [200, 250], [200, 350], "U_0", 9, { side: 1 }), ...lin([200, 250], [200, 175], [450, 175]), k("motstand", [450, 175], [450, 275], "R_1", 100, { side: 1 }),
+      k("motstand", [450, 275], [450, 375], "R_2", 50, { side: 1 }), ...lin([450, 375], [450, 425], [200, 425], [200, 350]),
+      ...lin([450, 275], [600, 275]), instr("volt", [600, 275], [600, 425], "U_2", { side: -1 }), ...lin([600, 425], [450, 425])] },
+    polspenning: { navn: "Batteri med indre resistans", el: () => [
+      k("batteri", [200, 225], [200, 275], "\\varepsilon", 4.5, { side: 1 }), k("motstand", [200, 275], [200, 375], "r", 1.5, { side: 1 }),
+      ...lin([200, 225], [200, 175], [300, 175], [400, 175]), instr("ampere", [400, 175], [500, 175], "I"), ...lin([500, 175], [600, 175]),
+      k("reostat", [600, 175], [600, 425], "R", 7.5, { side: -1 }), ...lin([600, 425], [300, 425], [200, 425], [200, 375]),
+      ...lin([300, 175], [300, 250]), instr("volt", [300, 250], [300, 350], "U", { side: -1 }), ...lin([300, 350], [300, 425])] },
+    wheatstone: { navn: "Wheatstones bro", el: () => [
+      k("batteri", [175, 250], [175, 350], "\\varepsilon", 10, { side: 1 }), ...lin([175, 250], [175, 150], [350, 150], [550, 150]), ...lin([175, 350], [175, 450], [350, 450], [550, 450]),
+      ...lin([350, 150], [350, 175]), k("motstand", [350, 175], [350, 275], "R_1", 100, { side: 1 }), ...lin([350, 275], [350, 325]), k("motstand", [350, 325], [350, 425], "R_2", 200, { side: 1 }), ...lin([350, 425], [350, 450]),
+      ...lin([550, 150], [550, 175]), k("motstand", [550, 175], [550, 275], "R_3", 150, { side: -1 }), ...lin([550, 275], [550, 325]), k("motstand", [550, 325], [550, 425], "R_4", 150, { side: -1 }), ...lin([550, 425], [550, 450]),
+      ...lin([350, 300], [400, 300]), instr("volt", [400, 300], [500, 300], "U"), ...lin([500, 300], [550, 300]),
+      { type: "tekst", p: [328, 285], tekst: "A" }, { type: "tekst", p: [572, 285], tekst: "B" }] },
+    led: { navn: "Lysdiode med formotstand", el: () => [
+      k("batteri", [200, 250], [200, 350], "\\varepsilon", 5, { side: 1 }), ...lin([200, 250], [200, 200], [275, 200]), k("motstand", [275, 200], [400, 200], "R", 150),
+      ...lin([400, 200], [475, 200]), k("lysdiode", [475, 200], [575, 200], "", undefined, { side: 1 }), ...lin([575, 200], [625, 200], [625, 400], [475, 400]),
+      instr("ampere", [475, 400], [375, 400], "I", { side: 1 }), ...lin([375, 400], [200, 400], [200, 350])] },
+    tobatt: { navn: "To batterier i serie", el: () => [
+      ...lin([175, 150], [175, 175]), k("batteri", [175, 175], [175, 250], "\\varepsilon_1", 1.5, { side: 1 }), ...lin([175, 250], [175, 275]),
+      k("batteri", [175, 275], [175, 350], "\\varepsilon_2", 1.5, { side: 1 }), ...lin([175, 350], [175, 425]),
+      ...lin([175, 150], [575, 150], [575, 225]), k("motstand", [575, 225], [575, 350], "R", 6, { side: -1 }), ...lin([575, 350], [575, 425], [425, 425]),
+      instr("ampere", [425, 425], [325, 425], "I", { side: 1 }), ...lin([325, 425], [175, 425])] },
+    kirchhoff: { navn: "To spenningskilder (Kirchhoffs lover)", el: () => [
+      k("batteri", [175, 250], [175, 350], "\\varepsilon_1", 12, { side: 1 }), ...lin([175, 250], [175, 200], [225, 200]), k("motstand", [225, 200], [350, 200], "R_1", 4), ...lin([350, 200], [400, 200]),
+      ...lin([400, 200], [450, 200]), k("motstand", [450, 200], [575, 200], "R_2", 2), ...lin([575, 200], [625, 200], [625, 250]),
+      k("batteri", [625, 250], [625, 350], "\\varepsilon_2", 6, { side: -1 }), ...lin([625, 350], [625, 425], [400, 425], [175, 425], [175, 350]),
+      ...lin([400, 200], [400, 250]), k("motstand", [400, 250], [400, 375], "R_3", 6, { side: -1 }), ...lin([400, 375], [400, 425]),
+      pil([175, 225], 270, "I_1", 1), pil([625, 225], 270, "I_2", -1), pil([400, 225], 90, "I_3", 1)] },
     ui: { navn: "Måling av U og I for en lyspære", el: () => [
-      k("batterier", [175, 250], [175, 375], "", { side: 1 }), ...lin([175, 250], [175, 175], [250, 175]), k("reostat", [250, 175], [375, 175]),
-      ...lin([375, 175], [450, 175]), k("lampe", [450, 175], [575, 175]), ...lin([575, 175], [650, 175], [650, 300]),
-      k("ampere", [650, 300], [650, 425], "", { side: 1 }), ...lin([650, 425], [175, 425], [175, 375]),
-      ...lin([450, 175], [450, 75], [475, 75]), k("volt", [475, 75], [550, 75]), ...lin([550, 75], [575, 75], [575, 175])] },
+      k("batterier", [175, 250], [175, 375], "", 6, { side: 1, vis: false }), ...lin([175, 250], [175, 175], [250, 175]), k("reostat", [250, 175], [375, 175], "", 20, { vis: false }),
+      ...lin([375, 175], [450, 175]), k("lampe", [450, 175], [575, 175], "", 12, { vis: false }), ...lin([575, 175], [650, 175], [650, 300]),
+      instr("ampere", [650, 300], [650, 425], "", { side: 1 }), ...lin([650, 425], [175, 425], [175, 375]),
+      ...lin([450, 175], [450, 75], [475, 75]), instr("volt", [475, 75], [550, 75]), ...lin([550, 75], [575, 75], [575, 175])] },
     lyspaerer: { navn: "Lyspærer i serie og parallell med bryter", el: () => [
-      k("batteri", [175, 250], [175, 350], "", { side: 1 }), ...lin([175, 250], [175, 200], [225, 200]), k("lampe", [225, 200], [325, 200], "A"),
-      ...lin([325, 200], [450, 200], [600, 200]), k("lampe", [450, 200], [450, 400], "B", { side: 1 }), k("lampe", [600, 200], [600, 400], "C", { side: -1 }),
-      k("bryter", [450, 400], [350, 400], "S", { side: 1, apen: true }), ...lin([600, 400], [450, 400]), ...lin([350, 400], [175, 400], [175, 350])] },
+      k("batteri", [175, 250], [175, 350], "", 9, { side: 1, vis: false }), ...lin([175, 250], [175, 200], [225, 200]), k("lampe", [225, 200], [325, 200], "A", 10, { vis: false }),
+      ...lin([325, 200], [450, 200], [600, 200]), k("lampe", [450, 200], [450, 400], "B", 10, { side: 1, vis: false }), k("lampe", [600, 200], [600, 400], "C", 10, { side: -1, vis: false }),
+      k("bryter", [450, 400], [350, 400], "S", undefined, { side: 1, apen: true }), ...lin([600, 400], [450, 400]), ...lin([350, 400], [175, 400], [175, 350])] },
     rc: { navn: "Kondensator som lades gjennom en motstand", el: () => [
-      k("batteri", [200, 250], [200, 350], "\\varepsilon", { side: 1 }), ...lin([200, 250], [200, 200], [250, 200]), k("bryter", [250, 200], [350, 200], "S", { apen: true }),
+      k("batteri", [200, 250], [200, 350], "\\varepsilon", undefined, { side: 1 }), ...lin([200, 250], [200, 200], [250, 200]), k("bryter", [250, 200], [350, 200], "S", undefined, { apen: true }),
       ...lin([350, 200], [400, 200]), k("motstand", [400, 200], [525, 200], "R"), ...lin([525, 200], [600, 200], [600, 250]),
-      k("kondensator", [600, 250], [600, 350], "C", { side: -1 }), ...lin([600, 350], [600, 400], [200, 400], [200, 350])] },
+      k("kondensator", [600, 250], [600, 350], "C", undefined, { side: -1 }), ...lin([600, 350], [600, 400], [200, 400], [200, 350])] },
     tom: { navn: "Tomt ark", el: () => [] },
   };
-  for (const [nk, m] of Object.entries(MALER)) $("kt-mal").insertAdjacentHTML("beforeend", `<option value="${nk}">${m.navn}${m.param ? " (med tall)" : ""}</option>`);
-
-  // Bygg kretsen fra malen og tallene i krets.mal
-  function byggMal() {
-    const m = MALER[krets.mal.k], v = krets.mal.v, vis = krets.mal.vis;
-    const r = {}, enheter = {}, verdier = {};
-    for (const [sym, x, enh] of m.regn ? m.regn(v) : []) { r[sym] = x; verdier[sym] = tre(Math.abs(x)); enheter[sym] = enh; }
-    for (const p of m.param || []) if (p.sym) { verdier[p.sym] = komma(v[p.k]); enheter[p.sym] = p.enhet; }
-    const L = (sym) => (vis[sym] && verdier[sym] !== undefined ? `${sym} = ${verdier[sym]} ${enheter[sym]}` : sym);
-    krets.el = m.el(v, L, r).map((e, i) => Object.assign(e, { id: i + 1 }));
-    krets.neste = krets.el.length + 1;
-  }
-  let malApen = false;
+  for (const [nk, m] of Object.entries(MALER)) $("kt-mal").insertAdjacentHTML("beforeend", `<option value="${nk}">${m.navn}</option>`);
   function brukMal(nk) {
-    const m = MALER[nk];
-    if (m.param) {
-      const v = {}, vis = {};
-      for (const p of m.param) { v[p.k] = p.std; if (p.sym) vis[p.sym] = true; }
-      for (const [sym] of m.regn ? m.regn(v) : []) vis[sym] = false;
-      krets = { el: [], neste: 1, mal: { k: nk, v, vis } };
-      byggMal(); malApen = true;
-    } else { krets = { el: m.el().map((e, i) => Object.assign(e, { id: i + 1 })), neste: 1000 }; malApen = false; }
+    krets = { el: MALER[nk].el().map((e, i) => Object.assign(e, { id: i + 1 })), neste: 1000 };
     valgt = null; lagre(); tegnAlt(); visPanel();
   }
-  const symHTML = (s) => s.replace("\\varepsilon", "ε").replace(/_(\w+)/, "<sub>$1</sub>").replace(/^([A-Za-zε])/, "<i>$1</i>");
-  function visMalPanel() {
-    const m = MALER[krets.mal.k], { v, vis } = krets.mal;
-    let h = `<h3>${m.navn}</h3><p>Skriv inn tallene fra oppgaven. Strømmene og det måleinstrumentene viser, regnes ut.</p>`;
-    for (const p of m.param) {
-      const id = "kt-m-" + p.k;
-      h += p.av ? `<label class="avkrysning" for="${id}"><input id="${id}" data-m="${p.k}" type="checkbox"${v[p.k] ? " checked" : ""}>${p.navn}</label>`
-        : `<label for="${id}">${p.navn} (${p.enhet})<input id="${id}" data-m="${p.k}" type="number" step="${p.step}" min="0" value="${v[p.k]}"></label>`;
-    }
-    const gitt = m.param.filter((p) => p.sym).map((p) => p.sym), beregnet = m.regn(v);
-    h += `<h4 class="fg-under">Tallverdier i figuren</h4><p class="fg-hjelp">Kryss av for verdiene som skal stå i figuren. Det elevene skal regne ut, lar du stå uten kryss.</p>`;
-    h += `<div class="fg-visliste">${gitt.map((s) => `<label class="avkrysning"><input type="checkbox" data-vis="${esc(s)}"${vis[s] ? " checked" : ""}><span>${symHTML(s)}</span></label>`).join("")}</div>`;
-    h += `<p class="fg-hjelp" style="margin-top:.6rem">Utregnet:</p><div class="fg-visliste">${beregnet.map(([s, x, enh]) => `<label class="avkrysning" title="${esc(tre(Math.abs(x)) + " " + enh)}"><input type="checkbox" data-vis="${esc(s)}"${vis[s] ? " checked" : ""}><span>${symHTML(s)}</span></label>`).join("")}</div>`;
-    h += `<p class="fg-hjelp">${beregnet.map(([s, x, enh]) => `${symHTML(s)} = ${tre(Math.abs(x))} ${enh}`).join(", ")}</p>`;
-    h += `<p class="fg-hjelp">Endringer du har gjort for hånd i kretsen, forsvinner når du endrer tallene her.</p><div class="fg-knapperad"><button type="button" class="knapp liten" data-mal="ferdig">Ferdig</button></div>`;
-    panel.innerHTML = h;
-  }
-  panel.addEventListener("input", (ev) => {
-    if (!krets.mal || !malApen) return;
-    const t = ev.target;
-    if (t.dataset.m) { const p = MALER[krets.mal.k].param.find((q) => q.k === t.dataset.m); if (p.av) krets.mal.v[p.k] = t.checked; else { const x = Number(t.value); if (!(x > 0)) return; krets.mal.v[p.k] = x; } }
-    else if (t.dataset.vis) krets.mal.vis[t.dataset.vis] = t.checked;
-    else return;
-    byggMal(); tegnAlt(); lagre();
-    // Oppdater bare listen over utregnede verdier, så feltet beholder fokus
-    const hj = panel.querySelectorAll(".fg-hjelp"); const m = MALER[krets.mal.k];
-    if (hj[2]) hj[2].innerHTML = m.regn(krets.mal.v).map(([s, x, enh]) => `${symHTML(s)} = ${tre(Math.abs(x))} ${enh}`).join(", ");
-  });
-  panel.addEventListener("click", (ev) => {
-    const b = ev.target.closest("[data-mal]"); if (!b) return;
-    if (b.dataset.mal === "ferdig") { malApen = false; visPanel(); }
-    if (b.dataset.mal === "apne") { malApen = true; valgt = null; tegnAlt(); visPanel(); }
-  });
   $("kt-mal").addEventListener("change", (ev) => {
     const v = ev.target.value; ev.target.value = "";
     if (!v) return;
