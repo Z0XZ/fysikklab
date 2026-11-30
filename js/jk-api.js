@@ -27,5 +27,6 @@ const JK_API = (() => {
     kalender: (fag, kode) => rpc("jk_kalender", { p_fag: fag, p_kode: kode || null }),
     sendSvar: (kode, svar) => rpc("jk_send_svar", { p_kode: kode, p_svar: svar }),
     poengtavle: (fag) => rpc("jk_poengtavle", { p_fag: fag }),
+    godkjenn: (token) => rpc("jk_godkjenn", { p_token: token }),   // fra lenken i varselet om ny påmelding
   };
 })();
