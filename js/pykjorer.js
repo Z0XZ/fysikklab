@@ -19,7 +19,9 @@
   const side = sider[0];
   const filer = (side.dataset.filer || "").split(",").map((s) => s.trim()).filter(Boolean);
 
-  const lagreNøkkel = (i) => "py:" + location.pathname + ":" + i;
+  // Nøkkelen bruker alltid adressen med .html, så lagret kode blir funnet både fra /side og /side.html
+  const sti = location.pathname.endsWith(".html") ? location.pathname : location.pathname + ".html";
+  const lagreNøkkel = (i) => "py:" + sti + ":" + i;
   const hent = (k) => { try { return localStorage.getItem(k); } catch { return null; } };
   const lagre = (k, v) => { try { v === null ? localStorage.removeItem(k) : localStorage.setItem(k, v); } catch { /* ikke lagret */ } };
   const lag = (tag, kl, tekst) => { const e = document.createElement(tag); if (kl) e.className = kl; if (tekst) e.textContent = tekst; return e; };

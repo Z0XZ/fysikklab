@@ -13,12 +13,12 @@
   <a class="hopp" href="#innhold">Hopp til innholdet</a>
   <header class="topp">
     <div class="ramme">
-      <a class="logo" href="../index.html">fysikklab<span>.no</span></a>
+      <a class="logo" href="../">fysikklab<span>.no</span></a>
       <nav aria-label="Hovedmeny"><ul class="meny">
-        <li><a href="../simuleringer.html">Simuleringer</a></li>
-        <li><a href="../undervisningsopplegg.html">Undervisningsopplegg</a></li>
-        <li><a href="../programmering.html" aria-current="page">Programmering</a></li>
-        <li><a href="../om-meg.html">Om meg</a></li>
+        <li><a href="../simuleringer">Simuleringer</a></li>
+        <li><a href="../undervisningsopplegg">Undervisningsopplegg</a></li>
+        <li><a href="../programmering" aria-current="page">Programmering</a></li>
+        <li><a href="../om-meg">Om meg</a></li>
       </ul></nav>
       <button id="tema-knapp" class="tema-knapp" type="button" aria-label="Bytt mellom lys og mørk modus">
         <svg class="ikon-sol" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9L7 7M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg>
@@ -29,7 +29,7 @@
   <main id="innhold">
     <section class="side sim-side">
       <div class="ramme">
-        <p class="brodsmuler"><a href="../programmering.html">Programmering</a> / Fysikk 2 · Tenke og gjøre fysikk</p>
+        <p class="brodsmuler"><a href="../programmering">Programmering</a> / Fysikk 2 · Tenke og gjøre fysikk</p>
         <h1>Usikkerhet med Monte Carlo-simulering</h1>
         <p class="ingress">Regnereglene for usikkerhet er lette å bruke, men hvor kommer de fra, og når slutter de å virke? I en Monte Carlo-simulering lar vi datamaskinen gjøre det samme forsøket 100 000 ganger med tilfeldige målefeil, og ser hvor mye resultatet sprer seg.</p>
 
@@ -112,7 +112,7 @@ plt.show()</code></pre></div>
           <li><span class="fase forklar">Forklar</span><div><p>Kjør steg 2. Hver veiing har usikkerhet 0,3 %, men massen av vannet har over 20 %. Hvorfor? Hvorfor gir regelen for differanse et større tall enn simuleringen?</p></div></li>
           <li><span class="fase forklar">Forklar</span><div><p>Kjør steg 3. Hvorfor er gjennomsnittet av rekkevidden mindre enn 10,19 m, og hvorfor går færre enn halvparten av kastene lenger? Sett usikkerheten i farten til 0 for å se bare virkningen av vinkelen.</p></div></li>
           <li><span class="fase forklar">Vurder</span><div><p>Simuleringen trekker målefeilene fra en normalfordeling, uavhengig av hverandre. Når er ikke det en god modell? Tenk på systematiske feil.</p></div></li>
-          <li><span class="fase utfordring">Utfordring</span><div><p>Lag en Monte Carlo-simulering for e/m = 2U/(B²r²) i <a href="../opplegg/e-over-m.html">forsøket med fintrådrøret</a>, med U = (250 ± 2) V, I = (1,40 ± 0,02) A og d = (10,0 ± 0,1) cm, der B = 0,779 mT/A · I. Hvor stor blir usikkerheten i e/m, og hvilken måling bidrar mest?</p></div></li>
+          <li><span class="fase utfordring">Utfordring</span><div><p>Lag en Monte Carlo-simulering for e/m = 2U/(B²r²) i <a href="../opplegg/e-over-m">forsøket med fintrådrøret</a>, med U = (250 ± 2) V, I = (1,40 ± 0,02) A og d = (10,0 ± 0,1) cm, der B = 0,779 mT/A · I. Hvor stor blir usikkerheten i e/m, og hvilken måling bidrar mest?</p></div></li>
           </ol>
 
           <details class="fasit">
@@ -126,7 +126,7 @@ plt.show()</code></pre></div>
               <li>En systematisk feil, for eksempel en stoppeklokke som går for sakte eller en målestokk som er feil, gir samme feil hver gang. Den sprer ikke resultatene, så den blir ikke med i simuleringen. Simuleringen forutsetter også at feilene er uavhengige og omtrent normalfordelte, og at vi kjenner standardavviket.</li>
               <li>Simuleringen gir e/m ≈ (1,68 ± 0,06) · 10¹¹ C/kg, altså 3,6 %. Diameteren bidrar mest, 2 · 1 % = 2 %, fordi r står i andre potens. Strømmen bidrar 2 · 1,4 % ≈ 2,9 %, og spenningen 0,8 %. Kvadratsummen gir også 3,6 %.</li>
             </ol>
-            <p><strong>Bruk i timen:</strong> 45 minutter. Passer etter regnereglene for usikkerhet i Fysikk 2, og dekker kompetansemålene om usikkerhet og om programmering. Se også simuleringen <a href="../sim/usikkerhet-beregning.html">Usikkerhet i beregnede størrelser</a>, som gjør det samme som steg 1 uten kode.</p>
+            <p><strong>Bruk i timen:</strong> 45 minutter. Passer etter regnereglene for usikkerhet i Fysikk 2, og dekker kompetansemålene om usikkerhet og om programmering. Se også simuleringen <a href="../sim/usikkerhet-beregning">Usikkerhet i beregnede størrelser</a>, som gjør det samme som steg 1 uten kode.</p>
           </details>
         </section>
       </div>

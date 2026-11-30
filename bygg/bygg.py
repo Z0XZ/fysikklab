@@ -82,6 +82,17 @@ def elevark_lenke(s, mappe, navn):
     knapp = f'<p class="elevark-lenke"><a class="knapp lys" href="../elevark/{mappe}/{navn}.pdf" download>Last ned elevark (PDF)</a></p>'
     return s[:m.end(1)] + m.group(2) + knapp + s[m.end(1):]
 
+# Interne lenker skrives uten .html (fysikklab.no/sim/fritt-fall). GitHub Pages finner fila likevel,
+# og gamle adresser med .html virker fortsatt. Lenker til index.html blir lenker til mappa.
+LENKE = re.compile(r'href="(?![a-z]+:|#|//)([^"#?]*?)\.html(?=[#?"])')
+def _lenke(m):
+    sti = m.group(1)
+    if "jupyter" in sti: return m.group(0)
+    if sti == "index" or sti.endswith("/index"): sti = sti[:-5] or "./"
+    return 'href="' + sti
+def uten_html(s):
+    return LENKE.sub(_lenke, s)
+
 def modul(navn):
     spes = importlib.util.spec_from_file_location(navn, os.path.join(HER, navn + ".py"))
     m = importlib.util.module_from_spec(spes); spes.loader.exec_module(m); return m
@@ -117,6 +128,7 @@ def main():
         s = lag_side(tekst)
         if mappe in ("programmering", "utdanningsvalg") and navn in PY_SIDER: s = aktiver(s, navn)
         s = elevark_lenke(s, mappe, navn)
+        s = uten_html(s)
         mål = os.path.join(ROT, mappe, navn + ".html")
         gammel = open(mål, encoding="utf-8").read() if os.path.exists(mål) else ""
         if s != gammel:

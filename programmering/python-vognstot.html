@@ -13,12 +13,12 @@
   <a class="hopp" href="#innhold">Hopp til innholdet</a>
   <header class="topp">
     <div class="ramme">
-      <a class="logo" href="../index.html">fysikklab<span>.no</span></a>
+      <a class="logo" href="../">fysikklab<span>.no</span></a>
       <nav aria-label="Hovedmeny"><ul class="meny">
-        <li><a href="../simuleringer.html">Simuleringer</a></li>
-        <li><a href="../undervisningsopplegg.html">Undervisningsopplegg</a></li>
-        <li><a href="../programmering.html" aria-current="page">Programmering</a></li>
-        <li><a href="../om-meg.html">Om meg</a></li>
+        <li><a href="../simuleringer">Simuleringer</a></li>
+        <li><a href="../undervisningsopplegg">Undervisningsopplegg</a></li>
+        <li><a href="../programmering" aria-current="page">Programmering</a></li>
+        <li><a href="../om-meg">Om meg</a></li>
       </ul></nav>
       <button id="tema-knapp" class="tema-knapp" type="button" aria-label="Bytt mellom lys og mørk modus">
         <svg class="ikon-sol" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9L7 7M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg>
@@ -29,7 +29,7 @@
   <main id="innhold">
     <section class="side sim-side">
       <div class="ramme">
-        <p class="brodsmuler"><a href="../programmering.html">Programmering</a> / Fysikk 1 · Bevegelsesmengde og støt</p>
+        <p class="brodsmuler"><a href="../programmering">Programmering</a> / Fysikk 1 · Bevegelsesmengde og støt</p>
         <h1>Støt mellom vogner i Python</h1>
         <p class="ingress">En rød vogn på 0,50 kg kjører inn i en blå vogn på 0,25 kg som står i ro. Farten til begge vognene er logget 40 ganger i sekundet. Bruk Python til å finne ut om bevegelsesmengden og den kinetiske energien er bevart.</p>
 
@@ -112,7 +112,7 @@ print(f"Ek etter: {ek_etter:.4f} J   ({ek_etter / ek_for * 100:.1f} %)")</code><
               <li>Bevegelsesmengden er bevart innenfor usikkerheten (rundt 1 % avvik nær støtet). Omtrent 9 % av den kinetiske energien går tapt, så støtet er nesten elastisk, men ikke helt. Det passer med magnetstøtfangere.</li>
               <li>Eksempel: <code>a, b = np.polyfit(t[foer], v_rod[foer], 1)</code> og så <code>v = a * 1.05 + b</code>. Med tidsrommene 0,5–0,9 s og 1,2–1,6 s gir det p-forhold 102 % og E<sub>k</sub>-forhold 94 %. Friksjonen blir regnet bort, men stigningstallene er usikre når man forlenger linjene et stykke, så resultatet blir ikke nødvendigvis bedre.</li>
             </ol>
-            <p><strong>Bruk i timen:</strong> 45 minutter. Feilen i steg 3 er lagt inn med vilje. Passer etter forsøket med vogner eller simuleringen <a href="../sim/vognstot.html">Støt mellom to vogner</a>. Elevene kan bruke sine egne målinger i stedet for eksempelfila.</p>
+            <p><strong>Bruk i timen:</strong> 45 minutter. Feilen i steg 3 er lagt inn med vilje. Passer etter forsøket med vogner eller simuleringen <a href="../sim/vognstot">Støt mellom to vogner</a>. Elevene kan bruke sine egne målinger i stedet for eksempelfila.</p>
           </details>
         </section>
       </div>

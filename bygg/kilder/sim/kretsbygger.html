@@ -2,7 +2,7 @@ tittel: Kretsbygger – fysikklab.no
 beskrivelse: Simulering med oppgaver i Fysikk 1: Bygg elektriske kretser med batterier, motstander, lyspærer, brytere, amperemeter og voltmeter. Se strømmen og potensialet, og utforsk serie- og parallellkobling og Kirchhoffs lover.
 fagside: simuleringer.html
 fag: Simuleringer
-tema: <a href="../simuleringer.html?tema=elektrisitet">Fysikk 1 · Elektrisitet</a>
+tema: <a href="../simuleringer?tema=elektrisitet">Fysikk 1 · Elektrisitet</a>
 script: kretsbygger.js
 meny: simuleringer.html
 ---
@@ -27,11 +27,11 @@ meny: simuleringer.html
     </div>
     <label for="kb-ferdig">Ferdig krets<select id="kb-ferdig"><option value="serie">to lyspærer i serie</option><option value="parallell">to lyspærer i parallell</option><option value="blandet">blandet kobling med bryter</option><option value="tom">tomt rutenett</option></select></label>
     <label id="kb-endre" for="kb-verdi" hidden><span id="kb-verdi-navn">Verdi</span> <output id="kb-verdi-ut" for="kb-verdi"></output><input id="kb-verdi" type="range" min="1" max="100" step="1" value="10"></label>
-    <div class="sim-knapper"><button id="kb-snu" class="knapp lys" type="button" hidden>Snu batteriet</button><button id="kb-slett" class="knapp lys" type="button" hidden>Fjern komponenten</button></div>
+    <div class="sim-knapper"><button id="kb-snu" class="knapp lys" type="button" hidden>Snu batteriet</button><button id="kb-slett" class="knapp lys" type="button" hidden>Fjern</button></div>
     <label class="avkrysning" for="kb-pot"><input id="kb-pot" type="checkbox" checked> Vis potensialet med farger</label>
     <label class="avkrysning" for="kb-elektron"><input id="kb-elektron" type="checkbox"> Vis elektronene i stedet for strømretningen</label>
   </div>
-  <figcaption class="sim-hint">Med «Velg og endre» kan du trykke på en komponent for å se spenningen over den, strømmen gjennom den og effekten, og endre resistansen eller emsen. Trykk på en bryter for å åpne eller lukke den. Voltmeteret måler potensialforskjellen mellom to punkter du trykker på. Batteriene har en indre resistans på 0,2 Ω, og lyspærene har fast resistans. Ledninger og amperemetre har nesten ingen resistans, og voltmeteret trekker ingen strøm.</figcaption>
+  <figcaption class="sim-hint">Med «Velg og endre» kan du trykke på en komponent for å se spenningen over den, strømmen gjennom den og effekten, og endre resistansen eller emsen. Trykk på en bryter for å åpne eller lukke den. Med «Voltmeter» trykker du på en komponent for å måle spenningen over den, eller på to punkter for å måle mellom dem. Voltmeteret plasseres ved siden av kretsen, og den røde ledningen er plusspolen: Det viser potensialet ved den røde ledningen minus potensialet ved den svarte. Du kan ha flere voltmetre samtidig, og fjerne dem med viskelæret. Batteriene har en indre resistans på 0,2 Ω, og lyspærene har fast resistans. Ledninger og amperemetre har nesten ingen resistans, og voltmeteret trekker ingen strøm.</figcaption>
 </figure>
 
 <section class="oppgaver" aria-labelledby="oppgaver-tittel">
@@ -51,7 +51,7 @@ meny: simuleringer.html
     <summary>Løsningsforslag og tips til læreren</summary>
     <ol>
       <li>Nei. Strømmen er den samme overalt i en seriekobling, så like lyspærer lyser like sterkt. Strømmen «brukes» ikke opp, det er energien som omsettes i lyspærene.</li>
-      <li>Amperemeteret viser 0,297 A overalt. Hver lyspære har 2,97 V, og polspenningen over batteriet er 5,94 V.</li>
+      <li>Amperemeteret viser 0,297 A overalt. Voltmeteret over den første lyspæra viser 2,97 V, og det samme gjør et voltmeter over den andre. Polspenningen over batteriet er 5,94 V.</li>
       <li>Summen av spenningene over lyspærene er lik polspenningen. Potensialet faller gjennom hver lyspære og øker gjennom batteriet. Går du rundt hele kretsen, kommer du tilbake til samme potensial, så summen av spenningene rundt en lukket sløyfe er null.</li>
       <li>Lyspærene lyser mye sterkere i parallell. Strømmen gjennom batteriet er 1,15 A, og den deler seg likt mellom lyspærene, med 0,577 A gjennom hver. Kirchhoffs strømlov: Strømmen inn mot et punkt er lik strømmen ut.</li>
       <li>Serie: I = 6,0 V / (20 Ω + 0,2 Ω) = 0,297 A, U = 2,97 V og P = I²R = 0,88 W per lyspære. Parallell: Ytre resistans er 5,0 Ω, så I = 6,0 / 5,2 A = 1,15 A, U = 5,77 V og P = U²/R = 3,3 W per lyspære, nesten fire ganger så mye.</li>
@@ -59,6 +59,6 @@ meny: simuleringer.html
       <li>Med 6 V blir strømmen omtrent 6,0 V / 0,2 Ω = 30 A. Ledningen har nesten ingen resistans, så bare den indre resistansen begrenser strømmen. Nesten all energien blir til varme i batteriet.</li>
       <li>Kobles to batterier med plusspol mot plusspol, virker emsene mot hverandre. Det går strøm fra batteriet med størst ems gjennom det andre, i feil retning, og det andre batteriet lades. Snus det ene batteriet, virker emsene sammen, og strømmen blir mye større.</li>
     </ol>
-    <p><strong>Bruk i timen:</strong> 45 minutter eller mer. Passer før forsøk med ekte koblingsbrett, og som støtte til regneoppgaver om serie- og parallellkobling. Se også <a href="polspenning.html">Polspenning og indre resistans</a> og <a href="resistans.html">Resistans og Ohms lov</a>.</p>
+    <p><strong>Bruk i timen:</strong> 45 minutter eller mer. Passer før forsøk med ekte koblingsbrett, og som støtte til regneoppgaver om serie- og parallellkobling. Se også <a href="polspenning">Polspenning og indre resistans</a> og <a href="resistans">Resistans og Ohms lov</a>.</p>
   </details>
 </section>

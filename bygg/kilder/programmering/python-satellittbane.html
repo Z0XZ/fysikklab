@@ -12,7 +12,7 @@ meny: programmering.html
 <div class="tekst opplegg">
   <h2>Steg 1: Sirkelbane</h2>
   <p>Gravitasjonskraften på satellitten er F = GMm/r², rettet mot jordas sentrum. Som vektor blir akselerasjonen a = −GM/r³ · s, der s er posisjonsvektoren fra jordas sentrum. I en sirkelbane er gravitasjonen sentripetalkraften, så GM/r² = v²/r, og farten er v = √(GM/r).</p>
-  <p>I løkka oppdaterer vi farten før posisjonen, som i <a href="python-horisontalt-kast.html">Horisontalt kast</a>. Programmet finner omløpstiden ved å se når satellitten krysser x-aksen nedenfra.</p>
+  <p>I løkka oppdaterer vi farten før posisjonen, som i <a href="python-horisontalt-kast">Horisontalt kast</a>. Programmet finner omløpstiden ved å se når satellitten krysser x-aksen nedenfra.</p>
 @@satellitt_1.py@@
 
   <h2>Steg 2: Større startfart</h2>
@@ -29,7 +29,7 @@ meny: programmering.html
   <li><span class="fase test">Undersøk</span><div><p>En geostasjonær satellitt bruker 23 timer og 56 minutter på ett omløp. Prøv deg fram med høyden h i steg 1 til du får riktig omløpstid. Husk å øke t_slutt. Regn deretter ut høyden med T² = 4π²r³/GM.</p></div></li>
   <li><span class="fase test">Undersøk</span><div><p>Unnslipningsfarten er √2 ≈ 1,41 ganger sirkelfarten. Endre steg 2 til <code>for faktor in [1.3, 1.5]:</code> og <code>bane(faktor * v_sirkel, timer=24)</code>. Hvilken av satellittene kommer tilbake?</p></div></li>
   <li><span class="fase forklar">Feilsøk</span><div><p>Bytt rekkefølgen i løkka i steg 2, slik at posisjonen oppdateres før farten (vanlig Euler). Hvordan endrer energien seg nå? Hva skjer med sirkelbanen?</p></div></li>
-  <li><span class="fase utfordring">Utfordring</span><div><p>Sammenlign med ekte data: Skriptene i <a href="python-ekte-data.html">Fysikk i Python med ekte data</a> henter posisjonen til ISS. Hvor godt stemmer farten og omløpstiden?</p></div></li>
+  <li><span class="fase utfordring">Utfordring</span><div><p>Sammenlign med ekte data: Skriptene i <a href="python-ekte-data">Fysikk i Python med ekte data</a> henter posisjonen til ISS. Hvor godt stemmer farten og omløpstiden?</p></div></li>
   </ol>
 
   <details class="fasit">
@@ -43,6 +43,6 @@ meny: programmering.html
       <li>Med vanlig Euler endrer energien seg 3,4 % for sirkelbanen i løpet av fire timer, mot under 0,001 % med farten oppdatert først. Banen blir en spiral utover, og satellitten kommer 662 km over bakken i stedet for 424 km. Å oppdatere farten før posisjonen kalles Euler–Cromers metode, og den bevarer energien mye bedre i baner.</li>
       <li>ISS har omtrent 7,66 km/s og en omløpstid på rundt 93 minutter. Høyden varierer litt, og lufta i den høyden bremser stasjonen litt.</li>
     </ol>
-    <p><strong>Bruk i timen:</strong> 45 minutter. Passer sammen med sirkelbevegelse og gravitasjon i Fysikk 2. Elevene bør ha sett Eulers metode med vektorer, for eksempel i <a href="python-horisontalt-kast.html">Horisontalt kast med Eulers metode</a>.</p>
+    <p><strong>Bruk i timen:</strong> 45 minutter. Passer sammen med sirkelbevegelse og gravitasjon i Fysikk 2. Elevene bør ha sett Eulers metode med vektorer, for eksempel i <a href="python-horisontalt-kast">Horisontalt kast med Eulers metode</a>.</p>
   </details>
 </section>

@@ -13,12 +13,12 @@
   <a class="hopp" href="#innhold">Hopp til innholdet</a>
   <header class="topp">
     <div class="ramme">
-      <a class="logo" href="../index.html">fysikklab<span>.no</span></a>
+      <a class="logo" href="../">fysikklab<span>.no</span></a>
       <nav aria-label="Hovedmeny"><ul class="meny">
-        <li><a href="../simuleringer.html">Simuleringer</a></li>
-        <li><a href="../undervisningsopplegg.html">Undervisningsopplegg</a></li>
-        <li><a href="../programmering.html" aria-current="page">Programmering</a></li>
-        <li><a href="../om-meg.html">Om meg</a></li>
+        <li><a href="../simuleringer">Simuleringer</a></li>
+        <li><a href="../undervisningsopplegg">Undervisningsopplegg</a></li>
+        <li><a href="../programmering" aria-current="page">Programmering</a></li>
+        <li><a href="../om-meg">Om meg</a></li>
       </ul></nav>
       <button id="tema-knapp" class="tema-knapp" type="button" aria-label="Bytt mellom lys og mørk modus">
         <svg class="ikon-sol" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9L7 7M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg>
@@ -29,7 +29,7 @@
   <main id="innhold">
     <section class="side sim-side">
       <div class="ramme">
-        <p class="brodsmuler"><a href="../programmering.html">Programmering</a> / Fysikk 2 · Bevegelse og krefter i to dimensjoner</p>
+        <p class="brodsmuler"><a href="../programmering">Programmering</a> / Fysikk 2 · Bevegelse og krefter i to dimensjoner</p>
         <h1>Bil med luftmotstand – numerisk integrasjon</h1>
         <p class="ingress">En bil på 1500 kg starter fra ro, og motoren gir en konstant kraft på 1200 N. Luftmotstanden er L = kv² med k = 2,29 kg/m. Jo fortere bilen kjører, desto større blir luftmotstanden, og til slutt når bilen en toppfart.</p>
 
@@ -93,7 +93,7 @@ print(f"Største avvik fra eksakt løsning: {np.max(np.abs(v - v_eksakt)):.4f} m
               <li>P = Fv = 1200 N · 22,9 m/s ≈ 27 kW. Ved konstant fart går hele arbeidet fra motoren til å skyve lufta unna, og ender som indre energi i lufta.</li>
               <li>Rullemotstanden er 0,015 · 1500 · 9,81 ≈ 221 N. Da er F − R = kv<sub>t</sub>², og v<sub>t</sub> = √(979/2,29) ≈ 20,7 m/s.</li>
             </ol>
-            <p><strong>Bruk i timen:</strong> 45 minutter. Passer i Fysikk 2 etter krefter og bevegelse med variable krefter. Programmet avviker bare 0,0015 m/s fra den eksakte løsningen, og det kan brukes til å diskutere hvor godt Eulers metode virker. Se også <a href="python-variable-krefter.html">Variable krefter i Python</a> fra Fysikk 1.</p>
+            <p><strong>Bruk i timen:</strong> 45 minutter. Passer i Fysikk 2 etter krefter og bevegelse med variable krefter. Programmet avviker bare 0,0015 m/s fra den eksakte løsningen, og det kan brukes til å diskutere hvor godt Eulers metode virker. Se også <a href="python-variable-krefter">Variable krefter i Python</a> fra Fysikk 1.</p>
           </details>
         </section>
       </div>

@@ -2,7 +2,7 @@
 
 Fysikksimuleringer og undervisningsopplegg for Fysikk 1 og Fysikk 2.
 
-Ren HTML, CSS og JavaScript uten byggesteg. Åpne `index.html` i en nettleser for å se siden lokalt.
+Ren HTML, CSS og JavaScript uten byggesteg. Se siden lokalt med `python3 bygg/vis.py` (åpner http://localhost:8000). Lenkene er skrevet uten `.html`, så siden virker ikke når filene åpnes direkte eller med Live Server.
 
 | Fil | Innhold |
 |---|---|

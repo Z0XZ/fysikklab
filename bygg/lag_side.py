@@ -41,7 +41,7 @@ def lag(tekst):
   <a class="hopp" href="#innhold">Hopp til innholdet</a>
   <header class="topp">
     <div class="ramme">
-      <a class="logo" href="../index.html">fysikklab<span>.no</span></a>
+      <a class="logo" href="../">fysikklab<span>.no</span></a>
       <nav aria-label="Hovedmeny"><ul class="meny">
 {menylinjer}
       </ul></nav>
@@ -54,7 +54,7 @@ def lag(tekst):
   <main id="innhold">
     <section class="side sim-side">
       <div class="ramme">
-        <p class="brodsmuler"><a href="../{f['fagside']}">{f['fag']}</a> / {f['tema']}</p>
+        <p class="brodsmuler"><a href="../{f['fagside'].removesuffix('index.html')}">{f['fag']}</a> / {f['tema']}</p>
 {chr(10).join(ut)}
       </div>
     </section>

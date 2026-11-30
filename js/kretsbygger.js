@@ -1,9 +1,11 @@
 // Kretsbygger: Komponentene ligger på kantene mellom punktene i et rutenett.
 // Kretsen løses med nodeanalyse: Kirchhoffs strømlov i hvert punkt gir et likningssystem G·V = I.
-// Ledninger og amperemetre har resistans 0,001 Ω. Et batteri er en ems ε i serie med en indre resistans r,
+// Ledninger og amperemetre har resistans 10⁻⁵ Ω. Et batteri er en ems ε i serie med en indre resistans r,
 // regnet om til en strømkilde ε/r parallelt med r (Nortons ekvivalent). Lyspærene har fast resistans.
-// Hvert punkt har en svært liten lekkasje (10⁻⁹ S) til jord, så punkter som ikke er koblet til noe, ikke gir
-// et singulært likningssystem. Voltmeteret er ideelt og måler potensialforskjellen mellom to punkter.
+// I hver del av kretsen som henger sammen, settes potensialet i ett punkt til null. Punkter som ikke er koblet til noe,
+// får potensial null. Da har likningssystemet alltid én løsning.
+// Voltmetrene er ideelle (uendelig resistans) og påvirker ikke kretsen. Hvert voltmeter viser V(+) − V(−), der den
+// røde ledningen er +. Voltmeteret tegnes midt i en rute ved siden av, så det aldri dekker komponentene.
 
 (function () {
   const $ = Sim.$, komma = Sim.komma;
@@ -12,13 +14,13 @@
   const l = Sim.lerret(el, tegn);
 
   const KOL = 8, RAD = 5, AV = 110, MARG = 60, W = MARG * 2 + AV * (KOL - 1), H = MARG * 2 + AV * (RAD - 1);
-  const RLEDNING = 0.001, LEKK = 1e-9, PNOM = 3.6;
+  const RLEDNING = 1e-5, PNOM = 3.6;
   const TYPER = {
     ledning: { navn: "ledning" }, motstand: { navn: "motstand", verdi: 10, min: 1, maks: 100, enhet: "Ω" },
     lampe: { navn: "lyspære", verdi: 10, min: 2, maks: 50, enhet: "Ω" }, batteri: { navn: "batteri", verdi: 6, min: 1, maks: 12, enhet: "V", r: 0.2 },
     bryter: { navn: "bryter" }, ampere: { navn: "amperemeter" },
   };
-  let K = new Map(), V = [], I = new Map(), verktoy = "ledning", valgt = null, vm = { a: null, b: null, venter: null }, fase = 0;
+  let K = new Map(), V = [], I = new Map(), verktoy = "ledning", valgt = null, VM = [], vmValgt = null, venter = null, fase = 0;
 
   const nod = (i, j) => j * KOL + i;
   const ende = (key) => { const [o, i, j] = key.split(":"); const a = [Number(i), Number(j)], b = o === "h" ? [a[0] + 1, a[1]] : [a[0], a[1] + 1]; return [a, b]; };
@@ -27,7 +29,9 @@
   // ---------- Løsning ----------
   function los() {
     const n = KOL * RAD, G = Array.from({ length: n }, () => new Float64Array(n)), b = new Float64Array(n);
-    for (let k = 0; k < n; k++) G[k][k] += LEKK;
+    // Punktene som henger sammen (åpne brytere teller ikke), med union–find
+    const forelder = Array.from({ length: n }, (_, k) => k), rot = (k) => (forelder[k] === k ? k : (forelder[k] = rot(forelder[k])));
+    for (const [key, k] of K) { if (k.type === "bryter" && !k.lukket) continue; const [pa, pb] = ende(key); forelder[rot(nod(...pa))] = rot(nod(...pb)); }
     const leggTil = (a, c, g) => { G[a][a] += g; G[c][c] += g; G[a][c] -= g; G[c][a] -= g; };
     for (const [key, k] of K) {
       const [pa, pb] = ende(key), a = nod(...pa), c = nod(...pb);
@@ -38,6 +42,10 @@
         leggTil(pl, mi, 1 / r); b[pl] += k.verdi / r; b[mi] -= k.verdi / r;
       } else leggTil(a, c, 1 / (k.type === "motstand" || k.type === "lampe" ? k.verdi : RLEDNING));
     }
+    // Referansepunkt: Ett punkt i hver sammenhengende del får V = 0. Likningen for det punktet byttes ut med V = 0.
+    const ref = new Set();
+    for (let k = 0; k < n; k++) ref.add(rot(k));
+    for (const k of ref) { G[k].fill(0); G[k][k] = 1; b[k] = 0; }
     // Gauss-eliminasjon med delvis pivotering
     for (let col = 0; col < n; col++) {
       let p = col; for (let r = col + 1; r < n; r++) if (Math.abs(G[r][col]) > Math.abs(G[p][col])) p = r;
@@ -116,6 +124,45 @@
     if (key === valgt) { c.strokeStyle = f.f1; c.lineWidth = 2; c.setLineDash([5, 4]); c.strokeRect(6, -26, L - 12, 52); c.setLineDash([]); }
     c.restore();
   }
+  // ---------- Voltmetre ----------
+  const celleSentrum = ([ci, cj]) => [MARG + (ci + 0.5) * AV, MARG + (cj + 0.5) * AV];
+  const lesVm = (m) => V[nod(...m.a)] - V[nod(...m.b)];
+  const VB = 78, VH = 30;
+  function vmBoks(m) { const [x, y] = celleSentrum(m.celle); return { x: x - VB / 2, y: y - VH / 2, w: VB, h: VH, cx: x, cy: y }; }
+  function tegnVoltmetre(c, f) {
+    VM.forEach((m, k) => {
+      const bx = vmBoks(m);
+      for (const [p, farge] of [[m.a, "#d2452b"], [m.b, f.blekk]]) {
+        const [x, y] = pos(p);
+        c.strokeStyle = farge; c.lineWidth = 1.8; c.beginPath(); c.moveTo(x, y); c.lineTo(bx.cx + (p === m.a ? -14 : 14), bx.cy); c.stroke();
+        c.fillStyle = farge; c.beginPath(); c.arc(x, y, 4.5, 0, 2 * Math.PI); c.fill();
+      }
+      c.fillStyle = f.flate; c.strokeStyle = k === vmValgt ? f.f1 : f.f2; c.lineWidth = k === vmValgt ? 3 : 2;
+      c.beginPath(); c.roundRect ? c.roundRect(bx.x, bx.y, bx.w, bx.h, 6) : c.rect(bx.x, bx.y, bx.w, bx.h); c.fill(); c.stroke();
+      c.fillStyle = f.f2; c.font = "700 12px " + Sim.SANS; c.textAlign = "left"; c.textBaseline = "middle"; c.fillText("V", bx.x + 6, bx.cy + 1);
+      c.fillStyle = f.blekk; c.font = "13px " + Sim.MONO; c.textAlign = "right"; c.fillText(komma(lesVm(m), 2), bx.x + bx.w - 6, bx.cy + 1);
+    });
+  }
+  // Velg ruta voltmeteret skal stå i: en ledig rute ved siden av målepunktene, helst på utsiden av kretsen
+  function velgCelle(kandidater) {
+    const opptatt = new Set(VM.map((m) => m.celle.join(","))), gyldig = ([ci, cj]) => ci >= 0 && cj >= 0 && ci < KOL - 1 && cj < RAD - 1 && !opptatt.has(ci + "," + cj);
+    let sx = 0, sy = 0, n = 0; for (const key of K.keys()) { const [pa, pb] = ende(key).map(pos); sx += pa[0] + pb[0]; sy += pa[1] + pb[1]; n += 2; }
+    const midt = n ? [sx / n, sy / n] : [W / 2, H / 2];
+    const ok = kandidater.filter(gyldig);
+    if (!ok.length) return null;
+    ok.sort((p, q) => { const a = celleSentrum(p), b = celleSentrum(q); return Math.hypot(b[0] - midt[0], b[1] - midt[1]) - Math.hypot(a[0] - midt[0], a[1] - midt[1]); });
+    return ok[0];
+  }
+  function leggTilVm(a, b, kandidater) {
+    const celle = velgCelle(kandidater);
+    if (!celle) return false;
+    // Den røde ledningen (+) kobles til punktet med høyest potensial, så voltmeteret viser en positiv spenning
+    if (V[nod(...a)] < V[nod(...b)]) [a, b] = [b, a];
+    VM.push({ a, b, celle }); vmValgt = VM.length - 1;
+    return true;
+  }
+  function vmVed(x, y) { return VM.findIndex((m) => { const b = vmBoks(m); return x >= b.x - 4 && x <= b.x + b.w + 4 && y >= b.y - 4 && y <= b.y + b.h + 4; }); }
+
   function tegn() {
     if (!l.b) return;
     const c = l.ctx, f = l.f;
@@ -127,6 +174,7 @@
     for (let j = 0; j < RAD; j++) for (let i = 0; i < KOL; i++) { const [x, y] = pos([i, j]); c.beginPath(); c.arc(x, y, 3.5, 0, 2 * Math.PI); c.fill(); }
     const brukte = [...new Set([...K.keys()].flatMap((k) => ende(k).map((p) => nod(...p))))];
     const vs = brukte.map((k) => V[k]), vmin = Math.min(...vs), vmaks = Math.max(...vs), pot = $("kb-pot").checked;
+    tegnVoltmetre(c, f);
     for (const [key, k] of K) {
       const [pa, pb] = ende(key), vm2 = (V[nod(...pa)] + V[nod(...pb)]) / 2;
       tegnKomp(c, f, key, k, pot && k.type === "ledning" ? potFarge(vm2, vmin, vmaks) : f.blekk);
@@ -140,14 +188,8 @@
       const retning = (i > 0 ? 1 : -1) * (el2 ? -1 : 1), s = ((fase * Math.min(5, Math.abs(i)) * 40) % 22 + 22) % 22;
       for (let d = s; d < AV; d += 22) { const u = retning > 0 ? d / AV : 1 - d / AV; c.beginPath(); c.arc(x0 + (x1 - x0) * u, y0 + (y1 - y0) * u, 3, 0, 2 * Math.PI); c.fill(); }
     }
-    // Voltmeteret
-    for (const p of [vm.a, vm.b, vm.venter]) if (p) { const [x, y] = pos(p); c.strokeStyle = f.f2; c.lineWidth = 2.5; c.beginPath(); c.arc(x, y, 9, 0, 2 * Math.PI); c.stroke(); }
-    if (vm.a && vm.b) {
-      const [x0, y0] = pos(vm.a), [x1, y1] = pos(vm.b), mx = (x0 + x1) / 2, my = (y0 + y1) / 2;
-      c.strokeStyle = f.f2; c.setLineDash([6, 5]); c.lineWidth = 1.5; c.beginPath(); c.moveTo(x0, y0); c.lineTo(x1, y1); c.stroke(); c.setLineDash([]);
-      c.fillStyle = f.flate; c.strokeStyle = f.f2; c.lineWidth = 2; c.beginPath(); c.arc(mx, my, 16, 0, 2 * Math.PI); c.fill(); c.stroke();
-      c.fillStyle = f.f2; c.font = "700 14px " + Sim.SANS; c.textAlign = "center"; c.textBaseline = "middle"; c.fillText("V", mx, my + 1);
-    }
+    // Punktet som venter på å bli koblet til et voltmeter
+    if (venter) { const [x, y] = pos(venter); c.strokeStyle = f.f2; c.lineWidth = 2.5; c.beginPath(); c.arc(x, y, 10, 0, 2 * Math.PI); c.stroke(); }
     c.restore();
   }
 
@@ -161,13 +203,19 @@
       $("kb-u").textContent = komma(Math.abs(m.U), 2) + " V";
       $("kb-i").textContent = komma(Math.abs(m.i), 3) + " A";
       $("kb-p").textContent = k.type === "ledning" || k.type === "ampere" || k.type === "bryter" ? "–" : komma(Math.abs(m.P), 2) + " W";
+    } else if (vmValgt !== null && VM[vmValgt]) {
+      $("kb-valgt").textContent = "voltmeter";
+      $("kb-u").textContent = komma(lesVm(VM[vmValgt]), 2) + " V";
+      $("kb-i").textContent = "0 A (ideelt voltmeter)";
+      $("kb-p").textContent = "–";
     } else for (const id of ["kb-u", "kb-i", "kb-p"]) $(id).textContent = "–";
-    $("kb-vm").textContent = vm.a && vm.b ? komma(V[nod(...vm.a)] - V[nod(...vm.b)], 2) + " V" : "trykk på to punkter";
+    const mv = vmValgt !== null && VM[vmValgt] ? VM[vmValgt] : VM[VM.length - 1];
+    $("kb-vm").textContent = venter ? "trykk på punktet den svarte ledningen skal kobles til" : mv ? komma(lesVm(mv), 2) + " V" : "velg Voltmeter og trykk på en komponent";
     // Endre verdien til valgt komponent
     const harVerdi = k && TYPER[k.type].verdi !== undefined;
     $("kb-endre").hidden = !harVerdi;
     $("kb-snu").hidden = !(k && k.type === "batteri");
-    $("kb-slett").hidden = !k;
+    $("kb-slett").hidden = !k && vmValgt === null;
     if (harVerdi) {
       const t = TYPER[k.type], s = $("kb-verdi");
       s.min = t.min; s.max = t.maks; s.step = k.type === "batteri" ? 0.5 : 1; s.value = k.verdi;
@@ -201,14 +249,43 @@
     return best;
   }
   el.addEventListener("click", (e) => {
-    const [x, y] = iVerden(e);
+    const [x, y] = iVerden(e), vi = vmVed(x, y);
+    // Trykk på et voltmeter: velg det (eller fjern det med viskelæret)
+    if (vi >= 0 && verktoy !== "voltmeter") {
+      if (verktoy === "viske") { VM.splice(vi, 1); vmValgt = null; } else { vmValgt = vi; valgt = null; }
+      oppdater(); return;
+    }
     if (verktoy === "voltmeter") {
-      const p = punktVed(x, y); if (!p) return;
-      if (!vm.venter) { vm.venter = p; vm.a = vm.b = null; } else { vm.a = vm.venter; vm.b = p; vm.venter = null; }
+      if (vi >= 0) { vmValgt = vi; oppdater(); return; }
+      const p = punktVed(x, y);
+      if (p) {
+        // To punkter: rød ledning til det første, svart til det andre
+        if (!venter) { venter = p; oppdater(); return; }
+        if (p[0] !== venter[0] || p[1] !== venter[1]) {
+          const mx = (venter[0] + p[0]) / 2, my = (venter[1] + p[1]) / 2, kand = [];
+          for (let cj = 0; cj < RAD - 1; cj++) for (let ci = 0; ci < KOL - 1; ci++) kand.push([ci, cj]);
+          kand.sort((u, v) => Math.hypot(u[0] + 0.5 - mx, u[1] + 0.5 - my) - Math.hypot(v[0] + 0.5 - mx, v[1] + 0.5 - my));
+          const a = venter;
+          venter = null;
+          if (!leggTilVm(a, p, kand.slice(0, 4))) $("kb-vm").textContent = "ingen ledig plass til voltmeteret der";
+          // leggTilVm snur ledningene etter potensialet, men her bestemmer eleven selv hvor den røde ledningen er
+          else { const m = VM[VM.length - 1]; m.a = a; m.b = p; }
+        } else venter = null;
+        oppdater(); return;
+      }
+      // Trykk på en komponent: voltmeteret kobles over den
+      const key = kantVed(x, y);
+      venter = null;
+      if (key && K.has(key)) {
+        const [pa, pb] = ende(key), [o, i, j] = key.split(":").map((v, k) => (k ? Number(v) : v));
+        const kand = o === "h" ? [[i, j - 1], [i, j]] : [[i - 1, j], [i, j]];
+        if (!leggTilVm(pa, pb, kand)) $("kb-vm").textContent = "ingen ledig plass til voltmeteret ved siden av komponenten";
+      }
       oppdater(); return;
     }
     const key = kantVed(x, y); if (!key) return;
     const k = K.get(key);
+    vmValgt = null;
     if (verktoy === "velg") { valgt = k ? key : null; if (k && k.type === "bryter") k.lukket = !k.lukket; }
     else if (verktoy === "viske") { K.delete(key); if (valgt === key) valgt = null; }
     else if (k && k.type === verktoy && verktoy === "bryter") k.lukket = !k.lukket;
@@ -224,20 +301,27 @@
     tom: [],
   };
   function lastInn(navn) {
-    K = new Map(); valgt = null; vm = { a: null, b: null, venter: null };
+    K = new Map(); valgt = null; VM = []; vmValgt = null; venter = null;
     for (const [key, type, verdi] of FERDIG[navn]) K.set(key, { type, verdi: verdi ?? TYPER[type].verdi, lukket: true, snudd: false });
+    los();
+    // Seriekoblingen starter med et voltmeter over den første lyspæra
+    if (navn === "serie") leggTilVm([2, 1], [3, 1], [[2, 0], [2, 1]]);
+    vmValgt = null;
     oppdater();
   }
 
   for (const b of document.querySelectorAll("#kb-verktoy [data-v]")) b.addEventListener("click", () => {
     verktoy = b.dataset.v;
     for (const x of document.querySelectorAll("#kb-verktoy [data-v]")) x.setAttribute("aria-pressed", String(x === b));
-    if (verktoy !== "voltmeter") vm.venter = null;
+    if (verktoy !== "voltmeter") venter = null;
     oppdater();
   });
   $("kb-verdi").addEventListener("input", () => { const k = valgt && K.get(valgt); if (k) { k.verdi = Number($("kb-verdi").value); oppdater(); } });
   $("kb-snu").addEventListener("click", () => { const k = K.get(valgt); if (k) { k.snudd = !k.snudd; oppdater(); } });
-  $("kb-slett").addEventListener("click", () => { K.delete(valgt); valgt = null; oppdater(); });
+  $("kb-slett").addEventListener("click", () => {
+    if (vmValgt !== null) { VM.splice(vmValgt, 1); vmValgt = null; } else { K.delete(valgt); valgt = null; }
+    oppdater();
+  });
   $("kb-ferdig").addEventListener("input", () => lastInn($("kb-ferdig").value));
   $("kb-pot").addEventListener("input", tegn);
   $("kb-elektron").addEventListener("input", tegn);

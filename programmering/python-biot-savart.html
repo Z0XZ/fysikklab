@@ -13,12 +13,12 @@
   <a class="hopp" href="#innhold">Hopp til innholdet</a>
   <header class="topp">
     <div class="ramme">
-      <a class="logo" href="../index.html">fysikklab<span>.no</span></a>
+      <a class="logo" href="../">fysikklab<span>.no</span></a>
       <nav aria-label="Hovedmeny"><ul class="meny">
-        <li><a href="../simuleringer.html">Simuleringer</a></li>
-        <li><a href="../undervisningsopplegg.html">Undervisningsopplegg</a></li>
-        <li><a href="../programmering.html" aria-current="page">Programmering</a></li>
-        <li><a href="../om-meg.html">Om meg</a></li>
+        <li><a href="../simuleringer">Simuleringer</a></li>
+        <li><a href="../undervisningsopplegg">Undervisningsopplegg</a></li>
+        <li><a href="../programmering" aria-current="page">Programmering</a></li>
+        <li><a href="../om-meg">Om meg</a></li>
       </ul></nav>
       <button id="tema-knapp" class="tema-knapp" type="button" aria-label="Bytt mellom lys og mørk modus">
         <svg class="ikon-sol" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9L7 7M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg>
@@ -29,7 +29,7 @@
   <main id="innhold">
     <section class="side sim-side">
       <div class="ramme">
-        <p class="brodsmuler"><a href="../programmering.html">Programmering</a> / Fysikk 2 · Magnetiske felt og krefter</p>
+        <p class="brodsmuler"><a href="../programmering">Programmering</a> / Fysikk 2 · Magnetiske felt og krefter</p>
         <h1>Magnetfeltet fra en spole med Biot–Savarts lov</h1>
         <p class="ingress">Formelen B = μ₀NI/l for feltet inne i en spole gjelder bare for en lang spole, langt fra endene. Hva er feltet ved enden, eller i en kort spole? Med Biot–Savarts lov kan vi regne ut feltet fra en liten bit av ledningen om gangen, og la Python legge sammen alle bitene.</p>
 
@@ -121,7 +121,7 @@ plt.show()</code></pre></div>
           <li><span class="fase test">Kjør</span><div><p>Kjør steg 3. Hvor godt stemmer feltet midt i spolen med μ₀NI/l? Hvor sterkt er feltet ved enden av spolen sammenlignet med midten?</p></div></li>
           <li><span class="fase forklar">Forklar</span><div><p>Forklar hvorfor feltet ved enden av en lang spole er omtrent halvparten av feltet i midten. Tenk deg to like spoler satt etter hverandre.</p></div></li>
           <li><span class="fase test">Undersøk</span><div><p>Gjør spolen tykkere: Sett R = 0,10 m. Hvordan endrer feltet i midten seg? Hva må gjelde for at formelen for en lang spole skal være god?</p></div></li>
-          <li><span class="fase utfordring">Utfordring</span><div><p>Helmholtz-spoler er to sløyfer med radius R og avstanden R mellom seg. Regn ut feltet langs aksen for to sløyfer med R = 0,10 m i z = −0,05 m og z = 0,05 m. Hvor flatt er feltet mellom sløyfene? Sammenlign med (4/5)<sup>3/2</sup> · μ₀I/R, som brukes i <a href="../sim/e-over-m.html">e/m for elektronet</a>.</p></div></li>
+          <li><span class="fase utfordring">Utfordring</span><div><p>Helmholtz-spoler er to sløyfer med radius R og avstanden R mellom seg. Regn ut feltet langs aksen for to sløyfer med R = 0,10 m i z = −0,05 m og z = 0,05 m. Hvor flatt er feltet mellom sløyfene? Sammenlign med (4/5)<sup>3/2</sup> · μ₀I/R, som brukes i <a href="../sim/e-over-m">e/m for elektronet</a>.</p></div></li>
           </ol>
 
           <details class="fasit">
@@ -135,7 +135,7 @@ plt.show()</code></pre></div>
               <li>Med R = 0,10 m blir feltet i midten 2,80 mT, 11 % mindre enn formelen. Formelen gjelder for en spole som er mye lengre enn radien. For en endelig spole er feltet i midten μ₀NI/l · (l/2)/√((l/2)² + R²). Det gir 2,81 mT for R = 0,10 m og 3,13 mT for R = 0,02 m.</li>
               <li>Legg sammen bitene fra to sløyfer med <code>np.vstack</code>, som i funksjonen <code>spole</code>. Med I = 5,0 A gir simuleringen 44,96 µT i midten. Formelen gir 44,96 µT. 2 cm fra midten er feltet bare 0,2 % svakere, og 5 cm fra midten (ved sløyfene) 5 % svakere. Derfor brukes Helmholtz-spoler når man trenger et homogent felt.</li>
             </ol>
-            <p><strong>Bruk i timen:</strong> 45 minutter. Biot–Savarts lov er ikke pensum i Fysikk 2, men programmet viser hvor formlene for sløyfe og spole kommer fra, og passer som fordypning. Elevene bør kjenne vektorer og kryssproduktet, eller få en kort innføring. Feltet rundt en leder kan måles med mobilen i <a href="../opplegg/magnetfelt-mobil.html">Magnetfelt rundt en leder med mobilen</a>, og feltet i en spole kan måles på samme måte.</p>
+            <p><strong>Bruk i timen:</strong> 45 minutter. Biot–Savarts lov er ikke pensum i Fysikk 2, men programmet viser hvor formlene for sløyfe og spole kommer fra, og passer som fordypning. Elevene bør kjenne vektorer og kryssproduktet, eller få en kort innføring. Feltet rundt en leder kan måles med mobilen i <a href="../opplegg/magnetfelt-mobil">Magnetfelt rundt en leder med mobilen</a>, og feltet i en spole kan måles på samme måte.</p>
           </details>
         </section>
       </div>
