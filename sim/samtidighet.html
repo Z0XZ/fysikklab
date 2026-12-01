@@ -46,6 +46,7 @@
               <tbody id="rader"></tbody>
             </table>
           </div>
+          <p id="resonnement" class="sim-hint sam-resonnement" aria-live="polite"></p>
           <div class="sim-styring mange">
             <label for="fart">Togets fart v <output id="fart-ut" for="fart"></output><input id="fart" type="range" min="0" max="0.8" step="0.05" value="0.6"></label>
             <label for="system">Referansesystem<select id="system"><option value="perrong">Perrongen</option><option value="tog">Toget</option></select></label>
@@ -63,6 +64,7 @@
           <li><span class="fase tipp">Gjett</span><div><p>Lynene slår ned samtidig sett fra perrongen. Ser P de to blinkene samtidig? Hva med T, som sitter midt i toget?</p></div></li>
           <li><span class="fase test">Test</span><div><p>Kjør simuleringen i perrongens system. Hvem ser hvilket blink først?</p></div></li>
           <li><span class="fase forklar">Forklar</span><div><p>T sitter midt i toget og vet at lyset går like fort i begge retninger. Likevel ser T blinket fra forenden først. Hva må T konkludere om rekkefølgen på lynnedslagene?</p></div></li>
+          <li><span class="fase forklar">Diskuter</span><div><p>En elev sier: «T kjører mot lynet i forenden, derfor slo det lynet ned først for T.» Hva er galt med argumentet? Hvilket argument må T bruke i stedet?</p></div></li>
           <li><span class="fase test">Test</span><div><p>Bytt til togets system og kjør igjen. Stemmer det dere kom fram til? Hva har skjedd med lengden til toget og perrongen?</p></div></li>
           <li><span class="fase forklar">Regn</span><div><p>Bruk tidene i tabellen for togets system: Når ser T de to blinkene? Lyset går 150 m fra hver ende. Regn ut når lynene slo ned i togets system.</p></div></li>
           <li><span class="fase tipp">Gjett</span><div><p>Hvilke ting er P og T enige om, og hvilke er de uenige om? Se på hvem som ser hva først.</p></div></li>
@@ -73,8 +75,9 @@
             <summary>Løsningsforslag og tips til læreren</summary>
             <ol>
               <li>De fleste svarer riktig at P ser blinkene samtidig. Mange tror også at T gjør det.</li>
-              <li>Ved v = 0,60c ser P begge blinkene ved 0,400 µs. T kjører mot lyset fra forenden og ser det ved 0,250 µs, mens lyset fra bakenden må ta igjen toget og kommer først ved 1,001 µs.</li>
-              <li>I togets system går lyset 150 m fra hver ende med farten c. Siden T ser forenden først, må lynet i forenden ha slått ned først. For T var nedslagene ikke samtidige.</li>
+              <li>Ved v = 0,60c ser P begge blinkene ved 0,400 µs. Sett fra perrongen kjører T mot lyset fra forenden og ser det ved 0,250 µs, mens lyset fra bakenden må ta igjen toget og kommer først ved 1,001 µs. Dette forklarer hvorfor T ser blinket fra forenden først, men det sier ingenting om når lynene slo ned i Ts system.</li>
+              <li>I togets system går lyset 150 m fra hver ende med farten c. Siden T ser forenden først, må lynet i forenden ha slått ned først. For T var nedslagene ikke samtidige. Det holder ikke å si at T kjører mot lynet: I sitt eget system står T stille. Argumentet bygger på at lyset har farten c også i Ts system, og at begge blinkene gikk like langt.</li>
+              <li>Argumentet blander de to referansesystemene. At T kjører mot lyset, er perrongens beskrivelse. Den forklarer bare hvorfor T ser blinket fra forenden først. I togets system står T stille, og lyset har farten c i begge retninger. T må bruke det T observerer: Blinket fra forenden kom først, selv om begge blinkene gikk 150 m med farten c. Da må lynet i forenden ha slått ned først.</li>
               <li>Ja. I togets system slår lynet i forenden ned 0,300 µs før t = 0, og lynet i bakenden 0,300 µs etter. Toget er 300 m langt, mens perrongen er forkortet med faktoren γ = 1,25. Sett fra perrongen er toget 240 m langt.</li>
               <li>T ser blinkene ved 0,200 µs og 0,801 µs. Lyset bruker 150 m / c = 0,500 µs fra hver ende. Lynene slo da ned ved −0,300 µs og +0,300 µs, altså med 0,600 µs mellomrom. Det stemmer med Δt′ = vL₀/c² = 0,60 · 300 m / (3,00 · 10⁸ m/s) = 0,600 µs.</li>
               <li>De er enige om alt som skjer på ett og samme sted: P ser blinkene samtidig, og T ser blinket fra forenden først. De er uenige om hvorvidt nedslagene var samtidige, hvor lang tid som går mellom hendelsene, og hvor langt toget er.</li>

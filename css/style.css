@@ -337,6 +337,7 @@ a.fag-kort:hover h3 { color: var(--farge); }
 .sim canvas.forhold-trapp { aspect-ratio: 16 / 7; }
 .sim canvas.forhold-myoner { aspect-ratio: 16 / 10; }
 .sim canvas.forhold-tog { aspect-ratio: 16 / 7; }
+.sam-resonnement { margin: 0; color: var(--blekk); padding-top: .7rem; border-top: 1px solid var(--rute); min-height: 5.5em; }
 .sim canvas.forhold-ror { aspect-ratio: 16 / 5; }
 .sim canvas.forhold-kvadrat { aspect-ratio: 1 / 1; }
 .sim canvas.forhold-lav { aspect-ratio: 16 / 6; }

@@ -155,16 +155,36 @@ function posisjon(a, u, tau, v, system) {
     figur(xT, togBunn - 4, (togBunn - togTopp) * 0.62, "T");
     figur(xP, perrong, (togBunn - togTopp) * 0.62, "P");
 
-    // Lysfrontene fra hvert nedslag
+    // I togets system: T står stille, 150 m fra hver ende. Det er dette T bygger argumentet sitt på.
+    if (system === "tog") {
+      const y = togTopp * 0.42, xm = sx(0);
+      c.strokeStyle = f.dempet; c.fillStyle = f.dempet; c.lineWidth = 1.2;
+      c.font = "12px " + Sim.MONO; c.textAlign = "center"; c.textBaseline = "bottom";
+      for (const [a, b] of [[sx(-TOG_L0 / 2), xm], [xm, sx(TOG_L0 / 2)]]) {
+        c.beginPath(); c.moveTo(a, y); c.lineTo(b, y);
+        c.moveTo(a, y - 5); c.lineTo(a, y + 5); c.moveTo(b, y - 5); c.lineTo(b, y + 5);
+        c.moveTo(a + 7, y - 4); c.lineTo(a, y); c.lineTo(a + 7, y + 4);
+        c.moveTo(b - 7, y - 4); c.lineTo(b, y); c.lineTo(b - 7, y + 4);
+        c.stroke();
+        c.fillText("150 m", (a + b) / 2, y - 4);
+      }
+    }
+
+    // Lysfrontene fra hvert nedslag. Begge går med farten c, uansett referansesystem.
     for (const e of ev.slice(0, 2)) {
       const [xe, te] = koord(e, system);
       if (tid < te) continue;
       const r = C * (tid - te);
       c.strokeStyle = farge[e.kilde]; c.lineWidth = 2.5;
-      for (const xx of [xe - r, xe + r]) {
+      for (const [xx, retning] of [[xe - r, -1], [xe + r, 1]]) {
         const px = sx(xx);
         if (px < -5 || px > l.b + 5) continue;
         c.beginPath(); c.moveTo(px, togTopp - 6); c.lineTo(px, perrong); c.stroke();
+        if (r > 0) {
+          c.fillStyle = farge[e.kilde]; c.font = "600 12px " + Sim.MONO; c.textBaseline = "bottom";
+          c.textAlign = retning < 0 ? "right" : "left";
+          c.fillText(retning < 0 ? "← c" : "c →", px + retning * 3, togTopp - 8);
+        }
       }
       // Selve lynet vises en kort stund
       if (tid - te < 0.06 * (tMaks - tMin)) {
@@ -195,8 +215,22 @@ function posisjon(a, u, tau, v, system) {
     $("dt-tog").textContent = komma(v * TOG_L0 / (C * C), 3) + " µs";
   }
 
+  // Resonnementet under figuren. I perrongens system: hvorfor T ser forenden først.
+  // I togets system: argumentet T selv må bruke, med lysfarten c og like lange avstander.
+  function resonnement() {
+    const tf = koord(ev[4], "tog")[1], tb = koord(ev[5], "tog")[1], reise = TOG_L0 / 2 / C;
+    const k = (t) => komma(t, 3).replace("-", "−") + " µs";
+    if (v === 0) return "Toget står stille, så P og T er i samme referansesystem. Lyset fra begge endene går like langt med farten c, så begge ser blinkene samtidig, og lynene slo ned samtidig.";
+    if (system === "perrong") return "Sett fra perrongen kjører T mot lyset fra forenden og bort fra lyset fra bakenden. Det forklarer hvorfor T ser blinket fra forenden først. Men det sier ikke hva T mener om når lynene slo ned: I sitt eget system står T stille. Velg togets system for å se hvordan T må resonnere.";
+    if (tid < Math.max(tf, tb)) return `I togets system står T stille, 150 m fra hver ende av toget. Lyset fra begge endene går med farten c og bruker ${k(reise)} inn til T. Følg med på hvilket blink T ser først.`;
+    return `T ser blinket fra forenden ved ${k(tf)} og blinket fra bakenden ved ${k(tb)}. Begge blinkene gikk 150 m med farten c og brukte ${k(reise)}. ` +
+      `Da slo lynet i forenden ned ved ${k(tf - reise)} og lynet i bakenden ved ${k(tb - reise)}. For T slo lynet i forenden ned ${k(tb - tf)} før lynet i bakenden.`;
+  }
+
   function oppdaterStatus() {
     $("tid").textContent = komma(tid, 3) + " µs";
+    const r = resonnement(), ut = $("resonnement");
+    if (ut && ut.textContent !== r) ut.textContent = r;
     for (const e of ev) {
       const rad = $("rad-" + e.id);
       if (rad) rad.classList.toggle("skjedd", tid >= koord(e, system)[1]);
