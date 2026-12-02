@@ -85,6 +85,14 @@
     .ju-bunn { display: flex; justify-content: center; align-items: center; gap: 2mm; margin-top: 4mm; font-size: 8pt; color: var(--dempet); break-inside: avoid; }
     .ju-bunn svg { width: 3.4mm; height: 3.4mm; color: #9db4c8; }
     .ju-sno { position: absolute; color: #b9cde0; }
+    .ju-losning { break-before: page; }
+    .ju-losning > h2 { font-family: var(--serif); font-size: 17pt; color: var(--gronn); margin: 0 0 1mm; border-bottom: 1.5pt solid var(--gronn); padding-bottom: 2mm; }
+    .ju-losning h4 { font-family: var(--serif); font-size: 11.5pt; margin: 4mm 0 1mm; color: var(--blekk); break-after: avoid; }
+    .ju-losning p, .ju-losning li { margin: 0 0 1.6mm; }
+    .ju-losning ul { padding-left: 5mm; margin: 0 0 1.6mm; }
+    .jk-likning { text-align: center; margin: 2mm 0 !important; font-family: var(--serif); font-size: 11pt; }
+    .jk-svarlinje { margin: 4mm 0 2mm !important; padding: 2.5mm 4mm; background: #f2f7f2; border-left: 2.2pt solid var(--gronn); border-radius: 0 2mm 2mm 0; break-inside: avoid; }
+    .jk-merk { font-size: 9pt; color: var(--dempet); }
     @media screen { body { max-width: 180mm; margin: 10mm auto; } }
   `;
 
@@ -124,9 +132,10 @@
         <h2>Klassens svar</h2>
         <div class="ju-linje"><span>Klasse / lag:</span><span class="ju-felt"></span></div>
         ${l.oppgaver.map(svarDel).join("")}
-        <p class="ju-merknad">Tallsvar: Skriv bare tallet, i enheten som står ved feltet. Poengene avhenger av hvor nær fasit svaret er.</p>
+        <p class="ju-merknad">Tallsvar: Skriv bare tallet, i enheten som står ved feltet, og med riktig antall gjeldende siffer. Poengene avhenger av hvor nær fasit svaret er.</p>
       </section>` : ""}
       ${visste.join("")}
+      ${l.losning ? `<section class="ju-losning"><h2>Løsningsforslag</h2><div class="ju-merke" style="margin-bottom:2mm">${esc(l.tittel || "Luke " + l.nr)}</div>${l.losning}</section>` : ""}
       <footer class="ju-bunn"><svg aria-hidden="true"><use href="#sno"/></svg><span>Joulekalender ${aar} · ${esc(fagnavn)} · luke ${l.nr} · fysikklab.no/joulekalender</span><svg aria-hidden="true"><use href="#sno"/></svg></footer>
       </body></html>`;
   }

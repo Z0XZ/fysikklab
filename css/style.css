@@ -803,6 +803,14 @@ h2[data-tid]::after { content: attr(data-tid); display: inline-block; vertical-a
 .jk-levert { margin: .5rem 0 0; font-size: .8125rem; color: var(--f2); }
 .jk-merknad { margin: 0; padding: .6rem .9rem; border-left: 3px solid var(--f1); background: var(--papir); }
 .jk-forklaring { margin: .6rem 0 0; font-size: .9375rem; }
+.jk-hint { margin: .2rem 0 0; font-size: .8125rem; }
+.jk-losning { margin-top: 1.25rem; padding: .9rem 1rem; border: 1px solid var(--f2); border-radius: 6px; }
+.jk-losning summary { cursor: pointer; font-family: var(--serif); font-size: 1.25rem; font-weight: 600; }
+.jk-losning h4 { font-family: var(--sans); font-size: 1rem; margin: 1.1rem 0 .3rem; }
+.jk-losning ul { padding-left: 1.2rem; }
+.jk-likning { text-align: center; margin: .6rem 0; font-family: var(--serif); font-size: 1.0625rem; overflow-x: auto; }
+.jk-svarlinje { margin: 1rem 0 .5rem; padding: .6rem .9rem; border-left: 3px solid var(--f2); background: var(--papir); }
+.jk-merk { font-size: .9375rem; color: var(--dempet); }
 .jk-tabell td, .jk-tabell th { text-align: center; }
 .jk-tabell th[scope="row"], .jk-tabell .jk-skole { text-align: left; }
 .jk-tabell .jk-skole { font-family: var(--sans); color: var(--dempet); }

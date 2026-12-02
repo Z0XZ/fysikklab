@@ -50,6 +50,25 @@
     return m ? Number(m[1] + "1e" + m[2]) : NaN;
   }
 
+  // Antall gjeldende siffer som [minst, flest], som jk_siffer i databasen. «1300» gir [4, 4] og «1,3·10^3» gir [2, 2].
+  function siffer(s) {
+    const t = String(s ?? "").replace(/[\s  ]/g, "").replace(/,/g, ".");
+    if (/^[-+−–]?10\^/.test(t)) return [1, 1];
+    const m = t.match(/^[-+−–]?(\d+\.?\d*|\.\d+)/);
+    if (!m) return null;
+    if (m[1].includes(".")) { const d = m[1].replace(".", "").replace(/^0+/, ""); return d ? [d.length, d.length] : null; }
+    const d = m[1].replace(/^0+/, "");
+    return d ? [d.length, d.length] : null;
+  }
+  const sifferTekst = (n) => n[0] === n[1] ? `${n[0]} gjeldende siffer` : `${n[0]}–${n[1]} gjeldende siffer`;
+  // Fasiten avrundet til n gjeldende siffer, med tierpotens når nullene ellers ville vært tvetydige
+  function avrundet(x, n) {
+    const s = x.toPrecision(n);
+    const m = s.match(/^(-?[\d.]+)e([-+]\d+)$/);
+    if (m) return m[1].replace(".", ",") + "·10<sup>" + String(Number(m[2])).replace("-", "−") + "</sup>";
+    return s.replace(".", ",").replace("-", "−");
+  }
+
   // ---------- Meldinger ----------
   function melding(tekst, type) {
     const m = $("jk-melding");
@@ -185,11 +204,30 @@
   // ---------- Én luke ----------
   function svarTekst(o, s) {
     if (!s) return "<em>ikke levert</em>";
-    if (o.type === "tall") return tall(s.verdi) + (o.enhet ? " " + esc(o.enhet) : "");
+    if (o.type === "tall") return (s.tekst ? esc(s.tekst) : tall(s.verdi)) + (o.enhet ? " " + esc(o.enhet) : "");
     if (o.type === "flervalg") return s.valgt.length ? s.valgt.slice().sort().join(", ") : "ingen valgt";
     return s.rekkefolge.join(" → ");
   }
+  // Forklarer trekket når svaret har feil antall gjeldende siffer (samme regel som jk_poeng)
+  function sifferMerknad(o) {
+    if (o.type !== "tall" || !o.svar || !o.siffer || !o.siffer.length || o.poeng >= o.maks) return "";
+    const n = siffer(o.svar.tekst || o.svar.verdi), x = Number(o.svar.verdi), f = o.fasit.verdi, maks = Math.max(...o.siffer);
+    const krav = o.siffer.length === 1 ? String(o.siffer[0]) : o.siffer.slice(0, -1).join(", ") + " eller " + o.siffer.at(-1);
+    if (n && x && f) {
+      for (let i = n[0]; i <= n[1]; i++) {
+        if (i > maks && Math.abs(x - f) <= 0.5 * 10 ** (Math.floor(Math.log10(Math.abs(x))) - i + 1) + Math.abs(f) * 1e-6) {
+          return ` <span class="jk-dempet">(riktig verdi, men ${sifferTekst([i, i])} i stedet for ${krav}. Det gir ${poengT(o.maks / 10)} poeng i trekk.)</span>`;
+        }
+      }
+    }
+    if (n && o.siffer.some((k) => k >= n[0] && k <= n[1])) return "";
+    return ` <span class="jk-dempet">(svaret har ${n ? sifferTekst(n) : "ukjent antall gjeldende siffer"}, men skulle hatt ${krav}. Det gir ${poengT(o.maks * 0.2)} poeng i trekk.)</span>`;
+  }
   function fasitTekst(o) {
+    if (o.type === "tall" && o.siffer && o.siffer.length && o.fasit.verdi) {
+      const e = o.enhet ? " " + esc(o.enhet) : "";
+      return avrundet(o.fasit.verdi, Math.max(...o.siffer)) + e + ` <span class="jk-dempet">(uavrundet ${tall(Number(o.fasit.verdi.toPrecision(5)))}${e})</span>`;
+    }
     if (o.type === "tall") return tall(o.fasit.verdi) + (o.enhet ? " " + esc(o.enhet) : "");
     if (o.type === "flervalg") return o.fasit.riktige.join(", ");
     return o.fasit.rekkefolge.join(" → ");
@@ -202,7 +240,8 @@
       const verdi = s ? (s.tekst || String(s.verdi).replace(".", ",")) : "";
       return `<div class="jk-tallfelt"><input type="text" inputmode="decimal" autocomplete="off" data-id="${o.id}" value="${esc(verdi)}" ${dis}
         aria-label="Svar på del ${o.del}${o.enhet ? " i " + esc(o.enhet) : ""}"> <span>${esc(o.enhet)}</span></div>
-        <p class="jk-tolkning" data-for="${o.id}" aria-live="polite"></p>`;
+        <p class="jk-tolkning" data-for="${o.id}" aria-live="polite"></p>
+        ${kanSvare ? `<p class="jk-dempet jk-hint">Svar med riktig antall gjeldende siffer. Du kan bruke tierpotenser, for eksempel 2,4·10^5.</p>` : ""}`;
     }
     if (o.type === "flervalg") {
       return `<ul class="jk-valg">${o.alternativer.map((a, i) => `<li><label><input type="checkbox" data-id="${o.id}" value="${BOKST[i]}"
@@ -232,9 +271,11 @@
       html += `<div class="jk-fasit">${l.oppgaver.map((o) => `<div class="jk-del">
         <h3>Del ${o.del}${o.tekst ? ": " + esc(o.tekst) : ""}</h3>
         <dl><dt>Fasit</dt><dd>${fasitTekst(o)}</dd>
-        ${egen ? `<dt>Svaret deres</dt><dd>${svarTekst(o, o.svar)}</dd><dt>Poeng</dt><dd>${poengT(o.poeng || 0)} av ${poengT(o.maks)}</dd>` : ""}</dl>
+        ${egen ? `<dt>Svaret deres</dt><dd>${svarTekst(o, o.svar)}</dd><dt>Poeng</dt><dd>${poengT(o.poeng || 0)} av ${poengT(o.maks)}${sifferMerknad(o)}</dd>` : ""}</dl>
         ${o.type !== "tall" ? `<ul class="jk-alt">${o.alternativer.map((a, i) => `<li><b>${BOKST[i]}</b> ${esc(a)}</li>`).join("")}</ul>` : ""}
         ${o.forklaring ? `<p class="jk-forklaring">${esc(o.forklaring)}</p>` : ""}</div>`).join("")}</div>`;
+      // losning er HTML fra databasen (bare du kan skrive den), og sendes først når fristen er ute
+      if (l.losning) html += `<details class="jk-losning" open><summary>Løsningsforslag</summary><div class="jk-innhold">${l.losning}</div></details>`;
       ut.innerHTML = html; koblePdf(l); return;
     }
 
@@ -265,7 +306,9 @@
     for (const inp of skjema.querySelectorAll(".jk-tallfelt input")) {
       const vis = () => {
         const p = skjema.querySelector(`.jk-tolkning[data-for="${inp.dataset.id}"]`), x = lesTall(inp.value);
-        p.innerHTML = x === null ? "" : isNaN(x) ? "Skriv bare tallet, for eksempel 3,58 eller 2,4·10^5." : "Leses som " + tall(x);
+        const n = x === null || isNaN(x) ? null : siffer(inp.value);
+        p.innerHTML = x === null ? "" : isNaN(x) ? "Skriv bare tallet, for eksempel 3,58 eller 2,4·10^5."
+          : "Leses som " + tall(x) + (n ? ", " + sifferTekst(n) : "") + ".";
         p.classList.toggle("feil", x !== null && isNaN(x));
       };
       inp.addEventListener("input", vis); vis();
