@@ -215,6 +215,10 @@
     const n = siffer(o.svar.tekst || o.svar.verdi), x = Number(o.svar.verdi), f = o.fasit.verdi;
     const krav = o.siffer.length === 1 ? String(o.siffer[0]) : o.siffer.slice(0, -1).join(", ") + " eller " + o.siffer.at(-1);
     const en = poengT(o.maks / 10), merk = (t) => ` <span class="jk-dempet">(${t})</span>`;
+    const kf = kjentFeil(o);
+    if (kf && o.poeng === Math.round(o.maks * kf.poeng / 10 * 10) / 10 - (o.siffer.includes(kf.i) ? 0 : o.maks / 10)) {
+      return o.siffer.includes(kf.i) ? "" : merk(`${sifferTekst([kf.i, kf.i])} i stedet for ${krav}. Det gir ${en} poeng i trekk.`);
+    }
     if (!n || !x || !f) return merk(`ukjent antall gjeldende siffer. Det gir ${poengT(o.maks / 5)} poeng i trekk.`);
     const rett = (i) => Math.abs(x - Number(f.toPrecision(i))) <= Math.abs(f) * 1e-9 || (i >= 7 && Math.abs(x - f) <= Math.abs(f) * 1e-6);
     let i = n[0];
@@ -224,6 +228,21 @@
     if (rett(i)) return merk(`riktig verdi, men ${sifferTekst([i, i])} i stedet for ${krav}. Det gir ${en} poeng i trekk.`);
     if (ok) return merk(`svaret er ikke fasiten riktig avrundet. Det gir ${en} poeng i trekk i tillegg til avviket.`);
     return merk(`svaret har ${sifferTekst([i, i])} i stedet for ${krav}, og det er ikke fasiten riktig avrundet. Det gir ${poengT(o.maks / 5)} poeng i trekk i tillegg til avviket.`);
+  }
+  // Den kjente feilen svaret stemmer med, og antallet siffer som ga treffet (samme regel som jk_poeng i Supabase)
+  function kjentFeil(o) {
+    if (o.type !== "tall" || !o.svar || !o.kjente_feil || !o.kjente_feil.length) return null;
+    const n = siffer(o.svar.tekst || o.svar.verdi), x = Number(o.svar.verdi);
+    if (!n || !x) return null;
+    for (let i = Math.max(2, n[0]); i <= n[1]; i++) {
+      const k = o.kjente_feil.find((e) => e.verdi && Math.abs(x - e.verdi) <= 0.5 * 10 ** (Math.floor(Math.log10(Math.abs(x))) - i + 1) + Math.abs(e.verdi) * 1e-6);
+      if (k) return { ...k, i };
+    }
+    return null;
+  }
+  function feilMerknad(o, egen) {
+    const k = egen && o.poeng < o.maks ? kjentFeil(o) : null;
+    return k ? `<p class="jk-feilmerknad"><strong>Mulig feil:</strong> Svaret deres stemmer med det man får ved ${esc(k.tekst)}.</p>` : "";
   }
   function fasitTekst(o) {
     if (o.type === "tall" && o.siffer && o.siffer.length && o.fasit.verdi) {
@@ -275,7 +294,7 @@
         <dl><dt>Fasit</dt><dd>${fasitTekst(o)}</dd>
         ${egen ? `<dt>Svaret deres</dt><dd>${svarTekst(o, o.svar)}</dd><dt>Poeng</dt><dd>${poengT(o.poeng || 0)} av ${poengT(o.maks)}${sifferMerknad(o)}</dd>` : ""}</dl>
         ${o.type !== "tall" ? `<ul class="jk-alt">${o.alternativer.map((a, i) => `<li><b>${BOKST[i]}</b> ${esc(a)}</li>`).join("")}</ul>` : ""}
-        ${o.forklaring ? `<p class="jk-forklaring">${esc(o.forklaring)}</p>` : ""}</div>`).join("")}</div>`;
+        ${feilMerknad(o, egen)}${o.forklaring ? `<p class="jk-forklaring">${esc(o.forklaring)}</p>` : ""}</div>`).join("")}</div>`;
       // losning er HTML fra databasen (bare du kan skrive den), og sendes først når fristen er ute
       if (l.losning) html += `<details class="jk-losning" open><summary>Løsningsforslag</summary><div class="jk-innhold">${l.losning}</div></details>`;
       ut.innerHTML = html; koblePdf(l); return;

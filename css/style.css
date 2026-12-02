@@ -803,6 +803,7 @@ h2[data-tid]::after { content: attr(data-tid); display: inline-block; vertical-a
 .jk-levert { margin: .5rem 0 0; font-size: .8125rem; color: var(--f2); }
 .jk-merknad { margin: 0; padding: .6rem .9rem; border-left: 3px solid var(--f1); background: var(--papir); }
 .jk-forklaring { margin: .6rem 0 0; font-size: .9375rem; }
+.jk-feilmerknad { margin: .6rem 0 0; padding: .45rem .7rem; font-size: .9375rem; border-left: 3px solid var(--f1); background: var(--papir); border-radius: 0 6px 6px 0; }
 .jk-hint { margin: .2rem 0 0; font-size: .8125rem; }
 .jk-losning { margin-top: 1.25rem; padding: .9rem 1rem; border: 1px solid var(--f2); border-radius: 6px; }
 .jk-losning summary { cursor: pointer; font-family: var(--serif); font-size: 1.25rem; font-weight: 600; }
