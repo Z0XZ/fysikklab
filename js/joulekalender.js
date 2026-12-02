@@ -209,19 +209,21 @@
     return s.rekkefolge.join(" → ");
   }
   // Forklarer trekket når svaret har feil antall gjeldende siffer (samme regel som jk_poeng)
+  // Forklarer trekket for gjeldende siffer (samme regler som jk_poeng i Supabase)
   function sifferMerknad(o) {
-    if (o.type !== "tall" || !o.svar || !o.siffer || !o.siffer.length || o.poeng >= o.maks) return "";
-    const n = siffer(o.svar.tekst || o.svar.verdi), x = Number(o.svar.verdi), f = o.fasit.verdi, maks = Math.max(...o.siffer);
+    if (o.type !== "tall" || !o.svar || !o.siffer || !o.siffer.length || !o.poeng || o.poeng >= o.maks) return "";
+    const n = siffer(o.svar.tekst || o.svar.verdi), x = Number(o.svar.verdi), f = o.fasit.verdi;
     const krav = o.siffer.length === 1 ? String(o.siffer[0]) : o.siffer.slice(0, -1).join(", ") + " eller " + o.siffer.at(-1);
-    if (n && x && f) {
-      for (let i = n[0]; i <= n[1]; i++) {
-        if (i > maks && Math.abs(x - f) <= 0.5 * 10 ** (Math.floor(Math.log10(Math.abs(x))) - i + 1) + Math.abs(f) * 1e-6) {
-          return ` <span class="jk-dempet">(riktig verdi, men ${sifferTekst([i, i])} i stedet for ${krav}. Det gir ${poengT(o.maks / 10)} poeng i trekk.)</span>`;
-        }
-      }
-    }
-    if (n && o.siffer.some((k) => k >= n[0] && k <= n[1])) return "";
-    return ` <span class="jk-dempet">(svaret har ${n ? sifferTekst(n) : "ukjent antall gjeldende siffer"}, men skulle hatt ${krav}. Det gir ${poengT(o.maks * 0.2)} poeng i trekk.)</span>`;
+    const en = poengT(o.maks / 10), merk = (t) => ` <span class="jk-dempet">(${t})</span>`;
+    if (!n || !x || !f) return merk(`ukjent antall gjeldende siffer. Det gir ${poengT(o.maks / 5)} poeng i trekk.`);
+    const rett = (i) => Math.abs(x - Number(f.toPrecision(i))) <= Math.abs(f) * 1e-9 || (i >= 7 && Math.abs(x - f) <= Math.abs(f) * 1e-6);
+    let i = n[0];
+    for (let k = n[0]; k <= n[1]; k++) if (o.siffer.includes(k)) i = k;   // velg tolkningen med godkjent antall siffer
+    const ok = o.siffer.includes(i);
+    if (ok && rett(i)) return "";
+    if (rett(i)) return merk(`riktig verdi, men ${sifferTekst([i, i])} i stedet for ${krav}. Det gir ${en} poeng i trekk.`);
+    if (ok) return merk(`svaret er ikke fasiten riktig avrundet. Det gir ${en} poeng i trekk i tillegg til avviket.`);
+    return merk(`svaret har ${sifferTekst([i, i])} i stedet for ${krav}, og det er ikke fasiten riktig avrundet. Det gir ${poengT(o.maks / 5)} poeng i trekk i tillegg til avviket.`);
   }
   function fasitTekst(o) {
     if (o.type === "tall" && o.siffer && o.siffer.length && o.fasit.verdi) {
