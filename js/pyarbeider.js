@@ -57,6 +57,9 @@ def display(*objekter, **_):
 ipy = types.ModuleType("IPython"); ipy_d = types.ModuleType("IPython.display")
 ipy_d.display, ipy_d.Math, ipy_d.Latex = display, Math, Latex
 ipy.display = ipy_d
+# matplotlib ser etter IPython i sys.modules. Dette får den til å behandle oss som vanlig Python, ikke som et IPython-skall.
+ipy.version_info = (9, 0, 0, "")
+ipy.get_ipython = lambda: None
 sys.modules.setdefault("IPython", ipy); sys.modules.setdefault("IPython.display", ipy_d)
 builtins.display = display
 `, { globals: hjelp });
