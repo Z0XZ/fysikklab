@@ -225,6 +225,25 @@
     handtak: kroppHandtak, dra: kroppDra, inni: iRekt,
     felt: [fT("tekst", "Tekst", TEKSTHJELP), fTekstPos, fN("b", "Bredde", 5, 20), fN("h", "Høyde", 5, 10), fRot, fFyll, fFarge],
   };
+  // Romskip sett fra siden, med nesa i retning rot (0 = mot høyre). Valgfri flamme bak.
+  T.romskip = {
+    navn: "Romskip", legeme: true,
+    ny: () => ({ b: 120, h: 36, rot: 0, tekst: "", tekstPos: "over", flamme: false, fyll: "hvit", farge: "svart" }),
+    svg(e, red) {
+      const c = farge(e), L = e.b, H = e.h, x = e.x, y = e.y, hl = x - L / 2, ns = x + L / 2 - 0.3 * L, tupp = x + L / 2, k = ns + 0.22 * L;
+      let s = `<g${rotTr(e)}>`;
+      if (e.flamme) s += `<path d="${sti([[hl - 0.06 * L, y - 0.3 * H], [hl - 0.32 * L, y], [hl - 0.06 * L, y + 0.3 * H]])}Z" fill="#fbefc4" stroke="#e65100" stroke-width="1.5" stroke-linejoin="round"/>`;
+      s += `<path d="${sti([[hl, y - 0.3 * H], [hl - 0.06 * L, y - 0.38 * H], [hl - 0.06 * L, y + 0.38 * H], [hl, y + 0.3 * H]])}Z" fill="#a8a8a8" stroke="${c}" stroke-width="1.5" stroke-linejoin="round"/>`;
+      for (const sy of [-1, 1]) s += `<path d="${sti([[hl + 0.24 * L, y + sy * H / 2], [hl - 0.02 * L, y + sy * H], [hl, y + sy * H / 2]])}Z" fill="${fyll(e, red)}" stroke="${c}" stroke-width="${LW}" stroke-linejoin="round"/>`;
+      s += `<path d="M${f(hl)} ${f(y - H / 2)}L${f(ns)} ${f(y - H / 2)}Q${f(k)} ${f(y - H / 2)} ${f(tupp)} ${f(y)}Q${f(k)} ${f(y + H / 2)} ${f(ns)} ${f(y + H / 2)}L${f(hl)} ${f(y + H / 2)}Z" fill="${fyll(e, red)}" stroke="${c}" stroke-width="${LW}" stroke-linejoin="round"/>`;
+      s += `<circle cx="${f(x + 0.1 * L)}" cy="${f(y)}" r="${f(0.22 * H)}" fill="#d6e6f7" stroke="${c}" stroke-width="1.5"/>`;
+      return s + "</g>" + tekstSVG(e.tekst, ...kroppTekstP(e), { farge: c });
+    },
+    hh: (e) => e.h,
+    anker: (e) => kroppAnker(e),
+    handtak: kroppHandtak, dra: kroppDra, inni: iRekt,
+    felt: [fT("tekst", "Tekst", TEKSTHJELP), fTekstPos, fN("b", "Lengde", 5, 20), fN("h", "Tykkelse", 2, 8), fRot, fA("flamme", "Flamme bak"), fFyll, fFarge],
+  };
   T.flate = {
     navn: "Underlag",
     ny: () => ({ b: 400, rot: 0, skravur: true, farge: "svart" }),
