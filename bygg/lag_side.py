@@ -36,6 +36,9 @@ def lag(tekst):
   <meta name="description" content="{html.escape(f['beskrivelse'], quote=True)}">
 {robots}  <script src="../js/tema.js"></script>
   <link rel="stylesheet" href="../css/style.css">
+  <link rel="icon" href="../favicon.ico" sizes="32x32">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png">
 </head>
 <body>
   <a class="hopp" href="#innhold">Hopp til innholdet</a>
