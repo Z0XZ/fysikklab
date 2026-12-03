@@ -70,13 +70,11 @@
     .jk-visste { position: relative; margin: 3mm 0 0; padding: 2.5mm 4mm 2.5mm 11mm; border: .8pt dashed var(--gull); border-radius: 2mm; font-size: 9.5pt; background: var(--papir); break-inside: avoid; }
     .jk-visste::before { content: ""; position: absolute; left: 3.5mm; top: 3mm; width: 5mm; height: 5mm;
       background: var(--gull); clip-path: polygon(50% 0, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%); }
-    .ju-svar { margin-top: 4mm; border: 1.2pt solid var(--gronn); border-radius: 3mm; padding: 3mm 5mm 4mm; break-inside: avoid; position: relative; background: #fff; }
-    .ju-svar h2 { font-family: var(--serif); font-size: 13pt; margin: 0 0 2mm; color: var(--gronn); }
-    .ju-kristtorn { position: absolute; right: 4mm; top: 2.5mm; width: 15mm; height: 10mm; }
-    .ju-linje { display: flex; align-items: flex-end; gap: 2mm; margin: 3.5mm 0 0; }
+    .ju-svar { margin-top: 3mm; padding-top: 1mm; break-inside: avoid; }
+    .ju-linje { display: flex; align-items: flex-end; gap: 2mm; margin: 3mm 0 0; font-weight: 600; }
     .ju-linje .ju-felt { flex: 1; border-bottom: .8pt solid var(--blekk); height: 6mm; }
     .ju-linje .ju-kort { flex: 0 0 55mm; }
-    .ju-del { margin-top: 3mm; }
+    .ju-del { margin-top: 2mm; }
     .ju-del-tittel { font-weight: 600; }
     .ju-valg { list-style: none; padding: 0; margin: 1.5mm 0 0; }
     .ju-valg li { display: flex; gap: 2.5mm; margin: 1.2mm 0; }
@@ -96,8 +94,8 @@
     @media screen { body { max-width: 180mm; margin: 10mm auto; } }
   `;
 
-  function svarDel(o) {
-    const tittel = `<div class="ju-del-tittel">Del ${o.del}${o.tekst ? ": " + esc(o.tekst) : ""}</div>`;
+  function svarDel(o, i, alle) {
+    const tittel = alle.length > 1 ? `<div class="ju-del-tittel">Del ${o.del}${o.tekst ? ": " + esc(o.tekst) : ""}</div>` : "";
     if (o.type === "tall") {
       return `<div class="ju-del">${tittel}<div class="ju-linje"><span>Svar:</span><span class="ju-felt ju-kort"></span><span>${esc(o.enhet)}</span></div></div>`;
     }
@@ -128,11 +126,9 @@
       </header>
       <div class="ju-frist"><span>Frist: <b>${esc(frist)}</b></span><span>Læreren leverer klassens svar på <b>fysikklab.no/joulekalender</b></span></div>
       <main class="ju-innhold">${innhold}${bilder}</main>
-      ${l.oppgaver && l.oppgaver.length ? `<section class="ju-svar"><svg class="ju-kristtorn" aria-hidden="true"><use href="#kristtorn"/></svg>
-        <h2>Klassens svar</h2>
-        <div class="ju-linje"><span>Klasse / lag:</span><span class="ju-felt"></span></div>
+      ${l.oppgaver && l.oppgaver.length ? `<section class="ju-svar">
         ${l.oppgaver.map(svarDel).join("")}
-        <p class="ju-merknad">Tallsvar: Skriv bare tallet, i enheten som står ved feltet, og med riktig antall gjeldende siffer. Poengene avhenger av hvor nær fasit svaret er.</p>
+        <p class="ju-merknad">Husk riktig antall gjeldende siffer.</p>
       </section>` : ""}
       ${visste.join("")}
       ${l.losning ? `<section class="ju-losning"><h2>Løsningsforslag</h2><div class="ju-merke" style="margin-bottom:2mm">${esc(l.tittel || "Luke " + l.nr)}</div>${l.losning}</section>` : ""}

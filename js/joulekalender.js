@@ -283,7 +283,7 @@
     let html = `<h2>Luke ${l.nr}${l.tittel ? ": " + esc(l.tittel) : ""}</h2>
       <p class="jk-dempet">${l.status === "aapen" ? "Frist " + datoKl(l.frist) + ". Svaret kan endres fram til fristen." : "Fristen var " + datoKl(l.frist) + "."}</p>
       ${(l.innhold || l.bilder.length) && window.JK_UTSKRIFT ? `<p class="jk-utskrift"><button type="button" class="knapp lys liten" id="jk-pdf">Skriv ut / lagre som PDF</button>
-        <span class="jk-dempet">Et A4-ark med oppgaven og et felt for klassens svar, til å dele ut i timen.</span></p>` : ""}
+        <span class="jk-dempet">Ett A4-ark med oppgaven og en svarlinje, til å dele ut i timen.</span></p>` : ""}
       ${l.innhold ? (l.status === "ferdig" ? `<details class="jk-oppgavetekst"><summary>Vis oppgaveteksten</summary><div class="jk-innhold">${l.innhold}</div></details>` : `<div class="jk-innhold">${l.innhold}</div>`) : ""}
       ${bilder ? `<div class="jk-bilder">${bilder}</div>` : ""}`;
     // innhold er HTML som bare kan skrives i databasen av deg (via Supabase-dashbordet), så den settes inn som den er
