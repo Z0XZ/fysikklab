@@ -828,6 +828,24 @@ h2[data-tid]::after { content: attr(data-tid); display: inline-block; vertical-a
 .jk-tabell th[scope="row"], .jk-tabell .jk-skole { text-align: left; }
 .jk-tabell .jk-skole { font-family: var(--sans); color: var(--dempet); }
 .jk-tabell tr.egen { background: var(--merke); color: var(--merke-tekst); }
+.jk-eval { margin-top: 1.25rem; padding: .7rem 1rem; border: 1px dashed var(--rute-sterk); border-radius: 6px; }
+.jk-eval summary { cursor: pointer; font-weight: 600; }
+.jk-eval summary .jk-dempet { font-weight: 400; }
+.jk-eval form { display: grid; gap: .7rem; margin-top: .6rem; max-width: 44rem; }
+.jk-eval form > p { margin: 0; }
+.jk-eval fieldset { margin: 0; padding: 0; border: 0; }
+.jk-eval legend { padding: 0; margin-bottom: .25rem; font-size: .9375rem; }
+.jk-eval-valg { display: flex; flex-wrap: wrap; gap: .3rem 1.1rem; }
+.jk-eval-valg label { display: flex; gap: .35rem; align-items: baseline; cursor: pointer; }
+.jk-stjerner { display: inline-flex; flex-direction: row-reverse; gap: .15rem; }
+.jk-stjerner input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.jk-stjerner label { cursor: pointer; font-size: 1.6rem; line-height: 1; color: var(--rute-sterk); }
+.jk-stjerner label:hover, .jk-stjerner label:hover ~ label { color: #e3c77f; }
+.jk-stjerner label:has(input:checked), .jk-stjerner label:has(input:checked) ~ label { color: #c9962b; }
+.jk-stjerner label:has(input:focus-visible) { outline: 2px solid var(--f2); outline-offset: 2px; border-radius: 3px; }
+.jk-eval-kommentar { display: grid; gap: .25rem; font-size: .9375rem; }
+.jk-eval-kommentar textarea { width: 100%; font: inherit; padding: .4rem .5rem; }
+.jk-vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .jk-diplom { margin-top: 1rem; padding: .7rem 1rem; border: 1.5px dashed var(--f2); border-radius: 8px; }
 .jk-diplom p { margin: 0; }
 .jk-diplom p + p { margin-top: .5rem; display: flex; flex-wrap: wrap; gap: .5rem; }

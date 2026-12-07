@@ -29,6 +29,8 @@ const JK_API = (() => {
     poengtavle: (fag) => rpc("jk_poengtavle", { p_fag: fag }),
     // Hvordan alle godkjente klasser svarte på lukene der fristen er ute (uten klassenavn)
     statistikk: (fag) => rpc("jk_statistikk", { p_fag: fag }),
+    // Lærerens korte evaluering av én luke: { vanskelig, likte, tid, kommentar }
+    evaluer: (kode, nr, ev) => rpc("jk_evaluer", { p_kode: kode, p_nr: nr, p_eval: ev }),
     godkjenn: (token) => rpc("jk_godkjenn", { p_token: token }),   // fra lenken i varselet om ny påmelding
   };
 })();

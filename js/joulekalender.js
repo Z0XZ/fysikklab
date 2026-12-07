@@ -334,7 +334,7 @@
         ${egen && l.innlevering != null ? `<p class="jk-dempet">Innleveringspoeng: ${l.innlevering} av 1${l.innlevering ? "" : " (luka ble ikke levert)"}.</p>` : ""}</div>`;
       // losning er HTML fra databasen (bare du kan skrive den), og sendes først når fristen er ute
       if (l.losning) html += `<details class="jk-losning" open><summary>Løsningsforslag</summary><div class="jk-innhold">${l.losning}</div></details>`;
-      ut.innerHTML = html; koblePdf(l); return;
+      ut.innerHTML = html + evalSkjema(l); koblePdf(l); kobleEval(l); return;
     }
 
     // Mens luka er åpen, får bare godkjente klasser oppgavene (se jk_kalender i Supabase)
@@ -358,8 +358,8 @@
         ${o.levert ? `<p class="jk-levert">Levert ${datoKl(o.levert)}</p>` : ""}</fieldset>`).join("")}
       ${kanSvare ? '<button class="knapp" type="submit">Lever svar</button>' : ""}
     </form>`;
-    ut.innerHTML = html;
-    koblePdf(l);
+    ut.innerHTML = html + evalSkjema(l);
+    koblePdf(l); kobleEval(l);
 
     const skjema = $("jk-svarskjema");
     for (const inp of skjema.querySelectorAll(".jk-tallfelt input")) {
@@ -380,6 +380,50 @@
       k.focus();
     });
     if (kanSvare) skjema.onsubmit = (e) => { e.preventDefault(); lever(l, skjema); };
+  }
+
+  // ---------- Lærerens evaluering av luka ----------
+  // Vises for godkjente klasser når de har levert noe, eller når fristen er ute. Bare du ser svarene (jk_oversikt_evaluering).
+  const VANSKELIG = ["For lett", "Passe", "For vanskelig"];
+  const TID = ["Under 20 min", "20–45 min", "45–90 min", "Mer enn 90 min"];
+  function evalSkjema(l) {
+    const kl = klasse();
+    if (!kl || kal.tilgang !== "godkjent" || !(l.status === "ferdig" || l.oppgaver.some((o) => o.levert))) return "";
+    const e = l.evaluering || {};
+    const radio = (navn, liste, verdi) => liste.map((t, i) => `<label><input type="radio" name="${navn}" value="${i + 1}"${verdi === i + 1 ? " checked" : ""}> ${t}</label>`).join("");
+    // I omvendt rekkefølge: CSS-en snur dem (row-reverse), så «denne og alle til venstre» blir gule
+    const stjerner = [5, 4, 3, 2, 1].map((n) => `<label title="${n} av 5"><input type="radio" name="jk-ev-likte" value="${n}"${e.likte === n ? " checked" : ""}><span aria-hidden="true">★</span><span class="jk-vh">${n} av 5</span></label>`).join("");
+    return `<details class="jk-eval"${l.evaluering ? "" : " open"}><summary>Evaluer luka <span class="jk-dempet">${l.evaluering ? "– takk, evalueringen er sendt. Du kan endre den." : "– tar et halvt minutt"}</span></summary>
+      <form id="jk-evalskjema" novalidate>
+        <p class="jk-dempet">Bare den som lager kalenderen, ser evalueringene. De brukes til å gjøre lukene bedre. Alle feltene er valgfrie.</p>
+        <fieldset><legend>Vanskelighetsgrad for klassen</legend><div class="jk-eval-valg">${radio("jk-ev-vanskelig", VANSKELIG, e.vanskelig)}</div></fieldset>
+        <fieldset><legend>Hvor godt likte klassen luka?</legend><div class="jk-stjerner">${stjerner}</div></fieldset>
+        <fieldset><legend>Tid klassen brukte</legend><div class="jk-eval-valg">${radio("jk-ev-tid", TID, e.tid)}</div></fieldset>
+        <label class="jk-eval-kommentar">Kommentar (for eksempel uklar tekst, feil eller gode idéer)
+          <textarea name="kommentar" rows="3" maxlength="1000">${esc(e.kommentar || "")}</textarea></label>
+        <p><button class="knapp lys liten" type="submit">${l.evaluering ? "Oppdater evalueringen" : "Send evaluering"}</button> <span class="jk-eval-status jk-dempet" role="status"></span></p>
+      </form></details>`;
+  }
+  function kobleEval(l) {
+    const f = $("jk-evalskjema");
+    if (!f) return;
+    f.oninput = () => { f.querySelector(".jk-eval-status").textContent = ""; };
+    f.onsubmit = async (ev) => {
+      ev.preventDefault();
+      const tall = (navn) => { const x = f.querySelector(`input[name="${navn}"]:checked`); return x ? Number(x.value) : null; };
+      const e = { vanskelig: tall("jk-ev-vanskelig"), likte: tall("jk-ev-likte"), tid: tall("jk-ev-tid"), kommentar: f.kommentar.value.trim() };
+      const st = f.querySelector(".jk-eval-status"), knapp = f.querySelector("button");
+      if (e.vanskelig == null && e.likte == null && e.tid == null && !e.kommentar) { st.textContent = "Fyll inn minst ett av feltene."; return; }
+      knapp.disabled = true; st.textContent = "Sender …";
+      try {
+        const r = await JK_API.evaluer(klasse().kode, l.nr, e);
+        l.evaluering = { ...e, endret: r.endret };
+        st.textContent = "Takk! Evalueringen er lagret.";
+        knapp.textContent = "Oppdater evalueringen";
+        f.closest("details").querySelector("summary .jk-dempet").textContent = "– takk, evalueringen er sendt. Du kan endre den.";
+      } catch (err) { st.textContent = err.message; }
+      knapp.disabled = false;
+    };
   }
 
   // Knappen for utskrift (js/jk-utskrift.js)
