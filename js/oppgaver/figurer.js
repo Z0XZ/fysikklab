@@ -45,10 +45,22 @@
   }
 
   // Kloss på et vannrett underlag som trekkes med en snor. vinkel er vinkelen mellom snora og underlaget.
-  function trekk({ vinkel = 0, etikett = "m" }) {
+  function trekk({ vinkel = 0, etikett = "m", skyv = false }) {
     const a = rad(vinkel);
     let s = `<line x1="20" y1="150" x2="330" y2="150" stroke-width="1.2"/>`;
     for (let x = 30; x < 330; x += 16) s += `<line x1="${x}" y1="150" x2="${x - 8}" y2="158" stroke-width=".8"/>`;
+    if (skyv) {
+      // Kraften skyver skrått nedover mot klossen fra venstre
+      s += `<g transform="translate(200 128)">${kloss(84, 44)}</g>` + tekst(200, 129, etikett, "middle", 'font-style="italic"');
+      const x1 = 158, y1 = 112, l = 115, x0 = x1 - l * Math.cos(a), y0 = y1 - l * Math.sin(a);
+      s += pil(x0, y0, x1, y1);
+      s += tekst(x0 - 6, y0 - 8, "F", "end", 'font-style="italic"');
+      s += `<line x1="${x1}" y1="${y1}" x2="${x1 - 95}" y2="${y1}" stroke-width="1" stroke-dasharray="4 4"/>`;
+      const r = 48, E = [x1 - r * Math.cos(a), y1 - r * Math.sin(a)];
+      s += `<path d="M${x1 - r} ${y1} A${r} ${r} 0 0 1 ${r1(E[0])} ${r1(E[1])}" stroke-width="1.2"/>`;
+      s += tekst(x1 - (r + 18) * Math.cos(a / 2), y1 - (r + 18) * Math.sin(a / 2), `${vinkel}°`);
+      return svg(340, 175, s, `Kloss som skyves med en kraft som danner ${vinkel} grader med underlaget, skrått nedover`);
+    }
     s += `<g transform="translate(120 128)">${kloss(84, 44)}</g>` + tekst(120, 129, etikett, "middle", 'font-style="italic"');
     const x0 = 162, y0 = 128, l = 120, x1 = x0 + l * Math.cos(a), y1 = y0 - l * Math.sin(a);
     s += pil(x0, y0, x1, y1);
@@ -89,5 +101,38 @@
     return svg(340, 190, s, "Bane med startpunkt i en høyde og et punkt lenger fram");
   }
 
-  window.OPPG_FIGUR = { skraaplan, trekk, trinse, bakke };
+  // To lodd som henger i hver sin ende av en snor over en trinse (Atwoods maskin)
+  function atwood({ m1 = "m₁", m2 = "m₂" } = {}) {
+    let s = `<line x1="110" y1="12" x2="190" y2="12" stroke-width="2.5"/><line x1="150" y1="12" x2="150" y2="36" stroke-width="1.4"/>`;
+    s += `<circle cx="150" cy="50" r="22" fill="currentColor" fill-opacity=".06"/><circle cx="150" cy="50" r="2.5" fill="currentColor"/>`;
+    s += `<line x1="128" y1="50" x2="128" y2="150" stroke-width="1.4"/><line x1="172" y1="50" x2="172" y2="110" stroke-width="1.4"/>`;
+    s += `<g transform="translate(128 170)">${kloss(42, 40)}</g>` + tekst(128, 171, m1, "middle", 'font-style="italic"');
+    s += `<g transform="translate(172 126)">${kloss(34, 32)}</g>` + tekst(172, 127, m2, "middle", 'font-style="italic"');
+    return svg(300, 200, s, "To lodd som henger i hver sin ende av en snor over en trinse");
+  }
+
+  // Graf med rutenett, for eksempel en v,t-graf. punkter: [[x, y], ...]. Verdiene bør ligge på rutenettet.
+  function graf({ punkter, xMaks, yMaks, xSteg = 1, ySteg = 1, xEtikett = "t / s", yEtikett = "v / (m/s)", tekst: aria = "Graf" }) {
+    const X0 = 56, Y0 = 200, B = 300, H = 170;
+    const px = (x) => X0 + (x / xMaks) * B, py = (y) => Y0 - (y / yMaks) * H;
+    let s = "";
+    const hvertX = Math.ceil(xMaks / xSteg / 12), hvertY = Math.ceil(yMaks / ySteg / 10);
+    for (let i = 1; i * xSteg <= xMaks + 1e-9; i++) {
+      const x = px(i * xSteg);
+      s += `<line x1="${r1(x)}" y1="${Y0}" x2="${r1(x)}" y2="${Y0 - H}" stroke-width=".6" stroke-opacity=".3"/>`;
+      if (i % hvertX === 0) s += tekst(x, Y0 + 13, String(i * xSteg).replace(".", ","), "middle", 'font-size="11"');
+    }
+    for (let i = 1; i * ySteg <= yMaks + 1e-9; i++) {
+      const y = py(i * ySteg);
+      s += `<line x1="${X0}" y1="${r1(y)}" x2="${X0 + B}" y2="${r1(y)}" stroke-width=".6" stroke-opacity=".3"/>`;
+      if (i % hvertY === 0) s += tekst(X0 - 6, y, String(i * ySteg).replace(".", ","), "end", 'font-size="11"');
+    }
+    s += tekst(X0 - 6, Y0 + 11, "0", "end", 'font-size="11"');
+    s += pil(X0, Y0, X0 + B + 16, Y0, 1.4) + pil(X0, Y0, X0, Y0 - H - 16, 1.4);
+    s += tekst(X0 + B + 14, Y0 - 12, xEtikett, "end", 'font-size="12"') + tekst(X0 + 8, Y0 - H - 14, yEtikett, "start", 'font-size="12"');
+    s += `<polyline points="${punkter.map(([x, y]) => `${r1(px(x))},${r1(py(y))}`).join(" ")}" stroke-width="2.6"/>`;
+    return svg(380, 222, s, aria);
+  }
+
+  window.OPPG_FIGUR = { skraaplan, trekk, trinse, bakke, atwood, graf };
 })();

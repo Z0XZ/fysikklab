@@ -90,6 +90,7 @@
     ["Pa", "trykk", 1, true], ["m³", "volum", 1], ["L", "volum", 1e-3, true],
     ["K", "temperatur", 1], ["°C", "temperatur", 1],
     ["J/(kg K)", "varmekapasitet", 1, true], ["J/kg", "spesifikk varme", 1, true],
+    ["N/m", "fjærstivhet", 1, true], ["kg m/s", "bevegelsesmengde", 1], ["N s", "bevegelsesmengde", 1], ["°", "vinkel", 1],
     ["%", "tall", 0.01], ["ingen enhet", "tall", 1],
   ];
   const ENHET = Object.fromEntries(ENHETER.map(([navn, dim, f, p]) => [navn, { navn, dim, f, p: !!p }]));

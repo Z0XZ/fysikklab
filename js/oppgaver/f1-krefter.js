@@ -59,6 +59,162 @@
     };
   } });
 
+  mal({ id: "nl4", tema: "newtons-lover", tittel: "Konstant fart: kraftsum null", nivaa: 1, lag(r, K) {
+    const m = r.tall(60, 99, 2, "kg");
+    const L = m * K.g;
+    return {
+      tekst: `En fallskjermhopper med utstyr har massen ${m}. Med utløst skjerm faller hun med konstant fart.`,
+      deler: [
+        { sp: "Hva er kraftsummen på fallskjermhopperen?", valg: ["Null", "Lik tyngden, rettet nedover", "Lik luftmotstanden, rettet oppover", "Litt større enn null, rettet nedover"],
+          forklaring: "Konstant fart betyr at akselerasjonen er null. Etter Newtons 1. lov er da kraftsummen null." },
+        { sp: "Hvor stor er luftmotstanden?", symbol: "L", svar: L, enhet: "N", sif: 2,
+          losning: [`Kraftsummen er null, så L = G = mg = ${m} · 9,81 m/s² = ${ME(L, 2, "N")}`],
+          feil: [[Number(m), "Luftmotstanden er like stor som tyngden, G = mg. Husk g."]] },
+      ],
+    };
+  } });
+
+  mal({ id: "nl5", tema: "newtons-lover", tittel: "Baderomsvekt i heis", nivaa: 2, lag(r, K) {
+    const m = r.tall(50, 90, 2, "kg"), opp = r.tilf() < 0.5;
+    const mv = r.fast(OPPG.rund(m * (1 + (opp ? 1 : -1) * (0.06 + 0.18 * r.tilf())), 2), 2, "kg");
+    const a = K.g * (mv / m - 1);
+    r.krev(Math.abs(a) > 0.3);
+    return {
+      tekst: `En person med masse ${m} står på en baderomsvekt i en heis. Mens heisen akselererer, viser vekta ${mv}. Vekta viser normalkraften delt på g.`,
+      deler: [
+        { sp: "Hvilken retning har akselerasjonen til heisen?", valg: a > 0 ? ["Oppover", "Nedover", "Det kan vi ikke vite"] : ["Nedover", "Oppover", "Det kan vi ikke vite"],
+          forklaring: a > 0 ? "Vekta viser mer enn massen, så normalkraften er større enn tyngden. Kraftsummen, og dermed akselerasjonen, peker oppover." : "Vekta viser mindre enn massen, så normalkraften er mindre enn tyngden. Kraftsummen, og dermed akselerasjonen, peker nedover." },
+        { sp: "Finn tallverdien til akselerasjonen.", symbol: "a", svar: Math.abs(a), enhet: "m/s²", sif: 2,
+          hint: "Normalkraften er N = (vektvisning) · g. Bruk ΣF = ma på personen.",
+          losning: [`N = ${mv.t} kg · 9,81 m/s² = ${T(mv * K.g, 3)} N og G = mg = ${T(m * K.g, 3)} N`, `ΣF = N − G = ${T(mv * K.g - m * K.g, 3)} N`, `a = |ΣF|/m = ${T(Math.abs(mv * K.g - m * K.g), 3)} N / ${m} = ${ME(Math.abs(a), 2, "m/s²")}`],
+          feil: [[Math.abs(mv - m) / m, "Gjør vektvisningen om til en kraft: N = (vektvisning) · g."], [(mv * K.g) / m, "Trekk fra tyngden: ΣF = N − mg."]] },
+      ],
+    };
+  } });
+
+  mal({ id: "nl6", tema: "newtons-lover", tittel: "Atwoods maskin", nivaa: 3, lag(r, K) {
+    const m1 = r.tall(0.50, 3.0, 2, "kg"), m2 = r.tall(0.30, 2.5, 2, "kg");
+    r.krev(m1 - m2 > 0.1);
+    const a = ((m1 - m2) * K.g) / (m1 + m2), S = m2 * (K.g + a);
+    return {
+      tekst: `To lodd henger i hver sin ende av en snor over en trinse. Loddene har massene m₁ = ${m1} og m₂ = ${m2}. Se bort fra friksjon og massen til snora og trinsa.`,
+      figur: FIG.atwood(),
+      deler: [
+        { sp: "Finn akselerasjonen til loddene.", symbol: "a", svar: a, enhet: "m/s²", sif: 2,
+          hint: "Det tyngste loddet går ned. Kraften som driver systemet er forskjellen i tyngde.",
+          losning: [`Systemet: (m₁ + m₂)a = m₁g − m₂g`, `a = (m₁ − m₂)g/(m₁ + m₂) = (${m1.t} − ${m2.t}) · 9,81 / (${m1.t} + ${m2.t}) m/s² = ${ME(a, 2, "m/s²")}`],
+          feil: [[((m1 - m2) * K.g) / m1, "Kraften akselererer begge loddene: del på m₁ + m₂."], [((m1 + m2) * K.g) / (m1 + m2), "Tyngdene virker mot hverandre over trinsa."], [((m1 - m2) * K.g) / m2, "Kraften akselererer begge loddene: del på m₁ + m₂."]] },
+        { sp: "Finn snordraget.", symbol: "S", svar: S, enhet: "N", sif: 2,
+          losning: [`Det lette loddet akselererer oppover: S − m₂g = m₂a`, `S = m₂(g + a) = ${m2.t} kg · (9,81 + ${T(a, 3)}) m/s² = ${ME(S, 2, "N")}`],
+          feil: [[m2 * K.g, "Det lette loddet akselererer oppover, så snordraget er større enn tyngden til det."], [m1 * K.g, "Det tunge loddet akselererer nedover, så snordraget er mindre enn tyngden til det."]] },
+      ],
+    };
+  } });
+
+  mal({ id: "nl7", tema: "newtons-lover", tittel: "To klosser som dyttes", nivaa: 3, lag(r) {
+    const mA = r.tall(1.0, 5.0, 2, "kg"), mB = r.tall(1.0, 5.0, 2, "kg"), F = r.tall(5.0, 40, 2, "N");
+    r.krev(Math.abs(mA - mB) > 0.4);
+    const a = F / (mA + mB), FAB = mB * a;
+    return {
+      tekst: `To klosser A og B ligger inntil hverandre på et vannrett, glatt underlag. A har massen ${mA}, og B har massen ${mB}. Du dytter på A med en vannrett kraft på ${F}, slik at A dytter B foran seg. Se bort fra friksjon.`,
+      deler: [
+        { sp: "Finn akselerasjonen til klossene.", symbol: "a", svar: a, enhet: "m/s²", sif: 2,
+          losning: [`Klossene beveger seg sammen: a = F/(m<sub>A</sub> + m<sub>B</sub>) = ${F.t} N / ${T(mA + mB, 2)} kg = ${ME(a, 2, "m/s²")}`],
+          feil: [[F / mA, "Kraften akselererer begge klossene."]] },
+        { sp: "Hvor stor kraft virker fra A på B?", symbol: "F<sub>AB</sub>", svar: FAB, enhet: "N", sif: 2,
+          hint: "Se på B alene. Den eneste vannrette kraften på B er kraften fra A.",
+          losning: [`B: F<sub>AB</sub> = m<sub>B</sub>a = ${mB.t} kg · ${T(a, 3)} m/s² = ${ME(FAB, 2, "N")}`, `Etter Newtons 3. lov virker B på A med like stor kraft motsatt vei.`],
+          feil: [[Number(F), "Kraften fra A på B akselererer bare B. Den er mindre enn F."], [mA * a, "Se på kloss B: F<sub>AB</sub> = m<sub>B</sub>a."]] },
+      ],
+    };
+  } });
+
+  mal({ id: "nl8", tema: "newtons-lover", tittel: "Bremsekraft", nivaa: 2, lag(r) {
+    const m = r.heltall(900, 1900, "kg", 10), vk = r.tall(40, 99, 2, "km/h"), s = r.tall(15, 60, 2, "m");
+    const v = vk / 3.6, a = (v * v) / (2 * s), F = m * a;
+    return {
+      tekst: `En bil med masse ${m} bremser jevnt fra ${vk} til stillstand på ${s}.`,
+      deler: [{ sp: "Hvor stor er bremsekraften på bilen?", symbol: "F", svar: F, enhet: "N", sif: 2,
+        hint: "Finn akselerasjonen fra fart og strekning, og bruk Newtons 2. lov.",
+        losning: [`v₀ = ${T(v, 3)} m/s. a = v₀²/(2s) = ${T(v, 3)}² / (2 · ${s.t}) = ${T(a, 3)} m/s²`, `F = ma = ${m} · ${T(a, 3)} m/s² = ${ME(F, 2, "N")}`],
+        feil: [[(m * vk * vk) / (2 * s), "Regn om farten fra km/h til m/s."], [(m * v * v) / s, "Husk 2-tallet: v² − v₀² = 2as."]] }],
+    };
+  } });
+
+  // ---------- Fjærkraft, luftmotstand og oppdrift ----------
+  mal({ id: "fj1", tema: "andre-krefter", tittel: "Fjærstivhet", nivaa: 1, lag(r, K) {
+    const m = r.tall(100, 900, 3, "g"), x = r.tall(2.0, 15, 2, "cm");
+    const k = ((m / 1000) * K.g) / (x / 100);
+    return {
+      tekst: `Et lodd med masse ${m} henger i ro i en fjær. Fjæra blir ${x} lengre enn uten lodd.`,
+      deler: [{ sp: "Finn fjærstivheten.", symbol: "k", svar: k, enhet: "N/m", sif: 2,
+        hint: "I ro er fjærkraften like stor som tyngden. F = kx.",
+        losning: [`Fjærkraften er lik tyngden: kx = mg`, `k = mg/x = ${T(m / 1000, 3)} kg · 9,81 m/s² / ${T(x / 100, 2)} m = ${ME(k, 2, "N/m")}`],
+        feil: [[((m / 1000) * K.g) / x, "Regn om centimeter til meter."], [(m * K.g) / (x / 100), "Regn om gram til kilogram."], [m / 1000 / (x / 100), "Fjærkraften er lik tyngden mg. Husk g."]] }],
+    };
+  } });
+
+  mal({ id: "fj2", tema: "andre-krefter", tittel: "Forlengelse av en fjær", nivaa: 1, lag(r) {
+    const m1 = r.tall(100, 500, 3, "g"), x1 = r.tall(2.0, 9.0, 2, "cm"), m2 = r.tall(100, 900, 3, "g");
+    r.krev(Math.abs(m2 - m1) > 60);
+    const x2 = (x1 * m2) / m1;
+    return {
+      tekst: `Et lodd med masse ${m1} gjør en fjær ${x1} lengre. Fjæra følger Hookes lov.`,
+      deler: [{ sp: `Hvor mye lengre blir fjæra med et lodd på ${m2}?`, symbol: "x", svar: x2 / 100, enhet: "m", sif: 2,
+        hint: "Forlengelsen er proporsjonal med kraften.",
+        losning: [`F = kx, så x er proporsjonal med massen til loddet.`, `x = ${x1} · ${m2.t}/${m1.t} = ${T(x2, 2)} cm = ${ME(x2 / 100, 2, "m")}`],
+        feil: [[(x1 * m1) / m2 / 100, "Tyngre lodd gir større forlengelse: x₂ = x₁ · m₂/m₁."], [(x1 + (m2 - m1) / 100) / 100, "Forlengelsen er proporsjonal med massen: x₂ = x₁ · m₂/m₁."]] }],
+    };
+  } });
+
+  mal({ id: "lu1", tema: "andre-krefter", tittel: "Terminalfart", nivaa: 2, lag(r, K) {
+    const m = r.tall(60, 99, 2, "kg"), k = r.tall(0.20, 0.40, 2, "kg/m");
+    const v = Math.sqrt((m * K.g) / k);
+    return {
+      tekst: `En fallskjermhopper med masse ${m} faller i fritt fall før skjermen utløses. Luftmotstanden er L = kv², med k = ${k}.`,
+      deler: [{ sp: "Finn terminalfarten, altså den største farten hopperen kan få.", symbol: "v<sub>t</sub>", svar: v, enhet: "m/s", sif: 2,
+        hint: "Ved terminalfarten er luftmotstanden like stor som tyngden.",
+        losning: [`Ved terminalfarten er kraftsummen null: kv² = mg`, `v = √(mg/k) = √(${m.t} · 9,81 / ${k.t}) = ${ME(v, 2, "m/s")} (${T(v * 3.6, 2)} km/h)`],
+        feil: [[(m * K.g) / k, "Husk kvadratroten: v² = mg/k."], [Math.sqrt(m / k), "Luftmotstanden er like stor som tyngden mg. Husk g."]] }],
+    };
+  } });
+
+  mal({ id: "lu2", tema: "andre-krefter", tittel: "Akselerasjon med luftmotstand", nivaa: 2, lag(r, K) {
+    const m = r.tall(60, 99, 2, "kg"), k = r.tall(0.20, 0.40, 2, "kg/m");
+    const vt = Math.sqrt((m * K.g) / k), v = r.tall(0.3 * vt, 0.85 * vt, 2, "m/s");
+    const L = k * v * v, a = K.g - L / m;
+    return {
+      tekst: `En fallskjermhopper med masse ${m} faller med farten ${v}. Luftmotstanden er L = kv², med k = ${k}.`,
+      deler: [
+        { sp: "Hvor stor er luftmotstanden?", symbol: "L", svar: L, enhet: "N", sif: 2,
+          losning: [`L = kv² = ${k.t} · (${v.t})² = ${ME(L, 2, "N")}`],
+          feil: [[k * v, "Luftmotstanden er kv², ikke kv."]] },
+        { sp: "Finn akselerasjonen til hopperen.", symbol: "a", svar: a, enhet: "m/s²", sif: 2,
+          losning: [`ma = mg − L, så a = g − L/m = 9,81 − ${T(L, 3)}/${m.t} = ${ME(a, 2, "m/s²")}`],
+          feil: [[K.g, "Husk luftmotstanden."], [L / m, "Kraftsummen er mg − L."], [K.g + L / m, "Luftmotstanden virker oppover, mot bevegelsen."]] },
+      ],
+    };
+  } });
+
+  mal({ id: "op1", tema: "andre-krefter", tittel: "Oppdrift i vann", nivaa: 2, lag(r, K) {
+    const V = r.tall(0.50, 3.0, 2, "L"), rho = 2000 + 5000 * r.tilf();
+    const m = r.fast(OPPG.rund((V / 1000) * rho, 2), 2, "kg");
+    r.krev(!m.t.includes("·"));
+    const B = 1000 * (V / 1000) * K.g, S = m * K.g - B;
+    return {
+      tekst: `En stein med masse ${m} og volum ${V} henger i en snor, helt under vann. Massetettheten til vann er 1000 kg/m³. (1 L = 0,001 m³.)`,
+      deler: [
+        { sp: "Hvor stor er oppdriften på steinen?", symbol: "B", svar: B, enhet: "N", sif: 2,
+          hint: "Oppdriften er lik tyngden av vannet steinen fortrenger: B = ρVg.",
+          losning: [`B = ρVg = 1000 kg/m³ · ${T(V / 1000, 2)} m³ · 9,81 m/s² = ${ME(B, 2, "N")}`],
+          feil: [[1000 * V * K.g, "Regn om liter til m³: 1 L = 0,001 m³."], [m * K.g, "Det er tyngden til steinen. Oppdriften er tyngden av vannet som blir fortrengt."]] },
+        { sp: "Hvor stort er snordraget?", symbol: "S", svar: S, enhet: "N", sif: 2,
+          losning: [`Steinen er i ro: S + B = mg`, `S = ${T(m * K.g, 3)} N − ${T(B, 3)} N = ${ME(S, 2, "N")}`],
+          feil: [[m * K.g, "Oppdriften hjelper til å holde steinen oppe, så snordraget er mindre enn tyngden."], [m * K.g + B, "Oppdriften virker oppover."]] },
+      ],
+    };
+  } });
+
   // ---------- Friksjon ----------
   mal({ id: "fr1", tema: "friksjon", tittel: "Friksjonstall fra konstant fart", nivaa: 1, lag(r, K) {
     const m = r.tall(5.0, 40, 2, "kg"), mu0 = r.tall(0.15, 0.60, 2);
@@ -147,6 +303,60 @@
         { sp: "Finn snordraget.", symbol: "S", svar: S, enhet: "N", sif: 2,
           losning: [`Loddet: m₂g − S = m₂a, så S = m₂(g − a)`, `S = ${m2.t} kg · (9,81 − ${T(a, 3)}) m/s² = ${ME(S, 2, "N")}`],
           feil: [[m2 * K.g, "Snordraget er mindre enn tyngden til loddet når loddet akselererer nedover."], [m1 * a, "Husk friksjonen: for klossen på bordet er S − R = m₁a."]] },
+      ],
+    };
+  } });
+
+  mal({ id: "fr6", tema: "friksjon", tittel: "Statisk friksjon", nivaa: 1, lag(r, K) {
+    const m = r.tall(10, 80, 2, "kg"), mu = r.tall(0.30, 0.80, 2);
+    const F = mu * m * K.g;
+    return {
+      tekst: `En kasse med masse ${m} står på et vannrett gulv. Det statiske friksjonstallet mellom kassen og gulvet er ${mu}.`,
+      figur: FIG.trekk({ vinkel: 0 }),
+      deler: [
+        { sp: "Hvor stor vannrett kraft kan du dra med før kassen begynner å gli?", symbol: "F<sub>maks</sub>", svar: F, enhet: "N", sif: 2,
+          losning: [`Kassen glir når kraften blir større enn den største statiske friksjonen: R<sub>maks</sub> = μ<sub>s</sub>N = μ<sub>s</sub>mg`, `F<sub>maks</sub> = ${mu} · ${m.t} kg · 9,81 m/s² = ${ME(F, 2, "N")}`],
+          feil: [[mu * m, "R = μN, og N = mg. Husk g."], [m * K.g, "Det er normalkraften. Gang med friksjonstallet."]] },
+        { sp: "Du drar med en kraft som er halvparten så stor. Hvor stor er friksjonskraften da?",
+          valg: ["Like stor som kraften du drar med", "μ<sub>s</sub>mg", "Null", "Dobbelt så stor som kraften du drar med"],
+          forklaring: "Kassen står i ro, så kraftsummen er null. Den statiske friksjonen blir akkurat så stor som trengs, opp til en største verdi μ<sub>s</sub>N." },
+      ],
+    };
+  } });
+
+  mal({ id: "fr7", tema: "friksjon", tittel: "Bremselengde på tørr og våt vei", nivaa: 2, lag(r, K) {
+    const vk = r.tall(50, 99, 2, "km/h"), mu = r.tall(0.60, 0.90, 2);
+    const v = vk / 3.6, s = (v * v) / (2 * mu * K.g);
+    return {
+      tekst: `En bil kjører i ${vk} og bråbremser med låste hjul. Friksjonstallet mellom dekkene og veien er ${mu}.`,
+      deler: [
+        { sp: "Finn bremselengden.", symbol: "s", svar: s, enhet: "m", sif: 2,
+          hint: "Friksjonen gir akselerasjonen a = μg.",
+          losning: [`a = μg = ${mu} · 9,81 m/s² = ${T(mu * K.g, 3)} m/s² og v₀ = ${T(v, 3)} m/s`, `s = v₀²/(2a) = ${T(v, 3)}² / (2 · ${T(mu * K.g, 3)}) = ${ME(s, 2, "m")}`],
+          feil: [[(vk * vk) / (2 * mu * K.g), "Regn om farten fra km/h til m/s."], [(v * v) / (mu * K.g), "Husk 2-tallet: v² − v₀² = 2as."], [(v * v) / (2 * mu), "Akselerasjonen er μg. Husk g."]] },
+        { sp: "På våt vei er friksjonstallet halvparten så stort. Hvordan blir bremselengden?",
+          valg: ["Dobbelt så lang", "Halvparten så lang", "Fire ganger så lang", "√2 ganger så lang"],
+          forklaring: "s = v₀²/(2μg), så halvt friksjonstall gir dobbelt så lang bremselengde." },
+      ],
+    };
+  } });
+
+  mal({ id: "fr8", tema: "friksjon", tittel: "Skyve skrått nedover", nivaa: 3, lag(r, K) {
+    const m = r.tall(10, 40, 2, "kg"), v = r.heltall(20, 40, "°", 5), mu = r.tall(0.20, 0.40, 2);
+    const F = r.tall(1.0 * mu * m * K.g, 2.5 * m * K.g * mu + 40, 3, "N");
+    const N = m * K.g + F * sin(v), R = mu * N, a = (F * cos(v) - R) / m;
+    r.krev(a > 0.2);
+    return {
+      tekst: `Du skyver en kasse med masse ${m} bortover et vannrett gulv. Kraften er ${F} og peker skrått nedover, ${v} under vannrett. Friksjonstallet er ${mu}.`,
+      figur: FIG.trekk({ vinkel: Number(v), skyv: true }),
+      deler: [
+        { sp: "Finn normalkraften på kassen.", symbol: "N", svar: N, enhet: "N", sif: 2,
+          hint: "Den loddrette delen av skyvekraften presser kassen ned mot gulvet.",
+          losning: [`Loddrett: N − mg − F sin α = 0`, `N = ${T(m * K.g, 3)} N + ${F.t} N · sin ${v} = ${ME(N, 2, "N")}`],
+          feil: [[m * K.g, "Den loddrette delen av skyvekraften presser kassen ned, så N blir større enn mg."], [m * K.g - F * sin(v), "Kraften peker skrått nedover. Den loddrette delen skal legges til."], [m * K.g + F * cos(v), "Den loddrette komponenten er F sin α."]] },
+        { sp: "Finn akselerasjonen til kassen.", symbol: "a", svar: a, enhet: "m/s²", sif: 2,
+          losning: [`R = μN = ${mu} · ${T(N, 3)} N = ${T(R, 3)} N`, `a = (F cos α − R)/m = (${F.t} · cos ${v} − ${T(R, 3)}) N / ${m} = ${ME(a, 2, "m/s²")}`],
+          feil: [[(F * cos(v) - mu * m * K.g) / m, "Normalkraften er ikke mg her. Bruk N fra forrige deloppgave."], [(F - R) / m, "Bare den vannrette komponenten F cos α skyver kassen framover."]] },
       ],
     };
   } });
@@ -243,6 +453,35 @@
           losning: [`v² − v₀² = 2as med v₀ = 0: v = √(2as)`, `v = √(2 · ${T(a, 3)} m/s² · ${s}) = ${ME(vs, 2, "m/s")}`],
           feil: [[Math.sqrt(2 * K.g * sin(v) * s), "Husk friksjonen."], [a * s, "Bruk v² − v₀² = 2as."], [Math.sqrt(a * s), "Husk 2-tallet: v² = 2as."]] },
       ],
+    };
+  } });
+  mal({ id: "sk7", tema: "skraaplan", tittel: "Sendt oppover skråplanet", nivaa: 3, lag(r, K) {
+    const v0 = r.tall(2.0, 8.0, 2, "m/s"), v = r.heltall(15, 40, "°"), mu = r.tall(0.10, 0.40, 2);
+    const a = K.g * (sin(v) + mu * cos(v)), s = (v0 * v0) / (2 * a);
+    return {
+      tekst: `En kloss blir sendt oppover et skråplan med startfarten ${v0}. Helningsvinkelen er ${v}, og friksjonstallet er ${mu}.`,
+      figur: FIG.skraaplan({ vinkel: Number(v) }),
+      deler: [
+        { sp: "Finn tallverdien til akselerasjonen mens klossen glir oppover.", symbol: "a", svar: a, enhet: "m/s²", sif: 2,
+          hint: "På vei opp virker både tyngdekomponenten og friksjonen nedover langs planet.",
+          losning: [`Langs planet, nedover: mg sin α + μmg cos α = ma`, `a = g(sin α + μ cos α) = 9,81 · (sin ${v} + ${mu} · cos ${v}) m/s² = ${ME(a, 2, "m/s²")}`],
+          feil: [[K.g * (sin(v) - mu * cos(v)), "Når klossen går oppover, virker friksjonen nedover. Den bremser sammen med tyngden."], [K.g * sin(v), "Husk friksjonen."], [K.g * (cos(v) + mu * sin(v)), "Du har byttet om sin og cos."]] },
+        { sp: "Hvor langt opp langs planet kommer klossen?", symbol: "s", svar: s, enhet: "m", sif: 2,
+          losning: [`v² − v₀² = −2as med v = 0: s = v₀²/(2a) = ${v0.t}² / (2 · ${T(a, 3)}) = ${ME(s, 2, "m")}`],
+          feil: [[(v0 * v0) / (2 * K.g * sin(v)), "Husk friksjonen."], [(v0 * v0) / a, "Husk 2-tallet."]] },
+      ],
+    };
+  } });
+
+  mal({ id: "sk8", tema: "skraaplan", tittel: "Når begynner klossen å gli?", nivaa: 2, lag(r) {
+    const mu = r.tall(0.20, 0.90, 2);
+    const v = (Math.atan(mu) * 180) / Math.PI;
+    return {
+      tekst: `En kloss ligger på en planke. Du løfter den ene enden av planken sakte, slik at helningsvinkelen øker. Det statiske friksjonstallet mellom klossen og planken er ${mu}.`,
+      deler: [{ sp: "Ved hvilken helningsvinkel begynner klossen å gli?", symbol: "α", svar: v, enhet: "°", sif: 2,
+        hint: "Klossen glir når mg sin α blir større enn den største friksjonen μ<sub>s</sub>mg cos α.",
+        losning: [`Grensen: mg sin α = μ<sub>s</sub>mg cos α, så tan α = μ<sub>s</sub>`, `α = tan⁻¹(${mu}) = ${ME(v, 2, "°")}`],
+        feil: [[(Math.asin(mu) * 180) / Math.PI, "μ = tan α, ikke sin α."], [Math.atan(mu), "Kalkulatoren gir svaret i radianer. Still den på grader."], [(Math.acos(mu) * 180) / Math.PI, "μ = tan α."]] }],
     };
   } });
 })();

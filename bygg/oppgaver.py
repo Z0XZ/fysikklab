@@ -12,24 +12,36 @@ import html, json, os, re
 
 KAPITLER = [
  ("Rettlinjet bevegelse", [
-   ("bevegelseslikningene", "Bevegelseslikningene", "Akselerasjon, bremselengde, stopplengde, fritt fall og loddrett kast.",
+   ("fart", "Fart og gjennomsnittsfart", "Gjennomsnittsfart med pause og fram og tilbake, timer og minutter, og to biler som møtes.",
+    ["sim/bevegelsesgrafer", "opplegg/repetisjon-bevegelse"]),
+   ("bevegelsesgrafer", "Bevegelsesgrafer", "Akselerasjon, strekning og gjennomsnittsfart fra v,t-grafer og s,t-grafer.",
+    ["sim/bevegelsesgrafer", "opplegg/folg-grafen-sensor", "opplegg/repetisjon-bevegelse"]),
+   ("bevegelseslikningene", "Bevegelseslikningene", "Akselerasjon med og uten startfart, bremselengde, stopplengde, fritt fall, loddrett kast og innhenting.",
     ["sim/bevegelsesgrafer", "sim/bremselengde", "sim/fritt-fall", "opplegg/repetisjon-bevegelse"]),
  ]),
  ("Krefter", [
-   ("newtons-lover", "Newtons lover", "Kraftsum og akselerasjon, snordraget i en heis og kloss og lodd over en trinse.",
+   ("newtons-lover", "Newtons lover", "Kraftsum og akselerasjon, konstant fart, heis og baderomsvekt, bremsekraft, trinser og klosser som dytter hverandre.",
     ["sim/heis", "sim/vogn-og-lodd", "opplegg/newton2-vogn", "opplegg/repetisjon-krefter"]),
-   ("friksjon", "Friksjon", "Friksjonstall, akselerasjon med friksjon, glidning til stopp og trekk i snor på skrå.",
+   ("friksjon", "Friksjon", "Statisk og kinetisk friksjon, akselerasjon med friksjon, bremselengde, glidning til stopp og krefter på skrå.",
     ["sim/friksjon", "opplegg/friksjonsforsok", "opplegg/repetisjon-krefter"]),
-   ("skraaplan", "Kloss på skråplan", "Akselerasjon med og uten friksjon, normalkraft, friksjonstall og kraften som trengs for å trekke en kloss opp.",
+   ("skraaplan", "Kloss på skråplan", "Akselerasjon med og uten friksjon, normalkraft, friksjonstall, vinkelen der klossen begynner å gli, og klosser som trekkes eller sendes oppover.",
     ["sim/skraaplan", "opplegg/energi-skraaplan", "opplegg/repetisjon-krefter"]),
+   ("andre-krefter", "Fjærkraft, luftmotstand og oppdrift", "Hookes lov, terminalfart, akselerasjon med luftmotstand og oppdrift i vann.",
+    ["sim/luftmotstand", "opplegg/repetisjon-krefter"]),
  ]),
  ("Energi", [
-   ("arbeid", "Arbeid", "Arbeid med kraft på skrå, arbeidet fra friksjon og tyngde, og arbeid og kinetisk energi.",
+   ("arbeid", "Arbeid", "Arbeid ved løft og med kraft på skrå, arbeidet fra friksjon, tyngde og bremser, og arbeid og kinetisk energi.",
     ["opplegg/repetisjon-energi", "sim/trappelop"]),
-   ("mekanisk-energi", "Mekanisk energi", "Bevaring av mekanisk energi i berg-og-dal-bane, kast og fjærkanon, og energitap.",
+   ("mekanisk-energi", "Mekanisk energi", "Bevaring av mekanisk energi i berg-og-dal-bane, kast, pendel og fjær, og energitap i akebakke og sprettball.",
     ["sim/berg-og-dal", "sim/sprettball", "opplegg/energi-skraaplan", "opplegg/repetisjon-energi"]),
-   ("effekt", "Effekt og virkningsgrad", "Effekt ved løft og ved konstant fart, og virkningsgraden til en motor.",
+   ("effekt", "Effekt og virkningsgrad", "Effekt ved løft og ved konstant fart, kilowattimer, heismotor, toppfart og virkningsgrad.",
     ["opplegg/effekt-trapp", "sim/trappelop", "opplegg/repetisjon-energi"]),
+ ]),
+ ("Bevegelsesmengde", [
+   ("impuls", "Bevegelsesmengde og impuls", "Bevegelsesmengde, ball mot vegg, impuls fra en kraft som varierer og kollisjonspute.",
+    ["sim/impuls", "opplegg/intro-bevegelsesmengde", "opplegg/repetisjon-bevegelsesmengde"]),
+   ("stot", "Støt", "Vogner som henger sammen, kollisjon mot hverandre, rekyl, elastisk eller uelastisk støt og ballistisk pendel.",
+    ["sim/vognstot", "sim/rekyl", "sim/ballistisk-pendel", "opplegg/repetisjon-bevegelsesmengde"]),
  ]),
  ("Termofysikk", [
    ("varmekapasitet", "Spesifikk varmekapasitet", "Energi til oppvarming, finn stoffet fra varmekapasiteten, og tid og virkningsgrad for en vannkoker.",
@@ -46,7 +58,7 @@ TEMAER = [(kap, *t) for kap, ts in KAPITLER for t in ts]
 
 HER = os.path.dirname(os.path.abspath(__file__))
 ROT = os.path.dirname(HER)
-SKRIPT = "oppgaver/motor.js,oppgaver/figurer.js,oppgaver/temaer.js,oppgaver/f1-bevegelse.js,oppgaver/f1-krefter.js,oppgaver/f1-energi.js,oppgaver/f1-termofysikk.js,oppgaver/side.js"
+SKRIPT = "oppgaver/motor.js,oppgaver/figurer.js,oppgaver/temaer.js,oppgaver/f1-bevegelse.js,oppgaver/f1-krefter.js,oppgaver/f1-energi.js,oppgaver/f1-bevegelsesmengde.js,oppgaver/f1-termofysikk.js,oppgaver/side.js"
 
 def tittel(sti):
     """Tittelen på en side på fysikklab.no, uten « – fysikklab.no»."""
@@ -104,7 +116,7 @@ def side_oversikt():
     for kap, ts in KAPITLER:
         kort = "\n".join(f'    <li><a href="{i}.html"><strong>{html.escape(n)}</strong><span>{html.escape(b)}</span></a></li>' for i, n, b, _ in ts)
         deler.append(f'<h2>{kap}</h2>\n<ul class="opg-temaliste">\n{kort}\n</ul>')
-    return hode("Oppgaver i Fysikk 1", "Regneoppgaver i Fysikk 1 med nye tall hver gang: bevegelse, krefter, friksjon, skråplan, arbeid, energi, effekt og termofysikk. Sjekk svaret med enhet og gjeldende siffer, og se løsningsforslaget.", "Oppgaver i Fysikk 1") + f"""<h1>Oppgaver i Fysikk 1</h1>
+    return hode("Oppgaver i Fysikk 1", "Regneoppgaver i Fysikk 1 med nye tall hver gang: bevegelse, krefter, friksjon, skråplan, arbeid, energi, effekt, bevegelsesmengde, støt og termofysikk. Sjekk svaret med enhet og gjeldende siffer, og se løsningsforslaget.", "Oppgaver i Fysikk 1") + f"""<h1>Oppgaver i Fysikk 1</h1>
 <p class="ingress">Regneoppgaver med nye tall hver gang. Skriv svaret med enhet, og få beskjed med en gang om det er riktig. Mange vanlige feil får en egen tilbakemelding, for eksempel hvis du har byttet om sin og cos eller glemt å regne om til kelvin.</p>
 <p class="opg-laererlenke"><a class="knapp lys" href="laerer.html">For lærere: lag et oppgavesett</a></p>
 

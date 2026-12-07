@@ -62,6 +62,40 @@
     };
   } });
 
+  mal({ id: "ar5", tema: "arbeid", tittel: "Arbeid ved løft", nivaa: 1, lag(r, K) {
+    const m = r.tall(5.0, 30, 2, "kg"), h = r.tall(0.50, 2.5, 2, "m");
+    const W = m * K.g * h;
+    return {
+      tekst: `Du løfter en sekk med masse ${m} rett opp ${h} med konstant fart.`,
+      deler: [
+        { sp: "Hvor stort arbeid gjør du på sekken?", symbol: "W", svar: W, enhet: "J", sif: 2,
+          hint: "Med konstant fart er kraften fra deg like stor som tyngden.",
+          losning: [`Konstant fart: F = mg = ${T(m * K.g, 3)} N, rettet samme vei som forflytningen.`, `W = Fs = ${T(m * K.g, 3)} N · ${h.t} m = ${ME(W, 2, "J")}`],
+          feil: [[m * h, "Kraften er mg. Husk g."]] },
+        { sp: "Hvor stort arbeid gjør tyngdekraften på sekken?", symbol: "W<sub>G</sub>", svar: -W, enhet: "J", sif: 2,
+          losning: [`Tyngden peker nedover, motsatt vei av forflytningen: W<sub>G</sub> = −mgh = ${ME(-W, 2, "J")}`],
+          feil: [[W, "Tyngden peker motsatt vei av forflytningen, så arbeidet er negativt."]] },
+      ],
+    };
+  } });
+
+  mal({ id: "ar6", tema: "arbeid", tittel: "Bremsearbeid", nivaa: 2, lag(r) {
+    const m = r.heltall(900, 1900, "kg", 10), vk = r.tall(40, 99, 2, "km/h"), s = r.tall(20, 80, 2, "m");
+    const v = vk / 3.6, Ek = 0.5 * m * v * v, F = Ek / s;
+    return {
+      tekst: `En bil med masse ${m} kjører i ${vk} og bremser til stillstand på en strekning på ${s}.`,
+      deler: [
+        { sp: "Hvor stort arbeid gjør bremsekraften på bilen?", symbol: "W", svar: -Ek, enhet: "J", sif: 2,
+          hint: "Arbeidet fra kraftsummen er lik endringen i kinetisk energi.",
+          losning: [`v₀ = ${T(v, 3)} m/s. E<sub>k0</sub> = ½mv₀² = ½ · ${m} · ${T(v, 3)}² = ${T(Ek, 3)} J`, `W = ΔE<sub>k</sub> = 0 − ${T(Ek, 3)} J = ${ME(-Ek, 2, "J")}`],
+          feil: [[Ek, "Bremsekraften peker motsatt vei av bevegelsen, så arbeidet er negativt."], [-0.5 * m * vk * vk, "Regn om farten fra km/h til m/s."], [-m * v * v, "Husk ½ i E<sub>k</sub> = ½mv²."]] },
+        { sp: "Hvor stor er bremsekraften (i gjennomsnitt)?", symbol: "F", svar: F, enhet: "N", sif: 2,
+          losning: [`|W| = Fs gir F = ${T(Ek, 3)} J / ${s.t} m = ${ME(F, 2, "N")}`],
+          feil: [[Ek, "Det er arbeidet. Kraften er arbeidet delt på strekningen."]] },
+      ],
+    };
+  } });
+
   // ---------- Mekanisk energi ----------
   mal({ id: "me1", tema: "mekanisk-energi", tittel: "Berg-og-dal-bane", nivaa: 1, lag(r, K) {
     const h1 = r.tall(10, 60, 2, "m"), h2 = r.tall(2.0, 0.7 * h1, 2, "m");
@@ -120,6 +154,64 @@
     };
   } });
 
+  mal({ id: "me5", tema: "mekanisk-energi", tittel: "Pendel", nivaa: 3, lag(r, K) {
+    const L = r.tall(0.50, 3.0, 2, "m"), v = r.heltall(20, 70, "°", 5);
+    const h = L * (1 - cos(v)), vb = Math.sqrt(2 * K.g * h);
+    return {
+      tekst: `En pendel består av et lodd i en snor som er ${L} lang. Loddet trekkes ut til snora danner ${v} med loddlinja, og slippes. Se bort fra luftmotstand.`,
+      deler: [
+        { sp: "Hvor mye høyere enn det laveste punktet er loddet når det slippes?", symbol: "h", svar: h, enhet: "m", sif: 2,
+          hint: "Tegn figur. Loddet er L cos θ under festepunktet når det slippes.",
+          losning: [`Loddet er L cos θ under festepunktet, og nederst er det L under.`, `h = L − L cos θ = ${L.t} m · (1 − cos ${v}) = ${ME(h, 2, "m")}`],
+          feil: [[L * cos(v), "Det er hvor langt under festepunktet loddet er. Høyden over bunnen er L − L cos θ."], [L * sin(v), "Høyden er L(1 − cos θ)."], [L * (1 - Math.cos(v)), RADIANER]] },
+        { sp: "Finn farten til loddet i det laveste punktet.", symbol: "v", svar: vb, enhet: "m/s", sif: 2,
+          losning: [`mgh = ½mv² gir v = √(2gh) = √(2 · 9,81 · ${T(h, 3)}) = ${ME(vb, 2, "m/s")}`],
+          feil: [[Math.sqrt(2 * K.g * L), "Høydeforskjellen er L(1 − cos θ), ikke L."], [Math.sqrt(K.g * h), "Husk ½ i E<sub>k</sub> = ½mv²."]] },
+      ],
+    };
+  } });
+
+  mal({ id: "me6", tema: "mekanisk-energi", tittel: "Sprettball", nivaa: 2, lag(r, K) {
+    const h1 = r.tall(1.0, 3.0, 2, "m"), h2 = r.tall(0.4 * h1, 0.85 * h1, 2, "m");
+    const v = Math.sqrt(2 * K.g * h1), tap = 100 * (1 - h2 / h1);
+    return {
+      tekst: `En ball slippes fra ${h1} over gulvet. Etter sprettet når den opp til ${h2}. Se bort fra luftmotstand.`,
+      deler: [
+        { sp: "Hvor stor fart har ballen rett før den treffer gulvet?", symbol: "v", svar: v, enhet: "m/s", sif: 2,
+          losning: [`mgh₁ = ½mv² gir v = √(2gh₁) = √(2 · 9,81 · ${h1.t}) = ${ME(v, 2, "m/s")}`],
+          feil: [[Math.sqrt(K.g * h1), "Husk 2-tallet: v = √(2gh)."], [Math.sqrt(2 * K.g * h2), "Bruk høyden ballen slippes fra."]] },
+        { sp: "Hvor stor del av den mekaniske energien går tapt i sprettet?", symbol: "andel", svar: tap, enhet: "%", sif: 2,
+          hint: "Den mekaniske energien er mgh i toppunktene. Massen forsvinner.",
+          losning: [`Før: mgh₁. Etter: mgh₂. Andel tapt: (h₁ − h₂)/h₁ = (${h1.t} − ${h2.t})/${h1.t} = ${ME(tap, 2, "%")}`],
+          feil: [[(100 * h2) / h1, "Det er andelen som er igjen. Hvor mye gikk tapt?"]] },
+      ],
+    };
+  } });
+
+  mal({ id: "me7", tema: "mekanisk-energi", tittel: "Vogn mot fjær", nivaa: 2, lag(r) {
+    const m = r.tall(0.50, 3.0, 2, "kg"), v = r.tall(0.50, 3.0, 2, "m/s"), k = r.tall(100, 900, 3, "N/m");
+    const x = v * Math.sqrt(m / k);
+    return {
+      tekst: `En vogn med masse ${m} ruller med farten ${v} rett mot en fjær med fjærstivheten ${k}. Se bort fra friksjon.`,
+      deler: [{ sp: "Hvor mye blir fjæra trykt sammen på det meste?", symbol: "x", svar: x, enhet: "m", sif: 2,
+        hint: "All den kinetiske energien blir til fjærenergi når vogna stopper.",
+        losning: [`½mv² = ½kx² gir x = v√(m/k)`, `x = ${v.t} · √(${m.t}/${k.t}) m = ${ME(x, 2, "m")} = ${T(x * 100, 2)} cm`],
+        feil: [[(m * v * v) / k, "Husk kvadratroten: x² = mv²/k."], [(m * v) / k, "Bruk energibevaring: ½mv² = ½kx²."]] }],
+    };
+  } });
+
+  mal({ id: "me8", tema: "mekanisk-energi", tittel: "Akebrett ned bakke og bortover", nivaa: 3, lag(r) {
+    const h = r.tall(3.0, 15, 2, "m"), mu = r.tall(0.050, 0.20, 2), m = r.tall(20, 80, 2, "kg");
+    const s = h / mu;
+    return {
+      tekst: `Et akebrett med barn (til sammen ${m}) starter fra ro og sklir ned en bakke som er ${h} høy. Se bort fra friksjon i bakken. Nederst sklir akebrettet bortover flat snø, der friksjonstallet er ${mu}.`,
+      deler: [{ sp: "Hvor langt sklir akebrettet bortover den flate snøen før det stopper?", symbol: "s", svar: s, enhet: "m", sif: 2,
+        hint: "All den potensielle energien på toppen går tapt til friksjonsarbeid på den flate delen.",
+        losning: [`Energien på toppen, mgh, går til friksjonsarbeid μmg · s på den flate delen.`, `mgh = μmgs gir s = h/μ = ${h.t} / ${mu} = ${ME(s, 2, "m")} (massen forsvinner)`],
+        feil: [[h * mu, "mgh = μmgs gir s = h/μ."], [h / (mu * 9.81), "g forsvinner også: mgh = μmgs."]] }],
+    };
+  } });
+
   // ---------- Effekt og virkningsgrad ----------
   mal({ id: "ef1", tema: "effekt", tittel: "Effekt ved løft", nivaa: 1, lag(r, K) {
     const m = r.tall(100, 990, 3, "kg"), h = r.tall(5.0, 30, 2, "m"), t = r.tall(5.0, 60, 2, "s");
@@ -158,6 +250,46 @@
         hint: "Konstant fart: drivkraften er like stor som motstanden. P = Fv.",
         losning: [`Konstant fart: drivkraften er F = ${F}.`, `v = ${vk.t}/3,6 m/s = ${T(vk / 3.6, 3)} m/s`, `P = Fv = ${F.t} N · ${T(vk / 3.6, 3)} m/s = ${ME(P, 2, "W")}`],
         feil: [[F * vk, "Regn om farten fra km/h til m/s."]] }],
+    };
+  } });
+  mal({ id: "ef4", tema: "effekt", tittel: "Energi i kilowattimer", nivaa: 1, lag(r) {
+    const P = r.heltall(500, 2000, "W", 100), t = r.tall(2.0, 9.0, 2, "h");
+    const W = P * t;
+    return {
+      tekst: `En varmeovn med effekten ${P} står på i ${t}.`,
+      deler: [{ sp: "Hvor mye energi bruker ovnen?", symbol: "W", svar: W, enhet: "Wh", sif: 2,
+        hint: "W = Pt. Med effekten i kW og tiden i timer får du energien i kWh.",
+        losning: [`W = Pt = ${T(P / 1000, 2)} kW · ${t.t} h = ${ME(W, 2, "Wh")} = ${T(W * 3600, 2)} J`],
+        feil: [[P / t, "Energi er effekt ganger tid, W = Pt."]] }],
+    };
+  } });
+
+  mal({ id: "ef5", tema: "effekt", tittel: "Heismotor", nivaa: 2, lag(r, K) {
+    const m = r.heltall(400, 990, "kg", 10), v = r.tall(0.50, 2.5, 2, "m/s"), eta = r.heltall(60, 90, "%");
+    const P = m * K.g * v, Pinn = P / (eta / 100);
+    return {
+      tekst: `En heis med masse ${m} (med passasjerer) kjører oppover med konstant fart ${v}. Motoren har virkningsgraden ${eta}.`,
+      deler: [
+        { sp: "Hvor stor effekt må motoren levere til heisen?", symbol: "P", svar: P, enhet: "W", sif: 2,
+          hint: "Konstant fart: kraften er like stor som tyngden. P = Fv.",
+          losning: [`F = mg = ${T(m * K.g, 3)} N`, `P = Fv = ${T(m * K.g, 3)} N · ${v.t} m/s = ${ME(P, 2, "W")}`],
+          feil: [[m * v, "Kraften er mg. Husk g."]] },
+        { sp: "Hvor stor effekt må tilføres motoren?", symbol: "P<sub>inn</sub>", svar: Pinn, enhet: "W", sif: 2,
+          losning: [`η = P/P<sub>inn</sub> gir P<sub>inn</sub> = P/η = ${T(P, 3)} W / ${T(eta / 100, 2)} = ${ME(Pinn, 2, "W")}`],
+          feil: [[P * (eta / 100), "Tilført effekt er større enn nyttig effekt: P<sub>inn</sub> = P/η."]] },
+      ],
+    };
+  } });
+
+  mal({ id: "ef6", tema: "effekt", tittel: "Toppfart med luftmotstand", nivaa: 3, lag(r) {
+    const P = r.tall(30, 90, 2, "kW"), k = r.tall(0.30, 0.60, 2, "kg/m");
+    const v = Math.cbrt((P * 1000) / k);
+    return {
+      tekst: `En bil kan levere effekten ${P} til hjulene. Ved høy fart er luftmotstanden L = kv², med k = ${k}. Se bort fra andre krefter som bremser bilen.`,
+      deler: [{ sp: "Finn toppfarten til bilen.", symbol: "v", svar: v, enhet: "m/s", sif: 2,
+        hint: "Ved toppfarten er drivkraften like stor som luftmotstanden, og P = Fv.",
+        losning: [`Ved toppfarten: F = L = kv², og P = Fv = kv³`, `v = ∛(P/k) = ∛(${T(P * 1000, 2)} W / ${k.t}) = ${ME(v, 2, "m/s")} (${T(v * 3.6, 2)} km/h)`],
+        feil: [[Math.sqrt((P * 1000) / k), "P = Fv = kv³. Det er tredjeroten."], [Math.cbrt(P / k), "Regn om kW til W."]] }],
     };
   } });
 })();
