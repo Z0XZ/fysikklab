@@ -1,0 +1,93 @@
+// Små figurer til oppgavegeneratoren (js/oppgaver/motor.js). Hver funksjon gir en SVG som tekst.
+// Figurene tegnes med currentColor, så de følger lys og mørk modus på siden og blir svarte på utskrift.
+(function () {
+  "use strict";
+  const r1 = (x) => Math.round(x * 10) / 10;
+  const rad = (v) => (v * Math.PI) / 180;
+  const FONT = 'font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="14" fill="currentColor"';
+
+  function svg(b, h, innhold, tekst) {
+    return `<svg class="opg-fig" viewBox="0 0 ${b} ${h}" width="${b}" height="${h}" role="img" aria-label="${tekst}" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round">${innhold}</svg>`;
+  }
+  const tekst = (x, y, t, anker = "middle", ekstra = "") =>
+    `<text x="${r1(x)}" y="${r1(y)}" text-anchor="${anker}" dominant-baseline="middle" stroke="none" ${FONT} ${ekstra}>${t}</text>`;
+  // Pil fra (x1, y1) til (x2, y2)
+  function pil(x1, y1, x2, y2, tykk = 2.2) {
+    const v = Math.atan2(y2 - y1, x2 - x1), l = 10, b = 5;
+    const bx = x2 - l * Math.cos(v), by = y2 - l * Math.sin(v);
+    const p = [[x2, y2], [bx + b * Math.sin(v), by - b * Math.cos(v)], [bx - b * Math.sin(v), by + b * Math.cos(v)]];
+    return `<line x1="${r1(x1)}" y1="${r1(y1)}" x2="${r1(bx)}" y2="${r1(by)}" stroke-width="${tykk}"/>` +
+      `<polygon points="${p.map((q) => q.map(r1).join(",")).join(" ")}" fill="currentColor" stroke="none"/>`;
+  }
+  const kloss = (b, h, etikett = "") =>
+    `<rect x="${-b / 2}" y="${-h / 2}" width="${b}" height="${h}" rx="2" fill="currentColor" fill-opacity=".09"/>` + (etikett ? tekst(0, 1, etikett) : "");
+
+  // Kloss på et skråplan med helningsvinkel vinkel (grader). pil: "opp" (en kraft F oppover langs planet) eller ingen.
+  function skraaplan({ vinkel, pil: retning = "", etikett = "m" }) {
+    const a = rad(Math.max(8, Math.min(55, vinkel)));
+    const B = [300, 175], L = Math.min(250, 140 / Math.tan(a));
+    const A = [B[0] - L, B[1]], C = [B[0] - L, B[1] - L * Math.tan(a)];
+    const u = [Math.cos(a), Math.sin(a)], n = [Math.sin(a), -Math.cos(a)];
+    const len = L / Math.cos(a), P = [C[0] + u[0] * 0.45 * len + n[0] * 16, C[1] + u[1] * 0.45 * len + n[1] * 16];
+    let s = `<polygon points="${[A, B, C].map((q) => q.map(r1).join(",")).join(" ")}" fill="currentColor" fill-opacity=".04"/>`;
+    s += `<line x1="10" y1="${B[1]}" x2="330" y2="${B[1]}" stroke-width="1"/>`;
+    const r = 40, E = [B[0] - r * Math.cos(a), B[1] - r * Math.sin(a)];
+    s += `<path d="M${B[0] - r} ${B[1]} A${r} ${r} 0 0 1 ${r1(E[0])} ${r1(E[1])}" stroke-width="1.2"/>`;
+    s += tekst(B[0] - (r + 16) * Math.cos(a / 2), B[1] - (r + 16) * Math.sin(a / 2), `${vinkel}°`);
+    s += `<g transform="translate(${r1(P[0])} ${r1(P[1])}) rotate(${r1((a * 180) / Math.PI)})">${kloss(52, 32)}</g>`;
+    s += tekst(P[0], P[1] + 1, etikett, "middle", 'font-style="italic"');
+    if (retning === "opp") {
+      const s0 = [P[0] - u[0] * 30, P[1] - u[1] * 30], s1 = [P[0] - u[0] * 85, P[1] - u[1] * 85];
+      s += pil(s0[0], s0[1], s1[0], s1[1]);
+      s += tekst(s1[0] + n[0] * 14, s1[1] + n[1] * 14 - 4, "F", "middle", 'font-style="italic"');
+    }
+    return svg(340, 200, s, `Kloss på et skråplan med helningsvinkel ${vinkel} grader`);
+  }
+
+  // Kloss på et vannrett underlag som trekkes med en snor. vinkel er vinkelen mellom snora og underlaget.
+  function trekk({ vinkel = 0, etikett = "m" }) {
+    const a = rad(vinkel);
+    let s = `<line x1="20" y1="150" x2="330" y2="150" stroke-width="1.2"/>`;
+    for (let x = 30; x < 330; x += 16) s += `<line x1="${x}" y1="150" x2="${x - 8}" y2="158" stroke-width=".8"/>`;
+    s += `<g transform="translate(120 128)">${kloss(84, 44)}</g>` + tekst(120, 129, etikett, "middle", 'font-style="italic"');
+    const x0 = 162, y0 = 128, l = 120, x1 = x0 + l * Math.cos(a), y1 = y0 - l * Math.sin(a);
+    s += pil(x0, y0, x1, y1);
+    s += tekst(x1 + 10 * Math.cos(a) + 4, y1 - 10 * Math.sin(a) - 6, "F", "start", 'font-style="italic"');
+    if (vinkel > 0) {
+      s += `<line x1="${x0}" y1="${y0}" x2="${x0 + 95}" y2="${y0}" stroke-width="1" stroke-dasharray="4 4"/>`;
+      const r = 48, E = [x0 + r * Math.cos(a), y0 - r * Math.sin(a)];
+      s += `<path d="M${x0 + r} ${y0} A${r} ${r} 0 0 0 ${r1(E[0])} ${r1(E[1])}" stroke-width="1.2"/>`;
+      s += tekst(x0 + (r + 18) * Math.cos(a / 2), y0 - (r + 18) * Math.sin(a / 2), `${vinkel}°`);
+    }
+    return svg(340, 175, s, vinkel > 0 ? `Kloss som trekkes med en snor som danner ${vinkel} grader med underlaget` : "Kloss som trekkes vannrett");
+  }
+
+  // Kloss på et bord, med en snor over en trinse til et lodd som henger fritt
+  function trinse({ m1 = "m₁", m2 = "m₂" } = {}) {
+    let s = `<rect x="20" y="92" width="225" height="10" fill="currentColor" fill-opacity=".09"/>`;
+    s += `<line x1="40" y1="102" x2="40" y2="190"/><line x1="225" y1="102" x2="225" y2="190"/>`;
+    s += `<g transform="translate(110 72)">${kloss(70, 40)}</g>` + tekst(110, 73, m1, "middle", 'font-style="italic"');
+    s += `<line x1="245" y1="97" x2="262" y2="80" stroke-width="1.4"/>`;
+    s += `<circle cx="262" cy="80" r="14" fill="currentColor" fill-opacity=".06"/><circle cx="262" cy="80" r="2" fill="currentColor"/>`;
+    s += `<line x1="145" y1="66" x2="262" y2="66" stroke-width="1.4"/><line x1="276" y1="80" x2="276" y2="140" stroke-width="1.4"/>`;
+    s += `<g transform="translate(276 158)">${kloss(36, 36)}</g>` + tekst(276, 159, m2, "middle", 'font-style="italic"');
+    return svg(320, 200, s, "Kloss på et bord med en snor over en trinse til et lodd som henger fritt");
+  }
+
+  // Bane der en vogn eller kule starter i høyden h1 og passerer et punkt i høyden h2 (h2 = 0 er bunnen)
+  function bakke({ h1, h2, e1 = "h₁", e2 = "h₂" }) {
+    const maks = Math.max(h1, h2), y = (h) => 175 - (h / maks) * 135;
+    const Y1 = y(h1), Y2 = y(h2);
+    let s = `<line x1="10" y1="175" x2="330" y2="175" stroke-width="1"/>`;
+    s += `<path d="M40 ${r1(Y1)} C 95 ${r1(Y1)}, 105 172, 160 172 S 250 ${r1(Y2)}, 290 ${r1(Y2)}" stroke-width="2"/>`;
+    s += `<circle cx="40" cy="${r1(Y1 - 9)}" r="8" fill="currentColor" fill-opacity=".25"/>`;
+    s += `<line x1="22" y1="175" x2="22" y2="${r1(Y1)}" stroke-width="1" stroke-dasharray="3 3"/>` + tekst(14, (175 + Y1) / 2, e1, "end", 'font-style="italic"');
+    if (h2 > 0) {
+      s += `<circle cx="290" cy="${r1(Y2)}" r="3" fill="currentColor"/>`;
+      s += `<line x1="306" y1="175" x2="306" y2="${r1(Y2)}" stroke-width="1" stroke-dasharray="3 3"/>` + tekst(314, (175 + Y2) / 2, e2, "start", 'font-style="italic"');
+    }
+    return svg(340, 190, s, "Bane med startpunkt i en høyde og et punkt lenger fram");
+  }
+
+  window.OPPG_FIGUR = { skraaplan, trekk, trinse, bakke };
+})();

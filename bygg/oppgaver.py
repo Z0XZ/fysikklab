@@ -1,0 +1,155 @@
+# Oppgavegeneratoren på fysikklab.no/oppgaver: temaene og sidene. Brukes av bygg.py.
+#
+# Oppgavene selv (malene) ligger i js/oppgaver/f1-*.js, og motoren i js/oppgaver/motor.js.
+# Her står temaene: navn, kapittel og lenker til simuleringer og opplegg. Fra dette lages
+#   oppgaver/index.html          oversikten over temaene
+#   oppgaver/<tema>.html         én øvingsside per tema (elevene øver med nye tall hver gang)
+#   oppgaver/laerer.html         lærerens generator: velg oppgaver, skriv ut med fasit eller del en lenke
+#   oppgaver/sett.html           elevsiden for et oppgavesett som læreren har delt
+#   js/oppgaver/temaer.js        temaene for JavaScript-koden (skrives av skriv_js)
+# IKKE endre id-en til et tema som er i bruk. Den står i adressen til temasiden.
+import html, json, os, re
+
+KAPITLER = [
+ ("Rettlinjet bevegelse", [
+   ("bevegelseslikningene", "Bevegelseslikningene", "Akselerasjon, bremselengde, stopplengde, fritt fall og loddrett kast.",
+    ["sim/bevegelsesgrafer", "sim/bremselengde", "sim/fritt-fall", "opplegg/repetisjon-bevegelse"]),
+ ]),
+ ("Krefter", [
+   ("newtons-lover", "Newtons lover", "Kraftsum og akselerasjon, snordraget i en heis og kloss og lodd over en trinse.",
+    ["sim/heis", "sim/vogn-og-lodd", "opplegg/newton2-vogn", "opplegg/repetisjon-krefter"]),
+   ("friksjon", "Friksjon", "Friksjonstall, akselerasjon med friksjon, glidning til stopp og trekk i snor på skrå.",
+    ["sim/friksjon", "opplegg/friksjonsforsok", "opplegg/repetisjon-krefter"]),
+   ("skraaplan", "Kloss på skråplan", "Akselerasjon med og uten friksjon, normalkraft, friksjonstall og kraften som trengs for å trekke en kloss opp.",
+    ["sim/skraaplan", "opplegg/energi-skraaplan", "opplegg/repetisjon-krefter"]),
+ ]),
+ ("Energi", [
+   ("arbeid", "Arbeid", "Arbeid med kraft på skrå, arbeidet fra friksjon og tyngde, og arbeid og kinetisk energi.",
+    ["opplegg/repetisjon-energi", "sim/trappelop"]),
+   ("mekanisk-energi", "Mekanisk energi", "Bevaring av mekanisk energi i berg-og-dal-bane, kast og fjærkanon, og energitap.",
+    ["sim/berg-og-dal", "sim/sprettball", "opplegg/energi-skraaplan", "opplegg/repetisjon-energi"]),
+   ("effekt", "Effekt og virkningsgrad", "Effekt ved løft og ved konstant fart, og virkningsgraden til en motor.",
+    ["opplegg/effekt-trapp", "sim/trappelop", "opplegg/repetisjon-energi"]),
+ ]),
+ ("Termofysikk", [
+   ("varmekapasitet", "Spesifikk varmekapasitet", "Energi til oppvarming, finn stoffet fra varmekapasiteten, og tid og virkningsgrad for en vannkoker.",
+    ["sim/oppvarmingskurve", "sim/partikkelmodell"]),
+   ("faseoverganger", "Faseoverganger", "Smeltevarme og fordampingsvarme, og hele veien fra is til varmt vann.",
+    ["sim/oppvarmingskurve", "sim/partikkelmodell"]),
+   ("blanding", "Blanding og felles temperatur", "Blanding av varmt og kaldt vann, metallblokk i vann og varmekapasitet fra et blandingsforsøk.",
+    ["sim/oppvarmingskurve"]),
+   ("termofysikkens-lover", "Gasser og termofysikkens lover", "Termofysikkens 1. lov, arbeid ved konstant trykk, lukket gassmengde, varmekraftmaskiner og varmepumper.",
+    ["sim/partikkelmodell"]),
+ ]),
+]
+TEMAER = [(kap, *t) for kap, ts in KAPITLER for t in ts]
+
+HER = os.path.dirname(os.path.abspath(__file__))
+ROT = os.path.dirname(HER)
+SKRIPT = "oppgaver/motor.js,oppgaver/figurer.js,oppgaver/temaer.js,oppgaver/f1-bevegelse.js,oppgaver/f1-krefter.js,oppgaver/f1-energi.js,oppgaver/f1-termofysikk.js,oppgaver/side.js"
+
+def tittel(sti):
+    """Tittelen på en side på fysikklab.no, uten « – fysikklab.no»."""
+    s = open(os.path.join(ROT, sti + ".html"), encoding="utf-8").read()
+    return html.unescape(re.search(r"<title>(.*?)</title>", s).group(1)).replace(" – fysikklab.no", "")
+
+def js():
+    data = [{"id": i, "navn": n, "kapittel": k, "beskrivelse": b} for k, i, n, b, _ in TEMAER]
+    return ("// Laget av bygg/oppgaver.py. Ikke rediger her, endre temaene i bygg/oppgaver.py og bygg på nytt.\n"
+            "OPPG.temaer = " + json.dumps(data, ensure_ascii=False, indent=1) + ";\n")
+
+def skriv_js(sjekk=False):
+    """Skriver js/oppgaver/temaer.js. Med sjekk=True: sier bare fra om fila ville blitt endret."""
+    sti = os.path.join(ROT, "js", "oppgaver", "temaer.js")
+    gammel = open(sti, encoding="utf-8").read() if os.path.exists(sti) else ""
+    ny = js()
+    if gammel != ny:
+        if sjekk: print("--- js/oppgaver/temaer.js ville blitt endret")
+        else: open(sti, "w", encoding="utf-8").write(ny)
+    return gammel != ny
+
+def hode(tittel_, beskr, tema, robots=""):
+    return f"""tittel: {tittel_} – fysikklab.no
+beskrivelse: {beskr}
+fagside: oppgaver/index.html
+fag: Oppgaver
+tema: {tema}
+script: {SKRIPT}
+meny: -
+{f"robots: {robots}" + chr(10) if robots else ""}---
+"""
+
+def side_tema(kap, tid, navn, beskr, lenker):
+    li = "\n".join(f'    <li><a href="../{l}.html">{html.escape(tittel(l))}</a></li>' for l in lenker)
+    return hode(f"Oppgaver: {navn}", f"Regneoppgaver i Fysikk 1 om {navn.lower()}: {beskr} Nye tall hver gang, sjekk av svaret og løsningsforslag.", navn) + f"""<h1>{navn}</h1>
+<p class="ingress">{beskr} Du får nye tall hver gang. Skriv svaret med enhet, og sjekk det. Står du fast, kan du få et hint eller se løsningsforslaget.</p>
+
+<div id="opg-app" class="opg-app" data-modus="ov" data-tema="{tid}">
+  <noscript><p class="jk-merknad">Oppgavene trenger JavaScript.</p></noscript>
+</div>
+
+<div class="tekst opplegg opg-under">
+  <h2>Slik skriver du svaret</h2>
+  <p>Skriv tallet med komma eller punktum, for eksempel 2,45. Store og små tall kan du skrive som 3,1 · 10^4 eller 3,1e4. Velg enhet, og prefiks hvis du vil (for eksempel k for kJ). Svaret er riktig når det stemmer med fasiten avrundet til riktig antall gjeldende siffer. Har du med flere siffer, får du en merknad.</p>
+  <h2>Se også</h2>
+  <ul>
+{li}
+  </ul>
+  <p class="jk-dempet">Er du lærer? <a href="laerer.html?tema={tid}">Lag et oppgavesett</a> med disse oppgavene, skriv ut med fasit, eller del en lenke med klassen.</p>
+</div>
+"""
+
+def side_oversikt():
+    deler = []
+    for kap, ts in KAPITLER:
+        kort = "\n".join(f'    <li><a href="{i}.html"><strong>{html.escape(n)}</strong><span>{html.escape(b)}</span></a></li>' for i, n, b, _ in ts)
+        deler.append(f'<h2>{kap}</h2>\n<ul class="opg-temaliste">\n{kort}\n</ul>')
+    return hode("Oppgaver i Fysikk 1", "Regneoppgaver i Fysikk 1 med nye tall hver gang: bevegelse, krefter, friksjon, skråplan, arbeid, energi, effekt og termofysikk. Sjekk svaret med enhet og gjeldende siffer, og se løsningsforslaget.", "Oppgaver i Fysikk 1") + f"""<h1>Oppgaver i Fysikk 1</h1>
+<p class="ingress">Regneoppgaver med nye tall hver gang. Skriv svaret med enhet, og få beskjed med en gang om det er riktig. Mange vanlige feil får en egen tilbakemelding, for eksempel hvis du har byttet om sin og cos eller glemt å regne om til kelvin.</p>
+<p class="opg-laererlenke"><a class="knapp lys" href="laerer.html">For lærere: lag et oppgavesett</a></p>
+
+{chr(10).join(deler)}
+
+<div class="tekst opplegg opg-under">
+  <h2>Om oppgavene</h2>
+  <p>Oppgavene er laget for fysikklab.no. Tallene trekkes tilfeldig innenfor fornuftige grenser, og dataene har et bestemt antall gjeldende siffer. Svaret skal oppgis med like mange gjeldende siffer. Konstantene og stoffdataene er de samme som i <a href="../opplegg/formelsamling.html">formelsamlingen</a>. Foreløpig finnes det oppgaver i Fysikk 1. Fysikk 2 kommer.</p>
+</div>
+"""
+
+def side_laerer():
+    return hode("Lag oppgavesett", "Lærerside: lag oppgavesett i Fysikk 1 med tilfeldige tall. Velg tema og oppgavetype, skriv ut oppgaver og løsningsforslag med flere varianter, eller del en lenke der elevene svarer og får tilbakemelding.", "Lag oppgavesett") + """<h1>Lag oppgavesett</h1>
+<p class="ingress">Velg temaer og oppgavetyper, og lag et sett med tilfeldige tall. Skriv ut oppgaveark og løsningsforslag, gjerne i flere varianter med ulike tall, eller del en lenke der elevene svarer på nettet og får tilbakemelding med en gang.</p>
+
+<div id="opg-app" class="opg-app" data-modus="laerer">
+  <noscript><p class="jk-merknad">Generatoren trenger JavaScript.</p></noscript>
+</div>
+
+<div class="tekst opplegg opg-under">
+  <h2>Slik virker det</h2>
+  <ul>
+    <li><strong>Tilfeldige tall med fasit.</strong> Hver oppgave lages fra en mal og et tilfeldig tall. Samme sett gir alltid de samme oppgavene, så fasiten passer til det elevene får.</li>
+    <li><strong>Varianter.</strong> Med flere varianter får hver variant sine egne tall i de samme oppgavene. To varianter gir A og B til en prøve. Når du deler settet, får hver elev en tilfeldig variant (eleven kan også velge, for eksempel nummeret sitt på klasselista). Løsningsforslaget har en svaroversikt for alle variantene.</li>
+    <li><strong>Gjeldende siffer.</strong> Dataene i hver oppgave har et bestemt antall gjeldende siffer. På nettet godtas svaret når det stemmer med fasiten avrundet til dette antallet. Flere siffer gir en merknad, færre siffer godtas ikke.</li>
+    <li><strong>Enhet.</strong> Elevene velger enheten selv i en meny, og kan bruke prefiks (for eksempel kJ). Svaret regnes om, så 0,25 kJ og 250 J er like riktige.</li>
+    <li><strong>Kjente feil.</strong> Mange oppgaver kjenner igjen vanlige feil, for eksempel sin i stedet for cos, kalkulatoren i radianer eller grader celsius i stedet for kelvin. Eleven får da en egen tilbakemelding. I flervalg blir disse feilene svaralternativene.</li>
+    <li><strong>Løsningsforslag i lenken.</strong> Du velger om elevene skal kunne se løsningsforslaget. Hintene vises uansett. Lenken er ikke låst, så en elev som kan litt om nettadresser, kan finne fasiten. Bruk derfor utskrift til prøver.</li>
+    <li><strong>Ingen lagring.</strong> Svarene til elevene lagres bare i nettleseren deres, ikke hos fysikklab.no. Du ser ikke hvordan elevene svarte.</li>
+  </ul>
+</div>
+"""
+
+def side_sett():
+    return hode("Oppgavesett", "Oppgavesett fra læreren på fysikklab.no.", "Oppgavesett", robots="noindex") + """<h1 id="opg-sett-tittel">Oppgavesett</h1>
+
+<div id="opg-app" class="opg-app" data-modus="sett">
+  <noscript><p class="jk-merknad">Oppgavene trenger JavaScript.</p></noscript>
+</div>
+"""
+
+def bygg(UT):
+    """Skriver kildefilene til sidene i oppgaver/ i mappa UT."""
+    sider = {"index": side_oversikt(), "laerer": side_laerer(), "sett": side_sett()}
+    for kap, tid, navn, beskr, lenker in TEMAER:
+        sider[tid] = side_tema(kap, tid, navn, beskr, lenker)
+    for navn, s in sider.items():
+        open(os.path.join(UT, navn + ".html"), "w", encoding="utf-8").write(s)

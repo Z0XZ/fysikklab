@@ -23,6 +23,7 @@ Kjør `--sjekk` først. Hvis den viser endringer du ikke har gjort i kildene, er
 | `kilder/joulekalender/*.html` | Joulekalenderen på fysikklab.no/joulekalender. Serverkallene står i `js/jk-api.js`. Påmeldinger, svar, oppgavebilder og fasit ligger i Supabase og aldri i repoet. |
 | `kilder/laerer/index.html` | Lærersiden fysikklab.no/laerer/ («Til læreren» i menyen). Menyen og bunnteksten står i `lag_side.py`. De håndskrevne sidene har samme meny og bunntekst, så endres de der, må de også endres på de håndskrevne sidene. |
 | `kilder/avstemning/*.html` | Avstemning i klassen: elevsiden (`index`) og lærersiden (`laerer`). Logikken står i `js/avstemning.js`, og serverfunksjonene i `supabase/avstemning.sql` (kjøres i SQL Editor i Supabase, samme prosjekt som joulekalenderen). |
+| `oppgaver.py` | Oppgavegeneratoren: temaene (kapittel, navn, lenker) og sidene i `oppgaver/`, og `js/oppgaver/temaer.js`. Oppgavemalene skrives i `js/oppgaver/f1-*.js` (se kommentaren øverst i `js/oppgaver/motor.js`). Endre aldri id-en til en mal eller et tema som er i bruk, den står i lenker. |
 | `indeks.py` | Søkeindeksen `sok.json`, `sitemap.xml` og `robots.txt` for hele nettstedet, også de håndskrevne sidene. Kjøres til slutt i `bygg.py`, eller alene med `python3 bygg/indeks.py`. Sider med `robots: noindex` og videresendinger tas ikke med. |
 | `kompetansemaal.py` | Lærersiden `opplegg/kompetansemaal.html`. Bygges sist, fordi den henter titlene fra de andre sidene. Legg nye sider inn i listene `F1` og `F2`. |
 

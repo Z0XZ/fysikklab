@@ -17,6 +17,7 @@ Hva som bygges:
     kilder/joulekalender/*.html                  joulekalenderen på fysikklab.no/joulekalender (data og fasit ligger i Supabase, ikke her)
     kilder/laerer/index.html                     lærersiden fysikklab.no/laerer/ (Til læreren i menyen)
     kilder/avstemning/*.html                     avstemning i klassen: elevsiden (index) og lærersiden (laerer). SQL i supabase/avstemning.sql
+    oppgaver.py                                  oppgavegeneratoren (oppgaver/*.html og js/oppgaver/temaer.js). Malene: js/oppgaver/f1-*.js
     Til slutt lager indeks.py søkeindeksen sok.json, sitemap.xml og robots.txt.
 
 Etterpå: Kodeblokkene på programmeringssidene gjøres om til kjørbare Python-bokser (PY_SIDER under),
@@ -108,10 +109,10 @@ def kilder(tmp):
         for f in sorted(os.listdir(os.path.join(HER, "kilder", mappe))):
             if f.endswith(".html"):
                 ut.append((mappe, f[:-5], os.path.join(HER, "kilder", mappe, f)))
-    for mod in ["begrep", "repetisjon", "formelsamling"]:
+    for mod, mappe in [("begrep", "opplegg"), ("repetisjon", "opplegg"), ("formelsamling", "opplegg"), ("oppgaver", "oppgaver")]:
         d = os.path.join(tmp, mod); os.makedirs(d)
         modul(mod).bygg(d)
-        ut += [("opplegg", f[:-5], os.path.join(d, f)) for f in sorted(os.listdir(d))]
+        ut += [(mappe, f[:-5], os.path.join(d, f)) for f in sorted(os.listdir(d))]
     return ut
 
 def main():
@@ -144,6 +145,7 @@ def main():
             os.makedirs(os.path.dirname(mål), exist_ok=True)
             open(mål, "w", encoding="utf-8").write(s)
     shutil.rmtree(tmp)
+    if modul("oppgaver").skriv_js(sjekk): endret += 1
     print(f"{len(sider)} sider bygget, {endret} {'ville blitt endret' if sjekk else 'endret'}")
     # Søkeindeksen, sitemap.xml og robots.txt for hele nettstedet (også de håndskrevne sidene)
     if not sjekk: print(f"sok.json og sitemap.xml: {modul('indeks').lag()} sider")

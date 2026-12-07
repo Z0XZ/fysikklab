@@ -13,7 +13,7 @@
   // Parametre i adressen som andre skript leser, og som derfor ikke kan være navnet på en kontroll
   const RESERVERT = new Set(["fag", "test", "k"]);
   // Parametre som følger med lenken uendret (filtrene på oversiktssidene, testvisning). fag følger ikke med: hver bruker har sitt eget fagvalg.
-  const BEHOLD = ["tema", "type", "test", "k"];
+  const BEHOLD = ["tema", "type", "test", "k", "o"];
   const UTDANNINGSVALG = /\/utdanningsvalg\//.test(location.pathname);
 
   // ---------- Innstillingene i simuleringene ----------

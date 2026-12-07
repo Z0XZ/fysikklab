@@ -1,0 +1,488 @@
+// Oppgavegeneratoren på fysikklab.no/oppgaver: sidene. Motoren og malene er lastet før (motor.js, f1-*.js).
+// Tre modi, valgt med data-modus på #opg-app:
+//   ov      temasidene: én oppgave om gangen med nye tall, valg av oppgavetype, nivå og svarform
+//   laerer  generatoren: velg oppgaver, se settet, skriv ut oppgaver og løsningsforslag, del en lenke
+//   sett    elevsiden for et delt sett (oppgaver/sett?k=...)
+// Et sett ligger i lenken (k), kodet med base64: tittel, om løsningsforslaget vises, antall varianter og
+// oppgavene som mal-id og frø. Variant 1 bruker frøet, variant n bruker bland(frø, n).
+(function () {
+  "use strict";
+  const app = document.getElementById("opg-app");
+  if (!app || typeof OPPG === "undefined") return;
+  const O = OPPG;
+  const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+  const tema = (id) => O.temaer.find((t) => t.id === id);
+  const malerI = (tid) => O.maler().filter((m) => m.tema === tid);
+  const BOKSTAV = "ABCDEFGH";
+  const lagre = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* bare denne økta */ } };
+  const hent = (k) => { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } };
+  const variantFro = (fro, v) => (v > 1 ? O.bland(fro, v) : fro);
+  const variantNavn = (v, n) => (n <= 2 ? BOKSTAV[v - 1] : String(v));
+
+  // ---------- Sett i lenken ----------
+  function kod(sett) {
+    const s = ["1", sett.losning ? 1 : 0, sett.varianter, encodeURIComponent(sett.tittel || ""),
+      sett.oppg.map((o) => `${o.id}.${o.fro.toString(36)}${o.type === "flervalg" ? ".f" : ""}`).join("_")].join("~");
+    return btoa(unescape(encodeURIComponent(s))).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+  }
+  function dekod(k) {
+    try {
+      const s = decodeURIComponent(escape(atob(k.replace(/-/g, "+").replace(/_/g, "/"))));
+      const [ver, l, v, t, o] = s.split("~");
+      if (ver !== "1") return null;
+      const oppg = o.split("_").filter(Boolean).map((x) => {
+        const [id, fro, f] = x.split(".");
+        return { id, fro: parseInt(fro, 36), type: f === "f" ? "flervalg" : "regne" };
+      }).filter((x) => O.hentMal(x.id) && x.fro > 0);
+      return { losning: l === "1", varianter: Math.max(1, Math.min(40, Number(v) || 1)), tittel: decodeURIComponent(t || ""), oppg };
+    } catch (e) { return null; }
+  }
+  function settLenke(k, side) {
+    const u = new URL(side, location.href);
+    u.search = "?k=" + k;
+    u.pathname = u.pathname.replace(/\.html$/, "");
+    if (u.protocol === "file:" || /^(localhost|127\.)/.test(u.hostname)) return "https://fysikklab.no/oppgaver/" + side.replace(/\.html$/, "") + u.search;
+    return u.href;
+  }
+
+  // ---------- Én oppgave på nettet ----------
+  const ENHET_VALG = '<option value="">enhet</option>' + O.ENHETER.map((e) => `<option value="${esc(e)}">${e === "ingen enhet" ? "(ingen enhet)" : esc(e)}</option>`).join("");
+  const PREFIKS_VALG = O.PREFIKSER.map((p) => `<option value="${p}">${p || "–"}</option>`).join("");
+  let teller = 0;
+
+  // Viser oppgaven o i et element. valg: { nr, losning (vis knappen), lagret: { delnr: tilstand }, endret(delnr, tilstand) }
+  function visOppgave(o, valg = {}) {
+    const el = document.createElement("article");
+    el.className = "opg";
+    const t = tema(o.mal.tema);
+    el.innerHTML = `<p class="opg-hode"><span>${valg.nr ? `<strong>Oppgave ${valg.nr}</strong> · ` : ""}${esc(t ? t.navn : "")} · ${esc(o.mal.tittel)}</span><span class="opg-niva" title="Nivå ${o.mal.nivaa} av 3">Nivå ${o.mal.nivaa}</span></p>
+      <div class="opg-tekst">${o.figur ? `<figure class="opg-figur">${o.figur}</figure>` : ""}<p>${o.tekst}</p></div>
+      <ol class="opg-deler"></ol>`;
+    const liste = el.querySelector(".opg-deler");
+    o.deler.forEach((d, j) => {
+      const id = "opg" + ++teller;
+      const li = document.createElement("li");
+      li.className = "opg-del";
+      const flervalg = !!d.alternativer;
+      li.innerHTML = `<p class="opg-sp">${d.bokstav ? `<strong>${d.bokstav})</strong> ` : ""}${d.sp}</p>
+        ${flervalg ? `<div class="opg-alternativer" role="group" aria-label="Svaralternativer">${d.alternativer.map((a, i) => `<button type="button" class="opg-alt" data-i="${i}"><span class="opg-alt-b">${BOKSTAV[i]}</span> ${a.tekst}</button>`).join("")}</div>`
+        : `<form class="opg-svar" novalidate>
+            <label for="${id}" class="opg-sym">${d.symbol} =</label>
+            <input id="${id}" class="opg-tall" inputmode="decimal" autocomplete="off" spellcheck="false" aria-describedby="${id}-m">
+            <select class="opg-prefiks" aria-label="Prefiks" title="Prefiks">${PREFIKS_VALG}</select>
+            <select class="opg-enhet" aria-label="Enhet" title="Enhet">${ENHET_VALG}</select>
+            <button type="submit" class="knapp liten">Sjekk</button>
+          </form>`}
+        <p class="opg-melding" id="${id}-m" role="status" aria-live="polite"></p>
+        <p class="opg-hjelp">${d.hint ? '<button type="button" class="opg-lenkeknapp" data-g="hint">Vis hint</button>' : ""}${valg.losning !== false && !d.valg ? '<button type="button" class="opg-lenkeknapp" data-g="losning">Vis løsningsforslag</button>' : ""}${valg.losning !== false && d.valg && d.forklaring ? '<button type="button" class="opg-lenkeknapp" data-g="losning">Vis forklaring</button>' : ""}</p>
+        ${d.hint ? `<p class="opg-hint" hidden><strong>Hint:</strong> ${d.hint}</p>` : ""}
+        <div class="opg-losning" hidden>${d.valg ? `<p>${d.forklaring || ""}</p>` : `<ol>${(d.losning || []).map((s) => `<li>${s}</li>`).join("")}</ol><p><strong>Svar:</strong> ${O.fasitTekst(d)}</p>`}</div>`;
+      liste.append(li);
+      const melding = li.querySelector(".opg-melding");
+      const vis = (status, tekst) => {
+        li.classList.remove("riktig", "feil", "delvis", "ugyldig");
+        if (status) li.classList.add(status);
+        melding.textContent = tekst || "";
+      };
+      for (const k of li.querySelectorAll("[data-g]")) k.onclick = () => {
+        const mål = li.querySelector(k.dataset.g === "hint" ? ".opg-hint" : ".opg-losning");
+        mål.hidden = !mål.hidden;
+        k.setAttribute("aria-expanded", String(!mål.hidden));
+      };
+      const lagret = valg.lagret && valg.lagret[j];
+      if (flervalg) {
+        const knapper = [...li.querySelectorAll(".opg-alt")];
+        const velg = (i, stille) => {
+          const a = d.alternativer[i];
+          knapper[i].classList.add(a.riktig ? "riktig" : "feil");
+          if (a.riktig) knapper.forEach((b) => (b.disabled = true));
+          vis(a.riktig ? "riktig" : "feil", a.riktig ? (d.valg && d.forklaring ? "Riktig! " + d.forklaring : "Riktig!") : (a.melding || "Ikke riktig. Prøv igjen."));
+          if (!stille && valg.endret) valg.endret(j, { status: a.riktig ? "riktig" : "feil", valgt: [...(lagret?.valgt || []), i] });
+        };
+        knapper.forEach((b, i) => (b.onclick = () => velg(i)));
+        if (lagret && lagret.valgt) lagret.valgt.forEach((i) => d.alternativer[i] && velg(i, true));
+      } else {
+        const f = li.querySelector("form");
+        const inn = () => ({ tekst: f.querySelector(".opg-tall").value, prefiks: f.querySelector(".opg-prefiks").value, enhet: f.querySelector(".opg-enhet").value });
+        let forsok = 0;
+        const sjekk = (stille) => {
+          const s = O.sjekk(d, inn());
+          vis(s.status, s.melding);
+          if (s.status === "feil" && ++forsok >= 2 && d.hint && !stille) li.querySelector(".opg-hint").hidden = false;
+          if (!stille && valg.endret && s.status !== "ugyldig") valg.endret(j, { status: s.status, ...inn() });
+        };
+        f.onsubmit = (e) => { e.preventDefault(); sjekk(false); };
+        if (lagret && lagret.tekst !== undefined) {
+          f.querySelector(".opg-tall").value = lagret.tekst;
+          f.querySelector(".opg-prefiks").value = lagret.prefiks || "";
+          f.querySelector(".opg-enhet").value = lagret.enhet || "";
+          sjekk(true);
+        }
+      }
+    });
+    return el;
+  }
+
+  // ---------- Temasidene: øv ----------
+  function ov() {
+    const t = tema(app.dataset.tema);
+    const maler = malerI(t.id);
+    const p = new URLSearchParams(location.search);
+    app.innerHTML = `<form class="opg-kontroller" aria-label="Velg oppgave">
+        <label>Oppgave <select id="opg-mal"><option value="">Tilfeldig i temaet</option>${maler.map((m) => `<option value="${m.id}">${esc(m.tittel)} (nivå ${m.nivaa})</option>`).join("")}</select></label>
+        <label>Nivå <select id="opg-nivaa"><option value="">Alle</option><option value="1">1</option><option value="2">2</option><option value="3">3</option></select></label>
+        <label class="opg-avkrysning"><input type="checkbox" id="opg-flervalg"> Vis svaralternativer</label>
+        <button type="submit" class="knapp">Ny oppgave</button>
+      </form>
+      <div id="opg-her"></div>`;
+    const her = app.querySelector("#opg-her"), velgMal = app.querySelector("#opg-mal"), velgNiva = app.querySelector("#opg-nivaa"), fv = app.querySelector("#opg-flervalg");
+    let forrige = null;
+    function ny(id, fro) {
+      if (!id) {
+        let kand = maler.filter((m) => !velgNiva.value || String(m.nivaa) === velgNiva.value);
+        if (!kand.length) kand = maler;
+        if (kand.length > 1) kand = kand.filter((m) => m.id !== forrige);
+        id = kand[Math.floor(Math.random() * kand.length)].id;
+      }
+      forrige = id;
+      fro = fro || O.nyttFro();
+      const o = O.lag(id, fro, fv.checked ? "flervalg" : "regne");
+      her.replaceChildren(visOppgave(o));
+      const u = new URL(location.href);
+      u.searchParams.set("o", `${id}.${fro.toString(36)}${fv.checked ? ".f" : ""}`);
+      history.replaceState(null, "", u);
+    }
+    app.querySelector("form").onsubmit = (e) => { e.preventDefault(); ny(velgMal.value); her.querySelector("input, .opg-alt")?.focus(); };
+    velgMal.onchange = () => ny(velgMal.value);
+    fv.onchange = () => { const [id, f] = (new URL(location.href).searchParams.get("o") || "").split("."); ny(id, parseInt(f, 36)); };
+    const [id, fro, f] = (p.get("o") || "").split(".");
+    if (O.hentMal(id) && O.hentMal(id).tema === t.id && parseInt(fro, 36) > 0) { fv.checked = f === "f"; ny(id, parseInt(fro, 36)); }
+    else ny("");
+  }
+
+  // ---------- Utskrift ----------
+  const UTSKRIFT_CSS = `@page { size: A4; margin: 16mm 16mm 18mm; }
+    body { font: 10.5pt/1.45 Charter, "Iowan Old Style", Georgia, serif; color: #000; margin: 0; }
+    h1 { font-size: 17pt; margin: 0 0 2mm; } h2 { font-size: 13pt; margin: 6mm 0 2mm; }
+    .topp { display: flex; justify-content: space-between; gap: 8mm; align-items: baseline; border-bottom: 1px solid #000; padding-bottom: 2mm; margin-bottom: 4mm; }
+    .topp span { font-family: system-ui, sans-serif; font-size: 9pt; }
+    .info { font-family: system-ui, sans-serif; font-size: 9pt; color: #333; margin: 0 0 4mm; }
+    .opg { break-inside: avoid; margin: 0 0 5mm; overflow: hidden; }
+    .opg h3 { font-size: 11pt; margin: 0 0 1mm; font-family: system-ui, sans-serif; }
+    .opg h3 span { font-weight: normal; color: #444; font-size: 9pt; }
+    .opg p { margin: 0 0 1.5mm; }
+    figure { float: right; width: 62mm; margin: 0 0 2mm 5mm; }
+    figure svg { width: 100%; height: auto; color: #000; }
+    ol.deler { margin: 1mm 0 0; padding: 0; list-style: none; }
+    ol.deler > li { margin: 0 0 2mm; }
+    .alt { display: block; margin: 0.6mm 0 0 6mm; }
+    .plass { height: 18mm; }
+    .svar { margin-top: 1mm; }
+    .losning ol { margin: 0.5mm 0 1mm 5mm; padding-left: 4mm; }
+    .losning li { margin: 0; }
+    table { border-collapse: collapse; font-family: system-ui, sans-serif; font-size: 8.5pt; width: 100%; }
+    th, td { border: 1px solid #999; padding: 1mm 1.5mm; text-align: left; vertical-align: top; }
+    .ny-side { break-before: page; }
+    .bunn { font-family: system-ui, sans-serif; font-size: 8pt; color: #555; margin-top: 4mm; }`;
+  function utskrift(tittel, kropp) {
+    return `<!doctype html><html lang="nb"><head><meta charset="utf-8"><title>${esc(tittel)}</title><style>${UTSKRIFT_CSS}</style></head><body>${kropp}</body></html>`;
+  }
+  function skriv(html) {
+    const ramme = document.createElement("iframe");
+    ramme.setAttribute("aria-hidden", "true");
+    ramme.style.cssText = "position:fixed;right:0;bottom:0;width:0;height:0;border:0;visibility:hidden";
+    document.body.append(ramme);
+    const gammel = document.title;
+    ramme.onload = () => {
+      const w = ramme.contentWindow;
+      w.addEventListener("afterprint", () => { document.title = gammel; setTimeout(() => ramme.remove(), 1000); });
+      setTimeout(() => { document.title = w.document.title; w.focus(); w.print(); setTimeout(() => { document.title = gammel; }, 3000); }, 300);
+    };
+    ramme.srcdoc = html;
+  }
+  const lagVariant = (sett, v) => sett.oppg.map((x) => O.lag(x.id, variantFro(x.fro, v), x.type));
+  const konstanter = "Bruk g = 9,81 m/s² og se bort fra luftmotstand hvis ikke noe annet står.";
+
+  function oppgaveark(sett) {
+    const deler = [];
+    for (let v = 1; v <= sett.varianter; v++) {
+      const vn = sett.varianter > 1 ? `Variant ${variantNavn(v, sett.varianter)}` : "";
+      const oppg = lagVariant(sett, v).map((o, i) => `<section class="opg"><h3>Oppgave ${i + 1}</h3>
+        ${o.figur ? `<figure>${o.figur}</figure>` : ""}<p>${o.tekst}</p>
+        <ol class="deler">${o.deler.map((d) => `<li><p>${d.bokstav ? `<strong>${d.bokstav})</strong> ` : ""}${d.sp}</p>${d.alternativer ? d.alternativer.map((a, i) => `<span class="alt">${BOKSTAV[i]}&nbsp;&nbsp;${a.tekst}</span>`).join("") : '<div class="plass"></div>'}</li>`).join("")}</ol></section>`).join("");
+      deler.push(`<div class="${v > 1 ? "ny-side" : ""}"><div class="topp"><h1>${esc(sett.tittel || "Oppgaver")}</h1><span>${vn ? `<strong>${vn}</strong> · ` : ""}Navn: ______________________</span></div>
+        <p class="info">${konstanter} Svar med riktig antall gjeldende siffer og enhet.</p>${oppg}<p class="bunn">Laget med fysikklab.no/oppgaver</p></div>`);
+    }
+    return utskrift(sett.tittel || "Oppgaver", deler.join(""));
+  }
+  function losningsark(sett) {
+    const deler = [];
+    const alle = [];
+    for (let v = 1; v <= sett.varianter; v++) {
+      const vn = sett.varianter > 1 ? `Variant ${variantNavn(v, sett.varianter)}` : "";
+      const liste = lagVariant(sett, v);
+      alle.push(liste);
+      const oppg = liste.map((o, i) => `<section class="opg"><h3>Oppgave ${i + 1} <span>${esc(tema(o.mal.tema)?.navn || "")} · ${esc(o.mal.tittel)} · nivå ${o.mal.nivaa}</span></h3>
+        ${o.figur ? `<figure>${o.figur}</figure>` : ""}<p>${o.tekst}</p>
+        <ol class="deler">${o.deler.map((d) => `<li class="losning"><p>${d.bokstav ? `<strong>${d.bokstav})</strong> ` : ""}${d.sp}</p>${svarTekst(d, true)}</li>`).join("")}</ol></section>`).join("");
+      deler.push(`<div class="${v > 1 ? "ny-side" : ""}"><div class="topp"><h1>Løsningsforslag: ${esc(sett.tittel || "Oppgaver")}</h1><span>${vn ? `<strong>${vn}</strong>` : ""}</span></div>${oppg}</div>`);
+    }
+    if (sett.varianter > 1) {
+      const kol = alle[0].flatMap((o, i) => o.deler.map((d) => `${i + 1}${d.bokstav}`));
+      const rader = alle.map((liste, v) => `<tr><th>${variantNavn(v + 1, sett.varianter)}</th>${liste.flatMap((o) => o.deler.map((d) => `<td>${kortSvar(d)}</td>`)).join("")}</tr>`).join("");
+      deler.push(`<div class="ny-side"><div class="topp"><h1>Svaroversikt: ${esc(sett.tittel || "Oppgaver")}</h1><span>${sett.varianter} varianter</span></div>
+        <table><thead><tr><th>Variant</th>${kol.map((k) => `<th>${k}</th>`).join("")}</tr></thead><tbody>${rader}</tbody></table></div>`);
+    }
+    return utskrift("Løsningsforslag – " + (sett.tittel || "Oppgaver"), deler.join(""));
+  }
+  function kortSvar(d) {
+    if (d.alternativer) {
+      const i = d.alternativer.findIndex((a) => a.riktig);
+      return d.valg ? `${BOKSTAV[i]}` : `${BOKSTAV[i]} (${d.alternativer[i].tekst})`;
+    }
+    return O.medEnhet(d.svar, d.sif, d.enhet);
+  }
+  function svarTekst(d, medLosning) {
+    if (d.alternativer) {
+      const i = d.alternativer.findIndex((a) => a.riktig);
+      return `<p class="svar"><strong>Riktig svar: ${BOKSTAV[i]}</strong> (${d.alternativer[i].tekst})${d.forklaring ? ". " + d.forklaring : ""}</p>${medLosning && d.losning ? `<ol>${d.losning.map((s) => `<li>${s}</li>`).join("")}</ol>` : ""}`;
+    }
+    return `${medLosning ? `<ol>${(d.losning || []).map((s) => `<li>${s}</li>`).join("")}</ol>` : ""}<p class="svar"><strong>Svar: ${O.fasitTekst(d)}</strong></p>`;
+  }
+
+  // ---------- Lærerens generator ----------
+  function laerer() {
+    const p = new URLSearchParams(location.search);
+    const fra = p.get("k") ? dekod(p.get("k")) : null;
+    const startTema = p.get("tema");
+    const kapitler = [...new Set(O.temaer.map((t) => t.kapittel))];
+    app.innerHTML = `<section class="opg-steg" aria-labelledby="opg-s1"><h2 id="opg-s1"><span class="opg-stegnr">1</span> Velg oppgaver</h2>
+        <div class="opg-velg">${kapitler.map((k) => `<fieldset><legend>${esc(k)}</legend>${O.temaer.filter((t) => t.kapittel === k).map((t) => `
+          <details class="opg-temavalg"><summary><label><input type="checkbox" data-tema="${t.id}"> ${esc(t.navn)}</label> <span class="jk-dempet">${malerI(t.id).length} typer</span></summary>
+            <ul>${malerI(t.id).map((m) => `<li><label><input type="checkbox" data-mal="${m.id}" data-i-tema="${t.id}"> ${esc(m.tittel)} <span class="opg-niva">Nivå ${m.nivaa}</span></label></li>`).join("")}</ul></details>`).join("")}</fieldset>`).join("")}</div>
+        <div class="opg-innst">
+          <label>Antall oppgaver <input type="number" id="opg-antall" min="1" max="30" value="6"></label>
+          <label>Nivå <select id="opg-nivaa"><option value="">Alle</option><option value="1">Bare nivå 1</option><option value="2">Nivå 1 og 2</option><option value="3">Nivå 2 og 3</option></select></label>
+          <label>Svarform <select id="opg-form"><option value="regne">Eleven regner og skriver svaret</option><option value="flervalg">Flervalg (A–D)</option><option value="blandet">Blandet</option></select></label>
+          <button type="button" class="knapp" id="opg-lag">Lag oppgavesett</button>
+        </div>
+        <p class="opg-melding" id="opg-lag-melding" role="status"></p>
+      </section>
+      <section class="opg-steg" id="opg-s2" aria-labelledby="opg-s2t" hidden><h2 id="opg-s2t"><span class="opg-stegnr">2</span> Settet</h2>
+        <p class="jk-dempet">Bytt ut oppgaver du ikke vil ha, eller trekk nye tall. Fasiten står under hver oppgave.</p>
+        <ol class="opg-settliste" id="opg-liste"></ol>
+        <p><button type="button" class="knapp lys liten" id="opg-en-til">Legg til en oppgave</button></p>
+      </section>
+      <section class="opg-steg" id="opg-s3" aria-labelledby="opg-s3t" hidden><h2 id="opg-s3t"><span class="opg-stegnr">3</span> Bruk settet</h2>
+        <div class="opg-innst">
+          <label class="opg-bred">Tittel <input type="text" id="opg-tittel" maxlength="80" value="Oppgaver i Fysikk 1"></label>
+          <label>Varianter <input type="number" id="opg-varianter" min="1" max="40" value="1"></label>
+          <label class="opg-avkrysning"><input type="checkbox" id="opg-losning" checked> Elevene kan se løsningsforslaget på nettet</label>
+        </div>
+        <p class="jk-dempet" id="opg-variant-tekst"></p>
+        <div class="opg-bruk">
+          <div><h3>Skriv ut</h3><p class="knapper"><button type="button" class="knapp" id="opg-skriv-oppg">Oppgaveark</button><button type="button" class="knapp lys" id="opg-skriv-los">Løsningsforslag</button></p></div>
+          <div><h3>Del med elevene</h3>
+            <div class="opg-del-lenke"><div class="opg-qr" id="opg-qr"></div><div>
+              <p class="opg-lenketekst"><a id="opg-lenke" href="#" target="_blank" rel="noopener"></a></p>
+              <p class="knapper"><button type="button" class="knapp" id="opg-kopier">Kopier lenken</button></p>
+              <p class="jk-dempet">Lenken til denne siden lagrer også settet, så du kan bokmerke den og fortsette senere.</p>
+            </div></div>
+          </div>
+        </div>
+      </section>`;
+    const $ = (s) => app.querySelector(s);
+    const malBokser = [...app.querySelectorAll("[data-mal]")], temaBokser = [...app.querySelectorAll("[data-tema]")];
+    let sett = { tittel: "Oppgaver i Fysikk 1", losning: true, varianter: 1, oppg: [] };
+
+    function oppdaterTema() {
+      for (const tb of temaBokser) {
+        const b = malBokser.filter((m) => m.dataset.iTema === tb.dataset.tema), n = b.filter((m) => m.checked).length;
+        tb.checked = n === b.length; tb.indeterminate = n > 0 && n < b.length;
+      }
+    }
+    for (const tb of temaBokser) tb.onchange = () => { malBokser.filter((m) => m.dataset.iTema === tb.dataset.tema).forEach((m) => (m.checked = tb.checked)); oppdaterTema(); };
+    for (const mb of malBokser) mb.onchange = oppdaterTema;
+    // Klikk på avkrysningsboksen i <summary> skal ikke åpne og lukke listen
+    for (const l of app.querySelectorAll("summary label")) l.onclick = (e) => e.stopPropagation();
+
+    const nivaOk = (m) => { const n = $("#opg-nivaa").value; return !n || (n === "1" ? m.nivaa === 1 : n === "2" ? m.nivaa <= 2 : m.nivaa >= 2); };
+    const typeFor = () => { const f = $("#opg-form").value; return f === "blandet" ? (Math.random() < 0.5 ? "flervalg" : "regne") : f; };
+    function valgte() { return malBokser.filter((m) => m.checked).map((m) => O.hentMal(m.dataset.mal)).filter(nivaOk); }
+    function trekk(antall, unntatt = []) {
+      const maler = valgte();
+      if (!maler.length) return null;
+      const perTema = new Map();
+      for (const m of maler) { if (!perTema.has(m.tema)) perTema.set(m.tema, []); perTema.get(m.tema).push(m); }
+      const temaer = [...perTema.keys()], ut = [], brukt = new Set(unntatt);
+      for (const l of perTema.values()) l.sort(() => Math.random() - 0.5);
+      for (let i = 0; ut.length < antall && i < antall * 20; i++) {
+        const l = perTema.get(temaer[i % temaer.length]);
+        const m = l.find((x) => !brukt.has(x.id)) || l[Math.floor(Math.random() * l.length)];
+        brukt.add(m.id);
+        ut.push({ id: m.id, fro: O.nyttFro(), type: typeFor() });
+      }
+      return ut;
+    }
+
+    function tegnListe() {
+      const liste = $("#opg-liste");
+      liste.replaceChildren();
+      sett.oppg.forEach((x, i) => {
+        const o = O.lag(x.id, x.fro, x.type);
+        const li = document.createElement("li");
+        li.className = "opg-settpunkt";
+        li.innerHTML = `<div class="opg-forhand">
+            <p class="opg-hode"><span><strong>Oppgave ${i + 1}</strong> · ${esc(tema(o.mal.tema)?.navn || "")} · ${esc(o.mal.tittel)}</span><span class="opg-niva">Nivå ${o.mal.nivaa}</span></p>
+            <div class="opg-tekst">${o.figur ? `<figure class="opg-figur">${o.figur}</figure>` : ""}<p>${o.tekst}</p></div>
+            <ol class="opg-deler">${o.deler.map((d) => `<li><p class="opg-sp">${d.bokstav ? `<strong>${d.bokstav})</strong> ` : ""}${d.sp}</p>${d.alternativer ? `<p class="opg-altliste">${d.alternativer.map((a, j) => `<span>${BOKSTAV[j]}: ${a.tekst}</span>`).join("")}</p>` : ""}<p class="opg-fasit">${kortFasit(d)}</p></li>`).join("")}</ol>
+          </div>
+          <p class="opg-handlinger">
+            <button type="button" class="knapp lys liten" data-g="tall">Nye tall</button>
+            <button type="button" class="knapp lys liten" data-g="bytt">Bytt oppgave</button>
+            <button type="button" class="knapp lys liten" data-g="form">${x.type === "flervalg" ? "Gjør til regneoppgave" : "Gjør til flervalg"}</button>
+            <button type="button" class="knapp lys liten" data-g="opp" ${i === 0 ? "disabled" : ""} aria-label="Flytt opp">↑</button>
+            <button type="button" class="knapp lys liten" data-g="ned" ${i === sett.oppg.length - 1 ? "disabled" : ""} aria-label="Flytt ned">↓</button>
+            <button type="button" class="knapp lys liten" data-g="fjern">Fjern</button>
+          </p>`;
+        for (const k of li.querySelectorAll("[data-g]")) k.onclick = () => {
+          const g = k.dataset.g;
+          if (g === "tall") x.fro = O.nyttFro();
+          if (g === "form") x.type = x.type === "flervalg" ? "regne" : "flervalg";
+          if (g === "fjern") sett.oppg.splice(i, 1);
+          if (g === "opp") [sett.oppg[i - 1], sett.oppg[i]] = [sett.oppg[i], sett.oppg[i - 1]];
+          if (g === "ned") [sett.oppg[i + 1], sett.oppg[i]] = [sett.oppg[i], sett.oppg[i + 1]];
+          if (g === "bytt") {
+            const andre = malerI(o.mal.tema).filter((m) => m.id !== x.id && !sett.oppg.some((y) => y.id === m.id));
+            const kand = andre.length ? andre : malerI(o.mal.tema).filter((m) => m.id !== x.id);
+            if (kand.length) { x.id = kand[Math.floor(Math.random() * kand.length)].id; x.fro = O.nyttFro(); }
+            else x.fro = O.nyttFro();
+          }
+          oppdater();
+        };
+        liste.append(li);
+      });
+    }
+    function kortFasit(d) {
+      if (d.alternativer) { const i = d.alternativer.findIndex((a) => a.riktig); return `Fasit: ${BOKSTAV[i]}${d.valg ? ` (${d.alternativer[i].tekst})` : ""}`; }
+      return `Fasit: ${O.fasitTekst(d)} <span class="jk-dempet">(${d.sif} gjeldende siffer)</span>`;
+    }
+    async function oppdater() {
+      sett.tittel = $("#opg-tittel").value.trim();
+      sett.varianter = Math.max(1, Math.min(40, Number($("#opg-varianter").value) || 1));
+      sett.losning = $("#opg-losning").checked;
+      const har = sett.oppg.length > 0;
+      $("#opg-s2").hidden = $("#opg-s3").hidden = !har;
+      tegnListe();
+      const vt = sett.varianter === 1 ? "Alle får de samme tallene." : sett.varianter === 2 ? "Utskriften får variant A og B med ulike tall. Når du deler lenken, får hver elev A eller B." : `Utskriften får ${sett.varianter} varianter med ulike tall, og løsningsforslaget en svaroversikt. Når du deler lenken, får hver elev en tilfeldig variant, eller velger den selv (for eksempel nummeret sitt på klasselista).`;
+      $("#opg-variant-tekst").textContent = vt;
+      const u = new URL(location.href);
+      u.search = har ? "?k=" + kod(sett) : "";
+      history.replaceState(null, "", u);
+      if (!har) return;
+      const lenke = settLenke(kod(sett), "sett.html");
+      const a = $("#opg-lenke");
+      const lokal = location.protocol === "file:" || /^(localhost|127\.)/.test(location.hostname);
+      a.href = lokal ? "sett.html?k=" + kod(sett) : lenke;
+      a.textContent = lenke.replace(/^https?:\/\//, "");
+      try {
+        await FL_VERKTOY.lastQR();
+        $("#opg-qr").innerHTML = FL_VERKTOY.qrSvg(lenke);
+      } catch (e) { $("#opg-qr").textContent = ""; }
+    }
+    $("#opg-lag").onclick = () => {
+      const n = Math.max(1, Math.min(30, Number($("#opg-antall").value) || 6));
+      const ut = trekk(n);
+      const m = $("#opg-lag-melding");
+      if (!ut) { m.textContent = "Velg minst én oppgavetype (med nivået du har valgt)."; m.className = "opg-melding feil"; return; }
+      m.textContent = ""; m.className = "opg-melding";
+      sett.oppg = ut;
+      oppdater();
+      $("#opg-s2").scrollIntoView({ behavior: "smooth", block: "start" });
+    };
+    $("#opg-en-til").onclick = () => {
+      const ut = trekk(1, sett.oppg.map((x) => x.id));
+      if (!ut) { $("#opg-s1").scrollIntoView({ behavior: "smooth" }); return; }
+      sett.oppg.push(...ut); oppdater();
+    };
+    for (const s of ["#opg-tittel", "#opg-varianter", "#opg-losning"]) $(s).addEventListener("change", oppdater);
+    $("#opg-tittel").addEventListener("input", () => { clearTimeout($("#opg-tittel")._t); $("#opg-tittel")._t = setTimeout(oppdater, 400); });
+    $("#opg-skriv-oppg").onclick = () => skriv(oppgaveark(sett));
+    $("#opg-skriv-los").onclick = () => skriv(losningsark(sett));
+    $("#opg-kopier").onclick = async () => {
+      const k = $("#opg-kopier");
+      try { await navigator.clipboard.writeText(settLenke(kod(sett), "sett.html")); k.textContent = "Kopiert!"; }
+      catch (e) { k.textContent = "Marker lenken og kopier den"; }
+      setTimeout(() => (k.textContent = "Kopier lenken"), 2000);
+    };
+
+    // Start: fra et lagret sett, et tema i adressen, eller ingenting valgt
+    if (fra && fra.oppg.length) {
+      sett = fra;
+      $("#opg-tittel").value = fra.tittel; $("#opg-varianter").value = fra.varianter; $("#opg-losning").checked = fra.losning;
+      const brukt = new Set(fra.oppg.map((x) => x.id));
+      malBokser.forEach((m) => (m.checked = brukt.has(m.dataset.mal)));
+      oppdaterTema();
+      oppdater();
+    } else if (tema(startTema)) {
+      malBokser.forEach((m) => (m.checked = m.dataset.iTema === startTema));
+      oppdaterTema();
+      const d = app.querySelector(`[data-tema="${startTema}"]`).closest("details");
+      d.open = true;
+      $("#opg-tittel").value = "Oppgaver: " + tema(startTema).navn.toLowerCase();
+    }
+  }
+
+  // ---------- Elevsiden for et delt sett ----------
+  function settSide() {
+    const k = new URLSearchParams(location.search).get("k");
+    const sett = k && dekod(k);
+    if (!sett || !sett.oppg.length) {
+      app.innerHTML = `<p class="jk-melding feil">Fant ikke oppgavesettet. Sjekk at du har fått med hele lenken fra læreren.</p><p><a href="./">Se alle oppgavene</a></p>`;
+      return;
+    }
+    if (sett.tittel) { document.getElementById("opg-sett-tittel").textContent = sett.tittel; document.title = sett.tittel + " – fysikklab.no"; }
+    const nokkel = "fl-oppg-" + k.slice(0, 120);
+    const lagret = hent(nokkel) || {};
+    let v = Number(lagret.variant) || 0;
+    if (!(v >= 1 && v <= sett.varianter)) v = 1 + Math.floor(Math.random() * sett.varianter);
+    function tegn() {
+      const tilstand = (hent(nokkel) || {})["v" + v] || {};
+      lagre(nokkel, { ...(hent(nokkel) || {}), variant: v });
+      const liste = lagVariant(sett, v);
+      const antallDeler = liste.reduce((s, o) => s + o.deler.length, 0);
+      app.innerHTML = `<div class="opg-sett-topp">
+          <p class="jk-dempet">${liste.length} ${liste.length === 1 ? "oppgave" : "oppgaver"}. ${konstanter}</p>
+          ${sett.varianter > 1 ? `<label class="opg-variant">Variant <select id="opg-variant">${Array.from({ length: sett.varianter }, (_, i) => `<option value="${i + 1}"${i + 1 === v ? " selected" : ""}>${variantNavn(i + 1, sett.varianter)}</option>`).join("")}</select></label>` : ""}
+          <p class="opg-fremdrift" aria-live="polite"><span class="opg-fremdrift-tekst"></span><span class="opg-fremdrift-linje"><span></span></span></p>
+        </div>
+        <div class="opg-sett"></div>`;
+      const her = app.querySelector(".opg-sett");
+      const fremdrift = () => {
+        const t = (hent(nokkel) || {})["v" + v] || {};
+        const n = Object.values(t).filter((x) => x.status === "riktig").length;
+        app.querySelector(".opg-fremdrift-tekst").textContent = `${n} av ${antallDeler} deloppgaver riktig`;
+        app.querySelector(".opg-fremdrift-linje span").style.width = (100 * n) / antallDeler + "%";
+      };
+      liste.forEach((o, i) => {
+        const egen = {};
+        o.deler.forEach((_, j) => { if (tilstand[i + "-" + j]) egen[j] = tilstand[i + "-" + j]; });
+        her.append(visOppgave(o, {
+          nr: i + 1, losning: sett.losning, lagret: egen,
+          endret(j, t) {
+            const alt = hent(nokkel) || {}, vv = alt["v" + v] || {};
+            vv[i + "-" + j] = t; alt["v" + v] = vv; lagre(nokkel, alt); fremdrift();
+          },
+        }));
+      });
+      fremdrift();
+      const vs = app.querySelector("#opg-variant");
+      if (vs) vs.onchange = () => { v = Number(vs.value); tegn(); };
+    }
+    tegn();
+  }
+
+  if (app.dataset.modus === "ov") ov();
+  else if (app.dataset.modus === "laerer") laerer();
+  else if (app.dataset.modus === "sett") settSide();
+})();

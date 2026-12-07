@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="nb">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lag oppgavesett – fysikklab.no</title>
+  <meta name="description" content="Lærerside: lag oppgavesett i Fysikk 1 med tilfeldige tall. Velg tema og oppgavetype, skriv ut oppgaver og løsningsforslag med flere varianter, eller del en lenke der elevene svarer og får tilbakemelding.">
+  <script src="../js/tema.js"></script>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="icon" href="../favicon.ico" sizes="32x32">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png">
+</head>
+<body>
+  <a class="hopp" href="#innhold">Hopp til innholdet</a>
+  <header class="topp">
+    <div class="ramme">
+      <a class="logo" href="../">fysikklab<span>.no</span></a>
+      <nav aria-label="Hovedmeny"><ul class="meny">
+        <li><a href="../simuleringer">Simuleringer</a></li>
+        <li><a href="../undervisningsopplegg">Undervisningsopplegg</a></li>
+        <li><a href="../programmering">Programmering</a></li>
+        <li><a href="../laerer/">Til læreren</a></li>
+      </ul></nav>
+      <button id="tema-knapp" class="tema-knapp" type="button" aria-label="Bytt mellom lys og mørk modus">
+        <svg class="ikon-sol" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9L7 7M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg>
+        <svg class="ikon-mane" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg>
+      </button>
+    </div>
+  </header>
+  <main id="innhold">
+    <section class="side sim-side">
+      <div class="ramme">
+        <p class="brodsmuler"><a href="../oppgaver/">Oppgaver</a> / Lag oppgavesett</p>
+        <h1>Lag oppgavesett</h1>
+        <p class="ingress">Velg temaer og oppgavetyper, og lag et sett med tilfeldige tall. Skriv ut oppgaveark og løsningsforslag, gjerne i flere varianter med ulike tall, eller del en lenke der elevene svarer på nettet og får tilbakemelding med en gang.</p>
+
+        <div id="opg-app" class="opg-app" data-modus="laerer">
+          <noscript><p class="jk-merknad">Generatoren trenger JavaScript.</p></noscript>
+        </div>
+
+        <div class="tekst opplegg opg-under">
+          <h2>Slik virker det</h2>
+          <ul>
+            <li><strong>Tilfeldige tall med fasit.</strong> Hver oppgave lages fra en mal og et tilfeldig tall. Samme sett gir alltid de samme oppgavene, så fasiten passer til det elevene får.</li>
+            <li><strong>Varianter.</strong> Med flere varianter får hver variant sine egne tall i de samme oppgavene. To varianter gir A og B til en prøve. Når du deler settet, får hver elev en tilfeldig variant (eleven kan også velge, for eksempel nummeret sitt på klasselista). Løsningsforslaget har en svaroversikt for alle variantene.</li>
+            <li><strong>Gjeldende siffer.</strong> Dataene i hver oppgave har et bestemt antall gjeldende siffer. På nettet godtas svaret når det stemmer med fasiten avrundet til dette antallet. Flere siffer gir en merknad, færre siffer godtas ikke.</li>
+            <li><strong>Enhet.</strong> Elevene velger enheten selv i en meny, og kan bruke prefiks (for eksempel kJ). Svaret regnes om, så 0,25 kJ og 250 J er like riktige.</li>
+            <li><strong>Kjente feil.</strong> Mange oppgaver kjenner igjen vanlige feil, for eksempel sin i stedet for cos, kalkulatoren i radianer eller grader celsius i stedet for kelvin. Eleven får da en egen tilbakemelding. I flervalg blir disse feilene svaralternativene.</li>
+            <li><strong>Løsningsforslag i lenken.</strong> Du velger om elevene skal kunne se løsningsforslaget. Hintene vises uansett. Lenken er ikke låst, så en elev som kan litt om nettadresser, kan finne fasiten. Bruk derfor utskrift til prøver.</li>
+            <li><strong>Ingen lagring.</strong> Svarene til elevene lagres bare i nettleseren deres, ikke hos fysikklab.no. Du ser ikke hvordan elevene svarte.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="bunn">
+    <div class="ramme">
+      <span>© 2026 fysikklab.no · <a href="../om-meg">Om fysikklab.no</a></span>
+      <span>Ingen innlogging, informasjonskapsler eller sporing.</span>
+    </div>
+  </footer>
+  <script src="../js/felles.js"></script>
+  <script src="../js/oppgaver/motor.js"></script>
+  <script src="../js/oppgaver/figurer.js"></script>
+  <script src="../js/oppgaver/temaer.js"></script>
+  <script src="../js/oppgaver/f1-bevegelse.js"></script>
+  <script src="../js/oppgaver/f1-krefter.js"></script>
+  <script src="../js/oppgaver/f1-energi.js"></script>
+  <script src="../js/oppgaver/f1-termofysikk.js"></script>
+  <script src="../js/oppgaver/side.js"></script>
+</body>
+</html>
