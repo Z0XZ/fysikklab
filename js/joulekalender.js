@@ -207,7 +207,7 @@
   function svarTekst(o, s) {
     if (!s) return "<em>ikke levert</em>";
     if (o.type === "tall") return (s.tekst ? esc(s.tekst) : tall(s.verdi)) + (o.enhet ? " " + esc(o.enhet) : "");
-    if (o.type === "flervalg") return s.valgt.length ? s.valgt.slice().sort().join(", ") : "ingen valgt";
+    if (o.type === "flervalg" || o.type === "enkeltvalg") return s.valgt.length ? s.valgt.slice().sort().join(", ") : "ingen valgt";
     return s.rekkefolge.join(" → ");
   }
   // Forklarer trekket når svaret har feil antall gjeldende siffer (samme regel som jk_poeng)
@@ -253,8 +253,12 @@
     }
     if (o.type === "tall") return tall(o.fasit.verdi) + (o.enhet ? " " + esc(o.enhet) : "");
     if (o.type === "flervalg") return o.fasit.riktige.join(", ");
+    if (o.type === "enkeltvalg") return `${o.fasit.riktige[0]} <span class="jk-dempet">(${esc(o.alternativer[BOKST.indexOf(o.fasit.riktige[0])] || "")})</span>`;
     return o.fasit.rekkefolge.join(" → ");
   }
+
+  // Quizspørsmål (enkeltvalg) heter «Spørsmål n», andre deler «Del n»
+  const delNavn = (o) => `${o.type === "enkeltvalg" ? "Spørsmål" : "Del"} ${o.del}${o.tekst ? ": " + esc(o.tekst) : ""}`;
 
   function delSkjema(o, kanSvare) {
     const dis = kanSvare ? "" : "disabled";
@@ -265,6 +269,10 @@
         aria-label="Svar på del ${o.del}${o.enhet ? " i " + esc(o.enhet) : ""}"> <span>${esc(o.enhet)}</span></div>
         <p class="jk-tolkning" data-for="${o.id}" aria-live="polite"></p>
         ${kanSvare ? `<p class="jk-dempet jk-hint">Svar med riktig antall gjeldende siffer. Du kan bruke tierpotenser, for eksempel 2,4·10^5.</p>` : ""}`;
+    }
+    if (o.type === "enkeltvalg") {
+      return `<ul class="jk-valg">${o.alternativer.map((a, i) => `<li><label><input type="radio" name="jk-ev-${o.id}" data-id="${o.id}" value="${BOKST[i]}"
+        ${s && s.valgt.includes(BOKST[i]) ? "checked" : ""} ${dis}> <b>${BOKST[i]}</b> ${esc(a)}</label></li>`).join("")}</ul>`;
     }
     if (o.type === "flervalg") {
       return `<ul class="jk-valg">${o.alternativer.map((a, i) => `<li><label><input type="checkbox" data-id="${o.id}" value="${BOKST[i]}"
@@ -285,14 +293,14 @@
     let html = `<h2>Luke ${l.nr}${l.tittel ? ": " + esc(l.tittel) : ""}</h2>
       <p class="jk-dempet">${l.status === "aapen" ? "Frist " + datoKl(l.frist) + ". Svaret kan endres fram til fristen." : "Fristen var " + datoKl(l.frist) + "."}</p>
       ${(l.innhold || l.bilder.length) && window.JK_UTSKRIFT ? `<p class="jk-utskrift"><button type="button" class="knapp lys liten" id="jk-pdf">Skriv ut / lagre som PDF</button>
-        <span class="jk-dempet">Ett A4-ark med oppgaven og en svarlinje, til å dele ut i timen.</span></p>` : ""}
+        <span class="jk-dempet">${l.oppgaver.some((o) => o.type === "enkeltvalg") ? "Spørsmålene med avkrysningsbokser, til å dele ut i timen." : "Ett A4-ark med oppgaven og en svarlinje, til å dele ut i timen."}</span></p>` : ""}
       ${l.innhold ? (l.status === "ferdig" ? `<details class="jk-oppgavetekst"><summary>Vis oppgaveteksten</summary><div class="jk-innhold">${l.innhold}</div></details>` : `<div class="jk-innhold">${l.innhold}</div>`) : ""}
       ${bilder ? `<div class="jk-bilder">${bilder}</div>` : ""}`;
     // innhold er HTML som bare kan skrives i databasen av deg (via Supabase-dashbordet), så den settes inn som den er
 
     if (l.status === "ferdig") {
       html += `<div class="jk-fasit">${l.oppgaver.map((o) => `<div class="jk-del">
-        <h3>Del ${o.del}${o.tekst ? ": " + esc(o.tekst) : ""}</h3>
+        <h3>${delNavn(o)}</h3>
         <dl><dt>Fasit</dt><dd>${fasitTekst(o)}</dd>
         ${egen ? `<dt>Svaret deres</dt><dd>${svarTekst(o, o.svar)}</dd><dt>Poeng</dt><dd>${poengT(o.poeng || 0)} av ${poengT(o.maks)}${sifferMerknad(o)}</dd>` : ""}</dl>
         ${o.type !== "tall" ? `<ul class="jk-alt">${o.alternativer.map((a, i) => `<li><b>${BOKST[i]}</b> ${esc(a)}</li>`).join("")}</ul>` : ""}
@@ -316,8 +324,9 @@
       : `Ingen av klassene dine er påmeldt i ${FAGNAVN[fag]}. Meld på en klasse eller logg inn med koden øverst på siden.`;
     html += `<form id="jk-svarskjema" class="jk-svar" novalidate>
       ${merk ? `<p class="jk-merknad">${merk}</p>` : ""}
-      ${l.oppgaver.map((o) => `<fieldset class="jk-del"><legend>Del ${o.del}${o.tekst ? ": " + esc(o.tekst) : ""}</legend>
+      ${l.oppgaver.map((o) => `<fieldset class="jk-del"><legend>${delNavn(o)}</legend>
         ${o.type === "flervalg" ? '<p class="jk-dempet">Velg alle som er riktige. Hvert galt valg trekker poeng.</p>' : ""}
+        ${o.type === "enkeltvalg" ? '<p class="jk-dempet">Velg ett alternativ.</p>' : ""}
         ${o.type === "rangering" ? '<p class="jk-dempet">Flytt alternativene i riktig rekkefølge.</p>' : ""}
         ${delSkjema(o, kanSvare)}
         ${o.levert ? `<p class="jk-levert">Levert ${datoKl(o.levert)}</p>` : ""}</fieldset>`).join("")}
@@ -364,6 +373,9 @@
       } else if (o.type === "flervalg") {
         const valgt = [...skjema.querySelectorAll(`input[type=checkbox][data-id="${o.id}"]:checked`)].map((c) => c.value);
         if (valgt.length || o.svar) svar.push({ oppgave: o.id, svar: { valgt } });
+      } else if (o.type === "enkeltvalg") {
+        const valgt = [...skjema.querySelectorAll(`input[type=radio][data-id="${o.id}"]:checked`)].map((c) => c.value);
+        if (valgt.length) svar.push({ oppgave: o.id, svar: { valgt } });
       } else {
         svar.push({ oppgave: o.id, svar: { rekkefolge: [...skjema.querySelectorAll(`.jk-rangering[data-id="${o.id}"] li`)].map((li) => li.dataset.b) } });
       }

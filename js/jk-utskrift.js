@@ -71,13 +71,17 @@
     .jk-visste::before { content: ""; position: absolute; left: 3.5mm; top: 3mm; width: 5mm; height: 5mm;
       background: var(--gull); clip-path: polygon(50% 0, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%); }
     .ju-svar { margin-top: 3mm; padding-top: 1mm; break-inside: avoid; }
+    .ju-svar.ju-quiz { break-inside: auto; }
     .ju-linje { display: flex; align-items: flex-end; gap: 2mm; margin: 3mm 0 0; font-weight: 600; }
     .ju-linje .ju-felt { flex: 1; border-bottom: .8pt solid var(--blekk); height: 6mm; }
     .ju-linje .ju-kort { flex: 0 0 55mm; }
-    .ju-del { margin-top: 2mm; }
+    .ju-del { margin-top: 2mm; break-inside: avoid; }
+    pre.kode { margin: 2mm 0; padding: 2mm 3mm; background: #f5f5f5; border-radius: 1.5mm; font-size: 9pt; line-height: 1.35; break-inside: avoid; }
     .ju-del-tittel { font-weight: 600; }
     .ju-valg { list-style: none; padding: 0; margin: 1.5mm 0 0; }
     .ju-valg li { display: flex; gap: 2.5mm; margin: 1.2mm 0; }
+    .ju-valg.ju-to { display: grid; grid-template-columns: 1fr 1fr; column-gap: 5mm; }
+    .ju-valg.ju-to li { margin: .6mm 0; }
     .ju-boks { flex: none; width: 3.8mm; height: 3.8mm; border: .8pt solid var(--blekk); border-radius: .6mm; margin-top: .6mm; }
     .ju-merknad { font-size: 8.5pt; color: var(--dempet); margin: 1mm 0 0; }
     .ju-bunn { display: flex; justify-content: center; align-items: center; gap: 2mm; margin-top: 4mm; font-size: 8pt; color: var(--dempet); break-inside: avoid; }
@@ -95,11 +99,12 @@
   `;
 
   function svarDel(o, i, alle) {
-    const tittel = alle.length > 1 ? `<div class="ju-del-tittel">Del ${o.del}${o.tekst ? ": " + esc(o.tekst) : ""}</div>` : "";
+    const tittel = alle.length > 1 ? `<div class="ju-del-tittel">${o.type === "enkeltvalg" ? "Spørsmål" : "Del"} ${o.del}${o.tekst ? ": " + esc(o.tekst) : ""}</div>` : "";
     if (o.type === "tall") {
       return `<div class="ju-del">${tittel}<div class="ju-linje"><span>Svar:</span><span class="ju-felt ju-kort"></span><span>${esc(o.enhet)}</span></div></div>`;
     }
     const alt = o.alternativer.map((a, i) => `<li><span class="ju-boks"></span><span><b>${BOKST[i]}</b> ${esc(a)}</span></li>`).join("");
+    if (o.type === "enkeltvalg") return `<div class="ju-del">${tittel}<ul class="ju-valg ju-to">${alt}</ul></div>`;
     if (o.type === "flervalg") {
       return `<div class="ju-del">${tittel}<p class="ju-merknad">Kryss av for alle som er riktige. Hvert galt valg trekker poeng.</p><ul class="ju-valg">${alt}</ul></div>`;
     }
@@ -112,7 +117,9 @@
     const bilder = (l.bilder || []).map((b) => `<figure><img src="${esc(b)}" alt=""></figure>`).join("");
     // «Visste du at …» flyttes under svarfeltet, så oppgaven og svarfeltet kommer først på arket
     const visste = [];
-    const innhold = (l.innhold || "").replace(/<aside class="jk-visste">[\s\S]*?<\/aside>/g, (m) => { visste.push(m); return ""; });
+    // (i quizen blir den stående i teksten, så den ikke havner alene på en egen side)
+    const quiz = (l.oppgaver || []).some((o) => o.type === "enkeltvalg");
+    const innhold = quiz ? l.innhold || "" : (l.innhold || "").replace(/<aside class="jk-visste">[\s\S]*?<\/aside>/g, (m) => { visste.push(m); return ""; });
     const snø = [[3, 1, 6], [11, 11, 4.5], [0, 13, 3.5], [16, 2, 3.5]]
       .map(([x, y, s]) => `<svg class="ju-sno" style="left:${x}mm;top:${y}mm;width:${s}mm;height:${s}mm" aria-hidden="true"><use href="#sno"/></svg>`).join("");
     return `<!doctype html><html lang="nb"><head><meta charset="utf-8">
@@ -126,9 +133,10 @@
       </header>
       <div class="ju-frist"><span>Frist: <b>${esc(frist)}</b></span><span>Læreren leverer klassens svar på <b>fysikklab.no/joulekalender</b></span></div>
       <main class="ju-innhold">${innhold}${bilder}</main>
-      ${l.oppgaver && l.oppgaver.length ? `<section class="ju-svar">
+      ${l.oppgaver && l.oppgaver.length ? `<section class="ju-svar${l.oppgaver.length > 3 ? " ju-quiz" : ""}">
         ${l.oppgaver.map(svarDel).join("")}
-        <p class="ju-merknad">Husk riktig antall gjeldende siffer.</p>
+        ${l.oppgaver.some((o) => o.type === "tall") ? '<p class="ju-merknad">Husk riktig antall gjeldende siffer.</p>' : ""}
+        ${l.oppgaver.some((o) => o.type === "enkeltvalg") ? '<p class="ju-merknad">Kryss av for ett alternativ på hvert spørsmål.</p>' : ""}
       </section>` : ""}
       ${visste.join("")}
       ${l.losning ? `<section class="ju-losning"><h2>Løsningsforslag</h2><div class="ju-merke" style="margin-bottom:2mm">${esc(l.tittel || "Luke " + l.nr)}</div>${l.losning}</section>` : ""}
