@@ -12,6 +12,7 @@
   const O = OPPG;
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
   const tema = (id) => O.temaer.find((t) => t.id === id);
+  const FAGNAVN = { f1: "Fysikk 1", f2: "Fysikk 2" };
   const malerI = (tid) => O.maler().filter((m) => m.tema === tid);
   const BOKSTAV = "ABCDEFGH";
   const lagre = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* bare denne økta */ } };
@@ -257,11 +258,14 @@
     const p = new URLSearchParams(location.search);
     const fra = p.get("k") ? dekod(p.get("k")) : null;
     const startTema = p.get("tema");
-    const kapitler = [...new Set(O.temaer.map((t) => t.kapittel))];
+    // Ett fag vises om gangen. Valgte oppgaver i det andre faget blir med i settet.
+    const fagListe = [...new Set(O.temaer.map((t) => t.fag))];
+    const kapitler = (f) => [...new Set(O.temaer.filter((t) => t.fag === f).map((t) => t.kapittel))];
     app.innerHTML = `<section class="opg-steg" aria-labelledby="opg-s1"><h2 id="opg-s1"><span class="opg-stegnr">1</span> Velg oppgaver</h2>
-        <div class="opg-velg">${kapitler.map((k) => `<fieldset><legend>${esc(k)}</legend>${O.temaer.filter((t) => t.kapittel === k).map((t) => `
+        <p class="opg-fagvalg" role="group" aria-label="Fag">${fagListe.map((f) => `<button type="button" class="filter-knapp ${f}" data-fagvalg="${f}">${FAGNAVN[f]}</button>`).join("")}</p>
+        ${fagListe.map((f) => `<div class="opg-velg" data-velgfag="${f}">${kapitler(f).map((k) => `<fieldset><legend>${esc(k)}</legend>${O.temaer.filter((t) => t.fag === f && t.kapittel === k).map((t) => `
           <details class="opg-temavalg"><summary><label><input type="checkbox" data-tema="${t.id}"> ${esc(t.navn)}</label> <span class="jk-dempet">${malerI(t.id).length} typer</span></summary>
-            <ul>${malerI(t.id).map((m) => `<li><label><input type="checkbox" data-mal="${m.id}" data-i-tema="${t.id}"> ${esc(m.tittel)} <span class="opg-niva">Nivå ${m.nivaa}</span></label></li>`).join("")}</ul></details>`).join("")}</fieldset>`).join("")}</div>
+            <ul>${malerI(t.id).map((m) => `<li><label><input type="checkbox" data-mal="${m.id}" data-i-tema="${t.id}"> ${esc(m.tittel)} <span class="opg-niva">Nivå ${m.nivaa}</span></label></li>`).join("")}</ul></details>`).join("")}</fieldset>`).join("")}</div>`).join("")}
         <div class="opg-innst">
           <label>Antall oppgaver <input type="number" id="opg-antall" min="1" max="30" value="6"></label>
           <label>Nivå <select id="opg-nivaa"><option value="">Alle</option><option value="1">Bare nivå 1</option><option value="2">Nivå 1 og 2</option><option value="3">Nivå 2 og 3</option></select></label>
@@ -296,6 +300,18 @@
     const $ = (s) => app.querySelector(s);
     const malBokser = [...app.querySelectorAll("[data-mal]")], temaBokser = [...app.querySelectorAll("[data-tema]")];
     let sett = { tittel: "Oppgaver i Fysikk 1", losning: true, varianter: 1, oppg: [] };
+
+    let fag = null;
+    function visFag(f) {
+      const forrige = fag;
+      fag = fagListe.includes(f) ? f : fagListe[0];
+      for (const k of app.querySelectorAll("[data-fagvalg]")) k.setAttribute("aria-pressed", String(k.dataset.fagvalg === fag));
+      for (const d of app.querySelectorAll("[data-velgfag]")) d.hidden = d.dataset.velgfag !== fag;
+      // Standardtittelen følger faget så lenge læreren ikke har skrevet sin egen
+      const t = $("#opg-tittel");
+      if (forrige && t.value === `Oppgaver i ${FAGNAVN[forrige]}`) t.value = `Oppgaver i ${FAGNAVN[fag]}`;
+    }
+    for (const k of app.querySelectorAll("[data-fagvalg]")) k.onclick = () => visFag(k.dataset.fagvalg);
 
     function oppdaterTema() {
       for (const tb of temaBokser) {
@@ -419,6 +435,10 @@
     };
 
     // Start: fra et lagret sett, et tema i adressen, eller ingenting valgt
+    const globalt = window.Fag && window.Fag.hent();
+    visFag(fra && fra.oppg.length ? tema(O.hentMal(fra.oppg[0].id)?.tema)?.fag : tema(startTema) ? tema(startTema).fag : globalt);
+    $("#opg-tittel").value = `Oppgaver i ${FAGNAVN[fag]}`;
+    sett.tittel = $("#opg-tittel").value;
     if (fra && fra.oppg.length) {
       sett = fra;
       $("#opg-tittel").value = fra.tittel; $("#opg-varianter").value = fra.varianter; $("#opg-losning").checked = fra.losning;

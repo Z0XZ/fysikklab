@@ -5,7 +5,7 @@
 // den samme teksten og den samme fasiten. Derfor kan et oppgavesett lagres i en lenke, og læreren kan skrive
 // ut fasit til nøyaktig de oppgavene elevene får.
 //
-// Malene ligger i js/oppgaver/f1-*.js og registreres med OPPG.mal({ id, tema, tittel, nivaa, lag }).
+// Malene ligger i js/oppgaver/f1-*.js (Fysikk 1) og f2-*.js (Fysikk 2) og registreres med OPPG.mal({ id, tema, tittel, nivaa, lag }).
 // lag(r, K) får en trekker r (se lagTrekker) og konstantene K, og gir { tekst, figur, deler }.
 // Hver del er enten en regneoppgave:
 //   { sp, symbol, svar, enhet, sif, losning: [...], hint, feil: [[verdi, melding], ...], godta: [...], temp }
@@ -103,7 +103,7 @@
     ["Ω m", "resistivitet", 1], ["eV", "energi", 1.60e-19, true], ["kr", "pris", 1],
     ["Hz", "frekvens", 1, true], ["W/m²", "strålingstetthet", 1, true],
     ["u", "masse", 1.66e-27], ["døgn", "tid", 86400], ["år", "tid", 365.25 * 86400], ["Bq", "aktivitet", 1, true],
-    ["%", "tall", 0.01], ["ingen enhet", "tall", 1],
+    ["rad/s", "vinkelfart", 1], ["%", "tall", 0.01], ["ingen enhet", "tall", 1],
   ];
   const ENHET = Object.fromEntries(ENHETER.map(([navn, dim, f, p]) => [navn, { navn, dim, f, p: !!p }]));
   const PREFIKSER = [["", 1], ["G", 1e9], ["M", 1e6], ["k", 1e3], ["d", 1e-1], ["c", 1e-2], ["m", 1e-3], ["μ", 1e-6], ["n", 1e-9]];

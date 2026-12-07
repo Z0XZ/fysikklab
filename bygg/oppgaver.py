@@ -1,6 +1,6 @@
 # Oppgavegeneratoren på fysikklab.no/oppgaver: temaene og sidene. Brukes av bygg.py.
 #
-# Oppgavene selv (malene) ligger i js/oppgaver/f1-*.js, og motoren i js/oppgaver/motor.js.
+# Oppgavene selv (malene) ligger i js/oppgaver/f1-*.js og f2-*.js, og motoren i js/oppgaver/motor.js.
 # Her står temaene: navn, kapittel og lenker til simuleringer og opplegg. Fra dette lages
 #   oppgaver/index.html          oversikten over temaene
 #   oppgaver/<tema>.html         én øvingsside per tema (elevene øver med nye tall hver gang)
@@ -10,7 +10,8 @@
 # IKKE endre id-en til et tema som er i bruk. Den står i adressen til temasiden.
 import html, json, os, re
 
-KAPITLER = [
+# Fysikk 1: (kapittel, [(tema-id, navn, beskrivelse, [lenker])])
+KAPITLER_F1 = [
  ("Rettlinjet bevegelse", [
    ("fart", "Fart og gjennomsnittsfart", "Gjennomsnittsfart med pause og fram og tilbake, timer og minutter, og to biler som møtes.",
     ["sim/bevegelsesgrafer", "opplegg/repetisjon-bevegelse"]),
@@ -82,11 +83,35 @@ KAPITLER = [
     ["sim/radioaktivt-henfall"]),
  ]),
 ]
-TEMAER = [(kap, *t) for kap, ts in KAPITLER for t in ts]
+# Fysikk 2
+KAPITLER_F2 = [
+ ("Bevegelse i to dimensjoner", [
+   ("krefter-2d", "Krefter i to dimensjoner", "Kraftsum og akselerasjon i planet, lodd i to snorer, lampe på en vaier og kloss holdt av en vannrett kraft.",
+    ["sim/lodd-i-snorer", "sim/kuler-i-snorer", "opplegg/repetisjon-mekanikk-2"]),
+   ("kast", "Horisontalt og skrått kast", "Kast fra bord og klipper, skrått kast fra bakken og fra en høyde, posisjon og fart underveis, og å treffe et mål.",
+    ["sim/skratt-kast", "opplegg/video-skratt-kast", "opplegg/treff-koppen", "opplegg/repetisjon-mekanikk-2"]),
+   ("bevegelsesvektorer", "Fart og akselerasjon som vektorer", "Forflytning og gjennomsnittsfart, akselerasjon når farten skifter retning, båt over en elv og fart og akselerasjon fra posisjonsvektoren.",
+    ["opplegg/begrep-kast-sirkel", "opplegg/repetisjon-mekanikk-2"]),
+   ("variabel-kraft", "Arbeid fra en kraft som varierer", "Arbeid som arealet under en F,x-graf, arbeid mot en fjærkraft og integralet av en kraft som varierer.",
+    ["opplegg/repetisjon-mekanikk-2"]),
+ ]),
+ ("Sirkelbevegelse", [
+   ("sirkelbevegelse", "Jevn sirkelbevegelse", "Periode, fart og sentripetalakselerasjon, karusell, sentrifuge, jordrotasjonen og snorkraft på et vannrett bord.",
+    ["sim/sirkelbevegelse", "opplegg/sentripetalkraft-snor", "opplegg/sentripetal-mobil", "opplegg/repetisjon-mekanikk-2"]),
+   ("sving", "Svinger og kjeglependel", "Flat sving med friksjon, dosert sving, fly i sving og kjeglependel.",
+    ["sim/dosert-sving", "sim/sirkelbevegelse", "opplegg/repetisjon-mekanikk-2"]),
+   ("loddrett-sirkel", "Loddrett sirkelbevegelse", "Loop i berg-og-dal-bane, bil over en bakketopp, bøtte som svinges, pendel og snorkraft i bunnen og på toppen.",
+    ["sim/loddrett-sirkel", "sim/pendel-pinne", "opplegg/repetisjon-mekanikk-2"]),
+ ]),
+]
+FAG = [("f1", "Fysikk 1", KAPITLER_F1), ("f2", "Fysikk 2", KAPITLER_F2)]
+FAGNAVN = {f: n for f, n, _ in FAG}
+# (fag, kapittel, tema-id, navn, beskrivelse, lenker)
+TEMAER = [(f, kap, *t) for f, _, kapitler in FAG for kap, ts in kapitler for t in ts]
 
 HER = os.path.dirname(os.path.abspath(__file__))
 ROT = os.path.dirname(HER)
-SKRIPT = "oppgaver/motor.js,oppgaver/figurer.js,oppgaver/temaer.js,oppgaver/f1-bevegelse.js,oppgaver/f1-krefter.js,oppgaver/f1-energi.js,oppgaver/f1-bevegelsesmengde.js,oppgaver/f1-termofysikk.js,oppgaver/f1-elektrisitet.js,oppgaver/f1-straling.js,oppgaver/f1-atomfysikk.js,oppgaver/side.js"
+SKRIPT = "oppgaver/motor.js,oppgaver/figurer.js,oppgaver/temaer.js,oppgaver/f1-bevegelse.js,oppgaver/f1-krefter.js,oppgaver/f1-energi.js,oppgaver/f1-bevegelsesmengde.js,oppgaver/f1-termofysikk.js,oppgaver/f1-elektrisitet.js,oppgaver/f1-straling.js,oppgaver/f1-atomfysikk.js,oppgaver/f2-mekanikk.js,oppgaver/side.js"
 
 def tittel(sti):
     """Tittelen på en side på fysikklab.no, uten « – fysikklab.no»."""
@@ -94,7 +119,7 @@ def tittel(sti):
     return html.unescape(re.search(r"<title>(.*?)</title>", s).group(1)).replace(" – fysikklab.no", "")
 
 def js():
-    data = [{"id": i, "navn": n, "kapittel": k, "beskrivelse": b} for k, i, n, b, _ in TEMAER]
+    data = [{"id": i, "navn": n, "fag": f, "kapittel": k, "beskrivelse": b} for f, k, i, n, b, _ in TEMAER]
     return ("// Laget av bygg/oppgaver.py. Ikke rediger her, endre temaene i bygg/oppgaver.py og bygg på nytt.\n"
             "OPPG.temaer = " + json.dumps(data, ensure_ascii=False, indent=1) + ";\n")
 
@@ -108,20 +133,20 @@ def skriv_js(sjekk=False):
         else: open(sti, "w", encoding="utf-8").write(ny)
     return gammel != ny
 
-def hode(tittel_, beskr, tema, robots=""):
+def hode(tittel_, beskr, tema, robots="", ekstra_skript=""):
     return f"""tittel: {tittel_} – fysikklab.no
 beskrivelse: {beskr}
 fagside: oppgaver/index.html
 fag: Oppgaver
 tema: {tema}
-script: {SKRIPT}
+script: {ekstra_skript}{SKRIPT}
 meny: -
 {f"robots: {robots}" + chr(10) if robots else ""}---
 """
 
-def side_tema(kap, tid, navn, beskr, lenker):
+def side_tema(fag, kap, tid, navn, beskr, lenker):
     li = "\n".join(f'    <li><a href="../{l}.html">{html.escape(tittel(l))}</a></li>' for l in lenker)
-    return hode(f"Oppgaver: {navn}", f"Regneoppgaver i Fysikk 1 om {navn.lower()}: {beskr} Nye tall hver gang, sjekk av svaret og løsningsforslag.", navn) + f"""<h1>{navn}</h1>
+    return hode(f"Oppgaver: {navn}", f"Regneoppgaver i {FAGNAVN[fag]} om {navn.lower()}: {beskr} Nye tall hver gang, sjekk av svaret og løsningsforslag.", navn) + f"""<h1>{navn}</h1>
 <p class="ingress">{beskr} Du får nye tall hver gang. Skriv svaret med enhet, og sjekk det. Står du fast, kan du få et hint eller se løsningsforslaget.</p>
 
 <div id="opg-app" class="opg-app" data-modus="ov" data-tema="{tid}">
@@ -140,24 +165,26 @@ def side_tema(kap, tid, navn, beskr, lenker):
 """
 
 def side_oversikt():
+    # Blokkene følger formatet til js/filter.js («Fysikk 1 · Krefter»), så siden får fag- og temafilter
     deler = []
-    for kap, ts in KAPITLER:
-        kort = "\n".join(f'    <li><a href="{i}.html"><strong>{html.escape(n)}</strong><span>{html.escape(b)}</span></a></li>' for i, n, b, _ in ts)
-        deler.append(f'<h2>{kap}</h2>\n<ul class="opg-temaliste">\n{kort}\n</ul>')
-    return hode("Oppgaver i Fysikk 1", "Regneoppgaver i Fysikk 1 med nye tall hver gang: bevegelse, krefter, energi, bevegelsesmengde, termofysikk, elektrisitet, stråling og klima, atomfysikk og kjernefysikk. Sjekk svaret med enhet og gjeldende siffer, og se løsningsforslaget.", "Oppgaver i Fysikk 1") + f"""<h1>Oppgaver i Fysikk 1</h1>
-<p class="ingress">Regneoppgaver med nye tall hver gang. Skriv svaret med enhet, og få beskjed med en gang om det er riktig. Mange vanlige feil får en egen tilbakemelding, for eksempel hvis du har byttet om sin og cos eller glemt å regne om til kelvin.</p>
+    for f, fnavn, kapitler in FAG:
+        for kap, ts in kapitler:
+            kort = "\n".join(f'    <li><a class="{f}" href="{i}.html"><strong>{html.escape(n)}</strong><span>{html.escape(b)}</span></a></li>' for i, n, b, _ in ts)
+            deler.append(f'<div class="tema-blokk">\n<h2>{fnavn} · {kap}</h2>\n<ul class="opg-temaliste">\n{kort}\n</ul>\n</div>')
+    return hode("Oppgaver i fysikk", "Regneoppgaver i Fysikk 1 og Fysikk 2 med nye tall hver gang: bevegelse, krefter, energi, termofysikk, elektrisitet, stråling, atom- og kjernefysikk, kast og sirkelbevegelse. Sjekk svaret med enhet og gjeldende siffer, og se løsningsforslaget.", "Oppgaver i fysikk", ekstra_skript="filter.js,") + f"""<h1>Oppgaver i fysikk</h1>
+<p class="ingress" data-sokhint="For eksempel friksjon, kast eller halveringstid">Regneoppgaver med nye tall hver gang. Skriv svaret med enhet, og få beskjed med en gang om det er riktig. Mange vanlige feil får en egen tilbakemelding, for eksempel hvis du har byttet om sin og cos eller glemt å regne om til kelvin.</p>
 <p class="opg-laererlenke"><a class="knapp lys" href="laerer.html">For lærere: lag et oppgavesett</a></p>
 
 {chr(10).join(deler)}
 
 <div class="tekst opplegg opg-under">
   <h2>Om oppgavene</h2>
-  <p>Oppgavene er laget for fysikklab.no. Tallene trekkes tilfeldig innenfor fornuftige grenser, og dataene har et bestemt antall gjeldende siffer. Svaret skal oppgis med like mange gjeldende siffer. Konstantene og stoffdataene er de samme som i <a href="../opplegg/formelsamling.html">formelsamlingen</a>. Foreløpig finnes det oppgaver i Fysikk 1. Fysikk 2 kommer.</p>
+  <p>Oppgavene er laget for fysikklab.no. Tallene trekkes tilfeldig innenfor fornuftige grenser, og dataene har et bestemt antall gjeldende siffer. Svaret skal oppgis med like mange gjeldende siffer. Konstantene og stoffdataene er de samme som i <a href="../opplegg/formelsamling.html">formelsamlingen</a>. Fysikk 1 har oppgaver i hele faget. Fysikk 2 har foreløpig oppgaver i mekanikk, og flere temaer kommer.</p>
 </div>
 """
 
 def side_laerer():
-    return hode("Lag oppgavesett", "Lærerside: lag oppgavesett i Fysikk 1 med tilfeldige tall. Velg tema og oppgavetype, skriv ut oppgaver og løsningsforslag med flere varianter, eller del en lenke der elevene svarer og får tilbakemelding.", "Lag oppgavesett") + """<h1>Lag oppgavesett</h1>
+    return hode("Lag oppgavesett", "Lærerside: lag oppgavesett i Fysikk 1 og Fysikk 2 med tilfeldige tall. Velg tema og oppgavetype, skriv ut oppgaver og løsningsforslag med flere varianter, eller del en lenke der elevene svarer og får tilbakemelding.", "Lag oppgavesett") + """<h1>Lag oppgavesett</h1>
 <p class="ingress">Velg temaer og oppgavetyper, og lag et sett med tilfeldige tall. Skriv ut oppgaveark og løsningsforslag, gjerne i flere varianter med ulike tall, eller del en lenke der elevene svarer på nettet og får tilbakemelding med en gang.</p>
 
 <div id="opg-app" class="opg-app" data-modus="laerer">
@@ -189,7 +216,7 @@ def side_sett():
 def bygg(UT):
     """Skriver kildefilene til sidene i oppgaver/ i mappa UT."""
     sider = {"index": side_oversikt(), "laerer": side_laerer(), "sett": side_sett()}
-    for kap, tid, navn, beskr, lenker in TEMAER:
-        sider[tid] = side_tema(kap, tid, navn, beskr, lenker)
+    for fag, kap, tid, navn, beskr, lenker in TEMAER:
+        sider[tid] = side_tema(fag, kap, tid, navn, beskr, lenker)
     for navn, s in sider.items():
         open(os.path.join(UT, navn + ".html"), "w", encoding="utf-8").write(s)

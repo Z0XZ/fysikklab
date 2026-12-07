@@ -36,6 +36,11 @@
     s += tekst(B[0] - (r + 16) * Math.cos(a / 2), B[1] - (r + 16) * Math.sin(a / 2), `${vinkel}°`);
     s += `<g transform="translate(${r1(P[0])} ${r1(P[1])}) rotate(${r1((a * 180) / Math.PI)})">${kloss(52, 32)}</g>`;
     s += tekst(P[0], P[1] + 1, etikett, "middle", 'font-style="italic"');
+    if (retning === "vannrett") {
+      // Vannrett kraft som holder klossen, fra høyre mot klossen
+      s += pil(P[0] + 95, P[1], P[0] + 34, P[1]);
+      s += tekst(P[0] + 100, P[1] - 12, "F", "middle", 'font-style="italic"');
+    }
     if (retning === "opp") {
       const s0 = [P[0] - u[0] * 30, P[1] - u[1] * 30], s1 = [P[0] - u[0] * 85, P[1] - u[1] * 85];
       s += pil(s0[0], s0[1], s1[0], s1[1]);
@@ -195,5 +200,120 @@
     return svg(b, 190, s, aria);
   }
 
-  window.OPPG_FIGUR = { skraaplan, trekk, trinse, bakke, atwood, graf, krets };
+
+  // ---------- Fysikk 2: kast, snorer og sirkelbevegelse ----------
+  // Bue rundt (cx, cy) fra vinkel v1 til v2 (radianer, skjermretning med y nedover, v2 > v1)
+  const bue = (cx, cy, r, v1, v2) =>
+    `<path d="M${r1(cx + r * Math.cos(v1))} ${r1(cy + r * Math.sin(v1))} A${r} ${r} 0 0 1 ${r1(cx + r * Math.cos(v2))} ${r1(cy + r * Math.sin(v2))}" stroke-width="1.2"/>`;
+  const stiplet = (x1, y1, x2, y2) => `<line x1="${r1(x1)}" y1="${r1(y1)}" x2="${r1(x2)}" y2="${r1(y2)}" stroke-width="1" stroke-dasharray="4 4"/>`;
+  const tak = (x1, x2, y) => {
+    let s = `<line x1="${x1}" y1="${y}" x2="${x2}" y2="${y}" stroke-width="2"/>`;
+    for (let x = x1 + 6; x < x2; x += 12) s += `<line x1="${x}" y1="${y}" x2="${x + 8}" y2="${y - 8}" stroke-width=".8"/>`;
+    return s;
+  };
+  const kule = (x, y, r = 9, ekstra = "") => `<circle cx="${r1(x)}" cy="${r1(y)}" r="${r}" fill="currentColor" fill-opacity=".25" ${ekstra}/>`;
+
+  // Lodd som henger i to snorer festet i taket. a og b er vinklene mellom snorene og taket (grader).
+  function snorer({ a, b, etikett = "m" }) {
+    const A = rad(a), B = rad(b), cot = (v) => 1 / Math.tan(v);
+    const d = Math.min(110, 250 / (cot(A) + cot(B))), W = d * (cot(A) + cot(B));
+    const x1 = 180 - W / 2, x2 = 180 + W / 2, Y = 24, K = [x1 + d * cot(A), Y + d];
+    let s = tak(30, 330, Y);
+    s += `<line x1="${r1(x1)}" y1="${Y}" x2="${r1(K[0])}" y2="${r1(K[1])}"/><line x1="${r1(x2)}" y1="${Y}" x2="${r1(K[0])}" y2="${r1(K[1])}"/>`;
+    s += `<line x1="${r1(K[0])}" y1="${r1(K[1])}" x2="${r1(K[0])}" y2="${r1(K[1] + 30)}"/>`;
+    s += `<g transform="translate(${r1(K[0])} ${r1(K[1] + 48)})">${kloss(40, 36)}</g>` + tekst(K[0], K[1] + 49, etikett, "middle", 'font-style="italic"');
+    // Etiketten står inne i vinkelen, men aldri oppi taket
+    const ety = (v) => Y + Math.max(12, 50 * Math.sin(v / 2));
+    s += bue(x1, Y, 34, 0, A) + tekst(x1 + 50 * Math.cos(A / 2) + 6, ety(A), `${a}°`);
+    s += bue(x2, Y, 34, Math.PI - B, Math.PI) + tekst(x2 - 50 * Math.cos(B / 2) - 6, ety(B), `${b}°`);
+    return svg(360, r1(K[1] + 80), s, `Lodd som henger i to snorer. Snorene danner ${a} og ${b} grader med taket`);
+  }
+
+  // Kast med startvinkel vinkel (grader) fra bakken (h = false) eller fra en høyde (h = true)
+  function kast({ vinkel = 0, h = false }) {
+    const a = rad(vinkel), hn = h ? 0.6 : 0, sa = Math.sin(a), ca = Math.cos(a);
+    const tl = sa + Math.sqrt(sa * sa + 2 * hn), xl = ca * tl, ymaks = hn + (sa * sa) / 2;
+    const sk = Math.min(265 / xl, 140 / ymaks), X0 = 62, Y0 = 185;
+    const P = (t) => [X0 + sk * ca * t, Y0 - sk * (hn + sa * t - t * t / 2)];
+    let s = `<line x1="10" y1="${Y0}" x2="340" y2="${Y0}" stroke-width="1.2"/>`;
+    const start = P(0);
+    if (h) {
+      s += `<rect x="36" y="${r1(start[1])}" width="${X0 - 36}" height="${r1(Y0 - start[1])}" fill="currentColor" fill-opacity=".09"/>`;
+      s += `<line x1="24" y1="${r1(start[1])}" x2="24" y2="${Y0}" stroke-width="1" stroke-dasharray="3 3"/>` + tekst(18, (start[1] + Y0) / 2, "h", "end", 'font-style="italic"');
+    }
+    const pk = []; for (let i = 0; i <= 40; i++) pk.push(P((tl * i) / 40));
+    s += `<polyline points="${pk.map((q) => q.map(r1).join(",")).join(" ")}" stroke-width="1.3" stroke-dasharray="5 4"/>`;
+    s += kule(start[0], start[1] - 7, 7);
+    const L = 62, E = [start[0] + L * ca, start[1] - 7 - L * sa];
+    s += pil(start[0], start[1] - 7, E[0], E[1]) + tekst(E[0] + 8, E[1] - 8, "v₀", "start", 'font-style="italic"');
+    if (vinkel > 0) {
+      s += stiplet(start[0], start[1] - 7, start[0] + 70, start[1] - 7);
+      s += `<path d="M${r1(start[0] + 40)} ${r1(start[1] - 7)} A40 40 0 0 0 ${r1(start[0] + 40 * ca)} ${r1(start[1] - 7 - 40 * sa)}" stroke-width="1.2"/>`;
+      s += tekst(start[0] + 58 * Math.cos(a / 2) + 6, start[1] - 7 - 58 * Math.sin(a / 2) + 2, `${vinkel}°`, "start");
+    }
+    return svg(350, 200, s, vinkel > 0 ? `Skrått kast med startvinkel ${vinkel} grader${h ? " fra en høyde h" : ""}` : "Vannrett kast fra en høyde h");
+  }
+
+  // Loddrett sirkel: type "bane" (vogn i en loop), "snor" (kule i en snor) eller "botte" (bøtte i en snor)
+  function loop({ type = "bane" }) {
+    const C = [175, 100], R = 70;
+    let s = "";
+    if (type === "bane") {
+      s += `<circle cx="${C[0]}" cy="${C[1]}" r="${R}" stroke-width="2.2"/><line x1="15" y1="${C[1] + R}" x2="335" y2="${C[1] + R}" stroke-width="2.2"/>`;
+      s += `<rect x="${C[0] - 16}" y="${C[1] - R + 3}" width="32" height="16" rx="3" fill="currentColor" fill-opacity=".25"/>`;
+    } else {
+      s += `<circle cx="${C[0]}" cy="${C[1]}" r="${R}" stroke-width="1" stroke-dasharray="4 4"/><circle cx="${C[0]}" cy="${C[1]}" r="3" fill="currentColor"/>`;
+      s += `<line x1="${C[0]}" y1="${C[1]}" x2="${C[0]}" y2="${C[1] - R + 8}" stroke-width="1.4"/>`;
+      s += type === "botte" ? `<path d="M${C[0] - 13} ${C[1] - R + 8} L${C[0] + 13} ${C[1] - R + 8} L${C[0] + 9} ${C[1] - R - 12} L${C[0] - 9} ${C[1] - R - 12} Z" fill="currentColor" fill-opacity=".25"/>` : kule(C[0], C[1] - R);
+    }
+    s += `<line x1="${C[0]}" y1="${C[1]}" x2="${C[0] + R}" y2="${C[1]}" stroke-width="1" stroke-dasharray="3 3"/>` + tekst(C[0] + R / 2, C[1] - 10, "r", "middle", 'font-style="italic"');
+    const aria = { bane: "Vogn på toppen av en loop med radius r", snor: "Kule som svinges i en loddrett sirkel i en snor med lengde r", botte: "Bøtte som svinges i en loddrett sirkel med radius r" }[type];
+    return svg(350, 195, s, aria);
+  }
+
+  // Bil på toppen av en bakketopp formet som en sirkelbue
+  function bakketopp() {
+    let s = `<path d="M15 110 A260 260 0 0 1 335 110" stroke-width="2.2"/>`;
+    s += `<rect x="153" y="31" width="44" height="16" rx="4" fill="currentColor" fill-opacity=".25"/><circle cx="163" cy="49" r="5" fill="currentColor"/><circle cx="187" cy="49" r="5" fill="currentColor"/>`;
+    s += stiplet(175, 60, 175, 125) + tekst(183, 85, "r", "start", 'font-style="italic"') + tekst(183, 103, "(mot sentrum)", "start", 'font-size="11"');
+    return svg(350, 130, s, "Bil på toppen av en bakketopp som er formet som en sirkelbue med radius r");
+  }
+
+  // Tverrsnitt av en dosert sving med helningsvinkel vinkel. Sentrum av svingen er til venstre.
+  function dosert({ vinkel, etikett = `${vinkel}°` }) {
+    const a = rad(Math.max(5, Math.min(40, vinkel))), Y = 170, X0 = 70, L = 250;
+    const E = [X0 + L * Math.cos(a), Y - L * Math.sin(a)], M = [X0 + 0.55 * L * Math.cos(a), Y - 0.55 * L * Math.sin(a)];
+    let s = `<line x1="10" y1="${Y}" x2="340" y2="${Y}" stroke-width="1"/>`;
+    s += `<polygon points="${X0},${Y} ${r1(E[0])},${r1(E[1])} ${r1(E[0])},${Y}" fill="currentColor" fill-opacity=".05"/>`;
+    s += `<line x1="${X0}" y1="${Y}" x2="${r1(E[0])}" y2="${r1(E[1])}" stroke-width="2.2"/>`;
+    s += `<g transform="translate(${r1(M[0] + 15 * Math.sin(a))} ${r1(M[1] - 15 * Math.cos(a))}) rotate(${r1(-vinkel)})">${kloss(56, 26)}</g>`;
+    s += bue(X0, Y, 46, -a, 0) + tekst(X0 + 62 * Math.cos(a / 2), Y - 62 * Math.sin(a / 2), etikett);
+    s += pil(60, 60, 15, 60, 1.6) + tekst(64, 60, "mot sentrum", "start", 'font-size="12"');
+    return svg(350, 190, s, `Tverrsnitt av en dosert sving med helningsvinkel ${etikett.replace("°", " grader")}. Sentrum av svingen er til venstre`);
+  }
+
+  // Kjeglependel: kule i en snor med lengde L som går i en vannrett sirkel. vinkel er vinkelen med loddlinja.
+  function kjegle({ vinkel }) {
+    const a = rad(vinkel), L = 150, P = [175, 22], K = [P[0] + L * Math.sin(a), P[1] + L * Math.cos(a)];
+    let s = tak(110, 240, P[1]);
+    s += `<ellipse cx="${P[0]}" cy="${r1(K[1])}" rx="${r1(K[0] - P[0])}" ry="${r1((K[0] - P[0]) * 0.22)}" stroke-width="1" stroke-dasharray="4 4"/>`;
+    s += stiplet(P[0], P[1], P[0], K[1]) + stiplet(P[0], K[1], K[0], K[1]) + tekst((P[0] + K[0]) / 2, K[1] + 14, "r", "middle", 'font-style="italic"');
+    s += `<line x1="${P[0]}" y1="${P[1]}" x2="${r1(K[0])}" y2="${r1(K[1])}" stroke-width="1.4"/>` + kule(K[0], K[1], 10);
+    s += tekst((P[0] + K[0]) / 2 + 12, (P[1] + K[1]) / 2 - 6, "L", "start", 'font-style="italic"');
+    s += bue(P[0], P[1], 40, Math.PI / 2 - a, Math.PI / 2) + tekst(P[0] + 54 * Math.sin(a / 2), P[1] + 54 * Math.cos(a / 2), `${vinkel}°`);
+    return svg(350, r1(K[1] + 50), s, `Kjeglependel: kule i en snor med lengde L som går i en vannrett sirkel. Snora danner ${vinkel} grader med loddlinja`);
+  }
+
+  // Pendel som slippes fra vinkelen vinkel med loddlinja og passerer bunnen
+  function pendel({ vinkel }) {
+    const a = rad(vinkel), L = 140, P = [175, 22], K = [P[0] - L * Math.sin(a), P[1] + L * Math.cos(a)];
+    let s = tak(120, 230, P[1]);
+    s += `<line x1="${P[0]}" y1="${P[1]}" x2="${r1(K[0])}" y2="${r1(K[1])}" stroke-width="1.2" stroke-dasharray="4 4"/>` + `<circle cx="${r1(K[0])}" cy="${r1(K[1])}" r="10" stroke-dasharray="3 3"/>`;
+    s += `<line x1="${P[0]}" y1="${P[1]}" x2="${P[0]}" y2="${P[1] + L}" stroke-width="1.4"/>` + kule(P[0], P[1] + L, 10);
+    s += tekst(P[0] + 8, P[1] + L / 2, "L", "start", 'font-style="italic"');
+    s += bue(P[0], P[1], 40, Math.PI / 2, Math.PI / 2 + a) + tekst(P[0] - 54 * Math.sin(a / 2), P[1] + 54 * Math.cos(a / 2), `${vinkel}°`);
+    return svg(350, P[1] + L + 22, s, `Pendel med lengde L som slippes fra ${vinkel} grader med loddlinja og svinger gjennom bunnen`);
+  }
+
+  window.OPPG_FIGUR = { skraaplan, trekk, trinse, bakke, atwood, graf, krets, snorer, kast, loop, bakketopp, dosert, kjegle, pendel };
 })();

@@ -1,4 +1,4 @@
-// Filter øverst på oversiktssidene (simuleringer, undervisningsopplegg og programmering).
+// Filter øverst på oversiktssidene (simuleringer, undervisningsopplegg, programmering og oppgaver).
 // Leser strukturen som allerede står på siden, så uten JavaScript vises alt som før:
 //   <div class="tema-blokk"><h2>Fysikk 1 · Krefter</h2> <ul class="sim-kort-liste"><li>…</li></ul> </div>
 // Faget hentes fra «Fysikk 1 · » / «Fysikk 2 · » i overskriften (eller fra <h1 class="kurs-tittel f1"> hvis siden bare har ett fag).
@@ -19,7 +19,7 @@
   const FAGNAVN = { f1: "Fysikk 1", f2: "Fysikk 2" };
   const slug = (t) => t.toLowerCase().normalize("NFKD").replace(/[̀-ͯ]/g, "").replace(/æ/g, "ae").replace(/ø/g, "o").replace(/å/g, "a").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
   const normal = (t) => t.toLowerCase().replace(/\s+/g, " ");
-  const LI = ".sim-kort-liste > li, .fm-liste > li";
+  const LI = ".sim-kort-liste > li, .fm-liste > li, .opg-temaliste > li";
   const hint = document.querySelector("[data-sokhint]");
   const sokhint = hint ? hint.dataset.sokhint : "For eksempel friksjon, mobil eller Python";
 
