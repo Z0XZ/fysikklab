@@ -95,5 +95,65 @@ OPPG.temaer = [
   "navn": "Gasser og termofysikkens lover",
   "kapittel": "Termofysikk",
   "beskrivelse": "Termofysikkens 1. lov, arbeid ved konstant trykk, lukket gassmengde, varmekraftmaskiner og varmepumper."
+ },
+ {
+  "id": "strom-spenning",
+  "navn": "Strøm, spenning og energi",
+  "kapittel": "Elektrisitet",
+  "beskrivelse": "Strøm og ladning, antall elektroner, spenning og energi, vannkoker og strømregningen i kilowattimer."
+ },
+ {
+  "id": "ohms-lov",
+  "navn": "Ohms lov, resistivitet og effekt",
+  "kapittel": "Elektrisitet",
+  "beskrivelse": "Resistans fra måling og fra U,I-graf, resistivitet og tynne ledninger, effekt i en resistor og lyspære på lavere spenning."
+ },
+ {
+  "id": "kretser",
+  "navn": "Kretser",
+  "kapittel": "Elektrisitet",
+  "beskrivelse": "Seriekobling, parallellkobling og blandet kobling, Kirchhoffs lover og lyspærer i serie og i parallell."
+ },
+ {
+  "id": "polspenning",
+  "navn": "Polspenning og indre resistans",
+  "kapittel": "Elektrisitet",
+  "beskrivelse": "Polspenning, kortslutningsstrøm, ems og indre resistans fra to målinger, og effekt og virkningsgrad."
+ },
+ {
+  "id": "straling",
+  "navn": "Stråling fra legemer",
+  "kapittel": "Stråling og klima",
+  "beskrivelse": "Wiens forskyvningslov, Stefan–Boltzmanns lov, effekten fra sola, strålingstetthet og solarkonstanten lenger ute."
+ },
+ {
+  "id": "energibalanse",
+  "navn": "Jordas strålingsbalanse",
+  "kapittel": "Stråling og klima",
+  "beskrivelse": "Temperaturen uten drivhuseffekt, endret albedo, temperaturen på Mars og effekten jorda tar opp."
+ },
+ {
+  "id": "fotoner",
+  "navn": "Fotoner",
+  "kapittel": "Atomfysikk",
+  "beskrivelse": "Frekvens, bølgelengde og fotonenergi i joule og elektronvolt, fotoner fra en laser og radiobølger."
+ },
+ {
+  "id": "bohr",
+  "navn": "Bohrs atommodell",
+  "kapittel": "Atomfysikk",
+  "beskrivelse": "Energinivåer i hydrogen, overganger og spektrallinjer, ionisering og absorpsjon."
+ },
+ {
+  "id": "kjernefysikk",
+  "navn": "Kjerner og bindingsenergi",
+  "kapittel": "Kjernefysikk",
+  "beskrivelse": "Protoner og nøytroner, bindingsenergi, energi fra fusjon og fisjon, og bevaring i kjernereaksjoner."
+ },
+ {
+  "id": "henfall",
+  "navn": "Radioaktivt henfall",
+  "kapittel": "Kjernefysikk",
+  "beskrivelse": "Halveringstid, hvor mye som er igjen, alder og tid, aktivitet, og alfa- og betahenfall."
  }
 ];

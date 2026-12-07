@@ -82,7 +82,8 @@
       const vis = (status, tekst) => {
         li.classList.remove("riktig", "feil", "delvis", "ugyldig");
         if (status) li.classList.add(status);
-        melding.textContent = tekst || "";
+        // Meldingene kommer fra malene og motoren (aldri fra det eleven skriver), og kan ha <sub> og <sup>
+        melding.innerHTML = tekst || "";
       };
       for (const k of li.querySelectorAll("[data-g]")) k.onclick = () => {
         const mål = li.querySelector(k.dataset.g === "hint" ? ".opg-hint" : ".opg-losning");
@@ -183,6 +184,7 @@
     table { border-collapse: collapse; font-family: system-ui, sans-serif; font-size: 8.5pt; width: 100%; }
     th, td { border: 1px solid #999; padding: 1mm 1.5mm; text-align: left; vertical-align: top; }
     .ny-side { break-before: page; }
+    .nuk { white-space: nowrap; } .nuk > span { display: inline-flex; flex-direction: column; align-items: flex-end; vertical-align: 0.42em; font-size: 0.68em; line-height: 1.05; margin-right: 0.08em; }
     .bunn { font-family: system-ui, sans-serif; font-size: 8pt; color: #555; margin-top: 4mm; }`;
   function utskrift(tittel, kropp) {
     return `<!doctype html><html lang="nb"><head><meta charset="utf-8"><title>${esc(tittel)}</title><style>${UTSKRIFT_CSS}</style></head><body>${kropp}</body></html>`;

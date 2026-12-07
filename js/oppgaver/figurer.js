@@ -134,5 +134,66 @@
     return svg(380, 222, s, aria);
   }
 
-  window.OPPG_FIGUR = { skraaplan, trekk, trinse, bakke, atwood, graf };
+  // ---------- Elektriske kretser ----------
+  const ledning = (x1, y1, x2, y2) => `<line x1="${r1(x1)}" y1="${r1(y1)}" x2="${r1(x2)}" y2="${r1(y2)}"/>`;
+  // Resistor (rektangel) med midtpunkt (x, y), liggende eller stående, og etikett
+  function motstand(x, y, liggende, etikett, side = "") {
+    const b = liggende ? 44 : 16, h = liggende ? 16 : 44;
+    let s = `<rect x="${r1(x - b / 2)}" y="${r1(y - h / 2)}" width="${b}" height="${h}" fill="currentColor" fill-opacity=".06"/>`;
+    if (etikett) s += liggende ? tekst(x, y - 20, etikett) : side === "v" ? tekst(x - 14, y, etikett, "end") : tekst(x + 14, y, etikett, "start");
+    return s;
+  }
+  // Spenningskilde på en loddrett ledning ved (x, y). Den lange streken er plusspolen (øverst).
+  function kilde(x, y, etikett) {
+    return `<line x1="${x - 15}" y1="${y - 5}" x2="${x + 15}" y2="${y - 5}" stroke-width="2"/>` +
+      `<line x1="${x - 8}" y1="${y + 5}" x2="${x + 8}" y2="${y + 5}" stroke-width="4.5"/>` + tekst(x - 22, y, etikett, "end");
+  }
+  // Loddrett ledning fra y1 til y2 med noe (en resistor eller en kilde) midt på, som tar opp hull piksler
+  const loddrettMed = (x, y1, y2, ym, hull) => ledning(x, y1, x, ym - hull / 2) + ledning(x, ym + hull / 2, x, y2);
+
+  // type: "serie" (to eller tre resistorer), "parallell" (to eller tre greiner), "blandet" (R₁ i serie med R₂ ∥ R₃)
+  // eller "indre" (kilde med indre resistans Rᵢ og en ytre resistor R). Verdiene står i oppgaveteksten.
+  function krets({ type, n = 2 }) {
+    const R = ["R₁", "R₂", "R₃"], ems = "ε";
+    let s = "", b, aria;
+    const Y1 = 30, Y2 = 170, XK = 50, YK = (Y1 + Y2) / 2;
+    const prikk = (x, y) => `<circle cx="${x}" cy="${y}" r="2.6" fill="currentColor"/>`;
+    if (type === "serie") {
+      const xs = [125, 205], XH = 275;
+      s += loddrettMed(XK, Y1, Y2, YK, 10) + kilde(XK, YK, ems);
+      s += ledning(XK, Y1, xs[0] - 22, Y1) + motstand(xs[0], Y1, true, R[0]) + ledning(xs[0] + 22, Y1, xs[1] - 22, Y1) + motstand(xs[1], Y1, true, R[1]) + ledning(xs[1] + 22, Y1, XH, Y1);
+      s += n > 2 ? loddrettMed(XH, Y1, Y2, YK, 44) + motstand(XH, YK, false, R[2]) : ledning(XH, Y1, XH, Y2);
+      s += ledning(XH, Y2, XK, Y2);
+      b = n > 2 ? 315 : 295;
+      aria = `Seriekobling av ${n} resistorer med en spenningskilde`;
+    } else if (type === "parallell") {
+      const xs = n > 2 ? [135, 205, 275] : [145, 235];
+      b = xs[xs.length - 1] + 40;
+      s += loddrettMed(XK, Y1, Y2, YK, 10) + kilde(XK, YK, ems);
+      s += ledning(XK, Y1, xs[xs.length - 1], Y1) + ledning(XK, Y2, xs[xs.length - 1], Y2);
+      xs.forEach((x, i) => { s += loddrettMed(x, Y1, Y2, YK, 44) + motstand(x, YK, false, R[i]); });
+      xs.slice(0, -1).forEach((x) => { s += prikk(x, Y1) + prikk(x, Y2); });
+      aria = `Parallellkobling av ${n} resistorer med en spenningskilde`;
+    } else if (type === "blandet") {
+      const x1 = 125, xs = [205, 275];
+      b = 315;
+      s += loddrettMed(XK, Y1, Y2, YK, 10) + kilde(XK, YK, ems);
+      s += ledning(XK, Y1, x1 - 22, Y1) + motstand(x1, Y1, true, R[0]) + ledning(x1 + 22, Y1, xs[1], Y1) + ledning(XK, Y2, xs[1], Y2);
+      xs.forEach((x, i) => { s += loddrettMed(x, Y1, Y2, YK, 44) + motstand(x, YK, false, R[i + 1]); });
+      s += prikk(xs[0], Y1) + prikk(xs[0], Y2);
+      aria = "Krets der R₁ er koblet i serie med R₂ og R₃, som er koblet i parallell";
+    } else {
+      // Kilde med indre resistans (inne i en stiplet boks) og en ytre resistor
+      const XB = 80, yk = 72, yr = 124, XH = 220;
+      s += `<rect x="20" y="46" width="90" height="108" rx="6" stroke-width="1" stroke-dasharray="5 4"/>`;
+      s += ledning(XB, Y1, XB, yk - 5) + kilde(XB, yk, ems) + ledning(XB, yk + 5, XB, yr - 22) + motstand(XB, yr, false, "Rᵢ", "v") + ledning(XB, yr + 22, XB, Y2);
+      s += ledning(XB, Y1, XH, Y1) + loddrettMed(XH, Y1, Y2, YK, 44) + motstand(XH, YK, false, "R") + ledning(XH, Y2, XB, Y2);
+      s += tekst(26, 58, "batteri", "start", 'font-size="11"');
+      b = 255;
+      aria = "Spenningskilde med indre resistans koblet til en ytre resistor";
+    }
+    return svg(b, 190, s, aria);
+  }
+
+  window.OPPG_FIGUR = { skraaplan, trekk, trinse, bakke, atwood, graf, krets };
 })();

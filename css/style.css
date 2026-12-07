@@ -1133,6 +1133,8 @@ h2[data-tid]::after { content: attr(data-tid); display: inline-block; vertical-a
 .opg-tekst p { margin: 0 0 .6rem; font-size: 1.0625rem; line-height: 1.55; }
 .opg-figur { float: right; width: min(20rem, 45%); margin: 0 0 .6rem 1.25rem; color: var(--blekk); }
 .opg-figur svg { display: block; width: 100%; height: auto; }
+/* Kjerne med nukleontall over protontall foran symbolet */
+.nuk { white-space: nowrap; } .nuk > span { display: inline-flex; flex-direction: column; align-items: flex-end; vertical-align: 0.42em; font-size: 0.68em; line-height: 1.05; margin-right: 0.08em; }
 @media (max-width: 600px) { .opg-figur { float: none; width: 100%; max-width: 22rem; margin: 0 auto .75rem; } }
 .opg-deler { list-style: none; margin: .4rem 0 0; padding: 0; clear: both; }
 .opg-del { padding: .75rem 0 .2rem; border-top: 1px solid var(--rute); }

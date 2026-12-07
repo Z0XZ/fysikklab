@@ -28,6 +28,13 @@
     g: 9.81,
     c_vann: 4180, c_is: 2090, c_al: 900, c_jern: 450, c_kobber: 385,
     l_is: 334e3, l_vann: 2.26e6,     // smeltevarme for is og fordampingsvarme for vann
+    e: 1.60e-19, h: 6.63e-34, c: 3.00e8,
+    sigma: 5.67e-8, a: 2.90e-3,      // Stefan–Boltzmanns konstant og Wiens konstant
+    B: 2.18e-18, B_eV: 13.6,         // Bohrs konstant
+    S: 1361,                          // solarkonstanten
+    u: 1.66e-27,                      // atommasseenheten
+    m_p: 1.007276, m_n: 1.008665, m_H: 1.007825, m_e: 0.0005486,   // i u
+    MeV_u: 931.494,                   // energien til 1 u i MeV (mer nøyaktig enn u c² med konstantene over)
   };
 
   // ---------- Tilfeldige tall med frø ----------
@@ -62,7 +69,8 @@
     x = Number(x);
     if (!Number.isFinite(x)) return "?";
     if (Object.is(Number(x.toPrecision(n)), -0) || Number(x.toPrecision(n)) === 0) x = 0;
-    const [m, e] = Number(x).toPrecision(n).split("e");
+    // toPrecision skriver tall ned til 10⁻⁶ uten tierpotens (0,00000188). Under 0,001 bruker vi tierpotens.
+    const [m, e] = (x !== 0 && Math.abs(rund(x, n)) < 1e-3 ? Number(x).toExponential(n - 1) : Number(x).toPrecision(n)).split("e");
     const mt = m.replace("-", "−").replace(".", ",");
     return e === undefined ? mt : `${mt} · 10${hevet(Number(e))}`;
   }
@@ -91,10 +99,14 @@
     ["K", "temperatur", 1], ["°C", "temperatur", 1],
     ["J/(kg K)", "varmekapasitet", 1, true], ["J/kg", "spesifikk varme", 1, true],
     ["N/m", "fjærstivhet", 1, true], ["kg m/s", "bevegelsesmengde", 1], ["N s", "bevegelsesmengde", 1], ["°", "vinkel", 1],
+    ["C", "ladning", 1, true], ["A", "strøm", 1, true], ["V", "spenning", 1, true], ["Ω", "resistans", 1, true],
+    ["Ω m", "resistivitet", 1], ["eV", "energi", 1.60e-19, true], ["kr", "pris", 1],
+    ["Hz", "frekvens", 1, true], ["W/m²", "strålingstetthet", 1, true],
+    ["u", "masse", 1.66e-27], ["døgn", "tid", 86400], ["år", "tid", 365.25 * 86400], ["Bq", "aktivitet", 1, true],
     ["%", "tall", 0.01], ["ingen enhet", "tall", 1],
   ];
   const ENHET = Object.fromEntries(ENHETER.map(([navn, dim, f, p]) => [navn, { navn, dim, f, p: !!p }]));
-  const PREFIKSER = [["", 1], ["G", 1e9], ["M", 1e6], ["k", 1e3], ["d", 1e-1], ["c", 1e-2], ["m", 1e-3], ["μ", 1e-6]];
+  const PREFIKSER = [["", 1], ["G", 1e9], ["M", 1e6], ["k", 1e3], ["d", 1e-1], ["c", 1e-2], ["m", 1e-3], ["μ", 1e-6], ["n", 1e-9]];
   const PREFIKS = Object.fromEntries(PREFIKSER);
 
   function enhetTekst(s, enhet) {
@@ -106,12 +118,13 @@
   function medEnhet(x, n, enhet) {
     const e = ENHET[enhet];
     const s = tall(x, n);
-    if (e && e.p && s.includes("·")) {
+    // Med prefiks når tallet ellers trenger tierpotens, eller er mindre enn 0,01 (2,2 mg i stedet for 0,0022 g)
+    if (e && e.p && (s.includes("·") || (x !== 0 && Math.abs(rund(x, n)) < 0.01))) {
       const exp = Math.floor(Math.log10(Math.abs(rund(x, n))));
       const k0 = Math.floor(exp / 3);
       // 25 kJ, og 0,34 MJ når 340 kJ ville trengt tierpotens for å vise to siffer
       for (const k of k0 === 0 ? [] : [k0, k0 + 1]) {
-        const p = { 3: "G", 2: "M", 1: "k", [-1]: "m", [-2]: "μ" }[k];
+        const p = { 3: "G", 2: "M", 1: "k", [-1]: "m", [-2]: "μ", [-3]: "n" }[k];
         const s2 = p && tall(x / 10 ** (3 * k), n);
         if (s2 && !s2.includes("·")) return enhetTekst(s2, p + enhet);
       }

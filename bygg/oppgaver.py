@@ -53,12 +53,40 @@ KAPITLER = [
    ("termofysikkens-lover", "Gasser og termofysikkens lover", "Termofysikkens 1. lov, arbeid ved konstant trykk, lukket gassmengde, varmekraftmaskiner og varmepumper.",
     ["sim/partikkelmodell"]),
  ]),
+ ("Elektrisitet", [
+   ("strom-spenning", "Strøm, spenning og energi", "Strøm og ladning, antall elektroner, spenning og energi, vannkoker og strømregningen i kilowattimer.",
+    ["sim/kretsbygger", "opplegg/statisk-elektrisitet"]),
+   ("ohms-lov", "Ohms lov, resistivitet og effekt", "Resistans fra måling og fra U,I-graf, resistivitet og tynne ledninger, effekt i en resistor og lyspære på lavere spenning.",
+    ["sim/resistans", "sim/kretsbygger"]),
+   ("kretser", "Kretser", "Seriekobling, parallellkobling og blandet kobling, Kirchhoffs lover og lyspærer i serie og i parallell.",
+    ["sim/kretsbygger", "sim/kretstegner"]),
+   ("polspenning", "Polspenning og indre resistans", "Polspenning, kortslutningsstrøm, ems og indre resistans fra to målinger, og effekt og virkningsgrad.",
+    ["sim/polspenning", "sim/kretsbygger"]),
+ ]),
+ ("Stråling og klima", [
+   ("straling", "Stråling fra legemer", "Wiens forskyvningslov, Stefan–Boltzmanns lov, effekten fra sola, strålingstetthet og solarkonstanten lenger ute.",
+    ["sim/svart-legeme", "sim/hr-diagram"]),
+   ("energibalanse", "Jordas strålingsbalanse", "Temperaturen uten drivhuseffekt, endret albedo, temperaturen på Mars og effekten jorda tar opp.",
+    ["sim/energibalanse", "sim/svart-legeme"]),
+ ]),
+ ("Atomfysikk", [
+   ("fotoner", "Fotoner", "Frekvens, bølgelengde og fotonenergi i joule og elektronvolt, fotoner fra en laser og radiobølger.",
+    ["sim/bohr-spekter", "opplegg/planck-lysdioder"]),
+   ("bohr", "Bohrs atommodell", "Energinivåer i hydrogen, overganger og spektrallinjer, ionisering og absorpsjon.",
+    ["sim/bohr-spekter", "sim/rutherford"]),
+ ]),
+ ("Kjernefysikk", [
+   ("kjernefysikk", "Kjerner og bindingsenergi", "Protoner og nøytroner, bindingsenergi, energi fra fusjon og fisjon, og bevaring i kjernereaksjoner.",
+    ["sim/bindingsenergi"]),
+   ("henfall", "Radioaktivt henfall", "Halveringstid, hvor mye som er igjen, alder og tid, aktivitet, og alfa- og betahenfall.",
+    ["sim/radioaktivt-henfall"]),
+ ]),
 ]
 TEMAER = [(kap, *t) for kap, ts in KAPITLER for t in ts]
 
 HER = os.path.dirname(os.path.abspath(__file__))
 ROT = os.path.dirname(HER)
-SKRIPT = "oppgaver/motor.js,oppgaver/figurer.js,oppgaver/temaer.js,oppgaver/f1-bevegelse.js,oppgaver/f1-krefter.js,oppgaver/f1-energi.js,oppgaver/f1-bevegelsesmengde.js,oppgaver/f1-termofysikk.js,oppgaver/side.js"
+SKRIPT = "oppgaver/motor.js,oppgaver/figurer.js,oppgaver/temaer.js,oppgaver/f1-bevegelse.js,oppgaver/f1-krefter.js,oppgaver/f1-energi.js,oppgaver/f1-bevegelsesmengde.js,oppgaver/f1-termofysikk.js,oppgaver/f1-elektrisitet.js,oppgaver/f1-straling.js,oppgaver/f1-atomfysikk.js,oppgaver/side.js"
 
 def tittel(sti):
     """Tittelen på en side på fysikklab.no, uten « – fysikklab.no»."""
@@ -116,7 +144,7 @@ def side_oversikt():
     for kap, ts in KAPITLER:
         kort = "\n".join(f'    <li><a href="{i}.html"><strong>{html.escape(n)}</strong><span>{html.escape(b)}</span></a></li>' for i, n, b, _ in ts)
         deler.append(f'<h2>{kap}</h2>\n<ul class="opg-temaliste">\n{kort}\n</ul>')
-    return hode("Oppgaver i Fysikk 1", "Regneoppgaver i Fysikk 1 med nye tall hver gang: bevegelse, krefter, friksjon, skråplan, arbeid, energi, effekt, bevegelsesmengde, støt og termofysikk. Sjekk svaret med enhet og gjeldende siffer, og se løsningsforslaget.", "Oppgaver i Fysikk 1") + f"""<h1>Oppgaver i Fysikk 1</h1>
+    return hode("Oppgaver i Fysikk 1", "Regneoppgaver i Fysikk 1 med nye tall hver gang: bevegelse, krefter, energi, bevegelsesmengde, termofysikk, elektrisitet, stråling og klima, atomfysikk og kjernefysikk. Sjekk svaret med enhet og gjeldende siffer, og se løsningsforslaget.", "Oppgaver i Fysikk 1") + f"""<h1>Oppgaver i Fysikk 1</h1>
 <p class="ingress">Regneoppgaver med nye tall hver gang. Skriv svaret med enhet, og få beskjed med en gang om det er riktig. Mange vanlige feil får en egen tilbakemelding, for eksempel hvis du har byttet om sin og cos eller glemt å regne om til kelvin.</p>
 <p class="opg-laererlenke"><a class="knapp lys" href="laerer.html">For lærere: lag et oppgavesett</a></p>
 
