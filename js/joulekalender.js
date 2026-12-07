@@ -177,7 +177,9 @@
       const merke = kal.tilgang === "venter" ? "Venter på godkjenning" : klasse() && n ? (lev === n ? "Levert ✓" : lev ? `Levert ${lev} av ${n}` : "Ikke levert") : "";
       return { kl: lev === n && n ? "levert" : "aapen", tekst: "Åpen til " + datoKl(l.frist), merke };
     }
-    const sum = l.oppgaver.reduce((s, o) => s + (o.poeng || 0), 0), maks = l.oppgaver.reduce((s, o) => s + Number(o.maks), 0);
+    // innlevering: 1 innleveringspoeng når klassen leverte luka (fra jk_kalender, null uten klassekode)
+    const inn = l.innlevering != null && l.oppgaver.length ? 1 : 0;
+    const sum = l.oppgaver.reduce((s, o) => s + (o.poeng || 0), 0) + (l.innlevering || 0), maks = l.oppgaver.reduce((s, o) => s + Number(o.maks), 0) + inn;
     return { kl: "ferdig", tekst: "Fasit er klar", merke: klasse() ? `${poengT(sum)} av ${poengT(maks)} poeng` : "" };
   }
 
@@ -294,7 +296,8 @@
         <dl><dt>Fasit</dt><dd>${fasitTekst(o)}</dd>
         ${egen ? `<dt>Svaret deres</dt><dd>${svarTekst(o, o.svar)}</dd><dt>Poeng</dt><dd>${poengT(o.poeng || 0)} av ${poengT(o.maks)}${sifferMerknad(o)}</dd>` : ""}</dl>
         ${o.type !== "tall" ? `<ul class="jk-alt">${o.alternativer.map((a, i) => `<li><b>${BOKST[i]}</b> ${esc(a)}</li>`).join("")}</ul>` : ""}
-        ${feilMerknad(o, egen)}${o.forklaring ? `<p class="jk-forklaring">${esc(o.forklaring)}</p>` : ""}</div>`).join("")}</div>`;
+        ${feilMerknad(o, egen)}${o.forklaring ? `<p class="jk-forklaring">${esc(o.forklaring)}</p>` : ""}</div>`).join("")}
+        ${egen && l.innlevering != null ? `<p class="jk-dempet">Innleveringspoeng: ${l.innlevering} av 1${l.innlevering ? "" : " (luka ble ikke levert)"}.</p>` : ""}</div>`;
       // losning er HTML fra databasen (bare du kan skrive den), og sendes først når fristen er ute
       if (l.losning) html += `<details class="jk-losning" open><summary>Løsningsforslag</summary><div class="jk-innhold">${l.losning}</div></details>`;
       ut.innerHTML = html; koblePdf(l); return;
@@ -390,7 +393,7 @@
     }).join("");
     ut.innerHTML = `<p class="jk-dempet">${t.klasser.length} ${t.klasser.length === 1 ? "klasse" : "klasser"} med i ${FAGNAVN[fag]}.
       ${t.ferdige.length ? `Poeng fra ${t.ferdige.length === 1 ? "luke " + t.ferdige[0] : "lukene " + t.ferdige.join(", ")} (maks ${poengT(t.maks)}).` : "Poengene kommer når fristen for de første lukene er ute."}
-      ✓ betyr levert.</p>
+      ✓ betyr levert. Hver levert luke gir 1 innleveringspoeng, og det er med i tallene.</p>
       <div class="tabell-ramme"><table class="sim-tabell jk-tabell"><thead><tr><th>Plass</th><th>Lag</th><th>Skole</th>
       ${nr.map((n) => `<th>${n}</th>`).join("")}<th>Sum</th></tr></thead><tbody>${rader}</tbody></table></div>`;
   }
