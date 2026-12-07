@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="nb">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Svar på avstemning – fysikklab.no</title>
+  <meta name="description" content="Skriv koden fra tavla og svar på spørsmålet læreren viser. Svaret er anonymt.">
+  <script src="../js/tema.js"></script>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="icon" href="../favicon.ico" sizes="32x32">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png">
+</head>
+<body>
+  <a class="hopp" href="#innhold">Hopp til innholdet</a>
+  <header class="topp">
+    <div class="ramme">
+      <a class="logo" href="../">fysikklab<span>.no</span></a>
+      <nav aria-label="Hovedmeny"><ul class="meny">
+        <li><a href="../simuleringer">Simuleringer</a></li>
+        <li><a href="../undervisningsopplegg">Undervisningsopplegg</a></li>
+        <li><a href="../programmering">Programmering</a></li>
+        <li><a href="../om-meg">Om meg</a></li>
+      </ul></nav>
+      <button id="tema-knapp" class="tema-knapp" type="button" aria-label="Bytt mellom lys og mørk modus">
+        <svg class="ikon-sol" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9L7 7M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg>
+        <svg class="ikon-mane" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg>
+      </button>
+    </div>
+  </header>
+  <main id="innhold">
+    <section class="side sim-side">
+      <div class="ramme">
+        <p class="brodsmuler"><a href="../">fysikklab.no</a> / Avstemning</p>
+        <h1>Svar på avstemning</h1>
+
+        <div id="av-app" class="av-app av-elev" data-rolle="elev">
+          <noscript><p class="jk-merknad">Avstemningen trenger JavaScript.</p></noscript>
+          <p id="av-melding" class="jk-melding" role="status" hidden></p>
+          <form id="av-bli-med" class="av-bli-med" hidden>
+            <label for="av-kode">Koden på tavla</label>
+            <input id="av-kode" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="5" inputmode="text" placeholder="ABCDE">
+            <button type="submit" class="knapp">Bli med</button>
+          </form>
+          <div id="av-okt" hidden></div>
+        </div>
+
+        <p class="jk-dempet av-lærerlenke">Er du lærer? <a href="laerer">Start en avstemning</a>.</p>
+      </div>
+    </section>
+  </main>
+  <footer class="bunn">
+    <div class="ramme">
+      <span>© 2026 fysikklab.no</span>
+      <span>Svaret ditt er anonymt og slettes etter ett døgn.</span>
+    </div>
+  </footer>
+  <script src="../js/felles.js"></script>
+  <script src="../js/jk-api.js"></script>
+  <script src="../js/avstemning.js"></script>
+</body>
+</html>

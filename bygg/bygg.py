@@ -15,6 +15,8 @@ Hva som bygges:
     kompetansemaal.py                            lærersiden opplegg/kompetansemaal.html (bygges sist, leser titlene fra de andre sidene)
     kilder/utdanningsvalg/*.html                 opplegget for 10. klasse på fysikklab.no/utdanningsvalg (ikke lenket fra resten av sida)
     kilder/joulekalender/*.html                  joulekalenderen på fysikklab.no/joulekalender (data og fasit ligger i Supabase, ikke her)
+    kilder/avstemning/*.html                     avstemning i klassen: elevsiden (index) og lærersiden (laerer). SQL i supabase/avstemning.sql
+    Til slutt lager indeks.py søkeindeksen sok.json, sitemap.xml og robots.txt.
 
 Etterpå: Kodeblokkene på programmeringssidene gjøres om til kjørbare Python-bokser (PY_SIDER under),
 og knappen «Last ned elevark (PDF)» settes inn hvis PDF-en finnes i elevark/.
@@ -101,7 +103,7 @@ def modul(navn):
 def kilder(tmp):
     """Alle kildefilene som (mappe, navn, sti til kilde)."""
     ut = []
-    for mappe in ["opplegg", "sim", "programmering", "utdanningsvalg", "joulekalender"]:
+    for mappe in ["opplegg", "sim", "programmering", "utdanningsvalg", "joulekalender", "avstemning"]:
         for f in sorted(os.listdir(os.path.join(HER, "kilder", mappe))):
             if f.endswith(".html"):
                 ut.append((mappe, f[:-5], os.path.join(HER, "kilder", mappe, f)))
@@ -138,9 +140,12 @@ def main():
                 print(f"--- {mappe}/{navn}.html ville blitt endret:")
                 sys.stdout.writelines(list(difflib.unified_diff(gammel.splitlines(True), s.splitlines(True), n=1))[:40])
         if not sjekk:
+            os.makedirs(os.path.dirname(mål), exist_ok=True)
             open(mål, "w", encoding="utf-8").write(s)
     shutil.rmtree(tmp)
     print(f"{len(sider)} sider bygget, {endret} {'ville blitt endret' if sjekk else 'endret'}")
+    # Søkeindeksen, sitemap.xml og robots.txt for hele nettstedet (også de håndskrevne sidene)
+    if not sjekk: print(f"sok.json og sitemap.xml: {modul('indeks').lag()} sider")
 
 if __name__ == "__main__":
     main()

@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="nb">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Avstemning i klassen – fysikklab.no</title>
+  <meta name="description" content="Vis et flervalgsspørsmål på tavla og la elevene svare anonymt på mobilen. Se fordelingen med en gang, la elevene diskutere og stem på nytt. Gratis, uten innlogging.">
+  <script src="../js/tema.js"></script>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="icon" href="../favicon.ico" sizes="32x32">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png">
+</head>
+<body>
+  <a class="hopp" href="#innhold">Hopp til innholdet</a>
+  <header class="topp">
+    <div class="ramme">
+      <a class="logo" href="../">fysikklab<span>.no</span></a>
+      <nav aria-label="Hovedmeny"><ul class="meny">
+        <li><a href="../simuleringer">Simuleringer</a></li>
+        <li><a href="../undervisningsopplegg" aria-current="page">Undervisningsopplegg</a></li>
+        <li><a href="../programmering">Programmering</a></li>
+        <li><a href="../om-meg">Om meg</a></li>
+      </ul></nav>
+      <button id="tema-knapp" class="tema-knapp" type="button" aria-label="Bytt mellom lys og mørk modus">
+        <svg class="ikon-sol" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9L7 7M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg>
+        <svg class="ikon-mane" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg>
+      </button>
+    </div>
+  </header>
+  <main id="innhold">
+    <section class="side sim-side">
+      <div class="ramme">
+        <p class="brodsmuler"><a href="../undervisningsopplegg">Undervisningsopplegg</a> / Avstemning i klassen</p>
+        <h1>Avstemning i klassen</h1>
+        <p class="ingress">Vis et spørsmål på tavla, og la elevene svare anonymt på mobilen. Du ser fordelingen med en gang. La elevene diskutere med sidemannen, og stem på nytt. Bruk begrepstestene på fysikklab.no, eller dine egne spørsmål.</p>
+
+        <div id="av-app" class="av-app" data-rolle="laerer">
+          <noscript><p class="jk-merknad">Avstemningen trenger JavaScript.</p></noscript>
+          <p id="av-melding" class="jk-melding" role="status" hidden></p>
+          <form id="av-start" class="av-start" hidden>
+            <label for="av-test">Spørsmål
+              <select id="av-test">
+                <optgroup label="Fysikk 1">
+                  <option value="begrep-krefter">Begrepstest: krefter og bevegelse</option>
+                  <option value="begrep-energi">Begrepstest: arbeid og energi</option>
+                  <option value="begrep-bevegelsesmengde">Begrepstest: bevegelsesmengde og støt</option>
+                </optgroup>
+                <optgroup label="Fysikk 2">
+                  <option value="begrep-kast-sirkel">Begrepstest: kast og sirkelbevegelse</option>
+                  <option value="begrep-gravitasjon">Begrepstest: gravitasjon og generell relativitetsteori</option>
+                  <option value="begrep-felt">Begrepstest: elektriske og magnetiske felt</option>
+                  <option value="begrep-induksjon">Begrepstest: elektromagnetisk induksjon</option>
+                  <option value="begrep-kvantefysikk">Begrepstest: kvantefysikk</option>
+                  <option value="begrep-relativitet">Begrepstest: spesiell relativitetsteori</option>
+                </optgroup>
+                <optgroup label="Egne spørsmål">
+                  <option value="">Egne spørsmål som jeg viser på tavla</option>
+                </optgroup>
+              </select>
+            </label>
+            <label for="av-antall" class="av-antall-valg" hidden>Antall alternativer
+              <select id="av-antall"><option>2</option><option>3</option><option selected>4</option><option>5</option><option>6</option></select>
+            </label>
+            <p><button type="submit" class="knapp">Start avstemningen</button></p>
+          </form>
+          <div id="av-okt" hidden></div>
+        </div>
+
+        <div class="tekst opplegg">
+          <h2>Slik bruker du det</h2>
+          <ol>
+            <li>Velg en begrepstest eller egne spørsmål, og trykk «Start avstemningen». Du får en kode.</li>
+            <li>Elevene går til <strong>fysikklab.no/stem</strong> og skriver koden, eller skanner QR-koden. De trenger ikke logge inn.</li>
+            <li>Spørsmålet vises på tavla og på mobilene. Elevene svarer, og du ser hvor mange som har svart. Fordelingen holdes skjult til du trykker «Vis resultatet».</li>
+            <li>Er klassen delt, ber du elevene overbevise sidemannen og trykker «Ny runde». Da ser du fordelingen før og etter diskusjonen.</li>
+            <li>Trykk «Vis riktig svar» for å vise svaret og forklaringen på tavla og mobilene, og gå videre til neste spørsmål.</li>
+          </ol>
+          <p>Med egne spørsmål viser du spørsmålet selv, for eksempel i en presentasjon, og elevene får bare bokstavene på mobilen.</p>
+          <h2>Personvern</h2>
+          <p>Elevene skriver ikke navn, og ingen kan se hva én elev har svart. Hver mobil får en tilfeldig id, så hver elev bare teller én gang. Avstemningen og svarene slettes automatisk etter ett døgn.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="bunn">
+    <div class="ramme">
+      <span>© 2026 fysikklab.no</span>
+      <span>Elevene svarer anonymt. Svarene slettes etter ett døgn.</span>
+    </div>
+  </footer>
+  <script src="../js/felles.js"></script>
+  <script src="../js/jk-api.js"></script>
+  <script src="../js/avstemning.js"></script>
+</body>
+</html>

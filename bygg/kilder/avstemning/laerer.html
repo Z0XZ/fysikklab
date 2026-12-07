@@ -1,0 +1,57 @@
+tittel: Avstemning i klassen – fysikklab.no
+beskrivelse: Vis et flervalgsspørsmål på tavla og la elevene svare anonymt på mobilen. Se fordelingen med en gang, la elevene diskutere og stem på nytt. Gratis, uten innlogging.
+fagside: undervisningsopplegg.html
+fag: Undervisningsopplegg
+tema: Avstemning i klassen
+script: jk-api.js,avstemning.js
+meny: undervisningsopplegg.html
+bunn: Elevene svarer anonymt. Svarene slettes etter ett døgn.
+---
+<h1>Avstemning i klassen</h1>
+<p class="ingress">Vis et spørsmål på tavla, og la elevene svare anonymt på mobilen. Du ser fordelingen med en gang. La elevene diskutere med sidemannen, og stem på nytt. Bruk begrepstestene på fysikklab.no, eller dine egne spørsmål.</p>
+
+<div id="av-app" class="av-app" data-rolle="laerer">
+  <noscript><p class="jk-merknad">Avstemningen trenger JavaScript.</p></noscript>
+  <p id="av-melding" class="jk-melding" role="status" hidden></p>
+  <form id="av-start" class="av-start" hidden>
+    <label for="av-test">Spørsmål
+      <select id="av-test">
+        <optgroup label="Fysikk 1">
+          <option value="begrep-krefter">Begrepstest: krefter og bevegelse</option>
+          <option value="begrep-energi">Begrepstest: arbeid og energi</option>
+          <option value="begrep-bevegelsesmengde">Begrepstest: bevegelsesmengde og støt</option>
+        </optgroup>
+        <optgroup label="Fysikk 2">
+          <option value="begrep-kast-sirkel">Begrepstest: kast og sirkelbevegelse</option>
+          <option value="begrep-gravitasjon">Begrepstest: gravitasjon og generell relativitetsteori</option>
+          <option value="begrep-felt">Begrepstest: elektriske og magnetiske felt</option>
+          <option value="begrep-induksjon">Begrepstest: elektromagnetisk induksjon</option>
+          <option value="begrep-kvantefysikk">Begrepstest: kvantefysikk</option>
+          <option value="begrep-relativitet">Begrepstest: spesiell relativitetsteori</option>
+        </optgroup>
+        <optgroup label="Egne spørsmål">
+          <option value="">Egne spørsmål som jeg viser på tavla</option>
+        </optgroup>
+      </select>
+    </label>
+    <label for="av-antall" class="av-antall-valg" hidden>Antall alternativer
+      <select id="av-antall"><option>2</option><option>3</option><option selected>4</option><option>5</option><option>6</option></select>
+    </label>
+    <p><button type="submit" class="knapp">Start avstemningen</button></p>
+  </form>
+  <div id="av-okt" hidden></div>
+</div>
+
+<div class="tekst opplegg">
+  <h2>Slik bruker du det</h2>
+  <ol>
+    <li>Velg en begrepstest eller egne spørsmål, og trykk «Start avstemningen». Du får en kode.</li>
+    <li>Elevene går til <strong>fysikklab.no/stem</strong> og skriver koden, eller skanner QR-koden. De trenger ikke logge inn.</li>
+    <li>Spørsmålet vises på tavla og på mobilene. Elevene svarer, og du ser hvor mange som har svart. Fordelingen holdes skjult til du trykker «Vis resultatet».</li>
+    <li>Er klassen delt, ber du elevene overbevise sidemannen og trykker «Ny runde». Da ser du fordelingen før og etter diskusjonen.</li>
+    <li>Trykk «Vis riktig svar» for å vise svaret og forklaringen på tavla og mobilene, og gå videre til neste spørsmål.</li>
+  </ol>
+  <p>Med egne spørsmål viser du spørsmålet selv, for eksempel i en presentasjon, og elevene får bare bokstavene på mobilen.</p>
+  <h2>Personvern</h2>
+  <p>Elevene skriver ikke navn, og ingen kan se hva én elev har svart. Hver mobil får en tilfeldig id, så hver elev bare teller én gang. Avstemningen og svarene slettes automatisk etter ett døgn.</p>
+</div>

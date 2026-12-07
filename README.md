@@ -48,6 +48,10 @@ Ren HTML, CSS og JavaScript uten byggesteg. Se siden lokalt med `python3 bygg/vi
 | `js/pykjorer.js`, `js/pyarbeider.js`, `js/vendor/codemirror/` | Kjørbare Python-bokser på programmeringssidene (Pyodide i en Web Worker, CodeMirror 5 som editor, MIT-lisens) |
 | `jupyter/`, `jupyterlite/` | JupyterLite: Jupyter i nettleseren. `jupyter/` er den ferdige appen, `jupyterlite/` har notatbøkene og byggeoppskriften |
 | `elevark/` | Elevark som PDF (uten fasit), laget med LaTeX fra oppgavene på sidene |
+| `js/verktoy.js`, `sok.json` | Søk og «Vis for klassen» (QR-kode, kort adresse, innstillingene i simuleringen i lenken) i toppmenyen på alle sider. Lastes av `js/tema.js`. Søkeindeksen lages av `bygg/indeks.py` |
+| `sitemap.xml`, `robots.txt` | For søkemotorer. Lages av `bygg/indeks.py` (kjøres av `bygg/bygg.py`) |
+| `avstemning/`, `js/avstemning.js`, `stem.html` | Avstemning i klassen: lærersiden `avstemning/laerer` og elevsiden `avstemning/` (kort adresse fysikklab.no/stem). SQL i `bygg/supabase/avstemning.sql` |
+| `js/vendor/qrcode/` | QR-koder (qrcode-generator 1.4.4, MIT-lisens) |
 | `CNAME` | Domenet for GitHub Pages |
 
 ## Python i nettleseren

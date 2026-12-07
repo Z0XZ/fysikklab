@@ -120,3 +120,14 @@
     temaKnapp.before(knapp);
   });
 })();
+
+// Søk og «Vis for klassen» i toppmenyen (js/verktoy.js). Lastes herfra, så alle sidene får dem.
+(function () {
+  const meg = document.currentScript;
+  if (!meg) return;
+  window.FL_ROT = new URL("../", meg.src).href;   // rota til nettstedet, også når siden ligger i en undermappe
+  const s = document.createElement("script");
+  s.src = window.FL_ROT + "js/verktoy.js";
+  s.defer = true;
+  document.head.append(s);
+})();

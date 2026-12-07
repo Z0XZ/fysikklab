@@ -1,0 +1,23 @@
+tittel: Svar på avstemning – fysikklab.no
+beskrivelse: Skriv koden fra tavla og svar på spørsmålet læreren viser. Svaret er anonymt.
+fagside: index.html
+fag: fysikklab.no
+tema: Avstemning
+script: jk-api.js,avstemning.js
+meny: -
+bunn: Svaret ditt er anonymt og slettes etter ett døgn.
+---
+<h1>Svar på avstemning</h1>
+
+<div id="av-app" class="av-app av-elev" data-rolle="elev">
+  <noscript><p class="jk-merknad">Avstemningen trenger JavaScript.</p></noscript>
+  <p id="av-melding" class="jk-melding" role="status" hidden></p>
+  <form id="av-bli-med" class="av-bli-med" hidden>
+    <label for="av-kode">Koden på tavla</label>
+    <input id="av-kode" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="5" inputmode="text" placeholder="ABCDE">
+    <button type="submit" class="knapp">Bli med</button>
+  </form>
+  <div id="av-okt" hidden></div>
+</div>
+
+<p class="jk-dempet av-lærerlenke">Er du lærer? <a href="laerer">Start en avstemning</a>.</p>
