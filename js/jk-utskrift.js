@@ -80,8 +80,7 @@
     .ju-del-tittel { font-weight: 600; }
     .ju-valg { list-style: none; padding: 0; margin: 1.5mm 0 0; }
     .ju-valg li { display: flex; gap: 2.5mm; margin: 1.2mm 0; }
-    .ju-valg.ju-to { display: grid; grid-template-columns: 1fr 1fr; column-gap: 5mm; }
-    .ju-valg.ju-to li { margin: .6mm 0; }
+    .ju-valg.ju-to li { margin: .5mm 0; }
     .ju-boks { flex: none; width: 3.8mm; height: 3.8mm; border: .8pt solid var(--blekk); border-radius: .6mm; margin-top: .6mm; }
     .ju-merknad { font-size: 8.5pt; color: var(--dempet); margin: 1mm 0 0; }
     .ju-bunn { display: flex; justify-content: center; align-items: center; gap: 2mm; margin-top: 4mm; font-size: 8pt; color: var(--dempet); break-inside: avoid; }
@@ -119,7 +118,8 @@
     const visste = [];
     // (i quizen blir den stående i teksten, så den ikke havner alene på en egen side)
     const quiz = (l.oppgaver || []).some((o) => o.type === "enkeltvalg");
-    const innhold = quiz ? l.innhold || "" : (l.innhold || "").replace(/<aside class="jk-visste">[\s\S]*?<\/aside>/g, (m) => { visste.push(m); return ""; });
+    // Tips til læreren skal ikke med på arket elevene får
+    const innhold = quiz ? (l.innhold || "").replace(/<div class="jk-data jk-laerertips">[\s\S]*?<\/div>/g, "") : (l.innhold || "").replace(/<aside class="jk-visste">[\s\S]*?<\/aside>/g, (m) => { visste.push(m); return ""; });
     const snø = [[3, 1, 6], [11, 11, 4.5], [0, 13, 3.5], [16, 2, 3.5]]
       .map(([x, y, s]) => `<svg class="ju-sno" style="left:${x}mm;top:${y}mm;width:${s}mm;height:${s}mm" aria-hidden="true"><use href="#sno"/></svg>`).join("");
     return `<!doctype html><html lang="nb"><head><meta charset="utf-8">

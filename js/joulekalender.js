@@ -271,7 +271,7 @@
         ${kanSvare ? `<p class="jk-dempet jk-hint">Svar med riktig antall gjeldende siffer. Du kan bruke tierpotenser, for eksempel 2,4·10^5.</p>` : ""}`;
     }
     if (o.type === "enkeltvalg") {
-      return `<ul class="jk-valg">${o.alternativer.map((a, i) => `<li><label><input type="radio" name="jk-ev-${o.id}" data-id="${o.id}" value="${BOKST[i]}"
+      return `<ul class="jk-valg jk-valg-liste">${o.alternativer.map((a, i) => `<li><label><input type="radio" name="jk-ev-${o.id}" data-id="${o.id}" value="${BOKST[i]}"
         ${s && s.valgt.includes(BOKST[i]) ? "checked" : ""} ${dis}> <b>${BOKST[i]}</b> ${esc(a)}</label></li>`).join("")}</ul>`;
     }
     if (o.type === "flervalg") {

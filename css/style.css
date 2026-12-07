@@ -795,6 +795,7 @@ h2[data-tid]::after { content: attr(data-tid); display: inline-block; vertical-a
 .jk-tolkning.feil { color: var(--f1); }
 .jk-valg { display: grid; grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr)); gap: .3rem 1rem; margin: .4rem 0 0; padding: 0; list-style: none; }
 .jk-valg label { display: flex; gap: .45rem; align-items: baseline; cursor: pointer; }
+.jk-valg-liste { grid-template-columns: minmax(0, 1fr); max-width: 44rem; gap: .35rem; }
 .jk-alt { margin: .5rem 0 0; padding-left: 1.2rem; font-size: .9375rem; color: var(--dempet); list-style: none; }
 .jk-rangering { margin: .4rem 0 0; padding-left: 1.6rem; }
 .jk-rangering li { padding: .3rem 0; border-bottom: 1px solid var(--rute); }
