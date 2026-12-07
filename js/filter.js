@@ -3,7 +3,7 @@
 //   <div class="tema-blokk"><h2>Fysikk 1 · Krefter</h2> <ul class="sim-kort-liste"><li>…</li></ul> </div>
 // Faget hentes fra «Fysikk 1 · » / «Fysikk 2 · » i overskriften (eller fra <h1 class="kurs-tittel f1"> hvis siden bare har ett fag).
 // Blokker uten fag (for eksempel «Til læreren») vises alltid når ingen tema er valgt.
-// En blokk uten fag med data-kategori (for eksempel «Lærerverktøy») får i tillegg sin egen knapp i temaraden.
+// En blokk uten fag med data-kategori får i tillegg sin egen knapp i temaraden.
 // Et kort kan høre til flere temaer med data-tema="Elektriske felt og krefter|Magnetiske felt og krefter",
 // og til begge fagene med data-fag="begge".
 // Faget er det samme valget som i nedfallsmenyen øverst (window.Fag i js/tema.js), så det følger med fra side til side.

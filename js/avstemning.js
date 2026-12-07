@@ -114,8 +114,35 @@
       stopp = hvert(2000, async () => { await oppdaterRes(); tegnTall(); });
     }
 
+    // Venterommet: QR-kode, adresse og kode, og hvor mange som er med. Spørsmålet vises ikke før læreren starter.
+    // (startet mangler i økter fra før venterommet kom, og de regnes som startet)
+    function tegnVenterom() {
+      const t = s.tilstand, n = test ? test.sp.length : null;
+      okt.innerHTML = `<div class="av-panel av-venterom">
+        <div class="av-venterom-innhold">
+          <div class="av-venterom-qr">${qrSvg}</div>
+          <div>
+            <p class="av-venterom-tittel">${test ? esc(test.tittel) : "Egne spørsmål"}${n ? ` · ${n} spørsmål` : ""}</p>
+            <p class="av-ga-til-stor">Gå til <strong>fysikklab.no/stem</strong> og skriv koden</p>
+            <p class="av-stor-kode">${esc(t.kode)}</p>
+            <p class="av-deltakere" aria-live="polite"></p>
+          </div>
+        </div>
+        <div class="av-knapper">
+          <button type="button" class="knapp" data-g="start">Start første spørsmål</button>
+          <span class="jk-dempet">Elever som kommer senere, kan bli med etter at du har startet.</span>
+          <span class="av-skille"></span>
+          <button type="button" class="knapp lys" data-g="fullskjerm">Fullskjerm</button>
+          <button type="button" class="knapp lys" data-g="avslutt">Avslutt</button>
+        </div>
+      </div>`;
+      tegnTall();
+      kobleKnapper(t, null);
+    }
+
     function tegn() {
       const t = s.tilstand, sp = test ? test.sp[t.spm] : null, n = test ? test.sp.length : null;
+      if (t.startet === false) { tegnVenterom(); return; }
       const harR2 = t.runde === 2;
       okt.innerHTML = `<div class="av-panel">
         <div class="av-kode-boks">
@@ -146,10 +173,14 @@
       </div>`;
       tegnTall();
       okt.querySelector(".av-qr-liten").onclick = storQR;
+      kobleKnapper(t, sp);
+    }
+    function kobleKnapper(t, sp) {
       for (const k of okt.querySelectorAll("[data-g]")) {
         const g = k.dataset.g;
         if (g === "antall") { k.onchange = () => styr({ antall: Number(k.value) }); continue; }
         k.onclick = () => {
+          if (g === "start") { visRes = false; styr({ startet: true, spm: 0, runde: 1, aapen: true, fasit: null, ...(test ? { antall: test.sp[0].alt.length } : {}) }); }
           if (g === "aapen") styr({ aapen: !t.aapen });
           if (g === "vis") { visRes = !visRes; tegn(); }
           if (g === "runde") { visRes = false; styr({ runde: 2, aapen: true, fasit: null }); }
@@ -176,8 +207,12 @@
       const t = s.tilstand, sp = test ? test.sp[t.spm] : null;
       const r1 = res.runder["1"] || {}, r2 = res.runder["2"] || {};
       const n1 = Object.values(r1).reduce((a, b) => a + b, 0), n2 = Object.values(r2).reduce((a, b) => a + b, 0);
+      const med = res.elever || 0;
+      const d = okt.querySelector(".av-deltakere");
+      if (d) d.innerHTML = med ? `<strong>${med}</strong> ${med === 1 ? "elev er med" : "elever er med"}` : "Venter på elevene …";
+      const av = (n) => (med ? `${n} av ${med} har svart` : `${n} svar`);
       const el = okt.querySelector(".av-antall");
-      if (el) el.innerHTML = `${t.runde === 2 ? `Runde 1: ${n1} svar · runde 2: <strong>${n2} svar</strong>` : `<strong>${n1} svar</strong>`}${t.aapen ? ' <span class="av-aapen">● åpen</span>' : " · stengt"}`;
+      if (el) el.innerHTML = `${t.runde === 2 ? `Runde 1: ${n1} svar · runde 2: <strong>${av(n2)}</strong>` : `<strong>${av(n1)}</strong>`}${t.aapen ? ' <span class="av-aapen">● åpen</span>' : " · stengt"}`;
       const r = okt.querySelector(".av-resultat");
       if (r) r.innerHTML = stolper(t.antall, res.runder, t.fasit, sp ? sp.alt : null, visRes || !!t.fasit)
         + (t.runde === 2 && (visRes || t.fasit) ? '<p class="av-tegnforklaring"><span class="r1"></span> før diskusjonen <span class="r2"></span> etter diskusjonen</p>' : "");
@@ -218,7 +253,10 @@
       k = String(k || "").trim().toUpperCase();
       if (k.length !== 5) { melding("Koden har 5 tegn. Se på tavla.", "feil"); return; }
       try {
-        t = await rpc("fl_status", { p_kode: k });
+        // fl_bli_med registrerer eleven, så læreren ser hvor mange som er med. Mangler funksjonen (SQL-en er ikke
+        // oppdatert i Supabase), brukes fl_status, og avstemningen virker som før, bare uten venterom.
+        t = await rpc("fl_bli_med", { p_kode: k, p_elev: elevId })
+          .catch((e) => (/fl_bli_med/.test(e.message) ? rpc("fl_status", { p_kode: k }) : Promise.reject(e)));
         kode = k; melding("");
         history.replaceState(null, "", "?k=" + k);
         test = t.test ? await hentTest(t.test).catch(() => null) : null;
@@ -233,6 +271,11 @@
     }
 
     function tegn() {
+      if (t.startet === false) {
+        okt.innerHTML = `<p class="av-hode"><span>${test ? esc(test.tittel) : "Avstemning"}</span><span class="jk-dempet">Kode ${esc(kode)}</span></p>
+          <div class="av-venter"><p class="av-venter-stor">Du er med!</p><p>Vent til læreren starter. Spørsmålet kommer opp her av seg selv.</p></div>`;
+        return;
+      }
       const sp = test ? test.sp[t.spm] : null;
       const mitt = hent(sessionStorage, nokkel());
       const kan = t.aapen && !t.fasit;

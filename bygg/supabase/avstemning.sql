@@ -1,7 +1,7 @@
 -- Avstemning i klassen på fysikklab.no/avstemning: læreren viser et spørsmål på tavla, elevene svarer anonymt på mobilen.
 -- Lim inn hele fila i SQL Editor i Supabase (samme prosjekt som joulekalenderen) og trykk Run. Fila kan kjøres på nytt.
 --
--- Sikkerhet: Nettsiden får ikke lese tabellene direkte, bare kalle funksjonene fl_ny_okt, fl_styr, fl_status, fl_stem
+-- Sikkerhet: Nettsiden får ikke lese tabellene direkte, bare kalle funksjonene fl_ny_okt, fl_styr, fl_status, fl_bli_med, fl_stem
 -- og fl_resultat. Elevene har ingen navn, bare en tilfeldig id fra nettleseren. Bare læreren (med den hemmelige nøkkelen
 -- fra fl_ny_okt) kan styre en økt og se resultatene. Økter slettes automatisk etter ett døgn.
 
@@ -29,13 +29,28 @@ create table if not exists fl_stemmer (
   primary key (okt_id, spm, runde, elev)
 );
 
+-- Venterom (fra 7.12.2026): før læreren starter, ser elevene ingen spørsmål og kan ikke svare.
+-- Økter som fantes da kolonnen kom, regnes som startet. Nye økter starter i venterommet.
+alter table fl_okter add column if not exists startet boolean not null default true;
+alter table fl_okter alter column startet set default false;
+
+-- Elevene som er med i en økt (bare en tilfeldig id), så læreren ser hvor mange som har koblet seg på.
+-- Elever kan bli med når som helst, også etter at læreren har startet.
+create table if not exists fl_deltakere (
+  okt_id uuid not null references fl_okter on delete cascade,
+  elev uuid not null,
+  kom timestamptz not null default now(),
+  primary key (okt_id, elev)
+);
+
 alter table fl_okter enable row level security;
 alter table fl_stemmer enable row level security;
+alter table fl_deltakere enable row level security;
 
 -- Tilstanden elevene ser (uten hemmelig nøkkel)
 create or replace function fl_tilstand(o fl_okter) returns json language sql stable as $$
   select json_build_object('kode', o.kode, 'test', o.test, 'spm', o.spm, 'antall', o.antall, 'runde', o.runde,
-    'aapen', o.aapen, 'fasit', o.fasit, 'endret', o.endret)
+    'aapen', o.aapen, 'fasit', o.fasit, 'startet', o.startet, 'endret', o.endret)
 $$;
 
 -- Ny økt. p_test er en begrepstest (for eksempel begrep-energi) eller null for egne spørsmål på tavla.
@@ -59,7 +74,7 @@ begin
   return json_build_object('kode', o.kode, 'hemmelig', o.hemmelig, 'tilstand', fl_tilstand(o));
 end $$;
 
--- Læreren endrer tilstanden: p_tilstand = {"spm": 2, "antall": 4, "runde": 1, "aapen": true, "fasit": null}.
+-- Læreren endrer tilstanden: p_tilstand = {"startet": true, "spm": 2, "antall": 4, "runde": 1, "aapen": true, "fasit": null}.
 -- Felt som mangler, blir som før. "fasit": null fjerner fasiten.
 create or replace function fl_styr(p_kode text, p_hemmelig uuid, p_tilstand jsonb) returns json
 language plpgsql volatile security definer set search_path = public as $$
@@ -73,11 +88,26 @@ begin
       antall = coalesce((p_tilstand->>'antall')::int, antall),
       runde = coalesce((p_tilstand->>'runde')::int, runde),
       aapen = coalesce((p_tilstand->>'aapen')::boolean, aapen),
+      startet = coalesce((p_tilstand->>'startet')::boolean, startet),
       fasit = case when p_tilstand ? 'fasit' then p_tilstand->>'fasit' else fasit end,
       endret = now()
     where id = o.id returning * into o;
   exception when others then raise exception 'Ugyldig tilstand.';
   end;
+  return fl_tilstand(o);
+end $$;
+
+-- En elev kobler seg på, før eller etter at læreren har startet. Gir samme tilstand som fl_status.
+create or replace function fl_bli_med(p_kode text, p_elev uuid) returns json
+language plpgsql volatile security definer set search_path = public as $$
+declare o fl_okter;
+begin
+  select * into o from fl_okter where kode = upper(btrim(p_kode)) and opprettet > now() - interval '1 day';
+  if not found then raise exception 'Fant ingen avstemning med koden %. Sjekk koden på tavla.', upper(btrim(p_kode)); end if;
+  if not exists (select 1 from fl_deltakere where okt_id = o.id and elev = p_elev) then
+    if (select count(*) from fl_deltakere where okt_id = o.id) >= 500 then raise exception 'Avstemningen er full.'; end if;
+    insert into fl_deltakere (okt_id, elev) values (o.id, p_elev) on conflict do nothing;
+  end if;
   return fl_tilstand(o);
 end $$;
 
@@ -98,7 +128,7 @@ declare o fl_okter;
 begin
   select * into o from fl_okter where kode = upper(btrim(p_kode)) and opprettet > now() - interval '1 day';
   if not found then raise exception 'Fant ingen avstemning med denne koden.'; end if;
-  if not o.aapen or o.spm <> p_spm or o.runde <> p_runde then raise exception 'Avstemningen for dette spørsmålet er stengt.'; end if;
+  if not o.startet or not o.aapen or o.spm <> p_spm or o.runde <> p_runde then raise exception 'Avstemningen for dette spørsmålet er stengt.'; end if;
   if p_valg !~ '^[A-F]$' or position(p_valg in left('ABCDEF', o.antall)) = 0 then raise exception 'Ugyldig svar.'; end if;
   insert into fl_stemmer (okt_id, spm, runde, elev, valg) values (o.id, o.spm, o.runde, p_elev, p_valg)
   on conflict (okt_id, spm, runde, elev) do update set valg = excluded.valg, levert = now();
@@ -118,13 +148,14 @@ begin
       select runde, json_object_agg(valg, n) as fordeling from (
         select runde, valg, count(*) as n from fl_stemmer where okt_id = o.id and spm = o.spm group by runde, valg) t
       group by runde) r), '{}'::json),
-    'elever', (select count(distinct elev) from fl_stemmer where okt_id = o.id)
+    'elever', (select count(*) from (select elev from fl_deltakere where okt_id = o.id
+                union select elev from fl_stemmer where okt_id = o.id) e)
   );
 end $$;
 
-revoke all on fl_okter, fl_stemmer from anon, authenticated;
+revoke all on fl_okter, fl_stemmer, fl_deltakere from anon, authenticated;
 revoke all on function fl_tilstand(fl_okter) from public, anon, authenticated;
-revoke all on function fl_ny_okt(text, int), fl_styr(text, uuid, jsonb), fl_status(text), fl_stem(text, uuid, int, int, text),
+revoke all on function fl_ny_okt(text, int), fl_styr(text, uuid, jsonb), fl_status(text), fl_bli_med(text, uuid), fl_stem(text, uuid, int, int, text),
   fl_resultat(text, uuid) from public;
-grant execute on function fl_ny_okt(text, int), fl_styr(text, uuid, jsonb), fl_status(text), fl_stem(text, uuid, int, int, text),
+grant execute on function fl_ny_okt(text, int), fl_styr(text, uuid, jsonb), fl_status(text), fl_bli_med(text, uuid), fl_stem(text, uuid, int, int, text),
   fl_resultat(text, uuid) to anon, authenticated;

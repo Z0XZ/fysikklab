@@ -1096,3 +1096,23 @@ h2[data-tid]::after { content: attr(data-tid); display: inline-block; vertical-a
 .av-status { font-size: 1.0625rem; }
 
 .av-start[hidden], .av-bli-med[hidden], .av-app [hidden] { display: none; }
+/* Venterommet */
+.av-venterom-innhold { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 2rem; align-items: center; margin-bottom: 1.25rem; }
+.av-venterom-qr { width: min(22rem, 40vh); aspect-ratio: 1; }
+.av-venterom-qr svg { width: 100%; height: 100%; border-radius: 6px; }
+.av-venterom-tittel { margin: 0 0 .6rem; color: var(--dempet); }
+.av-ga-til-stor { margin: 0; font-size: 1.35rem; }
+.av-venterom .av-stor-kode { margin: .2rem 0 .6rem; }
+.av-deltakere { margin: 0; font-size: 1.35rem; }
+.av-deltakere strong { font-size: 2rem; color: var(--f2); }
+.av-panel.av-venterom:fullscreen { display: flex; flex-direction: column; justify-content: center; }
+.av-panel.av-venterom:fullscreen .av-venterom-qr { width: min(34rem, 60vh); }
+@media (max-width: 760px) { .av-venterom-innhold { grid-template-columns: 1fr; } .av-venterom-qr { margin-inline: auto; } }
+.av-venter { margin: 1.5rem 0; padding: 1.5rem; text-align: center; border: 1.5px dashed var(--f2); border-radius: 8px; }
+.av-venter-stor { margin: 0 0 .4rem; font-family: var(--serif); font-size: 1.8rem; font-weight: 600; color: var(--f2); }
+.av-venter p:last-child { margin: 0; }
+
+/* Lærersiden: ikonene i forklaringen av knappene øverst */
+.laerer-knapper { list-style: none; padding-left: 0; }
+.laerer-knapper li { margin-bottom: .6rem; }
+.laerer-ikon { width: 1.35rem; height: 1.35rem; vertical-align: -.3rem; margin-right: .2rem; padding: .1rem; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; border: 1px solid var(--rute-sterk); border-radius: 4px; }

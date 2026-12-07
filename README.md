@@ -12,7 +12,8 @@ Ren HTML, CSS og JavaScript uten byggesteg. Se siden lokalt med `python3 bygg/vi
 | `sim/` | Én side per simulering, med oppgaver og løsningsforslag |
 | `undervisningsopplegg.html` | Undervisningsopplegg |
 | `programmering.html` | Python i fysikk |
-| `om-meg.html` | Om meg |
+| `laerer/` | «Til læreren» i menyen: lærerressursene samlet (avstemning, kompetansemål, formelsamling, begrepstester, figurgenerator, kretstegner, joulekalender) og en forklaring av knappene øverst. Kilde i `bygg/kilder/laerer/` |
+| `om-meg.html` | Om meg. Lenket fra bunnteksten («Om fysikklab.no») på alle sider |
 | `css/style.css` | All styling, farger øverst i filen |
 | `js/kast.js` | Simuleringen på forsiden |
 | `js/tema.js` | Knappen for lys og mørk modus |

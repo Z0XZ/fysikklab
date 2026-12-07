@@ -15,6 +15,7 @@ Hva som bygges:
     kompetansemaal.py                            lærersiden opplegg/kompetansemaal.html (bygges sist, leser titlene fra de andre sidene)
     kilder/utdanningsvalg/*.html                 opplegget for 10. klasse på fysikklab.no/utdanningsvalg (ikke lenket fra resten av sida)
     kilder/joulekalender/*.html                  joulekalenderen på fysikklab.no/joulekalender (data og fasit ligger i Supabase, ikke her)
+    kilder/laerer/index.html                     lærersiden fysikklab.no/laerer/ (Til læreren i menyen)
     kilder/avstemning/*.html                     avstemning i klassen: elevsiden (index) og lærersiden (laerer). SQL i supabase/avstemning.sql
     Til slutt lager indeks.py søkeindeksen sok.json, sitemap.xml og robots.txt.
 
@@ -103,7 +104,7 @@ def modul(navn):
 def kilder(tmp):
     """Alle kildefilene som (mappe, navn, sti til kilde)."""
     ut = []
-    for mappe in ["opplegg", "sim", "programmering", "utdanningsvalg", "joulekalender", "avstemning"]:
+    for mappe in ["opplegg", "sim", "programmering", "utdanningsvalg", "joulekalender", "avstemning", "laerer"]:
         for f in sorted(os.listdir(os.path.join(HER, "kilder", mappe))):
             if f.endswith(".html"):
                 ut.append((mappe, f[:-5], os.path.join(HER, "kilder", mappe, f)))

@@ -5,7 +5,7 @@
 # Brukes av bygg.py, men kan også kjøres alene: python3 bygg/lag_side.py <kildemappe> <utmappe>
 import sys, os, html, re
 
-MENY = [("simuleringer.html", "Simuleringer"), ("undervisningsopplegg.html", "Undervisningsopplegg"), ("programmering.html", "Programmering"), ("om-meg.html", "Om meg")]
+MENY = [("simuleringer.html", "Simuleringer"), ("undervisningsopplegg.html", "Undervisningsopplegg"), ("programmering.html", "Programmering"), ("laerer/", "Til læreren")]
 
 def lag(tekst):
     hode, kropp = tekst.split("\n---\n", 1)
@@ -64,7 +64,7 @@ def lag(tekst):
   </main>
   <footer class="bunn">
     <div class="ramme">
-      <span>© 2026 fysikklab.no</span>
+      <span>© 2026 fysikklab.no · <a href="../om-meg">Om fysikklab.no</a></span>
       <span>{f.get("bunn", "Ingen innlogging, informasjonskapsler eller sporing.")}</span>
     </div>
   </footer>
