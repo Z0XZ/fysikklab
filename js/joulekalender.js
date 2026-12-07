@@ -22,6 +22,7 @@
   function lagreKlasser() { lagre("jk-koder", JSON.stringify(klasser.map((k) => k.kode))); lagre("jk-valgt", JSON.stringify(valgt)); }
   function leggTil(k) { klasser = klasser.filter((x) => x.kode !== k.kode).concat(k); valgt[k.fag] = k.kode; lagreKlasser(); }
   let kal = null, aapen = null;      // kalenderdata og nummeret på luka som vises
+  let stat = null;                   // hvordan alle klassene svarte på lukene der fristen er ute (jk_statistikk)
 
   // ---------- Tall og datoer ----------
   const datoF = new Intl.DateTimeFormat("nb-NO", { timeZone: "Europe/Oslo", weekday: "long", day: "numeric", month: "long" });
@@ -163,6 +164,9 @@
       const [k, t] = await Promise.all([JK_API.kalender(fag, klasse()?.kode), JK_API.poengtavle(fag)]);
       if (fagNa !== fag) return;
       kal = k;
+      // Statistikken er et tillegg: feiler den (for eksempel før jk_statistikk er lagt inn), vises siden uten den
+      stat = k.luker.some((l) => l.status === "ferdig") ? await JK_API.statistikk(fag).catch(() => null) : null;
+      if (fagNa !== fag) return;
       const kl = klasse();   // er klassen blitt godkjent siden siden ble lastet?
       if (kl && k.tilgang && (k.tilgang === "godkjent") !== (kl.godkjent !== false)) { kl.godkjent = k.tilgang === "godkjent"; visKlasse(); }
       visLuker(); visLuke(); visTavle(t);
@@ -246,6 +250,28 @@
     const k = egen && o.poeng < o.maks ? kjentFeil(o) : null;
     return k ? `<p class="jk-feilmerknad"><strong>Mulig feil:</strong> Svaret deres stemmer med det man får ved ${esc(k.tekst)}.</p>` : "";
   }
+  // «Slik svarte klassene»: fordelingen på alternativene, eller full pott og kjente feil for tallsvar.
+  // Vises først når minst 3 klasser har levert, så ingen kan regne seg fram til hva én annen klasse svarte.
+  function statistikk(o, egen) {
+    const s = stat && stat.oppgaver && stat.oppgaver[o.id];
+    if (!s || s.levert < 3) return "";
+    const pst = (n) => Math.round((100 * n) / s.levert);
+    const rad = (navn, n, rett, deres) => `<li${rett ? ' class="rett"' : ""}><span class="jk-stat-navn">${navn}${deres ? ' <span class="jk-stat-dere">dere</span>' : ""}</span>
+      <span class="jk-stat-bar" aria-hidden="true"><span style="width:${pst(n)}%"></span></span><span class="jk-stat-tall">${n} <span class="jk-dempet">(${pst(n)} %)</span></span></li>`;
+    let rader = "";
+    if (o.type === "enkeltvalg" || o.type === "flervalg") {
+      rader = o.alternativer.map((a, i) => rad(BOKST[i], (s.valg && s.valg[BOKST[i]]) || 0, o.fasit.riktige.includes(BOKST[i]), egen && o.svar && o.svar.valgt.includes(BOKST[i]))).join("");
+    } else if (o.type === "tall") {
+      const kf = egen && o.poeng < o.maks ? kjentFeil(o) : null;
+      rader = rad("Full pott", s.fullt, true, egen && o.svar && o.poeng >= o.maks)
+        + (o.kjente_feil || []).map((k, i) => (s.kjente && s.kjente[i] ? rad("Ved " + esc(k.tekst), s.kjente[i], false, kf && kf.verdi === k.verdi) : "")).join("")
+        + (s.andre ? rad("Andre svar", s.andre, false, egen && o.svar && o.poeng < o.maks && !kf) : "");
+    } else {
+      rader = rad("Full pott", s.fullt, true) + (s.levert > s.fullt ? rad("Ikke full pott", s.levert - s.fullt, false) : "");
+    }
+    return `<div class="jk-stat"><p class="jk-stat-topp"><strong>Slik svarte klassene</strong> <span class="jk-dempet">${s.levert} klasser leverte, snitt ${poengT(s.snitt)} av ${poengT(o.maks)} poeng</span></p>
+      <ul>${rader}</ul></div>`;
+  }
   function fasitTekst(o) {
     if (o.type === "tall" && o.siffer && o.siffer.length && o.fasit.verdi) {
       const e = o.enhet ? " " + esc(o.enhet) : "";
@@ -304,7 +330,7 @@
         <dl><dt>Fasit</dt><dd>${fasitTekst(o)}</dd>
         ${egen ? `<dt>Svaret deres</dt><dd>${svarTekst(o, o.svar)}</dd><dt>Poeng</dt><dd>${poengT(o.poeng || 0)} av ${poengT(o.maks)}${sifferMerknad(o)}</dd>` : ""}</dl>
         ${o.type !== "tall" ? `<ul class="jk-alt">${o.alternativer.map((a, i) => `<li><b>${BOKST[i]}</b> ${esc(a)}</li>`).join("")}</ul>` : ""}
-        ${feilMerknad(o, egen)}${o.forklaring ? `<p class="jk-forklaring">${esc(o.forklaring)}</p>` : ""}</div>`).join("")}
+        ${feilMerknad(o, egen)}${o.forklaring ? `<p class="jk-forklaring">${esc(o.forklaring)}</p>` : ""}${statistikk(o, egen)}</div>`).join("")}
         ${egen && l.innlevering != null ? `<p class="jk-dempet">Innleveringspoeng: ${l.innlevering} av 1${l.innlevering ? "" : " (luka ble ikke levert)"}.</p>` : ""}</div>`;
       // losning er HTML fra databasen (bare du kan skrive den), og sendes først når fristen er ute
       if (l.losning) html += `<details class="jk-losning" open><summary>Løsningsforslag</summary><div class="jk-innhold">${l.losning}</div></details>`;
@@ -396,9 +422,15 @@
     if (!t.klasser.length) { ut.innerHTML = `<p class="jk-dempet">Ingen klasser er påmeldt i ${FAGNAVN[fag]} ennå.</p>`; return; }
     const nr = kal.luker.map((l) => l.nr);
     let plass = 0, forrige = null;
+    // Diplom når fristen er ute for alle lukene (bare for klassene som er logget inn her)
+    const ferdig = window.JK_UTSKRIFT && nr.length > 0 && t.ferdige.length === nr.length, diplomer = [];
     const rader = t.klasser.map((k, i) => {
       if (k.sum !== forrige) { plass = i + 1; forrige = k.sum; }
       const egen = iFag().some((x) => x.lagnavn === k.lagnavn);
+      if (egen && ferdig) diplomer.push({ lagnavn: k.lagnavn, skole: k.skole, plass, delt: t.klasser.filter((x) => x.sum === k.sum).length > 1,
+        antall: t.klasser.length, sum: k.sum, maks: t.maks, fagnavn: FAGNAVN[fag], aar: kal.aar,
+        // k.luker har bare lukene klassen leverte noe på. Luker uten oppgaver telles ikke.
+        levert: Object.keys(k.luker).length, luker: kal.luker.filter((l) => l.oppgaver.length).length });
       const celler = nr.map((n) => k.luker[n] != null ? poengT(k.luker[n]) : k.levert.includes(n) ? '<span title="Levert">✓</span>' : "–");
       return `<tr${egen ? ' class="egen"' : ""}><td>${t.ferdige.length ? plass : ""}</td><th scope="row">${esc(k.lagnavn)}</th><td class="jk-skole">${esc(k.skole)}</td>
         ${celler.map((c) => `<td>${c}</td>`).join("")}<td><strong>${poengT(k.sum)}</strong></td></tr>`;
@@ -407,7 +439,10 @@
       ${t.ferdige.length ? `Poeng fra ${t.ferdige.length === 1 ? "luke " + t.ferdige[0] : "lukene " + t.ferdige.join(", ")} (maks ${poengT(t.maks)}).` : "Poengene kommer når fristen for de første lukene er ute."}
       ✓ betyr levert. Hver levert luke gir 1 innleveringspoeng, og det er med i tallene.</p>
       <div class="tabell-ramme"><table class="sim-tabell jk-tabell"><thead><tr><th>Plass</th><th>Lag</th><th>Skole</th>
-      ${nr.map((n) => `<th>${n}</th>`).join("")}<th>Sum</th></tr></thead><tbody>${rader}</tbody></table></div>`;
+      ${nr.map((n) => `<th>${n}</th>`).join("")}<th>Sum</th></tr></thead><tbody>${rader}</tbody></table></div>
+      ${diplomer.length ? `<div class="jk-diplom"><p><strong>Alle lukene er ferdige.</strong> Skriv ut et diplom til klassen:</p>
+        <p>${diplomer.map((d, i) => `<button type="button" class="knapp lys liten" data-diplom="${i}">Diplom for ${esc(d.lagnavn)}</button>`).join(" ")}</p></div>` : ""}`;
+    for (const b of ut.querySelectorAll("[data-diplom]")) b.onclick = () => JK_UTSKRIFT.skrivUtDiplom(diplomer[Number(b.dataset.diplom)]);
   }
 
   // ---------- Start ----------

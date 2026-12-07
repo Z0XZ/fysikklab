@@ -1,4 +1,5 @@
 // Utskrift av én luke i joulekalenderen: en A4-side med julepynt som læreren kan skrive ut eller lagre som PDF.
+// Her ligger også diplomet klassene kan skrive ut når alle lukene er ferdige.
 // Brukes av js/joulekalender.js. Oppgaveteksten kommer fra jk_kalender, så den finnes bare for godkjente klasser
 // mens luka er åpen. Siden lages i en usynlig iframe, og nettleserens utskriftsdialog åpnes (der kan man velge «Lagre som PDF»).
 // Figurene er SVG og blir vektorgrafikk i PDF-en.
@@ -144,9 +145,88 @@
       </body></html>`;
   }
 
+  // ---------- Diplom ----------
+  // d = { lagnavn, skole, plass, delt, antall, sum, maks, levert, luker, fagnavn, aar } (levert av luker = lukene klassen leverte). Plassering står bare på diplomet for de tre beste.
+  const MEDALJE = { 1: ["#d9a62e", "#f3d57a", "#a8791a"], 2: ["#9aa3ad", "#dfe4ea", "#6f7882"], 3: ["#b06a35", "#e2a676", "#7d4520"] };
+  function rosett(plass) {
+    const [m, lys, mork] = MEDALJE[plass] || ["#c9962b", "#f0d48a", "#9a7020"];
+    const takker = [];
+    for (let i = 0; i < 24; i++) {
+      const v = (i * Math.PI) / 12, r = i % 2 ? 40 : 46;
+      takker.push(`${(50 + r * Math.sin(v)).toFixed(1)},${(50 - r * Math.cos(v)).toFixed(1)}`);
+    }
+    return `<svg class="jd-rosett" viewBox="0 0 100 130" aria-hidden="true">
+      <path d="M30 80 18 128l14-9 8 11 10-46Z" fill="#b3202a"/><path d="M70 80l12 48-14-9-8 11-10-46Z" fill="#8f1a22"/>
+      <polygon points="${takker.join(" ")}" fill="${mork}"/>
+      <circle cx="50" cy="50" r="36" fill="${m}"/><circle cx="50" cy="50" r="30" fill="none" stroke="${lys}" stroke-width="1.6"/>
+      ${MEDALJE[plass] ? `<text x="50" y="62" text-anchor="middle" font-family="Iowan Old Style, Georgia, serif" font-size="34" font-weight="700" fill="#fff">${plass}</text>`
+        : `<use href="#stjerne" x="28" y="28" width="44" height="44" style="color:#fff"/>`}
+      <ellipse cx="38" cy="32" rx="10" ry="5" fill="#fff" opacity=".25" transform="rotate(-30 38 32)"/></svg>`;
+  }
+  const DIPLOM_CSS = `
+    @page { size: A4 landscape; margin: 0; }
+    * { box-sizing: border-box; }
+    html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    body { margin: 0; font-family: var(--sans); color: var(--blekk);
+      --rod: #b3202a; --gronn: #1f6b3a; --gull: #c9962b; --blekk: #1b1b1f; --dempet: #5b5b66; --papir: #fbf8f2;
+      --serif: "Iowan Old Style", Charter, "Bitstream Charter", Cambria, Georgia, serif;
+      --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; }
+    .jd { position: relative; width: 297mm; height: 210mm; overflow: hidden; background: var(--papir); }
+    .jd-ramme { position: absolute; inset: 8mm; border: 2.2pt solid var(--gull); border-radius: 3mm; }
+    .jd-ramme::after { content: ""; position: absolute; inset: 1.8mm; border: .7pt solid var(--gull); border-radius: 2mm; }
+    .jd .ju-girlander { position: absolute; left: 8mm; right: 8mm; top: 8.5mm; width: calc(100% - 16mm); margin: 0; }
+    .jd-hjorne { position: absolute; width: 30mm; height: 20mm; }
+    .jd-sno { position: absolute; color: #c5d6e6; }
+    .jd-innhold { position: absolute; inset: 34mm 26mm 20mm; padding-bottom: 16mm; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; }
+    .jd-merke { font-family: var(--serif); font-size: 13pt; color: var(--rod); letter-spacing: .14em; text-transform: uppercase; font-weight: 600; }
+    .jd-tittel { font-family: var(--serif); font-size: 46pt; line-height: 1; font-weight: 600; margin: 2mm 0 0; color: var(--gronn); letter-spacing: .02em; }
+    .jd-til { margin: 5mm 0 1mm; font-size: 11pt; color: var(--dempet); }
+    .jd-lag { font-family: var(--serif); font-size: 32pt; line-height: 1.1; font-weight: 700; max-width: 210mm; }
+    .jd-skole { font-size: 12.5pt; color: var(--dempet); margin-top: 1.5mm; }
+    .jd-midt { display: flex; align-items: center; gap: 9mm; margin-top: 5mm; }
+    .jd-rosett { width: 30mm; height: 39mm; flex: none; }
+    .jd-tekst { max-width: 150mm; text-align: left; font-size: 13pt; line-height: 1.45; }
+    .jd-tekst strong { font-family: var(--serif); font-size: 17pt; color: var(--rod); display: block; line-height: 1.2; margin-bottom: 1mm; }
+    .jd-bunn { position: absolute; left: 22mm; right: 22mm; bottom: 0; display: flex; justify-content: space-between; align-items: flex-end; font-size: 9.5pt; color: var(--dempet); }
+    .jd-sign { width: 62mm; border-top: .8pt solid var(--blekk); padding-top: 1.5mm; text-align: center; }
+    @media screen { body { background: #ddd; } .jd { margin: 10mm auto; box-shadow: 0 2mm 8mm rgba(0,0,0,.2); } }
+  `;
+  function diplom(d) {
+    const plass = d.delt ? `delt ${d.plass}. plass` : `${d.plass}. plass`;
+    const topp = d.plass <= 3 && d.sum > 0;
+    const hoved = d.plass === 1 && topp ? (d.delt ? "Delt vinner!" : "Vinner!")
+      : topp ? (plass.charAt(0).toUpperCase() + plass.slice(1)) + "!" : "Takk for innsatsen!";
+    const luker = d.luker == null ? null : d.levert === d.luker && d.luker > 1 ? `alle de ${d.luker} lukene` : `${d.levert} av ${d.luker} ${d.luker === 1 ? "luke" : "luker"}`;
+    const tekst = topp
+      ? `${d.plass === 1 ? "Klassen vant" : "Klassen kom på " + plass + " i"} Joulekalenderen ${d.aar} i ${esc(d.fagnavn)}, blant ${d.antall} klasser, med ${d.sum} av ${d.maks} mulige poeng${luker ? ", og leverte " + luker : ""}.`
+      : `Klassen var med i Joulekalenderen ${d.aar} i ${esc(d.fagnavn)} og ${luker ? "leverte " + luker + " med fysikkoppgaver" : "løste fysikkoppgaver"} gjennom desember. Det ga ${d.sum} av ${d.maks} mulige poeng.`;
+    const snø = [[20, 150, 7], [262, 40, 6], [255, 160, 8], [40, 50, 5], [275, 120, 4.5], [16, 100, 4]]
+      .map(([x, y, s]) => `<svg class="jd-sno" style="left:${x}mm;top:${y}mm;width:${s}mm;height:${s}mm" aria-hidden="true"><use href="#sno"/></svg>`).join("");
+    const hjorne = (x, y, snu) => `<svg class="jd-hjorne" style="${x};${y};${snu ? "transform:scaleY(-1)" : ""}" aria-hidden="true"><use href="#kristtorn"/></svg>`;
+    return `<!doctype html><html lang="nb"><head><meta charset="utf-8">
+      <title>Diplom – ${esc(d.lagnavn)} – Joulekalender ${d.aar} ${esc(d.fagnavn)}</title><style>${DIPLOM_CSS}</style></head><body>
+      ${DEFS}
+      <div class="jd">
+        <div class="jd-ramme"></div>
+        ${girlander()}
+        ${snø}
+        ${hjorne("left:12mm", "bottom:12mm", true)}${hjorne("right:12mm", "bottom:12mm", true)}
+        <div class="jd-innhold">
+          <div class="jd-merke">Joulekalender ${d.aar} · ${esc(d.fagnavn)}</div>
+          <div class="jd-tittel">Diplom</div>
+          <div class="jd-til">tildeles</div>
+          <div class="jd-lag">${esc(d.lagnavn)}</div>
+          ${d.skole ? `<div class="jd-skole">${esc(d.skole)}</div>` : ""}
+          <div class="jd-midt">${rosett(topp ? d.plass : 0)}<p class="jd-tekst"><strong>${hoved}</strong>${tekst}</p></div>
+          <div class="jd-bunn"><span class="jd-sign">Lærer</span><span>fysikklab.no/joulekalender</span><span class="jd-sign">Dato</span></div>
+        </div>
+      </div></body></html>`;
+  }
+
   // Lager siden i en usynlig iframe og åpner utskriftsdialogen. Tittelen blir filnavnet når man lagrer som PDF.
-  function skrivUt(l, fagnavn, aar, frist) {
-    const html = side(l, fagnavn, aar, frist);
+  function skrivUt(l, fagnavn, aar, frist) { skriv(side(l, fagnavn, aar, frist)); }
+  function skrivUtDiplom(d) { skriv(diplom(d)); }
+  function skriv(html) {
     const ramme = document.createElement("iframe");
     ramme.setAttribute("aria-hidden", "true");
     ramme.style.cssText = "position:fixed;right:0;bottom:0;width:0;height:0;border:0;visibility:hidden";
@@ -165,5 +245,5 @@
     ramme.srcdoc = html;
   }
 
-  window.JK_UTSKRIFT = { skrivUt, side };
+  window.JK_UTSKRIFT = { skrivUt, side, skrivUtDiplom, diplom };
 })();
