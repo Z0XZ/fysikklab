@@ -137,6 +137,16 @@ KAPITLER_F2 = [
    ("generator-transformator", "Generator og transformator", "Generator, effektivverdier, transformator og tap i kraftledninger.",
     ["sim/generator", "opplegg/generator-transformator", "opplegg/transformator", "opplegg/repetisjon-induksjon"]),
  ]),
+ ("Kvantefysikk", [
+   ("fotoelektrisk-effekt", "Fotoelektrisk effekt", "Kinetisk energi og bremsespenning, grensefrekvens og grensebølgelengde, Plancks konstant fra målinger og de raskeste fotoelektronene.",
+    ["sim/fotoelektrisk", "opplegg/fotoner-fotoelektrisk", "opplegg/planck-lysdioder", "opplegg/repetisjon-kvantefysikk"]),
+   ("fotoner-som-partikler", "Fotoner som partikler", "Bevegelsesmengden til et foton, comptonspredning, kraft fra lys, annihilasjon og pardanning.",
+    ["opplegg/kvanteobjekter", "opplegg/fotoner-fotoelektrisk", "opplegg/repetisjon-kvantefysikk"]),
+   ("de-broglie", "de Broglie-bølgelengde", "Bølgelengden til elektroner, ball og elektron med samme fart, og nøytroner til krystallundersøkelser.",
+    ["sim/dobbeltspalte", "sim/elektron", "opplegg/kvanteobjekter", "opplegg/repetisjon-kvantefysikk"]),
+   ("uskarphet", "Uskarphetsrelasjonene", "Elektron i et atom, energi og levetid for en eksitert tilstand og uskarphet for et støvkorn.",
+    ["opplegg/kvanteobjekter", "opplegg/kvantetilstander", "opplegg/begrep-kvantefysikk", "opplegg/repetisjon-kvantefysikk"]),
+ ]),
 ]
 FAG = [("f1", "Fysikk 1", KAPITLER_F1), ("f2", "Fysikk 2", KAPITLER_F2)]
 FAGNAVN = {f: n for f, n, _ in FAG}
@@ -145,7 +155,7 @@ TEMAER = [(f, kap, *t) for f, _, kapitler in FAG for kap, ts in kapitler for t i
 
 HER = os.path.dirname(os.path.abspath(__file__))
 ROT = os.path.dirname(HER)
-SKRIPT = "oppgaver/motor.js,oppgaver/figurer.js,oppgaver/temaer.js,oppgaver/f1-bevegelse.js,oppgaver/f1-krefter.js,oppgaver/f1-energi.js,oppgaver/f1-bevegelsesmengde.js,oppgaver/f1-termofysikk.js,oppgaver/f1-elektrisitet.js,oppgaver/f1-straling.js,oppgaver/f1-atomfysikk.js,oppgaver/f2-mekanikk.js,oppgaver/f2-gravitasjon.js,oppgaver/f2-relativitet.js,oppgaver/f2-elektromagnetisme.js,oppgaver/side.js"
+SKRIPT = "oppgaver/motor.js,oppgaver/figurer.js,oppgaver/temaer.js,oppgaver/f1-bevegelse.js,oppgaver/f1-krefter.js,oppgaver/f1-energi.js,oppgaver/f1-bevegelsesmengde.js,oppgaver/f1-termofysikk.js,oppgaver/f1-elektrisitet.js,oppgaver/f1-straling.js,oppgaver/f1-atomfysikk.js,oppgaver/f2-mekanikk.js,oppgaver/f2-gravitasjon.js,oppgaver/f2-relativitet.js,oppgaver/f2-elektromagnetisme.js,oppgaver/f2-kvantefysikk.js,oppgaver/side.js"
 
 def tittel(sti):
     """Tittelen på en side på fysikklab.no, uten « – fysikklab.no»."""
@@ -205,7 +215,7 @@ def side_oversikt():
         for kap, ts in kapitler:
             kort = "\n".join(f'    <li><a class="{f}" href="{i}.html"><strong>{html.escape(n)}</strong><span>{html.escape(b)}</span></a></li>' for i, n, b, _ in ts)
             deler.append(f'<div class="tema-blokk">\n<h2>{fnavn} · {kap}</h2>\n<ul class="opg-temaliste">\n{kort}\n</ul>\n</div>')
-    return hode("Oppgaver i fysikk", "Regneoppgaver i Fysikk 1 og Fysikk 2 med nye tall hver gang: bevegelse, krefter, energi, termofysikk, elektrisitet, stråling, atom- og kjernefysikk, kast og sirkelbevegelse. Sjekk svaret med enhet og gjeldende siffer, og se løsningsforslaget.", "Oppgaver i fysikk", ekstra_skript="filter.js,") + f"""<h1>Oppgaver i fysikk</h1>
+    return hode("Oppgaver i fysikk", "Regneoppgaver i Fysikk 1 og Fysikk 2 med nye tall hver gang: hele Fysikk 1, og i Fysikk 2 mekanikk, gravitasjon, relativitet, felt, induksjon og kvantefysikk. Sjekk svaret med enhet og gjeldende siffer, og se løsningsforslaget.", "Oppgaver i fysikk", ekstra_skript="filter.js,") + f"""<h1>Oppgaver i fysikk</h1>
 <p class="ingress" data-sokhint="For eksempel friksjon, kast eller halveringstid">Regneoppgaver med nye tall hver gang. Skriv svaret med enhet, og få beskjed med en gang om det er riktig. Mange vanlige feil får en egen tilbakemelding, for eksempel hvis du har byttet om sin og cos eller glemt å regne om til kelvin.</p>
 <p class="opg-laererlenke"><a class="knapp lys" href="laerer.html">For lærere: lag et oppgavesett</a></p>
 
@@ -213,7 +223,7 @@ def side_oversikt():
 
 <div class="tekst opplegg opg-under">
   <h2>Om oppgavene</h2>
-  <p>Oppgavene er laget for fysikklab.no. Tallene trekkes tilfeldig innenfor fornuftige grenser, og dataene har et bestemt antall gjeldende siffer. Svaret skal oppgis med like mange gjeldende siffer. Konstantene og stoffdataene er de samme som i <a href="../opplegg/formelsamling.html">formelsamlingen</a>. Fysikk 1 har oppgaver i hele faget. Fysikk 2 har oppgaver i mekanikk, gravitasjon, relativitetsteori, elektriske og magnetiske felt og induksjon. Kvantefysikk er ikke med ennå.</p>
+  <p>Oppgavene er laget for fysikklab.no. Tallene trekkes tilfeldig innenfor fornuftige grenser, og dataene har et bestemt antall gjeldende siffer. Svaret skal oppgis med like mange gjeldende siffer. Konstantene og stoffdataene er de samme som i <a href="../opplegg/formelsamling.html">formelsamlingen</a>. Fysikk 1 har oppgaver i hele faget. Fysikk 2 har oppgaver i mekanikk, gravitasjon, relativitetsteori, elektriske og magnetiske felt, induksjon og kvantefysikk.</p>
 </div>
 """
 

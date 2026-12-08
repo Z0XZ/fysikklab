@@ -108,10 +108,10 @@
     ["u", "masse", 1.66e-27], ["døgn", "tid", 86400], ["år", "tid", 365.25 * 86400], ["Bq", "aktivitet", 1, true],
     ["rad/s", "vinkelfart", 1], ["c", "fart", 3.00e8], ["lysår", "lengde", 9.46e15],
     ["N/C", "elektrisk feltstyrke", 1, true], ["V/m", "elektrisk feltstyrke", 1, true], ["T", "magnetisk flukstetthet", 1, true],
-    ["Wb", "magnetisk fluks", 1, true], ["%", "tall", 0.01], ["ingen enhet", "tall", 1],
+    ["Wb", "magnetisk fluks", 1, true], ["J s", "virkning", 1], ["%", "tall", 0.01], ["ingen enhet", "tall", 1],
   ];
   const ENHET = Object.fromEntries(ENHETER.map(([navn, dim, f, p]) => [navn, { navn, dim, f, p: !!p }]));
-  const PREFIKSER = [["", 1], ["G", 1e9], ["M", 1e6], ["k", 1e3], ["d", 1e-1], ["c", 1e-2], ["m", 1e-3], ["μ", 1e-6], ["n", 1e-9]];
+  const PREFIKSER = [["", 1], ["G", 1e9], ["M", 1e6], ["k", 1e3], ["d", 1e-1], ["c", 1e-2], ["m", 1e-3], ["μ", 1e-6], ["n", 1e-9], ["p", 1e-12]];
   const PREFIKS = Object.fromEntries(PREFIKSER);
 
   function enhetTekst(s, enhet) {
@@ -131,7 +131,7 @@
       // Ikke Mm eller ks: store lengder og tider skrives med tierpotens
       const maks = { m: 1, s: 0 }[enhet] ?? 3;
       for (const k of k0 === 0 ? [] : [k0, k0 + 1].filter((k) => k <= maks)) {
-        const p = { 3: "G", 2: "M", 1: "k", [-1]: "m", [-2]: "μ", [-3]: "n" }[k];
+        const p = { 3: "G", 2: "M", 1: "k", [-1]: "m", [-2]: "μ", [-3]: "n", [-4]: "p" }[k];
         const s2 = p && tall(x / 10 ** (3 * k), n);
         if (s2 && !s2.includes("·")) return enhetTekst(s2, p + enhet);
       }

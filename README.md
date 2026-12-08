@@ -52,7 +52,7 @@ Ren HTML, CSS og JavaScript uten byggesteg. Se siden lokalt med `python3 bygg/vi
 | `js/verktoy.js`, `sok.json` | Søk og «Vis for klassen» (QR-kode, kort adresse, innstillingene i simuleringen i lenken) i toppmenyen på alle sider. Lastes av `js/tema.js`. Søkeindeksen lages av `bygg/indeks.py` |
 | `sitemap.xml`, `robots.txt` | For søkemotorer. Lages av `bygg/indeks.py` (kjøres av `bygg/bygg.py`) |
 | `avstemning/`, `js/avstemning.js`, `stem.html` | Avstemning i klassen: lærersiden `avstemning/laerer` og elevsiden `avstemning/` (kort adresse fysikklab.no/stem). SQL i `bygg/supabase/avstemning.sql` |
-| `oppgaver/`, `js/oppgaver/` | Oppgavegeneratoren: regneoppgaver med tilfeldige tall (hele Fysikk 1, og Fysikk 2 uten kvantefysikk). Temasider for elevene, lærersiden `oppgaver/laerer` (sett, utskrift med varianter og løsningsforslag, deling med lenke) og elevsiden `oppgaver/sett`. Motoren i `js/oppgaver/motor.js`, malene i `js/oppgaver/f1-*.js`, temaene og sidene i `bygg/oppgaver.py` |
+| `oppgaver/`, `js/oppgaver/` | Oppgavegeneratoren: regneoppgaver med tilfeldige tall (hele Fysikk 1 og hele Fysikk 2). Temasider for elevene, lærersiden `oppgaver/laerer` (sett, utskrift med varianter og løsningsforslag, deling med lenke) og elevsiden `oppgaver/sett`. Motoren i `js/oppgaver/motor.js`, malene i `js/oppgaver/f1-*.js`, temaene og sidene i `bygg/oppgaver.py` |
 | `js/vendor/qrcode/` | QR-koder (qrcode-generator 1.4.4, MIT-lisens) |
 | `CNAME` | Domenet for GitHub Pages |
 

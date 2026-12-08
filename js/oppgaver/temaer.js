@@ -314,5 +314,33 @@ OPPG.temaer = [
   "fag": "f2",
   "kapittel": "Elektromagnetisk induksjon",
   "beskrivelse": "Generator, effektivverdier, transformator og tap i kraftledninger."
+ },
+ {
+  "id": "fotoelektrisk-effekt",
+  "navn": "Fotoelektrisk effekt",
+  "fag": "f2",
+  "kapittel": "Kvantefysikk",
+  "beskrivelse": "Kinetisk energi og bremsespenning, grensefrekvens og grensebølgelengde, Plancks konstant fra målinger og de raskeste fotoelektronene."
+ },
+ {
+  "id": "fotoner-som-partikler",
+  "navn": "Fotoner som partikler",
+  "fag": "f2",
+  "kapittel": "Kvantefysikk",
+  "beskrivelse": "Bevegelsesmengden til et foton, comptonspredning, kraft fra lys, annihilasjon og pardanning."
+ },
+ {
+  "id": "de-broglie",
+  "navn": "de Broglie-bølgelengde",
+  "fag": "f2",
+  "kapittel": "Kvantefysikk",
+  "beskrivelse": "Bølgelengden til elektroner, ball og elektron med samme fart, og nøytroner til krystallundersøkelser."
+ },
+ {
+  "id": "uskarphet",
+  "navn": "Uskarphetsrelasjonene",
+  "fag": "f2",
+  "kapittel": "Kvantefysikk",
+  "beskrivelse": "Elektron i et atom, energi og levetid for en eksitert tilstand og uskarphet for et støvkorn."
  }
 ];
