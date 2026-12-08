@@ -1,5 +1,5 @@
 tittel: Avstemning i klassen – fysikklab.no
-beskrivelse: Vis et flervalgsspørsmål på tavla og la elevene svare anonymt på mobilen. Se fordelingen med en gang, la elevene diskutere og stem på nytt. Gratis, uten innlogging.
+beskrivelse: Vis et flervalgsspørsmål eller en regneoppgave på tavla og la elevene svare anonymt på mobilen. Se fordelingen og vanlige feil med en gang, la elevene diskutere og stem på nytt. Gratis, uten innlogging.
 fagside: undervisningsopplegg.html
 fag: Undervisningsopplegg
 tema: Avstemning i klassen
@@ -8,9 +8,9 @@ meny: undervisningsopplegg.html
 bunn: Elevene svarer anonymt. Svarene slettes etter ett døgn.
 ---
 <h1>Avstemning i klassen</h1>
-<p class="ingress">Vis et spørsmål på tavla, og la elevene svare anonymt på mobilen. Du ser fordelingen med en gang. La elevene diskutere med sidemannen, og stem på nytt. Bruk begrepstestene på fysikklab.no, eller dine egne spørsmål.</p>
+<p class="ingress">Vis et spørsmål på tavla, og la elevene svare anonymt på mobilen. Du ser fordelingen med en gang. La elevene diskutere med sidemannen, og stem på nytt. Bruk begrepstestene, regneoppgaver fra <a href="../oppgaver/">oppgavegeneratoren</a> eller dine egne spørsmål.</p>
 
-<div id="av-app" class="av-app" data-rolle="laerer">
+<div id="av-app" class="av-app" data-rolle="laerer" data-oppgaveskript="@OPPGAVESKRIPT@">
   <noscript><p class="jk-merknad">Avstemningen trenger JavaScript.</p></noscript>
   <p id="av-melding" class="jk-melding" role="status" hidden></p>
   <form id="av-start" class="av-start" hidden>
@@ -29,10 +29,16 @@ bunn: Elevene svarer anonymt. Svarene slettes etter ett døgn.
           <option value="begrep-kvantefysikk">Begrepstest: kvantefysikk</option>
           <option value="begrep-relativitet">Begrepstest: spesiell relativitetsteori</option>
         </optgroup>
+        <optgroup label="Regneoppgaver">
+          <option value="@tema">Regneoppgaver i et tema, med nye tall</option>
+        </optgroup>
         <optgroup label="Egne spørsmål">
           <option value="">Egne spørsmål som jeg viser på tavla</option>
         </optgroup>
       </select>
+    </label>
+    <label for="av-tema" class="av-tema-valg" hidden>Tema
+      <select id="av-tema"></select>
     </label>
     <label for="av-antall" class="av-antall-valg" hidden>Antall alternativer
       <select id="av-antall"><option>2</option><option>3</option><option selected>4</option><option>5</option><option>6</option></select>
@@ -45,13 +51,17 @@ bunn: Elevene svarer anonymt. Svarene slettes etter ett døgn.
 <div class="tekst opplegg">
   <h2>Slik bruker du det</h2>
   <ol>
-    <li>Velg en begrepstest eller egne spørsmål, og trykk «Start avstemningen». Du får en kode.</li>
+    <li>Velg en begrepstest, regneoppgaver eller egne spørsmål, og trykk «Start avstemningen». Du får en kode.</li>
     <li>Elevene går til <strong>fysikklab.no/stem</strong> og skriver koden, eller skanner QR-koden. De trenger ikke logge inn. I venterommet ser du hvor mange som er med, og elevene ser ikke spørsmålet ennå.</li>
     <li>Trykk «Start første spørsmål» når klassen er klar. Elever som kommer sent, kan bli med underveis. Spørsmålet vises på tavla og på mobilene. Elevene svarer, og du ser hvor mange som har svart. Fordelingen holdes skjult til du trykker «Vis resultatet».</li>
     <li>Er klassen delt, ber du elevene overbevise sidemannen og trykker «Ny runde». Da ser du fordelingen før og etter diskusjonen.</li>
     <li>Trykk «Vis riktig svar» for å vise svaret og forklaringen på tavla og mobilene, og gå videre til neste spørsmål.</li>
   </ol>
   <p>Med egne spørsmål viser du spørsmålet selv, for eksempel i en presentasjon, og elevene får bare bokstavene på mobilen.</p>
+  <h2>Regneoppgaver</h2>
+  <p>Velg «Regneoppgaver i et tema» for én oppgave av hver type i temaet, med nye tall hver gang. Vil du velge oppgavene selv, lager du et sett i <a href="../oppgaver/laerer">oppgavegeneratoren</a> og trykker «Start en avstemning med settet». Alle elevene får de samme tallene.</p>
+  <p>Hver deloppgave er ett spørsmål. Noen deloppgaver er flervalg. På de andre skriver elevene svaret som et tall i enheten som står ved feltet, for eksempel 2,4 · 10^5 eller 2,4e5, og ser hvordan tallet blir lest.</p>
+  <p>Når du viser resultatet før fasiten, er svarene gruppert etter verdi. Når du viser riktig svar, deles de i riktige svar, kjente feil med forklaring og andre svar. Et svar regnes som riktig når det er innenfor 2 % av fasiten eller riktig avrundet. Feil antall gjeldende siffer gir bare en merknad. Hver elev ser om sitt eget svar var riktig, og hvilken feil det eventuelt passer med.</p>
   <h2>Personvern</h2>
   <p>Elevene skriver ikke navn, og ingen kan se hva én elev har svart. Hver mobil får en tilfeldig id, så hver elev bare teller én gang. Avstemningen og svarene slettes automatisk etter ett døgn.</p>
 </div>

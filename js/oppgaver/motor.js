@@ -120,7 +120,8 @@
     return s + " " + enhet;
   }
   // Svaret med enhet. Store og små tall får prefiks når enheten kan ha det: 25 kJ i stedet for 2,5 · 10⁴ J.
-  function medEnhet(x, n, enhet) {
+  // Tallet, enheten med prefiks og faktoren for prefikset hver for seg: { t: "25", enhet: "kJ", f: 1000 }
+  function medEnhetDel(x, n, enhet) {
     const e = ENHET[enhet];
     const s = tall(x, n);
     // Med prefiks når tallet ellers trenger tierpotens, eller er mindre enn 0,01 (2,2 mg i stedet for 0,0022 g)
@@ -133,10 +134,14 @@
       for (const k of k0 === 0 ? [] : [k0, k0 + 1].filter((k) => k <= maks)) {
         const p = { 3: "G", 2: "M", 1: "k", [-1]: "m", [-2]: "μ", [-3]: "n", [-4]: "p" }[k];
         const s2 = p && tall(x / 10 ** (3 * k), n);
-        if (s2 && !s2.includes("·")) return enhetTekst(s2, p + enhet);
+        if (s2 && !s2.includes("·")) return { t: s2, enhet: p + enhet, f: 10 ** (3 * k) };
       }
     }
-    return enhetTekst(s, enhet);
+    return { t: s, enhet, f: 1 };
+  }
+  function medEnhet(x, n, enhet) {
+    const d = medEnhetDel(x, n, enhet);
+    return enhetTekst(d.t, d.enhet);
   }
   const fasitTekst = (d) => `${d.symbol} = ${medEnhet(d.svar, d.sif, d.enhet)}`;
 
@@ -303,8 +308,29 @@
     return { status: "feil", melding: "Ikke riktig. Prøv igjen." };
   }
 
+  // ---------- Et sett i en lenke ----------
+  // Kodet med base64: versjon, om løsningsforslaget vises, antall varianter, tittel og oppgavene som mal-id og frø
+  // (frø i base 36, ".f" for flervalg). Brukes av oppgavegeneratoren (oppgaver/) og avstemningen (avstemning/).
+  function kodSett(sett) {
+    const s = ["1", sett.losning ? 1 : 0, sett.varianter, encodeURIComponent(sett.tittel || ""),
+      sett.oppg.map((o) => `${o.id}.${o.fro.toString(36)}${o.type === "flervalg" ? ".f" : ""}`).join("_")].join("~");
+    return btoa(unescape(encodeURIComponent(s))).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+  }
+  function dekodSett(k) {
+    try {
+      const s = decodeURIComponent(escape(atob(k.replace(/-/g, "+").replace(/_/g, "/"))));
+      const [ver, l, v, t, o] = s.split("~");
+      if (ver !== "1") return null;
+      const oppg = o.split("_").filter(Boolean).map((x) => {
+        const [id, fro, f] = x.split(".");
+        return { id, fro: parseInt(fro, 36), type: f === "f" ? "flervalg" : "regne" };
+      }).filter((x) => MALER.has(x.id) && x.fro > 0);
+      return { losning: l === "1", varianter: Math.max(1, Math.min(40, Number(v) || 1)), tittel: decodeURIComponent(t || ""), oppg };
+    } catch (e) { return null; }
+  }
+
   window.OPPG = {
-    K, mal, lag, sjekk, lesTall, tall, rund, medEnhet, fasitTekst, enhetTekst, bland, nyttFro,
+    K, mal, lag, sjekk, lesTall, tall, rund, likt, medEnhet, medEnhetDel, fasitTekst, enhetTekst, bland, nyttFro, kodSett, dekodSett,
     ENHETER: ENHETER.map(([n]) => n), PREFIKSER: PREFIKSER.map(([p]) => p),
     maler: () => [...MALER.values()],
     hentMal: (id) => MALER.get(id),

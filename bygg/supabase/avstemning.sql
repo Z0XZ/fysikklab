@@ -1,8 +1,8 @@
 -- Avstemning i klassen på fysikklab.no/avstemning: læreren viser et spørsmål på tavla, elevene svarer anonymt på mobilen.
 -- Lim inn hele fila i SQL Editor i Supabase (samme prosjekt som joulekalenderen) og trykk Run. Fila kan kjøres på nytt.
 --
--- Sikkerhet: Nettsiden får ikke lese tabellene direkte, bare kalle funksjonene fl_ny_okt, fl_styr, fl_status, fl_bli_med, fl_stem
--- og fl_resultat. Elevene har ingen navn, bare en tilfeldig id fra nettleseren. Bare læreren (med den hemmelige nøkkelen
+-- Sikkerhet: Nettsiden får ikke lese tabellene direkte, bare kalle funksjonene fl_ny_okt, fl_styr, fl_status, fl_bli_med, fl_stem,
+-- fl_stem_tall og fl_resultat. Elevene har ingen navn, bare en tilfeldig id fra nettleseren. Bare læreren (med den hemmelige nøkkelen
 -- fra fl_ny_okt) kan styre en økt og se resultatene. Økter slettes automatisk etter ett døgn.
 
 create table if not exists fl_okter (
@@ -43,6 +43,20 @@ create table if not exists fl_deltakere (
   primary key (okt_id, elev)
 );
 
+-- Regnespørsmål (fra 8.12.2026): en økt kan bruke et oppgavesett fra oppgavegeneratoren (fysikklab.no/oppgaver).
+-- sett er settkoden fra lenken (mal-id og frø), så alle nettleserne lager de samme oppgavene. Hver deloppgave er ett
+-- spørsmål. Elevene svarer med en bokstav (flervalg) eller et tall (tekst, maks 40 tegn), som læreren sorterer i nettleseren.
+-- fasit 'T' betyr at riktig svar på et regnespørsmål vises.
+alter table fl_okter add column if not exists sett text check (sett ~ '^[A-Za-z0-9_-]+$' and char_length(sett) <= 4000);
+alter table fl_okter drop constraint if exists fl_okter_spm_check;
+alter table fl_okter add constraint fl_okter_spm_check check (spm between 0 and 199);
+alter table fl_okter drop constraint if exists fl_okter_fasit_check;
+alter table fl_okter add constraint fl_okter_fasit_check check (fasit ~ '^[A-FT]$');
+alter table fl_stemmer alter column valg drop not null;
+alter table fl_stemmer add column if not exists tall text check (char_length(tall) between 1 and 40);
+alter table fl_stemmer drop constraint if exists fl_stemmer_valg_eller_tall;
+alter table fl_stemmer add constraint fl_stemmer_valg_eller_tall check (valg is not null or tall is not null);
+
 alter table fl_okter enable row level security;
 alter table fl_stemmer enable row level security;
 alter table fl_deltakere enable row level security;
@@ -50,11 +64,13 @@ alter table fl_deltakere enable row level security;
 -- Tilstanden elevene ser (uten hemmelig nøkkel)
 create or replace function fl_tilstand(o fl_okter) returns json language sql stable as $$
   select json_build_object('kode', o.kode, 'test', o.test, 'spm', o.spm, 'antall', o.antall, 'runde', o.runde,
-    'aapen', o.aapen, 'fasit', o.fasit, 'startet', o.startet, 'endret', o.endret)
+    'aapen', o.aapen, 'fasit', o.fasit, 'startet', o.startet, 'endret', o.endret, 'sett', o.sett)
 $$;
 
 -- Ny økt. p_test er en begrepstest (for eksempel begrep-energi) eller null for egne spørsmål på tavla.
-create or replace function fl_ny_okt(p_test text, p_antall int default 4) returns json
+-- p_sett er et oppgavesett fra oppgavegeneratoren (da er p_test null).
+drop function if exists fl_ny_okt(text, int);
+create or replace function fl_ny_okt(p_test text, p_antall int default 4, p_sett text default null) returns json
 language plpgsql volatile security definer set search_path = public as $$
 declare
   a text := 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';   -- uten 0/O og 1/I
@@ -65,12 +81,13 @@ begin
     raise exception 'Det er startet veldig mange avstemninger akkurat nå. Prøv igjen om litt.';
   end if;
   if p_test is not null and p_test !~ '^begrep-[a-z0-9-]{1,40}$' then raise exception 'Ukjent begrepstest.'; end if;
+  if p_sett is not null and (p_sett !~ '^[A-Za-z0-9_-]+$' or char_length(p_sett) > 4000) then raise exception 'Ugyldig oppgavesett.'; end if;
   loop
     b := uuid_send(gen_random_uuid()); k := '';
     foreach i in array array[0, 1, 2, 3, 4] loop k := k || substr(a, 1 + get_byte(b, i) % 32, 1); end loop;
     exit when not exists (select 1 from fl_okter where kode = k);
   end loop;
-  insert into fl_okter (kode, test, antall) values (k, p_test, greatest(2, least(6, coalesce(p_antall, 4)))) returning * into o;
+  insert into fl_okter (kode, test, sett, antall) values (k, p_test, p_sett, greatest(2, least(6, coalesce(p_antall, 4)))) returning * into o;
   return json_build_object('kode', o.kode, 'hemmelig', o.hemmelig, 'tilstand', fl_tilstand(o));
 end $$;
 
@@ -131,8 +148,23 @@ begin
   if not o.startet or not o.aapen or o.spm <> p_spm or o.runde <> p_runde then raise exception 'Avstemningen for dette spørsmålet er stengt.'; end if;
   if p_valg !~ '^[A-F]$' or position(p_valg in left('ABCDEF', o.antall)) = 0 then raise exception 'Ugyldig svar.'; end if;
   insert into fl_stemmer (okt_id, spm, runde, elev, valg) values (o.id, o.spm, o.runde, p_elev, p_valg)
-  on conflict (okt_id, spm, runde, elev) do update set valg = excluded.valg, levert = now();
+  on conflict (okt_id, spm, runde, elev) do update set valg = excluded.valg, tall = null, levert = now();
   return json_build_object('valg', p_valg, 'spm', o.spm, 'runde', o.runde);
+end $$;
+
+-- En elev svarer med et tall på et regnespørsmål. Teksten lagres som eleven skrev den, og læreren tolker den.
+create or replace function fl_stem_tall(p_kode text, p_elev uuid, p_spm int, p_runde int, p_tall text) returns json
+language plpgsql volatile security definer set search_path = public as $$
+declare o fl_okter; t text := btrim(coalesce(p_tall, ''));
+begin
+  select * into o from fl_okter where kode = upper(btrim(p_kode)) and opprettet > now() - interval '1 day';
+  if not found then raise exception 'Fant ingen avstemning med denne koden.'; end if;
+  if not o.startet or not o.aapen or o.spm <> p_spm or o.runde <> p_runde then raise exception 'Avstemningen for dette spørsmålet er stengt.'; end if;
+  if o.sett is null then raise exception 'Denne avstemningen har ikke regnespørsmål.'; end if;
+  if char_length(t) not between 1 and 40 then raise exception 'Skriv et tall (høyst 40 tegn).'; end if;
+  insert into fl_stemmer (okt_id, spm, runde, elev, valg, tall) values (o.id, o.spm, o.runde, p_elev, null, t)
+  on conflict (okt_id, spm, runde, elev) do update set tall = excluded.tall, valg = null, levert = now();
+  return json_build_object('tall', t, 'spm', o.spm, 'runde', o.runde);
 end $$;
 
 -- Resultatet for spørsmålet som vises: antall svar per alternativ i hver runde. Bare for læreren.
@@ -146,7 +178,10 @@ begin
     'tilstand', fl_tilstand(o),
     'runder', coalesce((select json_object_agg(runde, fordeling) from (
       select runde, json_object_agg(valg, n) as fordeling from (
-        select runde, valg, count(*) as n from fl_stemmer where okt_id = o.id and spm = o.spm group by runde, valg) t
+        select runde, valg, count(*) as n from fl_stemmer where okt_id = o.id and spm = o.spm and valg is not null group by runde, valg) t
+      group by runde) r), '{}'::json),
+    'tall', coalesce((select json_object_agg(runde, svar) from (
+      select runde, json_agg(tall order by levert) as svar from fl_stemmer where okt_id = o.id and spm = o.spm and tall is not null
       group by runde) r), '{}'::json),
     'elever', (select count(*) from (select elev from fl_deltakere where okt_id = o.id
                 union select elev from fl_stemmer where okt_id = o.id) e)
@@ -155,7 +190,7 @@ end $$;
 
 revoke all on fl_okter, fl_stemmer, fl_deltakere from anon, authenticated;
 revoke all on function fl_tilstand(fl_okter) from public, anon, authenticated;
-revoke all on function fl_ny_okt(text, int), fl_styr(text, uuid, jsonb), fl_status(text), fl_bli_med(text, uuid), fl_stem(text, uuid, int, int, text),
-  fl_resultat(text, uuid) from public;
-grant execute on function fl_ny_okt(text, int), fl_styr(text, uuid, jsonb), fl_status(text), fl_bli_med(text, uuid), fl_stem(text, uuid, int, int, text),
-  fl_resultat(text, uuid) to anon, authenticated;
+revoke all on function fl_ny_okt(text, int, text), fl_styr(text, uuid, jsonb), fl_status(text), fl_bli_med(text, uuid), fl_stem(text, uuid, int, int, text),
+  fl_stem_tall(text, uuid, int, int, text), fl_resultat(text, uuid) from public;
+grant execute on function fl_ny_okt(text, int, text), fl_styr(text, uuid, jsonb), fl_status(text), fl_bli_med(text, uuid), fl_stem(text, uuid, int, int, text),
+  fl_stem_tall(text, uuid, int, int, text), fl_resultat(text, uuid) to anon, authenticated;

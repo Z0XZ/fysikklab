@@ -3,8 +3,7 @@
 //   ov      temasidene: én oppgave om gangen med nye tall, valg av oppgavetype, nivå og svarform
 //   laerer  generatoren: velg oppgaver, se settet, skriv ut oppgaver og løsningsforslag, del en lenke
 //   sett    elevsiden for et delt sett (oppgaver/sett?k=...)
-// Et sett ligger i lenken (k), kodet med base64: tittel, om løsningsforslaget vises, antall varianter og
-// oppgavene som mal-id og frø. Variant 1 bruker frøet, variant n bruker bland(frø, n).
+// Et sett ligger i lenken (k), kodet med OPPG.kodSett i motor.js. Variant 1 bruker frøet, variant n bruker bland(frø, n).
 (function () {
   "use strict";
   const app = document.getElementById("opg-app");
@@ -21,23 +20,7 @@
   const variantNavn = (v, n) => (n <= 2 ? BOKSTAV[v - 1] : String(v));
 
   // ---------- Sett i lenken ----------
-  function kod(sett) {
-    const s = ["1", sett.losning ? 1 : 0, sett.varianter, encodeURIComponent(sett.tittel || ""),
-      sett.oppg.map((o) => `${o.id}.${o.fro.toString(36)}${o.type === "flervalg" ? ".f" : ""}`).join("_")].join("~");
-    return btoa(unescape(encodeURIComponent(s))).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
-  }
-  function dekod(k) {
-    try {
-      const s = decodeURIComponent(escape(atob(k.replace(/-/g, "+").replace(/_/g, "/"))));
-      const [ver, l, v, t, o] = s.split("~");
-      if (ver !== "1") return null;
-      const oppg = o.split("_").filter(Boolean).map((x) => {
-        const [id, fro, f] = x.split(".");
-        return { id, fro: parseInt(fro, 36), type: f === "f" ? "flervalg" : "regne" };
-      }).filter((x) => O.hentMal(x.id) && x.fro > 0);
-      return { losning: l === "1", varianter: Math.max(1, Math.min(40, Number(v) || 1)), tittel: decodeURIComponent(t || ""), oppg };
-    } catch (e) { return null; }
-  }
+  const kod = O.kodSett, dekod = O.dekodSett;
   function settLenke(k, side) {
     const u = new URL(side, location.href);
     u.search = "?k=" + k;
@@ -295,6 +278,10 @@
               <p class="jk-dempet">Lenken til denne siden lagrer også settet, så du kan bokmerke den og fortsette senere.</p>
             </div></div>
           </div>
+          <div><h3>Klasseavstemning</h3>
+            <p class="jk-dempet">Vis oppgavene på tavla én deloppgave om gangen. Elevene svarer på mobilen, og du ser svarene samlet: riktige svar, vanlige feil og andre svar. Alle får de samme tallene.</p>
+            <p class="knapper"><a class="knapp lys" id="opg-avstemning" href="../avstemning/laerer">Start en avstemning med settet</a></p>
+          </div>
         </div>
       </section>`;
     const $ = (s) => app.querySelector(s);
@@ -398,6 +385,7 @@
       u.search = har ? "?k=" + kod(sett) : "";
       history.replaceState(null, "", u);
       if (!har) return;
+      $("#opg-avstemning").href = "../avstemning/laerer?sett=" + kod(sett);
       const lenke = settLenke(kod(sett), "sett.html");
       const a = $("#opg-lenke");
       const lokal = location.protocol === "file:" || /^(localhost|127\.)/.test(location.hostname);

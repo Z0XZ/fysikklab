@@ -7,8 +7,15 @@ import sys, os, html, re
 
 MENY = [("simuleringer.html", "Simuleringer"), ("undervisningsopplegg.html", "Undervisningsopplegg"), ("programmering.html", "Programmering"), ("laerer/", "Til læreren")]
 
+def oppgaveskript():
+    """Skriptene til oppgavegeneratoren (fra SKRIPT i oppgaver.py, uten side.js), for avstemningen som laster dem ved behov."""
+    kilde = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "oppgaver.py"), encoding="utf-8").read()
+    skript = re.search(r'^SKRIPT = "([^"]+)"', kilde, re.M).group(1).split(",")
+    return ",".join(s for s in skript if not s.endswith("/side.js"))
+
 def lag(tekst):
     hode, kropp = tekst.split("\n---\n", 1)
+    if "@OPPGAVESKRIPT@" in kropp: kropp = kropp.replace("@OPPGAVESKRIPT@", oppgaveskript())
     f = {}
     for linje in hode.splitlines():
         if ":" in linje:

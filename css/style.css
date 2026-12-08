@@ -1094,6 +1094,26 @@ h2[data-tid]::after { content: attr(data-tid); display: inline-block; vertical-a
 .av-velg button.rett { border-color: var(--f2); box-shadow: inset 0 0 0 1.5px var(--f2); }
 .av-velg button.rett .av-bokstav { background: var(--f2); border-color: var(--f2); color: var(--knapp-tekst); }
 .av-status { font-size: 1.0625rem; }
+/* Regnespørsmål i avstemningen */
+.av-sporsmal .av-oppg p { font-size: inherit; }
+.av-del { margin: .4rem 0 0; }
+.av-svar-i { margin: -.4rem 0 1rem; color: var(--dempet); }
+.av-tallgrupper li.av-gruppe { grid-template-columns: minmax(0, 1fr); }
+.av-tallgrupper .av-stolper { grid-column: 1; }
+.av-tallgrupper li.dempet { color: var(--dempet); }
+.av-gruppe-navn { font-size: 1.0625rem; }
+.av-kjent { font-weight: 600; }
+.av-lapper { display: flex; flex-wrap: wrap; gap: .3rem; margin-top: .3rem; }
+.av-lapp { padding: .1rem .5rem; font-size: .9rem; border: 1px solid var(--rute-sterk); border-radius: 999px; background: var(--papir); font-variant-numeric: tabular-nums; }
+.av-lapp em { font-style: normal; color: var(--dempet); }
+.av-tallmerk { margin: -.4rem 0 1rem; font-size: .9rem; }
+.av-tallsvar { margin: 0 0 1rem; }
+.av-tallsvar label { display: block; font-weight: 600; margin-bottom: .35rem; }
+.av-tallfelt { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; }
+.av-tallfelt input { flex: 1 1 10rem; min-width: 0; padding: .55rem .7rem; font: inherit; font-size: 1.2rem; color: var(--blekk); background: var(--papir); border: 1.5px solid var(--rute-sterk); border-radius: 6px; }
+.av-enhet { font-size: 1.2rem; font-weight: 600; }
+.av-leses { margin: .35rem 0 0; min-height: 1.4em; }
+.av-tallsvar[inert] { opacity: .75; }
 
 .av-start[hidden], .av-bli-med[hidden], .av-app [hidden] { display: none; }
 /* Venterommet */
@@ -1202,6 +1222,7 @@ h2[data-tid]::after { content: attr(data-tid); display: inline-block; vertical-a
 .opg-bruk { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: 1.5rem; margin-top: 1rem; }
 .opg-bruk h3 { margin: 0 0 .5rem; font-size: 1.1rem; }
 .opg-bruk .knapper { margin-top: .5rem; }
+.opg-bruk > div:nth-child(3) { grid-column: 1 / -1; }
 .opg-del-lenke { display: flex; gap: 1rem; align-items: flex-start; }
 .opg-qr { flex: none; width: 9rem; }
 .opg-qr svg { width: 100%; height: auto; border-radius: 4px; }
