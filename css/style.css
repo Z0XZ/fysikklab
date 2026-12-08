@@ -655,6 +655,25 @@ h1, h2 { overflow-wrap: break-word; hyphens: auto; }
 .fl-treff-tekst { font-size: .875rem; color: var(--dempet); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 .fl-tom { padding: .8rem; color: var(--dempet); }
 /* Vis for klassen */
+/* Meld fra om feil (js/verktoy.js) */
+.fl-meld { width: min(34rem, calc(100vw - 2rem)); }
+.fl-meld-skjema { display: grid; gap: .5rem; padding: 1.5rem; }
+.fl-meld-skjema h2 { margin: 0 2rem 0 0; font-size: 1.35rem; }
+.fl-meld-side { margin: 0 0 .25rem; color: var(--dempet); font-size: .9375rem; }
+.fl-meld-skjema fieldset { display: grid; gap: .3rem; margin: 0 0 .5rem; padding: 0; border: 0; }
+.fl-meld-skjema legend, .fl-meld-skjema > label { font-weight: 600; margin-bottom: .2rem; }
+.fl-meld-skjema fieldset label { display: flex; gap: .5rem; align-items: baseline; }
+.fl-meld-skjema legend { padding: 0; }
+.fl-meld-skjema input[type="radio"] { accent-color: var(--f1); }
+.fl-meld-skjema textarea, .fl-meld-skjema input[type="email"] { width: 100%; padding: .55rem .7rem; font: inherit; color: var(--blekk); background: var(--papir); border: 1px solid var(--rute-sterk); border-radius: 6px; }
+.fl-meld-skjema textarea { resize: vertical; margin-bottom: .5rem; }
+.fl-meld-valgfritt { font-weight: 400; color: var(--dempet); }
+.fl-meld-felle { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.fl-meld-info { margin: .25rem 0 0; font-size: .875rem; color: var(--dempet); }
+.fl-meld-melding { margin: 0; min-height: 1.4em; font-weight: 600; }
+.fl-meld-melding.ok { color: var(--f2); }
+.fl-meld-melding.feil { color: var(--f1); }
+.fl-meld-knapper { display: flex; justify-content: flex-end; }
 .fl-vis { width: min(64rem, calc(100vw - 2rem)); }
 .fl-vis-innhold { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 2rem; align-items: center; padding: 2rem; }
 .fl-qr-ramme { width: min(60vh, 26rem); aspect-ratio: 1; display: grid; place-items: center; }

@@ -221,6 +221,95 @@
     catch (e) { sokD.querySelector(".fl-treff").innerHTML = `<li class="fl-tom">${esc(e.message)}</li>`; }
   }
 
+  // ---------- Meld fra om feil (lenken i bunnteksten, funksjonen fl_meld_feil i Supabase) ----------
+  const MELD_TYPER = [
+    ["fysikk", "Feil i fysikken, et svar eller en fasit"],
+    ["tekst", "Skrivefeil eller uklar tekst"],
+    ["virker-ikke", "Noe virker ikke"],
+    ["forslag", "Forslag til forbedring"],
+    ["annet", "Annet"],
+  ];
+  let apiLastet = null;
+  function lastApi() {
+    if (typeof JK_API !== "undefined") return Promise.resolve();
+    return apiLastet ||= new Promise((ok, feil) => {
+      const s = document.createElement("script");
+      s.src = ROT + "js/jk-api.js";
+      s.onload = ok; s.onerror = () => { apiLastet = null; feil(new Error("Får ikke kontakt med serveren. Sjekk nettforbindelsen og prøv igjen.")); };
+      document.head.append(s);
+    });
+  }
+  // Hele adressen med innstillingene i simuleringen og oppgavesettet, men uten #, der det kan ligge nøkler
+  function meldAdresse() {
+    const u = new URL(location.href);
+    u.hash = "";
+    try { for (const [k, v] of innstillinger()) u.searchParams.set(k, v); } catch (e) { /* siden har ingen innstillinger */ }
+    return u.href.slice(0, 5000);
+  }
+  function sideTittel() {
+    const h1 = document.querySelector("main h1, h1");
+    return ((h1 && h1.textContent) || document.title.replace(/\s+–\s+fysikklab\.no$/, "") || location.pathname).trim().slice(0, 200);
+  }
+  let meldD = null;
+  function apneMeld(e) {
+    if (e) e.preventDefault();
+    if (!meldD) {
+      meldD = dialog("fl-meld", "Meld fra om feil");
+      meldD.insertAdjacentHTML("beforeend", `<form class="fl-meld-skjema" novalidate>
+        <h2>Meld fra om feil</h2>
+        <p class="fl-meld-side">Gjelder: <strong></strong></p>
+        <fieldset><legend>Hva gjelder det?</legend>
+          ${MELD_TYPER.map(([v, t], i) => `<label><input type="radio" name="fl-meld-type" value="${v}"${i === 0 ? " checked" : ""}> ${t}</label>`).join("")}
+        </fieldset>
+        <label for="fl-meld-tekst">Hva er galt?</label>
+        <textarea id="fl-meld-tekst" rows="5" maxlength="2000" required placeholder="For eksempel: Fasiten på oppgave 3b ser feil ut. Jeg får 4,2 m/s."></textarea>
+        <label for="fl-meld-kontakt">E-post <span class="fl-meld-valgfritt">(valgfritt, bare hvis du vil ha svar)</span></label>
+        <input id="fl-meld-kontakt" type="email" maxlength="200" autocomplete="email">
+        <label class="fl-meld-felle" aria-hidden="true">Ikke fyll ut <input name="nettside" tabindex="-1" autocomplete="off"></label>
+        <p class="fl-meld-info">Adressen til siden og innstillingene du har valgt, sendes med, så feilen kan finnes igjen. Ingenting annet lagres. Elever trenger ikke skrive navn eller e-post.</p>
+        <p class="fl-meld-melding" role="status"></p>
+        <div class="fl-meld-knapper"><button type="submit" class="knapp">Send</button></div>
+      </form>`);
+      const f = meldD.querySelector("form");
+      f.addEventListener("submit", async (ev) => {
+        ev.preventDefault();
+        const ut = f.querySelector(".fl-meld-melding"), send = f.querySelector('[type="submit"]');
+        const tekst = f.querySelector("#fl-meld-tekst").value.trim();
+        ut.className = "fl-meld-melding";
+        if (f.nettside.value) { ut.textContent = "Takk! Meldingen er sendt."; return; }   // fella for roboter
+        if (tekst.length < 5) { ut.textContent = "Skriv litt om hva som er galt."; ut.classList.add("feil"); f.querySelector("#fl-meld-tekst").focus(); return; }
+        send.disabled = true; ut.textContent = "Sender …";
+        try {
+          await lastApi();
+          await JK_API.rpc("fl_meld_feil", {
+            p_type: f.querySelector('[name="fl-meld-type"]:checked').value,
+            p_side: sideTittel(), p_adresse: meldAdresse(), p_tekst: tekst,
+            p_kontakt: f.querySelector("#fl-meld-kontakt").value.trim() || null,
+          });
+          f.querySelector("#fl-meld-tekst").value = "";
+          ut.textContent = "Takk! Meldingen er sendt.";
+          ut.classList.add("ok");
+        } catch (err) {
+          ut.textContent = /fl_meld_feil|schema cache|404/.test(err.message) ? "Skjemaet er ikke slått på ennå. Prøv igjen senere." : err.message;
+          ut.classList.add("feil");
+        } finally { send.disabled = false; }
+      });
+    }
+    meldD.querySelector(".fl-meld-side strong").textContent = sideTittel();
+    const ut = meldD.querySelector(".fl-meld-melding");
+    ut.textContent = ""; ut.className = "fl-meld-melding";
+    meldD.showModal();
+    meldD.querySelector("#fl-meld-tekst").focus();
+  }
+  function leggTilMeldLenke() {
+    const bunn = document.querySelector(".bunn .ramme > span");
+    if (!bunn || document.getElementById("meld-lenke")) return;
+    const a = document.createElement("a");
+    a.id = "meld-lenke"; a.href = "#"; a.textContent = "Meld fra om feil";
+    a.onclick = apneMeld;
+    bunn.append(" · ", a);
+  }
+
   // ---------- Knappene i toppmenyen ----------
   function knapp(id, klasse, ikon, tekst, gjør) {
     const k = document.createElement("button");
@@ -252,6 +341,7 @@
         }
       });
     }
+    leggTilMeldLenke();
     // Innstillingene settes når simuleringen har startet
     if (document.readyState === "complete") setTimeout(settInnstillinger, 0);
     else window.addEventListener("load", () => setTimeout(settInnstillinger, 0));
