@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="nb">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Begrepstest: atommodeller og spektre – fysikklab.no</title>
+  <meta name="description" content="Begrepstest i Fysikk 1 med åtte flervalgsspørsmål om Rutherfords forsøk, Bohrs atommodell, energinivåer og linjespektre. Tilbakemelding med en gang.">
+  <script src="../js/tema.js"></script>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="icon" href="../favicon.ico" sizes="32x32">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png">
+</head>
+<body>
+  <a class="hopp" href="#innhold">Hopp til innholdet</a>
+  <header class="topp">
+    <div class="ramme">
+      <a class="logo" href="../">fysikklab<span>.no</span></a>
+      <nav aria-label="Hovedmeny"><ul class="meny">
+        <li><a href="../simuleringer">Simuleringer</a></li>
+        <li><a href="../undervisningsopplegg" aria-current="page">Undervisningsopplegg</a></li>
+        <li><a href="../programmering">Programmering</a></li>
+        <li><a href="../laerer/">Til læreren</a></li>
+      </ul></nav>
+      <button id="tema-knapp" class="tema-knapp" type="button" aria-label="Bytt mellom lys og mørk modus">
+        <svg class="ikon-sol" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9L7 7M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg>
+        <svg class="ikon-mane" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg>
+      </button>
+    </div>
+  </header>
+  <main id="innhold">
+    <section class="side sim-side">
+      <div class="ramme">
+        <p class="brodsmuler"><a href="../undervisningsopplegg">Undervisningsopplegg</a> / Fysikk 1 · Atommodeller</p>
+        <h1>Begrepstest: atommodeller og spektre</h1>
+        <p class="ingress">Åtte spørsmål om hvordan forsøk har ført til nye atommodeller, og om energinivåer og spektre. Svar, og les forklaringen.</p>
+
+        <ol class="bt-liste">
+          <li class="bt" data-riktig="2">
+            <p>I Rutherfords forsøk ble alfapartikler sendt mot en tynn gullfolie. Hva var det overraskende resultatet?</p>
+            <ol class="bt-valg">
+              <li>Alle alfapartiklene ble stoppet av folien.</li>
+              <li>Noen få alfapartikler ble kastet tilbake.</li>
+              <li data-hvorfor="De fleste gjorde det, og det var ventet med Thomsons modell.">Alle alfapartiklene gikk rett gjennom folien.</li>
+              <li data-hvorfor="Alfapartiklene og atomkjernene er begge positive og frastøter hverandre.">Alfapartiklene ble tiltrukket av gullatomene.</li>
+            </ol>
+            <details class="bt-forklaring"><summary>Svar og forklaring</summary><p><strong>Riktig svar: B.</strong> Med Thomsons modell, der den positive ladningen er spredt utover hele atomet, skulle alle alfapartiklene gått nesten rett gjennom. De fleste gjorde det, men noen få ble bøyd av med store vinkler, og noen ble kastet tilbake. Rutherford sa at det var like utrolig som om et granatskudd skulle sprette tilbake fra et silkepapir.</p></details>
+          </li>
+          <li class="bt" data-riktig="2">
+            <p>Hva konkluderte Rutherford med etter forsøket?</p>
+            <ol class="bt-valg">
+              <li data-hvorfor="Det er Thomsons modell, som forsøket motbeviste.">Den positive ladningen er jevnt fordelt i hele atomet.</li>
+              <li>Atomet er for det meste tomt rom, med nesten all massen samlet i en liten, positiv kjerne.</li>
+              <li data-hvorfor="Det var Bohr som foreslo det, to år senere.">Elektronene går i bestemte baner rundt kjernen.</li>
+              <li>Atomet kan ikke deles.</li>
+            </ol>
+            <details class="bt-forklaring"><summary>Svar og forklaring</summary><p><strong>Riktig svar: B.</strong> At de fleste alfapartiklene gikk rett gjennom, viste at atomet for det meste er tomt. At noen få ble kastet tilbake, viste at den positive ladningen og nesten all massen er samlet i en svært liten kjerne. Kjernen er omtrent 100 000 ganger mindre enn atomet.</p></details>
+          </li>
+          <li class="bt" data-riktig="1">
+            <p>Hva var et stort problem med Rutherfords atommodell, som Bohr prøvde å løse?</p>
+            <ol class="bt-valg">
+              <li>Etter klassisk fysikk skulle elektronene stråle ut energi og falle inn i kjernen.</li>
+              <li>Elektronene var for tunge til å gå i bane.</li>
+              <li>Modellen hadde ingen atomkjerne.</li>
+              <li data-hvorfor="Det var nettopp det modellen forklarte.">Modellen forklarte ikke hvorfor de fleste alfapartiklene gikk rett gjennom folien.</li>
+            </ol>
+            <details class="bt-forklaring"><summary>Svar og forklaring</summary><p><strong>Riktig svar: A.</strong> Et elektron som går i bane, har akselerasjon. Etter klassisk elektromagnetisme sender en akselerert ladning ut stråling. Da skulle elektronet mistet energi og gått i spiral inn i kjernen på brøkdelen av et sekund. Bohr postulerte at elektronet bare kan være i bestemte tilstander, der det ikke stråler.</p></details>
+          </li>
+          <li class="bt" data-riktig="2">
+            <p>Hvorfor sender varm hydrogengass ut et linjespekter og ikke et sammenhengende spekter?</p>
+            <ol class="bt-valg">
+              <li data-hvorfor="Det beskriver et absorpsjonsspekter, der lys sendes gjennom en gass.">Gassen filtrerer bort de andre fargene.</li>
+              <li>Elektronet kan bare ha bestemte energier, så fotonene som sendes ut, får bare bestemte energier.</li>
+              <li data-hvorfor="Hydrogen har linjer i både rødt, blågrønt og fiolett, og mange i ultrafiolett og infrarødt.">Hydrogenatomene er så små at de bare kan sende ut rødt lys.</li>
+              <li data-hvorfor="Selv svært varm hydrogengass gir et linjespekter.">Gassen er for kald til å sende ut alle farger.</li>
+            </ol>
+            <details class="bt-forklaring"><summary>Svar og forklaring</summary><p><strong>Riktig svar: B.</strong> Når elektronet hopper fra et høyere til et lavere energinivå, sendes det ut et foton med energien E<sub>foton</sub> = E<sub>øvre</sub> − E<sub>nedre</sub> = hf. Fordi energinivåene er bestemte, blir fotonenergiene og bølgelengdene også bestemte. Hvert grunnstoff har sitt eget mønster, som et fingeravtrykk.</p></details>
+          </li>
+          <li class="bt" data-riktig="2">
+            <p>I hydrogen gir et hopp fra nivå 3 til nivå 2 rødt lys. Hva slags lys gir et hopp fra nivå 4 til nivå 2?</p>
+            <ol class="bt-valg">
+              <li data-hvorfor="Større energiforskjell gir større fotonenergi og kortere bølgelengde.">Lys med lengre bølgelengde, i infrarødt.</li>
+              <li>Lys med kortere bølgelengde, blågrønt.</li>
+              <li>To fotoner med rødt lys.</li>
+              <li data-hvorfor="Fotonenergien er forskjellen mellom nivåene, ikke bare det nederste nivået.">Det samme røde lyset, fordi elektronet ender på samme nivå.</li>
+            </ol>
+            <details class="bt-forklaring"><summary>Svar og forklaring</summary><p><strong>Riktig svar: B.</strong> Nivå 4 ligger høyere enn nivå 3, så energiforskjellen ned til nivå 2 er større. Større fotonenergi betyr kortere bølgelengde, fordi E = hc/λ. Hoppet 3 → 2 gir 656 nm (rødt), og hoppet 4 → 2 gir 486 nm (blågrønt).</p></details>
+          </li>
+          <li class="bt" data-riktig="4">
+            <p>Energien til elektronet i grunntilstanden i hydrogen er −13,6 eV. Hva betyr det negative fortegnet?</p>
+            <ol class="bt-valg">
+              <li data-hvorfor="I grunntilstanden sender elektronet ikke ut noe. Det har ingen lavere tilstand å hoppe ned til.">Elektronet sender hele tiden ut 13,6 eV.</li>
+              <li data-hvorfor="Kinetisk energi kan aldri være negativ.">Elektronet har negativ kinetisk energi.</li>
+              <li data-hvorfor="Elektronet har negativ ladning, men det har ikke noe med fortegnet på energien å gjøre.">Elektronet har negativ ladning.</li>
+              <li>Det trengs 13,6 eV for å rive løs elektronet fra atomet.</li>
+            </ol>
+            <details class="bt-forklaring"><summary>Svar og forklaring</summary><p><strong>Riktig svar: D.</strong> Nullpunktet for energien er valgt der elektronet er fritt, langt fra kjernen og i ro. Et bundet elektron har lavere energi enn det, altså negativ energi. For å løsrive elektronet fra grunntilstanden, ionisere atomet, må vi tilføre 13,6 eV.</p></details>
+          </li>
+          <li class="bt" data-riktig="1">
+            <p>Hvitt lys sendes gjennom en gass, og så gjennom et prisme. Hva ser du i spekteret?</p>
+            <ol class="bt-valg">
+              <li>Et sammenhengende spekter med mørke linjer der gassen har absorbert lys.</li>
+              <li>Bare én farge, den gassen absorberer.</li>
+              <li data-hvorfor="Atomene absorberer fotoner med akkurat de energiene som passer til et hopp mellom to nivåer.">Et sammenhengende spekter uten noen endring.</li>
+              <li data-hvorfor="Det er emisjonsspekteret fra en gass som lyser selv.">Lyse linjer på mørk bakgrunn.</li>
+            </ol>
+            <details class="bt-forklaring"><summary>Svar og forklaring</summary><p><strong>Riktig svar: A.</strong> Atomene i gassen absorberer bare fotoner med energier som passer med en energiforskjell mellom to nivåer. Disse bølgelengdene mangler i lyset som kommer gjennom, og vi ser mørke linjer. Slik har vi funnet ut hvilke stoffer sola og andre stjerner består av.</p></details>
+          </li>
+          <li class="bt" data-riktig="3">
+            <p>Bohrs modell gir riktige bølgelengder for spektret til hydrogen, men ikke for helium og andre atomer. Hva sier det om modellen?</p>
+            <ol class="bt-valg">
+              <li>Helium har ingen energinivåer.</li>
+              <li data-hvorfor="Spektrene til helium er målt mange ganger med stor nøyaktighet.">Modellen er riktig, og det er målingene på helium som er feil.</li>
+              <li>Modellen er nyttig innenfor et område, men den er ikke en fullstendig beskrivelse av atomet.</li>
+              <li data-hvorfor="En modell kan være nyttig selv om den ikke gjelder overalt.">Modellen er feil og bør ikke brukes.</li>
+            </ol>
+            <details class="bt-forklaring"><summary>Svar og forklaring</summary><p><strong>Riktig svar: C.</strong> Alle modeller er forenklinger. Bohrs modell forklarer hydrogenspekteret og introduserte energinivåer, men den bryter sammen for atomer med flere elektroner. I dag beskrives atomer med kvantemekanikk, der elektronene ikke går i bestemte baner. Bohrs modell er likevel nyttig fordi den er enkel og gir riktige energinivåer for hydrogen.</p></details>
+          </li>
+        </ol>
+
+        <div class="tekst opplegg">
+          <h2>Til læreren</h2>
+          <p>Spørsmålene passer som oppstart, underveis i timen eller som exit ticket. Hvert feil svar gir en kort tilbakemelding om hvorfor det er feil. Ingenting lagres, og ingen svar sendes noe sted. Poengsummen teller bare første svar på hvert spørsmål.</p>
+          <p><strong>Til klassediskusjon:</strong> Bruk testen som <a href="../avstemning/laerer?test=begrep-atommodeller">avstemning i klassen</a>. Spørsmålet vises på tavla, og elevene svarer anonymt på mobilen. Du ser fordelingen, lar elevene diskutere to og to, og stemmer på nytt. Spørsmålene er laget for fysikklab.no. Se også <a href="../sim/rutherford">Rutherfords spredningsforsøk</a>, <a href="../sim/bohr-spekter">Bohrs atommodell og spektre</a> og <a href="../sim/tidslinje">Tidslinja i fysikk</a>.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="bunn">
+    <div class="ramme">
+      <span>© 2026 fysikklab.no · <a href="../om-meg">Om fysikklab.no</a></span>
+      <span>Ingen innlogging, informasjonskapsler eller sporing.</span>
+    </div>
+  </footer>
+  <script src="../js/felles.js"></script>
+  <script src="../js/begrepstest.js"></script>
+</body>
+</html>

@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="nb">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Begrepstest: kjerner og stjerner – fysikklab.no</title>
+  <meta name="description" content="Begrepstest i Fysikk 1 med åtte flervalgsspørsmål om radioaktivitet, halveringstid, bindingsenergi, fusjon og hvordan grunnstoffer dannes i stjerner. Tilbakemelding med en gang.">
+  <script src="../js/tema.js"></script>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="icon" href="../favicon.ico" sizes="32x32">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png">
+</head>
+<body>
+  <a class="hopp" href="#innhold">Hopp til innholdet</a>
+  <header class="topp">
+    <div class="ramme">
+      <a class="logo" href="../">fysikklab<span>.no</span></a>
+      <nav aria-label="Hovedmeny"><ul class="meny">
+        <li><a href="../simuleringer">Simuleringer</a></li>
+        <li><a href="../undervisningsopplegg" aria-current="page">Undervisningsopplegg</a></li>
+        <li><a href="../programmering">Programmering</a></li>
+        <li><a href="../laerer/">Til læreren</a></li>
+      </ul></nav>
+      <button id="tema-knapp" class="tema-knapp" type="button" aria-label="Bytt mellom lys og mørk modus">
+        <svg class="ikon-sol" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9L7 7M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg>
+        <svg class="ikon-mane" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg>
+      </button>
+    </div>
+  </header>
+  <main id="innhold">
+    <section class="side sim-side">
+      <div class="ramme">
+        <p class="brodsmuler"><a href="../undervisningsopplegg">Undervisningsopplegg</a> / Fysikk 1 · Kjerner og stjerner</p>
+        <h1>Begrepstest: kjerner og stjerner</h1>
+        <p class="ingress">Åtte spørsmål om atomkjerner, radioaktivitet og energien i stjernene. Svar, og les forklaringen.</p>
+
+        <ol class="bt-liste">
+          <li class="bt" data-riktig="2">
+            <p>Et radioaktivt stoff har halveringstid 8 døgn. Hvor mye av stoffet er igjen etter 16 døgn?</p>
+            <ol class="bt-valg">
+              <li data-hvorfor="Hver halveringstid forsvinner halvparten av det som er igjen, ikke halvparten av det du startet med.">Ingenting.</li>
+              <li>En firedel.</li>
+              <li data-hvorfor="Det er igjen halvparten etter 8 døgn.">Halvparten.</li>
+              <li data-hvorfor="Det er igjen en åttedel etter tre halveringstider, 24 døgn.">En åttedel.</li>
+            </ol>
+            <details class="bt-forklaring"><summary>Svar og forklaring</summary><p><strong>Riktig svar: B.</strong> 16 døgn er to halveringstider. Etter den første er halvparten igjen, og etter den andre er halvparten av halvparten igjen: ½ · ½ = ¼. Mengden går aldri helt til null, men minker eksponentielt: N = N₀ · (½)<sup>t/T</sup>.</p></details>
+          </li>
+          <li class="bt" data-riktig="1">
+            <p>Du har én bestemt kjerne av et stoff med halveringstid 1 time. Når henfaller den?</p>
+            <ol class="bt-valg">
+              <li>Det kan ikke forutsies, men sannsynligheten for at den har henfalt etter 1 time, er 50 %.</li>
+              <li data-hvorfor="En kjerne henfaller helt eller ikke i det hele tatt. Halveringen gjelder antallet kjerner.">Aldri, fordi én kjerne ikke kan halveres.</li>
+              <li>Etter nøyaktig 2 timer.</li>
+              <li data-hvorfor="Halveringstiden gjelder for mange kjerner. Den sier ikke når en bestemt kjerne henfaller.">Etter nøyaktig 1 time.</li>
+            </ol>
+            <details class="bt-forklaring"><summary>Svar og forklaring</summary><p><strong>Riktig svar: A.</strong> Radioaktivt henfall er tilfeldig. Vi kan ikke vite når en bestemt kjerne henfaller, bare sannsynligheten for det. Halveringstiden er tiden det tar før sannsynligheten er 50 %. Med mange kjerner blir det derfor nesten nøyaktig halvparten igjen etter én halveringstid.</p></details>
+          </li>
+          <li class="bt" data-riktig="1">
+            <p>Ved β⁻-henfall sender kjernen ut et elektron. Hvor kommer elektronet fra?</p>
+            <ol class="bt-valg">
+              <li>Et nøytron i kjernen blir omdannet til et proton, et elektron og et antinøytrino.</li>
+              <li data-hvorfor="Elektronet kommer fra kjernen. Kjernen får ett proton mer, så grunnstoffet endrer seg.">Fra elektronskyen rundt kjernen.</li>
+              <li data-hvorfor="Det finnes ingen elektroner i atomkjernen.">Det lå i kjernen hele tiden.</li>
+              <li data-hvorfor="Et proton blir til et nøytron ved β⁺-henfall, og da sendes det ut et positron.">Et proton i kjernen blir omdannet til et nøytron og et elektron.</li>
+            </ol>
+            <details class="bt-forklaring"><summary>Svar og forklaring</summary><p><strong>Riktig svar: A.</strong> Ved β⁻-henfall blir et nøytron til et proton: n → p + e⁻ + ν̄. Elektronet og antinøytrinoet lages i henfallet og sendes ut. Protontallet øker med én, og nukleontallet er det samme. Ladningen og nukleontallet er bevart.</p></details>
+          </li>
+          <li class="bt" data-riktig="1">
+            <p>Uran-238 sender ut en alfapartikkel. Hvilken kjerne blir det til? Uran har atomnummer 92.</p>
+            <ol class="bt-valg">
+              <li>Thorium-234</li>
+              <li data-hvorfor="Protaktinium har atomnummer 91. Kjernen mister to protoner, ikke ett.">Protaktinium-234</li>
+              <li>Radium-226</li>
+              <li data-hvorfor="Kjernen mister to protoner, så den blir et annet grunnstoff.">Uran-234</li>
+            </ol>
+            <details class="bt-forklaring"><summary>Svar og forklaring</summary><p><strong>Riktig svar: A.</strong> En alfapartikkel er en heliumkjerne med to protoner og to nøytroner. Atomnummeret går ned med 2, fra 92 til 90, og nukleontallet går ned med 4, fra 238 til 234. Grunnstoffet med atomnummer 90 er thorium, så produktet er thorium-234.</p></details>
+          </li>
+          <li class="bt" data-riktig="3">
+            <p>En heliumkjerne har mindre masse enn to protoner og to nøytroner hver for seg. Hvorfor?</p>
+            <ol class="bt-valg">
+              <li data-hvorfor="Antallet nukleoner er det samme. Det er massen som er mindre.">Noen av nukleonene blir borte når kjernen dannes.</li>
+              <li data-hvorfor="Vi sammenligner kjernen med frie protoner og nøytroner, og forskjellen er der likevel.">Elektronene er ikke tatt med.</li>
+              <li>Det frigjøres energi når kjernen dannes, og den energien svarer til massen som mangler.</li>
+              <li data-hvorfor="Massene er målt svært nøyaktig, og forskjellen er tydelig.">Målingene av massen er for unøyaktige.</li>
+            </ol>
+            <details class="bt-forklaring"><summary>Svar og forklaring</summary><p><strong>Riktig svar: C.</strong> Når nukleonene binder seg sammen, frigjøres bindingsenergien. Etter E = mc² svarer det til en massedefekt: Kjernen har mindre masse enn delene hver for seg. For å dele kjernen igjen må vi tilføre like mye energi som bindingsenergien.</p></details>
+          </li>
+          <li class="bt" data-riktig="3">
+            <p>Hvorfor kan det frigjøres energi både når tunge kjerner spaltes (fisjon) og når lette kjerner smelter sammen (fusjon)?</p>
+            <ol class="bt-valg">
+              <li data-hvorfor="For lette kjerner gir fusjon energi. Det er det som holder sola i gang.">Det stemmer ikke, for fusjon krever alltid mer energi enn den gir.</li>
+              <li data-hvorfor="Massen minker. Det er massen som forsvinner, som blir til energi.">I begge tilfeller øker den samlede massen.</li>
+              <li>I begge tilfeller får produktene større bindingsenergi per nukleon.</li>
+              <li>Kjernene er ustabile og eksploderer av seg selv.</li>
+            </ol>
+            <details class="bt-forklaring"><summary>Svar og forklaring</summary><p><strong>Riktig svar: C.</strong> Bindingsenergien per nukleon er størst for kjerner rundt jern. Lette kjerner får større bindingsenergi per nukleon når de smelter sammen, og tunge kjerner får det når de spaltes. I begge tilfeller frigjøres det energi, og den samlede massen blir litt mindre.</p></details>
+          </li>
+          <li class="bt" data-riktig="2">
+            <p>Hva er det som gir sola energi?</p>
+            <ol class="bt-valg">
+              <li data-hvorfor="Det er fisjon, som i et kjernekraftverk. Sola består nesten bare av hydrogen og helium.">Urankjerner spaltes.</li>
+              <li>Hydrogenkjerner smelter sammen til heliumkjerner.</li>
+              <li data-hvorfor="Det ville krevd energi, ikke gitt energi.">Heliumkjerner spaltes til hydrogenkjerner.</li>
+              <li data-hvorfor="Kjemisk forbrenning ville brukt opp sola på noen tusen år.">Hydrogen brenner, det vil si reagerer kjemisk med oksygen.</li>
+            </ol>
+            <details class="bt-forklaring"><summary>Svar og forklaring</summary><p><strong>Riktig svar: B.</strong> I kjernen av sola er temperaturen rundt 15 millioner kelvin. Der smelter hydrogenkjerner sammen til helium i flere trinn. Fire protoner blir til en heliumkjerne, og omtrent 0,7 % av massen blir til energi. Sola har nok hydrogen til å fortsette slik i flere milliarder år til.</p></details>
+          </li>
+          <li class="bt" data-riktig="2">
+            <p>Hvor er grunnstoffer som er tyngre enn jern, for eksempel gull, i hovedsak dannet?</p>
+            <ol class="bt-valg">
+              <li>I jordas indre, der trykket er stort.</li>
+              <li>Ved at kjerner fanger inn nøytroner, særlig i store stjerner som dør og når nøytronstjerner kolliderer.</li>
+              <li data-hvorfor="Big bang ga nesten bare hydrogen og helium, og litt litium.">I big bang.</li>
+              <li data-hvorfor="Sola fusjonerer hydrogen til helium. Fusjon som gir energi, stopper ved jern.">Ved vanlig fusjon i kjernen av sola.</li>
+            </ol>
+            <details class="bt-forklaring"><summary>Svar og forklaring</summary><p><strong>Riktig svar: B.</strong> Å lage kjerner tyngre enn jern ved fusjon krever energi. I stedet dannes de ved at kjerner fanger inn nøytroner og så henfaller ved β⁻-henfall. Noen dannes langsomt i gamle, store stjerner. Andre, som mye av gullet, dannes svært raskt når nøytronstjerner kolliderer og kanskje i noen supernovaer. Gullet i en ring kommer altså fra slike hendelser lenge før jorda ble dannet.</p></details>
+          </li>
+        </ol>
+
+        <div class="tekst opplegg">
+          <h2>Til læreren</h2>
+          <p>Spørsmålene passer som oppstart, underveis i timen eller som exit ticket. Hvert feil svar gir en kort tilbakemelding om hvorfor det er feil. Ingenting lagres, og ingen svar sendes noe sted. Poengsummen teller bare første svar på hvert spørsmål.</p>
+          <p><strong>Til klassediskusjon:</strong> Bruk testen som <a href="../avstemning/laerer?test=begrep-kjerner-stjerner">avstemning i klassen</a>. Spørsmålet vises på tavla, og elevene svarer anonymt på mobilen. Du ser fordelingen, lar elevene diskutere to og to, og stemmer på nytt. Spørsmålene er laget for fysikklab.no. Se også <a href="../sim/radioaktivt-henfall">Radioaktivt henfall</a>, <a href="../sim/bindingsenergi">Bindingsenergi</a> og <a href="../sim/hr-diagram">HR-diagrammet</a>.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="bunn">
+    <div class="ramme">
+      <span>© 2026 fysikklab.no · <a href="../om-meg">Om fysikklab.no</a></span>
+      <span>Ingen innlogging, informasjonskapsler eller sporing.</span>
+    </div>
+  </footer>
+  <script src="../js/felles.js"></script>
+  <script src="../js/begrepstest.js"></script>
+</body>
+</html>

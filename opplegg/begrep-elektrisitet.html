@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="nb">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Begrepstest: elektrisitet – fysikklab.no</title>
+  <meta name="description" content="Begrepstest i Fysikk 1 med åtte flervalgsspørsmål om ladning, strøm, spenning, effekt og kretser i serie og parallell. Tilbakemelding med en gang.">
+  <script src="../js/tema.js"></script>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="icon" href="../favicon.ico" sizes="32x32">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png">
+</head>
+<body>
+  <a class="hopp" href="#innhold">Hopp til innholdet</a>
+  <header class="topp">
+    <div class="ramme">
+      <a class="logo" href="../">fysikklab<span>.no</span></a>
+      <nav aria-label="Hovedmeny"><ul class="meny">
+        <li><a href="../simuleringer">Simuleringer</a></li>
+        <li><a href="../undervisningsopplegg" aria-current="page">Undervisningsopplegg</a></li>
+        <li><a href="../programmering">Programmering</a></li>
+        <li><a href="../laerer/">Til læreren</a></li>
+      </ul></nav>
+      <button id="tema-knapp" class="tema-knapp" type="button" aria-label="Bytt mellom lys og mørk modus">
+        <svg class="ikon-sol" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9L7 7M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg>
+        <svg class="ikon-mane" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg>
+      </button>
+    </div>
+  </header>
+  <main id="innhold">
+    <section class="side sim-side">
+      <div class="ramme">
+        <p class="brodsmuler"><a href="../undervisningsopplegg">Undervisningsopplegg</a> / Fysikk 1 · Elektrisitet</p>
+        <h1>Begrepstest: elektrisitet</h1>
+        <p class="ingress">Åtte spørsmål om elektriske kretser. Mange av dem handler om typiske misoppfatninger, for eksempel at strømmen brukes opp i en lyspære. Svar, og les forklaringen.</p>
+
+        <ol class="bt-liste">
+          <li class="bt" data-riktig="3">
+            <p>Du gnir en plastlinjal med en ullklut, og linjalen blir negativt ladd. Hva har skjedd?</p>
+            <ol class="bt-valg">
+              <li data-hvorfor="Kluten mangler like mange elektroner som linjalen har fått, så den er positivt ladd.">Linjalen har fått elektroner, men kluten er fortsatt nøytral.</li>
+              <li data-hvorfor="Protonene sitter fast i atomkjernene. Det er elektroner som flyttes.">Protoner har gått fra linjalen til kluten.</li>
+              <li>Elektroner har gått fra kluten til linjalen.</li>
+              <li data-hvorfor="Ladning er bevart. Den kan flyttes, men ikke lages.">Gnidningen har laget nye negative ladninger i linjalen.</li>
+            </ol>
+            <details class="bt-forklaring"><summary>Svar og forklaring</summary><p><strong>Riktig svar: C.</strong> Ved gnidning flyttes elektroner fra det ene stoffet til det andre. Linjalen får et overskudd av elektroner og blir negativ. Kluten får et like stort underskudd og blir like mye positiv. Den samlede ladningen er fortsatt null.</p></details>
+          </li>
+          <li class="bt" data-riktig="4">
+            <p>Det går strøm gjennom en lyspære som lyser. Hvordan er strømmen inn i pæra sammenlignet med strømmen ut av den?</p>
+            <ol class="bt-valg">
+              <li data-hvorfor="Da ville det hopet seg opp ladning i pæra.">Strømmen ut er null, fordi pæra bruker opp all strømmen.</li>
+              <li data-hvorfor="Ladningen brukes ikke opp. Det er energi som omsettes i pæra.">Strømmen inn er større, fordi pæra bruker opp noe av strømmen.</li>
+              <li>Strømmen ut er større.</li>
+              <li>De er like store.</li>
+            </ol>
+            <details class="bt-forklaring"><summary>Svar og forklaring</summary><p><strong>Riktig svar: D.</strong> Strøm er ladning per tid. Ladningen hoper seg ikke opp og blir ikke borte, så like mye ladning går ut av pæra som inn i den. Det pæra bruker, er energi: Ladningen mister elektrisk energi som blir til lys og varme. Det er spenningen som forteller hvor mye energi hver coulomb mister.</p></details>
+          </li>
+          <li class="bt" data-riktig="1">
+            <p>Hva er elektrisk spenning mellom to punkter i en krets?</p>
+            <ol class="bt-valg">
+              <li>Energien per ladning som omsettes mellom punktene.</li>
+              <li data-hvorfor="Det er resistansen.">Hvor vanskelig det er for strømmen å gå mellom punktene.</li>
+              <li>Hvor mye ladning som er lagret i batteriet.</li>
+              <li data-hvorfor="Det er strømmen.">Mengden ladning som strømmer forbi per sekund.</li>
+            </ol>
+            <details class="bt-forklaring"><summary>Svar og forklaring</summary><p><strong>Riktig svar: A.</strong> Spenning er energi per ladning: 1 V = 1 J/C. Et batteri på 9 V gir hver coulomb 9 J energi, og den energien omsettes i resten av kretsen. Strøm er ladning per tid, og resistans er spenning delt på strøm.</p></details>
+          </li>
+          <li class="bt" data-riktig="4">
+            <p>Du kobler to like lyspærer i serie til et batteri. Hvordan lyser hver pære sammenlignet med når bare én pære er koblet til batteriet? Se bort fra den indre resistansen i batteriet.</p>
+            <ol class="bt-valg">
+              <li data-hvorfor="Den samlede resistansen blir dobbelt så stor, så strømmen blir mindre.">Begge lyser like sterkt som én pære alene.</li>
+              <li>Begge lyser sterkere.</li>
+              <li data-hvorfor="Strømmen er den samme gjennom begge pærene, så de lyser like sterkt.">Den første pæra lyser sterkest, fordi den får strømmen først.</li>
+              <li>Begge lyser svakere, og like sterkt.</li>
+            </ol>
+            <details class="bt-forklaring"><summary>Svar og forklaring</summary><p><strong>Riktig svar: D.</strong> I serie er resistansen 2R, så strømmen blir halvparten så stor som med én pære. Spenningen over hver pære blir halvparten av batterispenningen. Effekten i hver pære blir da en firedel: P = U²/R. Strømmen er den samme overalt i en seriekobling, så pærene lyser like sterkt.</p></details>
+          </li>
+          <li class="bt" data-riktig="3">
+            <p>Tre like lyspærer er koblet i parallell til et batteri med svært liten indre resistans. Du skrur ut én av pærene. Hva skjer med de to andre?</p>
+            <ol class="bt-valg">
+              <li>De lyser svakere.</li>
+              <li data-hvorfor="Hver pære har sin egen vei mellom polene. Det gjelder bare i en seriekobling.">De slukner.</li>
+              <li>De lyser like sterkt som før.</li>
+              <li data-hvorfor="Spenningen over hver pære er fortsatt batterispenningen, så strømmen gjennom hver pære er den samme.">De lyser sterkere, fordi de får strømmen fra pæra som ble skrudd ut.</li>
+            </ol>
+            <details class="bt-forklaring"><summary>Svar og forklaring</summary><p><strong>Riktig svar: C.</strong> I en parallellkobling ligger hver pære direkte over batteriet og får hele batterispenningen. Strømmen gjennom hver pære er I = U/R, uansett hvor mange andre pærer som er koblet til. Når én pære skrus ut, blir strømmen fra batteriet mindre, men de andre pærene merker ingen forskjell. Slik er stikkontaktene hjemme koblet.</p></details>
+          </li>
+          <li class="bt" data-riktig="1">
+            <p>En vannkoker gir effekten 2000 W når den er koblet til 230 V. Hvilken effekt får den på 115 V? Regn med at resistansen er den samme.</p>
+            <ol class="bt-valg">
+              <li>500 W</li>
+              <li data-hvorfor="Spenningen blir halvparten, men strømmen blir også halvparten, så P = UI blir en firedel.">1000 W</li>
+              <li data-hvorfor="Effekten på merkelappen gjelder bare ved 230 V.">2000 W</li>
+              <li>4000 W</li>
+            </ol>
+            <details class="bt-forklaring"><summary>Svar og forklaring</summary><p><strong>Riktig svar: A.</strong> Med fast resistans er P = U²/R. Halv spenning gir en firedel av effekten: 2000 W / 4 = 500 W. Du kan også tenke at både spenningen og strømmen blir halvert, og P = UI.</p></details>
+          </li>
+          <li class="bt" data-riktig="1">
+            <p>Et batteri har elektromotorisk spenning (ems) 9,0 V. Du kobler det til en liten ytre resistans, så strømmen blir stor. Hva skjer med polspenningen?</p>
+            <ol class="bt-valg">
+              <li>Den blir mindre enn 9,0 V.</li>
+              <li data-hvorfor="Polspenningen blir null bare ved kortslutning, når den ytre resistansen er null.">Den blir null.</li>
+              <li data-hvorfor="Polspenningen er lik ems bare når det ikke går strøm.">Den er 9,0 V, fordi det står på batteriet.</li>
+              <li>Den blir større enn 9,0 V.</li>
+            </ol>
+            <details class="bt-forklaring"><summary>Svar og forklaring</summary><p><strong>Riktig svar: A.</strong> Batteriet har en indre resistans R<sub>i</sub>. Når det går strøm, blir noe av energien omsatt inne i batteriet, så polspenningen blir U = ε − R<sub>i</sub>I. Jo større strøm, desto lavere polspenning. Derfor kan batteriet bli varmt når det leverer stor strøm.</p></details>
+          </li>
+          <li class="bt" data-riktig="3">
+            <p>Strømregningen oppgis i kilowattimer (kWh). Hva slags størrelse er det?</p>
+            <ol class="bt-valg">
+              <li data-hvorfor="Kilowatt er effekt. Kilowattime er effekt ganget med tid.">Effekt.</li>
+              <li data-hvorfor="Det ville vært kW/h. Enheten kWh er kW ganget med h.">Effekt per time.</li>
+              <li>Energi.</li>
+              <li data-hvorfor="Strøm måles i ampere.">Strøm.</li>
+            </ol>
+            <details class="bt-forklaring"><summary>Svar og forklaring</summary><p><strong>Riktig svar: C.</strong> En kilowattime er energien som omsettes når effekten 1 kW virker i én time: 1 kWh = 1000 W · 3600 s = 3,6 · 10⁶ J. Strømregningen er altså en regning for energi, ikke for strøm.</p></details>
+          </li>
+        </ol>
+
+        <div class="tekst opplegg">
+          <h2>Til læreren</h2>
+          <p>Spørsmålene passer som oppstart, underveis i timen eller som exit ticket. Hvert feil svar gir en kort tilbakemelding om hvorfor det er feil. Ingenting lagres, og ingen svar sendes noe sted. Poengsummen teller bare første svar på hvert spørsmål.</p>
+          <p><strong>Til klassediskusjon:</strong> Bruk testen som <a href="../avstemning/laerer?test=begrep-elektrisitet">avstemning i klassen</a>. Spørsmålet vises på tavla, og elevene svarer anonymt på mobilen. Du ser fordelingen, lar elevene diskutere to og to, og stemmer på nytt. Spørsmålene er laget for fysikklab.no. Se også <a href="../sim/kretsbygger">Kretsbygger</a>, <a href="../sim/resistans">Resistans</a>, <a href="../sim/polspenning">Polspenning</a> og <a href="../sim/gnidning-influens">Gnidning og influens</a>.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="bunn">
+    <div class="ramme">
+      <span>© 2026 fysikklab.no · <a href="../om-meg">Om fysikklab.no</a></span>
+      <span>Ingen innlogging, informasjonskapsler eller sporing.</span>
+    </div>
+  </footer>
+  <script src="../js/felles.js"></script>
+  <script src="../js/begrepstest.js"></script>
+</body>
+</html>

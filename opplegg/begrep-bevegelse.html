@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="nb">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Begrepstest: rettlinjet bevegelse – fysikklab.no</title>
+  <meta name="description" content="Begrepstest i Fysikk 1 med åtte flervalgsspørsmål om fart, akselerasjon, bevegelsesgrafer og fritt fall. Tilbakemelding med en gang.">
+  <script src="../js/tema.js"></script>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="icon" href="../favicon.ico" sizes="32x32">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png">
+</head>
+<body>
+  <a class="hopp" href="#innhold">Hopp til innholdet</a>
+  <header class="topp">
+    <div class="ramme">
+      <a class="logo" href="../">fysikklab<span>.no</span></a>
+      <nav aria-label="Hovedmeny"><ul class="meny">
+        <li><a href="../simuleringer">Simuleringer</a></li>
+        <li><a href="../undervisningsopplegg" aria-current="page">Undervisningsopplegg</a></li>
+        <li><a href="../programmering">Programmering</a></li>
+        <li><a href="../laerer/">Til læreren</a></li>
+      </ul></nav>
+      <button id="tema-knapp" class="tema-knapp" type="button" aria-label="Bytt mellom lys og mørk modus">
+        <svg class="ikon-sol" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9L7 7M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg>
+        <svg class="ikon-mane" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg>
+      </button>
+    </div>
+  </header>
+  <main id="innhold">
+    <section class="side sim-side">
+      <div class="ramme">
+        <p class="brodsmuler"><a href="../undervisningsopplegg">Undervisningsopplegg</a> / Fysikk 1 · Rettlinjet bevegelse</p>
+        <h1>Begrepstest: rettlinjet bevegelse</h1>
+        <p class="ingress">Åtte spørsmål om fart, akselerasjon og grafer. Mange av dem handler om å skille mellom fart og akselerasjon. Svar, og les forklaringen.</p>
+
+        <ol class="bt-liste">
+          <li class="bt" data-riktig="2">
+            <p>En ball er kastet rett opp og er akkurat på toppen. Hva kan du si om farten og akselerasjonen der? Se bort fra luftmotstand.</p>
+            <ol class="bt-valg">
+              <li data-hvorfor="Hvis akselerasjonen var null, ville ballen blitt hengende i lufta.">Farten er null, og akselerasjonen er null.</li>
+              <li>Farten er null, og akselerasjonen er g nedover.</li>
+              <li>Farten er størst, og akselerasjonen er null.</li>
+              <li data-hvorfor="Akselerasjonen peker nedover hele tiden, både på vei opp og på vei ned.">Farten er null, og akselerasjonen skifter retning fra oppover til nedover.</li>
+            </ol>
+            <details class="bt-forklaring"><summary>Svar og forklaring</summary><p><strong>Riktig svar: B.</strong> På toppen er farten null et øyeblikk, men den endrer seg hele tiden: fra litt oppover til litt nedover. Da er akselerasjonen ikke null. Tyngden er den eneste kraften, så akselerasjonen er g nedover hele veien, også på toppen.</p></details>
+          </li>
+          <li class="bt" data-riktig="4">
+            <p>Grafen som viser posisjonen x som funksjon av tiden t, er en rett, vannrett linje. Hva betyr det?</p>
+            <ol class="bt-valg">
+              <li data-hvorfor="Det gir en skrå, rett linje i x(t)-grafen, eller en vannrett linje i v(t)-grafen.">Gjenstanden har konstant fart forskjellig fra null.</li>
+              <li data-hvorfor="Grafen viser posisjonen, ikke banen.">Gjenstanden beveger seg langs bakken.</li>
+              <li data-hvorfor="Det gir en krum x(t)-graf, en parabel.">Gjenstanden har konstant akselerasjon.</li>
+              <li>Gjenstanden står i ro.</li>
+            </ol>
+            <details class="bt-forklaring"><summary>Svar og forklaring</summary><p><strong>Riktig svar: D.</strong> Stigningstallet til x(t)-grafen er farten. En vannrett linje har stigningstall null, så farten er null hele tiden: Gjenstanden står i ro. Pass på at du vet om grafen viser posisjon eller fart. En vannrett v(t)-graf betyr konstant fart.</p></details>
+          </li>
+          <li class="bt" data-riktig="4">
+            <p>Hva kan du lese av arealet under en v(t)-graf?</p>
+            <ol class="bt-valg">
+              <li data-hvorfor="Akselerasjonen er stigningstallet til v(t)-grafen.">Akselerasjonen.</li>
+              <li>Tiden.</li>
+              <li data-hvorfor="Arealet gir endringen i posisjon. For å finne posisjonen må du også vite hvor gjenstanden startet.">Posisjonen.</li>
+              <li>Forflytningen.</li>
+            </ol>
+            <details class="bt-forklaring"><summary>Svar og forklaring</summary><p><strong>Riktig svar: D.</strong> Arealet under v(t)-grafen er forflytningen, Δx. Areal under tidsaksen teller negativt. Stigningstallet til v(t)-grafen er akselerasjonen. Posisjonen finner du ved å legge forflytningen til startposisjonen.</p></details>
+          </li>
+          <li class="bt" data-riktig="4">
+            <p>En bil har negativ fart og negativ akselerasjon. Hva skjer med hvor fort bilen kjører?</p>
+            <ol class="bt-valg">
+              <li data-hvorfor="Negativ akselerasjon betyr ikke alltid bremsing. Bilen bremser når fart og akselerasjon har motsatt fortegn.">Bilen bremser.</li>
+              <li data-hvorfor="Akselerasjonen er ikke null, så farten endrer seg.">Bilen kjører like fort hele tiden.</li>
+              <li data-hvorfor="Bilen snur bare hvis farten skifter fortegn, og det gjør den ikke når fart og akselerasjon har samme fortegn.">Bilen snur.</li>
+              <li>Bilen kjører fortere og fortere.</li>
+            </ol>
+            <details class="bt-forklaring"><summary>Svar og forklaring</summary><p><strong>Riktig svar: D.</strong> Fortegnet sier bare noe om retning. Når fart og akselerasjon har samme fortegn, øker farten i størrelse: Bilen kjører fortere og fortere i negativ retning. Når de har motsatt fortegn, bremser bilen.</p></details>
+          </li>
+          <li class="bt" data-riktig="2">
+            <p>Du slipper ball A fra et høyt tårn. Ett sekund etter slipper du ball B fra samme sted. Hva skjer med avstanden mellom ballene mens de faller? Se bort fra luftmotstand.</p>
+            <ol class="bt-valg">
+              <li data-hvorfor="Avstanden ville vært konstant hvis ballene hadde samme fart. A har hele tiden 9,8 m/s mer fart enn B.">Den er konstant.</li>
+              <li>Den øker.</li>
+              <li>Den øker først, og så er den konstant.</li>
+              <li data-hvorfor="B faller ikke fortere enn A. Begge har samme akselerasjon, og A startet først.">Den minker.</li>
+            </ol>
+            <details class="bt-forklaring"><summary>Svar og forklaring</summary><p><strong>Riktig svar: B.</strong> Begge ballene har akselerasjonen g, så fartsforskjellen holder seg konstant: A har alltid 9,8 m/s mer fart enn B. Da øker avstanden med 9,8 m hvert sekund. Ballene faller ikke i en fast avstand fra hverandre.</p></details>
+          </li>
+          <li class="bt" data-riktig="3">
+            <p>En bil bremser med konstant akselerasjon til den stopper. Hvor mye lengre blir bremselengden hvis farten før bremsingen er dobbelt så stor? Se bort fra reaksjonstiden.</p>
+            <ol class="bt-valg">
+              <li>Den blir den samme.</li>
+              <li>Den blir tre ganger så lang.</li>
+              <li>Den blir fire ganger så lang.</li>
+              <li data-hvorfor="Bremsetiden blir dobbelt så lang, og gjennomsnittsfarten blir også dobbelt så stor.">Den blir dobbelt så lang.</li>
+            </ol>
+            <details class="bt-forklaring"><summary>Svar og forklaring</summary><p><strong>Riktig svar: C.</strong> Fra v² − v₀² = 2as med v = 0 får vi s = v₀²/(2a). Bremselengden er proporsjonal med farten i andre: Dobbel fart gir fire ganger så lang bremselengde. Derfor betyr litt høyere fart mye for hvor langt bilen trenger for å stoppe.</p></details>
+          </li>
+          <li class="bt" data-riktig="2">
+            <p>Du sykler 10 km til skolen med farten 20 km/h og samme vei hjem med farten 10 km/h. Hva er gjennomsnittsfarten for hele turen?</p>
+            <ol class="bt-valg">
+              <li data-hvorfor="Det er bare farten hjemover.">10 km/h</li>
+              <li>13,3 km/h</li>
+              <li data-hvorfor="Det er gjennomsnittet av de to fartene. Men du bruker dobbelt så lang tid på den langsomme delen, så den teller mest.">15 km/h</li>
+              <li data-hvorfor="Det er bare farten til skolen.">20 km/h</li>
+            </ol>
+            <details class="bt-forklaring"><summary>Svar og forklaring</summary><p><strong>Riktig svar: B.</strong> Gjennomsnittsfart er total strekning delt på total tid. Til skolen bruker du 10 km / 20 km/h = 0,5 h, og hjem bruker du 10 km / 10 km/h = 1,0 h. Gjennomsnittsfarten er 20 km / 1,5 h = 13,3 km/h. Den er ikke gjennomsnittet av de to fartene.</p></details>
+          </li>
+          <li class="bt" data-riktig="4">
+            <p>En v(t)-graf er en rett linje fra 5 m/s ved t = 0 til −5 m/s ved t = 2,0 s. Hva skjer ved t = 1,0 s?</p>
+            <ol class="bt-valg">
+              <li data-hvorfor="Arealet under grafen fra 0 til 1,0 s er positivt. Gjenstanden er tilbake i startpunktet først ved t = 2,0 s.">Gjenstanden er tilbake der den startet.</li>
+              <li data-hvorfor="Linja er rett, så stigningstallet og dermed akselerasjonen er det samme hele tiden.">Gjenstanden snur, og akselerasjonen skifter fortegn.</li>
+              <li data-hvorfor="Farten er null et øyeblikk, men den endrer seg hele tiden. Da er akselerasjonen ikke null.">Gjenstanden står i ro, og akselerasjonen er null.</li>
+              <li>Gjenstanden snur, og akselerasjonen er den samme som ellers.</li>
+            </ol>
+            <details class="bt-forklaring"><summary>Svar og forklaring</summary><p><strong>Riktig svar: D.</strong> Farten skifter fortegn ved t = 1,0 s, så gjenstanden snur. Stigningstallet er (−5 − 5)/2,0 = −5 m/s² hele tiden. Arealene over og under tidsaksen er like store ved t = 2,0 s, og da er gjenstanden tilbake i startpunktet. Det er som en ball som kastes opp og faller ned igjen.</p></details>
+          </li>
+        </ol>
+
+        <div class="tekst opplegg">
+          <h2>Til læreren</h2>
+          <p>Spørsmålene passer som oppstart, underveis i timen eller som exit ticket. Hvert feil svar gir en kort tilbakemelding om hvorfor det er feil. Ingenting lagres, og ingen svar sendes noe sted. Poengsummen teller bare første svar på hvert spørsmål.</p>
+          <p><strong>Til klassediskusjon:</strong> Bruk testen som <a href="../avstemning/laerer?test=begrep-bevegelse">avstemning i klassen</a>. Spørsmålet vises på tavla, og elevene svarer anonymt på mobilen. Du ser fordelingen, lar elevene diskutere to og to, og stemmer på nytt. Spørsmålene er laget for fysikklab.no. Se også <a href="../sim/bevegelsesgrafer">Bevegelsesgrafer</a>, <a href="../sim/fritt-fall">Fritt fall</a> og <a href="../sim/bremselengde">Bremselengde</a>.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="bunn">
+    <div class="ramme">
+      <span>© 2026 fysikklab.no · <a href="../om-meg">Om fysikklab.no</a></span>
+      <span>Ingen innlogging, informasjonskapsler eller sporing.</span>
+    </div>
+  </footer>
+  <script src="../js/felles.js"></script>
+  <script src="../js/begrepstest.js"></script>
+</body>
+</html>

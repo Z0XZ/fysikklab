@@ -21,12 +21,12 @@ VITEN_KV = v("https://www.viten.no/kvantefysikk", "Kvantefysikk (viten.no)", "Be
 
 F1 = [
  ("planlegge og gjennomføre forsøk, analysere data og trekke konklusjoner",
-  o("reaksjonstid", "pendel-svingetid", "video-fall", "g-med-mobil", "video-rulling", "video-muffins", "friksjonsforsok", "kraftsensorer", "newton2-vogn", "kraftsensor", "heis-mobil", "effekt-trapp", "sprettball-energi", "energi-skraaplan", "ballistisk-pendel", "rekyl-vogner", "ballstabel", "videoanalyse-stot", "eggslipp", "statisk-elektrisitet") + s("maaleusikkerhet", "videoanalyse", "usikkerhet-beregning", "linearisering") + p("regresjon", "monte-carlo")),
+  o("reaksjonstid", "pendel-svingetid", "video-fall", "g-med-mobil", "video-rulling", "video-muffins", "friksjonsforsok", "kraftsensorer", "newton2-vogn", "kraftsensor", "heis-mobil", "effekt-trapp", "sprettball-energi", "energi-skraaplan", "ballistisk-pendel", "rekyl-vogner", "ballstabel", "videoanalyse-stot", "eggslipp", "statisk-elektrisitet") + s("maaleusikkerhet", "videoanalyse", "usikkerhet-beregning", "linearisering") + o("begrep-maling") + p("regresjon", "monte-carlo")),
  ("vurdere, bruke og lage modeller til å beskrive og forutsi fysiske fenomener",
   s("luftmotstand", "fritt-fall", "linearisering") + o("video-muffins", "pendel-svingetid", "ballstabel") + p("bevegelse-maledata", "variable-krefter") + s("partikkelmodell")),
  ("vurdere ulike påstander og argumenter om energi og klima i samfunnsaktuelle problemsstillinger", s("energibalanse")),
  ("utforske, analysere og beskrive rettlinjet bevegelse",
-  s("bevegelsesgrafer", "fritt-fall", "bremselengde", "videoanalyse") + o("video-fall", "video-rulling", "g-med-mobil", "folg-grafen-sensor", "repetisjon-bevegelse") + p("bevegelse-maledata")),
+  s("bevegelsesgrafer", "fritt-fall", "bremselengde", "videoanalyse") + o("video-fall", "video-rulling", "g-med-mobil", "folg-grafen-sensor", "repetisjon-bevegelse", "begrep-bevegelse") + p("bevegelse-maledata")),
  ("forstå sammenhenger mellom krefter, bevegelse og energi, og bruke dem til å gjøre beregninger",
   s("heis", "friksjon", "luftmotstand", "vogn-og-lodd", "to-baner", "pendel-pinne", "berg-og-dal", "trappelop") + o("kraftsensorer", "friksjonsforsok", "newton2-vogn", "heis-mobil", "energi-skraaplan", "effekt-trapp", "repetisjon-krefter", "repetisjon-energi", "begrep-krefter", "begrep-energi")),
  ("bruke numeriske metoder og programmering til å modellere og utforske bevegelse i situasjoner der akselerasjonen ikke er konstant",
@@ -35,12 +35,12 @@ F1 = [
   s("vognstot", "bakkestot", "impuls", "ballistisk-pendel", "kuler-i-snorer", "ballstabel", "rekyl") + o("intro-bevegelsesmengde", "kraftsensor", "eggslipp", "ballistisk-pendel", "rekyl-vogner", "ballstabel", "videoanalyse-stot", "repetisjon-bevegelsesmengde", "begrep-bevegelsesmengde") + p("vognstot", "rakett", "stot-sympy")),
  ("utforske hvordan energi kan gå fra en form til en annen, og vurdere energikvalitet og virkningsgrad i slike overganger",
   s("sprettball", "trappelop", "berg-og-dal") + o("effekt-trapp", "sprettball-energi", "energi-skraaplan", "repetisjon-energi") + p("energi-friksjon")),
- ("gjøre rede for sammenhengene mellom ladning, spenning og elektrisk energi og utforske effektomsetning i elektriske kretser", o("statisk-elektrisitet") + s("gnidning-influens") + s("polspenning") + s("resistans") + s("kretsbygger")),
- ("forstå begrepet temperatur og forklare hvordan tilført varme til et system fører til temperaturendring i dette systemet", s("oppvarmingskurve") + s("partikkelmodell")),
- ("utforske, sammenligne og beskrive stråling fra legemer med ulik temperatur og overflate", s("svart-legeme") + s("hr-diagram")),
- ("bruke modeller av strålingsbalansen til jorda til å gjøre beregninger, og vurdere hvordan endringer på jordoverflaten og i atmosfæren påvirker denne balansen", s("energibalanse")),
- ("beskrive ulike atommodeller og drøfte hvordan observerbare effekter støtter eller utfordrer dem", s("tidslinje") + s("bohr-spekter") + s("rutherford")),
- ("forstå begrepet fusjon og vurdere hvordan ulike grunnstoff kan dannes når stjerner lever, kolliderer og dør", VITEN_KS + s("radioaktivt-henfall") + s("bindingsenergi") + s("hr-diagram")),
+ ("gjøre rede for sammenhengene mellom ladning, spenning og elektrisk energi og utforske effektomsetning i elektriske kretser", o("statisk-elektrisitet") + s("gnidning-influens") + s("polspenning") + s("resistans") + s("kretsbygger") + o("begrep-elektrisitet")),
+ ("forstå begrepet temperatur og forklare hvordan tilført varme til et system fører til temperaturendring i dette systemet", s("oppvarmingskurve") + s("partikkelmodell") + o("begrep-termofysikk")),
+ ("utforske, sammenligne og beskrive stråling fra legemer med ulik temperatur og overflate", s("svart-legeme") + s("hr-diagram") + o("begrep-straling-klima")),
+ ("bruke modeller av strålingsbalansen til jorda til å gjøre beregninger, og vurdere hvordan endringer på jordoverflaten og i atmosfæren påvirker denne balansen", s("energibalanse") + o("begrep-straling-klima")),
+ ("beskrive ulike atommodeller og drøfte hvordan observerbare effekter støtter eller utfordrer dem", s("tidslinje") + s("bohr-spekter") + s("rutherford") + o("begrep-atommodeller")),
+ ("forstå begrepet fusjon og vurdere hvordan ulike grunnstoff kan dannes når stjerner lever, kolliderer og dør", VITEN_KS + s("radioaktivt-henfall") + s("bindingsenergi") + s("hr-diagram") + o("begrep-kjerner-stjerner")),
 ]
 F2 = [
  ("planlegge, gjennomføre og videreutvikle forsøk, og analysere data og beregne usikkerhet for å vurdere gyldigheten av funn",

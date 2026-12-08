@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="nb">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Begrepstest: stråling og klima – fysikklab.no</title>
+  <meta name="description" content="Begrepstest i Fysikk 1 med åtte flervalgsspørsmål om stråling fra legemer, Wiens forskyvningslov, Stefan–Boltzmanns lov, albedo og drivhuseffekten. Tilbakemelding med en gang.">
+  <script src="../js/tema.js"></script>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="icon" href="../favicon.ico" sizes="32x32">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png">
+</head>
+<body>
+  <a class="hopp" href="#innhold">Hopp til innholdet</a>
+  <header class="topp">
+    <div class="ramme">
+      <a class="logo" href="../">fysikklab<span>.no</span></a>
+      <nav aria-label="Hovedmeny"><ul class="meny">
+        <li><a href="../simuleringer">Simuleringer</a></li>
+        <li><a href="../undervisningsopplegg" aria-current="page">Undervisningsopplegg</a></li>
+        <li><a href="../programmering">Programmering</a></li>
+        <li><a href="../laerer/">Til læreren</a></li>
+      </ul></nav>
+      <button id="tema-knapp" class="tema-knapp" type="button" aria-label="Bytt mellom lys og mørk modus">
+        <svg class="ikon-sol" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9L7 7M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg>
+        <svg class="ikon-mane" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg>
+      </button>
+    </div>
+  </header>
+  <main id="innhold">
+    <section class="side sim-side">
+      <div class="ramme">
+        <p class="brodsmuler"><a href="../undervisningsopplegg">Undervisningsopplegg</a> / Fysikk 1 · Stråling og klima</p>
+        <h1>Begrepstest: stråling og klima</h1>
+        <p class="ingress">Åtte spørsmål om stråling fra varme legemer og jordas strålingsbalanse. Svar, og les forklaringen.</p>
+
+        <ol class="bt-liste">
+          <li class="bt" data-riktig="4">
+            <p>Hvilke gjenstander sender ut elektromagnetisk stråling på grunn av temperaturen sin?</p>
+            <ol class="bt-valg">
+              <li>Bare sola og andre stjerner.</li>
+              <li data-hvorfor="Alle gjenstander stråler. Er de varmere enn omgivelsene, stråler de ut mer enn de mottar.">Bare gjenstander som er varmere enn omgivelsene.</li>
+              <li data-hvorfor="Kalde gjenstander stråler også, men mest i infrarødt, som vi ikke ser.">Bare gjenstander som gløder.</li>
+              <li>Alle gjenstander med temperatur over det absolutte nullpunktet.</li>
+            </ol>
+            <details class="bt-forklaring"><summary>Svar og forklaring</summary><p><strong>Riktig svar: D.</strong> Alle gjenstander med temperatur over 0 K sender ut stråling. Ved romtemperatur ligger nesten all strålingen i infrarødt, så vi ser den ikke. Et varmekamera viser denne strålingen. Først rundt 800 K begynner gjenstander å gløde synlig rødt.</p></details>
+          </li>
+          <li class="bt" data-riktig="4">
+            <p>En stjerne ser blå ut, og en annen ser rød ut. Hva kan du si om temperaturen på overflaten deres?</p>
+            <ol class="bt-valg">
+              <li>Den blå er nærmest jorda.</li>
+              <li data-hvorfor="Fargen på et svart legeme avhenger bare av temperaturen.">De har samme temperatur, men består av ulike stoffer.</li>
+              <li data-hvorfor="Vi forbinder rødt med varme, men det er omvendt for stjerner.">Den røde er varmest.</li>
+              <li>Den blå er varmest.</li>
+            </ol>
+            <details class="bt-forklaring"><summary>Svar og forklaring</summary><p><strong>Riktig svar: D.</strong> Etter Wiens forskyvningslov er λ<sub>maks</sub> = b/T. Jo høyere temperatur, desto kortere bølgelengde har toppen i spekteret. Blå stjerner kan ha over 10 000 K på overflaten, mens røde stjerner har rundt 3000 K. Sola, med rundt 5800 K, har toppen i grønt, men ser hvit ut.</p></details>
+          </li>
+          <li class="bt" data-riktig="1">
+            <p>Den absolutte temperaturen til et svart legeme blir dobbelt så høy. Hvor mye øker effekten det stråler ut?</p>
+            <ol class="bt-valg">
+              <li>Den blir 16 ganger så stor.</li>
+              <li data-hvorfor="Effekten øker mye raskere enn temperaturen.">Den blir dobbelt så stor.</li>
+              <li>Den blir åtte ganger så stor.</li>
+              <li data-hvorfor="Det ville stemt hvis effekten var proporsjonal med T².">Den blir fire ganger så stor.</li>
+            </ol>
+            <details class="bt-forklaring"><summary>Svar og forklaring</summary><p><strong>Riktig svar: A.</strong> Etter Stefan–Boltzmanns lov er utstrålt effekt per areal I = σT⁴. Dobbel temperatur gir 2⁴ = 16 ganger så stor effekt. Det er derfor varme stjerner er så lyssterke.</p></details>
+          </li>
+          <li class="bt" data-riktig="1">
+            <p>Huden din har en temperatur på rundt 33 °C. I hvilket område har strålingen fra huden sin topp?</p>
+            <ol class="bt-valg">
+              <li>Infrarødt.</li>
+              <li data-hvorfor="Da ville vi lyst i mørket.">Synlig lys.</li>
+              <li data-hvorfor="Ultrafiolett krever mye høyere temperatur.">Ultrafiolett.</li>
+              <li data-hvorfor="Mikrobølger har bølgelengder fra omtrent en millimeter og oppover.">Mikrobølger.</li>
+            </ol>
+            <details class="bt-forklaring"><summary>Svar og forklaring</summary><p><strong>Riktig svar: A.</strong> 33 °C er omtrent 306 K. Wiens lov gir λ<sub>maks</sub> = 2,90 · 10⁻³ m·K / 306 K ≈ 9,5 · 10⁻⁶ m, altså rundt 10 µm. Det er infrarødt. Varmekameraer og pannetermometre er laget for denne strålingen.</p></details>
+          </li>
+          <li class="bt" data-riktig="1">
+            <p>Hva gjør drivhusgassene i atmosfæren?</p>
+            <ol class="bt-valg">
+              <li>De absorberer infrarød stråling fra jordoverflaten og sender noe av den tilbake mot bakken.</li>
+              <li data-hvorfor="Det er albedo, for eksempel fra skyer, snø og is.">De reflekterer sollys ut i rommet.</li>
+              <li data-hvorfor="Ozonhullet er et annet miljøproblem. Det skyldes særlig KFK-gasser.">De bryter ned ozonlaget.</li>
+              <li data-hvorfor="Atmosfæren slipper gjennom det meste av det synlige sollyset, med eller uten drivhusgasser.">De slipper inn mer sollys til bakken.</li>
+            </ol>
+            <details class="bt-forklaring"><summary>Svar og forklaring</summary><p><strong>Riktig svar: A.</strong> Drivhusgasser som vanndamp, CO₂ og metan absorberer infrarød stråling fra jordoverflaten. De sender ut stråling i alle retninger, også tilbake mot bakken. Da blir jordoverflaten varmere enn den ville vært uten drivhusgasser. Uten den naturlige drivhuseffekten ville jordas gjennomsnittstemperatur vært omtrent −18 °C i stedet for omtrent 15 °C.</p></details>
+          </li>
+          <li class="bt" data-riktig="2">
+            <p>Is i Arktis smelter, og mørkt hav kommer fram. Hvordan påvirker det strålingsbalansen?</p>
+            <ol class="bt-valg">
+              <li data-hvorfor="Mørke flater reflekterer mindre enn lyse.">Albedoen øker, så mer sollys blir reflektert.</li>
+              <li>Albedoen minker, så jorda absorberer mer sollys, og oppvarmingen forsterkes.</li>
+              <li>Det blir kaldere, fordi havet avgir mer varme enn isen.</li>
+              <li data-hvorfor="Det er fargen på overflaten som avgjør hvor mye som reflekteres, ikke temperaturen.">Det har ingen betydning, fordi havet og isen har samme temperatur.</li>
+            </ol>
+            <details class="bt-forklaring"><summary>Svar og forklaring</summary><p><strong>Riktig svar: B.</strong> Albedo er den delen av sollyset som reflekteres. Snø og is har høy albedo, mens mørkt hav har lav. Når isen smelter, absorberes mer sollys, det blir varmere, og enda mer is smelter. Dette er en positiv tilbakekobling: Den forsterker en endring som allerede er i gang.</p></details>
+          </li>
+          <li class="bt" data-riktig="2">
+            <p>Jorda mottar energi fra sola hele tiden. Hvorfor blir den ikke varmere og varmere?</p>
+            <ol class="bt-valg">
+              <li data-hvorfor="Nattsiden stråler ut energi, men det gjør dagsiden også. Det er utstrålingen fra hele jorda som teller.">Jorda blir avkjølt om natta, og det er nok til å oppheve oppvarmingen.</li>
+              <li>Jorda stråler ut energi som infrarød stråling, og i likevekt er det like mye som den absorberer.</li>
+              <li data-hvorfor="Da ville jorda blitt varmere og varmere.">Atmosfæren stopper all strålingen fra jorda.</li>
+              <li data-hvorfor="Lagres energien, stiger temperaturen.">Energien lagres i jorda uten at temperaturen endrer seg.</li>
+            </ol>
+            <details class="bt-forklaring"><summary>Svar og forklaring</summary><p><strong>Riktig svar: B.</strong> Jorda stråler ut energi etter Stefan–Boltzmanns lov. Hvis jorda absorberer mer enn den stråler ut, blir den varmere. Da øker utstrålingen, helt til det er balanse igjen. Øker drivhuseffekten, går mindre stråling ut i rommet. Da må temperaturen øke før det er balanse igjen.</p></details>
+          </li>
+          <li class="bt" data-riktig="3">
+            <p>Atmosfæren slipper gjennom det meste av sollyset, men holder tilbake mye av strålingen fra jordoverflaten. Hvorfor?</p>
+            <ol class="bt-valg">
+              <li data-hvorfor="All elektromagnetisk stråling går med lysfarten.">Sollyset har størst fart.</li>
+              <li>Atmosfæren er tettere nede ved bakken.</li>
+              <li>Sollyset har topp i synlig lys, mens jorda stråler mest i infrarødt, og drivhusgassene absorberer særlig infrarødt.</li>
+              <li data-hvorfor="Svak stråling slipper like godt gjennom som sterk. Det er bølgelengden som betyr noe.">Strålingen fra jorda er svakere og har ikke nok energi til å komme gjennom.</li>
+            </ol>
+            <details class="bt-forklaring"><summary>Svar og forklaring</summary><p><strong>Riktig svar: C.</strong> Sola har overflatetemperatur rundt 5800 K og stråler mest rundt 500 nm, i synlig lys. Jordoverflaten har rundt 288 K og stråler mest rundt 10 µm, i infrarødt. Drivhusgassene er nesten gjennomsiktige for synlig lys, men absorberer godt i deler av det infrarøde området.</p></details>
+          </li>
+        </ol>
+
+        <div class="tekst opplegg">
+          <h2>Til læreren</h2>
+          <p>Spørsmålene passer som oppstart, underveis i timen eller som exit ticket. Hvert feil svar gir en kort tilbakemelding om hvorfor det er feil. Ingenting lagres, og ingen svar sendes noe sted. Poengsummen teller bare første svar på hvert spørsmål.</p>
+          <p><strong>Til klassediskusjon:</strong> Bruk testen som <a href="../avstemning/laerer?test=begrep-straling-klima">avstemning i klassen</a>. Spørsmålet vises på tavla, og elevene svarer anonymt på mobilen. Du ser fordelingen, lar elevene diskutere to og to, og stemmer på nytt. Spørsmålene er laget for fysikklab.no. Se også <a href="../sim/svart-legeme">Stråling fra et svart legeme</a>, <a href="../sim/energibalanse">Jordas energibalanse</a> og <a href="../sim/hr-diagram">HR-diagrammet</a>.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="bunn">
+    <div class="ramme">
+      <span>© 2026 fysikklab.no · <a href="../om-meg">Om fysikklab.no</a></span>
+      <span>Ingen innlogging, informasjonskapsler eller sporing.</span>
+    </div>
+  </footer>
+  <script src="../js/felles.js"></script>
+  <script src="../js/begrepstest.js"></script>
+</body>
+</html>

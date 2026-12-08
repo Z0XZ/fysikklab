@@ -91,7 +91,7 @@ side("repetisjon-bevegelse", "Repetisjon: rettlinjet bevegelse", "Fysikk 1 · Re
       "Toppen: v² − v₀² = 2as gir 12²/(2 · 9,81) ≈ 7,3 m over startpunktet, altså 8,8 m over bakken. Med positiv retning opp: −1,5 = 12t − 4,905t² gir t ≈ 2,57 s. Farten er v = √(12² + 2 · 9,81 · 1,5) ≈ 13,2 m/s nedover.",
       "Grafen går rett opp til 20 m/s, er vannrett i 60 s og går rett ned til 0. Strekningen er arealet: ½ · 20 · 40 + 20 · 60 + ½ · 20 · 25 = 400 + 1200 + 250 = 1850 m. Gjennomsnittsfarten er 1850/125 = 14,8 m/s.",
       "A: s = 25t. B: s = ½ · 2,0 · t² = t². Like: t² = 25t gir t = 25 s, og s = 625 m. B har da v = 2,0 · 25 = 50 m/s. De har kjørt like langt på like lang tid, så de har samme gjennomsnittsfart, 25 m/s. For B, som starter fra ro med konstant akselerasjon, er gjennomsnittsfarten halvparten av sluttfarten."],
-     BRUK.format(bt="begrep-krefter.html", btnavn="Krefter og bevegelse"))
+     BRUK.format(bt="begrep-bevegelse.html", btnavn="Rettlinjet bevegelse"))
 
 # ---------- Fysikk 1: Krefter ----------
 side("repetisjon-krefter", "Repetisjon: krefter", "Fysikk 1 · Krefter",

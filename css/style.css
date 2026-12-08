@@ -222,7 +222,7 @@ a.fag-kort:hover h3 { color: var(--farge); }
 .bunn { border-top: 1px solid var(--rute-sterk); padding-block: 1.5rem; font-size: .9375rem; color: var(--dempet); }
 .bunn .ramme { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5rem 2rem; }
 
-@media (max-width: 760px) {
+@media (max-width: 1150px) {
   .tema-knapp { order: 2; margin-left: auto; }
   .topp nav { order: 3; width: 100%; margin-left: 0; }
 }
@@ -612,7 +612,7 @@ h1, h2 { overflow-wrap: break-word; hyphens: auto; }
 /* Fagvalget i toppmenyen (js/tema.js) */
 .fag-valg { margin-right: -.6rem; height: 2.5rem; padding: 0 .5rem; font: inherit; font-size: .9375rem; color: var(--blekk); background: var(--papir); border: 1px solid var(--rute-sterk); border-radius: 4px; cursor: pointer; }
 .fag-valg:hover { border-color: var(--blekk); }
-@media (max-width: 760px) {
+@media (max-width: 1150px) {
   .fag-valg { order: 2; margin-left: auto; }
   .fag-valg + .tema-knapp { margin-left: 0; }
   .tavle-knapp + .tema-knapp { margin-left: 0; }
@@ -623,15 +623,19 @@ h1, h2 { overflow-wrap: break-word; hyphens: auto; }
 @media (max-width: 400px) {
   .topp .ramme { column-gap: .6rem; }
   .logo { font-size: 1.25rem; }
+  .topp .tema-knapp { width: 2.25rem; height: 2.25rem; }
+  .fag-valg { height: 2.25rem; padding: 0 .25rem; font-size: .875rem; }
 }
 
 /* Søk og «Vis for klassen» i toppmenyen (js/verktoy.js) */
 .verktoy-knapp { margin-right: -.6rem; }
 .verktoy-knapp svg { width: 1.25rem; height: 1.25rem; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
-@media (max-width: 760px) {
+@media (max-width: 1150px) {
   .fag-valg + .verktoy-knapp, .verktoy-knapp + .verktoy-knapp, .verktoy-knapp + .tema-knapp { margin-left: 0; }
 }
-@media (max-width: 600px) { .vis-knapp { display: none; } }
+@media (max-width: 600px) { .vis-knapp, .tavle-knapp { display: none; } }
+.oppgaver-knapp { text-decoration: none; }
+.oppgaver-knapp[aria-current="page"] { border-color: var(--blekk); }
 .fl-dialog { padding: 0; border: 1px solid var(--rute-sterk); border-radius: 8px; background: var(--flate); color: var(--blekk); box-shadow: 0 1rem 3rem rgba(0, 0, 0, .25); }
 .fl-dialog::backdrop { background: rgba(10, 14, 24, .55); }
 .fl-lukk { position: absolute; top: .4rem; right: .5rem; width: 2.2rem; height: 2.2rem; font-size: 1.6rem; line-height: 1; color: var(--dempet); background: none; border: 0; border-radius: 4px; cursor: pointer; }

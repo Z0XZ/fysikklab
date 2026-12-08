@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="nb">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Begrepstest: målinger og usikkerhet – fysikklab.no</title>
+  <meta name="description" content="Begrepstest i Fysikk 1 med åtte flervalgsspørsmål om gjeldende siffer, måleusikkerhet, SI-enheter og linearisering. Tilbakemelding med en gang.">
+  <script src="../js/tema.js"></script>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="icon" href="../favicon.ico" sizes="32x32">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png">
+</head>
+<body>
+  <a class="hopp" href="#innhold">Hopp til innholdet</a>
+  <header class="topp">
+    <div class="ramme">
+      <a class="logo" href="../">fysikklab<span>.no</span></a>
+      <nav aria-label="Hovedmeny"><ul class="meny">
+        <li><a href="../simuleringer">Simuleringer</a></li>
+        <li><a href="../undervisningsopplegg" aria-current="page">Undervisningsopplegg</a></li>
+        <li><a href="../programmering">Programmering</a></li>
+        <li><a href="../laerer/">Til læreren</a></li>
+      </ul></nav>
+      <button id="tema-knapp" class="tema-knapp" type="button" aria-label="Bytt mellom lys og mørk modus">
+        <svg class="ikon-sol" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9L7 7M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg>
+        <svg class="ikon-mane" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg>
+      </button>
+    </div>
+  </header>
+  <main id="innhold">
+    <section class="side sim-side">
+      <div class="ramme">
+        <p class="brodsmuler"><a href="../undervisningsopplegg">Undervisningsopplegg</a> / Fysikk 1 · Introduksjon til fysikk</p>
+        <h1>Begrepstest: målinger og usikkerhet</h1>
+        <p class="ingress">Åtte spørsmål om målinger: gjeldende siffer, tilfeldige og systematiske feil, relativ usikkerhet og hva du bør plotte. Svar, og les forklaringen.</p>
+
+        <ol class="bt-liste">
+          <li class="bt" data-riktig="2">
+            <p>Hvor mange gjeldende siffer har målingen 0,00450 m?</p>
+            <ol class="bt-valg">
+              <li data-hvorfor="Nullene foran teller ikke. De viser bare hvor kommaet står.">Seks.</li>
+              <li>Tre.</li>
+              <li data-hvorfor="Nullene foran teller ikke. De viser bare hvor kommaet står.">Fem.</li>
+              <li data-hvorfor="Nullen på slutten teller også. Den forteller at vi har målt så nøyaktig.">To.</li>
+            </ol>
+            <details class="bt-forklaring"><summary>Svar og forklaring</summary><p><strong>Riktig svar: B.</strong> Nullene foran sifrene teller ikke, for de forsvinner hvis vi skriver tallet på standardform: 4,50 · 10⁻³ m. Nullen på slutten teller, fordi den sier at vi har målt helt ned til tidels millimeter. Altså tre gjeldende siffer.</p></details>
+          </li>
+          <li class="bt" data-riktig="3">
+            <p>En elev måler lengden av et bord til 1,2 m og bredden til 0,753 m. Kalkulatoren gir arealet 0,9036 m². Hvordan bør svaret oppgis?</p>
+            <ol class="bt-valg">
+              <li data-hvorfor="Kalkulatoren tar med alle sifrene, men målingene er ikke så nøyaktige.">0,9036 m²</li>
+              <li data-hvorfor="Svaret kan ikke være mer nøyaktig enn den minst nøyaktige målingen.">0,904 m²</li>
+              <li>0,90 m²</li>
+              <li data-hvorfor="Lengden har to gjeldende siffer, så svaret skal også ha to.">0,9 m²</li>
+            </ol>
+            <details class="bt-forklaring"><summary>Svar og forklaring</summary><p><strong>Riktig svar: C.</strong> Ved multiplikasjon og divisjon skal svaret ha like mange gjeldende siffer som det tallet som har færrest. Lengden 1,2 m har to gjeldende siffer, så arealet blir 0,90 m². Nullen på slutten skal stå, ellers ser det ut som om svaret bare har ett gjeldende siffer.</p></details>
+          </li>
+          <li class="bt" data-riktig="4">
+            <p>Du skal måle svingetiden til en pendel med stoppeklokke. Hvorfor er det lurt å ta tiden på ti svingninger og dele på ti?</p>
+            <ol class="bt-valg">
+              <li data-hvorfor="En klokke som går for fort eller for sakte, gir samme relative feil uansett hvor lenge du måler.">Da blir feil i selve stoppeklokka borte.</li>
+              <li data-hvorfor="Svingetiden er den samme fra første svingning, så lenge utslaget er lite.">Pendelen trenger noen svingninger før den svinger riktig.</li>
+              <li data-hvorfor="Det er fortsatt bare én måling: én start og én stopp.">Det gir flere målinger å ta gjennomsnittet av.</li>
+              <li>Usikkerheten fra å starte og stoppe klokka blir fordelt på ti svingninger.</li>
+            </ol>
+            <details class="bt-forklaring"><summary>Svar og forklaring</summary><p><strong>Riktig svar: D.</strong> Reaksjonstiden din gir en usikkerhet på kanskje 0,1–0,2 s når du starter og stopper klokka. Den usikkerheten er omtrent like stor enten du måler én eller ti svingninger. Når du deler på ti, blir usikkerheten i svingetiden ti ganger mindre.</p></details>
+          </li>
+          <li class="bt" data-riktig="1">
+            <p>En kjøkkenvekt viser 2,0 g når ingenting ligger på den. Du veier et eple mange ganger og regner ut gjennomsnittet. Hva skjer med feilen på 2,0 g?</p>
+            <ol class="bt-valg">
+              <li>Den blir ikke mindre, for alle målingene er 2,0 g for høye.</li>
+              <li data-hvorfor="Gjennomsnittet jevner ut tilfeldige feil, ikke feil som er like i alle målingene.">Den blir mindre jo flere målinger du gjør.</li>
+              <li data-hvorfor="Denne feilen gjør alle målingene for høye. Ingen blir for lave på grunn av den.">Den forsvinner, fordi noen målinger blir for høye og noen for lave.</li>
+              <li>Den blir halvert for hver måling du legger til.</li>
+            </ol>
+            <details class="bt-forklaring"><summary>Svar og forklaring</summary><p><strong>Riktig svar: A.</strong> Dette er en systematisk feil: Den påvirker alle målingene på samme måte. Gjennomsnittet av mange målinger hjelper mot tilfeldige feil, men ikke mot systematiske. Her må du nullstille vekta eller trekke fra 2,0 g.</p></details>
+          </li>
+          <li class="bt" data-riktig="2">
+            <p>Hvilken av disse er en grunnenhet i SI?</p>
+            <ol class="bt-valg">
+              <li data-hvorfor="Joule er en avledet enhet: 1 J = 1 N · m = 1 kg · m²/s².">Joule</li>
+              <li>Kilogram</li>
+              <li data-hvorfor="Newton er en avledet enhet: 1 N = 1 kg · m/s².">Newton</li>
+              <li data-hvorfor="Liter er ikke en SI-enhet. 1 L = 1 dm³ = 10⁻³ m³.">Liter</li>
+            </ol>
+            <details class="bt-forklaring"><summary>Svar og forklaring</summary><p><strong>Riktig svar: B.</strong> SI har sju grunnenheter: meter, kilogram, sekund, ampere, kelvin, mol og candela. Alle andre enheter, som newton, joule og watt, er bygd opp av grunnenhetene. Legg merke til at grunnenheten for masse er kilogram, ikke gram.</p></details>
+          </li>
+          <li class="bt" data-riktig="1">
+            <p>Du måler to lengder: a = (20,0 ± 0,2) cm og b = (5,0 ± 0,2) cm. Hvilken av dem har størst relativ usikkerhet?</p>
+            <ol class="bt-valg">
+              <li>b</li>
+              <li>Det går ikke an å avgjøre.</li>
+              <li data-hvorfor="Den absolutte usikkerheten er den samme, men den er en mindre del av en lang lengde.">a, fordi den er lengst.</li>
+              <li data-hvorfor="Den absolutte usikkerheten er lik, 0,2 cm. Den relative er ikke det.">De har lik relativ usikkerhet.</li>
+            </ol>
+            <details class="bt-forklaring"><summary>Svar og forklaring</summary><p><strong>Riktig svar: A.</strong> Relativ usikkerhet er den absolutte usikkerheten delt på verdien. For a: 0,2/20,0 = 1 %. For b: 0,2/5,0 = 4 %. Den samme absolutte usikkerheten betyr mest for den korteste lengden. Det er den relative usikkerheten som avgjør hvor nøyaktig et produkt eller en kvotient blir.</p></details>
+          </li>
+          <li class="bt" data-riktig="3">
+            <p>Du slipper en kule fra ulike høyder h og måler falltiden t. Teorien sier h = ½gt². Hva bør du plotte for å få en rett linje gjennom origo?</p>
+            <ol class="bt-valg">
+              <li data-hvorfor="t = √(2h/g), så det gir en kurve som flater ut.">t mot h</li>
+              <li data-hvorfor="Det gir en parabel, ikke en rett linje.">h mot t</li>
+              <li>h mot t²</li>
+              <li>h² mot t</li>
+            </ol>
+            <details class="bt-forklaring"><summary>Svar og forklaring</summary><p><strong>Riktig svar: C.</strong> Setter du x = t², blir sammenhengen h = (½g) · x. Det er en rett linje gjennom origo med stigningstall ½g. Da kan du finne g som to ganger stigningstallet. Med en rett linje ser du også lett om noen målinger avviker fra modellen.</p></details>
+          </li>
+          <li class="bt" data-riktig="4">
+            <p>To grupper har målt tyngdeakselerasjonen. Gruppe A fikk (9,6 ± 0,3) m/s², og gruppe B fikk (9,75 ± 0,02) m/s². Tabellverdien er 9,82 m/s². Hva kan du si?</p>
+            <ol class="bt-valg">
+              <li data-hvorfor="B er nærmest, men avviket er mange ganger større enn usikkerheten gruppa selv oppgir.">B har best resultat, fordi verdien er nærmest tabellverdien.</li>
+              <li data-hvorfor="A sier at verdien ligger mellom 9,3 og 9,9 m/s². Det gjør 9,82 m/s².">Ingen av resultatene stemmer, fordi begge er for lave.</li>
+              <li data-hvorfor="B oppgir at verdien ligger mellom 9,73 og 9,77 m/s². Det gjør ikke 9,82 m/s².">Begge resultatene stemmer med tabellverdien.</li>
+              <li>Resultatet til A stemmer med tabellverdien innenfor usikkerheten. Resultatet til B gjør det ikke.</li>
+            </ol>
+            <details class="bt-forklaring"><summary>Svar og forklaring</summary><p><strong>Riktig svar: D.</strong> A sier at g ligger mellom 9,3 og 9,9 m/s², og det stemmer med 9,82 m/s². B sier mellom 9,73 og 9,77 m/s², og det stemmer ikke. Da har B enten en systematisk feil eller har undervurdert usikkerheten. Et resultat er ikke bedre bare fordi det er nær fasit: Usikkerheten må også være realistisk.</p></details>
+          </li>
+        </ol>
+
+        <div class="tekst opplegg">
+          <h2>Til læreren</h2>
+          <p>Spørsmålene passer som oppstart, underveis i timen eller som exit ticket. Hvert feil svar gir en kort tilbakemelding om hvorfor det er feil. Ingenting lagres, og ingen svar sendes noe sted. Poengsummen teller bare første svar på hvert spørsmål.</p>
+          <p><strong>Til klassediskusjon:</strong> Bruk testen som <a href="../avstemning/laerer?test=begrep-maling">avstemning i klassen</a>. Spørsmålet vises på tavla, og elevene svarer anonymt på mobilen. Du ser fordelingen, lar elevene diskutere to og to, og stemmer på nytt. Spørsmålene er laget for fysikklab.no. Se også <a href="../sim/maaleusikkerhet">Måleusikkerhet</a>, <a href="../sim/usikkerhet-beregning">Usikkerhet i beregninger</a> og <a href="../sim/linearisering">Linearisering</a>.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="bunn">
+    <div class="ramme">
+      <span>© 2026 fysikklab.no · <a href="../om-meg">Om fysikklab.no</a></span>
+      <span>Ingen innlogging, informasjonskapsler eller sporing.</span>
+    </div>
+  </footer>
+  <script src="../js/felles.js"></script>
+  <script src="../js/begrepstest.js"></script>
+</body>
+</html>

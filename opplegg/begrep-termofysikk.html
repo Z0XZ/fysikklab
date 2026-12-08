@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="nb">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Begrepstest: temperatur og varme – fysikklab.no</title>
+  <meta name="description" content="Begrepstest i Fysikk 1 med åtte flervalgsspørsmål om temperatur, varme, indre energi, faseoverganger og varmekapasitet. Tilbakemelding med en gang.">
+  <script src="../js/tema.js"></script>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="icon" href="../favicon.ico" sizes="32x32">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png">
+</head>
+<body>
+  <a class="hopp" href="#innhold">Hopp til innholdet</a>
+  <header class="topp">
+    <div class="ramme">
+      <a class="logo" href="../">fysikklab<span>.no</span></a>
+      <nav aria-label="Hovedmeny"><ul class="meny">
+        <li><a href="../simuleringer">Simuleringer</a></li>
+        <li><a href="../undervisningsopplegg" aria-current="page">Undervisningsopplegg</a></li>
+        <li><a href="../programmering">Programmering</a></li>
+        <li><a href="../laerer/">Til læreren</a></li>
+      </ul></nav>
+      <button id="tema-knapp" class="tema-knapp" type="button" aria-label="Bytt mellom lys og mørk modus">
+        <svg class="ikon-sol" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9L7 7M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg>
+        <svg class="ikon-mane" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg>
+      </button>
+    </div>
+  </header>
+  <main id="innhold">
+    <section class="side sim-side">
+      <div class="ramme">
+        <p class="brodsmuler"><a href="../undervisningsopplegg">Undervisningsopplegg</a> / Fysikk 1 · Termofysikk</p>
+        <h1>Begrepstest: temperatur og varme</h1>
+        <p class="ingress">Åtte spørsmål om temperatur og varme. I hverdagsspråket blandes ofte disse begrepene sammen. Svar, og les forklaringen.</p>
+
+        <ol class="bt-liste">
+          <li class="bt" data-riktig="2">
+            <p>Temperaturen til en gass er et mål for</p>
+            <ol class="bt-valg">
+              <li data-hvorfor="Partiklene har mange ulike farter. Temperaturen henger sammen med gjennomsnittet.">farten til de raskeste partiklene.</li>
+              <li>den gjennomsnittlige kinetiske energien til partiklene.</li>
+              <li data-hvorfor="Det er den indre energien, og den avhenger også av hvor mange partikler det er.">den samlede energien til alle partiklene i gassen.</li>
+              <li data-hvorfor="Varme er energi som overføres. En gjenstand inneholder ikke varme.">hvor mye varme det er i gassen.</li>
+            </ol>
+            <details class="bt-forklaring"><summary>Svar og forklaring</summary><p><strong>Riktig svar: B.</strong> Temperaturen er et mål for den gjennomsnittlige kinetiske energien til partiklene. Indre energi er all energien partiklene har til sammen, så den avhenger også av mengden. Varme er energi som går fra et varmt til et kaldt system fordi temperaturen er forskjellig.</p></details>
+          </li>
+          <li class="bt" data-riktig="1">
+            <p>Et badekar med 150 L vann på 40 °C og en kopp med 0,25 L vann på 80 °C blir avkjølt til 20 °C. Hvilken av dem avgir mest varme?</p>
+            <ol class="bt-valg">
+              <li>Badekaret.</li>
+              <li>De avgir like mye.</li>
+              <li data-hvorfor="Koppen har høyest temperatur, men mye mindre masse.">Koppen, fordi den har høyest temperatur.</li>
+              <li data-hvorfor="Varmen som avgis, avhenger bare av massen, stoffet og temperaturendringen.">Det går ikke an å si uten å vite hvor lenge de står.</li>
+            </ol>
+            <details class="bt-forklaring"><summary>Svar og forklaring</summary><p><strong>Riktig svar: A.</strong> Varmen er Q = cmΔT. Badekaret: 150 kg · 20 K = 3000 kg · K. Koppen: 0,25 kg · 60 K = 15 kg · K. Begge er vann, så badekaret avgir 200 ganger så mye varme. Høy temperatur er ikke det samme som mye energi.</p></details>
+          </li>
+          <li class="bt" data-riktig="1">
+            <p>Du varmer opp is fra −10 °C med jevn effekt. Hva skjer med temperaturen mens isen smelter?</p>
+            <ol class="bt-valg">
+              <li>Den står stille på 0 °C til all isen er smeltet.</li>
+              <li>Den stiger, men langsommere enn før.</li>
+              <li data-hvorfor="Energien kommer fra plata, ikke fra isen selv.">Den synker litt, fordi smelting krever energi.</li>
+              <li data-hvorfor="Mens isen smelter, går energien til å bryte bindinger mellom molekylene, ikke til å øke farten deres.">Den stiger jevnt hele tiden.</li>
+            </ol>
+            <details class="bt-forklaring"><summary>Svar og forklaring</summary><p><strong>Riktig svar: A.</strong> Under smeltingen går den tilførte energien til å bryte bindingene mellom vannmolekylene. Den gjennomsnittlige kinetiske energien endrer seg ikke, så temperaturen står stille på 0 °C. Energien som trengs per kilogram, er smeltevarmen. Først når all isen er smeltet, begynner temperaturen å stige igjen.</p></details>
+          </li>
+          <li class="bt" data-riktig="1">
+            <p>En metallstang og en trekloss har ligget i samme rom i mange timer. Metallet kjennes mye kaldere når du tar på det. Hvorfor?</p>
+            <ol class="bt-valg">
+              <li>Metallet leder varme bort fra hånda mye raskere enn treet.</li>
+              <li>Treet lager varme selv.</li>
+              <li data-hvorfor="Kulde er ikke noe som strømmer. Det er varme som går fra hånda til metallet.">Metallet inneholder kulde som går over i hånda.</li>
+              <li data-hvorfor="Etter lang tid har alt i rommet samme temperatur.">Metallet har lavere temperatur enn treet.</li>
+            </ol>
+            <details class="bt-forklaring"><summary>Svar og forklaring</summary><p><strong>Riktig svar: A.</strong> Begge har romtemperatur, som er lavere enn temperaturen i hånda. Metall er en god varmeleder, så det leder varme bort fra huden raskt. Huden blir kald, og det er det du kjenner. Treet leder varme dårlig, så huden holder seg varmere.</p></details>
+          </li>
+          <li class="bt" data-riktig="1">
+            <p>Like store masser av vann og jern får tilført like mye varme. Hvilken av dem får størst temperaturøkning?</p>
+            <ol class="bt-valg">
+              <li>Jernet.</li>
+              <li data-hvorfor="Vann trenger mye energi for å øke temperaturen.">Vannet.</li>
+              <li data-hvorfor="Temperaturøkningen ΔT = Q/(cm) avhenger ikke av starttemperaturen, så lenge det ikke skjer en faseovergang.">Det avhenger av starttemperaturen.</li>
+              <li data-hvorfor="Det ville stemt bare hvis de hadde samme spesifikke varmekapasitet.">De får like stor temperaturøkning.</li>
+            </ol>
+            <details class="bt-forklaring"><summary>Svar og forklaring</summary><p><strong>Riktig svar: A.</strong> ΔT = Q/(cm). Vann har mye større spesifikk varmekapasitet enn jern, så jernet får størst temperaturøkning. Den store varmekapasiteten til vann er grunnen til at havet jevner ut temperaturen i kystklima.</p></details>
+          </li>
+          <li class="bt" data-riktig="4">
+            <p>Vann koker i en kjele. Du skrur opp plata. Hva skjer?</p>
+            <ol class="bt-valg">
+              <li>Vannet slutter å koke.</li>
+              <li data-hvorfor="Den ekstra energien går til å fordampe vannet, ikke til å øke temperaturen.">Temperaturen i vannet stiger over 100 °C.</li>
+              <li data-hvorfor="Mer energi per sekund gir mer fordamping per sekund.">Ingenting skjer, for vannet koker allerede.</li>
+              <li>Vannet koker raskere bort, men temperaturen er fortsatt omtrent 100 °C.</li>
+            </ol>
+            <details class="bt-forklaring"><summary>Svar og forklaring</summary><p><strong>Riktig svar: D.</strong> Under koking går energien til å fordampe vann, og temperaturen holder seg på kokepunktet. Ved vanlig lufttrykk er det omtrent 100 °C. Mer effekt gir raskere fordamping, men ikke høyere temperatur. Det er altså bortkastet energi å koke poteter på full effekt.</p></details>
+          </li>
+          <li class="bt" data-riktig="2">
+            <p>Temperaturen i en gass øker fra 10 °C til 20 °C. Hva skjer med den gjennomsnittlige kinetiske energien til partiklene?</p>
+            <ol class="bt-valg">
+              <li data-hvorfor="Den kinetiske energien er proporsjonal med temperaturen i kelvin, ikke i celsius.">Den blir dobbelt så stor.</li>
+              <li>Den øker med omtrent 3,5 %.</li>
+              <li>Den øker med 10 %.</li>
+              <li data-hvorfor="Høyere temperatur betyr at partiklene i gjennomsnitt beveger seg fortere.">Den endrer seg ikke.</li>
+            </ol>
+            <details class="bt-forklaring"><summary>Svar og forklaring</summary><p><strong>Riktig svar: B.</strong> Den gjennomsnittlige kinetiske energien er proporsjonal med den absolutte temperaturen. 10 °C er 283 K og 20 °C er 293 K, så energien øker med en faktor 293/283 = 1,035, altså omtrent 3,5 %. Celsiusskalaen har et tilfeldig valgt nullpunkt, så forholdet mellom to celsiustemperaturer har ingen fysisk betydning.</p></details>
+          </li>
+          <li class="bt" data-riktig="1">
+            <p>Du legger en kald stein ned i varmt vann i en godt isolert boks. Hva skjer til slutt?</p>
+            <ol class="bt-valg">
+              <li>Steinen og vannet får samme temperatur, et sted mellom de to starttemperaturene.</li>
+              <li data-hvorfor="Varme går bare fra varmt til kaldt, så det stopper når temperaturene er like.">Steinen blir varmere enn vannet.</li>
+              <li data-hvorfor="Det gjelder bare hvis steinen og vannet har samme varmekapasitet, cm.">Begge ender på gjennomsnittet av de to starttemperaturene.</li>
+              <li data-hvorfor="Både steinen og vannet endrer temperatur.">Vannet får samme temperatur som steinen hadde.</li>
+            </ol>
+            <details class="bt-forklaring"><summary>Svar og forklaring</summary><p><strong>Riktig svar: A.</strong> Varme går fra vannet til steinen til temperaturene er like. Det kalles termisk likevekt. Varmen vannet avgir, er lik varmen steinen tar opp. Hvor sluttemperaturen ligger, avhenger av cm for hver av dem. Vannet har ofte størst varmekapasitet, så sluttemperaturen havner nærmest vannets starttemperatur.</p></details>
+          </li>
+        </ol>
+
+        <div class="tekst opplegg">
+          <h2>Til læreren</h2>
+          <p>Spørsmålene passer som oppstart, underveis i timen eller som exit ticket. Hvert feil svar gir en kort tilbakemelding om hvorfor det er feil. Ingenting lagres, og ingen svar sendes noe sted. Poengsummen teller bare første svar på hvert spørsmål.</p>
+          <p><strong>Til klassediskusjon:</strong> Bruk testen som <a href="../avstemning/laerer?test=begrep-termofysikk">avstemning i klassen</a>. Spørsmålet vises på tavla, og elevene svarer anonymt på mobilen. Du ser fordelingen, lar elevene diskutere to og to, og stemmer på nytt. Spørsmålene er laget for fysikklab.no. Se også <a href="../sim/oppvarmingskurve">Oppvarmingskurve</a> og <a href="../sim/partikkelmodell">Partikkelmodellen</a>.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="bunn">
+    <div class="ramme">
+      <span>© 2026 fysikklab.no · <a href="../om-meg">Om fysikklab.no</a></span>
+      <span>Ingen innlogging, informasjonskapsler eller sporing.</span>
+    </div>
+  </footer>
+  <script src="../js/felles.js"></script>
+  <script src="../js/begrepstest.js"></script>
+</body>
+</html>

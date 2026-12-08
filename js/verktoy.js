@@ -7,6 +7,8 @@
   const ROT = window.FL_ROT || new URL("../", document.currentScript ? document.currentScript.src : location.href).href;
   const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
   const IKON = {
+    // Kalkulator: oppgavegeneratoren
+    oppgaver: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 6.5h8v3H8z"/><path d="M8.5 13h.01M12 13h.01M15.5 13h.01M8.5 16.5h.01M12 16.5h.01M15.5 16.5h.01" stroke-width="2.4"/></svg>',
     sok: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg>',
     qr: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4z"/><path d="M14 14h2.5v2.5H14zM18 18h2v2h-2zM14 19.5h2M19 14v2.5"/></svg>',
   };
@@ -231,6 +233,15 @@
     const tema = document.getElementById("tema-knapp");
     if (tema && !document.getElementById("sok-knapp")) {
       const foran = document.getElementById("tavle-knapp") || tema;
+      if (!UTDANNINGSVALG) {
+        // Oppgavegeneratoren som et ikon (en lenke, ikke en knapp)
+        const a = document.createElement("a");
+        a.id = "oppgaver-knapp"; a.className = "tema-knapp verktoy-knapp oppgaver-knapp";
+        a.href = ROT + "oppgaver/"; a.innerHTML = IKON.oppgaver;
+        a.title = "Oppgaver med nye tall hver gang"; a.setAttribute("aria-label", "Oppgaver med nye tall hver gang");
+        if (/\/oppgaver\//.test(location.pathname)) a.setAttribute("aria-current", "page");
+        foran.before(a);
+      }
       if (!UTDANNINGSVALG) foran.before(knapp("sok-knapp", "sok-knapp", IKON.sok, "Søk på fysikklab.no (/)", apneSok));
       foran.before(knapp("vis-knapp", "vis-knapp", IKON.qr, "Vis for klassen: QR-kode og kort adresse til siden", visForKlassen));
       // «/» eller Ctrl/Cmd + K åpner søket
