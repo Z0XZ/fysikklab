@@ -35,6 +35,9 @@
     u: 1.66e-27,                      // atommasseenheten
     m_p: 1.007276, m_n: 1.008665, m_H: 1.007825, m_e: 0.0005486,   // i u
     MeV_u: 931.494,                   // energien til 1 u i MeV (mer nøyaktig enn u c² med konstantene over)
+    G: 6.67e-11, ke: 8.99e9, km: 2.00e-7,   // gravitasjonskonstanten (γ i formelsamlingen), Coulombkonstanten, Biot–Savart-konstanten
+    me_kg: 9.109e-31, mp_kg: 1.6726e-27,    // elektronet og protonet i kg
+    lysaar: 9.46e15,
   };
 
   // ---------- Tilfeldige tall med frø ----------
@@ -93,9 +96,9 @@
   const ENHETER = [
     ["m", "lengde", 1, true], ["s", "tid", 1, true], ["min", "tid", 60], ["h", "tid", 3600],
     ["kg", "masse", 1], ["g", "masse", 1e-3, true],
-    ["m/s", "fart", 1], ["km/h", "fart", 1 / 3.6], ["m/s²", "akselerasjon", 1],
+    ["m/s", "fart", 1], ["km/s", "fart", 1000], ["km/h", "fart", 1 / 3.6], ["m/s²", "akselerasjon", 1],
     ["N", "kraft", 1, true], ["J", "energi", 1, true], ["Wh", "energi", 3600, true], ["W", "effekt", 1, true],
-    ["Pa", "trykk", 1, true], ["m³", "volum", 1], ["L", "volum", 1e-3, true],
+    ["Pa", "trykk", 1, true], ["m³", "volum", 1], ["kg/m³", "massetetthet", 1], ["L", "volum", 1e-3, true],
     ["K", "temperatur", 1], ["°C", "temperatur", 1],
     ["J/(kg K)", "varmekapasitet", 1, true], ["J/kg", "spesifikk varme", 1, true],
     ["N/m", "fjærstivhet", 1, true], ["kg m/s", "bevegelsesmengde", 1], ["N s", "bevegelsesmengde", 1], ["°", "vinkel", 1],
@@ -103,7 +106,9 @@
     ["Ω m", "resistivitet", 1], ["eV", "energi", 1.60e-19, true], ["kr", "pris", 1],
     ["Hz", "frekvens", 1, true], ["W/m²", "strålingstetthet", 1, true],
     ["u", "masse", 1.66e-27], ["døgn", "tid", 86400], ["år", "tid", 365.25 * 86400], ["Bq", "aktivitet", 1, true],
-    ["rad/s", "vinkelfart", 1], ["%", "tall", 0.01], ["ingen enhet", "tall", 1],
+    ["rad/s", "vinkelfart", 1], ["c", "fart", 3.00e8], ["lysår", "lengde", 9.46e15],
+    ["N/C", "elektrisk feltstyrke", 1, true], ["V/m", "elektrisk feltstyrke", 1, true], ["T", "magnetisk flukstetthet", 1, true],
+    ["Wb", "magnetisk fluks", 1, true], ["%", "tall", 0.01], ["ingen enhet", "tall", 1],
   ];
   const ENHET = Object.fromEntries(ENHETER.map(([navn, dim, f, p]) => [navn, { navn, dim, f, p: !!p }]));
   const PREFIKSER = [["", 1], ["G", 1e9], ["M", 1e6], ["k", 1e3], ["d", 1e-1], ["c", 1e-2], ["m", 1e-3], ["μ", 1e-6], ["n", 1e-9]];
@@ -123,7 +128,9 @@
       const exp = Math.floor(Math.log10(Math.abs(rund(x, n))));
       const k0 = Math.floor(exp / 3);
       // 25 kJ, og 0,34 MJ når 340 kJ ville trengt tierpotens for å vise to siffer
-      for (const k of k0 === 0 ? [] : [k0, k0 + 1]) {
+      // Ikke Mm eller ks: store lengder og tider skrives med tierpotens
+      const maks = { m: 1, s: 0 }[enhet] ?? 3;
+      for (const k of k0 === 0 ? [] : [k0, k0 + 1].filter((k) => k <= maks)) {
         const p = { 3: "G", 2: "M", 1: "k", [-1]: "m", [-2]: "μ", [-3]: "n" }[k];
         const s2 = p && tall(x / 10 ** (3 * k), n);
         if (s2 && !s2.includes("·")) return enhetTekst(s2, p + enhet);

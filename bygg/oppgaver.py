@@ -103,6 +103,40 @@ KAPITLER_F2 = [
    ("loddrett-sirkel", "Loddrett sirkelbevegelse", "Loop i berg-og-dal-bane, bil over en bakketopp, bøtte som svinges, pendel og snorkraft i bunnen og på toppen.",
     ["sim/loddrett-sirkel", "sim/pendel-pinne", "opplegg/repetisjon-mekanikk-2"]),
  ]),
+ ("Gravitasjon", [
+   ("gravitasjonsloven", "Gravitasjonsloven", "Gravitasjonskraft og feltstyrke i en høyde, tyngdeakselerasjon på andre kloder, punktet der feltene opphever hverandre og masse fra tyngdeakselerasjonen.",
+    ["opplegg/gravitasjonsloven", "opplegg/repetisjon-gravitasjon"]),
+   ("satellitter", "Satellitter og planetbaner", "Fart og omløpstid i sirkelbane, høyde fra omløpstiden, massen til en planet fra en månebane, Keplers tredje lov og vektløshet i romstasjonen.",
+    ["sim/satellittbaner", "sim/to-baner", "opplegg/jupiters-maner", "opplegg/repetisjon-gravitasjon"]),
+   ("gravitasjonsenergi", "Energi i gravitasjonsfelt", "Unnslipningsfart, rakett skutt loddrett opp, energi for å sende opp en satellitt og fra en lav til en høy bane.",
+    ["sim/unnslipningsfart", "opplegg/energi-gravitasjonsfelt", "opplegg/repetisjon-gravitasjon"]),
+   ("generell-relativitet", "Generell relativitetsteori", "Schwarzschild-radius, klokkene i GPS-satellittene og klokker høyt oppe i et gravitasjonsfelt.",
+    ["sim/gps", "sim/ekvivalensprinsippet", "opplegg/generell-relativitet"]),
+ ]),
+ ("Spesiell relativitetsteori", [
+   ("tid-og-lengde", "Tid og lengde", "Lorentzfaktoren, myoner fra kosmisk stråling, romreise til en stjerne og lengdekontraksjon.",
+    ["sim/lysklokke", "sim/myoner", "sim/romreise", "sim/tog-og-tunnel", "opplegg/lengdekontraksjon", "opplegg/repetisjon-relativitet"]),
+   ("relativistisk-energi", "Bevegelsesmengde og energi", "Relativistisk bevegelsesmengde, kinetisk energi for raske partikler, elektron akselerert gjennom høy spenning, E² = (pc)² + (mc²)² og masse og energi.",
+    ["sim/relativistisk-bevegelsesmengde", "opplegg/relativistisk-bevegelsesmengde", "opplegg/repetisjon-relativitet"]),
+ ]),
+ ("Elektriske felt", [
+   ("coulomb", "Coulombs lov og punktladninger", "Kraft mellom to ladninger, felt fra en og to punktladninger og alfapartikkel mot en gullkjerne.",
+    ["sim/elektrisk-felt", "sim/ladd-kule", "sim/rutherford", "opplegg/repetisjon-felt"]),
+   ("homogent-felt", "Homogene elektriske felt", "Felt mellom to plater, elektron akselerert fra ro, avbøyning mellom plater og svevende oljedråpe.",
+    ["sim/elektrostatisk-pingpong", "sim/millikan", "opplegg/elektrisk-felt-vannbad", "opplegg/repetisjon-felt"]),
+ ]),
+ ("Magnetiske felt", [
+   ("magnetisk-kraft", "Magnetisk kraft", "Kraft på en strømførende leder, strømvekt, ladd partikkel i sirkelbane, massespektrometer og fartsfilter.",
+    ["sim/magnetfelt-bane", "sim/e-over-m", "sim/syklotron", "opplegg/stromvekt", "opplegg/e-over-m", "opplegg/repetisjon-felt"]),
+   ("felt-rundt-leder", "Magnetfelt rundt strømførende ledere", "Feltet rundt en rett leder og to parallelle ledere.",
+    ["sim/magnetfelt-ledere", "opplegg/magnetfelt-mobil", "opplegg/repetisjon-felt"]),
+ ]),
+ ("Elektromagnetisk induksjon", [
+   ("induksjon", "Fluks og induksjon", "Magnetisk fluks, Faradays lov og Lenz' lov, stav som skyves på skinner og indusert spenning fra Φ(t).",
+    ["sim/magnet-og-spole", "opplegg/faraday-lenz", "opplegg/fallende-magnet", "opplegg/repetisjon-induksjon"]),
+   ("generator-transformator", "Generator og transformator", "Generator, effektivverdier, transformator og tap i kraftledninger.",
+    ["sim/generator", "opplegg/generator-transformator", "opplegg/transformator", "opplegg/repetisjon-induksjon"]),
+ ]),
 ]
 FAG = [("f1", "Fysikk 1", KAPITLER_F1), ("f2", "Fysikk 2", KAPITLER_F2)]
 FAGNAVN = {f: n for f, n, _ in FAG}
@@ -111,7 +145,7 @@ TEMAER = [(f, kap, *t) for f, _, kapitler in FAG for kap, ts in kapitler for t i
 
 HER = os.path.dirname(os.path.abspath(__file__))
 ROT = os.path.dirname(HER)
-SKRIPT = "oppgaver/motor.js,oppgaver/figurer.js,oppgaver/temaer.js,oppgaver/f1-bevegelse.js,oppgaver/f1-krefter.js,oppgaver/f1-energi.js,oppgaver/f1-bevegelsesmengde.js,oppgaver/f1-termofysikk.js,oppgaver/f1-elektrisitet.js,oppgaver/f1-straling.js,oppgaver/f1-atomfysikk.js,oppgaver/f2-mekanikk.js,oppgaver/side.js"
+SKRIPT = "oppgaver/motor.js,oppgaver/figurer.js,oppgaver/temaer.js,oppgaver/f1-bevegelse.js,oppgaver/f1-krefter.js,oppgaver/f1-energi.js,oppgaver/f1-bevegelsesmengde.js,oppgaver/f1-termofysikk.js,oppgaver/f1-elektrisitet.js,oppgaver/f1-straling.js,oppgaver/f1-atomfysikk.js,oppgaver/f2-mekanikk.js,oppgaver/f2-gravitasjon.js,oppgaver/f2-relativitet.js,oppgaver/f2-elektromagnetisme.js,oppgaver/side.js"
 
 def tittel(sti):
     """Tittelen på en side på fysikklab.no, uten « – fysikklab.no»."""
@@ -179,7 +213,7 @@ def side_oversikt():
 
 <div class="tekst opplegg opg-under">
   <h2>Om oppgavene</h2>
-  <p>Oppgavene er laget for fysikklab.no. Tallene trekkes tilfeldig innenfor fornuftige grenser, og dataene har et bestemt antall gjeldende siffer. Svaret skal oppgis med like mange gjeldende siffer. Konstantene og stoffdataene er de samme som i <a href="../opplegg/formelsamling.html">formelsamlingen</a>. Fysikk 1 har oppgaver i hele faget. Fysikk 2 har foreløpig oppgaver i mekanikk, og flere temaer kommer.</p>
+  <p>Oppgavene er laget for fysikklab.no. Tallene trekkes tilfeldig innenfor fornuftige grenser, og dataene har et bestemt antall gjeldende siffer. Svaret skal oppgis med like mange gjeldende siffer. Konstantene og stoffdataene er de samme som i <a href="../opplegg/formelsamling.html">formelsamlingen</a>. Fysikk 1 har oppgaver i hele faget. Fysikk 2 har oppgaver i mekanikk, gravitasjon, relativitetsteori, elektriske og magnetiske felt og induksjon. Kvantefysikk er ikke med ennå.</p>
 </div>
 """
 

@@ -230,5 +230,89 @@ OPPG.temaer = [
   "fag": "f2",
   "kapittel": "Sirkelbevegelse",
   "beskrivelse": "Loop i berg-og-dal-bane, bil over en bakketopp, bøtte som svinges, pendel og snorkraft i bunnen og på toppen."
+ },
+ {
+  "id": "gravitasjonsloven",
+  "navn": "Gravitasjonsloven",
+  "fag": "f2",
+  "kapittel": "Gravitasjon",
+  "beskrivelse": "Gravitasjonskraft og feltstyrke i en høyde, tyngdeakselerasjon på andre kloder, punktet der feltene opphever hverandre og masse fra tyngdeakselerasjonen."
+ },
+ {
+  "id": "satellitter",
+  "navn": "Satellitter og planetbaner",
+  "fag": "f2",
+  "kapittel": "Gravitasjon",
+  "beskrivelse": "Fart og omløpstid i sirkelbane, høyde fra omløpstiden, massen til en planet fra en månebane, Keplers tredje lov og vektløshet i romstasjonen."
+ },
+ {
+  "id": "gravitasjonsenergi",
+  "navn": "Energi i gravitasjonsfelt",
+  "fag": "f2",
+  "kapittel": "Gravitasjon",
+  "beskrivelse": "Unnslipningsfart, rakett skutt loddrett opp, energi for å sende opp en satellitt og fra en lav til en høy bane."
+ },
+ {
+  "id": "generell-relativitet",
+  "navn": "Generell relativitetsteori",
+  "fag": "f2",
+  "kapittel": "Gravitasjon",
+  "beskrivelse": "Schwarzschild-radius, klokkene i GPS-satellittene og klokker høyt oppe i et gravitasjonsfelt."
+ },
+ {
+  "id": "tid-og-lengde",
+  "navn": "Tid og lengde",
+  "fag": "f2",
+  "kapittel": "Spesiell relativitetsteori",
+  "beskrivelse": "Lorentzfaktoren, myoner fra kosmisk stråling, romreise til en stjerne og lengdekontraksjon."
+ },
+ {
+  "id": "relativistisk-energi",
+  "navn": "Bevegelsesmengde og energi",
+  "fag": "f2",
+  "kapittel": "Spesiell relativitetsteori",
+  "beskrivelse": "Relativistisk bevegelsesmengde, kinetisk energi for raske partikler, elektron akselerert gjennom høy spenning, E² = (pc)² + (mc²)² og masse og energi."
+ },
+ {
+  "id": "coulomb",
+  "navn": "Coulombs lov og punktladninger",
+  "fag": "f2",
+  "kapittel": "Elektriske felt",
+  "beskrivelse": "Kraft mellom to ladninger, felt fra en og to punktladninger og alfapartikkel mot en gullkjerne."
+ },
+ {
+  "id": "homogent-felt",
+  "navn": "Homogene elektriske felt",
+  "fag": "f2",
+  "kapittel": "Elektriske felt",
+  "beskrivelse": "Felt mellom to plater, elektron akselerert fra ro, avbøyning mellom plater og svevende oljedråpe."
+ },
+ {
+  "id": "magnetisk-kraft",
+  "navn": "Magnetisk kraft",
+  "fag": "f2",
+  "kapittel": "Magnetiske felt",
+  "beskrivelse": "Kraft på en strømførende leder, strømvekt, ladd partikkel i sirkelbane, massespektrometer og fartsfilter."
+ },
+ {
+  "id": "felt-rundt-leder",
+  "navn": "Magnetfelt rundt strømførende ledere",
+  "fag": "f2",
+  "kapittel": "Magnetiske felt",
+  "beskrivelse": "Feltet rundt en rett leder og to parallelle ledere."
+ },
+ {
+  "id": "induksjon",
+  "navn": "Fluks og induksjon",
+  "fag": "f2",
+  "kapittel": "Elektromagnetisk induksjon",
+  "beskrivelse": "Magnetisk fluks, Faradays lov og Lenz' lov, stav som skyves på skinner og indusert spenning fra Φ(t)."
+ },
+ {
+  "id": "generator-transformator",
+  "navn": "Generator og transformator",
+  "fag": "f2",
+  "kapittel": "Elektromagnetisk induksjon",
+  "beskrivelse": "Generator, effektivverdier, transformator og tap i kraftledninger."
  }
 ];

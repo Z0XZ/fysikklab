@@ -315,5 +315,62 @@
     return svg(350, P[1] + L + 22, s, `Pendel med lengde L som slippes fra ${vinkel} grader med loddlinja og svinger gjennom bunnen`);
   }
 
-  window.OPPG_FIGUR = { skraaplan, trekk, trinse, bakke, atwood, graf, krets, snorer, kast, loop, bakketopp, dosert, kjegle, pendel };
+
+  // ---------- Fysikk 2: elektriske og magnetiske felt ----------
+  // To parallelle plater med homogent felt (+ øverst). bane: et elektron som kommer inn fra venstre og bøyes mot plussplata.
+  function plater({ bane = false } = {}) {
+    const X1 = 70, X2 = 290, Y1 = 40, Y2 = 150;
+    let s = `<rect x="${X1}" y="${Y1 - 8}" width="${X2 - X1}" height="8" fill="currentColor" fill-opacity=".25"/><rect x="${X1}" y="${Y2}" width="${X2 - X1}" height="8" fill="currentColor" fill-opacity=".25"/>`;
+    s += tekst(X2 + 14, Y1 - 4, "+", "middle", 'font-size="18"') + tekst(X2 + 14, Y2 + 4, "−", "middle", 'font-size="18"');
+    for (let x = X1 + 25; x < X2; x += 45) s += pil(x, Y1 + 6, x, Y2 - 6, 1) ;
+    s += tekst(X1 + 20 - 14, (Y1 + Y2) / 2 - 22, "E", "end", 'font-style="italic"');
+    const xd = bane ? X2 + 34 : X1 - 22;
+    s += `<line x1="${xd}" y1="${Y1}" x2="${xd}" y2="${Y2}" stroke-width="1" stroke-dasharray="3 3"/>` + tekst(bane ? xd + 6 : xd - 6, (Y1 + Y2) / 2 + 12, "d", bane ? "start" : "end", 'font-style="italic"');
+    if (bane) {
+      const ym = (Y1 + Y2) / 2 + 20, pk = [];
+      for (let i = 0; i <= 30; i++) { const x = X1 + ((X2 - X1) * i) / 30; pk.push([x, ym - 38 * (i / 30) ** 2]); }
+      pk.push([X2 + 22, ym - 38 - 2 * 38 * (22 / (X2 - X1))]);
+      s += `<polyline points="${[[X1 - 50, ym], ...pk].map((q) => q.map(r1).join(",")).join(" ")}" stroke-width="1.3" stroke-dasharray="5 4"/>`;
+      s += kule(X1 - 50, ym, 6) + pil(X1 - 42, ym, X1 - 8, ym, 1.6) + tekst(X1 - 30, ym + 16, "v₀", "middle", 'font-style="italic"');
+      s += `<line x1="${X1}" y1="${Y2 + 24}" x2="${X2}" y2="${Y2 + 24}" stroke-width="1" stroke-dasharray="3 3"/>` + tekst((X1 + X2) / 2, Y2 + 36, "L", "middle", 'font-style="italic"');
+    } else s += tekst(X2 + 30, (Y1 + Y2) / 2, "U", "start", 'font-style="italic"');
+    return svg(360, bane ? 200 : 175, s, bane ? "Elektron som kommer inn vannrett mellom to ladde plater og bøyes av mot plussplata" : "To parallelle plater med spenningen U og avstanden d. Feltet peker fra plussplata mot minusplata");
+  }
+
+  // To punktladninger på en linje og punktet P mellom dem. p er hvor langt P ligger fra Q₁ (andel av avstanden).
+  function ladninger({ q1 = "Q₁", q2 = "Q₂", p = 0.5 }) {
+    const X1 = 50, X2 = 300, Y = 70, xp = X1 + p * (X2 - X1);
+    let s = `<line x1="${X1}" y1="${Y}" x2="${X2}" y2="${Y}" stroke-width="1" stroke-dasharray="4 4"/>`;
+    s += `<circle cx="${X1}" cy="${Y}" r="13" fill="currentColor" fill-opacity=".15"/><circle cx="${X2}" cy="${Y}" r="13" fill="currentColor" fill-opacity=".15"/>`;
+    s += tekst(X1, Y - 28, q1) + tekst(X2, Y - 28, q2) + `<circle cx="${r1(xp)}" cy="${Y}" r="3.5" fill="currentColor"/>` + tekst(xp, Y - 18, "P", "middle", 'font-style="italic"');
+    return svg(350, 100, s, "To punktladninger på en linje med punktet P mellom dem");
+  }
+
+  // Metallstav som skyves langs to skinner i et magnetfelt inn i arket. Skinnene er koblet sammen med en resistor.
+  function skinner() {
+    const Y1 = 40, Y2 = 150, X0 = 50, XS = 220;
+    let s = "";
+    for (let x = 85; x < 330; x += 40) for (const y of [62, 128]) s += `<g stroke-width="1" stroke-opacity=".55"><line x1="${x - 5}" y1="${y - 5}" x2="${x + 5}" y2="${y + 5}"/><line x1="${x - 5}" y1="${y + 5}" x2="${x + 5}" y2="${y - 5}"/></g>`;
+    s += `<line x1="${X0}" y1="${Y1}" x2="335" y2="${Y1}" stroke-width="2"/><line x1="${X0}" y1="${Y2}" x2="335" y2="${Y2}" stroke-width="2"/>`;
+    s += ledning(X0, Y1, X0, 73) + `<rect x="${X0 - 8}" y="73" width="16" height="44" fill="currentColor" fill-opacity=".06"/>` + ledning(X0, 117, X0, Y2) + tekst(X0 - 14, 95, "R", "end", 'font-style="italic"');
+    s += `<rect x="${XS - 5}" y="${Y1 - 10}" width="10" height="${Y2 - Y1 + 20}" fill="currentColor" fill-opacity=".35"/>`;
+    s += pil(XS + 10, 95, XS + 60, 95) + tekst(XS + 66, 95, "v", "start", 'font-style="italic"');
+    s += `<line x1="${XS - 22}" y1="${Y1}" x2="${XS - 22}" y2="${Y2}" stroke-width="1" stroke-dasharray="3 3"/>` + tekst(XS - 28, 75, "L", "end", 'font-style="italic"');
+    s += tekst(330, 20, "B inn i arket", "end", 'font-size="12"');
+    return svg(350, 175, s, "Metallstav med lengde L som skyves med farten v langs to skinner i et magnetfelt som peker inn i arket. Skinnene er koblet sammen med en resistor R");
+  }
+
+  // Ladd partikkel som kommer inn i et magnetfelt (inn i arket) og går i en halvsirkel
+  function magnetbane() {
+    let s = `<rect x="120" y="10" width="220" height="190" fill="currentColor" fill-opacity=".03" stroke-width="1"/>`;
+    for (let x = 140; x < 340; x += 32) for (let y = 28; y < 200; y += 32) s += `<g stroke-width="1" stroke-opacity=".55"><line x1="${x - 4}" y1="${y - 4}" x2="${x + 4}" y2="${y + 4}"/><line x1="${x - 4}" y1="${y + 4}" x2="${x + 4}" y2="${y - 4}"/></g>`;
+    const Y = 180, R = 75, C = [120, Y - R];
+    s += kule(40, Y, 6) + pil(48, Y, 110, Y, 1.8) + tekst(78, Y + 14, "v", "middle", 'font-style="italic"');
+    s += `<path d="M120 ${Y} A${R} ${R} 0 0 0 120 ${Y - 2 * R}" stroke-width="1.6" stroke-dasharray="5 4"/>`;
+    s += `<line x1="${C[0]}" y1="${C[1]}" x2="${C[0] + R * 0.71}" y2="${C[1] + R * 0.71}" stroke-width="1" stroke-dasharray="3 3"/>` + tekst(C[0] + 30, C[1] + 40, "r", "start", 'font-style="italic"');
+    s += tekst(335, 220, "B inn i arket", "end", 'font-size="12"');
+    return svg(350, 230, s, "Ladd partikkel som kommer inn i et magnetfelt som peker inn i arket, og går i en halvsirkel med radius r");
+  }
+
+  window.OPPG_FIGUR = { skraaplan, trekk, trinse, bakke, atwood, graf, krets, snorer, kast, loop, bakketopp, dosert, kjegle, pendel, plater, ladninger, skinner, magnetbane };
 })();
