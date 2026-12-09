@@ -41,9 +41,12 @@
     el.className = "opg";
     const t = tema(o.mal.tema);
         // Uten tema og nivå (for eksempel et begrepsspørsmål i heldagsprøven) vises bare tittelen
-    const hode = [t ? esc(t.navn) : "", esc(o.mal.tittel)].filter(Boolean).join(" · ");
-    el.innerHTML = `<p class="opg-hode"><span>${valg.nr ? `<strong>Oppgave ${valg.nr}</strong> · ` : ""}${hode}</span>${o.mal.nivaa ? `<span class="opg-niva" title="Nivå ${o.mal.nivaa} av 3">Nivå ${o.mal.nivaa}</span>` : ""}</p>
-      ${o.tekst || o.figur ? `<div class="opg-tekst">${o.figur ? `<figure class="opg-figur">${o.figur}</figure>` : ""}<p>${o.tekst}</p></div>` : ""}
+    const eks = o.mal.eksamen;
+    const hode = [t ? esc(t.navn) : "", esc(o.mal.tittel), eks ? esc(eks.kap.join(" + ")) : ""].filter(Boolean).join(" · ");
+    const merke = eks ? `<span class="opg-niva">${poengTekst(o.deler.reduce((a, d) => a + delPoeng(d), 0))} poeng</span>`
+      : o.mal.nivaa ? `<span class="opg-niva" title="Nivå ${o.mal.nivaa} av 3">Nivå ${o.mal.nivaa}</span>` : "";
+    el.innerHTML = `<p class="opg-hode"><span>${valg.nr ? `<strong>Oppgave ${valg.nr}</strong> · ` : ""}${hode}</span>${merke}</p>
+      ${tekstHtml(o)}
       <ol class="opg-deler"></ol>`;
     const liste = el.querySelector(".opg-deler");
     o.deler.forEach((d, j) => {
@@ -51,8 +54,9 @@
       const li = document.createElement("li");
       li.className = "opg-del";
       const flervalg = !!d.alternativer;
-      li.innerHTML = `<p class="opg-sp">${d.bokstav ? `<strong>${d.bokstav})</strong> ` : ""}${d.sp}</p>
-        ${flervalg ? `<div class="opg-alternativer" role="group" aria-label="Svaralternativer">${d.alternativer.map((a, i) => `<button type="button" class="opg-alt" data-i="${i}"><span class="opg-alt-b">${BOKSTAV[i]}</span> ${a.tekst}</button>`).join("")}</div>`
+      if (d.forklar) { li.innerHTML = forklarHtml(d, id, eks); liste.append(li); forklarDel(li, d, j, valg); return; }
+      li.innerHTML = `${ingressHtml(d)}<p class="opg-sp">${d.bokstav ? `<strong>${d.bokstav})</strong> ` : ""}${d.sp}${eks ? ` <span class="hd-delpoeng">(${poengTekst(delPoeng(d))} p)</span>` : ""}</p>
+        ${flervalg ? `<div class="opg-alternativer" role="group" aria-label="Svaralternativer">${d.alternativer.map((a, i) => `<button type="button" class="opg-alt" data-i="${i}"><span class="opg-alt-b">${BOKSTAV[i]}</span> <span class="opg-alt-t">${a.tekst}</span></button>`).join("")}</div>`
         : `<form class="opg-svar" novalidate>
             <label for="${id}" class="opg-sym">${d.symbol} =</label>
             <input id="${id}" class="opg-tall" inputmode="decimal" autocomplete="off" spellcheck="false" aria-describedby="${id}-m">
@@ -109,6 +113,56 @@
       }
     });
     return el;
+  }
+
+  // Oppgaveteksten med figur og eventuell datatabell (o.data), og teksten foran en deloppgave (d.ingress)
+  const tekstHtml = (o) => (o.tekst || o.figur || o.data ? `<div class="opg-tekst">${o.figur ? `<figure class="opg-figur">${o.figur}</figure>` : ""}${o.tekst ? `<p>${o.tekst}</p>` : ""}${o.data || ""}</div>` : "");
+  // Ingressen kan inneholde blokker (kode, sitat), så den står i en div. d.figur er en figur til deloppgaven.
+  const ingressHtml = (d) => (d.ingress ? `<div class="opg-ingress">${d.ingress}</div>` : "") + (d.figur ? `<figure class="opg-figur opg-delfigur">${d.figur}</figure>` : "");
+
+  // ---------- Forklar, vis at og programmering: egenvurdering ----------
+  // Eleven skriver svaret, åpner løsningsforslaget og krysser av for punktene i rettemanualen som svaret har med.
+  const poengTekst = (p) => String(Math.round(p * 100) / 100).replace(".", ",");
+  const punktSum = (d) => d.punkter.reduce((a, [, p]) => a + p, 0);
+  // Poengene for en del: oppgitt i malen, ellers summen av punktene (forklar) eller 1
+  const delPoeng = (d) => (d.poeng != null ? d.poeng : d.forklar ? punktSum(d) : 1);
+  // Andelen av poengene eleven har krysset av for (0–1)
+  const kryssAndel = (d, kryss) => (kryss || []).reduce((a, i) => a + (d.punkter[i] ? d.punkter[i][1] : 0), 0) / Math.max(1e-9, punktSum(d));
+  function punktListe(d, kryss, navn) {
+    return `<fieldset class="opg-punkter"><legend>Kryss av for det svaret ditt har med</legend>${d.punkter.map(([tekst, p], i) =>
+      `<label><input type="checkbox" name="${navn}" value="${i}"${(kryss || []).includes(i) ? " checked" : ""}> <span>${tekst} <small>(${poengTekst(p)} p)</small></span></label>`).join("")}</fieldset>`;
+  }
+  function forklarHtml(d, id, eks) {
+    return `${ingressHtml(d)}<p class="opg-sp">${d.bokstav ? `<strong>${d.bokstav})</strong> ` : ""}${d.sp}${eks ? ` <span class="hd-delpoeng">(${poengTekst(delPoeng(d))} p)</span>` : ""}</p>
+      <label class="hopp" for="${id}">Svaret ditt</label>
+      <textarea id="${id}" class="opg-tekstsvar" rows="4" placeholder="Skriv svaret ditt her. Det lagres bare i nettleseren." spellcheck="false"></textarea>
+      <p class="opg-hjelp"><button type="button" class="knapp liten lys" data-g="vurder">Se løsningsforslaget og vurder svaret</button></p>
+      <div class="opg-vurdering" hidden>
+        <div class="opg-losning"><ol>${(d.losning || []).map((x) => `<li>${x}</li>`).join("")}</ol></div>
+        ${punktListe(d, [], id + "-p")}
+        <p class="opg-melding" role="status" aria-live="polite"></p>
+      </div>`;
+  }
+  function forklarDel(li, d, j, valg) {
+    const felt = li.querySelector("textarea"), boks = li.querySelector(".opg-vurdering"), melding = li.querySelector(".opg-melding");
+    const lagret = (valg.lagret && valg.lagret[j]) || {};
+    let status = lagret.status || "";
+    felt.value = lagret.tekst || "";
+    if (valg.losning === false) li.querySelector("[data-g=vurder]").hidden = true;
+    const kryss = () => [...li.querySelectorAll(".opg-punkter input:checked")].map((x) => Number(x.value));
+    const vis = (stille) => {
+      const a = kryssAndel(d, kryss()), p = a * delPoeng(d);
+      status = a >= 0.999 ? "riktig" : a > 0 ? "delvis" : "feil";
+      li.classList.remove("riktig", "feil", "delvis");
+      li.classList.add(status);
+      melding.textContent = `${poengTekst(p)} av ${poengTekst(delPoeng(d))} poeng etter din egen vurdering.`;
+      if (!stille && valg.endret) valg.endret(j, { status, tekst: felt.value, kryss: kryss(), vurdert: true });
+    };
+    const apne = () => { boks.hidden = false; li.querySelector("[data-g=vurder]").setAttribute("aria-expanded", "true"); };
+    li.querySelector("[data-g=vurder]").onclick = () => { if (boks.hidden) { apne(); vis(false); } else boks.hidden = true; };
+    for (const x of li.querySelectorAll(".opg-punkter input")) x.onchange = () => vis(false);
+    felt.addEventListener("input", () => { if (valg.endret) valg.endret(j, { status: boks.hidden ? "" : status, tekst: felt.value, kryss: kryss(), vurdert: !boks.hidden }); });
+    if (lagret.vurdert) { for (const i of lagret.kryss || []) { const x = li.querySelector(`.opg-punkter input[value="${i}"]`); if (x) x.checked = true; } apne(); vis(true); }
   }
 
   // ---------- Temasidene: øv ----------
@@ -171,6 +225,13 @@
     .losning li { margin: 0; }
     table { border-collapse: collapse; font-family: system-ui, sans-serif; font-size: 8.5pt; width: 100%; }
     th, td { border: 1px solid #999; padding: 1mm 1.5mm; text-align: left; vertical-align: top; }
+    table.opg-data { width: auto; margin: 1mm 0 2mm; } table.opg-data td { text-align: right; }
+    pre { font: 8pt/1.35 ui-monospace, Menlo, Consolas, monospace; white-space: pre-wrap; margin: 1mm 0; padding: 1.5mm 2mm; border: 1px solid #bbb; }
+    .opg-ingress { margin: 1mm 0; } .opg-delfigur { float: none; width: auto; margin: 1mm 0; } .opg-delfigur svg { width: auto; max-width: 70mm; max-height: 45mm; }
+    .brok { display: inline-flex; flex-direction: column; vertical-align: middle; text-align: center; font-size: .9em; } .brok > span + span { border-top: 1px solid #000; }
+    .rot > span { border-top: 1px solid #000; } .kn { color: #777; margin-right: 2mm; } blockquote { margin: 1mm 0 1mm 4mm; padding-left: 2mm; border-left: 2px solid #999; }
+    .alt svg { width: 22mm; height: auto; vertical-align: middle; } ul.punkter { margin: 0.5mm 0 1mm 5mm; padding-left: 4mm; }
+    .opg.eks { break-inside: auto; } .opg h3, h2, .opg-ingress { break-after: avoid; } ol.deler > li > p { break-after: avoid; }
     .ny-side { break-before: page; }
     .nuk { white-space: nowrap; } .nuk > span { display: inline-flex; flex-direction: column; align-items: flex-end; vertical-align: 0.42em; font-size: 0.68em; line-height: 1.05; margin-right: 0.08em; }
     .bunn { font-family: system-ui, sans-serif; font-size: 8pt; color: #555; margin-top: 4mm; }`;
@@ -233,6 +294,9 @@
     return O.medEnhet(d.svar, d.sif, d.enhet);
   }
   function svarTekst(d, medLosning) {
+    if (d.forklar) {
+      return `<ol>${(d.losning || []).map((x) => `<li>${x}</li>`).join("")}</ol><p class="svar"><strong>Rettemanual:</strong></p><ul class="punkter">${d.punkter.map(([t, p]) => `<li>${t} (${poengTekst(p)} p)</li>`).join("")}</ul>`;
+    }
     if (d.alternativer) {
       const i = d.alternativer.findIndex((a) => a.riktig);
       return `<p class="svar"><strong>Riktig svar: ${BOKSTAV[i]}</strong> (${d.alternativer[i].tekst})${d.forklaring ? ". " + d.forklaring : ""}</p>${medLosning && d.losning ? `<ol>${d.losning.map((s) => `<li>${s}</li>`).join("")}</ol>` : ""}`;
@@ -497,7 +561,7 @@
   }
 
   // Til heldagsprøven (js/oppgaver/prove.js), som bruker samme utskrift og løsningsforslag
-  window.OPPG_SIDE = { esc, tema, visOppgave, utskrift, skriv, svarTekst, konstanter, settLenke, ENHET_VALG, PREFIKS_VALG, BOKSTAV };
+  window.OPPG_SIDE = { tekstHtml, ingressHtml, delPoeng, kryssAndel, punktListe, poengTekst, esc, tema, visOppgave, utskrift, skriv, svarTekst, konstanter, settLenke, ENHET_VALG, PREFIKS_VALG, BOKSTAV };
 
   if (app.dataset.modus === "ov") ov();
   else if (app.dataset.modus === "laerer") laerer();

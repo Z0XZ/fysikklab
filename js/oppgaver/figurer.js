@@ -372,5 +372,7 @@
     return svg(350, 230, s, "Ladd partikkel som kommer inn i et magnetfelt som peker inn i arket, og går i en halvsirkel med radius r");
   }
 
-  window.OPPG_FIGUR = { skraaplan, trekk, trinse, bakke, atwood, graf, krets, snorer, kast, loop, bakketopp, dosert, kjegle, pendel, plater, ladninger, skinner, magnetbane };
+  // Byggesteinene, til figurer som bare brukes i én oppgave (for eksempel i eksamensoppgavene)
+  const deler = { svg, tekst, pil, kule, ledning, stiplet, r1 };
+  window.OPPG_FIGUR = { deler, skraaplan, trekk, trinse, bakke, atwood, graf, krets, snorer, kast, loop, bakketopp, dosert, kjegle, pendel, plater, ladninger, skinner, magnetbane };
 })();

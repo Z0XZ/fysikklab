@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="nb">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Eksamensøving i Fysikk 2 – fysikklab.no</title>
+  <meta name="description" content="Øv til eksamen i Fysikk 2 med sammensatte oppgaver som på eksamen: forsøksdata, programmering, forklar og drøft. Ta et helt sett med del 1 og del 2, eller øv på én oppgave om gangen.">
+  <script src="../js/tema.js"></script>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="icon" href="../favicon.ico" sizes="32x32">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png">
+</head>
+<body>
+  <a class="hopp" href="#innhold">Hopp til innholdet</a>
+  <header class="topp">
+    <div class="ramme">
+      <a class="logo" href="../">fysikklab<span>.no</span></a>
+      <nav aria-label="Hovedmeny"><ul class="meny">
+        <li><a href="../simuleringer">Simuleringer</a></li>
+        <li><a href="../undervisningsopplegg">Undervisningsopplegg</a></li>
+        <li><a href="../programmering">Programmering</a></li>
+        <li><a href="../laerer/">Til læreren</a></li>
+      </ul></nav>
+      <button id="tema-knapp" class="tema-knapp" type="button" aria-label="Bytt mellom lys og mørk modus">
+        <svg class="ikon-sol" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9L7 7M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg>
+        <svg class="ikon-mane" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg>
+      </button>
+    </div>
+  </header>
+  <main id="innhold">
+    <section class="side sim-side">
+      <div class="ramme">
+        <p class="brodsmuler"><a href="../oppgaver/">Oppgaver</a> / Eksamensøving i Fysikk 2</p>
+        <h1>Eksamensøving i Fysikk 2</h1>
+        <p class="ingress">Øv med sammensatte oppgaver som på eksamen: flere deloppgaver, gjerne fra flere kapitler, med forsøksdata, programmering og forklaringer. Ta et helt sett med del 1 og del 2 på tid, eller øv på én oppgave om gangen lenger ned på siden.</p>
+
+        <div id="opg-app" class="opg-app" data-modus="eksamen">
+          <noscript><p class="jk-merknad">Eksamensøvingen trenger JavaScript.</p></noscript>
+        </div>
+
+        <section id="eks-bank" class="eks-bank" aria-labelledby="eks-bank-h"></section>
+
+        <div class="tekst opplegg opg-under">
+          <h2>Slik virker det</h2>
+          <ul>
+            <li><strong>Del 1</strong> (2 timer) er uten hjelpemidler. Den har 20 flervalgsoppgaver fra <a href="../undervisningsopplegg">begrepstestene</a>, som gir ½ poeng hver, og noen korte oppgaver der tallene er valgt så du kan regne for hånd.</li>
+            <li><strong>Del 2</strong> (3 timer) har sammensatte oppgaver med omtrent 34 poeng til sammen. Poengene står ved hver deloppgave. Regnesvar skriver du med enhet, og de rettes automatisk. Riktig verdi med for få gjeldende siffer gir halve poengene.</li>
+            <li><strong>Forklar, vis at og programmering</strong> rettes med egenvurdering. Når du har levert, ser du løsningsforslaget og punktene i rettemanualen. Du krysser av for punktene svaret ditt har med, og får poeng for dem. Vær streng med deg selv: står det ikke i svaret, får du ikke poenget.</li>
+            <li><strong>Kapitler.</strong> En oppgave er bare med når alle kapitlene den bruker, er krysset av. Har dere ikke hatt alle kapitlene ennå, blir det færre eksamensoppgaver å velge mellom, og del 2 fylles på med oppgaver fra oppgavegeneratoren.</li>
+            <li><strong>Tidligere eksamener.</strong> Du kan ta en hel tidligere eksamen fra Utdanningsdirektoratet (velg den under «Sett»), eller øve på enkeltoppgaver fra den. Oppgaveteksten er hentet fra eksamenssettet, med kilde. Figurene er tegnet på nytt, og løsningsforslagene og rettemanualene er laget for fysikklab.no. Poengene for oppgave 2 og del 2 følger eksamenssettet, og hvert flervalgsspørsmål gir ½ poeng.</li>
+            <li><strong>Egne oppgaver.</strong> De andre oppgavene er laget for fysikklab.no. Tallene trekkes tilfeldig, så du kan ta den samme oppgaven flere ganger med nye tall. Konstantene er de samme som i <a href="../opplegg/formelsamling">formelsamlingen</a>.</li>
+            <li><strong>Lagring.</strong> Svarene lagres bare i nettleseren din. Ingenting sendes til fysikklab.no.</li>
+            <li><strong>For lærere.</strong> Skriv ut settet og løsningsforslaget med rettemanual, eller del lenken, så alle elevene får de samme oppgavene.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="bunn">
+    <div class="ramme">
+      <span>© 2026 fysikklab.no · <a href="../om-meg">Om fysikklab.no</a></span>
+      <span>Ingen innlogging, informasjonskapsler eller sporing.</span>
+    </div>
+  </footer>
+  <script src="../js/felles.js"></script>
+  <script src="../js/oppgaver/motor.js"></script>
+  <script src="../js/oppgaver/figurer.js"></script>
+  <script src="../js/oppgaver/temaer.js"></script>
+  <script src="../js/oppgaver/f1-bevegelse.js"></script>
+  <script src="../js/oppgaver/f1-krefter.js"></script>
+  <script src="../js/oppgaver/f1-energi.js"></script>
+  <script src="../js/oppgaver/f1-bevegelsesmengde.js"></script>
+  <script src="../js/oppgaver/f1-termofysikk.js"></script>
+  <script src="../js/oppgaver/f1-elektrisitet.js"></script>
+  <script src="../js/oppgaver/f1-straling.js"></script>
+  <script src="../js/oppgaver/f1-atomfysikk.js"></script>
+  <script src="../js/oppgaver/f2-mekanikk.js"></script>
+  <script src="../js/oppgaver/f2-gravitasjon.js"></script>
+  <script src="../js/oppgaver/f2-relativitet.js"></script>
+  <script src="../js/oppgaver/f2-elektromagnetisme.js"></script>
+  <script src="../js/oppgaver/f2-kvantefysikk.js"></script>
+  <script src="../js/oppgaver/eksamen-f2.js"></script>
+  <script src="../js/oppgaver/eksamen-udir.js"></script>
+  <script src="../js/oppgaver/udir-v2026.js"></script>
+  <script src="../js/oppgaver/udir-h2025.js"></script>
+  <script src="../js/oppgaver/udir-v2025.js"></script>
+  <script src="../js/oppgaver/udir-h2024.js"></script>
+  <script src="../js/oppgaver/udir-v2024.js"></script>
+  <script src="../js/oppgaver/udir-h2023.js"></script>
+  <script src="../js/oppgaver/udir-v2023.js"></script>
+  <script src="../js/oppgaver/side.js"></script>
+  <script src="../js/oppgaver/begrep.js"></script>
+  <script src="../js/oppgaver/prove.js"></script>
+  <script src="../js/oppgaver/eksamen.js"></script>
+</body>
+</html>

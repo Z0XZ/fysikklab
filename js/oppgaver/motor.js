@@ -11,6 +11,14 @@
 //   { sp, symbol, svar, enhet, sif, losning: [...], hint, feil: [[verdi, melding], ...], godta: [...], temp }
 // eller et valg med faste svar, der det første er riktig:
 //   { sp, valg: ["riktig", "galt", ...], forklaring }
+// eller med fast rekkefølge (tidligere eksamener): { sp, valg: ["A", "B", "C", "D"], fast: true, riktig: 2 }
+// En del kan ha nr (navnet på deloppgaven, for eksempel "b1") og figur (vises før spørsmålet).
+// eller en forklar-, vis at- eller programmeringsdel som eleven vurderer selv mot rettemanualen:
+//   { sp, forklar: true, punkter: ["...", ["...", 0.5], ...], losning: [...] }
+// Hvert punkt gir 1 poeng hvis ikke noe annet står. Alle deler kan ha poeng (brukes i eksamensøvingen).
+//
+// Eksamensoppgaver (js/oppgaver/eksamen-*.js) er maler med eksamen: { del, kap: [...], typer: [...], temaer: [...] }.
+// De er sammensatte oppgaver uten tema og nivå. De kommer ikke med i OPPG.maler(), bare i OPPG.eksamensoppgaver().
 // svar er i enheten enhet (en av ENHETER, uten prefiks). sif er antall gjeldende siffer i svaret.
 // feil er svar fra kjente feil, for eksempel byttet sin og cos. De gir en egen melding, og blir svaralternativer
 // i flervalg. godta er andre svar som også er riktige (for eksempel med 273,15 i stedet for 273).
@@ -98,7 +106,7 @@
     ["kg", "masse", 1], ["g", "masse", 1e-3, true],
     ["m/s", "fart", 1], ["km/s", "fart", 1000], ["km/h", "fart", 1 / 3.6], ["m/s²", "akselerasjon", 1],
     ["N", "kraft", 1, true], ["J", "energi", 1, true], ["Wh", "energi", 3600, true], ["W", "effekt", 1, true],
-    ["Pa", "trykk", 1, true], ["m³", "volum", 1], ["kg/m³", "massetetthet", 1], ["L", "volum", 1e-3, true],
+    ["Pa", "trykk", 1, true], ["m³", "volum", 1], ["kg/m³", "massetetthet", 1], ["kg/m", "luftmotstandsfaktor (L = kv²)", 1], ["L", "volum", 1e-3, true],
     ["K", "temperatur", 1], ["°C", "temperatur", 1],
     ["J/(kg K)", "varmekapasitet", 1, true], ["J/kg", "spesifikk varme", 1, true],
     ["N/m", "fjærstivhet", 1, true], ["kg m/s", "bevegelsesmengde", 1], ["N s", "bevegelsesmengde", 1], ["°", "vinkel", 1],
@@ -134,7 +142,8 @@
       for (const k of k0 === 0 ? [] : [k0, k0 + 1].filter((k) => k <= maks)) {
         const p = { 3: "G", 2: "M", 1: "k", [-1]: "m", [-2]: "μ", [-3]: "n", [-4]: "p" }[k];
         const s2 = p && tall(x / 10 ** (3 * k), n);
-        if (s2 && !s2.includes("·")) return { t: s2, enhet: p + enhet, f: 10 ** (3 * k) };
+        // Ikke 0,0040 pN (det finnes ikke prefiks for 10⁻¹⁵ her): da heller 4,0 · 10⁻¹⁵ N
+        if (s2 && !s2.includes("·") && Math.abs(rund(x, n)) / 10 ** (3 * k) >= 0.1) return { t: s2, enhet: p + enhet, f: 10 ** (3 * k) };
       }
     }
     return { t: s, enhet, f: 1 };
@@ -198,7 +207,7 @@
   // de kjente feilene ikke blir det samme som riktig svar etter avrunding.
   function gyldig(o) {
     for (const d of o.deler) {
-      if (d.valg) continue;
+      if (d.valg || d.forklar) continue;
       // Verdier fra trekkeren gjøres om til vanlige tall
       d.svar = Number(d.svar);
       if (d.godta) d.godta = d.godta.map(Number);
@@ -217,6 +226,8 @@
   // Svaralternativer i flervalg: riktig svar, svar fra kjente feil og ellers enkle gale svar
   function alternativer(d, fro) {
     const r = lagTrekker(fro);
+    // Faste alternativer (tidligere eksamener): samme rekkefølge som i originalen, d.riktig er indeksen til det riktige
+    if (d.valg && d.fast) return d.valg.map((tekst, i) => ({ tekst, riktig: i === d.riktig }));
     if (d.valg) {
       return r.stokk(d.valg.map((tekst, i) => ({ tekst, riktig: i === 0 })));
     }
@@ -244,8 +255,9 @@
       if (!gyldig(o)) continue;
       o.mal = m; o.id = id; o.fro = fro; o.type = type === "flervalg" ? "flervalg" : "regne";
       o.deler.forEach((d, j) => {
-        d.bokstav = o.deler.length > 1 ? "abcdefgh"[j] : "";
-        if (d.valg || o.type === "flervalg") d.alternativer = alternativer(d, bland(fro, 977, j));
+        d.bokstav = d.nr || (o.deler.length > 1 ? "abcdefghijklmnopqrstuvwxyz"[j] : "");
+        if (d.forklar) d.punkter = d.punkter.map((x) => (Array.isArray(x) ? x : [x, 1]));
+        else if (d.valg || o.type === "flervalg") d.alternativer = alternativer(d, bland(fro, 977, j));
       });
       return o;
     }
@@ -332,7 +344,8 @@
   window.OPPG = {
     K, mal, lag, sjekk, lesTall, tall, rund, likt, medEnhet, medEnhetDel, fasitTekst, enhetTekst, bland, nyttFro, kodSett, dekodSett,
     ENHETER: ENHETER.map(([n]) => n), PREFIKSER: PREFIKSER.map(([p]) => p),
-    maler: () => [...MALER.values()],
+    maler: () => [...MALER.values()].filter((m) => !m.eksamen),
+    eksamensoppgaver: () => [...MALER.values()].filter((m) => m.eksamen),
     hentMal: (id) => MALER.get(id),
     temaer: [],   // fylles av js/oppgaver/temaer.js
   };

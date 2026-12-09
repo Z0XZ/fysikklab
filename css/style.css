@@ -1176,6 +1176,9 @@ h2[data-tid]::after { content: attr(data-tid); display: inline-block; vertical-a
 .opg-tekst p { margin: 0 0 .6rem; font-size: 1.0625rem; line-height: 1.55; }
 .opg-figur { float: right; width: min(20rem, 45%); margin: 0 0 .6rem 1.25rem; color: var(--blekk); }
 .opg-figur svg { display: block; width: 100%; height: auto; }
+/* Flere figurer side om side i en deloppgave (f.eks. to grafer å velge mellom) */
+.opg-figurrad { display: flex; flex-wrap: wrap; gap: .75rem 1.25rem; margin: .2rem 0 .6rem; color: var(--blekk); }
+.opg-figurrad svg { max-width: 100%; height: auto; }
 /* Kjerne med nukleontall over protontall foran symbolet */
 .nuk { white-space: nowrap; } .nuk > span { display: inline-flex; flex-direction: column; align-items: flex-end; vertical-align: 0.42em; font-size: 0.68em; line-height: 1.05; margin-right: 0.08em; }
 @media (max-width: 600px) { .opg-figur { float: none; width: 100%; max-width: 22rem; margin: 0 auto .75rem; } }
@@ -1303,6 +1306,48 @@ h2[data-tid]::after { content: attr(data-tid); display: inline-block; vertical-a
 .hd-lenker li + li { margin-top: .15rem; }
 .hd-grunn { margin: 1.5rem 0 .35rem; font-size: .875rem; font-weight: 600; color: var(--f2); }
 .hd-grunn + .opg { margin-top: 0; }
+/* Eksamensøving: datatabeller, kode, tekst før en deloppgave, tekstsvar og egenvurdering */
+.opg-data { border-collapse: collapse; margin: .2rem 0 .8rem; font-size: .9375rem; font-variant-numeric: tabular-nums; display: block; overflow-x: auto; max-width: 100%; }
+.opg-data th, .opg-data td { padding: .3rem .7rem; border: 1px solid var(--rute-sterk); text-align: right; white-space: nowrap; }
+.opg-data th { text-align: left; font-weight: 600; background: var(--papir); }
+.opg-kode { margin: .4rem 0; padding: .6rem .8rem; overflow-x: auto; font-family: var(--mono); font-size: .8125rem; line-height: 1.45; background: var(--flate); border: 1px solid var(--rute); border-radius: 4px; }
+.opg-ingress { margin: .2rem 0 .5rem; font-size: 1.0625rem; line-height: 1.55; }
+.opg-ingress > p { margin: 0 0 .4rem; }
+.opg-delfigur { float: none; width: auto; margin: .4rem 0 .6rem; max-width: 100%; }
+.opg-delfigur svg { width: auto; max-width: 100%; height: auto; }
+@media (max-width: 600px) { .opg-delfigur { width: auto; margin: .4rem 0 .6rem; } }
+.brok { display: inline-flex; flex-direction: column; vertical-align: middle; text-align: center; font-size: .92em; line-height: 1.2; margin: 0 .1em; }
+.brok > span { padding: 0 .2em; }
+.brok > span + span { border-top: 1px solid currentColor; }
+.rot { white-space: nowrap; }
+.rot > span { border-top: 1px solid currentColor; padding: 0 .15em; }
+.opg-kode .kn { color: var(--dempet); margin-right: .9em; user-select: none; }
+.opg-sitat { margin: .4rem 0; padding: .5rem .8rem; border-left: 3px solid var(--rute-sterk); background: var(--flate); border-radius: 0 6px 6px 0; font-size: .9375rem; }
+.opg-sitat p { margin: 0 0 .2rem; }
+.opg-alt svg { width: 90px; height: auto; flex: none; }
+.opg-tekstsvar { display: block; width: 100%; max-width: 42rem; margin: .3rem 0 .2rem; padding: .5rem .65rem; font: inherit; font-size: .9375rem; color: var(--blekk); background: var(--flate); border: 1px solid var(--rute-sterk); border-radius: 6px; resize: vertical; }
+.opg-tekstsvar:focus { border-color: var(--blekk); }
+.opg-punkter { margin: .6rem 0 .2rem; padding: .6rem .85rem .7rem; border: 1px solid var(--rute-sterk); border-radius: 6px; background: var(--flate); }
+.opg-punkter legend { padding: 0 .3rem; font-size: .875rem; font-weight: 600; }
+.opg-punkter label { display: flex; gap: .55rem; align-items: flex-start; padding: .3rem 0; font-size: .9375rem; cursor: pointer; }
+.opg-punkter input { margin-top: .25rem; accent-color: var(--f2); flex: none; }
+.opg-punkter small { color: var(--dempet); white-space: nowrap; }
+.opg-del.vurder .opg-melding { color: var(--t-rep); font-weight: 600; }
+.hd-tekstsvar { margin: .3rem 0 .2rem; padding: .5rem .7rem; white-space: pre-wrap; font-size: .9375rem; background: var(--papir); border-radius: 4px; }
+.hd-ikke-vurdert { margin: 1rem 0 0 !important; padding: .7rem .9rem; background: var(--merke); color: var(--merke-tekst); border-radius: 6px; }
+.eks-bank { margin: 3rem 0 1rem; }
+.eks-bank > h2 { font-size: 1.6rem; margin: 0 0 .4rem; }
+.eks-bank > p { max-width: 46rem; }
+.eks-bank[hidden] { display: none; }
+.eks-apen { margin: 1rem 0 2rem; }
+.eks-apen > .knapper { margin: 0 0 .5rem; }
+.eks-liste { list-style: none; padding: 0; margin: .5rem 0 2rem; display: grid; grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr)); gap: .75rem; }
+.eks-kort { display: flex; flex-direction: column; gap: .35rem; width: 100%; height: 100%; padding: .9rem 1rem; font: inherit; text-align: left; color: var(--blekk); background: var(--flate); border: 1px solid var(--rute-sterk); border-left: 4px solid var(--f2); border-radius: 6px; cursor: pointer; }
+.eks-kort:hover { border-color: var(--blekk); border-left-color: var(--f2); }
+.eks-tittel { font-weight: 700; }
+.eks-info { font-size: .875rem; color: var(--dempet); }
+.eks-merker { display: flex; flex-wrap: wrap; gap: .35rem; margin-top: auto; padding-top: .2rem; }
+.eks-type { font-size: .75rem; padding: .05rem .45rem; border: 1px solid var(--rute-sterk); border-radius: 999px; color: var(--dempet); }
 @media (max-width: 760px) {
   .hd-boks { padding: 1rem; }
   .hd-linje { gap: .2rem .9rem; padding: .45rem .7rem; }
@@ -1324,3 +1369,5 @@ h2[data-tid]::after { content: attr(data-tid); display: inline-block; vertical-a
 .opg-fremdrift-linje { display: inline-block; width: 10rem; height: .5rem; background: var(--rute); border-radius: 99px; overflow: hidden; }
 .opg-fremdrift-linje span { display: block; height: 100%; width: 0; background: var(--f2); transition: width .3s; }
 @media print { .opg-kontroller, .opg-hjelp, .opg-handlinger { display: none; } }
+.opg-alt-t { flex: 1; min-width: 0; }
+.opg-data thead th { white-space: normal; min-width: 5.5rem; text-align: left; vertical-align: bottom; font-size: .875rem; }
