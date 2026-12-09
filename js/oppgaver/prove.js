@@ -97,7 +97,15 @@
   // ---------- Trekk en prøve ----------
   // Del 1: omtrent to tredeler begrepsspørsmål og resten korte regneoppgaver (nivå 1, helst med én eller to deler).
   // Del 2: oppgaver på nivå 2 og 3, fordelt på kapitlene og helst fra ulike temaer.
-  function trekk(fag, kap, n1, n2) {
+  // Omfanget følger tiden: i del 1 omtrent 5 minutter per oppgave, i del 2 omtrent 6 minutter per poeng
+  // (det gir 12 oppgaver på 60 minutter og om lag 20 poeng på 120 minutter, som før).
+  const MIN_PER_OPPG1 = 5, MIN_PER_POENG2 = 6, MAKS_N1 = 30, MAKS_N2 = 15;
+  const omfang = (t1, t2) => ({ n1: Math.min(MAKS_N1, Math.round(t1 / MIN_PER_OPPG1)), poeng2: Math.round(t2 / MIN_PER_POENG2) });
+  // Varigheter å velge mellom: [minutter i alt, navn, del 1, del 2]. 5 timer er delt som eksamen i Fysikk 2 (2 + 3 timer).
+  const VARIGHETER = [[45, "45 minutter (skoletime)", 15, 30], [90, "90 minutter (dobbelttime)", 30, 60], [120, "2 timer (halvdagsprøve)", 40, 80],
+    [180, "3 timer", 60, 120], [240, "4 timer", 80, 160], [300, "5 timer (som eksamen)", 120, 180]];
+  const poeng2 = (x) => { try { const o = O.lag(x.id, x.fro, x.type); return o ? o.deler.reduce((s, d) => s + vektFor(d, 2), 0) : 0; } catch (e) { return 0; } };
+  function trekk(fag, kap, n1, maal2) {
     const rekkefolge = (k) => kapitler(fag).indexOf(k);
     const kapR = kap.filter((k) => k !== MAALING && malerIKap(fag, k).length);
     const bPool = new Map(kap.map((k) => [k, tilfeldig(begrepIKap(fag, k))]));
@@ -124,14 +132,20 @@
       d1.push({ x: { id: m.id, fro: O.nyttFro(), type: "flervalg" }, kap: k });
     }
     d1.sort((a, b) => rekkefolge(a.kap) - rekkefolge(b.kap) || (a.x.b ? 0 : 1) - (b.x.b ? 0 : 1));
-    // Del 2
-    const temaBrukt = new Set();
-    for (let i = 0; d2.length < n2 && i < n2 * 30 && kapR.length; i++) {
+    // Del 2: oppgaver fra kapitlene etter tur til poengsummen er nær målet. En oppgave som gjør prøven
+    // mer enn 2 poeng for lang, hoppes over (en kortere oppgave kan passe bedre).
+    let sum2 = 0;
+    const temaBrukt = new Set(), forStor = new Set();
+    for (let i = 0; maal2 > 0 && sum2 < maal2 - 1 && d2.length < MAKS_N2 && i < 300 && kapR.length; i++) {
       const k = kapR[i % kapR.length], l = r2Pool.get(k);
-      const m = l.find((x) => !brukt.has(x.id) && !temaBrukt.has(x.tema)) || l.find((x) => !brukt.has(x.id)) || l[Math.floor(Math.random() * l.length)];
+      const ok = (x) => !brukt.has(x.id) && !forStor.has(x.id);
+      const m = l.find((x) => ok(x) && !temaBrukt.has(x.tema)) || l.find(ok) || (i > 150 ? l[Math.floor(Math.random() * l.length)] : null);
       if (!m) continue;
-      brukt.add(m.id); temaBrukt.add(m.tema);
-      d2.push({ x: { id: m.id, fro: O.nyttFro(), type: "regne" }, kap: k });
+      const x = { id: m.id, fro: O.nyttFro(), type: "regne" }, w = poeng2(x);
+      if (!w) { forStor.add(m.id); continue; }
+      if (d2.length && sum2 + w > maal2 + 2) { forStor.add(m.id); continue; }
+      brukt.add(m.id); temaBrukt.add(m.tema); sum2 += w;
+      d2.push({ x, kap: k });
     }
     d2.sort((a, b) => rekkefolge(a.kap) - rekkefolge(b.kap));
     return { d1: d1.map((y) => y.x), d2: d2.map((y) => y.x) };
@@ -271,7 +285,7 @@
   // ---------- Oppsettet ----------
   const VALG = "fl-heldag-valg";
   function oppsett(fra) {
-    const v = { fag: (window.Fag && window.Fag.hent && FAGNAVN[window.Fag.hent()]) ? window.Fag.hent() : "f2", kap: { f1: [], f2: [] }, n1: 12, t1: 60, n2: 5, t2: 120, ...(hent(VALG) || {}), ...(fra || {}) };
+    const v = { fag: (window.Fag && window.Fag.hent && FAGNAVN[window.Fag.hent()]) ? window.Fag.hent() : "f2", kap: { f1: [], f2: [] }, varighet: 180, t1: 60, t2: 120, klokke: true, ...(hent(VALG) || {}), ...(fra || {}) };
     if (!FAGNAVN[v.fag]) v.fag = "f2";
     v.kap = { f1: [], f2: [], ...v.kap };
     app.innerHTML = `<section class="opg-steg" aria-labelledby="hd-s1"><h2 id="hd-s1"><span class="opg-stegnr">1</span> Velg fag og kapitler</h2>
@@ -287,14 +301,14 @@
       </section>
       <section class="opg-steg" aria-labelledby="hd-s2"><h2 id="hd-s2"><span class="opg-stegnr">2</span> Lag prøven</h2>
         <div class="opg-innst">
-          <label>Del 1: oppgaver <input type="number" id="hd-n1" min="0" max="30" value="${v.n1}"></label>
-          <label>Del 1: minutter <input type="number" id="hd-t1" min="0" max="600" value="${v.t1}"></label>
-          <label>Del 2: oppgaver <input type="number" id="hd-n2" min="0" max="15" value="${v.n2}"></label>
-          <label>Del 2: minutter <input type="number" id="hd-t2" min="0" max="600" value="${v.t2}"></label>
+          <label>Varighet <select id="hd-varighet">${VARIGHETER.map(([m, navn]) => `<option value="${m}"${Number(v.varighet) === m ? " selected" : ""}>${navn}</option>`).join("")}<option value="egen"${v.varighet === "egen" ? " selected" : ""}>Velg minuttene selv</option></select></label>
+          <label data-egen>Del 1: minutter <input type="number" id="hd-t1" min="0" max="300" step="5" value="${v.t1}"></label>
+          <label data-egen>Del 2: minutter <input type="number" id="hd-t2" min="0" max="300" step="5" value="${v.t2}"></label>
+          <label class="opg-avkrysning"><input type="checkbox" id="hd-klokke"${v.klokke === false ? "" : " checked"}> Vis klokke</label>
           <label class="opg-bred">Tittel <input type="text" id="hd-tittel" maxlength="80"></label>
           <button type="button" class="knapp" id="hd-lag">Lag prøven</button>
         </div>
-        <p class="jk-dempet">0 minutter betyr ingen klokke. Del 2 har ofte tre til fem deloppgaver per oppgave.</p>
+        <p class="jk-dempet" id="hd-omfang" aria-live="polite"></p>
         <p class="opg-melding" id="hd-melding" role="status"></p>
       </section>`;
     let fag = v.fag;
@@ -310,21 +324,40 @@
     for (const k of app.querySelectorAll("[data-fagvalg]")) k.onclick = () => visFag(k.dataset.fagvalg);
     for (const k of app.querySelectorAll("[data-alle]")) k.onclick = () => { for (const b of k.closest("fieldset").querySelectorAll("[data-kap]")) b.checked = k.dataset.alle === "1"; };
     visFag(fag);
-    const tall = (id, lo, hi, std) => { const n = Number($(id).value); return Number.isFinite(n) ? Math.max(lo, Math.min(hi, Math.round(n))) : std; };
+    const tall = (id, lo, hi, std) => { const n = Number($(id).value); return Number.isFinite(n) && $(id).value !== "" ? Math.max(lo, Math.min(hi, Math.round(n))) : std; };
+    // Tiden for hver del: fra varigheten som er valgt, eller fra feltene når brukeren velger minuttene selv
+    const varighet = $("#hd-varighet");
+    function tider() {
+      const fast = VARIGHETER.find(([m]) => String(m) === varighet.value);
+      return fast ? { t1: fast[2], t2: fast[3] } : { t1: tall("#hd-t1", 0, 300, 60), t2: tall("#hd-t2", 0, 300, 120) };
+    }
+    function visOmfang() {
+      const egen = varighet.value === "egen";
+      for (const l of app.querySelectorAll("[data-egen]")) l.hidden = !egen;
+      const { t1, t2 } = tider(), o = omfang(t1, t2);
+      if (!egen) { $("#hd-t1").value = t1; $("#hd-t2").value = t2; }
+      const deler = [];
+      if (o.n1) deler.push(`Del 1: ${t1} minutter, ${o.n1} ${o.n1 === 1 ? "oppgave" : "oppgaver"}`);
+      if (o.poeng2) deler.push(`Del 2: ${t2} minutter, omtrent ${o.poeng2} poeng`);
+      $("#hd-omfang").textContent = deler.length ? deler.join(". ") + ". Antallet oppgaver følger tiden." : "Velg minst 5 minutter.";
+    }
+    varighet.onchange = visOmfang;
+    $("#hd-t1").oninput = $("#hd-t2").oninput = visOmfang;
+    visOmfang();
     $("#hd-lag").onclick = () => {
       const kap = [...app.querySelectorAll(`[data-velgfag="${fag}"] [data-kap]:checked`)].map((b) => b.dataset.kap);
-      const n1 = tall("#hd-n1", 0, 30, 12), n2 = tall("#hd-n2", 0, 15, 5), t1 = tall("#hd-t1", 0, 600, 60), t2 = tall("#hd-t2", 0, 600, 120);
+      const { t1, t2 } = tider(), { n1, poeng2: maal2 } = omfang(t1, t2), klokke = $("#hd-klokke").checked;
       const valgt = { f1: [], f2: [], ...v.kap }; valgt[fag] = kap;
-      lagre(VALG, { fag, kap: valgt, n1, t1, n2, t2 });
+      lagre(VALG, { fag, kap: valgt, varighet: varighet.value === "egen" ? "egen" : Number(varighet.value), t1, t2, klokke });
       const m = $("#hd-melding");
       m.className = "opg-melding feil";
       if (!kap.length) { m.textContent = "Kryss av minst ett kapittel."; return; }
-      if (!n1 && !n2) { m.textContent = "Prøven må ha minst én oppgave."; return; }
-      const { d1, d2 } = trekk(fag, kap, n1, n2);
+      if (!n1 && !maal2) { m.textContent = "Prøven må vare minst 5 minutter."; return; }
+      const { d1, d2 } = trekk(fag, kap, n1, maal2);
       if (!d1.length && !d2.length) { m.textContent = "Fant ingen oppgaver i kapitlene du har valgt."; return; }
       m.textContent = ""; m.className = "opg-melding";
       const tittel = tittelFelt.value.trim() || standard(fag);
-      const k = kod({ fag, tittel, t1, t2, kap, d1, d2 });
+      const k = kod({ fag, tittel, t1: klokke ? t1 : 0, t2: klokke ? t2 : 0, kap, d1, d2 });
       history.pushState(null, "", "?k=" + k + "&l=1");
       start();
       window.scrollTo({ top: app.offsetTop - 80, behavior: "smooth" });
@@ -393,7 +426,7 @@
         </div>`;
       $("#hd-start").onclick = startKnapp;
       $("#hd-ny").onclick = () => {
-        const { d1: n1, d2: n2 } = trekk(p.fag, p.kap, p.d1.length, p.d2.length);
+        const { d1: n1, d2: n2 } = trekk(p.fag, p.kap, p.d1.length, maks(d2));
         history.replaceState(null, "", "?k=" + kod({ ...p, d1: n1, d2: n2 }) + "&l=1");
         start();
       };
@@ -537,7 +570,7 @@
         ${d1.length ? `<h2 class="hd-delhode">Del 1</h2>${oppgaver(1, r1)}` : ""}
         ${d2.length ? `<h2 class="hd-delhode">Del 2</h2>${oppgaver(2, r2)}` : ""}`;
       $("#hd-ny").onclick = () => {
-        const { d1: n1, d2: n2 } = trekk(p.fag, p.kap, p.d1.length, p.d2.length);
+        const { d1: n1, d2: n2 } = trekk(p.fag, p.kap, p.d1.length, maks(d2));
         history.pushState(null, "", "?k=" + kod({ ...p, d1: n1, d2: n2 }));
         start(); window.scrollTo({ top: app.offsetTop - 80 });
       };

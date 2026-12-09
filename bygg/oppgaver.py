@@ -318,7 +318,7 @@ def side_heldag():
   <ul>
     <li><strong>Del 1</strong> har spørsmål fra <a href="../undervisningsopplegg.html">begrepstestene</a> og korte regneoppgaver med svaralternativer. Den skal løses uten formelsamling, men du kan bruke kalkulator, fordi tallene er tilfeldige. Som på eksamen i Fysikk 2 gir hvert riktig svar ½ poeng.</li>
     <li><strong>Del 2</strong> har lengre oppgaver på nivå 2 og 3. Du skriver svaret med enhet. Svaret er riktig når det stemmer med fasiten avrundet til riktig antall gjeldende siffer. Poengene følger arbeidsmengden: en regnedel gir 1–3 poeng etter hvor mange trinn løsningen har, og en deloppgave med svaralternativer gir ½ poeng. Poengene står ved hver deloppgave. Riktig verdi med for få siffer gir halve poengene.</li>
-    <li><strong>Klokke.</strong> Du velger tiden selv. Når tiden er ute, får du beskjed, men du kan fortsette.</li>
+    <li><strong>Varighet.</strong> Velg hvor lang prøven skal være, fra en skoletime til fem timer som på eksamen, eller velg minuttene selv. Antallet oppgaver følger tiden: omtrent 5 minutter per oppgave i del 1 og 6 minutter per poeng i del 2. Når tiden er ute, får du beskjed, men du kan fortsette.</li>
     <li><strong>Lagring.</strong> Svarene lagres bare i nettleseren din, så du kan laste siden på nytt uten å miste dem. Ingenting sendes til fysikklab.no.</li>
     <li><strong>For lærere.</strong> Skriv ut prøven og løsningsforslaget, eller del lenken, så alle elevene får de samme oppgavene. Lenken er ikke låst, så bruk utskrift hvis prøven skal telle.</li>
   </ul>

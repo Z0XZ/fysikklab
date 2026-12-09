@@ -1234,6 +1234,7 @@ h2[data-tid]::after { content: attr(data-tid); display: inline-block; vertical-a
 .opg-temavalg li .opg-niva { margin-left: auto; }
 .opg-innst { display: flex; flex-wrap: wrap; gap: .75rem 1.25rem; align-items: end; margin-top: 1rem; }
 .opg-innst .opg-bred { flex: 1 1 18rem; }
+.opg-innst label[hidden] { display: none; }
 .opg-settliste { list-style: none; padding: 0; margin: 0; }
 .opg-settpunkt { margin: 0 0 1rem; background: var(--flate); border: 1px solid var(--rute-sterk); border-radius: 8px; padding: 1rem 1.1rem .6rem; }
 .opg-forhand .opg-tekst p { font-size: 1rem; }
