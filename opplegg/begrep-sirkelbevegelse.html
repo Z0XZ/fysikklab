@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="nb">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Begrepstest: sirkelbevegelse – fysikklab.no</title>
+  <meta name="description" content="Begrepstest i Fysikk 2 med åtte flervalgsspørsmål om sentripetalkraft, doserte svinger, loddrett sirkelbevegelse, kjeglependel og jordrotasjonen. Tilbakemelding med en gang.">
+  <script src="../js/tema.js"></script>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="icon" href="../favicon.ico" sizes="32x32">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png">
+</head>
+<body>
+  <a class="hopp" href="#innhold">Hopp til innholdet</a>
+  <header class="topp">
+    <div class="ramme">
+      <a class="logo" href="../">fysikklab<span>.no</span></a>
+      <nav aria-label="Hovedmeny"><ul class="meny">
+        <li><a href="../simuleringer">Simuleringer</a></li>
+        <li><a href="../undervisningsopplegg" aria-current="page">Undervisningsopplegg</a></li>
+        <li><a href="../programmering">Programmering</a></li>
+        <li><a href="../laerer/">Til læreren</a></li>
+      </ul></nav>
+      <button id="tema-knapp" class="tema-knapp" type="button" aria-label="Bytt mellom lys og mørk modus">
+        <svg class="ikon-sol" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9L7 7M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg>
+        <svg class="ikon-mane" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg>
+      </button>
+    </div>
+  </header>
+  <main id="innhold">
+    <section class="side sim-side">
+      <div class="ramme">
+        <p class="brodsmuler"><a href="../undervisningsopplegg">Undervisningsopplegg</a> / Fysikk 2 · Sirkelbevegelse</p>
+        <h1>Begrepstest: sirkelbevegelse</h1>
+        <p class="ingress">Åtte spørsmål om sirkelbevegelse. Mange av dem handler om at sentripetalkraften ikke er en egen kraft, men summen av kreftene inn mot sentrum. Svar, og les forklaringen.</p>
+
+        <ol class="bt-liste">
+          <li class="bt" data-riktig="4">
+            <p>Et lodd i en snor svinger rundt i en vannrett sirkel, slik at snora beskriver en kjegle (kjeglependel). Hvilke krefter virker på loddet? Se bort fra luftmotstand.</p>
+            <ol class="bt-valg">
+              <li data-hvorfor="Sentripetalkraften er summen av tyngden og snordraget, ikke en tredje kraft.">Tyngden, snordraget og sentripetalkraften.</li>
+              <li data-hvorfor="Tyngden virker alltid.">Bare snordraget.</li>
+              <li data-hvorfor="Sentrifugalkraften er ikke en virkelig kraft når vi ser bevegelsen fra et treghetssystem.">Tyngden, snordraget og sentrifugalkraften.</li>
+              <li>Tyngden og snordraget.</li>
+            </ol>
+            <details class="bt-forklaring"><summary>Svar og forklaring</summary><p><strong>Riktig svar: D.</strong> Bare to krefter virker: tyngden loddrett ned og snordraget langs snora. Den loddrette komponenten av snordraget holder tyngden i likevekt, og den vannrette komponenten peker inn mot sentrum av sirkelen. Den vannrette komponenten er sentripetalkraften. Sentripetalkraft er et navn på kraftsummen inn mot sentrum, ikke en egen kraft som skal tegnes i tillegg.</p></details>
+          </li>
+          <li class="bt" data-riktig="3">
+            <p>En bil kjører gjennom en flat sving. Hvor stor friksjon trengs for å holde bilen i svingen hvis farten er dobbelt så stor og radien den samme?</p>
+            <ol class="bt-valg">
+              <li>Halvparten så stor.</li>
+              <li data-hvorfor="Sentripetalkraften er mv²/r, så den øker med farten i andre.">Dobbelt så stor.</li>
+              <li>Fire ganger så stor.</li>
+              <li>Like stor.</li>
+            </ol>
+            <details class="bt-forklaring"><summary>Svar og forklaring</summary><p><strong>Riktig svar: C.</strong> I en flat sving er det friksjonen fra veien som gir sentripetalkraften: R = mv²/r. Dobbel fart gir fire ganger så stor kraft. Den største friksjonen er μN, og den er den samme. Derfor sklir en bil lett ut hvis den kjører litt for fort inn i en sving.</p></details>
+          </li>
+          <li class="bt" data-riktig="4">
+            <p>En stein i en snor svinges i en loddrett sirkel. Hvordan er snordraget i det laveste punktet sammenlignet med tyngden til steinen?</p>
+            <ol class="bt-valg">
+              <li data-hvorfor="Da ville kraftsummen vært null, men den må peke opp mot sentrum.">Like stort som tyngden.</li>
+              <li>Null.</li>
+              <li data-hvorfor="Kraftsummen må peke oppover, inn mot sentrum. Da må snordraget være størst.">Mindre enn tyngden.</li>
+              <li>Større enn tyngden.</li>
+            </ol>
+            <details class="bt-forklaring"><summary>Svar og forklaring</summary><p><strong>Riktig svar: D.</strong> I det laveste punktet ligger sentrum rett over steinen, så kraftsummen må peke oppover: S − mg = mv²/r. Snordraget er derfor S = mg + mv²/r, større enn tyngden. Det er i det laveste punktet snora lettest ryker.</p></details>
+          </li>
+          <li class="bt" data-riktig="4">
+            <p>En vogn kjører rundt på innsiden av en loddrett loop med radius r. Hva bestemmer den minste farten vogna kan ha på toppen uten å miste kontakten med banen?</p>
+            <ol class="bt-valg">
+              <li data-hvorfor="Med for liten fart er tyngden større enn det som trengs til sirkelbevegelsen, og vogna faller innover fra banen.">Ingenting, vogna kan ha fart null på toppen.</li>
+              <li>Bare massen til vogna.</li>
+              <li data-hvorfor="Massen forkortes bort: mg = mv²/r.">Både massen til vogna og radien.</li>
+              <li>Bare radien til loopen (og g).</li>
+            </ol>
+            <details class="bt-forklaring"><summary>Svar og forklaring</summary><p><strong>Riktig svar: D.</strong> På toppen peker både tyngden og normalkraften nedover, mot sentrum: mg + N = mv²/r. Den minste farten får vi når normalkraften akkurat er null: mg = mv²/r, så v = √(gr). Massen forkortes bort, så en tung og en lett vogn trenger samme fart.</p></details>
+          </li>
+          <li class="bt" data-riktig="4">
+            <p>En sving er dosert slik at bilene kan kjøre gjennom den uten friksjon når de har en bestemt fart. Hvilken kraft gir sentripetalkraften da?</p>
+            <ol class="bt-valg">
+              <li data-hvorfor="Tyngden er loddrett og har ingen komponent inn mot sentrum av svingen.">Tyngden.</li>
+              <li data-hvorfor="Sentrifugalkraften er ikke en virkelig kraft sett fra et treghetssystem.">Sentrifugalkraften.</li>
+              <li data-hvorfor="Det er ingen friksjon i dette tilfellet.">Friksjonen fra veien.</li>
+              <li>Den vannrette komponenten av normalkraften.</li>
+            </ol>
+            <details class="bt-forklaring"><summary>Svar og forklaring</summary><p><strong>Riktig svar: D.</strong> Når veien heller innover, står normalkraften på skrå. Den loddrette komponenten holder tyngden i likevekt, og den vannrette komponenten peker inn mot sentrum av svingen. Da blir tan θ = v²/(rg). Farten svingen er laget for, avhenger av vinkelen og radien, men ikke av massen til bilen.</p></details>
+          </li>
+          <li class="bt" data-riktig="3">
+            <p>En ball i en snor svinges i en vannrett sirkel med den samme omløpstiden som før, men med dobbelt så lang snor. Hva skjer med kraften inn mot sentrum? Se bort fra tyngden.</p>
+            <ol class="bt-valg">
+              <li data-hvorfor="Farten dobles, men radien dobles også.">Den blir fire ganger så stor.</li>
+              <li>Den endrer seg ikke.</li>
+              <li>Den blir dobbelt så stor.</li>
+              <li data-hvorfor="Med samme omløpstid blir farten også dobbelt så stor: v = 2πr/T.">Den blir halvparten så stor, fordi F = mv²/r.</li>
+            </ol>
+            <details class="bt-forklaring"><summary>Svar og forklaring</summary><p><strong>Riktig svar: C.</strong> Med samme omløpstid T går ballen en dobbelt så lang omkrets på samme tid, så farten v = 2πr/T dobles. Da er F = mv²/r = 4π²mr/T². Med fast omløpstid er kraften proporsjonal med radien, så den dobles. Om F øker eller minker med radien, avhenger av hva som holdes fast: farten eller omløpstiden.</p></details>
+          </li>
+          <li class="bt" data-riktig="3">
+            <p>En bil kjører gjennom en sving og øker farten samtidig. Hvilken retning har akselerasjonen?</p>
+            <ol class="bt-valg">
+              <li data-hvorfor="Det gjelder bare når farten er konstant.">Rett inn mot sentrum av svingen.</li>
+              <li>Ut fra sentrum av svingen.</li>
+              <li>Skrått, både inn mot sentrum og framover.</li>
+              <li data-hvorfor="Fartsretningen endrer seg også, så akselerasjonen har en komponent inn mot sentrum.">Rett framover i fartsretningen.</li>
+            </ol>
+            <details class="bt-forklaring"><summary>Svar og forklaring</summary><p><strong>Riktig svar: C.</strong> Akselerasjonen har to komponenter. Den ene peker inn mot sentrum, a = v²/r, og endrer retningen på farten. Den andre peker langs fartsretningen og endrer hvor stor farten er. Når bilen øker farten i svingen, peker akselerasjonen derfor skrått innover og framover.</p></details>
+          </li>
+          <li class="bt" data-riktig="1">
+            <p>En badevekt viser litt mindre ved ekvator enn ved polene, selv om vi ser bort fra at jorda ikke er en perfekt kule. Hvorfor?</p>
+            <ol class="bt-valg">
+              <li>Ved ekvator går litt av gravitasjonskraften med til sentripetalkraften, så normalkraften fra vekta blir litt mindre.</li>
+              <li data-hvorfor="Lufta påvirker ikke gravitasjonskraften.">Gravitasjonen fra jorda er svakere ved ekvator fordi luften er tynnere.</li>
+              <li data-hvorfor="Sett fra et treghetssystem finnes det ingen sentrifugalkraft. Det er normalkraften som er mindre enn gravitasjonskraften.">Sentrifugalkraften dytter deg utover.</li>
+              <li data-hvorfor="Du går i sirkel med jordrotasjonen, men altfor sakte til å være vektløs.">Ved ekvator er du vektløs, fordi du går i bane.</li>
+            </ol>
+            <details class="bt-forklaring"><summary>Svar og forklaring</summary><p><strong>Riktig svar: A.</strong> Ved ekvator går du i en sirkel med radius lik jordradien én gang i døgnet. Da må kraftsummen peke inn mot sentrum: G − N = mω²R. Normalkraften, som er det vekta viser, blir derfor litt mindre enn gravitasjonskraften. Forskjellen er omtrent 0,3 %. Ved polene går du ikke i sirkel, og der er N = G.</p></details>
+          </li>
+        </ol>
+
+        <div class="tekst opplegg">
+          <h2>Til læreren</h2>
+          <p>Spørsmålene passer som oppstart, underveis i timen eller som exit ticket. Hvert feil svar gir en kort tilbakemelding om hvorfor det er feil. Ingenting lagres, og ingen svar sendes noe sted. Poengsummen teller bare første svar på hvert spørsmål.</p>
+          <p><strong>Til klassediskusjon:</strong> Bruk testen som <a href="../avstemning/laerer?test=begrep-sirkelbevegelse">avstemning i klassen</a>. Spørsmålet vises på tavla, og elevene svarer anonymt på mobilen. Du ser fordelingen, lar elevene diskutere to og to, og stemmer på nytt. Spørsmålene er laget for fysikklab.no. Se også <a href="../sim/sirkelbevegelse">Sirkelbevegelse</a>, <a href="../sim/dosert-sving">Dosert sving</a> og <a href="../sim/loddrett-sirkel">Loddrett sirkelbevegelse</a>.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="bunn">
+    <div class="ramme">
+      <span>© 2026 fysikklab.no · <a href="../om-meg">Om fysikklab.no</a></span>
+      <span>Ingen innlogging, informasjonskapsler eller sporing.</span>
+    </div>
+  </footer>
+  <script src="../js/felles.js"></script>
+  <script src="../js/begrepstest.js"></script>
+</body>
+</html>

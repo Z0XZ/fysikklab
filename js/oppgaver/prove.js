@@ -138,9 +138,18 @@
   }
 
   // ---------- Poeng ----------
-  // Hver deloppgave gir 1 poeng. I del 2 gir riktig verdi med for få gjeldende siffer et halvt poeng.
+  // Poengene skal speile arbeidsmengden. Som på eksamen i Fysikk 2 gir hvert flervalgsspørsmål ½ poeng (hele del 1
+  // og deler med faste svar i del 2). En regnedel i del 2 gir like mange poeng som trinnene i løsningsforslaget (1–3).
+  // Riktig verdi med for få gjeldende siffer gir halve poengene.
   const nokkelDel = (del, i, j) => `${del}-${i}-${j}`;
+  const vektFor = (d, del) => (d.alternativer ? 0.5 : del === 2 ? Math.max(1, Math.min(3, (d.losning || []).length)) : 1);
+  const vekt = (d) => d.vekt || 1;
+  const pTekst = (d) => `(${poengTekst(vekt(d))} p)`;
   function vurder(d, svar) {
+    const r = vurder1(d, svar);
+    return { ...r, poeng: r.poeng * vekt(d) };
+  }
+  function vurder1(d, svar) {
     if (d.alternativer) {
       if (svar === undefined || svar === null) return { status: "tom", poeng: 0, melding: "Ikke besvart." };
       const a = d.alternativer[svar];
@@ -153,7 +162,8 @@
     const melding = s.status === "feil" && /Prøv igjen\.?$/.test(s.melding) ? s.melding.replace(/\s*Prøv igjen\.?$/, "") || "Ikke riktig." : s.melding;
     return { status: s.status === "ugyldig" ? "feil" : s.status, poeng, melding };
   }
-  const maks = (punkter) => punkter.reduce((s, p) => s + p.deler.length, 0);
+  const maks = (punkter) => punkter.reduce((s, p) => s + p.deler.reduce((a, d) => a + vekt(d), 0), 0);
+  const antallDeler = (punkter) => punkter.reduce((s, p) => s + p.deler.length, 0);
 
   // ---------- Tilpasset øving etter prøven ----------
   // For hver oppgave med tapte poeng:
@@ -165,8 +175,8 @@
     const ut = [];
     for (const [nr, liste] of [[1, d1], [2, d2]]) liste.forEach((pk, i) => {
       const v = pk.deler.map((d, j) => vurder(d, svar[nokkelDel(nr, i, j)]));
-      const tapt = v.reduce((s, x) => s + 1 - x.poeng, 0);
-      if (tapt > 0) ut.push({ pk, tapt, alt: tapt === v.length });
+      const mulig = pk.deler.reduce((s, d) => s + vekt(d), 0), fikk = v.reduce((s, x) => s + x.poeng, 0);
+      if (fikk < mulig) ut.push({ pk, tapt: mulig - fikk, alt: fikk === 0 });
     });
     return ut;
   }
@@ -174,7 +184,7 @@
     const m = new Map();
     for (const [nr, liste] of [[1, d1], [2, d2]]) liste.forEach((pk, i) => {
       const k = m.get(pk.kap) || [0, 0];
-      pk.deler.forEach((d, j) => { k[0] += vurder(d, svar[nokkelDel(nr, i, j)]).poeng; k[1]++; });
+      pk.deler.forEach((d, j) => { k[0] += vurder(d, svar[nokkelDel(nr, i, j)]).poeng; k[1] += vekt(d); });
       m.set(pk.kap, k);
     });
     return m;
@@ -220,21 +230,21 @@
 
   // ---------- Utskrift ----------
   const kapTekst = (p) => p.kap.join(", ");
-  function oppgaveHtml(p, nr, medPlass) {
+  function oppgaveHtml(p, nr, medPlass, visPoeng) {
     return `<section class="opg"><h3>Oppgave ${nr}</h3>
       ${p.figur ? `<figure>${p.figur}</figure>` : ""}${p.tekst ? `<p>${p.tekst}</p>` : ""}
-      <ol class="deler">${p.deler.map((d) => `<li><p>${d.bokstav ? `<strong>${d.bokstav})</strong> ` : ""}${d.sp}</p>${d.alternativer ? d.alternativer.map((a, i) => `<span class="alt">${BOKSTAV[i]}&nbsp;&nbsp;${a.tekst}</span>`).join("") : medPlass ? '<div class="plass"></div>' : ""}</li>`).join("")}</ol></section>`;
+      <ol class="deler">${p.deler.map((d) => `<li><p>${d.bokstav ? `<strong>${d.bokstav})</strong> ` : ""}${d.sp}${visPoeng ? ` <span class="poeng">${pTekst(d)}</span>` : ""}</p>${d.alternativer ? d.alternativer.map((a, i) => `<span class="alt">${BOKSTAV[i]}&nbsp;&nbsp;${a.tekst}</span>`).join("") : medPlass ? `<div class="plass" style="height:${10 + 8 * vekt(d)}mm"></div>` : ""}</li>`).join("")}</ol></section>`;
   }
   function oppgaveark(prove, d1, d2) {
     const t = prove.tittel || "Øvingsprøve";
     return S.utskrift(t, `<div class="topp"><h1>${esc(t)}</h1><span>Navn: ______________________</span></div>
       <p class="info">${FAGNAVN[prove.fag]} · ${esc(kapTekst(prove))}</p>
-      ${d1.length ? `<h2>Del 1 – uten hjelpemidler${prove.t1 ? ` (${prove.t1} min)` : ""}</h2>
-      <p class="info">Velg ett svar på hver oppgave. Hver deloppgave gir 1 poeng. Del 1 har ${maks(d1)} poeng.</p>
+      ${d1.length ? `<h2>Del 1 – uten formelsamling${prove.t1 ? ` (${prove.t1} min)` : ""}</h2>
+      <p class="info">Du kan bruke kalkulator, men ikke formelsamling. Velg ett svar på hver oppgave. Hvert riktig svar gir ½ poeng. Del 1 har ${poengTekst(maks(d1))} poeng.</p>
       ${d1.map((p, i) => oppgaveHtml(p, i + 1, false)).join("")}` : ""}
       ${d2.length ? `<div class="${d1.length ? "ny-side" : ""}"><h2>Del 2 – med hjelpemidler${prove.t2 ? ` (${prove.t2} min)` : ""}</h2>
-      <p class="info">Du kan bruke formelsamling og kalkulator. ${S.konstanter} Vis utregningene, og svar med riktig antall gjeldende siffer og enhet. Hver deloppgave gir 1 poeng. Del 2 har ${maks(d2)} poeng.</p>
-      ${d2.map((p, i) => oppgaveHtml(p, i + 1, true)).join("")}</div>` : ""}
+      <p class="info">Du kan bruke formelsamling og kalkulator. ${S.konstanter} Vis utregningene, og svar med riktig antall gjeldende siffer og enhet. Poengene står ved hver deloppgave. Del 2 har ${poengTekst(maks(d2))} poeng.</p>
+      ${d2.map((p, i) => oppgaveHtml(p, i + 1, true, true)).join("")}</div>` : ""}
       <p class="bunn">Laget med fysikklab.no/oppgaver/heldag</p>`);
   }
   function losningHtml(p, nr) {
@@ -252,7 +262,7 @@
     const tabell = d1.length ? `<table><thead><tr><th>Del 1</th>${d1.flatMap((p, i) => p.deler.map((d) => `<th>${i + 1}${d.bokstav}</th>`)).join("")}</tr></thead>
       <tbody><tr><th>Svar</th>${d1.flatMap((p) => p.deler.map((d) => `<td>${BOKSTAV[d.alternativer.findIndex((a) => a.riktig)]}</td>`)).join("")}</tr></tbody></table>` : "";
     return S.utskrift("Løsningsforslag – " + t, `<div class="topp"><h1>Løsningsforslag: ${esc(t)}</h1><span>${FAGNAVN[prove.fag]}</span></div>
-      <p class="info">${esc(kapTekst(prove))}. Hver deloppgave gir 1 poeng. Del 1: ${maks(d1)} poeng, del 2: ${maks(d2)} poeng.</p>
+      <p class="info">${esc(kapTekst(prove))}. Del 1: ½ poeng per riktig svar, ${poengTekst(maks(d1))} poeng. Del 2: poeng etter arbeidsmengde (står ved hver deloppgave), ${poengTekst(maks(d2))} poeng. Riktig verdi med for få gjeldende siffer gir halve poengene.</p>
       ${tabell}
       ${d1.length ? `<h2>Del 1</h2>${d1.map((p, i) => losningHtml(p, i + 1)).join("")}` : ""}
       ${d2.length ? `<div class="${d1.length ? "ny-side" : ""}"><h2>Del 2</h2>${d2.map((p, i) => losningHtml(p, i + 1)).join("")}</div>` : ""}`);
@@ -326,10 +336,11 @@
   function prove(k, p, laerer) {
     const N = nokkel(k);
     const d1 = p.d1.map(lagPunkt).filter(Boolean), d2 = p.d2.map(lagPunkt).filter(Boolean);
+    for (const [del, liste] of [[1, d1], [2, d2]]) for (const pk of liste) for (const d of pk.deler) d.vekt = vektFor(d, del);
     const tilstand = () => hent(N) || { fase: "start", svar: {} };
     const sett = (t) => lagre(N, t);
     if (p.tittel) document.title = p.tittel + " – fysikklab.no";
-    const delenavn = (del) => (del === 1 ? "Del 1 – uten hjelpemidler" : "Del 2 – med hjelpemidler");
+    const delenavn = (del) => (del === 1 ? "Del 1 – uten formelsamling" : "Del 2 – med hjelpemidler");
 
     function tegn() {
       clearInterval(klokke);
@@ -344,8 +355,8 @@
     }
 
     function oversiktHtml() {
-      const del = (navn, liste, tid) => liste.length ? `<li><strong>${navn}:</strong> ${liste.length} ${liste.length === 1 ? "oppgave" : "oppgaver"}, ${maks(liste)} poeng${tid ? `, ${tid} minutter` : ""}</li>` : "";
-      return `<ul class="hd-fakta">${del("Del 1 – uten hjelpemidler", d1, p.t1)}${del("Del 2 – med formelsamling og kalkulator", d2, p.t2)}<li><strong>Kapitler:</strong> ${esc(kapTekst(p))}</li></ul>`;
+      const del = (navn, liste, tid) => liste.length ? `<li><strong>${navn}:</strong> ${liste.length} ${liste.length === 1 ? "oppgave" : "oppgaver"}, ${poengTekst(maks(liste))} poeng${tid ? `, ${tid} minutter` : ""}</li>` : "";
+      return `<ul class="hd-fakta">${del("Del 1 – kalkulator, men ikke formelsamling", d1, p.t1)}${del("Del 2 – med formelsamling og kalkulator", d2, p.t2)}<li><strong>Kapitler:</strong> ${esc(kapTekst(p))}</li></ul>`;
     }
     function startKnapp() {
       const t = tilstand();
@@ -398,7 +409,7 @@
 
     function tegnPause() {
       app.innerHTML = `<div class="hd-boks"><h2>Del 1 er levert</h2>
-        <p>Del 2 har ${d2.length} ${d2.length === 1 ? "oppgave" : "oppgaver"} og ${maks(d2)} poeng${p.t2 ? `. Du har ${p.t2} minutter` : ""}. Nå kan du bruke formelsamling og kalkulator.</p>
+        <p>Del 2 har ${d2.length} ${d2.length === 1 ? "oppgave" : "oppgaver"} og ${poengTekst(maks(d2))} poeng${p.t2 ? `. Du har ${p.t2} minutter` : ""}. Nå kan du bruke formelsamling og kalkulator.</p>
         <p class="jk-dempet">Du ser resultatet av del 1 når du har levert hele prøven.</p>
         <p class="knapper"><button type="button" class="knapp" id="hd-start2">Start del 2</button> <a class="knapp lys" href="../opplegg/formelsamling" target="_blank" rel="noopener">Formelsamlingen</a></p></div>`;
       $("#hd-start2").onclick = () => { const t = tilstand(); t.fase = "del2"; t.start2 = Date.now(); sett(t); tegn(); window.scrollTo({ top: app.offsetTop - 80 }); };
@@ -415,10 +426,10 @@
           <span class="hd-besvart" aria-live="polite"></span>
           <button type="button" class="knapp liten" id="hd-lever">${del === 1 && d2.length ? "Lever del 1" : "Lever prøven"}</button>
         </div>
-        ${del === 2 ? `<p class="jk-dempet hd-hjelp">Skriv tallet med komma eller punktum (store og små tall som 3,1 · 10^4 eller 3,1e4), og velg enhet. ${S.konstanter}</p>` : `<p class="jk-dempet hd-hjelp">Velg ett svar på hver oppgave. Du kan endre svaret til du leverer.</p>`}
+        ${del === 2 ? `<p class="jk-dempet hd-hjelp">Skriv tallet med komma eller punktum (store og små tall som 3,1 · 10^4 eller 3,1e4), og velg enhet. ${S.konstanter}</p>` : `<p class="jk-dempet hd-hjelp">Du kan bruke kalkulator, men ikke formelsamling. Velg ett svar på hver oppgave. Du kan endre svaret til du leverer.</p>`}
         <div class="hd-oppgaver"></div>`;
       const her = $(".hd-oppgaver");
-      const antall = maks(liste);
+      const antall = antallDeler(liste);
       const besvart = () => {
         const s = tilstand().svar;
         let n = 0;
@@ -439,7 +450,7 @@
           const li = document.createElement("li");
           li.className = "opg-del";
           const id = `hd-${del}-${i}-${j}`;
-          li.innerHTML = `<p class="opg-sp">${d.bokstav ? `<strong>${d.bokstav})</strong> ` : ""}${d.sp}</p>` + (d.alternativer
+          li.innerHTML = `<p class="opg-sp">${d.bokstav ? `<strong>${d.bokstav})</strong> ` : ""}${d.sp}${del === 2 ? ` <span class="hd-delpoeng">${pTekst(d)}</span>` : ""}</p>` + (d.alternativer
             ? `<div class="opg-alternativer" role="radiogroup" aria-label="Svaralternativer">${d.alternativer.map((a, n) => `<button type="button" class="opg-alt" role="radio" aria-checked="${lagret === n}" data-i="${n}"><span class="opg-alt-b">${BOKSTAV[n]}</span> ${a.tekst}</button>`).join("")}</div>`
             : `<div class="opg-svar"><label for="${id}" class="opg-sym">${d.symbol} =</label>
                 <input id="${id}" class="opg-tall" inputmode="decimal" autocomplete="off" spellcheck="false">
@@ -493,16 +504,16 @@
       const perKap = new Map();
       for (const x of [...r1, ...r2]) {
         const k = perKap.get(x.pk.kap) || [0, 0];
-        k[0] += x.v.reduce((a, b) => a + b.poeng, 0); k[1] += x.v.length;
+        k[0] += x.v.reduce((a, b) => a + b.poeng, 0); k[1] += x.pk.deler.reduce((a, d) => a + vekt(d), 0);
         perKap.set(x.pk.kap, k);
       }
       const tid = (a, b) => (a && b ? Math.round((b - a) / 60000) + " min" : "");
       const harSvake = p1 + p2 < m1 + m2;
       const lenkerVidere = harSvake ? videre(p, d1, d2, t.svar) : "";
       const kapRader = [...perKap].sort((a, b) => kapitler(p.fag).indexOf(a[0]) - kapitler(p.fag).indexOf(b[0]))
-        .map(([k, [pp, mm]]) => `<tr><th scope="row">${esc(k)}</th><td>${poengTekst(pp)} av ${mm}</td><td><span class="hd-stolpe"><span style="width:${(100 * pp) / mm}%"></span></span></td></tr>`).join("");
+        .map(([k, [pp, mm]]) => `<tr><th scope="row">${esc(k)}</th><td>${poengTekst(pp)} av ${poengTekst(mm)}</td><td><span class="hd-stolpe"><span style="width:${(100 * pp) / mm}%"></span></span></td></tr>`).join("");
       const oppgaver = (nr, r) => r.map(({ pk, i, v }) => `<article class="opg hd-rettet">
-          <p class="opg-hode"><span><strong>Oppgave ${i + 1}</strong> · ${esc(pk.kap)}${pk.tema ? " · " + esc(pk.tema) : ""}</span><span class="hd-poeng">${poengTekst(v.reduce((a, b) => a + b.poeng, 0))} av ${v.length} p</span></p>
+          <p class="opg-hode"><span><strong>Oppgave ${i + 1}</strong> · ${esc(pk.kap)}${pk.tema ? " · " + esc(pk.tema) : ""}</span><span class="hd-poeng">${poengTekst(v.reduce((a, b) => a + b.poeng, 0))} av ${poengTekst(pk.deler.reduce((a, d) => a + vekt(d), 0))} p</span></p>
           ${pk.tekst || pk.figur ? `<div class="opg-tekst">${pk.figur ? `<figure class="opg-figur">${pk.figur}</figure>` : ""}<p>${pk.tekst}</p></div>` : ""}
           <ol class="opg-deler">${pk.deler.map((d, j) => {
             const s = v[j], svar = t.svar[nokkelDel(nr, i, j)];
@@ -514,8 +525,8 @@
               <p class="opg-melding">${s.status === "riktig" ? "Riktig." : s.melding}</p>
               ${forklaring ? `<details class="hd-losning"${s.status === "riktig" ? "" : " open"}><summary>${d.alternativer && d.forklaring ? "Forklaring" : "Løsningsforslag"}</summary><div class="opg-losning">${forklaring}</div></details>` : ""}</li>`;
           }).join("")}</ol></article>`).join("");
-      app.innerHTML = `<div class="hd-boks hd-resultat"><h2>Resultat: ${poengTekst(p1 + p2)} av ${m1 + m2} poeng (${prosent} %)</h2>
-          <ul class="hd-fakta">${d1.length ? `<li><strong>Del 1:</strong> ${poengTekst(p1)} av ${m1} poeng${tid(t.start1, t.slutt1) ? ` · ${tid(t.start1, t.slutt1)}` : ""}</li>` : ""}${d2.length ? `<li><strong>Del 2:</strong> ${poengTekst(p2)} av ${m2} poeng${tid(t.start2, t.slutt2) ? ` · ${tid(t.start2, t.slutt2)}` : ""}</li>` : ""}</ul>
+      app.innerHTML = `<div class="hd-boks hd-resultat"><h2>Resultat: ${poengTekst(p1 + p2)} av ${poengTekst(m1 + m2)} poeng (${prosent} %)</h2>
+          <ul class="hd-fakta">${d1.length ? `<li><strong>Del 1:</strong> ${poengTekst(p1)} av ${poengTekst(m1)} poeng${tid(t.start1, t.slutt1) ? ` · ${tid(t.start1, t.slutt1)}` : ""}</li>` : ""}${d2.length ? `<li><strong>Del 2:</strong> ${poengTekst(p2)} av ${poengTekst(m2)} poeng${tid(t.start2, t.slutt2) ? ` · ${tid(t.start2, t.slutt2)}` : ""}</li>` : ""}</ul>
           <table class="hd-kap"><caption>Poeng per kapittel</caption><tbody>${kapRader}</tbody></table>
           ${harSvake ? `<div class="hd-videre"><h3>Øv på det du ikke fikk til</h3>
             <p>Du får oppgaver som ligner dem du mistet poeng på, med svar med en gang, hint og løsningsforslag.</p>

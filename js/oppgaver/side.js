@@ -165,6 +165,7 @@
     ol.deler > li { margin: 0 0 2mm; }
     .alt { display: block; margin: 0.6mm 0 0 6mm; }
     .plass { height: 18mm; }
+    .poeng { font-family: system-ui, sans-serif; font-size: 8.5pt; color: #444; white-space: nowrap; }
     .svar { margin-top: 1mm; }
     .losning ol { margin: 0.5mm 0 1mm 5mm; padding-left: 4mm; }
     .losning li { margin: 0; }

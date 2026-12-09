@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="nb">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Begrepstest: elektrisk felt, spenning og energi – fysikklab.no</title>
+  <meta name="description" content="Begrepstest i Fysikk 2 med åtte flervalgsspørsmål om elektrisk feltstyrke, feltlinjer, homogent felt mellom plater, akselerasjon gjennom en spenning og Millikans forsøk. Tilbakemelding med en gang.">
+  <script src="../js/tema.js"></script>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="icon" href="../favicon.ico" sizes="32x32">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png">
+</head>
+<body>
+  <a class="hopp" href="#innhold">Hopp til innholdet</a>
+  <header class="topp">
+    <div class="ramme">
+      <a class="logo" href="../">fysikklab<span>.no</span></a>
+      <nav aria-label="Hovedmeny"><ul class="meny">
+        <li><a href="../simuleringer">Simuleringer</a></li>
+        <li><a href="../undervisningsopplegg" aria-current="page">Undervisningsopplegg</a></li>
+        <li><a href="../programmering">Programmering</a></li>
+        <li><a href="../laerer/">Til læreren</a></li>
+      </ul></nav>
+      <button id="tema-knapp" class="tema-knapp" type="button" aria-label="Bytt mellom lys og mørk modus">
+        <svg class="ikon-sol" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9L7 7M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg>
+        <svg class="ikon-mane" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg>
+      </button>
+    </div>
+  </header>
+  <main id="innhold">
+    <section class="side sim-side">
+      <div class="ramme">
+        <p class="brodsmuler"><a href="../undervisningsopplegg">Undervisningsopplegg</a> / Fysikk 2 · Elektriske felt og krefter</p>
+        <h1>Begrepstest: elektrisk felt, spenning og energi</h1>
+        <p class="ingress">Åtte spørsmål om elektriske felt og energi. Mange av dem handler om å skille mellom felt, kraft og spenning. Svar, og les forklaringen.</p>
+
+        <ol class="bt-liste">
+          <li class="bt" data-riktig="3">
+            <p>Den elektriske feltstyrken i et punkt er 500 N/C. Hva betyr det?</p>
+            <ol class="bt-valg">
+              <li data-hvorfor="Energi per ladning (J/C = V) er potensial eller spenning, ikke feltstyrke.">En ladning på 1 C får 500 J energi i punktet.</li>
+              <li data-hvorfor="Feltet sier noe om kraften på en ladning som plasseres der, ikke om hvor mye ladning som er der.">Det er en ladning på 500 C i punktet.</li>
+              <li>En ladning på 1 C ville fått en kraft på 500 N i punktet.</li>
+              <li data-hvorfor="Det beskriver en strøm, ikke et felt.">Det strømmer 500 C forbi punktet hvert sekund.</li>
+            </ol>
+            <details class="bt-forklaring"><summary>Svar og forklaring</summary><p><strong>Riktig svar: C.</strong> Feltstyrken er kraft per ladning: E = F/q. Feltet i et punkt sier hvor stor kraft en ladning ville fått der, uansett om det er en ladning der eller ikke. En ladning q får kraften F = qE. Enheten N/C er den samme som V/m.</p></details>
+          </li>
+          <li class="bt" data-riktig="2">
+            <p>To like store positive punktladninger ligger et stykke fra hverandre. Hvor stort er det elektriske feltet midt mellom dem?</p>
+            <ol class="bt-valg">
+              <li data-hvorfor="Det ville gjeldt hvis ladningene hadde motsatt fortegn.">Dobbelt så stort som feltet fra én av ladningene.</li>
+              <li>Null.</li>
+              <li data-hvorfor="Punktet ligger like langt fra begge.">Det peker mot den nærmeste ladningen.</li>
+              <li>Like stort som feltet fra én av ladningene.</li>
+            </ol>
+            <details class="bt-forklaring"><summary>Svar og forklaring</summary><p><strong>Riktig svar: B.</strong> Feltet fra en positiv ladning peker bort fra den. Midt mellom to like store positive ladninger er feltene like store og motsatt rettet, så de opphever hverandre. Mellom en positiv og en negativ ladning peker begge feltene mot den negative, og da blir feltet dobbelt så stort.</p></details>
+          </li>
+          <li class="bt" data-riktig="3">
+            <p>Et elektron slippes fra ro like ved den negative platen mellom to parallelle, ladde plater. Hvordan beveger det seg?</p>
+            <ol class="bt-valg">
+              <li data-hvorfor="Elektronet er negativt og frastøtes av den negative platen.">Mot den negative platen.</li>
+              <li data-hvorfor="Feltet mellom platene er homogent, så kraften er den samme overalt.">Med økende akselerasjon mot den positive platen.</li>
+              <li>Med konstant akselerasjon mot den positive platen.</li>
+              <li data-hvorfor="Det er magnetfeltet som ikke virker på ladninger i ro. Et elektrisk felt virker alltid.">Det blir liggende i ro, fordi feltet ikke virker på ladninger i ro.</li>
+            </ol>
+            <details class="bt-forklaring"><summary>Svar og forklaring</summary><p><strong>Riktig svar: C.</strong> Mellom to parallelle plater er feltet homogent: E = U/d overalt (unntatt ved kantene). Kraften F = eE er da konstant, og elektronet får konstant akselerasjon mot den positive platen. Bevegelsen er som fritt fall, bare mye raskere.</p></details>
+          </li>
+          <li class="bt" data-riktig="4">
+            <p>Hvor på en rett linje mellom to parallelle, ladde plater er kraften på en ladd partikkel størst? Se bort fra kantene.</p>
+            <ol class="bt-valg">
+              <li>Like ved den negative platen.</li>
+              <li>Midt mellom platene.</li>
+              <li>Like ved den positive platen.</li>
+              <li>Den er like stor overalt.</li>
+            </ol>
+            <details class="bt-forklaring"><summary>Svar og forklaring</summary><p><strong>Riktig svar: D.</strong> Feltet mellom to store, parallelle plater er homogent. Feltlinjene er rette, parallelle og like tette overalt. Derfor er kraften F = qE like stor overalt mellom platene, i motsetning til feltet rundt en punktladning, som avtar med 1/r².</p></details>
+          </li>
+          <li class="bt" data-riktig="3">
+            <p>Et elektron akselereres fra ro gjennom spenningen 100 V. Hvor mye kinetisk energi får det?</p>
+            <ol class="bt-valg">
+              <li data-hvorfor="Det er energien etter 1 V. Med 100 V blir den 100 ganger så stor.">1,60 · 10⁻¹⁹ J</li>
+              <li data-hvorfor="Energien er qU, og ladningen til elektronet er bare 1,60 · 10⁻¹⁹ C.">100 J</li>
+              <li>100 eV</li>
+              <li data-hvorfor="Energien avhenger bare av spenningen: W = qU.">Det avhenger av avstanden mellom platene.</li>
+            </ol>
+            <details class="bt-forklaring"><summary>Svar og forklaring</summary><p><strong>Riktig svar: C.</strong> Det elektriske feltet gjør arbeidet W = qU på elektronet, og det blir kinetisk energi. Med q = e og U = 100 V blir E<sub>k</sub> = 100 eV = 1,60 · 10⁻¹⁷ J. Avstanden mellom platene påvirker feltstyrken og tiden, men ikke energien elektronet får.</p></details>
+          </li>
+          <li class="bt" data-riktig="4">
+            <p>Et proton og et elektron akselereres fra ro gjennom den samme spenningen, i hver sin retning. Hva er riktig?</p>
+            <ol class="bt-valg">
+              <li>Elektronet får mest kinetisk energi, fordi det er lettest.</li>
+              <li data-hvorfor="Med lik energi får den letteste partikkelen størst fart: v = √(2E<sub>k</sub>/m).">De får like stor fart.</li>
+              <li data-hvorfor="Energien er qU, og den er lik for begge fordi ladningene er like store.">Protonet får mest kinetisk energi, fordi det har størst masse.</li>
+              <li>De får like stor kinetisk energi, men elektronet får mye større fart.</li>
+            </ol>
+            <details class="bt-forklaring"><summary>Svar og forklaring</summary><p><strong>Riktig svar: D.</strong> Arbeidet fra feltet er W = qU, og protonet og elektronet har like stor ladning (med motsatt fortegn). Begge får derfor like stor kinetisk energi. Elektronet har omtrent 1800 ganger mindre masse, så farten blir omtrent √1800 ≈ 43 ganger så stor.</p></details>
+          </li>
+          <li class="bt" data-riktig="3">
+            <p>Hva kan du si om det elektriske feltet der feltlinjene ligger tett?</p>
+            <ol class="bt-valg">
+              <li data-hvorfor="Kraften peker langs feltlinja, men en ladning med fart kan gå på tvers av linjene.">En ladning vil alltid følge feltlinjene der.</li>
+              <li data-hvorfor="Ladningene sitter der feltlinjene starter og slutter, ikke der linjene er tette.">Det sitter mye ladning der.</li>
+              <li>Feltet er sterkest der.</li>
+              <li data-hvorfor="Det er omvendt: Tette linjer betyr sterkt felt.">Feltet er svakest der.</li>
+            </ol>
+            <details class="bt-forklaring"><summary>Svar og forklaring</summary><p><strong>Riktig svar: C.</strong> Feltlinjene viser retningen på kraften på en positiv ladning, og tettheten viser hvor sterkt feltet er. Rundt en punktladning sprer linjene seg utover, og feltet avtar. Mellom to parallelle plater er linjene like tette overalt, og feltet er homogent.</p></details>
+          </li>
+          <li class="bt" data-riktig="4">
+            <p>I Millikans forsøk svever en ladd oljedråpe i ro mellom to vannrette plater. Hva kan du si?</p>
+            <ol class="bt-valg">
+              <li data-hvorfor="Da ville den falt, for ingenting ville holdt den oppe.">Dråpen har ingen ladning.</li>
+              <li data-hvorfor="Tyngden virker overalt.">Tyngden virker ikke mellom platene.</li>
+              <li data-hvorfor="Da ville dråpen akselerert oppover.">Den elektriske kraften er større enn tyngden.</li>
+              <li>Den elektriske kraften peker oppover og er like stor som tyngden.</li>
+            </ol>
+            <details class="bt-forklaring"><summary>Svar og forklaring</summary><p><strong>Riktig svar: D.</strong> Dråpen er i ro, så kraftsummen er null: qE = mg. Når Millikan kjente massen til dråpen og feltstyrken, kunne han regne ut ladningen. Han fant at ladningen alltid var et helt antall ganger den samme minste ladningen, elementærladningen e.</p></details>
+          </li>
+        </ol>
+
+        <div class="tekst opplegg">
+          <h2>Til læreren</h2>
+          <p>Spørsmålene passer som oppstart, underveis i timen eller som exit ticket. Hvert feil svar gir en kort tilbakemelding om hvorfor det er feil. Ingenting lagres, og ingen svar sendes noe sted. Poengsummen teller bare første svar på hvert spørsmål.</p>
+          <p><strong>Til klassediskusjon:</strong> Bruk testen som <a href="../avstemning/laerer?test=begrep-elektrisk-felt">avstemning i klassen</a>. Spørsmålet vises på tavla, og elevene svarer anonymt på mobilen. Du ser fordelingen, lar elevene diskutere to og to, og stemmer på nytt. Spørsmålene er laget for fysikklab.no. Se også <a href="../sim/elektrisk-felt">Elektrisk felt</a>, <a href="../sim/ladd-kule">Ladd kule mellom plater</a>, <a href="../sim/avboyning">Akselerasjon og avbøyning</a> og <a href="../sim/millikan">Millikans oljedråpeforsøk</a>.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="bunn">
+    <div class="ramme">
+      <span>© 2026 fysikklab.no · <a href="../om-meg">Om fysikklab.no</a></span>
+      <span>Ingen innlogging, informasjonskapsler eller sporing.</span>
+    </div>
+  </footer>
+  <script src="../js/felles.js"></script>
+  <script src="../js/begrepstest.js"></script>
+</body>
+</html>

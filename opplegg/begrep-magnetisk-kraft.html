@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="nb">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Begrepstest: magnetisk kraft og ladninger i magnetfelt – fysikklab.no</title>
+  <meta name="description" content="Begrepstest i Fysikk 2 med åtte flervalgsspørsmål om kraft på strømførende ledere, ladde partikler i magnetfelt, fartsvelger, massespektrometer og magnetfeltet rundt ledere og spoler. Tilbakemelding med en gang.">
+  <script src="../js/tema.js"></script>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="icon" href="../favicon.ico" sizes="32x32">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png">
+</head>
+<body>
+  <a class="hopp" href="#innhold">Hopp til innholdet</a>
+  <header class="topp">
+    <div class="ramme">
+      <a class="logo" href="../">fysikklab<span>.no</span></a>
+      <nav aria-label="Hovedmeny"><ul class="meny">
+        <li><a href="../simuleringer">Simuleringer</a></li>
+        <li><a href="../undervisningsopplegg" aria-current="page">Undervisningsopplegg</a></li>
+        <li><a href="../programmering">Programmering</a></li>
+        <li><a href="../laerer/">Til læreren</a></li>
+      </ul></nav>
+      <button id="tema-knapp" class="tema-knapp" type="button" aria-label="Bytt mellom lys og mørk modus">
+        <svg class="ikon-sol" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9L7 7M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg>
+        <svg class="ikon-mane" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg>
+      </button>
+    </div>
+  </header>
+  <main id="innhold">
+    <section class="side sim-side">
+      <div class="ramme">
+        <p class="brodsmuler"><a href="../undervisningsopplegg">Undervisningsopplegg</a> / Fysikk 2 · Magnetiske felt og krefter</p>
+        <h1>Begrepstest: magnetisk kraft og ladninger i magnetfelt</h1>
+        <p class="ingress">Åtte spørsmål om magnetisk kraft. Mange av dem handler om hvordan kraften avhenger av retningen på farten eller strømmen. Svar, og les forklaringen.</p>
+
+        <ol class="bt-liste">
+          <li class="bt" data-riktig="3">
+            <p>En strømførende leder ligger parallelt med feltlinjene i et homogent magnetfelt. Hvor stor magnetisk kraft virker på lederen?</p>
+            <ol class="bt-valg">
+              <li>Halvparten av BIl.</li>
+              <li data-hvorfor="Kraften er størst når lederen står vinkelrett på feltet.">Den størst mulige, BIl.</li>
+              <li>Null.</li>
+              <li data-hvorfor="Kraften er BIl sin α, og α er 0° eller 180° når lederen er parallell med feltet. Da er sin α = 0.">Det avhenger av hvilken vei strømmen går.</li>
+            </ol>
+            <details class="bt-forklaring"><summary>Svar og forklaring</summary><p><strong>Riktig svar: C.</strong> Kraften på en leder i et magnetfelt er F = BIl sin α, der α er vinkelen mellom lederen og feltet. Når lederen er parallell med feltet, er sin α = 0, og det virker ingen kraft. Kraften er størst når lederen står vinkelrett på feltet.</p></details>
+          </li>
+          <li class="bt" data-riktig="2">
+            <p>En leder står vinkelrett på et magnetfelt og får en kraft fra feltet. Du snur strømretningen. Hva skjer med kraften?</p>
+            <ol class="bt-valg">
+              <li>Den blir dobbelt så stor.</li>
+              <li>Den blir like stor, men motsatt rettet.</li>
+              <li data-hvorfor="Strømmen er like stor, så kraften er like stor.">Den forsvinner.</li>
+              <li data-hvorfor="Retningen på kraften følger strømretningen. Det er derfor en elektromotor kan snu.">Den blir like stor og har samme retning.</li>
+            </ol>
+            <details class="bt-forklaring"><summary>Svar og forklaring</summary><p><strong>Riktig svar: B.</strong> Størrelsen er F = BIl, og den er den samme. Retningen finner vi med høyrehåndsregelen, og den avhenger av både strømretningen og feltretningen. Snur vi én av dem, snur kraften. Snur vi begge, har kraften samme retning som før.</p></details>
+          </li>
+          <li class="bt" data-riktig="3">
+            <p>Et proton kommer inn i et homogent magnetfelt med en fart som er parallell med feltlinjene. Hvordan beveger det seg?</p>
+            <ol class="bt-valg">
+              <li data-hvorfor="Den magnetiske kraften står alltid vinkelrett på farten og kan ikke endre farten.">Det bremses opp.</li>
+              <li data-hvorfor="Det skjer når farten står vinkelrett på feltet.">I en sirkel.</li>
+              <li>Rett fram med konstant fart.</li>
+              <li data-hvorfor="Det skjer når farten har en komponent både langs og på tvers av feltet.">I en skrue (spiral) langs feltet.</li>
+            </ol>
+            <details class="bt-forklaring"><summary>Svar og forklaring</summary><p><strong>Riktig svar: C.</strong> Den magnetiske kraften er F = qvB sin α, der α er vinkelen mellom farten og feltet. Langs feltet er sin α = 0, så det virker ingen kraft, og protonet går rett fram med konstant fart.</p></details>
+          </li>
+          <li class="bt" data-riktig="3">
+            <p>Et elektron går i sirkel i et homogent magnetfelt. Hva skjer hvis elektronet har dobbelt så stor fart?</p>
+            <ol class="bt-valg">
+              <li data-hvorfor="Omløpstiden er T = 2πr/v. Både r og v dobles, så T blir den samme.">Radien dobles, og omløpstiden dobles.</li>
+              <li data-hvorfor="Med større fart trengs det større radius, for kraften qvB vokser bare med v, mens mv²/r vokser med v².">Radien halveres.</li>
+              <li>Radien dobles, og omløpstiden er den samme.</li>
+              <li>Radien blir den samme.</li>
+            </ol>
+            <details class="bt-forklaring"><summary>Svar og forklaring</summary><p><strong>Riktig svar: C.</strong> Den magnetiske kraften gir sentripetalkraften: qvB = mv²/r, så r = mv/(qB). Dobbel fart gir dobbel radius. Omløpstiden er T = 2πr/v = 2πm/(qB), og den avhenger ikke av farten. Det er derfor syklotronen virker: Partiklene bruker like lang tid på hver halvsirkel, selv om de går fortere og fortere.</p></details>
+          </li>
+          <li class="bt" data-riktig="3">
+            <p>I en fartsvelger står et elektrisk og et magnetisk felt vinkelrett på hverandre. Partikler med farten v = E/B går rett fram. Hva skjer med en partikkel som er raskere?</p>
+            <ol class="bt-valg">
+              <li data-hvorfor="Det skjer med partikler som er langsommere enn E/B.">Den bøyes av i retningen til den elektriske kraften.</li>
+              <li>Den stopper opp mellom platene.</li>
+              <li>Den bøyes av i retningen til den magnetiske kraften.</li>
+              <li data-hvorfor="Den elektriske kraften er den samme, men den magnetiske kraften qvB er større.">Den går også rett fram.</li>
+            </ol>
+            <details class="bt-forklaring"><summary>Svar og forklaring</summary><p><strong>Riktig svar: C.</strong> Den elektriske kraften qE avhenger ikke av farten, men den magnetiske kraften qvB gjør det. Ved v = E/B er kreftene like store og motsatt rettet. En raskere partikkel får størst magnetisk kraft og bøyes av i den retningen. Legg merke til at v = E/B ikke avhenger av ladningen eller massen.</p></details>
+          </li>
+          <li class="bt" data-riktig="2">
+            <p>Hvordan ser magnetfeltet ut rundt en lang, rett leder med strøm?</p>
+            <ol class="bt-valg">
+              <li data-hvorfor="Det beskriver det elektriske feltet fra en ladd tråd.">Feltlinjene peker rett ut fra lederen, som fra en ladning.</li>
+              <li>Feltlinjene er sirkler rundt lederen, og feltet er svakere lenger unna.</li>
+              <li data-hvorfor="Feltet avtar med avstanden: B = k<sub>m</sub> · I/r.">Feltlinjene er sirkler, og feltet er like sterkt overalt.</li>
+              <li>Feltlinjene går parallelt med lederen.</li>
+            </ol>
+            <details class="bt-forklaring"><summary>Svar og forklaring</summary><p><strong>Riktig svar: B.</strong> Feltlinjene rundt en rett leder er sirkler med lederen i sentrum. Retningen finner du med høyrehåndsregelen: Tommelen i strømretningen, og fingrene viser feltretningen. Feltstyrken er B = k<sub>m</sub> · I/r, så den er omvendt proporsjonal med avstanden.</p></details>
+          </li>
+          <li class="bt" data-riktig="2">
+            <p>En lang spole har strøm. Du dobler antall vindinger per meter og holder strømmen fast. Hva skjer med magnetfeltet inne i spolen?</p>
+            <ol class="bt-valg">
+              <li data-hvorfor="Hver vinding gir sitt bidrag til feltet, og nå er det dobbelt så mange per lengde.">Det endrer seg ikke, fordi strømmen er den samme.</li>
+              <li>Det blir dobbelt så sterkt.</li>
+              <li>Det blir halvparten så sterkt.</li>
+              <li>Det blir fire ganger så sterkt.</li>
+            </ol>
+            <details class="bt-forklaring"><summary>Svar og forklaring</summary><p><strong>Riktig svar: B.</strong> Inne i en lang spole er feltet tilnærmet homogent og proporsjonalt med strømmen og antall vindinger per lengde: B = μ₀ · (N/l) · I. Dobbelt så mange vindinger per meter gir dobbelt så sterkt felt. Det er derfor elektromagneter har mange vindinger.</p></details>
+          </li>
+          <li class="bt" data-riktig="4">
+            <p>I et massespektrometer får to ioner med samme ladning og samme fart gå inn i et magnetfelt vinkelrett på feltet. Det ene ionet har større masse enn det andre. Hva skjer?</p>
+            <ol class="bt-valg">
+              <li data-hvorfor="Radien avhenger også av massen.">Begge går i samme bane, fordi de har samme ladning og fart.</li>
+              <li data-hvorfor="Kraften qvB er like stor på begge.">Magnetfeltet virker bare på det letteste ionet.</li>
+              <li data-hvorfor="Radien er r = mv/(qB), så den øker med massen.">Det letteste ionet går i størst sirkel.</li>
+              <li>Det tyngste ionet går i størst sirkel.</li>
+            </ol>
+            <details class="bt-forklaring"><summary>Svar og forklaring</summary><p><strong>Riktig svar: D.</strong> Kraften qvB er like stor på begge ionene, men det tyngste ionet har størst treghet og bøyes minst av. Radien r = mv/(qB) er proporsjonal med massen. Slik kan vi skille isotoper av samme grunnstoff og måle massene deres.</p></details>
+          </li>
+        </ol>
+
+        <div class="tekst opplegg">
+          <h2>Til læreren</h2>
+          <p>Spørsmålene passer som oppstart, underveis i timen eller som exit ticket. Hvert feil svar gir en kort tilbakemelding om hvorfor det er feil. Ingenting lagres, og ingen svar sendes noe sted. Poengsummen teller bare første svar på hvert spørsmål.</p>
+          <p><strong>Til klassediskusjon:</strong> Bruk testen som <a href="../avstemning/laerer?test=begrep-magnetisk-kraft">avstemning i klassen</a>. Spørsmålet vises på tavla, og elevene svarer anonymt på mobilen. Du ser fordelingen, lar elevene diskutere to og to, og stemmer på nytt. Spørsmålene er laget for fysikklab.no. Se også <a href="../sim/magnetfelt-bane">Ladd partikkel i magnetfelt</a>, <a href="../sim/fartsvelger">Fartsvelger</a>, <a href="../sim/magnetfelt-ledere">Magnetfelt rundt ledere</a> og <a href="../sim/stromhuske">Strømhuske</a>.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="bunn">
+    <div class="ramme">
+      <span>© 2026 fysikklab.no · <a href="../om-meg">Om fysikklab.no</a></span>
+      <span>Ingen innlogging, informasjonskapsler eller sporing.</span>
+    </div>
+  </footer>
+  <script src="../js/felles.js"></script>
+  <script src="../js/begrepstest.js"></script>
+</body>
+</html>

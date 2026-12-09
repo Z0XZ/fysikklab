@@ -191,6 +191,10 @@ BEGREP_KAPITTEL = {
                            "Magnetiske felt", "Magnetiske felt", "Magnetiske felt", "Elektriske felt"]),
     "begrep-induksjon": ("f2", "Elektromagnetisk induksjon"),
     "begrep-kvantefysikk": ("f2", "Kvantefysikk"),
+    "begrep-sirkelbevegelse": ("f2", "Sirkelbevegelse"),
+    "begrep-to-dimensjoner": ("f2", "Bevegelse i to dimensjoner"),
+    "begrep-elektrisk-felt": ("f2", "Elektriske felt"),
+    "begrep-magnetisk-kraft": ("f2", "Magnetiske felt"),
 }
 
 def begrep_js():
@@ -302,8 +306,8 @@ def side_sett():
 """
 
 def side_heldag():
-    return hode("Øv til heldagsprøve", "Øv til heldagsprøve i Fysikk 1 og Fysikk 2: velg kapitlene dere har hatt, og få en prøve med del 1 uten hjelpemidler og del 2 med lengre oppgaver. Lever og få poeng og løsningsforslag, eller skriv ut med fasit.", "Øv til heldagsprøve", ekstra_skript="") .replace(SKRIPT, SKRIPT + ",oppgaver/begrep.js,oppgaver/prove.js") + """<h1>Øv til heldagsprøve</h1>
-<p class="ingress">Velg faget og kapitlene dere har hatt, og få en øvingsprøve med to deler, som på en heldagsprøve. Del 1 har korte flervalgsoppgaver uten hjelpemidler. Del 2 har lengre regneoppgaver der du kan bruke formelsamling og kalkulator. Du ser ingen fasit før du har levert. Da får du poeng og fullt løsningsforslag.</p>
+    return hode("Øv til heldagsprøve", "Øv til heldagsprøve i Fysikk 1 og Fysikk 2: velg kapitlene dere har hatt, og få en prøve med del 1 uten formelsamling og del 2 med lengre oppgaver. Lever og få poeng og løsningsforslag, eller skriv ut med fasit.", "Øv til heldagsprøve", ekstra_skript="") .replace(SKRIPT, SKRIPT + ",oppgaver/begrep.js,oppgaver/prove.js") + """<h1>Øv til heldagsprøve</h1>
+<p class="ingress">Velg faget og kapitlene dere har hatt, og få en øvingsprøve med to deler, som på en heldagsprøve. Del 1 har korte flervalgsoppgaver der du kan bruke kalkulator, men ikke formelsamling. Del 2 har lengre regneoppgaver der du kan bruke både formelsamling og kalkulator. Du ser ingen fasit før du har levert. Da får du poeng og fullt løsningsforslag.</p>
 
 <div id="opg-app" class="opg-app" data-modus="heldag">
   <noscript><p class="jk-merknad">Prøven trenger JavaScript.</p></noscript>
@@ -312,8 +316,8 @@ def side_heldag():
 <div class="tekst opplegg opg-under">
   <h2>Slik virker det</h2>
   <ul>
-    <li><strong>Del 1</strong> har spørsmål fra <a href="../undervisningsopplegg.html">begrepstestene</a> og korte regneoppgaver med svaralternativer. Den er laget for å løses uten formelsamling. Tallene er tilfeldige, så en enkel kalkulator kan være nyttig.</li>
-    <li><strong>Del 2</strong> har lengre oppgaver på nivå 2 og 3. Du skriver svaret med enhet. Svaret er riktig når det stemmer med fasiten avrundet til riktig antall gjeldende siffer. Riktig verdi med for få siffer gir et halvt poeng.</li>
+    <li><strong>Del 1</strong> har spørsmål fra <a href="../undervisningsopplegg.html">begrepstestene</a> og korte regneoppgaver med svaralternativer. Den skal løses uten formelsamling, men du kan bruke kalkulator, fordi tallene er tilfeldige. Som på eksamen i Fysikk 2 gir hvert riktig svar ½ poeng.</li>
+    <li><strong>Del 2</strong> har lengre oppgaver på nivå 2 og 3. Du skriver svaret med enhet. Svaret er riktig når det stemmer med fasiten avrundet til riktig antall gjeldende siffer. Poengene følger arbeidsmengden: en regnedel gir 1–3 poeng etter hvor mange trinn løsningen har, og en deloppgave med svaralternativer gir ½ poeng. Poengene står ved hver deloppgave. Riktig verdi med for få siffer gir halve poengene.</li>
     <li><strong>Klokke.</strong> Du velger tiden selv. Når tiden er ute, får du beskjed, men du kan fortsette.</li>
     <li><strong>Lagring.</strong> Svarene lagres bare i nettleseren din, så du kan laste siden på nytt uten å miste dem. Ingenting sendes til fysikklab.no.</li>
     <li><strong>For lærere.</strong> Skriv ut prøven og løsningsforslaget, eller del lenken, så alle elevene får de samme oppgavene. Lenken er ikke låst, så bruk utskrift hvis prøven skal telle.</li>

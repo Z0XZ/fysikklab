@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="nb">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Begrepstest: bevegelse og krefter i to dimensjoner – fysikklab.no</title>
+  <meta name="description" content="Begrepstest i Fysikk 2 med åtte flervalgsspørsmål om skrått kast, dekomponering av krefter, fartsvektorer og arbeid fra en kraft som varierer. Tilbakemelding med en gang.">
+  <script src="../js/tema.js"></script>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="icon" href="../favicon.ico" sizes="32x32">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png">
+</head>
+<body>
+  <a class="hopp" href="#innhold">Hopp til innholdet</a>
+  <header class="topp">
+    <div class="ramme">
+      <a class="logo" href="../">fysikklab<span>.no</span></a>
+      <nav aria-label="Hovedmeny"><ul class="meny">
+        <li><a href="../simuleringer">Simuleringer</a></li>
+        <li><a href="../undervisningsopplegg" aria-current="page">Undervisningsopplegg</a></li>
+        <li><a href="../programmering">Programmering</a></li>
+        <li><a href="../laerer/">Til læreren</a></li>
+      </ul></nav>
+      <button id="tema-knapp" class="tema-knapp" type="button" aria-label="Bytt mellom lys og mørk modus">
+        <svg class="ikon-sol" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9L7 7M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg>
+        <svg class="ikon-mane" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg>
+      </button>
+    </div>
+  </header>
+  <main id="innhold">
+    <section class="side sim-side">
+      <div class="ramme">
+        <p class="brodsmuler"><a href="../undervisningsopplegg">Undervisningsopplegg</a> / Fysikk 2 · Bevegelse og krefter i to dimensjoner</p>
+        <h1>Begrepstest: bevegelse og krefter i to dimensjoner</h1>
+        <p class="ingress">Åtte spørsmål om kast, krefter på skrå og vektorer. Mange av dem handler om å holde den vannrette og den loddrette bevegelsen fra hverandre. Svar, og les forklaringen.</p>
+
+        <ol class="bt-liste">
+          <li class="bt" data-riktig="3">
+            <p>En ball kastes skrått oppover. Hva skjer med den vannrette komponenten av farten mens ballen er i lufta? Se bort fra luftmotstand.</p>
+            <ol class="bt-valg">
+              <li data-hvorfor="Det er den loddrette komponenten som er null på toppen.">Den minker til null på toppen og øker igjen etterpå.</li>
+              <li data-hvorfor="Tyngden virker loddrett og endrer bare den loddrette komponenten.">Den øker på vei ned.</li>
+              <li>Den er konstant.</li>
+              <li data-hvorfor="Det ville skjedd med luftmotstand.">Den minker hele tiden.</li>
+            </ol>
+            <details class="bt-forklaring"><summary>Svar og forklaring</summary><p><strong>Riktig svar: C.</strong> Den eneste kraften er tyngden, og den virker loddrett. Da er akselerasjonen i vannrett retning null, og den vannrette fartskomponenten v<sub>x</sub> = v₀ cos θ er den samme hele veien. Derfor kan vi regne på den vannrette og den loddrette bevegelsen hver for seg.</p></details>
+          </li>
+          <li class="bt" data-riktig="2">
+            <p>En ball sparkes fra bakken med samme startfart, men med ulike vinkler. Hvilken vinkel gir lengst kast på flatt underlag? Se bort fra luftmotstand.</p>
+            <ol class="bt-valg">
+              <li data-hvorfor="30° og 60° gir like langt kast, men kortere enn 45°.">30°</li>
+              <li>45°</li>
+              <li data-hvorfor="60° og 30° gir like langt kast, men kortere enn 45°.">60°</li>
+              <li data-hvorfor="Da går ballen rett opp og lander der den startet.">90°</li>
+            </ol>
+            <details class="bt-forklaring"><summary>Svar og forklaring</summary><p><strong>Riktig svar: B.</strong> Kastlengden på flatt underlag er R = v₀² sin(2θ)/g. Den er størst når sin(2θ) = 1, altså θ = 45°. To vinkler som til sammen er 90°, for eksempel 30° og 60°, gir like langt kast: Den ene ballen går høyt og bruker lang tid, den andre går lavt og fort. Med luftmotstand blir den beste vinkelen litt mindre enn 45°.</p></details>
+          </li>
+          <li class="bt" data-riktig="1">
+            <p>En ball kastes skrått med startfarten v₀ og vinkelen θ over vannrett. Hvor stor er farten på toppen av banen? Se bort fra luftmotstand.</p>
+            <ol class="bt-valg">
+              <li>v₀ cos θ</li>
+              <li data-hvorfor="Den loddrette komponenten er borte på toppen, så farten er mindre.">v₀, fordi farten er bevart.</li>
+              <li data-hvorfor="Bare den loddrette komponenten er null på toppen. Ballen beveger seg fortsatt bortover.">Null.</li>
+              <li data-hvorfor="Det er den loddrette komponenten av startfarten.">v₀ sin θ</li>
+            </ol>
+            <details class="bt-forklaring"><summary>Svar og forklaring</summary><p><strong>Riktig svar: A.</strong> På toppen er den loddrette fartskomponenten null, men den vannrette er den samme som ved starten: v₀ cos θ. Farten på toppen er derfor v₀ cos θ, og det er den minste farten ballen har i hele banen.</p></details>
+          </li>
+          <li class="bt" data-riktig="1">
+            <p>En kloss ligger i ro på et skråplan med helningsvinkel θ. Hvordan er normalkraften sammenlignet med tyngden mg?</p>
+            <ol class="bt-valg">
+              <li>N er mindre enn mg.</li>
+              <li data-hvorfor="Det er komponenten av tyngden langs planet.">N = mg sin θ</li>
+              <li>N er større enn mg.</li>
+              <li data-hvorfor="Det gjelder på et vannrett underlag.">N = mg</li>
+            </ol>
+            <details class="bt-forklaring"><summary>Svar og forklaring</summary><p><strong>Riktig svar: A.</strong> Vi dekomponerer tyngden langs og vinkelrett på planet. Vinkelrett på planet er det ingen akselerasjon, så N = mg cos θ. Siden cos θ < 1 når θ > 0, er normalkraften mindre enn tyngden. Komponenten mg sin θ langs planet holdes i likevekt av friksjonen.</p></details>
+          </li>
+          <li class="bt" data-riktig="4">
+            <p>Et skilt henger i to like snorer som danner like store vinkler med loddlinja. Du flytter festepunktene lenger fra hverandre, så snorene blir mer vannrette. Hva skjer med kraften i hver snor?</p>
+            <ol class="bt-valg">
+              <li data-hvorfor="Snorene må fortsatt bære hele tyngden med de loddrette komponentene, og de blir en mindre del av snorkraften.">Den blir mindre, fordi snorene deler på tyngden over en større bredde.</li>
+              <li data-hvorfor="Det er omvendt: Snorkraften blir svært stor.">Den blir null når snorene er nesten vannrette.</li>
+              <li data-hvorfor="Snorkraften avhenger også av vinkelen.">Den er den samme, fordi skiltet er like tungt.</li>
+              <li>Den blir større.</li>
+            </ol>
+            <details class="bt-forklaring"><summary>Svar og forklaring</summary><p><strong>Riktig svar: D.</strong> Med vinkelen α mot loddlinja er likevekten loddrett 2S cos α = mg, så S = mg/(2 cos α). Når snorene blir mer vannrette, går cos α mot null, og snorkraften blir svært stor. Derfor kan en klessnor som er strammet helt vannrett, ikke bære noe uten å ryke eller gi etter.</p></details>
+          </li>
+          <li class="bt" data-riktig="1">
+            <p>En gjenstand beveger seg slik at fartsvektoren hele tiden har samme størrelse, men skifter retning. Er akselerasjonen null?</p>
+            <ol class="bt-valg">
+              <li>Nei, fordi fartsvektoren endrer seg.</li>
+              <li>Det går ikke an å avgjøre.</li>
+              <li data-hvorfor="I jevn sirkelbevegelse er akselerasjonen v²/r inn mot sentrum, ikke null.">Ja, men bare hvis banen er en sirkel.</li>
+              <li data-hvorfor="Det er bare størrelsen som er konstant. Fartsvektoren endrer seg fordi retningen endrer seg.">Ja, fordi farten er konstant.</li>
+            </ol>
+            <details class="bt-forklaring"><summary>Svar og forklaring</summary><p><strong>Riktig svar: A.</strong> Akselerasjonen er endringen i fartsvektoren per tid: a = Δv/Δt. Fartsvektoren har både størrelse og retning, og endres en av dem, er akselerasjonen forskjellig fra null. Når bare retningen endres, står akselerasjonen vinkelrett på farten, som i en sving.</p></details>
+          </li>
+          <li class="bt" data-riktig="1">
+            <p>Du kaster en stein vannrett ut fra et stup. Neste gang kaster du den med dobbelt så stor fart. Hva skjer? Se bort fra luftmotstand.</p>
+            <ol class="bt-valg">
+              <li>Falltiden blir den samme, og steinen lander dobbelt så langt ut.</li>
+              <li data-hvorfor="Falltiden bestemmes bare av høyden og g.">Falltiden blir lengre, fordi steinen må gå lenger.</li>
+              <li data-hvorfor="Den loddrette bevegelsen er den samme, for startfarten loddrett er null i begge kastene.">Falltiden blir halvert, og steinen lander like langt ut.</li>
+              <li data-hvorfor="Strekningen vannrett er v₀ · t, og t er den samme.">Steinen lander fire ganger så langt ut.</li>
+            </ol>
+            <details class="bt-forklaring"><summary>Svar og forklaring</summary><p><strong>Riktig svar: A.</strong> Loddrett starter steinen med fart null i begge kastene og faller samme høyde, så falltiden t = √(2h/g) er den samme. Vannrett beveger steinen seg med konstant fart, så strekningen er v₀ · t. Dobbel startfart gir dobbelt så langt kast.</p></details>
+          </li>
+          <li class="bt" data-riktig="4">
+            <p>En kraft F virker langs bevegelsen, men størrelsen endrer seg med posisjonen x. Hvordan finner du arbeidet kraften gjør, fra en graf av F som funksjon av x?</p>
+            <ol class="bt-valg">
+              <li data-hvorfor="Det gir for mye når kraften varierer.">Den største kraften ganget med strekningen.</li>
+              <li data-hvorfor="For en fjær er stigningstallet fjærstivheten k, ikke arbeidet.">Stigningstallet til grafen.</li>
+              <li data-hvorfor="W = F · s gjelder bare når kraften er konstant.">Kraften i sluttpunktet ganget med strekningen.</li>
+              <li>Arealet under grafen.</li>
+            </ol>
+            <details class="bt-forklaring"><summary>Svar og forklaring</summary><p><strong>Riktig svar: D.</strong> Arbeidet er summen av små bidrag F · Δx, altså arealet under F,x-grafen. For en fjær er F = kx, og arealet er en trekant: W = ½kx². Med konstant kraft er arealet et rektangel, og vi får den vanlige W = F · s.</p></details>
+          </li>
+        </ol>
+
+        <div class="tekst opplegg">
+          <h2>Til læreren</h2>
+          <p>Spørsmålene passer som oppstart, underveis i timen eller som exit ticket. Hvert feil svar gir en kort tilbakemelding om hvorfor det er feil. Ingenting lagres, og ingen svar sendes noe sted. Poengsummen teller bare første svar på hvert spørsmål.</p>
+          <p><strong>Til klassediskusjon:</strong> Bruk testen som <a href="../avstemning/laerer?test=begrep-to-dimensjoner">avstemning i klassen</a>. Spørsmålet vises på tavla, og elevene svarer anonymt på mobilen. Du ser fordelingen, lar elevene diskutere to og to, og stemmer på nytt. Spørsmålene er laget for fysikklab.no. Se også <a href="../sim/skratt-kast">Skrått kast</a>, <a href="../sim/skraaplan">Skråplan med friksjon</a> og <a href="../sim/lodd-i-snorer">Lodd i to snorer</a>.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="bunn">
+    <div class="ramme">
+      <span>© 2026 fysikklab.no · <a href="../om-meg">Om fysikklab.no</a></span>
+      <span>Ingen innlogging, informasjonskapsler eller sporing.</span>
+    </div>
+  </footer>
+  <script src="../js/felles.js"></script>
+  <script src="../js/begrepstest.js"></script>
+</body>
+</html>

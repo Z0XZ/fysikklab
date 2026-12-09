@@ -1276,6 +1276,7 @@ h2[data-tid]::after { content: attr(data-tid); display: inline-block; vertical-a
 .hd-besvart { color: var(--dempet); font-size: .9375rem; }
 .hd-linje .knapp { margin-left: auto; }
 .hd-hjelp { margin: 0 0 1rem; }
+.hd-delpoeng { font-family: var(--mono); font-size: .8125rem; color: var(--dempet); white-space: nowrap; }
 .opg-alt[aria-checked="true"] { border-color: var(--blekk); box-shadow: 0 0 0 2px var(--blekk); background: var(--flate); }
 .opg-alt[aria-checked="true"] .opg-alt-b { color: var(--blekk); }
 .hd-rettet .opg-alt { cursor: default; }
