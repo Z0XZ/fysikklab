@@ -6,6 +6,8 @@
 #   oppgaver/<tema>.html         én øvingsside per tema (elevene øver med nye tall hver gang)
 #   oppgaver/laerer.html         lærerens generator: velg oppgaver, skriv ut med fasit eller del en lenke
 #   oppgaver/sett.html           elevsiden for et oppgavesett som læreren har delt
+#   oppgaver/heldag.html         øv til heldagsprøve: del 1 (flervalg) og del 2 (lengre oppgaver) fra kapitlene du velger
+#   js/oppgaver/begrep.js        spørsmålene fra begrepstestene (bygg/begrep.py) med kapittel, til del 1 (skrives av skriv_js)
 #   js/oppgaver/temaer.js        temaene for JavaScript-koden (skrives av skriv_js)
 # IKKE endre id-en til et tema som er i bruk. Den står i adressen til temasiden.
 import html, json, os, re
@@ -167,15 +169,57 @@ def js():
     return ("// Laget av bygg/oppgaver.py. Ikke rediger her, endre temaene i bygg/oppgaver.py og bygg på nytt.\n"
             "OPPG.temaer = " + json.dumps(data, ensure_ascii=False, indent=1) + ";\n")
 
+# Kapittelet i oppgavegeneratoren som hvert spørsmål i en begrepstest hører til (brukes i del 1 av heldagsprøven).
+# Én verdi gjelder hele testen, en liste gir kapittelet for hvert spørsmål. MAALING finnes bare i del 1.
+MAALING = "Målinger og usikkerhet"
+BEGREP_KAPITTEL = {
+    "begrep-maling": ("f1", MAALING),
+    "begrep-bevegelse": ("f1", "Rettlinjet bevegelse"),
+    "begrep-krefter": ("f1", "Krefter"),
+    "begrep-energi": ("f1", "Energi"),
+    "begrep-bevegelsesmengde": ("f1", "Bevegelsesmengde"),
+    "begrep-termofysikk": ("f1", "Termofysikk"),
+    "begrep-elektrisitet": ("f1", "Elektrisitet"),
+    "begrep-straling-klima": ("f1", "Stråling og klima"),
+    "begrep-atommodeller": ("f1", "Atomfysikk"),
+    "begrep-kjerner-stjerner": ("f1", "Kjernefysikk"),
+    "begrep-kast-sirkel": ("f2", ["Bevegelse i to dimensjoner", "Bevegelse i to dimensjoner", "Sirkelbevegelse", "Sirkelbevegelse",
+                                  "Sirkelbevegelse", "Gravitasjon", "Sirkelbevegelse", "Sirkelbevegelse"]),
+    "begrep-gravitasjon": ("f2", "Gravitasjon"),
+    "begrep-relativitet": ("f2", "Spesiell relativitetsteori"),
+    "begrep-felt": ("f2", ["Magnetiske felt", "Magnetiske felt", "Elektriske felt", "Elektriske felt",
+                           "Magnetiske felt", "Magnetiske felt", "Magnetiske felt", "Elektriske felt"]),
+    "begrep-induksjon": ("f2", "Elektromagnetisk induksjon"),
+    "begrep-kvantefysikk": ("f2", "Kvantefysikk"),
+}
+
+def begrep_js():
+    """Spørsmålene i begrepstestene som data til del 1 av heldagsprøven. Alternativene står i opprinnelig rekkefølge."""
+    import importlib.util
+    spes = importlib.util.spec_from_file_location("begrep", os.path.join(HER, "begrep.py"))
+    b = importlib.util.module_from_spec(spes); spes.loader.exec_module(b)
+    kjente = {k for _, k, *_ in TEMAER} | {MAALING}
+    data = []
+    for navn, d in b.SETT.items():
+        fag, kap = BEGREP_KAPITTEL[navn]   # ny begrepstest? Legg den til i BEGREP_KAPITTEL
+        for i, (q, alt, r, f) in enumerate(d["sp"]):
+            k = kap[i] if isinstance(kap, list) else kap
+            assert k in kjente, (navn, k)
+            data.append({"s": navn[7:], "i": i, "fag": fag, "kap": k, "sp": q, "alt": [list(a) for a in alt], "r": r - 1, "f": f})
+    return ("// Laget av bygg/oppgaver.py fra bygg/begrep.py. Ikke rediger her, endre spørsmålene i bygg/begrep.py og bygg på nytt.\n"
+            "OPPG.begrep = [\n" + ",\n".join(json.dumps(x, ensure_ascii=False) for x in data) + "\n];\n")
+
 def skriv_js(sjekk=False):
-    """Skriver js/oppgaver/temaer.js. Med sjekk=True: sier bare fra om fila ville blitt endret."""
-    sti = os.path.join(ROT, "js", "oppgaver", "temaer.js")
-    gammel = open(sti, encoding="utf-8").read() if os.path.exists(sti) else ""
-    ny = js()
-    if gammel != ny:
-        if sjekk: print("--- js/oppgaver/temaer.js ville blitt endret")
-        else: open(sti, "w", encoding="utf-8").write(ny)
-    return gammel != ny
+    """Skriver js/oppgaver/temaer.js og js/oppgaver/begrep.js. Med sjekk=True: sier bare fra om filene ville blitt endret."""
+    endret = False
+    for navn, ny in [("temaer.js", js()), ("begrep.js", begrep_js())]:
+        sti = os.path.join(ROT, "js", "oppgaver", navn)
+        gammel = open(sti, encoding="utf-8").read() if os.path.exists(sti) else ""
+        if gammel != ny:
+            endret = True
+            if sjekk: print(f"--- js/oppgaver/{navn} ville blitt endret")
+            else: open(sti, "w", encoding="utf-8").write(ny)
+    return endret
 
 def hode(tittel_, beskr, tema, robots="", ekstra_skript=""):
     return f"""tittel: {tittel_} – fysikklab.no
@@ -217,7 +261,7 @@ def side_oversikt():
             deler.append(f'<div class="tema-blokk">\n<h2>{fnavn} · {kap}</h2>\n<ul class="opg-temaliste">\n{kort}\n</ul>\n</div>')
     return hode("Oppgaver i fysikk", "Regneoppgaver i Fysikk 1 og Fysikk 2 med nye tall hver gang: hele Fysikk 1, og i Fysikk 2 mekanikk, gravitasjon, relativitet, felt, induksjon og kvantefysikk. Sjekk svaret med enhet og gjeldende siffer, og se løsningsforslaget.", "Oppgaver i fysikk", ekstra_skript="filter.js,") + f"""<h1>Oppgaver i fysikk</h1>
 <p class="ingress" data-sokhint="For eksempel friksjon, kast eller halveringstid">Regneoppgaver med nye tall hver gang. Skriv svaret med enhet, og få beskjed med en gang om det er riktig. Mange vanlige feil får en egen tilbakemelding, for eksempel hvis du har byttet om sin og cos eller glemt å regne om til kelvin.</p>
-<p class="opg-laererlenke"><a class="knapp lys" href="laerer.html">For lærere: lag et oppgavesett</a></p>
+<p class="opg-laererlenke"><a class="knapp" href="heldag.html">Øv til heldagsprøve</a> <a class="knapp lys" href="laerer.html">For lærere: lag et oppgavesett</a></p>
 
 {chr(10).join(deler)}
 
@@ -257,9 +301,29 @@ def side_sett():
 </div>
 """
 
+def side_heldag():
+    return hode("Øv til heldagsprøve", "Øv til heldagsprøve i Fysikk 1 og Fysikk 2: velg kapitlene dere har hatt, og få en prøve med del 1 uten hjelpemidler og del 2 med lengre oppgaver. Lever og få poeng og løsningsforslag, eller skriv ut med fasit.", "Øv til heldagsprøve", ekstra_skript="") .replace(SKRIPT, SKRIPT + ",oppgaver/begrep.js,oppgaver/prove.js") + """<h1>Øv til heldagsprøve</h1>
+<p class="ingress">Velg faget og kapitlene dere har hatt, og få en øvingsprøve med to deler, som på en heldagsprøve. Del 1 har korte flervalgsoppgaver uten hjelpemidler. Del 2 har lengre regneoppgaver der du kan bruke formelsamling og kalkulator. Du ser ingen fasit før du har levert. Da får du poeng og fullt løsningsforslag.</p>
+
+<div id="opg-app" class="opg-app" data-modus="heldag">
+  <noscript><p class="jk-merknad">Prøven trenger JavaScript.</p></noscript>
+</div>
+
+<div class="tekst opplegg opg-under">
+  <h2>Slik virker det</h2>
+  <ul>
+    <li><strong>Del 1</strong> har spørsmål fra <a href="../undervisningsopplegg.html">begrepstestene</a> og korte regneoppgaver med svaralternativer. Den er laget for å løses uten formelsamling. Tallene er tilfeldige, så en enkel kalkulator kan være nyttig.</li>
+    <li><strong>Del 2</strong> har lengre oppgaver på nivå 2 og 3. Du skriver svaret med enhet. Svaret er riktig når det stemmer med fasiten avrundet til riktig antall gjeldende siffer. Riktig verdi med for få siffer gir et halvt poeng.</li>
+    <li><strong>Klokke.</strong> Du velger tiden selv. Når tiden er ute, får du beskjed, men du kan fortsette.</li>
+    <li><strong>Lagring.</strong> Svarene lagres bare i nettleseren din, så du kan laste siden på nytt uten å miste dem. Ingenting sendes til fysikklab.no.</li>
+    <li><strong>For lærere.</strong> Skriv ut prøven og løsningsforslaget, eller del lenken, så alle elevene får de samme oppgavene. Lenken er ikke låst, så bruk utskrift hvis prøven skal telle.</li>
+  </ul>
+</div>
+"""
+
 def bygg(UT):
     """Skriver kildefilene til sidene i oppgaver/ i mappa UT."""
-    sider = {"index": side_oversikt(), "laerer": side_laerer(), "sett": side_sett()}
+    sider = {"index": side_oversikt(), "laerer": side_laerer(), "sett": side_sett(), "heldag": side_heldag()}
     for fag, kap, tid, navn, beskr, lenker in TEMAER:
         sider[tid] = side_tema(fag, kap, tid, navn, beskr, lenker)
     for navn, s in sider.items():

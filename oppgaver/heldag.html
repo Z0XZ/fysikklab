@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="nb">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Øv til heldagsprøve – fysikklab.no</title>
+  <meta name="description" content="Øv til heldagsprøve i Fysikk 1 og Fysikk 2: velg kapitlene dere har hatt, og få en prøve med del 1 uten hjelpemidler og del 2 med lengre oppgaver. Lever og få poeng og løsningsforslag, eller skriv ut med fasit.">
+  <script src="../js/tema.js"></script>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="icon" href="../favicon.ico" sizes="32x32">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png">
+</head>
+<body>
+  <a class="hopp" href="#innhold">Hopp til innholdet</a>
+  <header class="topp">
+    <div class="ramme">
+      <a class="logo" href="../">fysikklab<span>.no</span></a>
+      <nav aria-label="Hovedmeny"><ul class="meny">
+        <li><a href="../simuleringer">Simuleringer</a></li>
+        <li><a href="../undervisningsopplegg">Undervisningsopplegg</a></li>
+        <li><a href="../programmering">Programmering</a></li>
+        <li><a href="../laerer/">Til læreren</a></li>
+      </ul></nav>
+      <button id="tema-knapp" class="tema-knapp" type="button" aria-label="Bytt mellom lys og mørk modus">
+        <svg class="ikon-sol" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9L7 7M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg>
+        <svg class="ikon-mane" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg>
+      </button>
+    </div>
+  </header>
+  <main id="innhold">
+    <section class="side sim-side">
+      <div class="ramme">
+        <p class="brodsmuler"><a href="../oppgaver/">Oppgaver</a> / Øv til heldagsprøve</p>
+        <h1>Øv til heldagsprøve</h1>
+        <p class="ingress">Velg faget og kapitlene dere har hatt, og få en øvingsprøve med to deler, som på en heldagsprøve. Del 1 har korte flervalgsoppgaver uten hjelpemidler. Del 2 har lengre regneoppgaver der du kan bruke formelsamling og kalkulator. Du ser ingen fasit før du har levert. Da får du poeng og fullt løsningsforslag.</p>
+
+        <div id="opg-app" class="opg-app" data-modus="heldag">
+          <noscript><p class="jk-merknad">Prøven trenger JavaScript.</p></noscript>
+        </div>
+
+        <div class="tekst opplegg opg-under">
+          <h2>Slik virker det</h2>
+          <ul>
+            <li><strong>Del 1</strong> har spørsmål fra <a href="../undervisningsopplegg">begrepstestene</a> og korte regneoppgaver med svaralternativer. Den er laget for å løses uten formelsamling. Tallene er tilfeldige, så en enkel kalkulator kan være nyttig.</li>
+            <li><strong>Del 2</strong> har lengre oppgaver på nivå 2 og 3. Du skriver svaret med enhet. Svaret er riktig når det stemmer med fasiten avrundet til riktig antall gjeldende siffer. Riktig verdi med for få siffer gir et halvt poeng.</li>
+            <li><strong>Klokke.</strong> Du velger tiden selv. Når tiden er ute, får du beskjed, men du kan fortsette.</li>
+            <li><strong>Lagring.</strong> Svarene lagres bare i nettleseren din, så du kan laste siden på nytt uten å miste dem. Ingenting sendes til fysikklab.no.</li>
+            <li><strong>For lærere.</strong> Skriv ut prøven og løsningsforslaget, eller del lenken, så alle elevene får de samme oppgavene. Lenken er ikke låst, så bruk utskrift hvis prøven skal telle.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="bunn">
+    <div class="ramme">
+      <span>© 2026 fysikklab.no · <a href="../om-meg">Om fysikklab.no</a></span>
+      <span>Ingen innlogging, informasjonskapsler eller sporing.</span>
+    </div>
+  </footer>
+  <script src="../js/felles.js"></script>
+  <script src="../js/oppgaver/motor.js"></script>
+  <script src="../js/oppgaver/figurer.js"></script>
+  <script src="../js/oppgaver/temaer.js"></script>
+  <script src="../js/oppgaver/f1-bevegelse.js"></script>
+  <script src="../js/oppgaver/f1-krefter.js"></script>
+  <script src="../js/oppgaver/f1-energi.js"></script>
+  <script src="../js/oppgaver/f1-bevegelsesmengde.js"></script>
+  <script src="../js/oppgaver/f1-termofysikk.js"></script>
+  <script src="../js/oppgaver/f1-elektrisitet.js"></script>
+  <script src="../js/oppgaver/f1-straling.js"></script>
+  <script src="../js/oppgaver/f1-atomfysikk.js"></script>
+  <script src="../js/oppgaver/f2-mekanikk.js"></script>
+  <script src="../js/oppgaver/f2-gravitasjon.js"></script>
+  <script src="../js/oppgaver/f2-relativitet.js"></script>
+  <script src="../js/oppgaver/f2-elektromagnetisme.js"></script>
+  <script src="../js/oppgaver/f2-kvantefysikk.js"></script>
+  <script src="../js/oppgaver/side.js"></script>
+  <script src="../js/oppgaver/begrep.js"></script>
+  <script src="../js/oppgaver/prove.js"></script>
+</body>
+</html>

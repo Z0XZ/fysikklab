@@ -1247,6 +1247,67 @@ h2[data-tid]::after { content: attr(data-tid); display: inline-block; vertical-a
 .opg-bruk .knapper { margin-top: .5rem; }
 .opg-bruk > div:nth-child(3) { grid-column: 1 / -1; }
 .opg-del-lenke { display: flex; gap: 1rem; align-items: flex-start; }
+
+/* Øv til heldagsprøve (oppgaver/heldag, js/oppgaver/prove.js) */
+.hd-kapitler { display: grid; grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr)); gap: .5rem; margin: 0; padding: 0; border: 0; }
+.hd-kapitler[hidden] { display: none; }
+.hd-kapitler > label { display: flex; gap: .6rem; align-items: flex-start; padding: .6rem .8rem; background: var(--flate); border: 1px solid var(--rute-sterk); border-radius: 8px; cursor: pointer; }
+.hd-kapitler > label:has(input:checked) { border-color: var(--blekk); box-shadow: inset 3px 0 0 var(--f1); }
+.hd-kapitler input { margin-top: .3rem; accent-color: var(--f1); }
+.hd-kapitler span { display: flex; flex-direction: column; font-weight: 600; }
+.hd-kapitler small { font-weight: 400; font-size: .8125rem; color: var(--dempet); }
+.hd-alle { grid-column: 1 / -1; display: flex; gap: 1rem; margin: .2rem 0 0; }
+.hd-boks { background: var(--flate); border: 1px solid var(--rute-sterk); border-radius: 8px; padding: 1.25rem 1.4rem; margin-bottom: 1.5rem; }
+.hd-boks h2 { margin: 0 0 .2rem; font-size: 1.5rem; }
+.hd-boks > p { margin: .6rem 0 0; }
+.hd-fakta { margin: .8rem 0 0; padding-left: 1.2rem; }
+.hd-fakta li + li { margin-top: .2rem; }
+.hd-bruk { margin-bottom: 2rem; }
+.hd-bruk > div:nth-child(3) { grid-column: auto; }
+.hd-liste { list-style: none; margin: 0; padding: 0; font-size: .9375rem; }
+.hd-liste li { display: grid; grid-template-columns: 2.6rem minmax(0, 1fr) auto; gap: .6rem; align-items: baseline; padding: .35rem 0; border-top: 1px solid var(--rute); }
+.hd-h3 { margin-top: 1.5rem !important; }
+.hd-nr { font-family: var(--mono); font-size: .8125rem; color: var(--dempet); }
+.hd-linje { position: sticky; top: 0; z-index: 5; display: flex; flex-wrap: wrap; align-items: center; gap: .4rem 1.25rem; margin: 0 0 1rem; padding: .6rem .9rem; background: var(--flate); border: 1px solid var(--rute-sterk); border-radius: 8px; box-shadow: 0 .4rem 1rem rgba(0, 0, 0, .06); }
+.hd-del { font-weight: 700; }
+.hd-klokke { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+.hd-klokke.snart { color: var(--t-rep); font-weight: 700; }
+.hd-klokke.ute { color: var(--f1); font-weight: 700; }
+.hd-besvart { color: var(--dempet); font-size: .9375rem; }
+.hd-linje .knapp { margin-left: auto; }
+.hd-hjelp { margin: 0 0 1rem; }
+.opg-alt[aria-checked="true"] { border-color: var(--blekk); box-shadow: 0 0 0 2px var(--blekk); background: var(--flate); }
+.opg-alt[aria-checked="true"] .opg-alt-b { color: var(--blekk); }
+.hd-rettet .opg-alt { cursor: default; }
+.hd-rettet .opg-alt.feil { opacity: 1; }
+.hd-ditt { margin-left: auto; font-size: .8125rem; color: var(--dempet); white-space: nowrap; }
+.hd-poeng { flex: none; font-family: var(--mono); font-size: .8125rem; }
+.hd-svar { margin: 0; }
+.hd-losning { margin: .4rem 0 .2rem; }
+.hd-losning summary { cursor: pointer; font-size: .9375rem; color: var(--dempet); }
+.hd-losning .opg-losning { margin-top: .4rem; }
+.hd-delhode { margin: 2rem 0 .8rem; }
+.hd-kap { border-collapse: collapse; margin: 1rem 0 .4rem; width: 100%; max-width: 36rem; font-size: .9375rem; }
+.hd-kap caption { text-align: left; font-weight: 700; margin-bottom: .3rem; }
+.hd-kap th, .hd-kap td { padding: .25rem .6rem .25rem 0; text-align: left; font-weight: 400; border-top: 1px solid var(--rute); }
+.hd-kap td:nth-child(2) { white-space: nowrap; font-variant-numeric: tabular-nums; }
+.hd-kap td:last-child { width: 40%; }
+.hd-stolpe { display: block; height: .55rem; background: var(--rute); border-radius: 3px; overflow: hidden; }
+.hd-stolpe span { display: block; height: 100%; background: var(--f2); }
+.hd-videre { margin: 1.25rem 0 .5rem; padding: 1rem 1.1rem; background: var(--papir); border-left: 3px solid var(--f2); border-radius: 0 6px 6px 0; }
+.hd-videre h3 { margin: 0 0 .3rem; font-size: 1.15rem; }
+.hd-videre p { margin: .3rem 0 0; }
+.hd-lenker { margin: .3rem 0 0; padding-left: 1.2rem; font-size: .9375rem; }
+.hd-lenker li + li { margin-top: .15rem; }
+.hd-grunn { margin: 1.5rem 0 .35rem; font-size: .875rem; font-weight: 600; color: var(--f2); }
+.hd-grunn + .opg { margin-top: 0; }
+@media (max-width: 760px) {
+  .hd-boks { padding: 1rem; }
+  .hd-linje { gap: .2rem .9rem; padding: .45rem .7rem; }
+  .hd-del { flex-basis: 100%; font-size: .875rem; }
+  .hd-besvart { font-size: .8125rem; }
+}
+
 .opg-qr { flex: none; width: 9rem; }
 .opg-qr svg { width: 100%; height: auto; border-radius: 4px; }
 .opg-lenketekst { margin: 0; font-size: .8125rem; word-break: break-all; }

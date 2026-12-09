@@ -3,6 +3,7 @@
 //   ov      temasidene: én oppgave om gangen med nye tall, valg av oppgavetype, nivå og svarform
 //   laerer  generatoren: velg oppgaver, se settet, skriv ut oppgaver og løsningsforslag, del en lenke
 //   sett    elevsiden for et delt sett (oppgaver/sett?k=...)
+//   heldag  øv til heldagsprøve: styres av js/oppgaver/prove.js, som bruker hjelpefunksjonene i OPPG_SIDE
 // Et sett ligger i lenken (k), kodet med OPPG.kodSett i motor.js. Variant 1 bruker frøet, variant n bruker bland(frø, n).
 (function () {
   "use strict";
@@ -39,8 +40,10 @@
     const el = document.createElement("article");
     el.className = "opg";
     const t = tema(o.mal.tema);
-    el.innerHTML = `<p class="opg-hode"><span>${valg.nr ? `<strong>Oppgave ${valg.nr}</strong> · ` : ""}${esc(t ? t.navn : "")} · ${esc(o.mal.tittel)}</span><span class="opg-niva" title="Nivå ${o.mal.nivaa} av 3">Nivå ${o.mal.nivaa}</span></p>
-      <div class="opg-tekst">${o.figur ? `<figure class="opg-figur">${o.figur}</figure>` : ""}<p>${o.tekst}</p></div>
+        // Uten tema og nivå (for eksempel et begrepsspørsmål i heldagsprøven) vises bare tittelen
+    const hode = [t ? esc(t.navn) : "", esc(o.mal.tittel)].filter(Boolean).join(" · ");
+    el.innerHTML = `<p class="opg-hode"><span>${valg.nr ? `<strong>Oppgave ${valg.nr}</strong> · ` : ""}${hode}</span>${o.mal.nivaa ? `<span class="opg-niva" title="Nivå ${o.mal.nivaa} av 3">Nivå ${o.mal.nivaa}</span>` : ""}</p>
+      ${o.tekst || o.figur ? `<div class="opg-tekst">${o.figur ? `<figure class="opg-figur">${o.figur}</figure>` : ""}<p>${o.tekst}</p></div>` : ""}
       <ol class="opg-deler"></ol>`;
     const liste = el.querySelector(".opg-deler");
     o.deler.forEach((d, j) => {
@@ -491,6 +494,9 @@
     }
     tegn();
   }
+
+  // Til heldagsprøven (js/oppgaver/prove.js), som bruker samme utskrift og løsningsforslag
+  window.OPPG_SIDE = { esc, tema, visOppgave, utskrift, skriv, svarTekst, konstanter, settLenke, ENHET_VALG, PREFIKS_VALG, BOKSTAV };
 
   if (app.dataset.modus === "ov") ov();
   else if (app.dataset.modus === "laerer") laerer();
