@@ -17,6 +17,7 @@ Hva som bygges:
     kilder/joulekalender/*.html                  joulekalenderen på fysikklab.no/joulekalender (data og fasit ligger i Supabase, ikke her)
     kilder/laerer/index.html                     lærersiden fysikklab.no/laerer/ (Til læreren i menyen)
     kilder/avstemning/*.html                     avstemning i klassen: elevsiden (index) og lærersiden (laerer). SQL i supabase/avstemning.sql
+    kilder/spill/*.html                          fysikkspillene på fysikklab.no/spill. Konkurransen og topplisten: SQL i supabase/spill.sql
     oppgaver.py                                  oppgavegeneratoren (oppgaver/*.html og js/oppgaver/temaer.js). Malene: js/oppgaver/f1-*.js
     Til slutt lager indeks.py søkeindeksen sok.json, sitemap.xml og robots.txt.
 
@@ -105,7 +106,7 @@ def modul(navn):
 def kilder(tmp):
     """Alle kildefilene som (mappe, navn, sti til kilde)."""
     ut = []
-    for mappe in ["opplegg", "sim", "programmering", "utdanningsvalg", "joulekalender", "avstemning", "laerer"]:
+    for mappe in ["opplegg", "sim", "programmering", "utdanningsvalg", "joulekalender", "avstemning", "laerer", "spill"]:
         for f in sorted(os.listdir(os.path.join(HER, "kilder", mappe))):
             if f.endswith(".html"):
                 ut.append((mappe, f[:-5], os.path.join(HER, "kilder", mappe, f)))
@@ -135,6 +136,7 @@ def main():
         s = elevark_lenke(s, mappe, navn)
         s = uten_html(s)
         mål = os.path.join(ROT, mappe, navn + ".html")
+        s = modul("indeks").kanonisk(s, os.path.relpath(mål, ROT))
         gammel = open(mål, encoding="utf-8").read() if os.path.exists(mål) else ""
         if s != gammel:
             endret += 1

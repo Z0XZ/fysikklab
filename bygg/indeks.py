@@ -52,6 +52,21 @@ def adresse(sti):
     if sti.endswith("/index.html"): return sti[:-len("index.html")]
     return sti[:-5]
 
+KANON = re.compile(r'<link rel="canonical" href="[^"]*">')
+def kanonisk(s, sti):
+    """Setter inn (eller retter) <link rel="canonical"> med adressen uten .html, så Google ikke ser sim/heis,
+    sim/heis.html og ?parametere som ulike sider. Sider med noindex eller meta refresh får ingen."""
+    hode = s.split("</head>", 1)[0]
+    if re.search(r'<meta name="robots" content="[^"]*noindex', hode, re.I) or re.search(r'http-equiv="refresh"', hode, re.I):
+        return s
+    tag = f'<link rel="canonical" href="{DOMENE}{adresse(sti)}">'
+    if KANON.search(hode): return KANON.sub(tag, s, count=1)
+    i = s.find("</head>")
+    if i < 0: return s
+    linje = s.rfind("\n", 0, i) + 1
+    if s[linje:i].strip() == "": return s[:linje] + "  " + tag + "\n" + s[linje:]
+    return s[:i] + tag + s[i:]
+
 def seksjon(sti):
     if sti.startswith("sim/"): return "Simulering"
     if sti.startswith("opplegg/begrep-"): return "Begrepstest"
@@ -75,7 +90,10 @@ def lag():
     skitne = {l[3:].strip().strip('"') for l in status.splitlines()}
     indeks, kart = [], []
     for sti in sider():
-        p = Les(); p.feed(open(os.path.join(ROT, sti), encoding="utf-8").read())
+        tekst = open(os.path.join(ROT, sti), encoding="utf-8").read()
+        ny = kanonisk(tekst, sti)
+        if ny != tekst: open(os.path.join(ROT, sti), "w", encoding="utf-8").write(ny)
+        p = Les(); p.feed(ny)
         f = p.f
         if "noindex" in f["robots"].lower() or f["refresh"]: continue
         u = adresse(sti)

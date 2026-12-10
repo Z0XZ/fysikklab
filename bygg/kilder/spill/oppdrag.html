@@ -1,0 +1,59 @@
+tittel: Oppdrag – fysikkspill – fysikklab.no
+beskrivelse: Fysikkspill for Fysikk 1 og Fysikk 2: Løs en kjede av oppgaver i en historie, der hvert riktig svar åpner neste steg. Heisen som stoppet, mørkt på hytta, motorstans i bane og protonstrålen.
+fagside: spill/index.html
+fag: Fysikkspill
+tema: Oppdrag
+script: spill/treff-brett.js,spill/oppdrag.js
+meny: -
+---
+<h1>Oppdrag</h1>
+<p class="ingress">Et oppdrag er en historie med fem steg. Hvert riktig svar åpner neste steg. Du starter med 100 poeng, og feil svar, hint og løsninger koster poeng. Tallene er nye hver gang du starter.</p>
+
+<div id="oppdrag" class="oppdrag treff">
+  <div id="op-liste-del">
+    <h2>Velg et oppdrag</h2>
+    <div id="op-liste" class="oppdrag-liste"></div>
+  </div>
+
+  <section id="op-spill" class="treff-boks oppdrag-spill" aria-labelledby="op-tittel" hidden>
+    <div class="treff-topp oppdrag-topp"><h2 id="op-tittel">Oppdrag</h2><span id="op-status" class="treff-framdrift" aria-live="off"></span></div>
+    <p id="op-intro" class="oppdrag-intro"></p>
+    <ol id="op-logg" class="oppdrag-logg" aria-label="Steg du har løst"></ol>
+    <div id="op-steg">
+      <p id="op-tekst" class="oppdrag-tekst"></p>
+      <form id="op-skjema" class="treff-skjema oppdrag-skjema" autocomplete="off">
+        <label for="op-svar" id="op-symbol" class="treff-symbol">x =</label>
+        <input id="op-svar" inputmode="decimal" spellcheck="false" aria-describedby="op-leses">
+        <span id="op-enhet" class="treff-enhet"></span>
+        <button id="op-sjekk" type="submit" class="knapp">Sjekk</button>
+        <span id="op-leses" class="treff-leses" aria-live="polite"></span>
+      </form>
+      <div id="op-melding" class="treff-resultat" aria-live="polite"></div>
+      <div id="op-hjelp" class="oppdrag-hjelp"></div>
+      <div class="treff-knapper">
+        <button id="op-hint" type="button" class="knapp lys" hidden>Vis hint (−10 poeng)</button>
+        <button id="op-vis" type="button" class="knapp lys" hidden>Vis løsningen (−25 poeng)</button>
+        <button id="op-neste" type="button" class="knapp" hidden>Videre</button>
+      </div>
+      <p class="oppdrag-avbryt"><button id="op-tilbake" type="button" class="knapp lys">Avbryt oppdraget</button></p>
+    </div>
+    <div id="op-slutt" hidden>
+      <h3>Oppdraget er fullført!</h3>
+      <p id="op-slutt-tekst" class="treff-sum"></p>
+      <p id="op-slutt-rekord"></p>
+      <p><button id="op-igjen" type="button" class="knapp">Spill igjen med nye tall</button> <button id="op-tilbake2" type="button" class="knapp lys">Velg et annet oppdrag</button></p>
+    </div>
+  </section>
+</div>
+
+<section class="oppgaver" aria-labelledby="om-tittel">
+  <h2 id="om-tittel">Slik virker det</h2>
+  <p>Svaret godtas når det er høyst 2 % fra riktig svar. Du får ikke vite om svaret var for stort eller for lite, så det lønner seg å regne nøye i stedet for å gjette. Hvert feil svar koster 10 poeng. Etter ett feil svar kan du få et hint (10 poeng), og etter to feil svar kan du se hele løsningen (25 poeng).</p>
+  <p>Med 90 poeng eller mer får du tre stjerner, og med 60 eller mer får du to. Det beste resultatet ditt for hvert oppdrag lagres bare i nettleseren din. Oppdragene har ingen toppliste.</p>
+
+  <details class="fasit">
+    <summary>Tips til læreren</summary>
+    <p><strong>I timen:</strong> Oppdragene passer som repetisjon på slutten av et kapittel, alene eller i par. Hvert oppdrag tar omtrent 15–25 minutter. Hver elev får sine egne tall, så elevene må forklare hverandre metoden i stedet for å dele svar.</p>
+    <p><strong>Oppdragene:</strong> Heisen som stoppet (Fysikk 1: Newtons lover, fritt fall og bremsing), Mørkt på hytta (Fysikk 1: strøm, resistans, effekt og kapasitet), Motorstans i bane (Fysikk 2: gravitasjon og energi i bane) og Protonstrålen (Fysikk 2: elektriske og magnetiske felt).</p>
+  </details>
+</section>

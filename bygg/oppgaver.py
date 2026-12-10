@@ -6,8 +6,9 @@
 #   oppgaver/<tema>.html         én øvingsside per tema (elevene øver med nye tall hver gang)
 #   oppgaver/laerer.html         lærerens generator: velg oppgaver, skriv ut med fasit eller del en lenke
 #   oppgaver/sett.html           elevsiden for et oppgavesett som læreren har delt
-#   oppgaver/heldag.html         øv til heldagsprøve: del 1 (flervalg) og del 2 (lengre oppgaver) fra kapitlene du velger
-#   oppgaver/eksamen.html        eksamensøving i Fysikk 2: helt sett (del 1 + del 2) og enkeltoppgaver fra js/oppgaver/eksamen-f2.js
+#   oppgaver/prove.html          lag prøve: heldagsprøve (Fysikk 1 og 2) eller eksamen (Fysikk 2), med del 1 og del 2
+#   oppgaver/eksamen.html        tidligere eksamener i Fysikk 2: hele sett, flervalgsdrill og enkeltoppgaver
+#   oppgaver/heldag.html         sender videre til prove.html (eldre lenker)
 #   js/oppgaver/begrep.js        spørsmålene fra begrepstestene (bygg/begrep.py) med kapittel, til del 1 (skrives av skriv_js)
 #   js/oppgaver/temaer.js        temaene for JavaScript-koden (skrives av skriv_js)
 # IKKE endre id-en til et tema som er i bruk. Den står i adressen til temasiden.
@@ -266,7 +267,7 @@ def side_oversikt():
             deler.append(f'<div class="tema-blokk">\n<h2>{fnavn} · {kap}</h2>\n<ul class="opg-temaliste">\n{kort}\n</ul>\n</div>')
     return hode("Oppgaver i fysikk", "Regneoppgaver i Fysikk 1 og Fysikk 2 med nye tall hver gang: hele Fysikk 1, og i Fysikk 2 mekanikk, gravitasjon, relativitet, felt, induksjon og kvantefysikk. Sjekk svaret med enhet og gjeldende siffer, og se løsningsforslaget.", "Oppgaver i fysikk", ekstra_skript="filter.js,") + f"""<h1>Oppgaver i fysikk</h1>
 <p class="ingress" data-sokhint="For eksempel friksjon, kast eller halveringstid">Regneoppgaver med nye tall hver gang. Skriv svaret med enhet, og få beskjed med en gang om det er riktig. Mange vanlige feil får en egen tilbakemelding, for eksempel hvis du har byttet om sin og cos eller glemt å regne om til kelvin.</p>
-<p class="opg-laererlenke"><a class="knapp" href="heldag.html">Øv til heldagsprøve</a> <a class="knapp" href="eksamen.html">Eksamensøving i Fysikk 2</a> <a class="knapp lys" href="laerer.html">For lærere: lag et oppgavesett</a></p>
+<p class="opg-laererlenke"><a class="knapp" href="prove.html">Lag prøve</a> <a class="knapp" href="eksamen.html">Tidligere eksamener i Fysikk 2</a> <a class="knapp lys" href="laerer.html">For lærere: lag et oppgavesett</a></p>
 
 {chr(10).join(deler)}
 
@@ -306,55 +307,71 @@ def side_sett():
 </div>
 """
 
-def side_heldag():
-    return hode("Øv til heldagsprøve", "Øv til heldagsprøve i Fysikk 1 og Fysikk 2: velg kapitlene dere har hatt, og få en prøve med del 1 uten formelsamling og del 2 med lengre oppgaver. Lever og få poeng og løsningsforslag, eller skriv ut med fasit.", "Øv til heldagsprøve", ekstra_skript="") .replace(SKRIPT, SKRIPT + ",oppgaver/begrep.js,oppgaver/prove.js") + """<h1>Øv til heldagsprøve</h1>
-<p class="ingress">Velg faget og kapitlene dere har hatt, og få en øvingsprøve med to deler, som på en heldagsprøve. Del 1 har korte flervalgsoppgaver der du kan bruke kalkulator, men ikke formelsamling. Del 2 har lengre regneoppgaver der du kan bruke både formelsamling og kalkulator. Du ser ingen fasit før du har levert. Da får du poeng og fullt løsningsforslag.</p>
+# Skriptene med eksamensoppgavene: banken og de tidligere eksamenene fra Udir (nyeste først)
+EKSAMEN_SKRIPT = ",".join("oppgaver/" + f for f in ["eksamen-f2.js", "eksamen-udir.js", "udir-v2026.js", "udir-h2025.js", "udir-v2025.js", "udir-h2024.js", "udir-v2024.js", "udir-h2023.js", "udir-v2023.js"])
 
-<div id="opg-app" class="opg-app" data-modus="heldag">
+def side_prove():
+    skript = SKRIPT.replace("oppgaver/side.js", EKSAMEN_SKRIPT + ",oppgaver/side.js") + ",oppgaver/begrep.js,oppgaver/prove.js"
+    return hode("Lag prøve", "Lag en øvingsprøve i Fysikk 1 eller Fysikk 2: heldagsprøve fra kapitlene dere har hatt, eller eksamen i Fysikk 2 med del 1 uten hjelpemidler og del 2 med sammensatte oppgaver. Lever og få poeng og løsningsforslag, eller skriv ut med fasit.", "Lag prøve").replace(SKRIPT, skript) + """<h1>Lag prøve</h1>
+<p class="ingress">Lag en øvingsprøve med to deler, som en heldagsprøve eller en eksamen. Velg fag, kapitlene dere har hatt og hvor lang prøven skal være. Du ser ingen fasit før du har levert. Da får du poeng, fullt løsningsforslag og oppgaver å øve på.</p>
+
+<div id="opg-app" class="opg-app" data-modus="prove">
   <noscript><p class="jk-merknad">Prøven trenger JavaScript.</p></noscript>
 </div>
 
 <div class="tekst opplegg opg-under">
   <h2>Slik virker det</h2>
   <ul>
-    <li><strong>Del 1</strong> har spørsmål fra <a href="../undervisningsopplegg.html">begrepstestene</a> og korte regneoppgaver med svaralternativer. Den skal løses uten formelsamling, men du kan bruke kalkulator, fordi tallene er tilfeldige. Som på eksamen i Fysikk 2 gir hvert riktig svar ½ poeng.</li>
-    <li><strong>Del 2</strong> har lengre oppgaver på nivå 2 og 3. Du skriver svaret med enhet. Svaret er riktig når det stemmer med fasiten avrundet til riktig antall gjeldende siffer. Poengene følger arbeidsmengden: en regnedel gir 1–3 poeng etter hvor mange trinn løsningen har, og en deloppgave med svaralternativer gir ½ poeng. Poengene står ved hver deloppgave. Riktig verdi med for få siffer gir halve poengene.</li>
-    <li><strong>Varighet.</strong> Velg hvor lang prøven skal være, fra en skoletime til fem timer som på eksamen, eller velg minuttene selv. Antallet oppgaver følger tiden: omtrent 5 minutter per oppgave i del 1 og 6 minutter per poeng i del 2. Når tiden er ute, får du beskjed, men du kan fortsette.</li>
-    <li><strong>Lagring.</strong> Svarene lagres bare i nettleseren din, så du kan laste siden på nytt uten å miste dem. Ingenting sendes til fysikklab.no.</li>
-    <li><strong>For lærere.</strong> Skriv ut prøven og løsningsforslaget, eller del lenken, så alle elevene får de samme oppgavene. Lenken er ikke låst, så bruk utskrift hvis prøven skal telle.</li>
+    <li><strong>Heldagsprøve eller eksamen.</strong> Dette er bare forhåndsvalg. Eksamen i Fysikk 2 krysser av alle kapitlene og gir del 1 på 2 timer og del 2 på 3 timer. Du kan endre alle valgene etterpå.</li>
+    <li><strong>Del 1</strong> har flervalg fra <a href="../undervisningsopplegg.html">begrepstestene</a> og fra tidligere eksamener, og korte oppgaver der tallene er valgt så du kan regne for hånd. Som standard er del 1 uten hjelpemidler. Velger du «bare kalkulator», kan det også komme korte regneoppgaver med tilfeldige tall. Hvert flervalg gir ½ poeng.</li>
+    <li><strong>Del 2</strong> har sammensatte oppgaver fra tidligere eksamener og fra fysikklab.no, og lengre oppgaver fra oppgavegeneratoren med nye tall. Regnesvar skriver du med enhet, og de rettes automatisk. Riktig verdi med for få gjeldende siffer gir halve poengene.</li>
+    <li><strong>Forklar, vis at og programmering</strong> rettes med egenvurdering. Når du har levert, ser du løsningsforslaget og punktene i rettemanualen, og krysser av for punktene svaret ditt har med.</li>
+    <li><strong>Varighet.</strong> Velg fra en skoletime til fem timer, eller velg minuttene selv. Omfanget følger tiden: omtrent 6 minutter per poeng, som på eksamen.</li>
+    <li><strong>Kapitler.</strong> En sammensatt oppgave er bare med når alle kapitlene den bruker, er krysset av.</li>
+    <li><strong>Tidligere eksamener.</strong> Oppgaveteksten er hentet fra eksamenssettene til Utdanningsdirektoratet, med kilde. Figurene er tegnet på nytt, og løsningsforslagene og rettemanualene er laget for fysikklab.no. Hele sett finner du under <a href="eksamen.html">tidligere eksamener</a>.</li>
+    <li><strong>Lagring.</strong> Svarene lagres bare i nettleseren din. Ingenting sendes til fysikklab.no.</li>
+    <li><strong>For lærere.</strong> Skriv ut prøven og løsningsforslaget, eller del lenken, så alle elevene får de samme oppgavene. Lenken er ikke låst, så bruk utskrift hvis prøven skal telle. Fjern krysset for tidligere eksamener hvis elevene ikke skal kunne finne løsningene på nettet.</li>
   </ul>
 </div>
 """
 
-def side_eksamen():
-    skript = SKRIPT.replace("oppgaver/side.js", "oppgaver/eksamen-f2.js,oppgaver/eksamen-udir.js,oppgaver/udir-v2026.js,oppgaver/udir-h2025.js,oppgaver/udir-v2025.js,oppgaver/udir-h2024.js,oppgaver/udir-v2024.js,oppgaver/udir-h2023.js,oppgaver/udir-v2023.js,oppgaver/side.js") + ",oppgaver/begrep.js,oppgaver/prove.js,oppgaver/eksamen.js"
-    return hode("Eksamensøving i Fysikk 2", "Øv til eksamen i Fysikk 2 med sammensatte oppgaver som på eksamen: forsøksdata, programmering, forklar og drøft. Ta et helt sett med del 1 og del 2, eller øv på én oppgave om gangen.", "Eksamensøving i Fysikk 2").replace(SKRIPT, skript) + """<h1>Eksamensøving i Fysikk 2</h1>
-<p class="ingress">Øv med sammensatte oppgaver som på eksamen: flere deloppgaver, gjerne fra flere kapitler, med forsøksdata, programmering og forklaringer. Ta et helt sett med del 1 og del 2 på tid, eller øv på én oppgave om gangen lenger ned på siden.</p>
+def side_heldag():
+    # Den gamle heldagssiden sender videre til prove.html, med lenken (?k=…) og alt annet i adressen
+    return hode("Lag prøve", "Øv til heldagsprøve: siden er flyttet til Lag prøve.", "Lag prøve", robots="noindex") + """<h1>Lag prøve</h1>
+<p>Siden har flyttet. <a id="videre" href="prove.html?forvalg=heldag">Gå til Lag prøve</a>.</p>
+<script>
+  (function () {
+    var s = location.search || "?forvalg=heldag";
+    location.replace("prove" + s + location.hash);
+  })();
+</script>
+"""
 
-<div id="opg-app" class="opg-app" data-modus="eksamen">
-  <noscript><p class="jk-merknad">Eksamensøvingen trenger JavaScript.</p></noscript>
-</div>
+def side_eksamen():
+    skript = SKRIPT.replace("oppgaver/side.js", EKSAMEN_SKRIPT + ",oppgaver/side.js") + ",oppgaver/begrep.js,oppgaver/prove.js,oppgaver/tidligere.js,oppgaver/eksamen.js"
+    return hode("Tidligere eksamener i Fysikk 2", "Tidligere eksamener i Fysikk 2 fra Utdanningsdirektoratet med nye figurer, løsningsforslag og rettemanual. Ta et helt sett på tid, øv på flervalg, eller løs én oppgave om gangen.", "Tidligere eksamener i Fysikk 2").replace(SKRIPT, skript) + """<h1>Tidligere eksamener i Fysikk 2</h1>
+<p class="ingress">Eksamenene i Fysikk 2 fra våren 2023 og framover, med løsningsforslag og rettemanual. Ta et helt sett på tid, øv på flervalgsoppgavene, eller løs én oppgave om gangen lenger ned på siden. Vil du ha en blandet prøve, kan du <a href="prove.html?forvalg=eksamen">lage et eksamenssett</a>.</p>
+
+<div id="opg-app" class="opg-app" data-modus="tidligere"><div id="eks-tidligere"></div></div>
 
 <section id="eks-bank" class="eks-bank" aria-labelledby="eks-bank-h"></section>
 
 <div class="tekst opplegg opg-under">
-  <h2>Slik virker det</h2>
+  <h2>Om oppgavene</h2>
   <ul>
-    <li><strong>Del 1</strong> (2 timer) er uten hjelpemidler. Den har 20 flervalgsoppgaver fra <a href="../undervisningsopplegg.html">begrepstestene</a>, som gir ½ poeng hver, og noen korte oppgaver der tallene er valgt så du kan regne for hånd.</li>
-    <li><strong>Del 2</strong> (3 timer) har sammensatte oppgaver med omtrent 34 poeng til sammen. Poengene står ved hver deloppgave. Regnesvar skriver du med enhet, og de rettes automatisk. Riktig verdi med for få gjeldende siffer gir halve poengene.</li>
-    <li><strong>Forklar, vis at og programmering</strong> rettes med egenvurdering. Når du har levert, ser du løsningsforslaget og punktene i rettemanualen. Du krysser av for punktene svaret ditt har med, og får poeng for dem. Vær streng med deg selv: står det ikke i svaret, får du ikke poenget.</li>
-    <li><strong>Kapitler.</strong> En oppgave er bare med når alle kapitlene den bruker, er krysset av. Har dere ikke hatt alle kapitlene ennå, blir det færre eksamensoppgaver å velge mellom, og del 2 fylles på med oppgaver fra oppgavegeneratoren.</li>
-    <li><strong>Tidligere eksamener.</strong> Du kan ta en hel tidligere eksamen fra Utdanningsdirektoratet (velg den under «Sett»), eller øve på enkeltoppgaver fra den. Oppgaveteksten er hentet fra eksamenssettet, med kilde. Figurene er tegnet på nytt, og løsningsforslagene og rettemanualene er laget for fysikklab.no. Poengene for oppgave 2 og del 2 følger eksamenssettet, og hvert flervalgsspørsmål gir ½ poeng.</li>
-    <li><strong>Egne oppgaver.</strong> De andre oppgavene er laget for fysikklab.no. Tallene trekkes tilfeldig, så du kan ta den samme oppgaven flere ganger med nye tall. Konstantene er de samme som i <a href="../opplegg/formelsamling.html">formelsamlingen</a>.</li>
+    <li><strong>Kilde.</strong> Oppgaveteksten er hentet fra eksamenssettene til Utdanningsdirektoratet, og hver oppgave viser hvilken eksamen den er fra. Figurene er tegnet på nytt, og løsningsforslagene og rettemanualene er laget for fysikklab.no. De er ikke Udirs sensorveiledning.</li>
+    <li><strong>Poeng.</strong> Hvert flervalgsspørsmål gir ½ poeng. Poengene for oppgave 2 og del 2 følger eksamenssettet. Settene fra 2023 og 2024 har ikke poeng, og der er fordelingen fysikklab.no sin.</li>
+    <li><strong>Forklar, vis at og programmering</strong> rettes med egenvurdering: du ser løsningsforslaget og punktene i rettemanualen og krysser av for det svaret ditt har med.</li>
+    <li><strong>Egne oppgaver.</strong> Enkeltoppgavene har også sammensatte oppgaver laget for fysikklab.no. Der trekkes tallene tilfeldig, så du kan ta oppgaven flere ganger.</li>
+    <li><strong>Feil?</strong> Finner du en feil i en fasit eller et løsningsforslag, kan du melde fra med lenken nederst på siden.</li>
     <li><strong>Lagring.</strong> Svarene lagres bare i nettleseren din. Ingenting sendes til fysikklab.no.</li>
-    <li><strong>For lærere.</strong> Skriv ut settet og løsningsforslaget med rettemanual, eller del lenken, så alle elevene får de samme oppgavene.</li>
   </ul>
 </div>
 """
 
 def bygg(UT):
     """Skriver kildefilene til sidene i oppgaver/ i mappa UT."""
-    sider = {"index": side_oversikt(), "laerer": side_laerer(), "sett": side_sett(), "heldag": side_heldag(), "eksamen": side_eksamen()}
+    sider = {"index": side_oversikt(), "laerer": side_laerer(), "sett": side_sett(), "prove": side_prove(), "heldag": side_heldag(), "eksamen": side_eksamen()}
     for fag, kap, tid, navn, beskr, lenker in TEMAER:
         sider[tid] = side_tema(fag, kap, tid, navn, beskr, lenker)
     for navn, s in sider.items():

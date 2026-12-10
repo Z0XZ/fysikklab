@@ -3,7 +3,8 @@
 //   ov      temasidene: én oppgave om gangen med nye tall, valg av oppgavetype, nivå og svarform
 //   laerer  generatoren: velg oppgaver, se settet, skriv ut oppgaver og løsningsforslag, del en lenke
 //   sett    elevsiden for et delt sett (oppgaver/sett?k=...)
-//   heldag  øv til heldagsprøve: styres av js/oppgaver/prove.js, som bruker hjelpefunksjonene i OPPG_SIDE
+//   prove   lag prøve (heldagsprøve og eksamen): styres av js/oppgaver/prove.js, som bruker hjelpefunksjonene i OPPG_SIDE
+//   tidligere  tidligere eksamener: styres av js/oppgaver/tidligere.js og eksamen.js
 // Et sett ligger i lenken (k), kodet med OPPG.kodSett i motor.js. Variant 1 bruker frøet, variant n bruker bland(frø, n).
 (function () {
   "use strict";
@@ -560,7 +561,7 @@
     tegn();
   }
 
-  // Til heldagsprøven (js/oppgaver/prove.js), som bruker samme utskrift og løsningsforslag
+  // Til prøvene (js/oppgaver/prove.js) og tidligere eksamener, som bruker samme utskrift og løsningsforslag
   window.OPPG_SIDE = { tekstHtml, ingressHtml, delPoeng, kryssAndel, punktListe, poengTekst, esc, tema, visOppgave, utskrift, skriv, svarTekst, konstanter, settLenke, ENHET_VALG, PREFIKS_VALG, BOKSTAV };
 
   if (app.dataset.modus === "ov") ov();

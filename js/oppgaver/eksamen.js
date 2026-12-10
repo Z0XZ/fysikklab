@@ -1,5 +1,5 @@
-// Eksamensøving i Fysikk 2 (fysikklab.no/oppgaver/eksamen): banken med enkeltoppgaver under oppsettet.
-// Lastes etter motoren, eksamen-f2.js og side.js. Settet (del 1 + del 2) styres av prove.js.
+// Tidligere eksamener i Fysikk 2 (fysikklab.no/oppgaver/eksamen): banken med enkeltoppgaver under hele sett og flervalgsdrill.
+// Lastes etter motoren, eksamen-f2.js og side.js. Hele sett og flervalgsdrillen styres av tidligere.js, og prøvene av prove.js (oppgaver/prove).
 //
 // Eleven filtrerer på kapittel, oppgavetype og del, og åpner én oppgave om gangen. Oppgaven vises med visOppgave
 // fra side.js: regnesvar sjekkes med en gang, og forklaringer vurderes mot rettemanualen.

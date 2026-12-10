@@ -3,8 +3,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Øv til heldagsprøve – fysikklab.no</title>
-  <meta name="description" content="Øv til heldagsprøve i Fysikk 1 og Fysikk 2: velg kapitlene dere har hatt, og få en prøve med del 1 uten formelsamling og del 2 med lengre oppgaver. Lever og få poeng og løsningsforslag, eller skriv ut med fasit.">
+  <title>Lag prøve – fysikklab.no</title>
+  <meta name="description" content="Øv til heldagsprøve: siden er flyttet til Lag prøve.">
+  <meta name="robots" content="noindex">
   <script src="../js/tema.js"></script>
   <link rel="stylesheet" href="../css/style.css">
   <link rel="icon" href="../favicon.ico" sizes="32x32">
@@ -31,24 +32,15 @@
   <main id="innhold">
     <section class="side sim-side">
       <div class="ramme">
-        <p class="brodsmuler"><a href="../oppgaver/">Oppgaver</a> / Øv til heldagsprøve</p>
-        <h1>Øv til heldagsprøve</h1>
-        <p class="ingress">Velg faget og kapitlene dere har hatt, og få en øvingsprøve med to deler, som på en heldagsprøve. Del 1 har korte flervalgsoppgaver der du kan bruke kalkulator, men ikke formelsamling. Del 2 har lengre regneoppgaver der du kan bruke både formelsamling og kalkulator. Du ser ingen fasit før du har levert. Da får du poeng og fullt løsningsforslag.</p>
-
-        <div id="opg-app" class="opg-app" data-modus="heldag">
-          <noscript><p class="jk-merknad">Prøven trenger JavaScript.</p></noscript>
-        </div>
-
-        <div class="tekst opplegg opg-under">
-          <h2>Slik virker det</h2>
-          <ul>
-            <li><strong>Del 1</strong> har spørsmål fra <a href="../undervisningsopplegg">begrepstestene</a> og korte regneoppgaver med svaralternativer. Den skal løses uten formelsamling, men du kan bruke kalkulator, fordi tallene er tilfeldige. Som på eksamen i Fysikk 2 gir hvert riktig svar ½ poeng.</li>
-            <li><strong>Del 2</strong> har lengre oppgaver på nivå 2 og 3. Du skriver svaret med enhet. Svaret er riktig når det stemmer med fasiten avrundet til riktig antall gjeldende siffer. Poengene følger arbeidsmengden: en regnedel gir 1–3 poeng etter hvor mange trinn løsningen har, og en deloppgave med svaralternativer gir ½ poeng. Poengene står ved hver deloppgave. Riktig verdi med for få siffer gir halve poengene.</li>
-            <li><strong>Varighet.</strong> Velg hvor lang prøven skal være, fra en skoletime til fem timer som på eksamen, eller velg minuttene selv. Antallet oppgaver følger tiden: omtrent 5 minutter per oppgave i del 1 og 6 minutter per poeng i del 2. Når tiden er ute, får du beskjed, men du kan fortsette.</li>
-            <li><strong>Lagring.</strong> Svarene lagres bare i nettleseren din, så du kan laste siden på nytt uten å miste dem. Ingenting sendes til fysikklab.no.</li>
-            <li><strong>For lærere.</strong> Skriv ut prøven og løsningsforslaget, eller del lenken, så alle elevene får de samme oppgavene. Lenken er ikke låst, så bruk utskrift hvis prøven skal telle.</li>
-          </ul>
-        </div>
+        <p class="brodsmuler"><a href="../oppgaver/">Oppgaver</a> / Lag prøve</p>
+        <h1>Lag prøve</h1>
+        <p>Siden har flyttet. <a id="videre" href="prove?forvalg=heldag">Gå til Lag prøve</a>.</p>
+        <script>
+          (function () {
+            var s = location.search || "?forvalg=heldag";
+            location.replace("prove" + s + location.hash);
+          })();
+        </script>
       </div>
     </section>
   </main>
@@ -76,7 +68,5 @@
   <script src="../js/oppgaver/f2-elektromagnetisme.js"></script>
   <script src="../js/oppgaver/f2-kvantefysikk.js"></script>
   <script src="../js/oppgaver/side.js"></script>
-  <script src="../js/oppgaver/begrep.js"></script>
-  <script src="../js/oppgaver/prove.js"></script>
 </body>
 </html>

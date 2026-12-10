@@ -1371,3 +1371,90 @@ h2[data-tid]::after { content: attr(data-tid); display: inline-block; vertical-a
 @media print { .opg-kontroller, .opg-hjelp, .opg-handlinger { display: none; } }
 .opg-alt-t { flex: 1; min-width: 0; }
 .opg-data thead th { white-space: normal; min-width: 5.5rem; text-align: left; vertical-align: bottom; font-size: .875rem; }
+
+/* Lag prøve og tidligere eksamener */
+.eks-settliste { list-style: none; padding: 0; margin: .6rem 0 1rem; display: grid; gap: .4rem; }
+.eks-settliste li { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .4rem 1rem; padding: .5rem .75rem; border: 1px solid var(--linje, #ddd); border-radius: 6px; }
+.eks-settliste .knapper { display: flex; flex-wrap: wrap; gap: .4rem; margin: 0; }
+.hd-kilder { border: 1px solid var(--linje, #ddd); border-radius: 6px; padding: .3rem .8rem .5rem; margin: 0; }
+.hd-kilder legend { padding: 0 .3rem; }
+.hd-kilder small { display: block; margin-top: .2rem; }
+#hd-forvalgtekst { margin: .3rem 0 .6rem; }
+.eks-kilde { font-size: .85rem; margin: .2rem 0 .4rem; }
+
+/* ---------- Fysikkspill (spill/treff-maalet) ---------- */
+.treff-valg { display: flex; flex-wrap: wrap; gap: .75rem 1.5rem; margin: 1.25rem 0 1rem; }
+.treff-gruppe { display: flex; flex-wrap: wrap; gap: .4rem; }
+.treff-gruppe .knapp { padding: .4rem 1rem; }
+.treff-gruppe .knapp[aria-pressed="true"] { background: var(--blekk); color: var(--papir); border-color: var(--blekk); }
+.treff-ovvalg { display: flex; flex-wrap: wrap; align-items: end; gap: .75rem; margin-bottom: 1rem; }
+.treff-ovvalg label { font-size: .875rem; }
+.treff-ovvalg select { display: block; margin-top: .3rem; font: inherit; padding: .35rem .5rem; background: var(--flate); color: var(--blekk); border: 1px solid var(--rute-sterk); border-radius: 4px; }
+.treff-ovvalg .knapp { padding: .4rem 1rem; }
+.treff-spill { padding: 0; }
+.treff-topp { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: .5rem; padding: .9rem 1.1rem 0; }
+.treff-topp h2 { margin: 0; font-size: 1.2rem; }
+.treff-framdrift { font-family: var(--mono); font-size: .875rem; color: var(--dempet); }
+.treff-oppg { margin: .5rem 1.1rem .75rem; max-width: 70ch; }
+.sim canvas.treff-lerret { aspect-ratio: 2 / 1; border-top: 1px solid var(--rute); border-bottom: 1px solid var(--rute); }
+.treff-skjema { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; padding: .9rem 1.1rem 0; }
+.treff-symbol { font-family: var(--serif, serif); font-style: italic; font-size: 1.15rem; }
+.treff-skjema input { width: 9rem; font: inherit; font-size: 1.05rem; padding: .4rem .55rem; background: var(--papir); color: var(--blekk); border: 1px solid var(--rute-sterk); border-radius: 4px; }
+.treff-enhet { font-size: 1.05rem; min-width: 2.5rem; }
+.treff-skjema .knapp { padding: .45rem 1.3rem; }
+.treff-leses { flex-basis: 100%; font-size: .8125rem; color: var(--dempet); min-height: 1.2em; }
+.treff-resultat { margin: .5rem 1.1rem 0; padding: 0; }
+.treff-resultat:not(:empty) { padding: .65rem .85rem; border-radius: 4px; border-left: 4px solid var(--rute-sterk); background: var(--papir); }
+.treff-resultat.treff { border-left-color: var(--f1); }
+.treff-resultat.nesten { border-left-color: var(--f2); }
+.treff-avvik { display: block; font-size: .875rem; color: var(--dempet); margin-top: .2rem; }
+.treff-knapper { display: flex; flex-wrap: wrap; gap: .5rem; padding: .75rem 1.1rem 0; }
+.treff-knapper .knapp { padding: .4rem 1.1rem; }
+.treff-los { margin: .75rem 1.1rem 1rem; }
+.treff-los summary { cursor: pointer; font-weight: 600; }
+.treff-los p { margin: .4rem 0; }
+.treff-spill > :last-child { margin-bottom: 1rem; }
+.treff-boks { margin: 1.25rem 0; padding: 1rem 1.2rem; background: var(--flate); border: 1px solid var(--rute-sterk); border-radius: 6px; }
+.treff-boks h2 { margin-top: 0; font-size: 1.2rem; }
+.treff-sum { font-size: 1.5rem; font-weight: 600; margin: .25rem 0 .5rem; }
+.treff-sluttliste { margin: 0 0 1rem; padding-left: 1.2rem; }
+.treff-lagre { display: grid; gap: .6rem; max-width: 30rem; }
+.treff-lagre label, .treff-tl-valg label { font-size: .875rem; }
+.treff-lagre input, .treff-tl-valg input, .treff-tl-valg select { display: block; width: 100%; margin-top: .25rem; font: inherit; padding: .35rem .5rem; background: var(--papir); color: var(--blekk); border: 1px solid var(--rute-sterk); border-radius: 4px; box-sizing: border-box; }
+.treff-lagre .knapp { justify-self: start; }
+.treff-tl-valg { display: flex; flex-wrap: wrap; gap: .75rem; margin-bottom: .75rem; }
+.treff-tl-valg label { width: 12rem; }
+.treff-tabell { width: 100%; border-collapse: collapse; font-size: .9375rem; }
+.treff-tabell th, .treff-tabell td { text-align: left; padding: .35rem .5rem; border-bottom: 1px solid var(--rute); }
+.treff-tabell td:nth-child(4), .treff-tabell td:nth-child(5), .treff-tabell th:nth-child(4), .treff-tabell th:nth-child(5) { text-align: right; font-variant-numeric: tabular-nums; }
+.treff-dempet { color: var(--dempet); font-size: .9375rem; }
+@media (max-width: 600px) {
+  .sim canvas.treff-lerret { aspect-ratio: 4 / 3; }
+  .treff-tabell th:nth-child(6), .treff-tabell td:nth-child(6), .treff-tabell th:nth-child(3), .treff-tabell td:nth-child(3) { display: none; }
+}
+.treff [hidden] { display: none !important; }
+
+/* ---------- Fysikkspill: Oppdrag (spill/oppdrag) ---------- */
+.oppdrag-liste { display: grid; grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); gap: .75rem; margin-bottom: 1.5rem; }
+.oppdrag-kort { display: grid; gap: .35rem; align-content: start; text-align: left; font: inherit; color: var(--blekk); padding: .9rem 1rem; background: var(--flate); border: 1px solid var(--rute-sterk); border-radius: 6px; cursor: pointer; }
+.oppdrag-kort:hover, .oppdrag-kort:focus-visible { border-color: var(--blekk); }
+.oppdrag-kort .fag-merke { justify-self: start; }
+.oppdrag-navn { font-weight: 600; font-size: 1.1rem; }
+.oppdrag-beste { font-size: .875rem; color: var(--dempet); }
+.oppdrag-topp { padding: 0; }
+.oppdrag-intro { margin: .75rem 0; max-width: 70ch; }
+.oppdrag-logg { margin: 0 0 .75rem; padding-left: 1.4rem; font-family: var(--mono); font-size: .875rem; color: var(--dempet); }
+.oppdrag-logg:empty { display: none; }
+.oppdrag-tekst { font-weight: 600; max-width: 70ch; margin: .75rem 0 0; }
+.oppdrag-skjema { padding: .75rem 0 0; }
+.oppdrag-spill .treff-resultat, .oppdrag-spill .treff-knapper { margin-left: 0; margin-right: 0; padding-left: 0; }
+.oppdrag-spill .treff-resultat:not(:empty) { padding-left: .85rem; }
+.oppdrag-hjelp p { margin: .4rem 0; }
+.oppdrag-avbryt { margin-top: 1.25rem; }
+.oppdrag-avbryt .knapp { padding: .3rem .9rem; font-size: .875rem; }
+.oppdrag-stjerner { color: var(--f1); letter-spacing: .1em; }
+.oppdrag-spill h3 { margin-top: 0; }
+.treff-deler { display: contents; }
+.treff-del { display: inline-flex; flex-wrap: wrap; align-items: center; gap: .4rem; margin-right: .75rem; }
+.treff-del input { width: 7rem; }
+.treff-del select { font: inherit; padding: .4rem .45rem; background: var(--papir); color: var(--blekk); border: 1px solid var(--rute-sterk); border-radius: 4px; }
