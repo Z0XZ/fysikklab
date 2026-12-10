@@ -4,6 +4,9 @@
 # Med alle sidene menes alle .html-filer i repoet unntatt jupyter/, jupyterlite/, bygg/ og elevark/, sider med
 # robots: noindex og sider som bare sender videre (meta refresh). Håndskrevne sider kommer altså også med.
 import os, re, json, subprocess, html, datetime
+import sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from spilltips import sett_inn as spilltips
 from html.parser import HTMLParser
 
 HER = os.path.dirname(os.path.abspath(__file__))
@@ -91,7 +94,7 @@ def lag():
     indeks, kart = [], []
     for sti in sider():
         tekst = open(os.path.join(ROT, sti), encoding="utf-8").read()
-        ny = kanonisk(tekst, sti)
+        ny = kanonisk(spilltips(tekst, sti), sti)
         if ny != tekst: open(os.path.join(ROT, sti), "w", encoding="utf-8").write(ny)
         p = Les(); p.feed(ny)
         f = p.f

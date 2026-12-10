@@ -320,6 +320,12 @@ a.fag-kort:hover h3 { color: var(--farge); }
 .fasit > ol { margin: 0; padding: 0 1rem 0 2.5rem; }
 .fasit > ol li { margin-bottom: .75rem; }
 .fasit > p { padding: 0 1rem 1rem; color: var(--dempet); }
+/* «Prøv deg i et spill» foran løsningsforslaget (settes inn av bygg/spilltips.py) */
+.spill-tips { margin-top: 2rem; max-width: 42em; padding: .75rem 1rem; border-left: 3px solid var(--f1); background: var(--flate); border-radius: 0 6px 6px 0; }
+.spill-tips p { margin: .25rem 0; }
+.spill-tips .spill-tips-tittel { margin-top: 0; font-weight: 600; }
+.spill-tips + .fasit { margin-top: 1.25rem; }
+@media print { .spill-tips { display: none; } }
 
 @media (max-width: 760px) {
   .sim-panel { grid-template-columns: minmax(0, 1fr); }

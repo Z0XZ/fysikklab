@@ -136,7 +136,7 @@ def main():
         s = elevark_lenke(s, mappe, navn)
         s = uten_html(s)
         mål = os.path.join(ROT, mappe, navn + ".html")
-        s = modul("indeks").kanonisk(s, os.path.relpath(mål, ROT))
+        s = modul("indeks").kanonisk(modul("spilltips").sett_inn(s, os.path.relpath(mål, ROT)), os.path.relpath(mål, ROT))
         gammel = open(mål, encoding="utf-8").read() if os.path.exists(mål) else ""
         if s != gammel:
             endret += 1

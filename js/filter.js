@@ -5,7 +5,7 @@
 // Blokker uten fag (for eksempel «Til læreren») vises alltid når ingen tema er valgt.
 // En blokk uten fag med data-kategori får i tillegg sin egen knapp i temaraden.
 // Et kort kan høre til flere temaer med data-tema="Elektriske felt og krefter|Magnetiske felt og krefter",
-// og til begge fagene med data-fag="begge".
+// og til begge fagene med data-fag="begge". I en blokk uten fag kan et kort få sitt eget fag med data-fag="f1" eller "f2".
 // Faget er det samme valget som i nedfallsmenyen øverst (window.Fag i js/tema.js), så det følger med fra side til side.
 // Valgene står også i adressen (?fag=f2&tema=sirkelbevegelse&type=forsok&sok=mobil), så en filtrert side kan deles som lenke.
 // Formelsamlingen bruker samme filter med <ul class="fm-liste"> i stedet for kortlista, og data-sokhint for teksten i søkefeltet.
@@ -37,7 +37,7 @@
     if (navn && !temaer.some((t) => t.id === slug(navn) && t.fag === fag)) temaer.push({ navn, fag, id: slug(navn) });
     for (const li of b.querySelectorAll(LI)) {
       const egne = (li.dataset.tema || "").split("|").map((s) => s.trim()).filter(Boolean);
-      kort.push({ li, blokk: b, type: li.dataset.type || "", fag: li.dataset.fag === "begge" ? null : fag, tema: egne.length ? egne.map(slug) : navn ? [slug(navn)] : [], tekst: normal(li.textContent) });
+      kort.push({ li, blokk: b, type: li.dataset.type || "", fag: li.dataset.fag === "begge" ? null : li.dataset.fag || fag, tema: egne.length ? egne.map(slug) : navn ? [slug(navn)] : [], tekst: normal(li.textContent) });
     }
     return { b, fag, generell, egen };
   });
