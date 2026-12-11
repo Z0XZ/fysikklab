@@ -10,10 +10,12 @@
 // Valgene står også i adressen (?fag=f2&tema=sirkelbevegelse&type=forsok&sok=mobil), så en filtrert side kan deles som lenke.
 // Formelsamlingen bruker samme filter med <ul class="fm-liste"> i stedet for kortlista, og data-sokhint for teksten i søkefeltet.
 // Kort med data-type="forsok|okt|repetisjon|begrepstest" gir en ekstra rad med typer (på undervisningsopplegg).
+// En side med bare én blokk får filter hvis kortene har data-fag (for eksempel spilloversikten). Temaraden vises bare
+// når det er minst to temaer å velge mellom.
 
 (function () {
   const blokker = [...document.querySelectorAll(".tema-blokk")];
-  if (blokker.length < 2) return;
+  if (blokker.length < 2 && !document.querySelector(".tema-blokk li[data-fag]")) return;
   const kurs = document.querySelector("h1.kurs-tittel");
   const sideFag = kurs ? (kurs.classList.contains("f2") ? "f2" : "f1") : null;
   const FAGNAVN = { f1: "Fysikk 1", f2: "Fysikk 2" };
@@ -41,7 +43,7 @@
     }
     return { b, fag, generell, egen };
   });
-  const fagFinnes = new Set(info.map((x) => x.fag).filter(Boolean));
+  const fagFinnes = new Set([...info.map((x) => x.fag), ...kort.map((k) => k.fag)].filter(Boolean));
   const visFag = !sideFag && fagFinnes.size > 1;
   const TYPER = [["forsok", "Forsøk"], ["okt", "Økter"], ["repetisjon", "Repetisjon"], ["begrepstest", "Begrepstester"]].filter(([t]) => kort.some((k) => k.type === t));
 
@@ -52,7 +54,7 @@
   ramme.setAttribute("aria-label", "Filtrer innholdet på siden");
   ramme.innerHTML =
     (visFag ? `<div class="filter-rad" role="group" aria-label="Fag"><span class="filter-etikett">Fag</span><button type="button" class="filter-knapp" data-fag="">Alle</button>${[...fagFinnes].sort().map((f) => `<button type="button" class="filter-knapp ${f}" data-fag="${f}">${FAGNAVN[f]}</button>`).join("")}<span class="filter-merknad">Valget huskes på alle sidene og kan også endres i menyen øverst.</span></div>` : "") +
-    `<div class="filter-rad" role="group" aria-label="Tema"><span class="filter-etikett">Tema</span><button type="button" class="filter-knapp" data-tema="">Alle</button>${temaer.map((t) => `<button type="button" class="filter-knapp ${t.fag || ""}" data-tema="${t.id}" data-temafag="${t.fag || ""}">${t.navn}</button>`).join("")}</div>` +
+    (temaer.length < 2 ? "" : `<div class="filter-rad" role="group" aria-label="Tema"><span class="filter-etikett">Tema</span><button type="button" class="filter-knapp" data-tema="">Alle</button>${temaer.map((t) => `<button type="button" class="filter-knapp ${t.fag || ""}" data-tema="${t.id}" data-temafag="${t.fag || ""}">${t.navn}</button>`).join("")}</div>`) +
     (TYPER.length > 1 ? `<div class="filter-rad" role="group" aria-label="Type"><span class="filter-etikett">Type</span><button type="button" class="filter-knapp" data-type="">Alle</button>${TYPER.map(([t, n]) => `<button type="button" class="filter-knapp ${t}" data-type="${t}">${n}</button>`).join("")}</div>` : "") +
     `<div class="filter-rad"><label class="filter-etikett" for="filter-sok">Søk</label><input id="filter-sok" class="filter-sok" type="search" placeholder="${sokhint}" autocomplete="off"><span class="filter-antall" aria-live="polite"></span></div>`;
   blokker[0].parentNode.insertBefore(ramme, blokker[0]);
