@@ -1443,6 +1443,8 @@ h2[data-tid]::after { content: attr(data-tid); display: inline-block; vertical-a
 /* ---------- Fysikkspill: Oppdrag (spill/oppdrag) ---------- */
 .oppdrag-liste { display: grid; grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); gap: .75rem; margin-bottom: 1.5rem; }
 .oppdrag-kort { display: grid; gap: .35rem; align-content: start; text-align: left; font: inherit; color: var(--blekk); padding: .9rem 1rem; background: var(--flate); border: 1px solid var(--rute-sterk); border-radius: 6px; cursor: pointer; }
+.oppdrag-kort[hidden] { display: none; }
+.oppdrag .filter { margin: 0 0 1rem; }
 .oppdrag-kort:hover, .oppdrag-kort:focus-visible { border-color: var(--blekk); }
 .oppdrag-kort .fag-merke { justify-self: start; }
 .oppdrag-navn { font-weight: 600; font-size: 1.1rem; }

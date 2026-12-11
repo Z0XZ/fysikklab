@@ -215,14 +215,49 @@ if (typeof module !== "undefined") module.exports = OPPDRAG;
   const stjerneTekst = (n) => "★".repeat(n) + "☆".repeat(3 - n);
   const tid = (sek) => `${Math.floor(sek / 60)}:${String(sek % 60).padStart(2, "0")}`;
 
+  // Fagfilter over lista, som på spilloversikten (js/filter.js). Valget er det samme som i menyen øverst (window.Fag).
+  const FAGKODE = { "Fysikk 1": "f1", "Fysikk 2": "f2" };
+  const fagNa = () => (window.Fag ? window.Fag.hent() : new URLSearchParams(location.search).get("fag") || "");
+  function lagFilter() {
+    const f = document.createElement("div");
+    f.className = "filter"; f.setAttribute("role", "search"); f.setAttribute("aria-label", "Filtrer oppdragene");
+    f.innerHTML = '<div class="filter-rad" role="group" aria-label="Fag"><span class="filter-etikett">Fag</span>' +
+      '<button type="button" class="filter-knapp" data-fag="">Alle</button><button type="button" class="filter-knapp f1" data-fag="f1">Fysikk 1</button>' +
+      '<button type="button" class="filter-knapp f2" data-fag="f2">Fysikk 2</button><span class="filter-antall" aria-live="polite"></span></div>';
+    $("op-liste").before(f);
+    f.addEventListener("click", (e) => {
+      const k = e.target.closest("[data-fag]"); if (!k) return;
+      if (window.Fag) { window.Fag.sett(k.dataset.fag); filtrer(); } else filtrer(k.dataset.fag);
+    });
+    window.addEventListener("fagendring", () => filtrer());
+    return f;
+  }
+  let filterRamme = null;
+  function filtrer(valgt = fagNa()) {
+    for (const k of filterRamme.querySelectorAll("[data-fag]")) k.setAttribute("aria-pressed", String(k.dataset.fag === valgt));
+    let vist = 0;
+    for (const k of $("op-liste").querySelectorAll("[data-id]")) {
+      const op = LISTE.find((o) => o.id === k.dataset.id);
+      k.hidden = !!valgt && FAGKODE[op.fag] !== valgt;
+      if (!k.hidden) vist++;
+    }
+    filterRamme.querySelector(".filter-antall").textContent = valgt ? `Viser ${vist} av ${LISTE.length}` : "";
+    const q = new URLSearchParams(location.search);
+    valgt ? q.set("fag", valgt) : q.delete("fag");
+    const t = q.toString();
+    history.replaceState(null, "", location.pathname + (t ? "?" + t : "") + location.hash);
+  }
+
   function visListe() {
     const b = beste();
+    if (!filterRamme) filterRamme = lagFilter();
     $("op-liste").innerHTML = LISTE.map((o) => {
       const r = b[o.id];
       return `<button type="button" class="oppdrag-kort" data-id="${o.id}"><span class="fag-merke">${o.fag}</span><span class="oppdrag-navn">${o.navn}</span><span>${o.kort}</span>` +
         `<span class="oppdrag-beste">${r ? `Beste: <span aria-label="${r.stjerner} av 3 stjerner">${stjerneTekst(r.stjerner)}</span> ${r.poeng} poeng, ${tid(r.sek)}` : "Ikke spilt ennå"}</span></button>`;
     }).join("");
     for (const k of $("op-liste").querySelectorAll("[data-id]")) k.addEventListener("click", () => start(k.dataset.id));
+    filtrer();
   }
 
   function oppdaterStatus() {
