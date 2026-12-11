@@ -1,11 +1,14 @@
 -- Fysikkspill på fysikklab.no: konkurransen og topplisten i «Treff målet» (fysikklab.no/spill/treff-maalet)
 -- «Feltlabyrinten» (spill/feltlabyrinten, banen 'felt'), «Rett i bane» (spill/rett-i-bane, banen 'bane') og
--- «Berg-og-dal-banen» (spill/berg-og-dalbane, banene 'dal1' og 'dal2').
+-- «Berg-og-dal-banen» (spill/berg-og-dalbane, banene 'dal1' og 'dal2'), «La det bli lys» (spill/la-det-bli-lys, banen 'strom') og
+-- «Perfekt temperatur» (spill/perfekt-temperatur, banen 'varme'), «Spektrallampa» (spill/spektrallampa, banen 'spektrum'),
+-- «Stjerneovnen» (spill/stjerneovnen, banen 'fusjon') og «Gullhårplaneten» (spill/gullhaarplaneten, banen 'straling').
 -- Lim inn hele fila i SQL Editor i Supabase (samme prosjekt som joulekalenderen og avstemningen) og trykk Run. Fila kan kjøres på nytt.
 --
 -- Slik virker det: Serveren trekker tallene til alle brettene og regner ut fasit (fl_treff_brett). Nettsiden får bare tallene.
 -- Eleven sender ett svar per brett (fl_treff_svar), og serveren gir poengene. Derfor kan ingen prøve seg fram eller sende inn
--- en poengsum selv. Tallene trekkes på samme måte som i js/spill/treff-brett.js, felt-brett.js, bane-brett.js og dal-brett.js. Endrer du et brett der,
+-- en poengsum selv. Tallene trekkes på samme måte som i js/spill/treff-brett.js, felt-brett.js, bane-brett.js, dal-brett.js,
+-- strom-brett.js, varme-brett.js, spektrum-brett.js, fusjon-brett.js og straling-brett.js. Endrer du et brett der,
 -- må du endre det her også.
 --
 -- Personvern: Det lagres ingen IP-adresse eller nettleserinformasjon. Navn, skole og gruppe er frivillige og blir bare lagret
@@ -27,7 +30,7 @@ create table if not exists fl_treff_runder (
 );
 -- Gyldige baner (lagt inn på nytt, så fila virker også på en tabell fra en eldre versjon)
 alter table fl_treff_runder drop constraint if exists fl_treff_runder_bane_check;
-alter table fl_treff_runder add constraint fl_treff_runder_bane_check check (bane in ('f1', 'f2', 'felt', 'bane', 'dal1', 'dal2'));
+alter table fl_treff_runder add constraint fl_treff_runder_bane_check check (bane in ('f1', 'f2', 'felt', 'bane', 'dal1', 'dal2', 'strom', 'varme', 'spektrum', 'fusjon', 'straling'));
 create index if not exists fl_treff_runder_liste on fl_treff_runder (bane, poeng desc) where lagret is not null;
 
 alter table fl_treff_runder enable row level security;
@@ -54,6 +57,15 @@ declare
   hhi constant int[] := array[2000, 1500, 800];
   olo constant int[] := array[0, 200, 100];
   ohi constant int[] := array[0, 3000, 1500];
+  -- Spektrallampa, Stjerneovnen og Gullhårplaneten: konstantene i formelsamlingen (bygg/formelsamling.py)
+  hp constant float8 := 6.63e-34; lys constant float8 := 3.0e8; bohr constant float8 := 2.18e-18; sig constant float8 := 5.67e-8;
+  laserl constant float8[] := array[405, 450, 520, 532, 635, 650];                                     -- LASER i spektrum-brett.js
+  dmr constant float8[] := array[0.018883, 0.00351, 0.00433, 0.019703, 0.024019, 0.018622, 0.013805];   -- REAK i fusjon-brett.js
+  kjz constant int[] := array[1, 1, 2, 2, 3, 3, 6, 8, 26, 28, 92, 92];                                   -- KJ i fusjon-brett.js
+  kja constant int[] := array[2, 3, 3, 4, 6, 7, 12, 16, 56, 62, 235, 238];
+  kjm constant float8[] := array[2.014102, 3.016049, 3.016029, 4.002603, 6.015123, 7.016003, 12.0, 15.994915, 55.934936, 61.928345, 235.04393, 238.050788];
+  lv float8[];
+  k1 int; k2 int;
   n int;
   a float8; b float8; c float8; x float8; y float8; z float8; w float8;
   i int := 0;
@@ -233,6 +245,152 @@ begin
         if x between 10 and 60 then
           return jsonb_build_object('type', t, 'p', jsonb_build_object('v', a, 'r', b), 'fasit', jsonb_build_array(x));
         end if;
+      -- La det bli lys (strom-brett.js)
+      when 'formotstand' then
+        a := (array[3.0, 4.5, 6.0, 9.0, 12.0])[fl_treff_heltall(0, 4)::int + 1]; b := fl_treff_tall(0.5, 6, 1); c := (array[9.0, 12.0, 24.0])[fl_treff_heltall(0, 2)::int + 1];
+        if c >= 1.3 * a and abs(c - 2 * a) >= 0.05 * a then
+          return jsonb_build_object('type', t, 'p', jsonb_build_object('UL', a, 'P', b, 'U', c), 'fasit', jsonb_build_array((c - a) * a / b));
+        end if;
+      when 'parallell' then
+        a := fl_treff_heltall(50, 500, 10); b := fl_treff_heltall(20, 400, 5);
+        if b / a between 0.2 and 0.8 then
+          x := a * b / (a - b);
+          if abs(a - b - x) / x >= 0.05 then
+            return jsonb_build_object('type', t, 'p', jsonb_build_object('R1', a, 'Rt', b), 'fasit', jsonb_build_array(x));
+          end if;
+        end if;
+      when 'sikring' then
+        a := (array[10, 13, 16, 20])[fl_treff_heltall(0, 3)::int + 1]; b := fl_treff_heltall(500, 2000, 100); n := fl_treff_heltall(0, 3)::int; c := fl_treff_heltall(60, 400, 10);
+        x := 230 * a - b - c;
+        if x between 800 and 3000 then
+          return jsonb_build_object('type', t, 'p', jsonb_build_object('Is', a, 'P1', b, 'a', n, 'P2', c), 'fasit', jsonb_build_array(x));
+        end if;
+      when 'polspenning' then
+        a := fl_treff_tall(4.5, 12, 1); b := fl_treff_tall(0.2, 1.5, 2); c := fl_treff_tall(ceil(0.6 * a * 10) / 10, floor(0.9 * a * 10) / 10, 1);
+        if c < a then
+          return jsonb_build_object('type', t, 'p', jsonb_build_object('e', a, 'ri', b, 'U', c), 'fasit', jsonb_build_array(c * b / (a - c)));
+        end if;
+      when 'ledning' then
+        a := (array[1.5, 2.5])[fl_treff_heltall(0, 1)::int + 1]; b := fl_treff_heltall(6, 16); c := fl_treff_tall(3, 9, 1);
+        return jsonb_build_object('type', t, 'p', jsonb_build_object('A', a, 'I', b, 'dU', c), 'fasit', jsonb_build_array(c * a * 1e-6 / (2 * 1.7e-8 * b)));
+      when 'stromregning' then
+        a := fl_treff_heltall(500, 2500, 100); b := fl_treff_tall(0.5, 3, 2); c := fl_treff_heltall(20, 300, 10);
+        x := c / (b * a / 1000);
+        if x between 3 and 400 then
+          return jsonb_build_object('type', t, 'p', jsonb_build_object('P', a, 'pris', b, 'B', c), 'fasit', jsonb_build_array(x));
+        end if;
+      -- Perfekt temperatur (varme-brett.js). c_vann = 4180, L_s = 334 000, c_is = 2100, c_stein = 840 J/(kg·K), brennverdi 46 MJ/kg
+      when 'badevann' then
+        a := fl_treff_heltall(30, 80); b := fl_treff_heltall(5, 15); c := fl_treff_heltall(50, 70); w := fl_treff_heltall(35, 42);
+        y := (w - b) / (c - w); x := a * y;
+        if abs(y * y - 1) >= 0.1 and x >= 20 and a + x <= 250 then
+          return jsonb_build_object('type', t, 'p', jsonb_build_object('mk', a, 'Tk', b, 'Tv', c, 'T', w), 'fasit', jsonb_build_array(x));
+        end if;
+      when 'brus' then
+        a := (array[0.33, 0.5, 1.5])[fl_treff_heltall(0, 2)::int + 1]; b := fl_treff_heltall(15, 30); c := fl_treff_heltall(5, 8);
+        return jsonb_build_object('type', t, 'p', jsonb_build_object('m', a, 'T0', b, 'T', c), 'fasit', jsonb_build_array(1000 * a * 4180 * (b - c) / (334e3 + 4180 * c)));
+      when 'vannkoker' then
+        a := fl_treff_tall(0.5, 1.7, 1); b := fl_treff_heltall(5, 20); c := fl_treff_heltall(1800, 3000, 200); w := fl_treff_heltall(75, 95);
+        return jsonb_build_object('type', t, 'p', jsonb_build_object('m', a, 'T0', b, 'P', c, 'eta', w), 'fasit', jsonb_build_array(a * 4180 * (100 - b) / ((w / 100) * c)));
+      when 'sauna' then
+        a := fl_treff_heltall(10, 40); b := fl_treff_heltall(15, 25); c := fl_treff_heltall(150, 350, 10); w := fl_treff_tall(4.5, 9, 1);
+        return jsonb_build_object('type', t, 'p', jsonb_build_object('m', a, 'T0', b, 'T1', c, 'P', w), 'fasit', jsonb_build_array(a * 840 * (c - b) / (w * 1000) / 60));
+      when 'snosmelting' then
+        a := fl_treff_tall(0.5, 3, 1); b := -fl_treff_heltall(20, 35); c := fl_treff_heltall(30, 60);
+        return jsonb_build_object('type', t, 'p', jsonb_build_object('m', a, 'Ts', b, 'eta', c), 'fasit', jsonb_build_array(1000 * a * (2100 * -b + 334e3 + 4180 * 100) / ((c / 100) * 46e6)));
+      when 'varmepumpe' then
+        a := fl_treff_heltall(10000, 25000, 500); b := fl_treff_tall(2.5, 4.5, 1); c := fl_treff_tall(0.8, 2.5, 2);
+        return jsonb_build_object('type', t, 'p', jsonb_build_object('Q', a, 'COP', b, 'pris', c), 'fasit', jsonb_build_array(a * (1 - 1 / b) * c));
+      -- Spektrallampa (spektrum-brett.js). Energinivåene til det ukjente atomet i eV.
+      when 'hlinje' then
+        a := fl_treff_heltall(3, 6); b := fl_treff_heltall(1, 3);
+        if b < a and b * b >= 0.06 * a * a then
+          return jsonb_build_object('type', t, 'p', jsonb_build_object('n', a, 'm', b), 'fasit', jsonb_build_array(1e9 * hp * lys / (bohr * (1 / (b * b) - 1 / (a * a)))));
+        end if;
+      when 'ukjent' then
+        lv := array[-fl_treff_tall(8, 12, 2), -fl_treff_tall(3, 5, 2), -fl_treff_tall(1.5, 2.5, 2), -fl_treff_tall(0.8, 1.4, 2)];
+        k1 := fl_treff_heltall(2, 4)::int; k2 := fl_treff_heltall(1, 3)::int;
+        if k2 < k1 then
+          x := 1e9 * hp * lys / ((lv[k1] - lv[k2]) * qe);
+          if x <= 1900 and lv[k1] / lv[k2] >= 0.06 and abs(lv[k2] / lv[k1] - 2) >= 0.06 then
+            return jsonb_build_object('type', t, 'p', jsonb_build_object('E1', lv[1], 'E2', lv[2], 'E3', lv[3], 'E4', lv[4], 'n', k1, 'm', k2), 'fasit', jsonb_build_array(x));
+          end if;
+        end if;
+      when 'absorpsjon' then
+        lv := array[-fl_treff_tall(8, 12, 2), -fl_treff_tall(3, 5, 2), -fl_treff_tall(1.5, 2.5, 2), -fl_treff_tall(0.8, 1.4, 2)];
+        k1 := fl_treff_heltall(2, 4)::int;
+        if abs(lv[1] / lv[k1] - 2) >= 0.06 then
+          return jsonb_build_object('type', t, 'p', jsonb_build_object('E1', lv[1], 'E2', lv[2], 'E3', lv[3], 'E4', lv[4], 'n', k1), 'fasit', jsonb_build_array(1e9 * hp * lys / ((lv[k1] - lv[1]) * qe)));
+        end if;
+      when 'ovreniva' then
+        a := -fl_treff_tall(3, 6, 2); b := fl_treff_heltall(400, 900, 5);
+        y := 1e9 * hp * lys / (b * qe); x := -a - y;
+        if x >= 0.4 and abs(y / x - 1) >= 0.06 then
+          return jsonb_build_object('type', t, 'p', jsonb_build_object('Em', a, 'l', b), 'fasit', jsonb_build_array(x));
+        end if;
+      when 'ionisering' then
+        a := fl_treff_heltall(2, 5);
+        return jsonb_build_object('type', t, 'p', jsonb_build_object('n', a), 'fasit', jsonb_build_array(bohr / (a * a * hp)));
+      when 'laser' then
+        a := fl_treff_tall(1, 5, 1); b := laserl[fl_treff_heltall(0, 5)::int + 1];
+        return jsonb_build_object('type', t, 'p', jsonb_build_object('P', a, 'l', b), 'fasit', jsonb_build_array(a * 1e-3 * b * 1e-9 / (hp * lys)));
+      -- Stjerneovnen (fusjon-brett.js). Massedefekter og atommasser i u, 1 u = 1,66e-27 kg, 1 MeV = 1,60e-13 J.
+      when 'reaksjon' then
+        a := fl_treff_heltall(0, 6);
+        return jsonb_build_object('type', t, 'p', jsonb_build_object('r', a), 'fasit', jsonb_build_array(dmr[a::int + 1] * uu * lys * lys / 1.6e-13));
+      when 'drivstoff' then
+        a := fl_treff_tall(0.5, 5, 1);
+        return jsonb_build_object('type', t, 'p', jsonb_build_object('m', a), 'fasit', jsonb_build_array(a * 1e-3 * 0.018883 * lys * lys / (2.014102 * 1e9)));
+      when 'kraftverk' then
+        a := fl_treff_heltall(500, 2000, 100); b := fl_treff_heltall(30, 45);
+        return jsonb_build_object('type', t, 'p', jsonb_build_object('P', a, 'eta', b), 'fasit', jsonb_build_array((a * 1e6 * 86400 / (b / 100)) * 5.030151 * 1000 / (0.018883 * lys * lys)));
+      when 'massetap' then
+        a := fl_treff_tall(1, 9.9, 1); b := fl_treff_heltall(25, 28);
+        return jsonb_build_object('type', t, 'p', jsonb_build_object('a', a, 'e', b), 'fasit', jsonb_build_array(a * 10 ^ b / (lys * lys)));
+      when 'hforbruk' then
+        a := fl_treff_tall(1, 9.9, 1); b := fl_treff_heltall(25, 28);
+        return jsonb_build_object('type', t, 'p', jsonb_build_object('a', a, 'e', b), 'fasit', jsonb_build_array(a * 10 ^ b * 4 * 1.007825 / (0.028697 * lys * lys)));
+      when 'bindingsenergi' then
+        k1 := fl_treff_heltall(0, 11)::int + 1;
+        return jsonb_build_object('type', t, 'p', jsonb_build_object('i', k1 - 1),
+          'fasit', jsonb_build_array((kjz[k1] * 1.007825 + (kja[k1] - kjz[k1]) * 1.008665 - kjm[k1]) * uu * lys * lys / 1.6e-13 / kja[k1]));
+      -- Gullhårplaneten (straling-brett.js). Wiens konstant 2,90e-3 K·m, solradien 6,96e8 m.
+      when 'wien' then
+        a := fl_treff_heltall(250, 1200, 10);
+        return jsonb_build_object('type', t, 'p', jsonb_build_object('l', a), 'fasit', jsonb_build_array(2.9e-3 / (a * 1e-9)));
+      when 'stjerneradius' then
+        a := fl_treff_tall(1, 9.9, 1); b := fl_treff_heltall(25, 28); c := fl_treff_heltall(3000, 12000, 100);
+        x := sqrt(a * 10 ^ b / (4 * pi() * sig * c ^ 4));
+        if x / 6.96e8 between 0.1 and 20 then
+          return jsonb_build_object('type', t, 'p', jsonb_build_object('a', a, 'e', b, 'T', c), 'fasit', jsonb_build_array(x));
+        end if;
+      when 'innstraling' then
+        a := fl_treff_tall(0.5, 9.9, 1); b := fl_treff_tall(0.5, 3, 2);
+        x := a * 1e26 / (4 * pi() * (b * 1e11) ^ 2);
+        if x between 200 and 5000 then
+          return jsonb_build_object('type', t, 'p', jsonb_build_object('a', a, 'r', b), 'fasit', jsonb_build_array(x));
+        end if;
+      when 'likevekt' then
+        a := fl_treff_heltall(400, 3000, 10); b := fl_treff_tall(0.2, 0.7, 2);
+        return jsonb_build_object('type', t, 'p', jsonb_build_object('S', a, 'al', b), 'fasit', jsonb_build_array((a * (1 - b) / (4 * sig)) ^ 0.25));
+      when 'albedo' then
+        a := fl_treff_heltall(500, 3000, 10); b := fl_treff_heltall(180, 330);
+        x := 1 - 4 * sig * b ^ 4 / a;
+        if x between 0.1 and 0.8 and abs(x - 0.5) >= 0.03 then
+          return jsonb_build_object('type', t, 'p', jsonb_build_object('S', a, 'T', b), 'fasit', jsonb_build_array(x));
+        end if;
+      when 'avstand' then
+        a := fl_treff_tall(0.5, 9.9, 1); b := fl_treff_tall(0.2, 0.5, 2); c := fl_treff_heltall(250, 300);
+        return jsonb_build_object('type', t, 'p', jsonb_build_object('a', a, 'al', b, 'T', c), 'fasit', jsonb_build_array(sqrt(a * 1e26 * (1 - b) / (16 * pi() * sig * c ^ 4))));
+      when 'drivhus' then
+        a := fl_treff_heltall(500, 2500, 10); b := fl_treff_tall(0.2, 0.6, 2); c := fl_treff_tall(0.5, 0.95, 2);
+        return jsonb_build_object('type', t, 'p', jsonb_build_object('S', a, 'al', b, 'f', c), 'fasit', jsonb_build_array((a * (1 - b) / (4 * sig) * 2 / (2 - c)) ^ 0.25));
+      when 'drivhusf' then
+        a := fl_treff_heltall(500, 2500, 10); b := fl_treff_tall(0.2, 0.6, 2); c := fl_treff_heltall(250, 330);
+        x := 2 - 2 * a * (1 - b) / (4 * sig * c ^ 4);
+        if x between 0.3 and 0.95 then
+          return jsonb_build_object('type', t, 'p', jsonb_build_object('S', a, 'al', b, 'T', c), 'fasit', jsonb_build_array(x));
+        end if;
       else
         raise exception 'Ukjent brett: %', t;
     end case;
@@ -262,6 +420,11 @@ begin
     when 'bane' then array['sirkel', 'kamera', 'opp', 'unnslip', 'stille', 'planetmasse']
     when 'dal1' then array['topp', 'bremsespor', 'friksjon', 'katapult', 'heis']
     when 'dal2' then array['loop', 'dump', 'vektlos', 'dosert']
+    when 'strom' then array['formotstand', 'parallell', 'sikring', 'polspenning', 'ledning', 'stromregning']
+    when 'varme' then array['badevann', 'brus', 'vannkoker', 'sauna', 'snosmelting', 'varmepumpe']
+    when 'spektrum' then array['hlinje', 'ukjent', 'absorpsjon', 'ovreniva', 'ionisering', 'laser']
+    when 'fusjon' then array['reaksjon', 'drivstoff', 'kraftverk', 'massetap', 'hforbruk', 'bindingsenergi']
+    when 'straling' then array['wien', 'stjerneradius', 'innstraling', 'likevekt', 'albedo', 'avstand', 'drivhus', 'drivhusf']
   end;
   if typer is null then raise exception 'Ukjent bane.'; end if;
   -- Vern mot misbruk, og rydding av runder som aldri ble lagret

@@ -8,6 +8,19 @@ const OPPDRAG = (() => {
   "use strict";
   const { k, t3, vit, tall } = typeof TREFF !== "undefined" ? TREFF : require("./treff-brett.js");
   const g = 9.81, G = 6.67e-11, ME = 5.97e24, RE = 6.37e6, e = 1.60e-19, mp = 1.67e-27;
+  const CIS = 2100, LS = 334e3, CV = 4180, HGASS = 46e6;   // Vintertur: is, smeltevarme, vann og brennverdien til gassen
+  // Den nye planeten og Stjernas liv: konstantene i formelsamlingen (bygg/formelsamling.py)
+  const SIG = 5.67e-8, WIEN = 2.9e-3, U = 1.66e-27, CL = 3.0e8, RSOL = 6.96e8, MSOL = 1.99e30, LSOL = 3.83e26, AAR = 3.16e7;
+  const MH = 1.007825, MHE = 4.002603, DH = 4 * MH - MHE;   // atommasser (u) og massedefekten i 4 ¹H → ⁴He
+  // Den nye planeten: stjernas effekt, innstrålingen, likevektstemperaturen og bakketemperaturen (ettlagsmodellen)
+  const lum = (p) => 4 * Math.PI * (p.R * RSOL) ** 2 * SIG * p.T ** 4;
+  const innst = (p) => lum(p) / (4 * Math.PI * (p.r * 1e11) ** 2);
+  const tLik = (p) => ((innst(p) * (1 - p.al)) / (4 * SIG)) ** 0.25;
+  const tBakke = (p) => tLik(p) * (2 / (2 - p.f)) ** 0.25;
+  // Stjernas liv: effekten oppgis med to gjeldende siffer
+  const lStjerne = (p) => p.a * 10 ** p.e;
+  const eReak = DH * U * CL * CL;
+  const hPerSek = (p) => (lStjerne(p) / eReak) * 4 * MH * U;
 
   const LISTE = [
     {
@@ -50,6 +63,88 @@ const OPPDRAG = (() => {
           fasit: (p) => { const R = 144 / p.P, I = 12 / (R + p.Rl); return I * I * R; },
           losning: (p) => { const R = 144 / p.P, I = 12 / (R + p.Rl); return [`I en seriekobling legges resistansene sammen: R<sub>tot</sub> = ${t3(R)} Ω + ${k(p.Rl, 1)} Ω = ${t3(R + p.Rl)} Ω.`, `Strømmen er I = U/R<sub>tot</sub> = 12 V / ${t3(R + p.Rl)} Ω = ${t3(I)} A.`, `Effekten i lampa er P = RI² = ${t3(R)} Ω · (${t3(I)} A)² = ${t3(I * I * R)} W`]; },
           etter: () => "Lampa i vedskjulet lyser litt svakere, men det holder. Du fyrer i ovnen og venter på morgenen." },
+      ],
+    },
+    {
+      id: "vintertur", fag: "Fysikk 1", navn: "Vintertur",
+      kort: "Varmekapasitet, smeltevarme og virkningsgrad. Du må smelte snø til drikkevann, og gassen må vare hele turen.",
+      gen: (r) => {
+        const p = { m: r.tall(1, 2.5, 1), Ts: -r.heltall(10, 25), eta: r.heltall(40, 60) };
+        const dag = (1000 * p.m * (CIS * -p.Ts + LS + CV * 100)) / ((p.eta / 100) * HGASS);
+        return 230 - 3 * dag >= 30 ? p : null;
+      },
+      intro: (p) => `Du er på en tre dager lang skitur på fjellet. Det finnes ikke rennende vann, så hver dag må du smelte ${k(p.m, 1)} kg snø og koke vannet. Snøen holder ${k(p.Ts)} °C. Du har en gassbrenner og én gassboks med 230 g gass. Holder gassen hele turen? Bruk c<sub>is</sub> = 2,1 kJ/(kg·K), smeltevarmen 334 kJ/kg, c<sub>vann</sub> = 4,18 kJ/(kg·K) og brennverdien 46 MJ/kg for gassen.`,
+      steg: [
+        { tekst: (p) => `Hvor mye energi trengs for å varme ${k(p.m, 1)} kg snø fra ${k(p.Ts)} °C til 0 °C?`, symbol: "Q₁", enhet: "kJ", fasit: (p) => (p.m * CIS * -p.Ts) / 1000,
+          losning: (p) => ["Snøen er is, så bruk Q = mcΔT med varmekapasiteten til is.", `Q₁ = ${k(p.m, 1)} kg · 2,1 kJ/(kg·K) · ${-p.Ts} K = ${t3((p.m * CIS * -p.Ts) / 1000)} kJ`], etter: () => "Snøen i kjelen begynner å bli våt i kantene." },
+        { tekst: () => "Hvor mye energi trengs for å smelte snøen når den holder 0 °C?", symbol: "Q₂", enhet: "kJ", fasit: (p) => (p.m * LS) / 1000,
+          losning: (p) => ["Når snøen smelter, er temperaturen konstant. Energien er Q = mL<sub>s</sub>.", `Q₂ = ${k(p.m, 1)} kg · 334 kJ/kg = ${t3((p.m * LS) / 1000)} kJ`], etter: () => "Kjelen er full av iskaldt vann." },
+        { tekst: () => "Hvor mye energi trengs for å varme smeltevannet fra 0 °C til 100 °C?", symbol: "Q₃", enhet: "kJ", fasit: (p) => (p.m * CV * 100) / 1000,
+          losning: (p) => ["Nå er det vann, så bruk Q = mcΔT med varmekapasiteten til vann.", `Q₃ = ${k(p.m, 1)} kg · 4,18 kJ/(kg·K) · 100 K = ${t3((p.m * CV * 100) / 1000)} kJ`], etter: () => "Vannet koker. Middagen er reddet, men hvor mye gass gikk med?" },
+        { tekst: (p) => `Bare ${p.eta} % av energien fra gassen går til snøen og vannet. Resten varmer lufta rundt. Hvor mye gass går med per dag?`, symbol: "m", enhet: "g",
+          fasit: (p) => (1000 * p.m * (CIS * -p.Ts + LS + CV * 100)) / ((p.eta / 100) * HGASS),
+          losning: (p) => { const Q = p.m * (CIS * -p.Ts + LS + CV * 100); return ["Legg sammen Q₁, Q₂ og Q₃. Gassen må gi energien Q/η, og massen er energien delt på brennverdien.", `Q = ${t3(Q / 1000)} kJ, og gassen må gi ${t3(Q / 1000)} kJ / ${k(p.eta / 100, 2)} = ${t3(Q / (p.eta / 100) / 1e6)} MJ`, `m = ${t3(Q / (p.eta / 100) / 1e6)} MJ / 46 MJ/kg = ${t3(Q / (p.eta / 100) / HGASS)} kg = ${t3((1000 * Q) / ((p.eta / 100) * HGASS))} g`]; },
+          etter: () => "Du rister på gassboksen. Det skvulper fortsatt." },
+        { tekst: () => "Du smelter like mye snø hver dag. Hvor mye gass er igjen i boksen etter tre dager?", symbol: "m", enhet: "g",
+          fasit: (p) => 230 - (3 * 1000 * p.m * (CIS * -p.Ts + LS + CV * 100)) / ((p.eta / 100) * HGASS),
+          losning: (p) => { const dag = (1000 * p.m * (CIS * -p.Ts + LS + CV * 100)) / ((p.eta / 100) * HGASS); return ["Gassforbruket på tre dager er tre ganger forbruket per dag. Trekk det fra det du hadde da turen startet.", `Forbruk: 3 · ${t3(dag)} g = ${t3(3 * dag)} g`, `Igjen: 230 g − ${t3(3 * dag)} g = ${t3(230 - 3 * dag)} g`]; },
+          etter: () => "Gassen holder. Den siste kvelden koker du kakao av det siste vannet og ser nordlyset danse over fjellet." },
+      ],
+    },
+    {
+      id: "nyplanet", fag: "Fysikk 1", navn: "Den nye planeten",
+      kort: "Wiens lov, Stefan–Boltzmanns lov og strålingsbalanse. Et teleskop har funnet en planet rundt en fjern stjerne. Kan det finnes flytende vann der?",
+      gen: (r) => {
+        const p = { T: r.heltall(3500, 7500, 100), R: r.tall(0.5, 2, 2), r: r.tall(0.3, 3, 2), al: r.tall(0.2, 0.4, 2), f: r.tall(0.6, 0.9, 2) };
+        const Ts = tBakke(p);
+        return Ts >= 200 && Ts <= 420 ? p : null;
+      },
+      intro: (p) => `Et romteleskop har funnet en planet rundt en fjern stjerne. Stjerna har radius ${k(p.R, 2)} ganger solradien (solradien er 6,96 · 10⁸ m), og planeten går i bane ${k(p.r, 2)} · 10¹¹ m fra stjerna. Planeten har albedo ${k(p.al, 2)} og en atmosfære som tar opp ${k(100 * p.f)} % av varmestrålingen fra bakken. Kan det finnes flytende vann der? Bruk σ = 5,67 · 10⁻⁸ W/(m²·K⁴) og Wiens konstant a = 2,90 · 10⁻³ K·m.`,
+      steg: [
+        { tekst: (p) => `Spekteret fra stjerna viser at overflatetemperaturen er ${p.T} K. Ved hvilken bølgelengde stråler stjerna sterkest?`, symbol: "λ", enhet: "nm", fasit: (p) => (WIEN / p.T) * 1e9,
+          losning: (p) => ["Wiens forskyvningslov: λ<sub>topp</sub> = a/T.", `λ = 2,90 · 10⁻³ K·m / ${p.T} K = ${vit(WIEN / p.T)} m = ${t3((WIEN / p.T) * 1e9)} nm`],
+          etter: (p) => ((WIEN / p.T) * 1e9 > 600 ? "Toppen ligger i rødt eller infrarødt lys. Stjerna er kaldere enn sola." : (WIEN / p.T) * 1e9 > 480 ? "Toppen ligger i synlig lys, ikke langt fra sola." : "Toppen ligger i blått lys. Stjerna er varmere enn sola.") },
+        { tekst: () => "Hvor stor effekt stråler stjerna ut?", symbol: "L", enhet: "W", fasit: (p) => lum(p),
+          losning: (p) => ["Stjerna stråler fra hele overflaten: L = 4πR²σT⁴.", `R = ${k(p.R, 2)} · 6,96 · 10⁸ m = ${vit(p.R * RSOL)} m`, `L = 4π · (${vit(p.R * RSOL)} m)² · 5,67 · 10⁻⁸ W/(m²·K⁴) · (${p.T} K)⁴ = ${vit(lum(p))} W`],
+          etter: (p) => `Det er ${t3(lum(p) / LSOL)} ganger så mye som sola (3,83 · 10²⁶ W).` },
+        { tekst: () => "Hvor stor er innstrålingen ved planeten?", symbol: "S", enhet: "W/m²", fasit: (p) => innst(p),
+          losning: (p) => ["Strålingen fordeler seg på en kuleflate med radius lik avstanden til planeten: S = L/(4πr²).", `S = ${vit(lum(p))} W / (4π · (${k(p.r, 2)} · 10¹¹ m)²) = ${t3(innst(p))} W/m²`],
+          etter: (p) => `Jorda får 1361 W/m². Denne planeten får ${t3(innst(p) / 1361)} ganger så mye.` },
+        { tekst: () => "Hvilken temperatur ville planeten fått uten atmosfære?", symbol: "T", enhet: "K", fasit: (p) => tLik(p),
+          losning: (p) => ["Strålingsbalanse: (1 − α)S·πR² = σT⁴·4πR², så T = ((1 − α)S/(4σ))^(1/4).", `T = ((1 − ${k(p.al, 2)}) · ${t3(innst(p))} W/m² / (4 · 5,67 · 10⁻⁸ W/(m²·K⁴)))^(1/4) = ${t3(tLik(p))} K`],
+          etter: (p) => `Det er ${k(tLik(p) - 273)} °C. Men planeten har atmosfære.` },
+        { tekst: () => "Bruk ettlagsmodellen. Hvilken temperatur får bakken?", symbol: "T", enhet: "K", fasit: (p) => tBakke(p),
+          losning: (p) => ["I ettlagsmodellen er T<sub>s</sub>⁴ = T<sub>e</sub>⁴ · 2/(2 − f), der T<sub>e</sub> er temperaturen uten atmosfære.", `T<sub>s</sub> = ${t3(tLik(p))} K · (2/(2 − ${k(p.f, 2)}))^(1/4) = ${t3(tBakke(p))} K`],
+          etter: (p) => { const T = tBakke(p), C = k(T - 273); return T < 273 ? `Bakken holder ${C} °C. Planeten er dekket av is, men kanskje finnes det et hav under isen.` : T < 373 ? `Bakken holder ${C} °C. Det kan finnes flytende vann! Teleskopet blir rettet mot planeten for å lete etter vanndamp i atmosfæren.` : `Bakken holder ${C} °C. Vannet har kokt bort. Teleskopet leter videre etter en planet lenger ut.`; } },
+      ],
+    },
+    {
+      id: "stjernasliv", fag: "Fysikk 1", navn: "Stjernas liv",
+      kort: "Fusjon, massedefekt og E = mc². Hvor mye hydrogen brenner en stjerne, og hvor lenge kan den lyse?",
+      gen: (r) => {
+        const p = { M: r.tall(0.8, 2.5, 1) }, x = LSOL * p.M ** 3.5;
+        p.e = Math.floor(Math.log10(x)); p.a = Math.round((10 * x) / 10 ** p.e) / 10;
+        if (p.a >= 10) { p.a = 1; p.e++; }
+        return p;
+      },
+      intro: (p) => `En stjerne har massen ${k(p.M, 1)} ganger solmassen (solmassen er 1,99 · 10³⁰ kg) og stråler ut effekten ${vit(lStjerne(p), 2)} W. All energien kommer fra at fire hydrogenkjerner blir til én heliumkjerne i kjernen av stjerna, 4 ¹H → ⁴He. Atommassene er m(¹H) = 1,007825 u og m(⁴He) = 4,002603 u. Bruk 1 u = 1,66 · 10⁻²⁷ kg.`,
+      steg: [
+        { tekst: () => "Hvor mye energi frigjøres når én heliumkjerne dannes?", symbol: "E", enhet: "J", fasit: () => eReak,
+          losning: () => ["Massedefekten er massen før minus massen etter: Δm = 4m(¹H) − m(⁴He). Energien er E = Δm·c².", `Δm = 4 · 1,007825 u − 4,002603 u = ${k(DH, 6)} u = ${vit(DH * U)} kg`, `E = ${vit(DH * U)} kg · (3,00 · 10⁸ m/s)² = ${vit(eReak)} J`],
+          etter: () => `Det er ${t3((DH / (4 * MH)) * 100)} % av massen til hydrogenet. Resten blir helium.` },
+        { tekst: () => "Hvor mange heliumkjerner dannes hvert sekund?", symbol: "N", enhet: "per sekund", fasit: (p) => lStjerne(p) / eReak,
+          losning: (p) => ["Effekten er energien per sekund. Del på energien fra én reaksjon.", `N = ${vit(lStjerne(p), 2)} W / ${vit(eReak)} J = ${vit(lStjerne(p) / eReak)} per sekund`],
+          etter: () => "Det er et svimlende tall, men stjerna er enorm." },
+        { tekst: () => "Hvor mange kilogram hydrogen bruker stjerna hvert sekund?", symbol: "m", enhet: "kg", fasit: (p) => hPerSek(p),
+          losning: (p) => ["Hver reaksjon bruker fire ¹H. Gang antallet reaksjoner med massen av fire hydrogenatomer.", `m = ${vit(lStjerne(p) / eReak)} · 4 · 1,007825 · 1,66 · 10⁻²⁷ kg = ${vit(hPerSek(p))} kg`],
+          etter: () => "Det meste av dette blir helium. Bare en liten del blir til energi." },
+        { tekst: () => "Hvor mye masse mister stjerna hvert sekund fordi den stråler ut energi?", symbol: "Δm", enhet: "kg", fasit: (p) => lStjerne(p) / (CL * CL),
+          losning: (p) => ["Energien som stråles ut på ett sekund, svarer til massen Δm = E/c².", `Δm = ${vit(lStjerne(p), 2)} J / (3,00 · 10⁸ m/s)² = ${vit(lStjerne(p) / (CL * CL))} kg`],
+          etter: (p) => `Det er ${t3((100 * lStjerne(p)) / (CL * CL) / hPerSek(p))} % av hydrogenet som brukes hvert sekund.` },
+        { tekst: () => "Stjerna lyser som nå til den har brukt hydrogen som svarer til 10 % av massen sin. Hvor mange år tar det? Bruk 1 år = 3,16 · 10⁷ s.", symbol: "t", enhet: "år",
+          fasit: (p) => (0.1 * p.M * MSOL) / hPerSek(p) / AAR,
+          losning: (p) => ["Tiden er mengden hydrogen som kan brukes, delt på forbruket per sekund.", `Hydrogen som kan brukes: 0,1 · ${k(p.M, 1)} · 1,99 · 10³⁰ kg = ${vit(0.1 * p.M * MSOL)} kg`, `t = ${vit(0.1 * p.M * MSOL)} kg / ${vit(hPerSek(p))} kg/s = ${vit((0.1 * p.M * MSOL) / hPerSek(p))} s = ${vit((0.1 * p.M * MSOL) / hPerSek(p) / AAR)} år`],
+          etter: (p) => { const t = (0.1 * p.M * MSOL) / hPerSek(p) / AAR; return `Sola lever omtrent 10 milliarder år på samme måte. Denne stjerna har ${t3(t / 1e9)} milliarder år.${p.M > 1.05 ? " Tunge stjerner lever kortere, fordi de brenner mye raskere." : p.M < 0.95 ? " Lette stjerner lever lenger, fordi de brenner mye saktere." : ""}`; } },
       ],
     },
     {

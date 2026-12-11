@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="nb">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Perfekt temperatur – fysikkspill – fysikklab.no</title>
+  <meta name="description" content="Fysikkspill for Fysikk 1: Bland badevann, kjøl brus med is, kok vann og smelt snø på tur. Regn ut massen, tiden eller beløpet, og se om termometeret havner i målfeltet. Øv, eller konkurrer om topplisten.">
+  <script src="../js/tema.js"></script>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="icon" href="../favicon.ico" sizes="32x32">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png">
+  <link rel="canonical" href="https://fysikklab.no/spill/perfekt-temperatur">
+</head>
+<body>
+  <a class="hopp" href="#innhold">Hopp til innholdet</a>
+  <header class="topp">
+    <div class="ramme">
+      <a class="logo" href="../">fysikklab<span>.no</span></a>
+      <nav aria-label="Hovedmeny"><ul class="meny">
+        <li><a href="../simuleringer">Simuleringer</a></li>
+        <li><a href="../undervisningsopplegg">Undervisningsopplegg</a></li>
+        <li><a href="../programmering">Programmering</a></li>
+        <li><a href="../laerer/">Til læreren</a></li>
+      </ul></nav>
+      <button id="tema-knapp" class="tema-knapp" type="button" aria-label="Bytt mellom lys og mørk modus">
+        <svg class="ikon-sol" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9L7 7M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg>
+        <svg class="ikon-mane" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg>
+      </button>
+    </div>
+  </header>
+  <main id="innhold">
+    <section class="side sim-side">
+      <div class="ramme">
+        <p class="brodsmuler"><a href="../spill/">Fysikkspill</a> / Perfekt temperatur</p>
+        <h1>Perfekt temperatur</h1>
+        <p class="ingress">Regn ut hvor mye varmtvann, is eller gass som trengs, eller hvor lang tid det tar, og se om termometeret havner i målfeltet. Bommer du med mer enn 2 %, er det ikke treff. I konkurransen får du bare ett forsøk per brett.</p>
+
+        <div id="treff" class="treff" data-baner="varme" data-standard="varme" data-lager="fl-varme-runde">
+          <div class="treff-valg">
+            <div class="treff-gruppe" role="group" aria-label="Velg modus">
+              <button type="button" class="knapp lys" data-modus="ov" aria-pressed="true">Øv</button>
+              <button type="button" class="knapp lys" data-modus="konk" aria-pressed="false">Konkurranse</button>
+            </div>
+          </div>
+
+          <div id="tr-ov-valg" class="treff-ovvalg">
+            <label for="tr-type">Brett <select id="tr-type"></select></label>
+            <button id="tr-nye" type="button" class="knapp lys">Nye tall</button>
+          </div>
+
+          <div id="tr-konk-start" class="treff-boks" hidden>
+            <h2>Konkurranse</h2>
+            <p><strong id="tr-konk-antall"></strong>. Du får nye tall som ingen andre har, og <strong>ett forsøk</strong> per brett. Svarer du innenfor 0,5 % av riktig svar, får du 100 poeng. Ved 5 % avvik eller mer får du 0 poeng. Regn nøyaktig, og ikke rund av underveis.</p>
+            <p>Bruk kalkulator, formelsamling og papir. Når alle brettene er ferdige, kan du legge deg inn på topplisten med navn (eller kallenavn) og eventuelt skole. Ved lik poengsum vinner den som brukte kortest tid.</p>
+            <p><button id="tr-start" type="button" class="knapp">Start konkurransen</button> <button id="tr-fortsett" type="button" class="knapp lys" hidden>Fortsett runden du startet</button></p>
+            <p id="tr-konk-melding" class="treff-dempet" aria-live="polite"></p>
+          </div>
+
+          <section id="tr-spill" class="sim sim-bred treff-spill" aria-labelledby="tr-tittel">
+            <div class="treff-topp"><h2 id="tr-tittel">Perfekt temperatur</h2><span id="tr-framdrift" class="treff-framdrift"></span></div>
+            <p id="tr-oppg" class="treff-oppg"></p>
+            <canvas id="tr-lerret" class="statisk treff-lerret" role="img" aria-label="Figur med termometer som viser temperaturen med svaret ditt"></canvas>
+            <form id="tr-skjema" class="treff-skjema" autocomplete="off">
+              <label for="tr-svar" id="tr-symbol" class="treff-symbol">m =</label>
+              <input id="tr-svar" inputmode="decimal" spellcheck="false" aria-describedby="tr-leses">
+              <span id="tr-enhet" class="treff-enhet">kg</span>
+              <button id="tr-skyt" type="submit" class="knapp">Send!</button>
+              <span id="tr-leses" class="treff-leses" aria-live="polite"></span>
+            </form>
+            <div id="tr-resultat" class="treff-resultat" aria-live="polite"></div>
+            <div class="treff-knapper">
+              <button id="tr-igjen" type="button" class="knapp lys" hidden>Prøv igjen med samme tall</button>
+              <button id="tr-neste" type="button" class="knapp" hidden>Neste</button>
+            </div>
+            <details id="tr-los" class="treff-los" hidden>
+              <summary>Løsningsforslag</summary>
+              <div id="tr-los-innhold"></div>
+            </details>
+          </section>
+
+          <div id="tr-slutt" class="treff-boks" hidden>
+            <h2>Ferdig!</h2>
+            <p class="treff-sum" id="tr-slutt-sum"></p>
+            <ul id="tr-slutt-liste" class="treff-sluttliste"></ul>
+            <form id="tr-lagre" class="treff-lagre" autocomplete="off">
+              <p>Vil du stå på topplisten? Skriv fornavnet ditt eller et kallenavn, ikke fullt navn. Skole og gruppekode er frivillig. Med en gruppekode, for eksempel en kode læreren har gitt klassen, kan dere se en egen liste for gruppen.</p>
+              <label for="tr-navn">Navn eller kallenavn <input id="tr-navn" maxlength="20" required minlength="2"></label>
+              <label for="tr-skole">Skole (frivillig) <input id="tr-skole" maxlength="40"></label>
+              <label for="tr-gruppe">Gruppekode (frivillig) <input id="tr-gruppe" maxlength="20"></label>
+              <button type="submit" class="knapp">Legg meg inn på topplisten</button>
+            </form>
+            <p id="tr-lagre-melding" aria-live="polite"></p>
+            <p><button id="tr-ny-runde" type="button" class="knapp lys">Spill en ny runde</button></p>
+          </div>
+
+          <section class="treff-boks treff-toppliste" aria-labelledby="tr-tl-overskrift">
+            <h2 id="tr-tl-overskrift">Toppliste</h2>
+            <p class="treff-dempet" id="tr-tl-tittel"></p>
+            <div class="treff-tl-valg">
+              <label for="tr-tl-periode">Periode <select id="tr-tl-periode"><option value="uke">Siste 7 dager</option><option value="alle">Alle tider</option></select></label>
+              <label for="tr-tl-gruppe">Gruppekode <input id="tr-tl-gruppe" maxlength="20" placeholder="alle"></label>
+            </div>
+            <div id="tr-tl"></div>
+          </section>
+        </div>
+
+        <section class="oppgaver" aria-labelledby="om-tittel">
+          <h2 id="om-tittel">Brettene</h2>
+          <p>Badevannet (blandingstemperatur), Brusen (smeltevarme), Vannkokeren (effekt og virkningsgrad), Saunaovnen (varmekapasitet), Snøsmelting på tur (tre trinn med virkningsgrad) og Varmepumpa (effektfaktor og termofysikkens 1. lov).</p>
+          <p>Brettene bruker c<sub>vann</sub> = 4,18 kJ/(kg·K), c<sub>is</sub> = 2,1 kJ/(kg·K), smeltevarmen til is L<sub>s</sub> = 334 kJ/kg og brennverdien 46 MJ/kg for gass. Tallene står også i oppgavene. Vi ser bort fra varmeutveksling med omgivelsene når ikke noe annet står i oppgaven. Ingen brett spør etter en temperatur, fordi et prosentavvik på en temperatur i celsius ikke gir mening. Gjeldende siffer gir ikke trekk, men et svar som er rundet av for tidlig, gir færre poeng.</p>
+
+          <details class="fasit">
+            <summary>Tips til læreren</summary>
+            <p><strong>I timen:</strong> La elevene øve på et brett i par, og ta så en konkurranserunde på 20–30 minutter. Gi klassen en gruppekode (for eksempel 2sta-varme), så kan dere se en egen toppliste for klassen. Lenken <code>fysikklab.no/spill/perfekt-temperatur?modus=konk&amp;gruppe=2sta-varme</code> åpner konkurransen med gruppekoden fylt inn.</p>
+            <p><strong>Hvorfor det ikke lønner seg å gjette:</strong> I konkurransen trekker serveren tallene og regner ut poengene. Hver runde har nye tall, og hvert brett har bare ett forsøk. Svarer man 5 % feil, gir det 0 poeng. Brettene er laget slik at de vanligste feilene gir mer enn 5 % avvik: å glemme at smeltevannet også må varmes opp, å gange med virkningsgraden i stedet for å dele, å glemme å varme snøen til 0 °C og å regne ut strømkostnaden i stedet for innsparingen.</p>
+            <p><strong>Til diskusjon etterpå:</strong> Hvorfor faller c bort i badevannet? Hvorfor kjøler is mye mer enn like mye kaldt vann? Hvorfor tar snøsmeltingen så mye gass, og hvilket trinn krever mest energi? Hvordan kan en varmepumpe gi mer varme enn den bruker strøm, uten å bryte energibevaringen?</p>
+            <p><strong>Personvern:</strong> Det lagres ingen IP-adresse. Navn, skole og gruppekode lagres bare hvis eleven selv legger seg inn på topplisten. Be elevene bruke fornavn eller kallenavn. Meld fra om feil (lenken nederst på siden) hvis noe uheldig dukker opp på listen, så fjerner vi det.</p>
+          </details>
+        </section>
+      </div>
+    </section>
+  </main>
+  <footer class="bunn">
+    <div class="ramme">
+      <span>© 2026 fysikklab.no · <a href="../om-meg">Om fysikklab.no</a></span>
+      <span>Ingen innlogging, informasjonskapsler eller sporing.</span>
+    </div>
+  </footer>
+  <script src="../js/felles.js"></script>
+  <script src="../js/jk-api.js"></script>
+  <script src="../js/spill/treff-brett.js"></script>
+  <script src="../js/spill/varme-brett.js"></script>
+  <script src="../js/spill/treff.js"></script>
+</body>
+</html>

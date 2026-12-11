@@ -2,10 +2,10 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://fysikklab.no/avstemning/</loc><lastmod>2026-12-10</lastmod></url>
   <url><loc>https://fysikklab.no/avstemning/laerer</loc><lastmod>2026-12-10</lastmod></url>
-  <url><loc>https://fysikklab.no/</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://fysikklab.no/</loc><lastmod>2026-12-11</lastmod></url>
   <url><loc>https://fysikklab.no/joulekalender/2025</loc><lastmod>2026-12-10</lastmod></url>
   <url><loc>https://fysikklab.no/joulekalender/</loc><lastmod>2026-12-10</lastmod></url>
-  <url><loc>https://fysikklab.no/laerer/</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://fysikklab.no/laerer/</loc><lastmod>2026-12-11</lastmod></url>
   <url><loc>https://fysikklab.no/om-meg</loc><lastmod>2026-12-10</lastmod></url>
   <url><loc>https://fysikklab.no/oppgaver/andre-krefter</loc><lastmod>2026-12-10</lastmod></url>
   <url><loc>https://fysikklab.no/oppgaver/arbeid</loc><lastmod>2026-12-10</lastmod></url>
@@ -162,8 +162,8 @@
   <url><loc>https://fysikklab.no/sim/ballstabel</loc><lastmod>2026-12-10</lastmod></url>
   <url><loc>https://fysikklab.no/sim/berg-og-dal</loc><lastmod>2026-12-10</lastmod></url>
   <url><loc>https://fysikklab.no/sim/bevegelsesgrafer</loc><lastmod>2026-12-10</lastmod></url>
-  <url><loc>https://fysikklab.no/sim/bindingsenergi</loc><lastmod>2026-12-10</lastmod></url>
-  <url><loc>https://fysikklab.no/sim/bohr-spekter</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://fysikklab.no/sim/bindingsenergi</loc><lastmod>2026-12-11</lastmod></url>
+  <url><loc>https://fysikklab.no/sim/bohr-spekter</loc><lastmod>2026-12-11</lastmod></url>
   <url><loc>https://fysikklab.no/sim/bremselengde</loc><lastmod>2026-12-10</lastmod></url>
   <url><loc>https://fysikklab.no/sim/dobbeltspalte</loc><lastmod>2026-12-10</lastmod></url>
   <url><loc>https://fysikklab.no/sim/dosert-sving</loc><lastmod>2026-12-10</lastmod></url>
@@ -172,20 +172,20 @@
   <url><loc>https://fysikklab.no/sim/elektrisk-felt</loc><lastmod>2026-12-10</lastmod></url>
   <url><loc>https://fysikklab.no/sim/elektron</loc><lastmod>2026-12-10</lastmod></url>
   <url><loc>https://fysikklab.no/sim/elektrostatisk-pingpong</loc><lastmod>2026-12-10</lastmod></url>
-  <url><loc>https://fysikklab.no/sim/energibalanse</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://fysikklab.no/sim/energibalanse</loc><lastmod>2026-12-11</lastmod></url>
   <url><loc>https://fysikklab.no/sim/enheter</loc><lastmod>2026-12-10</lastmod></url>
   <url><loc>https://fysikklab.no/sim/fartsvelger</loc><lastmod>2026-12-10</lastmod></url>
   <url><loc>https://fysikklab.no/sim/figurgenerator</loc><lastmod>2026-12-10</lastmod></url>
-  <url><loc>https://fysikklab.no/sim/fotoelektrisk</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://fysikklab.no/sim/fotoelektrisk</loc><lastmod>2026-12-11</lastmod></url>
   <url><loc>https://fysikklab.no/sim/friksjon</loc><lastmod>2026-12-10</lastmod></url>
   <url><loc>https://fysikklab.no/sim/fritt-fall</loc><lastmod>2026-12-10</lastmod></url>
   <url><loc>https://fysikklab.no/sim/generator</loc><lastmod>2026-12-10</lastmod></url>
   <url><loc>https://fysikklab.no/sim/gnidning-influens</loc><lastmod>2026-12-10</lastmod></url>
   <url><loc>https://fysikklab.no/sim/gps</loc><lastmod>2026-12-10</lastmod></url>
   <url><loc>https://fysikklab.no/sim/heis</loc><lastmod>2026-12-10</lastmod></url>
-  <url><loc>https://fysikklab.no/sim/hr-diagram</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://fysikklab.no/sim/hr-diagram</loc><lastmod>2026-12-11</lastmod></url>
   <url><loc>https://fysikklab.no/sim/impuls</loc><lastmod>2026-12-10</lastmod></url>
-  <url><loc>https://fysikklab.no/sim/kretsbygger</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://fysikklab.no/sim/kretsbygger</loc><lastmod>2026-12-11</lastmod></url>
   <url><loc>https://fysikklab.no/sim/kretstegner</loc><lastmod>2026-12-10</lastmod></url>
   <url><loc>https://fysikklab.no/sim/kuler-i-snorer</loc><lastmod>2026-12-10</lastmod></url>
   <url><loc>https://fysikklab.no/sim/ladd-kule</loc><lastmod>2026-12-10</lastmod></url>
@@ -201,14 +201,14 @@
   <url><loc>https://fysikklab.no/sim/magnetfelt-ledere</loc><lastmod>2026-12-10</lastmod></url>
   <url><loc>https://fysikklab.no/sim/millikan</loc><lastmod>2026-12-10</lastmod></url>
   <url><loc>https://fysikklab.no/sim/myoner</loc><lastmod>2026-12-10</lastmod></url>
-  <url><loc>https://fysikklab.no/sim/oppvarmingskurve</loc><lastmod>2026-12-10</lastmod></url>
-  <url><loc>https://fysikklab.no/sim/partikkelmodell</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://fysikklab.no/sim/oppvarmingskurve</loc><lastmod>2026-12-11</lastmod></url>
+  <url><loc>https://fysikklab.no/sim/partikkelmodell</loc><lastmod>2026-12-11</lastmod></url>
   <url><loc>https://fysikklab.no/sim/pendel-pinne</loc><lastmod>2026-12-10</lastmod></url>
-  <url><loc>https://fysikklab.no/sim/polspenning</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://fysikklab.no/sim/polspenning</loc><lastmod>2026-12-11</lastmod></url>
   <url><loc>https://fysikklab.no/sim/radioaktivt-henfall</loc><lastmod>2026-12-10</lastmod></url>
   <url><loc>https://fysikklab.no/sim/rekyl</loc><lastmod>2026-12-10</lastmod></url>
   <url><loc>https://fysikklab.no/sim/relativistisk-bevegelsesmengde</loc><lastmod>2026-12-10</lastmod></url>
-  <url><loc>https://fysikklab.no/sim/resistans</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://fysikklab.no/sim/resistans</loc><lastmod>2026-12-11</lastmod></url>
   <url><loc>https://fysikklab.no/sim/romreise</loc><lastmod>2026-12-10</lastmod></url>
   <url><loc>https://fysikklab.no/sim/rutherford</loc><lastmod>2026-12-10</lastmod></url>
   <url><loc>https://fysikklab.no/sim/samtidighet</loc><lastmod>2026-12-10</lastmod></url>
@@ -218,7 +218,7 @@
   <url><loc>https://fysikklab.no/sim/skratt-kast</loc><lastmod>2026-12-10</lastmod></url>
   <url><loc>https://fysikklab.no/sim/sprettball</loc><lastmod>2026-12-10</lastmod></url>
   <url><loc>https://fysikklab.no/sim/stromhuske</loc><lastmod>2026-12-10</lastmod></url>
-  <url><loc>https://fysikklab.no/sim/svart-legeme</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://fysikklab.no/sim/svart-legeme</loc><lastmod>2026-12-11</lastmod></url>
   <url><loc>https://fysikklab.no/sim/syklotron</loc><lastmod>2026-12-10</lastmod></url>
   <url><loc>https://fysikklab.no/sim/tidslinje</loc><lastmod>2026-12-10</lastmod></url>
   <url><loc>https://fysikklab.no/sim/to-baner</loc><lastmod>2026-12-10</lastmod></url>
@@ -229,12 +229,17 @@
   <url><loc>https://fysikklab.no/sim/videoanalyse</loc><lastmod>2026-12-10</lastmod></url>
   <url><loc>https://fysikklab.no/sim/vogn-og-lodd</loc><lastmod>2026-12-10</lastmod></url>
   <url><loc>https://fysikklab.no/sim/vognstot</loc><lastmod>2026-12-10</lastmod></url>
-  <url><loc>https://fysikklab.no/simuleringer</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://fysikklab.no/simuleringer</loc><lastmod>2026-12-11</lastmod></url>
   <url><loc>https://fysikklab.no/spill/berg-og-dalbane</loc><lastmod>2026-12-10</lastmod></url>
   <url><loc>https://fysikklab.no/spill/feltlabyrinten</loc><lastmod>2026-12-10</lastmod></url>
-  <url><loc>https://fysikklab.no/spill/</loc><lastmod>2026-12-10</lastmod></url>
-  <url><loc>https://fysikklab.no/spill/oppdrag</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://fysikklab.no/spill/gullhaarplaneten</loc><lastmod>2026-12-11</lastmod></url>
+  <url><loc>https://fysikklab.no/spill/</loc><lastmod>2026-12-11</lastmod></url>
+  <url><loc>https://fysikklab.no/spill/la-det-bli-lys</loc><lastmod>2026-12-11</lastmod></url>
+  <url><loc>https://fysikklab.no/spill/oppdrag</loc><lastmod>2026-12-11</lastmod></url>
+  <url><loc>https://fysikklab.no/spill/perfekt-temperatur</loc><lastmod>2026-12-11</lastmod></url>
   <url><loc>https://fysikklab.no/spill/rett-i-bane</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://fysikklab.no/spill/spektrallampa</loc><lastmod>2026-12-11</lastmod></url>
+  <url><loc>https://fysikklab.no/spill/stjerneovnen</loc><lastmod>2026-12-11</lastmod></url>
   <url><loc>https://fysikklab.no/spill/treff-maalet</loc><lastmod>2026-12-10</lastmod></url>
   <url><loc>https://fysikklab.no/undervisningsopplegg</loc><lastmod>2026-12-10</lastmod></url>
 </urlset>
