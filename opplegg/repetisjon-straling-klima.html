@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="nb">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Repetisjon: stråling og klima – fysikklab.no</title>
+  <meta name="description" content="Repetisjon i Fysikk 1: stråling fra svarte legemer, Wiens lov, Stefan–Boltzmanns lov, solarkonstanten, jordas strålingsbalanse og drivhuseffekten, med blandede oppgaver og løsningsforslag.">
+  <script src="../js/tema.js"></script>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="icon" href="../favicon.ico" sizes="32x32">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png">
+  <link rel="canonical" href="https://fysikklab.no/opplegg/repetisjon-straling-klima">
+</head>
+<body>
+  <a class="hopp" href="#innhold">Hopp til innholdet</a>
+  <header class="topp">
+    <div class="ramme">
+      <a class="logo" href="../">fysikklab<span>.no</span></a>
+      <nav aria-label="Hovedmeny"><ul class="meny">
+        <li><a href="../simuleringer">Simuleringer</a></li>
+        <li><a href="../undervisningsopplegg" aria-current="page">Undervisningsopplegg</a></li>
+        <li><a href="../programmering">Programmering</a></li>
+        <li><a href="../laerer/">Til læreren</a></li>
+      </ul></nav>
+      <button id="tema-knapp" class="tema-knapp" type="button" aria-label="Bytt mellom lys og mørk modus">
+        <svg class="ikon-sol" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9L7 7M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg>
+        <svg class="ikon-mane" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg>
+      </button>
+    </div>
+  </header>
+  <main id="innhold">
+    <section class="side sim-side">
+      <div class="ramme">
+        <p class="brodsmuler"><a href="../undervisningsopplegg">Undervisningsopplegg</a> / Fysikk 1 · Stråling og klima</p>
+        <h1>Repetisjon: stråling og klima</h1>
+        <p class="ingress">Alle legemer sender ut elektromagnetisk stråling, og jordas temperatur bestemmes av balansen mellom strålingen inn og ut. Her er en oversikt over lovene og strålingsbalansen, og blandede oppgaver med løsningsforslag.</p>
+
+        <div class="tekst opplegg">
+          <h2>Jordas strålingsbalanse</h2>
+          <div class="tabell-ramme">
+            <table class="sim-tabell alle tekst-tabell">
+              <tbody>
+                <tr><th scope="row">Inn</th><td>Sollys, mest synlig lys. Omtrent 30 % reflekteres (albedo), resten tas opp av bakken og atmosfæren.</td></tr>
+                <tr><th scope="row">Ut</th><td>Infrarød stråling fra bakken og atmosfæren.</td></tr>
+                <tr><th scope="row">Drivhuseffekten</th><td>Drivhusgasser som vanndamp og CO₂ slipper sollyset gjennom, men tar opp og sender ut igjen infrarød stråling, også ned mot bakken. Da blir bakken varmere enn den ellers ville vært.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>I likevekt sender jorda ut like mye energi som den tar opp. Hvis atmosfæren holder igjen mer infrarød stråling, øker temperaturen til balansen er gjenopprettet.</p>
+
+          <h2>Formler</h2>
+          <ul>
+            <li>Wiens forskyvningslov: λ<sub>maks</sub>T = 2,90 · 10⁻³ m K.</li>
+            <li>Stefan–Boltzmanns lov: utstrålt effekt per areal er I = σT⁴. For en kule: P = σ · 4πR² · T⁴.</li>
+            <li>Intensitet i avstand r fra en kilde som stråler effekten P: I = P/(4πr²).</li>
+            <li>Strålingsbalanse for jorda: S(1 − a) · πR² = σT⁴ · 4πR², som gir T⁴ = S(1 − a)/(4σ).</li>
+          </ul>
+          <p>Konstanter: σ = 5,67 · 10⁻⁸ W/(m² K⁴), b = 2,90 · 10⁻³ m K. Sola: R = 6,96 · 10⁸ m, T = 5780 K. Avstand sol–jord: 1,496 · 10¹¹ m. Solarkonstanten S = 1361 W/m².</p>
+        </div>
+
+        <section class="oppgaver" aria-labelledby="oppgaver-tittel">
+          <h2 id="oppgaver-tittel">Oppgaver</h2>
+          <p class="elevark-lenke"><a class="knapp lys" href="../elevark/opplegg/repetisjon-straling-klima.pdf" download>Last ned elevark (PDF)</a></p>
+          <p class="del-inngang">Regn med temperaturer i kelvin.</p>
+          <ol class="oppgaveliste">
+          <li><span class="fase forklar">Begrep</span><div><p>Er påstandene sanne eller usanne? Begrunn svaret.</p><p>a) Bare varme gjenstander sender ut stråling.<br>b) Jorda sender ut mest stråling i det synlige området.<br>c) Drivhusgassene tar opp det meste av sollyset på vei inn.<br>d) Når temperaturen øker, flytter toppen i spekteret seg mot kortere bølgelengder.<br>e) Uten drivhuseffekten ville gjennomsnittstemperaturen ved bakken vært under frysepunktet.</p></div></li>
+          <li><span class="fase test">Regn</span><div><p>Bruk Wiens lov og finn bølgelengden der strålingen er sterkest for sola (5780 K), jorda (288 K) og et menneske (310 K). I hvilke deler av spekteret ligger de? <a href="../sim/svart-legeme">Sjekk med simuleringen.</a></p></div></li>
+          <li><span class="fase test">Regn</span><div><p>Finn den totale effekten sola stråler ut. Hvor stor er intensiteten når strålingen når jorda? Sammenlign med den målte solarkonstanten.</p></div></li>
+          <li><span class="fase test">Regn</span><div><p>Bruk strålingsbalansen og finn temperaturen jorda ville hatt uten drivhuseffekt, med albedo 0,30. Sammenlign med den målte gjennomsnittstemperaturen, 15 °C. <a href="../sim/energibalanse">Se Jordas energibalanse.</a></p></div></li>
+          <li><span class="fase test">Regn</span><div><p>Mars er 1,52 ganger så langt fra sola som jorda og har albedo 0,25. Finn intensiteten fra sola ved Mars og strålingsbalansetemperaturen.</p></div></li>
+          <li><span class="fase test">Regn</span><div><p>Når is og snø smelter, blir albedoen mindre. Hvor mye øker strålingsbalansetemperaturen hvis albedoen går fra 0,30 til 0,28? Forklar hvorfor dette kalles en positiv tilbakekobling.</p></div></li>
+          <li><span class="fase utfordring">Sammensatt</span><div><p>En dobling av CO₂ i atmosfæren gir et ekstra strålingspådriv på omtrent 3,7 W/m². Uten tilbakekoblinger må jorda da stråle ut 3,7 W/m² mer for å komme i balanse. Bruk at ΔI ≈ 4σT³ · ΔT med T = 255 K, og finn temperaturøkningen. Hvorfor anslår klimaforskerne en større oppvarming enn dette?</p></div></li>
+          </ol>
+
+          <details class="fasit">
+            <summary>Løsningsforslag</summary>
+            <ol>
+              <li>a) Usann. Alle legemer over 0 K stråler, også isfjell. b) Usann. Jorda (≈ 288 K) stråler mest infrarødt, rundt 10 μm. c) Usann. Atmosfæren slipper det meste av sollyset gjennom. Drivhusgassene tar opp infrarød stråling. d) Sann (Wiens lov). e) Sann. Uten drivhuseffekt ville den vært omtrent −18 °C.</li>
+              <li>Sola: 2,90 · 10⁻³/5780 ≈ 501 nm, synlig (grønt). Jorda: 2,90 · 10⁻³/288 ≈ 10 μm, infrarødt. Menneske: 2,90 · 10⁻³/310 ≈ 9,4 μm, infrarødt.</li>
+              <li>P = σ · 4πR² · T⁴ ≈ 3,85 · 10²⁶ W. I = P/(4πr²) ≈ 1,37 · 10³ W/m², svært nær den målte verdien 1361 W/m².</li>
+              <li>T⁴ = 1361 · 0,70/(4 · 5,67 · 10⁻⁸) gir T ≈ 255 K, altså −18 °C. Det er 33 K kaldere enn den målte gjennomsnittstemperaturen. Forskjellen skyldes drivhuseffekten.</li>
+              <li>S = 1361/1,52² ≈ 589 W/m². T⁴ = 589 · 0,75/(4σ) gir T ≈ 210 K, altså omtrent −63 °C.</li>
+              <li>Med a = 0,28 blir T ≈ 256,4 K, mot 254,6 K med a = 0,30. Økningen er omtrent 1,8 K. Varmere klima gir mindre is, som gir lavere albedo, som gir enda varmere klima. Endringen forsterker seg selv.</li>
+              <li>4σT³ = 4 · 5,67 · 10⁻⁸ · 255³ ≈ 3,76 W/(m² K). ΔT ≈ 3,7/3,76 ≈ 1,0 K. Tilbakekoblinger forsterker oppvarmingen: varmere luft holder mer vanndamp (som er en drivhusgass), og mindre is og snø gir lavere albedo.</li>
+            </ol>
+            <p><strong>Bruk i timen:</strong> Passer som repetisjon før en vurdering, som lekse eller som stasjoner i timen. Oppgavene er laget for fysikklab.no og er ikke hentet fra lærebøker eller prøver. Begrepstesten <a href="begrep-straling-klima">Stråling og klima</a> passer som oppvarming.</p>
+          </details>
+        </section>
+      </div>
+    </section>
+  </main>
+  <footer class="bunn">
+    <div class="ramme">
+      <span>© 2026 fysikklab.no · <a href="../om-meg">Om fysikklab.no</a></span>
+      <span>Ingen innlogging, informasjonskapsler eller sporing.</span>
+    </div>
+  </footer>
+
+</body>
+</html>

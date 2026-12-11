@@ -32,10 +32,20 @@ Chrome ligger på standardplassen på Mac. På en annen maskin setter du stien m
 | `lenker.py` | Ingen døde interne lenker, ingen interne lenker med `.html`, og alle adressene i `sitemap.xml` finnes. |
 | `spill-sql.mjs` | Serveren (`spill.sql`, i PGlite) og nettleseren (`js/spill/*-brett.js`) regner ut samme fasit og poeng for alle brettene. Banene er de samme begge steder. En hel runde i hver bane med lagring og toppliste. Anonyme brukere kan ikke se fasit eller lese tabellen. |
 | `feilmetoder.mjs` | Vanlige feil gir minst 5 % avvik (0 poeng), og godkjente alternative metoder gir full pott. Nye brett bør få sine typiske feil i tabellen her. |
+| `oppgaver.mjs` | Alle malene i oppgavegeneratoren med mange frø, eksamensbanken og Udir-settene: ingen NaN/undefined, fasiten godtas, kjente feil gir «feil» (aldri «riktig»), flervalg har ett riktig og ulike alternativer, poengsummene i Udir-settene stemmer med originalene, og begrepsspørsmålene har gyldig fasit. En kjent feil som aldri får vist meldingen sin (skygges av en annen med samme tall), gir feil, bortsett fra unntakene i `KJENT`. |
 | `spill-nettleser.mjs` | Hver spillside i Chrome: alle brettene i øvemodus (fasit fra løsningsforslaget skal gi treff), en konkurranserunde, lagring på topplisten og mobilbredde. |
 | `oppdrag-nettleser.mjs` | Hvert oppdrag spilles to ganger med de samme tallene. Første gang med feil svar og løsninger (0 poeng), andre gang med riktige svar (100 poeng). |
 | `filter-nettleser.mjs` | Fagfilteret på Simuleringer, spilloversikten og Oppdrag, og at fagvalget følger med mellom sidene. |
 | `arsplan-nettleser.mjs` | Årsplanen: ukene og feriene i kalenderen, tilpasning (startuke, ferier, uker per tema), uke- og månedsvisning, elevlenken og at alle ressursene finnes. Prøver: låst vurdering og egne prøver skalerer temaene riktig, varsler ved ferie og for lite tid, pensum og lenken til «Lag prøve» med kapitlene krysset av. Lagrede planer mot `arsplan.sql` i PGlite: lagre, navn og meldinger, elevvisning uten nøkkel, redigeringslenke, sletting og at feil nøkkel avvises. Klokka står fast på 11.12.2026. |
+| `avstemning-nettleser.mjs` | Avstemningen med lærer og tre elever mot `avstemning.sql`: venterom, sen elev, endret svar, to runder, fasit, neste spørsmål, ny innlasting, feil kode, egne spørsmål, regnespørsmål fra et tema, lenken fra oppgavegeneratoren og at anonyme ikke kan lese tabellene. |
+| `meld-nettleser.mjs` | «Meld fra om feil» mot `meldinger.sql`: tom tekst, adressen med innstillinger, e-post på mobil i mørk modus, fella for roboter, melding når SQL-en ikke er kjørt, og grensen på 60 meldinger i timen. |
+| `prove-nettleser.mjs` | «Lag prøve»: heldagsprøve med alt riktig (full pott) og med feil (øving etterpå som huskes), eksamensforvalget, utskrift, gamle lenker, alle Udir-settene (poeng, figurer, riktige svar gir poeng), flervalgsdrillen og banken. |
+| `verktoy-nettleser.mjs` | Søket, «Vis for klassen» (adresse og QR-kode) og at innstillingene i adressen gjenskaper hver simulering nøyaktig. |
+| `forsok-nettleser.mjs` | Alle forsøkssidene med måletabell: «Fyll inn eksempel» gir resultater uten feil, og forsøkene i `FORVENT` gir tallene i løsningsforslaget. Usikkerheten i stigningstallet, knappen «Analyser i dataverktøyet» og `sim/dataanalyse` (linearisering, residualer, gjentatte målinger). |
+
+Nye spillsider, oppdrag, maler, bankoppgaver, simuleringer og forsøk med måletabell blir med av seg selv. Et nytt Udir-sett må føres opp med poengsummen i `POENG_UDIR` i `oppgaver.mjs` og `prove-nettleser.mjs`.
+
+Joulekalenderen testes ikke her, fordi SQL-en til den ikke ligger i repoet.
 
 Nye spillsider og oppdrag blir med av seg selv. Sidene finnes fra `data-baner` i `spill/*.html`, og oppdragene fra `js/spill/oppdrag.js`.
 

@@ -1,0 +1,83 @@
+tittel: Lysstyrke og avstand med mobilen – fysikklab.no
+beskrivelse: Forsøk i Fysikk 1: Mål belysningsstyrken fra en lyskilde i ulike avstander med lyssensoren i mobilen, og test at intensiteten avtar med kvadratet av avstanden.
+fagside: undervisningsopplegg.html
+fag: Undervisningsopplegg
+tema: Fysikk 1 · Stråling og klima
+script: maaletabell.js,lysforsok.js
+meny: undervisningsopplegg.html
+---
+<h1>Lysstyrke og avstand med mobilen</h1>
+<p class="ingress">Hvorfor får Mars mye mindre energi fra sola enn jorda? Strålingen fra en liten kilde sprer seg utover en kuleflate, og intensiteten avtar med kvadratet av avstanden. Dere tester dette med en lampe og lyssensoren i mobilen.</p>
+
+<aside class="forsok-info" aria-label="Om forsøket">
+  <dl class="forsok-fakta">
+    <div class="tid-totalt"><dt>Tidsbruk</dt><dd>45 minutter</dd></div>
+    <div><dt>Arbeidsform</dt><dd>Par</dd></div>
+    <div><dt>Utstyr</dt><dd>Mobil med appen phyphox (lyssensor), liten lyskilde (lommelykt-LED uten reflektor eller liten lyspære), målebånd, mørklagt rom</dd></div>
+    <div><dt>Simulering</dt><dd><a href="../sim/energibalanse">Jordas energibalanse</a></dd></div>
+  </dl>
+  <nav class="innholdsliste" aria-label="Innhold på siden" hidden><p class="innholdsliste-tittel">Innhold</p><ol></ol></nav>
+</aside>
+
+<div class="tekst opplegg">
+  <h2>Hensikt</h2>
+  <ul>
+    <li>Undersøke hvordan intensiteten fra en lyskilde avhenger av avstanden.</li>
+    <li>Linearisere med 1/r² og vurdere om modellen I = P/(4πr²) passer.</li>
+    <li>Bruke resultatet til å forklare forskjellen på solinnstrålingen ved jorda og ved Mars.</li>
+  </ul>
+
+  <h2>Utstyr</h2>
+  <ul>
+    <li>Mobil med phyphox, eller en annen app som viser lyssensoren. Sensoren sitter vanligvis øverst på forsiden, ved kameraet. Noen mobiler gir ikke tilgang til lyssensoren. Da kan en lærer- eller skolemobil brukes.</li>
+    <li>En liten lyskilde som lyser omtrent likt i alle retninger: en liten lyspære eller en LED uten reflektor.</li>
+    <li>Målebånd, og et rom som kan mørklegges.</li>
+  </ul>
+
+  <h2 data-tid="5 min">Teorien</h2>
+  <p>En kilde som stråler effekten P likt i alle retninger, sprer energien over en kuleflate med areal 4πr². Intensiteten er I = P/(4πr²), så den avtar med kvadratet av avstanden: dobbel avstand gir en firedel. Lyssensoren måler belysningsstyrke i lux, som er proporsjonal med intensiteten av synlig lys. Rommet er sjelden helt mørkt, så sensoren måler i tillegg et bakgrunnslys. Modellen blir E = k/r² + E<sub>bakgrunn</sub>, og grafen av E mot 1/r² er en rett linje.</p>
+
+  <h2 data-tid="20 min">Framgangsmåte</h2>
+  <ol>
+    <li>Mørklegg rommet. Legg mobilen på bordet med sensoren rett mot lyskilden. Hold lampen i samme høyde som sensoren.</li>
+    <li>Mål bakgrunnslyset med lampen av.</li>
+    <li>Slå på lampen. Mål belysningsstyrken med avstander fra 20 cm til 70 cm. Mål avstanden fra lyskilden til sensoren.</li>
+    <li>Stå stille og unngå skygge og refleks fra klærne mens dere leser av.</li>
+  </ol>
+</div>
+
+<figure id="la" class="sim egne-data">
+  <h2 data-tid="5 min">Resultater</h2>
+  <div data-tabell></div>
+  <dl class="sim-tall tre">
+    <div><dt>stigningstall k</dt><dd id="la-k"></dd></div>
+    <div><dt>bakgrunnslys (konstantleddet)</dt><dd id="la-bak"></dd></div>
+    <div><dt>modellen gir ved 1,0 m</dt><dd id="la-1m"></dd></div>
+  </dl>
+  <figcaption class="sim-hint">Linjen er tilpasset med konstantledd. Eksemplet er oppdiktede tall, ikke ekte målinger.</figcaption>
+</figure>
+
+<section class="oppgaver" aria-labelledby="oppgaver-tittel">
+  <h2 id="oppgaver-tittel" data-tid="15 min">Oppgaver</h2>
+  <ol class="oppgaveliste">
+  <li><span class="fase tipp">Gjett</span><div><p>Hvis dere dobler avstanden til lampen, hvor mye svakere blir lyset?</p></div></li>
+  <li><span class="fase test">Mål</span><div><p>Gjør målingene, eller trykk på «Fyll inn eksempel». Ligger punktene på en rett linje? Stemmer konstantleddet med bakgrunnslyset dere målte?</p></div></li>
+  <li><span class="fase forklar">Forklar</span><div><p>Hvorfor plotter vi mot 1/r² og ikke mot r? Hva ville skjedd med grafen hvis lyskilden hadde en reflektor, som en vanlig lommelykt?</p></div></li>
+  <li><span class="fase forklar">Forklar</span><div><p>Punktene nærmest lampen passer ofte dårligst. Hva kan grunnen være?</p></div></li>
+  <li><span class="fase test">Test</span><div><p>Mål ved en avstand dere ikke har brukt, for eksempel 90 cm, og sammenlign med modellen.</p></div></li>
+  <li><span class="fase utfordring">Utfordring</span><div><p>Solinnstrålingen ved jorda er 1361 W/m². Mars er 1,52 ganger så langt unna sola. Hvor stor er innstrålingen ved Mars? Hvor stor ved Jupiter, som er 5,2 ganger så langt unna?</p></div></li>
+  </ol>
+
+  <details class="fasit">
+    <summary>Løsningsforslag og tips til læreren</summary>
+    <ol>
+      <li>Lyset blir fire ganger så svakt, fordi det fordeles på et fire ganger så stort areal.</li>
+      <li>Eksemplet gir k ≈ 25,0 lux m² og bakgrunnslys ≈ 8 lux. Modellen gir ≈ 33 lux ved 1,0 m.</li>
+      <li>E mot r gir en krum kurve, og det er vanskelig å se om den følger 1/r². Mot 1/r² blir det en rett linje hvis modellen stemmer. En reflektor samler lyset i en kjegle, så kilden er ikke lenger en punktkilde, og lyset avtar langsommere enn 1/r² på kort avstand.</li>
+      <li>Nær lampen er ikke lyskilden lenger liten sammenlignet med avstanden, og en liten feil i r gir stor feil i 1/r². Sensoren kan også bli mettet eller være skjev i forhold til lampen.</li>
+      <li>Med eksempeltallene gir modellen 25,0/0,81 + 8 ≈ 39 lux ved 90 cm.</li>
+      <li>Mars: 1361/1,52² ≈ 589 W/m². Jupiter: 1361/5,2² ≈ 50 W/m². Se <a href="repetisjon-straling-klima">Repetisjon: stråling og klima</a> for strålingsbalansetemperaturen på Mars.</li>
+    </ol>
+    <p><strong>Bruk i timen:</strong> 45 minutter. Forsøket passer før eller sammen med Stefan–Boltzmanns lov, solarkonstanten og jordas strålingsbalanse. Det er raskt å gjennomføre og krever lite utstyr. Lyssensorene i mobiler er ulike, så gruppene vil få ulike verdier for k, men 1/r²-sammenhengen bør komme fram hos alle. Se også <a href="../sim/energibalanse">Jordas energibalanse</a> og <a href="../sim/svart-legeme">Stråling fra et svart legeme</a>.</p>
+  </details>
+</section>

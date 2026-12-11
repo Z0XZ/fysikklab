@@ -210,6 +210,201 @@ side("repetisjon-bevegelsesmengde", "Repetisjon: bevegelsesmengde og støt", "Fy
       "Grafen er en trekant. Impulsen er arealet: ½ · 0,020 · 600 = 6,0 N s. v = I/m = 6,0/0,15 = 40 m/s. Gjennomsnittskraften er I/Δt = 300 N."],
      BRUK.format(bt="begrep-bevegelsesmengde.html", btnavn="Bevegelsesmengde og støt"))
 
+# ---------- Fysikk 1: Termofysikk ----------
+side("repetisjon-termofysikk", "Repetisjon: temperatur og varme", "Fysikk 1 · Termofysikk",
+     "Repetisjon i Fysikk 1: temperatur, indre energi, varmekapasitet, faseoverganger, termofysikkens lover og varmepumper, med blandede oppgaver og løsningsforslag.",
+     "Termofysikken handler om hvordan energi flytter seg som varme og arbeid, og hva som skjer med stoffet når det blir varmere eller kaldere. Her er en oversikt over begrepene og formlene, og blandede oppgaver med løsningsforslag.",
+     """  <h2>Begrepene</h2>
+  <div class="tabell-ramme">
+    <table class="sim-tabell alle tekst-tabell">
+      <tbody>
+        <tr><th scope="row">Temperatur</th><td>Et mål for den gjennomsnittlige kinetiske energien til partiklene. Måles i kelvin eller grader celsius. 0 K er det absolutte nullpunktet.</td></tr>
+        <tr><th scope="row">Indre energi</th><td>Summen av den kinetiske og potensielle energien til alle partiklene i stoffet.</td></tr>
+        <tr><th scope="row">Varme</th><td>Energi som går fra et varmt til et kaldt område fordi temperaturen er forskjellig.</td></tr>
+        <tr><th scope="row">Faseovergang</th><td>Ved smelting og fordamping går den tilførte energien til å bryte bindinger. Temperaturen står stille til overgangen er ferdig.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>Termofysikkens andre lov sier at varme av seg selv bare går fra varmt til kaldt. En varmepumpe kan flytte varme fra kaldt til varmt, men da må vi tilføre arbeid, vanligvis elektrisk energi.</p>""",
+     ["Temperatur: T (i K) = t (i °C) + 273. En temperaturendring er like stor i K og °C.",
+      "Oppvarming: Q = cmΔT. Faseovergang: Q = L<sub>s</sub>m (smelting) og Q = L<sub>f</sub>m (fordamping).",
+      "Termofysikkens første lov: ΔU = Q + W, der Q er varmen tilført systemet og W er arbeidet gjort på systemet.",
+      "Varmepumpe: varmefaktoren er COP = Q<sub>varm</sub>/W. Energibevaring gir Q<sub>varm</sub> = Q<sub>kald</sub> + W.",
+      "Virkningsgrad: η = nyttig energi / tilført energi."],
+     "Verdier: c<sub>vann</sub> = 4180 J/(kg K), c<sub>is</sub> = 2100 J/(kg K), c<sub>aluminium</sub> = 900 J/(kg K), c<sub>stål</sub> = 450 J/(kg K), L<sub>s,is</sub> = 334 kJ/kg.",
+     "Se bort fra varmetap til omgivelsene hvis ikke noe annet står.",
+     [("forklar", "Begrep", "Er påstandene sanne eller usanne? Begrunn svaret.</p><p>a) Temperatur og indre energi er det samme.<br>b) Når is smelter, står temperaturen stille selv om vi tilfører varme.<br>c) Varme kan gå av seg selv fra en kald gjenstand til en varm.<br>d) En kopp kokende vann har mer indre energi enn et basseng med vann på 20 °C.<br>e) Vann trenger mer energi enn jern for å bli like mye varmere, når massen er den samme."),
+      ("test", "Regn", "En vannkoker på 2000 W varmer 1,5 L vann fra 12 °C til 100 °C. Virkningsgraden er 80 %. Hvor mye energi får vannet, og hvor lang tid tar det?"),
+      ("test", "Regn", "Du tar 0,50 kg is på −18 °C ut av fryseren og lar den bli til vann på 20 °C. Hvor mye energi må isen få i hvert av de tre trinnene, og til sammen? Skisser temperaturen som funksjon av tilført energi. <a href=\"../sim/oppvarmingskurve.html\">Sjekk med simuleringen.</a>"),
+      ("test", "Regn", "En aluminiumsbit på 0,250 kg varmes til 95 °C i kokende vann og slippes ned i 0,400 kg vann på 18 °C i et isolert beger. Finn sluttemperaturen."),
+      ("test", "Regn", "En gass i en sylinder får tilført 500 J varme. Samtidig utvider gassen seg og gjør et arbeid på 200 J på stempelet. Hvor mye endrer den indre energien seg? Blir gassen varmere eller kaldere? <a href=\"../sim/partikkelmodell.html\">Se Partikkelmodellen.</a>"),
+      ("test", "Regn", "En varmepumpe leverer 7,0 kW varme til et hus og har varmefaktor 3,5. Hvor stor elektrisk effekt bruker den, og hvor mye varme henter den fra uteluften per sekund? Hvorfor bryter ikke dette med energibevaringen?"),
+      ("utfordring", "Sammensatt", "En bil på 1200 kg i 90 km/h bremser til stopp. All den kinetiske energien går til de fire bremseskivene, som er av stål og har massen 6,0 kg hver. Hvor mye blir skivene varmere? Hva skjer hvis bilen bremser mange ganger etter hverandre ned en lang bakke?"),
+     ],
+     ["a) Usann. Temperaturen er et mål for den gjennomsnittlige kinetiske energien per partikkel. Den indre energien avhenger også av hvor mange partikler det er, og av den potensielle energien. b) Sann. Energien går til å bryte bindinger. c) Usann (termofysikkens andre lov). Det krever arbeid, som i et kjøleskap. d) Usann. Bassenget har mye større masse og derfor mye mer indre energi. e) Sann. Vann har mye større spesifikk varmekapasitet enn jern.",
+      "Vannet får Q = cmΔT = 4180 · 1,5 · 88 ≈ 5,5 · 10⁵ J. Nyttig effekt er 0,80 · 2000 = 1600 W, så t = 5,52 · 10⁵/1600 ≈ 345 s, omtrent 5,7 min.",
+      "Isen varmes til 0 °C: 0,50 · 2100 · 18 = 18,9 kJ. Smelting: 0,50 · 334 = 167 kJ. Vannet varmes til 20 °C: 0,50 · 4180 · 20 = 41,8 kJ. Til sammen ≈ 2,3 · 10⁵ J. Grafen stiger bratt, er vannrett under smeltingen (den lengste delen) og stiger så slakere enn for isen, fordi vann har større c.",
+      "Varmen aluminiumet gir fra seg, tar vannet opp: 0,250 · 900 · (95 − T) = 0,400 · 4180 · (T − 18). Det gir T ≈ 27 °C.",
+      "Gassen får 500 J som varme, men gir fra seg 200 J som arbeid, så W = −200 J. ΔU = 500 − 200 = 300 J. Den indre energien øker, og gassen blir varmere.",
+      "W = Q<sub>varm</sub>/COP = 7,0/3,5 = 2,0 kW. Fra uteluften: 7,0 − 2,0 = 5,0 kW, altså 5,0 kJ hvert sekund. Varmepumpen lager ikke energi. Den flytter varme fra uteluften inn i huset og bruker elektrisk energi til å gjøre det.",
+      "E<sub>k</sub> = ½ · 1200 · 25² = 375 kJ. Hver skive får 93,8 kJ, så ΔT = 93 750/(6,0 · 450) ≈ 35 K. Ned en lang bakke rekker ikke skivene å kjøle seg ned mellom bremsingene. De kan bli så varme at bremsene virker dårligere. Derfor bør en bruke motorbremsen."],
+     BRUK.format(bt="begrep-termofysikk.html", btnavn="Temperatur og varme"))
+
+# ---------- Fysikk 1: Elektrisitet ----------
+side("repetisjon-elektrisitet", "Repetisjon: elektrisitet", "Fysikk 1 · Elektrisitet",
+     "Repetisjon i Fysikk 1: ladning, strøm, spenning, resistans, serie- og parallellkobling, polspenning og elektrisk energi, med blandede oppgaver og løsningsforslag.",
+     "I en elektrisk krets flytter ladningene energi fra spenningskilden til komponentene. Her er en oversikt over størrelsene og koblingsreglene, og blandede oppgaver med løsningsforslag.",
+     """  <h2>Serie- og parallellkobling</h2>
+  <div class="tabell-ramme">
+    <table class="sim-tabell alle tekst-tabell">
+      <thead><tr><th scope="col"></th><th scope="col">Seriekobling</th><th scope="col">Parallellkobling</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Strøm</th><td>Like stor gjennom alle</td><td>Deler seg: I = I<sub>1</sub> + I<sub>2</sub> + …</td></tr>
+        <tr><th scope="row">Spenning</th><td>Deler seg: U = U<sub>1</sub> + U<sub>2</sub> + …</td><td>Like stor over alle</td></tr>
+        <tr><th scope="row">Resistans</th><td>R = R<sub>1</sub> + R<sub>2</sub> + …</td><td>1/R = 1/R<sub>1</sub> + 1/R<sub>2</sub> + …, mindre enn den minste</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>Strømmen brukes ikke opp i en komponent. Det er energien som overføres. Spenningen forteller hvor mye energi hver coulomb ladning gir fra seg.</p>""",
+     ["Strøm: I = Q/t. Elementærladningen er e = 1,60 · 10⁻¹⁹ C.",
+      "Ohms lov: U = RI. Resistans i en ledning: R = ρL/A.",
+      "Effekt: P = UI = RI² = U²/R. Energi: E = Pt, og 1 kWh = 3,6 MJ.",
+      "Polspenning: U = ε − rI, der ε er emsen og r er den indre resistansen. Strømmen i kretsen er I = ε/(R + r)."], "",
+     "Ledningene har ingen resistans hvis ikke noe annet står.",
+     [("forklar", "Begrep", "Er påstandene sanne eller usanne? Begrunn svaret.</p><p>a) Strømmen brukes opp i en lyspære, så den er mindre etter pæra.<br>b) Den totale resistansen i en parallellkobling er mindre enn den minste resistansen.<br>c) Polspenningen til et batteri er alltid lik emsen.<br>d) To like pærer i serie lyser svakere enn én pære alene på samme batteri.<br>e) Resistansen i en glødetråd øker når den blir varm."),
+      ("test", "Regn", "En strøm på 0,50 A går gjennom en ledning i 2,0 min. Hvor stor ladning har passert, og hvor mange elektroner er det?"),
+      ("test", "Regn", "To motstander på 100 Ω og 200 Ω kobles til et batteri på 12 V. Finn strømmen og spenningen over hver motstand når de står i serie, og strømmen gjennom hver og den totale strømmen når de står i parallell. <a href=\"../sim/kretsbygger.html\">Bygg kretsen i Kretsbyggeren.</a>"),
+      ("test", "Regn", "En skjøteledning har to kobberledere som er 25 m lange og har tverrsnitt 1,5 mm². Resistiviteten til kobber er 1,7 · 10⁻⁸ Ωm. Finn resistansen i én leder og i hele ledningen (strømmen går fram og tilbake). <a href=\"../sim/resistans.html\">Se Resistans i en ledning.</a>"),
+      ("test", "Regn", "Et batteri har ems 9,0 V og indre resistans 1,5 Ω. Det kobles til en motstand på 12 Ω. Finn strømmen, polspenningen og effekten i motstanden. Hvor mye effekt går tapt inne i batteriet? <a href=\"../sim/polspenning.html\">Sjekk med simuleringen.</a>"),
+      ("test", "Regn", "En vannkoker har effekten 2,0 kW på 230 V. Finn strømmen og resistansen. Hvis den brukes 5 min hver dag i et år, hvor mange kWh blir det, og hva koster det med en strømpris på 1,20 kr/kWh?"),
+      ("utfordring", "Sammensatt", "Du måler polspenningen til et batteri. Ved strømmen 0,20 A er den 4,4 V, og ved 0,60 A er den 3,6 V. Finn emsen og den indre resistansen. Hvor stor blir strømmen hvis batteriet kortsluttes? Vis at effekten i den ytre motstanden er størst når R = r, og finn denne effekten."),
+     ],
+     ["a) Usann. Strømmen er like stor før og etter. Det er energien som overføres til pæra. b) Sann. Hver ny gren gir ladningene en vei til. c) Usann. U = ε − rI, så polspenningen er mindre enn emsen når det går strøm. d) Sann. Den totale resistansen dobles, så strømmen og effekten i hver pære blir mindre. e) Sann.",
+      "Q = It = 0,50 · 120 = 60 C. Antall elektroner: 60/(1,60 · 10⁻¹⁹) ≈ 3,8 · 10²⁰.",
+      "Serie: R = 300 Ω og I = 12/300 = 0,040 A. U<sub>100</sub> = 4,0 V og U<sub>200</sub> = 8,0 V. Parallell: 12 V over hver, I<sub>100</sub> = 0,12 A og I<sub>200</sub> = 0,060 A, til sammen 0,18 A. Det stemmer med R = 66,7 Ω.",
+      "R = ρL/A = 1,7 · 10⁻⁸ · 25/(1,5 · 10⁻⁶) ≈ 0,28 Ω per leder. Hele ledningen: 50 m, altså ≈ 0,57 Ω.",
+      "I = ε/(R + r) = 9,0/13,5 ≈ 0,67 A. U = RI = 8,0 V (eller 9,0 − 1,5 · 0,667). P = RI² ≈ 5,3 W. Tap i batteriet: rI² ≈ 0,67 W.",
+      "I = P/U = 2000/230 ≈ 8,7 A. R = U²/P ≈ 26 Ω. Energi: 2,0 kW · (5/60) h · 365 ≈ 61 kWh. Kostnad ≈ 73 kr.",
+      "U = ε − rI gir 4,4 = ε − 0,20r og 3,6 = ε − 0,60r. Det gir r = 0,8/0,4 = 2,0 Ω og ε = 4,8 V. Kortslutning: I = ε/r = 2,4 A. P = ε²R/(R + r)². Prøv for eksempel R = 1, 2 og 4 Ω: P = 2,56, 2,88 og 2,56 W, så toppen er ved R = r = 2,0 Ω, der P = ε²/(4r) ≈ 2,9 W. (Med derivasjon: dP/dR = 0 gir R = r.)"],
+     BRUK.format(bt="begrep-elektrisitet.html", btnavn="Elektrisitet"))
+
+# ---------- Fysikk 1: Atommodeller ----------
+side("repetisjon-atommodeller", "Repetisjon: atommodeller og spektre", "Fysikk 1 · Atommodeller",
+     "Repetisjon i Fysikk 1: Rutherfords forsøk, Bohrs atommodell, energinivåer i hydrogen, fotoner og linjespektre, med blandede oppgaver og løsningsforslag.",
+     "Atommodellene har endret seg etter hvert som nye forsøk ga resultater de gamle modellene ikke kunne forklare. Her er en oversikt over modellene og formlene, og blandede oppgaver med løsningsforslag.",
+     """  <h2>Fra modell til modell</h2>
+  <div class="tabell-ramme">
+    <table class="sim-tabell alle tekst-tabell">
+      <thead><tr><th scope="col">Modell</th><th scope="col">Hovedidé</th><th scope="col">Hva den ikke klarte</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Thomson</th><td>Elektroner i en jevnt fordelt positiv ladning</td><td>At noen alfapartikler sprett tilbake fra gullfolie</td></tr>
+        <tr><th scope="row">Rutherford</th><td>Liten, tung, positiv kjerne med elektroner rundt</td><td>Hvorfor atomet er stabilt, og hvorfor spektrene har linjer</td></tr>
+        <tr><th scope="row">Bohr</th><td>Elektronene har bare bestemte energinivåer. Et foton sendes ut eller tas opp ved et sprang mellom nivåer.</td><td>Atomer med mer enn ett elektron</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>Et emisjonsspektrum har lyse linjer, og et absorpsjonsspektrum har mørke linjer på de samme bølgelengdene. Linjene er et fingeravtrykk for grunnstoffet.</p>""",
+     ["Fotonenergi: E = hf = hc/λ.",
+      "Hydrogen: E<sub>n</sub> = −13,6 eV/n². Et foton fra et sprang har energien E<sub>øvre</sub> − E<sub>nedre</sub>.",
+      "Gitter: d sin θ = nλ, der d er avstanden mellom spaltene.",
+      "Synlig lys: omtrent 400 nm (fiolett) til 700 nm (rødt)."],
+     "Konstanter: h = 4,14 · 10⁻¹⁵ eVs = 6,63 · 10⁻³⁴ Js, c = 3,00 · 10⁸ m/s, e = 1,60 · 10⁻¹⁹ C, k = 8,99 · 10⁹ Nm²/C². Nyttig: hc = 1242 eV nm.",
+     "Regn i elektronvolt og nanometer der det går, med hc = 1242 eV nm.",
+     [("forklar", "Begrep", "Er påstandene sanne eller usanne? Begrunn svaret.</p><p>a) I Rutherfords forsøk gikk de fleste alfapartiklene rett gjennom gullfolien.<br>b) Et hydrogenatom i grunntilstanden kan ta opp et foton med hvilken som helst energi under 13,6 eV.<br>c) Energinivåene i hydrogen er negative fordi elektronet er bundet til kjernen.<br>d) Et absorpsjonsspektrum har mørke linjer på de samme bølgelengdene som de lyse linjene i emisjonsspekteret.<br>e) Bohrs modell forklarer spektrene til alle grunnstoffer."),
+      ("test", "Regn", "Finn energien i elektronvolt til et foton med bølgelengde 486 nm. Hvilken farge har lyset?"),
+      ("test", "Regn", "Et elektron i hydrogen faller fra n = 4 til n = 2. Finn energien og bølgelengden til fotonet. Sammenlign med oppgave 2. <a href=\"../sim/bohr-spekter.html\">Sjekk med simuleringen.</a>"),
+      ("test", "Regn", "Hvor mye energi trengs for å ionisere et hydrogenatom i grunntilstanden? Hva er den lengste bølgelengden et foton kan ha og fortsatt klare det? Hvilken del av spekteret er det?"),
+      ("test", "Regn", "Et gitter har 600 linjer per millimeter. Den røde hydrogenlinjen har bølgelengden 656 nm. Finn vinkelen til første og andre ordens maksimum. Hvorfor finnes det ikke et tredje?"),
+      ("test", "Regn", "Hydrogenatomer er eksitert til n = 3. Hvilke fotoner kan de sende ut når de faller tilbake til grunntilstanden? Finn bølgelengdene. Hvilke ser vi?"),
+      ("utfordring", "Sammensatt", "En alfapartikkel (ladning 2e) med kinetisk energi 5,0 MeV skytes rett mot en gullkjerne (ladning 79e). Hvor nær kjernen kommer den før den snur? Bruk at den elektriske potensielle energien er E<sub>p</sub> = kq<sub>1</sub>q<sub>2</sub>/r. Sammenlign med radiusen til et atom, omtrent 10⁻¹⁰ m. Hva forteller dette om kjernen? <a href=\"../sim/rutherford.html\">Se Rutherfords forsøk.</a>"),
+     ],
+     ["a) Sann. Det viste at atomet stort sett er tomt rom. b) Usann. Atomet kan bare ta opp fotoner med energi lik forskjellen mellom to nivåer, for eksempel 10,2 eV eller 12,1 eV. Over 13,6 eV ioniseres atomet. c) Sann. Null er valgt for et fritt elektron langt unna. d) Sann. e) Usann. Den virker bare for atomer og ioner med ett elektron.",
+      "E = hc/λ = 1242/486 ≈ 2,56 eV. Blågrønt lys.",
+      "ΔE = 13,6 · (1/4 − 1/16) = 2,55 eV. λ = 1242/2,55 ≈ 487 nm. Det er den samme linjen som i oppgave 2, den blågrønne linjen i hydrogenspekteret.",
+      "13,6 eV. λ = 1242/13,6 ≈ 91 nm, ultrafiolett.",
+      "d = 1 mm/600 = 1,667 · 10⁻⁶ m. sin θ<sub>1</sub> = 656 · 10⁻⁹/1,667 · 10⁻⁶ = 0,394, så θ<sub>1</sub> ≈ 23°. sin θ<sub>2</sub> = 0,787, så θ<sub>2</sub> ≈ 52°. For n = 3 blir sin θ = 1,18 > 1, og det er umulig.",
+      "Tre sprang: 3 → 2 (1,89 eV, ≈ 6,6 · 10² nm, rødt), 2 → 1 (10,2 eV, ≈ 122 nm) og 3 → 1 (12,1 eV, ≈ 103 nm). Bare 3 → 2 er synlig. De to andre er ultrafiolette.",
+      "All kinetisk energi blir potensiell: r = k · 2e · 79e/E<sub>k</sub> = 8,99 · 10⁹ · 158 · 1,60 · 10⁻¹⁹/(5,0 · 10⁶) ≈ 4,5 · 10⁻¹⁴ m (E<sub>k</sub> i eV, så én e forkortes). Det er over tusen ganger mindre enn atomet. Kjernen må være mindre enn dette, altså svært liten sammenlignet med atomet."],
+     BRUK.format(bt="begrep-atommodeller.html", btnavn="Atommodeller og spektre"))
+
+# ---------- Fysikk 1: Stråling og klima ----------
+side("repetisjon-straling-klima", "Repetisjon: stråling og klima", "Fysikk 1 · Stråling og klima",
+     "Repetisjon i Fysikk 1: stråling fra svarte legemer, Wiens lov, Stefan–Boltzmanns lov, solarkonstanten, jordas strålingsbalanse og drivhuseffekten, med blandede oppgaver og løsningsforslag.",
+     "Alle legemer sender ut elektromagnetisk stråling, og jordas temperatur bestemmes av balansen mellom strålingen inn og ut. Her er en oversikt over lovene og strålingsbalansen, og blandede oppgaver med løsningsforslag.",
+     """  <h2>Jordas strålingsbalanse</h2>
+  <div class="tabell-ramme">
+    <table class="sim-tabell alle tekst-tabell">
+      <tbody>
+        <tr><th scope="row">Inn</th><td>Sollys, mest synlig lys. Omtrent 30 % reflekteres (albedo), resten tas opp av bakken og atmosfæren.</td></tr>
+        <tr><th scope="row">Ut</th><td>Infrarød stråling fra bakken og atmosfæren.</td></tr>
+        <tr><th scope="row">Drivhuseffekten</th><td>Drivhusgasser som vanndamp og CO₂ slipper sollyset gjennom, men tar opp og sender ut igjen infrarød stråling, også ned mot bakken. Da blir bakken varmere enn den ellers ville vært.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>I likevekt sender jorda ut like mye energi som den tar opp. Hvis atmosfæren holder igjen mer infrarød stråling, øker temperaturen til balansen er gjenopprettet.</p>""",
+     ["Wiens forskyvningslov: λ<sub>maks</sub>T = 2,90 · 10⁻³ m K.",
+      "Stefan–Boltzmanns lov: utstrålt effekt per areal er I = σT⁴. For en kule: P = σ · 4πR² · T⁴.",
+      "Intensitet i avstand r fra en kilde som stråler effekten P: I = P/(4πr²).",
+      "Strålingsbalanse for jorda: S(1 − a) · πR² = σT⁴ · 4πR², som gir T⁴ = S(1 − a)/(4σ)."],
+     "Konstanter: σ = 5,67 · 10⁻⁸ W/(m² K⁴), b = 2,90 · 10⁻³ m K. Sola: R = 6,96 · 10⁸ m, T = 5780 K. Avstand sol–jord: 1,496 · 10¹¹ m. Solarkonstanten S = 1361 W/m².",
+     "Regn med temperaturer i kelvin.",
+     [("forklar", "Begrep", "Er påstandene sanne eller usanne? Begrunn svaret.</p><p>a) Bare varme gjenstander sender ut stråling.<br>b) Jorda sender ut mest stråling i det synlige området.<br>c) Drivhusgassene tar opp det meste av sollyset på vei inn.<br>d) Når temperaturen øker, flytter toppen i spekteret seg mot kortere bølgelengder.<br>e) Uten drivhuseffekten ville gjennomsnittstemperaturen ved bakken vært under frysepunktet."),
+      ("test", "Regn", "Bruk Wiens lov og finn bølgelengden der strålingen er sterkest for sola (5780 K), jorda (288 K) og et menneske (310 K). I hvilke deler av spekteret ligger de? <a href=\"../sim/svart-legeme.html\">Sjekk med simuleringen.</a>"),
+      ("test", "Regn", "Finn den totale effekten sola stråler ut. Hvor stor er intensiteten når strålingen når jorda? Sammenlign med den målte solarkonstanten."),
+      ("test", "Regn", "Bruk strålingsbalansen og finn temperaturen jorda ville hatt uten drivhuseffekt, med albedo 0,30. Sammenlign med den målte gjennomsnittstemperaturen, 15 °C. <a href=\"../sim/energibalanse.html\">Se Jordas energibalanse.</a>"),
+      ("test", "Regn", "Mars er 1,52 ganger så langt fra sola som jorda og har albedo 0,25. Finn intensiteten fra sola ved Mars og strålingsbalansetemperaturen."),
+      ("test", "Regn", "Når is og snø smelter, blir albedoen mindre. Hvor mye øker strålingsbalansetemperaturen hvis albedoen går fra 0,30 til 0,28? Forklar hvorfor dette kalles en positiv tilbakekobling."),
+      ("utfordring", "Sammensatt", "En dobling av CO₂ i atmosfæren gir et ekstra strålingspådriv på omtrent 3,7 W/m². Uten tilbakekoblinger må jorda da stråle ut 3,7 W/m² mer for å komme i balanse. Bruk at ΔI ≈ 4σT³ · ΔT med T = 255 K, og finn temperaturøkningen. Hvorfor anslår klimaforskerne en større oppvarming enn dette?"),
+     ],
+     ["a) Usann. Alle legemer over 0 K stråler, også isfjell. b) Usann. Jorda (≈ 288 K) stråler mest infrarødt, rundt 10 μm. c) Usann. Atmosfæren slipper det meste av sollyset gjennom. Drivhusgassene tar opp infrarød stråling. d) Sann (Wiens lov). e) Sann. Uten drivhuseffekt ville den vært omtrent −18 °C.",
+      "Sola: 2,90 · 10⁻³/5780 ≈ 501 nm, synlig (grønt). Jorda: 2,90 · 10⁻³/288 ≈ 10 μm, infrarødt. Menneske: 2,90 · 10⁻³/310 ≈ 9,4 μm, infrarødt.",
+      "P = σ · 4πR² · T⁴ ≈ 3,85 · 10²⁶ W. I = P/(4πr²) ≈ 1,37 · 10³ W/m², svært nær den målte verdien 1361 W/m².",
+      "T⁴ = 1361 · 0,70/(4 · 5,67 · 10⁻⁸) gir T ≈ 255 K, altså −18 °C. Det er 33 K kaldere enn den målte gjennomsnittstemperaturen. Forskjellen skyldes drivhuseffekten.",
+      "S = 1361/1,52² ≈ 589 W/m². T⁴ = 589 · 0,75/(4σ) gir T ≈ 210 K, altså omtrent −63 °C.",
+      "Med a = 0,28 blir T ≈ 256,4 K, mot 254,6 K med a = 0,30. Økningen er omtrent 1,8 K. Varmere klima gir mindre is, som gir lavere albedo, som gir enda varmere klima. Endringen forsterker seg selv.",
+      "4σT³ = 4 · 5,67 · 10⁻⁸ · 255³ ≈ 3,76 W/(m² K). ΔT ≈ 3,7/3,76 ≈ 1,0 K. Tilbakekoblinger forsterker oppvarmingen: varmere luft holder mer vanndamp (som er en drivhusgass), og mindre is og snø gir lavere albedo."],
+     BRUK.format(bt="begrep-straling-klima.html", btnavn="Stråling og klima"))
+
+# ---------- Fysikk 1: Kjerner og stjerner ----------
+side("repetisjon-kjerner-stjerner", "Repetisjon: kjerner og stjerner", "Fysikk 1 · Kjerner og stjerner",
+     "Repetisjon i Fysikk 1: kjernens oppbygning, radioaktivt henfall, halveringstid, bindingsenergi, fisjon og fusjon og energien i stjernene, med blandede oppgaver og løsningsforslag.",
+     "Atomkjernen er liten, men energien som er bundet i den, driver både kjernekraftverk og stjernene. Her er en oversikt over henfallstypene og formlene, og blandede oppgaver med løsningsforslag.",
+     """  <h2>Henfallstyper</h2>
+  <div class="tabell-ramme">
+    <table class="sim-tabell alle tekst-tabell">
+      <thead><tr><th scope="col">Henfall</th><th scope="col">Hva sendes ut</th><th scope="col">Endring i kjernen</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Alfa (α)</th><td>Heliumkjerne, ⁴₂He</td><td>Z minker med 2, A minker med 4</td></tr>
+        <tr><th scope="row">Beta-minus (β⁻)</th><td>Elektron og antinøytrino</td><td>Et nøytron blir et proton: Z øker med 1, A er uendret</td></tr>
+        <tr><th scope="row">Beta-pluss (β⁺)</th><td>Positron og nøytrino</td><td>Et proton blir et nøytron: Z minker med 1, A er uendret</td></tr>
+        <tr><th scope="row">Gamma (γ)</th><td>Foton med høy energi</td><td>Kjernen går til et lavere energinivå. Z og A er uendret</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>I en kjernereaksjon er nukleontallet og ladningen bevart. Massen er ikke bevart: massesvinnet blir til energi. Både fisjon av tunge kjerner og fusjon av lette kjerner frigjør energi, fordi produktene har større bindingsenergi per nukleon.</p>""",
+     ["Henfallsloven: N = N₀ · (½)<sup>t/T</sup>, der T er halveringstiden. Aktiviteten A følger samme lov.",
+      "Masse og energi: E = mc². 1 u tilsvarer 931,5 MeV.",
+      "Bindingsenergi: E<sub>b</sub> = Δm · c², der Δm er summen av massene til nukleonene minus massen til kjernen.",
+      "Massetap i en stjerne: Δm/Δt = L/c², der L er luminositeten (utstrålt effekt)."],
+     "Masser: m(¹H-atom) = 1,007825 u, m<sub>n</sub> = 1,008665 u, m(⁴He-atom) = 4,002603 u, 1 u = 1,66 · 10⁻²⁷ kg. Sola: L = 3,83 · 10²⁶ W. c = 3,00 · 10⁸ m/s, 1 eV = 1,60 · 10⁻¹⁹ J.",
+     "Når du bruker atommasser, er elektronene med på begge sider, så de faller bort.",
+     [("forklar", "Begrep", "Er påstandene sanne eller usanne? Begrunn svaret.</p><p>a) Isotoper av samme grunnstoff har like mange protoner.<br>b) Halveringstiden er tiden det tar før alle kjernene er omdannet.<br>c) Massen til en kjerne er mindre enn summen av massene til protonene og nøytronene.<br>d) Gammastråling endrer nukleontallet til kjernen.<br>e) Sola får energien sin fra fusjon av hydrogen til helium."),
+      ("test", "Reaksjoner", "Skriv reaksjonslikningene: a) ²³⁸U sender ut en alfapartikkel. b) ¹⁴C henfaller med β⁻. c) ⁶⁰Co henfaller med β⁻ og sender deretter ut gammastråling."),
+      ("test", "Regn", "Jod-131 har halveringstid 8,0 døgn. En prøve har aktiviteten 400 MBq. Hva er aktiviteten etter 24 døgn? Hvor lang tid tar det før aktiviteten er under 1 % av startverdien? <a href=\"../sim/radioaktivt-henfall.html\">Sjekk med simuleringen.</a>"),
+      ("test", "Regn", "En trebit fra en gammel boplass har 25 % så mye ¹⁴C per gram karbon som levende tre. Halveringstiden til ¹⁴C er 5730 år. Hvor gammel er trebiten?"),
+      ("test", "Regn", "Finn bindingsenergien og bindingsenergien per nukleon for ⁴He. <a href=\"../sim/bindingsenergi.html\">Sammenlign med Bindingsenergi per nukleon.</a>"),
+      ("test", "Regn", "Hvor mye masse mister sola hvert sekund fordi den stråler ut energi? Sola har massen 2,0 · 10³⁰ kg. Hvor stor del av massen mister den på 10 milliarder år?"),
+      ("utfordring", "Sammensatt", "I sola blir fire hydrogenkjerner til én heliumkjerne i flere trinn, og hver gang frigjøres 26,7 MeV. Hvor mange slike reaksjoner skjer i sola per sekund? Hvor mange kilogram hydrogen brukes opp hvert sekund? Hvor i HR-diagrammet ligger sola, og hva skjer når hydrogenet i kjernen tar slutt? <a href=\"../sim/hr-diagram.html\">Se HR-diagrammet.</a>"),
+     ],
+     ["a) Sann. De har forskjellig antall nøytroner. b) Usann. Etter én halveringstid er halvparten igjen, etter to en firedel og så videre. c) Sann. Forskjellen er massesvinnet, som tilsvarer bindingsenergien. d) Usann. Bare energien til kjernen endres. e) Sann.",
+      "a) ²³⁸₉₂U → ²³⁴₉₀Th + ⁴₂He. b) ¹⁴₆C → ¹⁴₇N + e⁻ + antinøytrino. c) ⁶⁰₂₇Co → ⁶⁰₂₈Ni* + e⁻ + antinøytrino, og ⁶⁰₂₈Ni* → ⁶⁰₂₈Ni + γ.",
+      "24 døgn er tre halveringstider: A = 400 · (½)³ = 50 MBq. Under 1 %: (½)<sup>t/T</sup> = 0,01 gir t = T · lg 100/lg 2 ≈ 6,6 · 8,0 ≈ 53 døgn.",
+      "25 % er (½)², altså to halveringstider: 2 · 5730 ≈ 1,1 · 10⁴ år.",
+      "Δm = 2 · 1,007825 + 2 · 1,008665 − 4,002603 = 0,030377 u. E<sub>b</sub> = 0,030377 · 931,5 ≈ 28,3 MeV, og per nukleon ≈ 7,07 MeV.",
+      "Δm/Δt = L/c² = 3,83 · 10²⁶/(9,00 · 10¹⁶) ≈ 4,3 · 10⁹ kg/s. På 10 milliarder år (3,16 · 10¹⁷ s) blir det ≈ 1,3 · 10²⁷ kg, under 0,1 % av massen.",
+      "Antall reaksjoner: 3,83 · 10²⁶/(26,7 · 10⁶ · 1,60 · 10⁻¹⁹) ≈ 9,0 · 10³⁷ per sekund. Hydrogen: 4 · 9,0 · 10³⁷ · 1,67 · 10⁻²⁷ kg ≈ 6,0 · 10¹¹ kg/s, omtrent 600 millioner tonn hvert sekund. Sola ligger på hovedserien. Når hydrogenet i kjernen tar slutt, blir den en rød kjempe og til slutt en hvit dverg."],
+     BRUK.format(bt="begrep-kjerner-stjerner.html", btnavn="Kjerner og stjerner"))
+
 # ---------- Fysikk 2: Kast, krefter i 2D og sirkelbevegelse ----------
 side("repetisjon-mekanikk-2", "Repetisjon: kast og sirkelbevegelse", "Fysikk 2 · Sirkelbevegelse",
      "Repetisjon i Fysikk 2: bevegelse i to dimensjoner, horisontalt og skrått kast, krefter i to dimensjoner og sirkelbevegelse, med blandede oppgaver og løsningsforslag.",

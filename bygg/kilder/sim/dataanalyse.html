@@ -1,0 +1,82 @@
+tittel: Analyser egne måledata – fysikklab.no
+beskrivelse: Verktøy for Fysikk 1 og 2: Lim inn egne målinger, linearisér, tilpass en rett linje med usikkerhet i stigningstallet og se residualene. Regn også gjennomsnitt og usikkerhet for gjentatte målinger.
+fagside: simuleringer.html
+fag: Simuleringer
+tema: <a href="../simuleringer?tema=introduksjon-til-fysikk">Fysikk 1 · Introduksjon til fysikk</a>
+script: maaletabell.js,dataanalyse.js
+meny: simuleringer.html
+---
+<h1>Analyser egne måledata</h1>
+<p class="ingress">Lim inn målingene fra et forsøk, for eksempel fra et regneark eller phyphox. Velg akser som gjør sammenhengen til en rett linje, og få stigningstallet med usikkerhet, R² og et residualplot som viser om modellen passer. Nederst kan du regne gjennomsnitt og usikkerhet for gjentatte målinger av samme størrelse.</p>
+
+<figure class="sim sim-bred">
+  <h2>A: To størrelser – linje med usikkerhet</h2>
+  <div class="sim-styring mange uten-topp">
+    <label for="da-data" class="bred-felt">Lim inn to kolonner (x og y). Komma eller punktum som desimaltegn. En overskriftslinje er lov.<textarea id="da-data" rows="7" spellcheck="false"></textarea></label>
+    <label for="da-xn">Navn og enhet på x<input id="da-xn" type="text" placeholder="L / m"></label>
+    <label for="da-yn">Navn og enhet på y<input id="da-yn" type="text" placeholder="T / s"></label>
+    <label for="da-tx">Førsteakse<select id="da-tx"><option value="x">x</option><option value="x2">x²</option><option value="rot">√x</option><option value="1/x">1/x</option><option value="1/x2">1/x²</option><option value="ln">ln x</option></select></label>
+    <label for="da-ty">Andreakse<select id="da-ty"><option value="y">y</option><option value="y2">y²</option><option value="rot">√y</option><option value="1/y">1/y</option><option value="ln">ln y</option></select></label>
+    <label for="da-linje">Linje<select id="da-linje"><option value="fri">med konstantledd (y = ax + b)</option><option value="origo">gjennom origo (y = ax)</option></select></label>
+    <div class="sim-knapper"><button id="da-eks" class="knapp lys" type="button">Fyll inn eksempel</button><button id="da-tom" class="knapp lys" type="button">Tøm</button></div>
+  </div>
+  <p id="da-melding" class="sim-hint" aria-live="polite"></p>
+  <canvas id="da-graf" class="statisk forhold-graf" role="img" aria-label="Målepunktene med de valgte aksene og den tilpassede rette linjen."></canvas>
+  <dl class="sim-tall">
+    <div><dt>stigningstall a</dt><dd id="da-a"></dd></div>
+    <div><dt>konstantledd b</dt><dd id="da-b"></dd></div>
+    <div><dt>relativ usikkerhet i a</dt><dd id="da-rel"></dd></div>
+    <div><dt>R²</dt><dd id="da-r2"></dd></div>
+    <div><dt>antall punkter</dt><dd id="da-n"></dd></div>
+  </dl>
+  <canvas id="da-rest" class="statisk forhold-lav" role="img" aria-label="Residualplot: avstanden fra hvert punkt til linjen."></canvas>
+  <div class="tabell-ramme">
+    <table class="sim-tabell alle">
+      <thead id="da-hode"></thead>
+      <tbody id="da-rader"></tbody>
+    </table>
+  </div>
+  <figcaption class="sim-hint">Linjen er tilpasset med minste kvadraters metode. Usikkerheten i a og b er standardusikkerheten, regnet ut fra hvor mye punktene spriker rundt linjen. Residualen er målt verdi minus verdien på linjen. Eksemplet er oppdiktede tall, ikke ekte målinger. Dataene lagres bare i denne nettleseren.</figcaption>
+</figure>
+
+<figure class="sim">
+  <h2>B: Gjentatte målinger av samme størrelse</h2>
+  <div class="sim-styring mange uten-topp">
+    <label for="db-data" class="bred-felt">Lim inn målingene, én per linje eller skilt med mellomrom<textarea id="db-data" rows="4" spellcheck="false"></textarea></label>
+    <div class="sim-knapper"><button id="db-eks" class="knapp lys" type="button">Fyll inn eksempel</button></div>
+  </div>
+  <dl class="sim-tall">
+    <div><dt>antall målinger n</dt><dd id="db-n"></dd></div>
+    <div><dt>gjennomsnitt</dt><dd id="db-snitt"></dd></div>
+    <div><dt>standardavvik s</dt><dd id="db-s"></dd></div>
+    <div><dt>usikkerhet i gjennomsnittet s/√n</dt><dd id="db-u"></dd></div>
+    <div><dt>halve spredningen (maks − min)/2</dt><dd id="db-halv"></dd></div>
+    <div><dt>resultat</dt><dd id="db-res"></dd></div>
+  </dl>
+  <figcaption class="sim-hint">Standardavviket s forteller hvor mye én måling typisk avviker fra gjennomsnittet. Gjennomsnittet av n målinger er sikrere, med usikkerhet s/√n. Halve spredningen er et enklere anslag som mange bruker når det er få målinger. Eksemplet er ti oppdiktede tider for én svingning med en pendel.</figcaption>
+</figure>
+
+<section class="oppgaver" aria-labelledby="oppgaver-tittel">
+  <h2 id="oppgaver-tittel">Oppgaver</h2>
+  <ol class="oppgaveliste">
+  <li><span class="fase tipp">Gjett</span><div><p>Eksemplet er målinger av svingetiden T til en pendel for ulike lengder L. Modellen er T = 2π√(L/g). Hvilke akser gir en rett linje gjennom origo?</p></div></li>
+  <li><span class="fase test">Test</span><div><p>Prøv T mot L først. Hvordan ser residualplottet ut? Bytt så til T² mot L. Hva skjer med residualene og R²?</p></div></li>
+  <li><span class="fase forklar">Regn</span><div><p>Bruk stigningstallet med usikkerhet til å finne g med usikkerhet. Tips: Den relative usikkerheten i g er den samme som i stigningstallet.</p></div></li>
+  <li><span class="fase forklar">Forklar</span><div><p>Hvorfor er residualplottet et bedre mål på om modellen passer enn R²?</p></div></li>
+  <li><span class="fase test">Test</span><div><p>Del B: Se på de ti eksempelmålingene. Hva skjer med usikkerheten i gjennomsnittet hvis du sletter halvparten av målingene? Hva hvis du legger til en måling på 2,10 s?</p></div></li>
+  <li><span class="fase utfordring">Utfordring</span><div><p>Ta med deg data fra et forsøk du har gjort, eller trykk på «Analyser i dataverktøyet» på en av forsøkssidene. Er usikkerheten i resultatet stor nok til at det stemmer med tabellverdien?</p></div></li>
+  </ol>
+
+  <details class="fasit">
+    <summary>Løsningsforslag og tips til læreren</summary>
+    <ol>
+      <li>T² = (4π²/g) · L, så T² mot L gir en rett linje gjennom origo.</li>
+      <li>T mot L gir en svak krumning. Residualene ligger systematisk under null i endene og over null i midten, selv om R² er høy (≈ 0,98). Med T² mot L spres residualene tilfeldig rundt null, og R² blir nesten 1.</li>
+      <li>Med T² mot L gjennom origo blir a ≈ 4,037 ± 0,013 s²/m, altså 0,33 % relativ usikkerhet. g = 4π²/a ≈ 9,78 m/s², med usikkerhet 0,0033 · 9,78 ≈ 0,03 m/s². Resultatet er g = 9,78 ± 0,03 m/s². Tabellverdien 9,81 m/s² ligger like utenfor, så det kan finnes en liten systematisk feil, for eksempel at lengden er målt til feil punkt på loddet.</li>
+      <li>R² kan være svært nær 1 selv om modellen er feil, når punktene ligger nær en svakt krummet kurve. Residualplottet viser et mønster (en bue) når modellen er feil, og tilfeldig spredning når den er riktig.</li>
+      <li>Eksemplet gir gjennomsnitt 1,555 s, s ≈ 0,052 s og s/√n ≈ 0,016 s. Med fem målinger blir s omtrent den samme, men s/√n blir omtrent √2 ganger så stor. En måling på 2,10 s gir et mye større standardavvik og flytter gjennomsnittet. Den bør sjekkes: Kanskje ble klokka stoppet for sent?</li>
+      <li>Svaret varierer. Sammenlign forskjellen mellom resultatet og tabellverdien med usikkerheten. Er forskjellen mye større enn usikkerheten, bør dere lete etter en systematisk feil.</li>
+    </ol>
+    <p><strong>Bruk i timen:</strong> Verktøyet kan brukes i alle forsøk der elevene skal finne en sammenheng eller en konstant. Alle forsøkssidene med måletabell har en knapp som sender punktene hit. Usikkerheten fra regresjonen er et tillegg for elever som vil gå dypere. I Fysikk 1 holder det ofte å vurdere residualene og å anslå usikkerheten. Se også <a href="linearisering">Linearisering og modeller</a>, <a href="maaleusikkerhet">Måleusikkerhet</a> og <a href="usikkerhet-beregning">Usikkerhet i beregninger</a>.</p>
+  </details>
+</section>

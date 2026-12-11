@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="nb">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Polspenning og indre resistans i et batteri – fysikklab.no</title>
+  <meta name="description" content="Forsøk i Fysikk 1: Mål polspenningen til et batteri for ulike strømmer, tilpass en rett linje U = ε − rI og bestem emsen og den indre resistansen.">
+  <script src="../js/tema.js"></script>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="icon" href="../favicon.ico" sizes="32x32">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png">
+  <link rel="canonical" href="https://fysikklab.no/opplegg/polspenning-batteri">
+</head>
+<body>
+  <a class="hopp" href="#innhold">Hopp til innholdet</a>
+  <header class="topp">
+    <div class="ramme">
+      <a class="logo" href="../">fysikklab<span>.no</span></a>
+      <nav aria-label="Hovedmeny"><ul class="meny">
+        <li><a href="../simuleringer">Simuleringer</a></li>
+        <li><a href="../undervisningsopplegg" aria-current="page">Undervisningsopplegg</a></li>
+        <li><a href="../programmering">Programmering</a></li>
+        <li><a href="../laerer/">Til læreren</a></li>
+      </ul></nav>
+      <button id="tema-knapp" class="tema-knapp" type="button" aria-label="Bytt mellom lys og mørk modus">
+        <svg class="ikon-sol" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9L7 7M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg>
+        <svg class="ikon-mane" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg>
+      </button>
+    </div>
+  </header>
+  <main id="innhold">
+    <section class="side sim-side">
+      <div class="ramme">
+        <p class="brodsmuler"><a href="../undervisningsopplegg">Undervisningsopplegg</a> / Fysikk 1 · Elektrisitet</p>
+        <h1>Polspenning og indre resistans i et batteri</h1>
+        <p class="ingress">Et batteri gir ikke alltid samme spenning. Jo mer strøm vi trekker, jo lavere blir polspenningen. Dere måler spenningen og strømmen for ulike motstander, tilpasser en rett linje og finner både emsen og den indre resistansen til batteriet.</p>
+
+        <aside class="forsok-info" aria-label="Om forsøket">
+          <dl class="forsok-fakta">
+            <div class="tid-totalt"><dt>Tidsbruk</dt><dd>45 minutter</dd></div>
+            <div><dt>Arbeidsform</dt><dd>Par</dd></div>
+            <div><dt>Utstyr</dt><dd>Flatbatteri (4,5 V) eller tre AA-batterier i serie, reostat eller motstander på 4,7–47 Ω, to multimetre, ledninger</dd></div>
+            <div><dt>Simulering</dt><dd><a href="../sim/polspenning">Polspenning og indre resistans</a></dd></div>
+          </dl>
+          <nav class="innholdsliste" aria-label="Innhold på siden" hidden><p class="innholdsliste-tittel">Innhold</p><ol></ol></nav>
+        </aside>
+
+        <div class="tekst opplegg">
+          <h2>Hensikt</h2>
+          <ul>
+            <li>Undersøke hvordan polspenningen avhenger av strømmen.</li>
+            <li>Bestemme emsen og den indre resistansen fra en rett linje.</li>
+            <li>Øve på å koble amperemeter i serie og voltmeter i parallell.</li>
+          </ul>
+
+          <h2>Utstyr</h2>
+          <ul>
+            <li>Et flatbatteri på 4,5 V, eller tre AA-batterier i en holder. Brukte batterier gir tydeligere resultater, fordi den indre resistansen er større.</li>
+            <li>En reostat, eller noen motstander mellom 4,7 Ω og 47 Ω.</li>
+            <li>To multimetre og ledninger med krokodilleklemmer.</li>
+          </ul>
+
+          <h2>Sikkerhet</h2>
+          <ul>
+            <li>Ikke kortslutt batteriet. Da blir strømmen stor, og batteriet og ledningene kan bli varme.</li>
+            <li>Bryt kretsen mellom hver måling, slik at batteriet ikke tappes unødig.</li>
+          </ul>
+
+          <h2 data-tid="5 min">Teorien</h2>
+          <p>Inne i batteriet er det en indre resistans r. Når strømmen I går, taper ladningene spenningen rI inne i batteriet. Spenningen mellom polene blir U = ε − rI, der ε er emsen. Grafen av U mot I er en rett linje. Stigningstallet er −r, og der linjen krysser U-aksen (I = 0), er U = ε.</p>
+
+          <h2 data-tid="20 min">Framgangsmåte</h2>
+          <ol>
+            <li>Koble batteriet i serie med reostaten (eller en motstand) og amperemeteret. Koble voltmeteret direkte over polene på batteriet.</li>
+            <li>Mål spenningen uten noe tilkoblet. Det er nesten emsen.</li>
+            <li>Still inn reostaten, eller bytt motstand, slik at strømmen blir omtrent 0,1 A. Les av I og U, og bryt kretsen.</li>
+            <li>Gjenta for seks til åtte ulike strømmer opp mot 0,8 A.</li>
+          </ol>
+        </div>
+
+        <figure id="ps" class="sim egne-data">
+          <h2 data-tid="5 min">Resultater</h2>
+          <div data-tabell></div>
+          <dl class="sim-tall">
+            <div><dt>emsen ε (der linjen krysser U-aksen)</dt><dd id="ps-ems"></dd></div>
+            <div><dt>indre resistans r = −stigningstallet</dt><dd id="ps-r"></dd></div>
+            <div><dt>kortslutningsstrøm ε/r</dt><dd id="ps-ik"></dd></div>
+            <div><dt>største effekt i ytre krets ε²/(4r)</dt><dd id="ps-pmax"></dd></div>
+          </dl>
+          <figcaption class="sim-hint">Linjen er tilpasset med konstantledd. Eksemplet er oppdiktede tall, ikke ekte målinger.</figcaption>
+        </figure>
+
+        <section class="oppgaver" aria-labelledby="oppgaver-tittel">
+          <h2 id="oppgaver-tittel" data-tid="15 min">Oppgaver</h2>
+          <p class="elevark-lenke"><a class="knapp lys" href="../elevark/opplegg/polspenning-batteri.pdf" download>Last ned elevark (PDF)</a></p>
+          <ol class="oppgaveliste">
+          <li><span class="fase tipp">Gjett</span><div><p>Hva skjer med spenningen over polene når dere trekker mer strøm fra batteriet?</p></div></li>
+          <li><span class="fase test">Mål</span><div><p>Gjør målingene, eller trykk på «Fyll inn eksempel». Ligger punktene på en rett linje? Hvilken ems og indre resistans får dere?</p></div></li>
+          <li><span class="fase forklar">Forklar</span><div><p>Hvorfor er spenningen dere måler uten noe tilkoblet, nesten lik emsen? Hvorfor er den ikke helt lik?</p></div></li>
+          <li><span class="fase forklar">Forklar</span><div><p>Hvorfor ville det vært en dårlig idé å finne kortslutningsstrømmen ved å måle den?</p></div></li>
+          <li><span class="fase test">Test</span><div><p>Bruk resultatene til å forutsi strømmen og polspenningen med en motstand dere ikke har brukt ennå. Mål og sammenlign.</p></div></li>
+          <li><span class="fase utfordring">Utfordring</span><div><p>Regn ut effekten i den ytre motstanden, P = UI, for hver måling. Ved hvilken motstand er den størst? Sammenlign med den indre resistansen.</p></div></li>
+          </ol>
+
+          <details class="fasit">
+            <summary>Løsningsforslag og tips til læreren</summary>
+            <ol>
+              <li>Polspenningen synker, fordi mer av spenningen går tapt inne i batteriet.</li>
+              <li>Eksemplet gir ε ≈ 4,63 V og r ≈ 1,30 Ω. Kortslutningsstrømmen blir ≈ 3,6 A, og den største effekten i den ytre kretsen ≈ 4,1 W.</li>
+              <li>Voltmeteret har svært stor resistans, så strømmen er nesten null, og rI blir nesten null. En liten strøm går likevel gjennom voltmeteret.</li>
+              <li>Strømmen blir stor, batteriet tappes fort og kan bli varmt, og r endrer seg med temperaturen. Linjen gir et anslag uten at vi trenger å gjøre det.</li>
+              <li>I = ε/(R + r). Med eksempeltallene og R = 10 Ω blir I = 4,63/11,3 ≈ 0,41 A og U = 10 · 0,41 ≈ 4,1 V. Målingen bør stemme innenfor noen prosent.</li>
+              <li>P = UI = ε²R/(R + r)². Effekten er størst når R = r. Med eksempeltallene er det ved R ≈ 1,3 Ω og P ≈ 4,1 W. Målingene kommer ofte ikke så langt, men dere ser at P vokser når R minker mot r. Se også oppgave 7 i <a href="repetisjon-elektrisitet">Repetisjon: elektrisitet</a>.</li>
+            </ol>
+            <p><strong>Bruk i timen:</strong> 45 minutter. Forsøket passer etter Ohms lov og koblingsreglene. Det er en god øvelse i å koble måleinstrumenter riktig, og linjetilpasningen gir to størrelser på én gang. Gamle flatbatterier gir størst indre resistans og tydeligst linje. Se også <a href="../sim/polspenning">Polspenning og indre resistans</a> og <a href="../sim/kretsbygger">Kretsbyggeren</a>.</p>
+          </details>
+        </section>
+      </div>
+    </section>
+  </main>
+  <footer class="bunn">
+    <div class="ramme">
+      <span>© 2026 fysikklab.no · <a href="../om-meg">Om fysikklab.no</a></span>
+      <span>Ingen innlogging, informasjonskapsler eller sporing.</span>
+    </div>
+  </footer>
+  <script src="../js/felles.js"></script>
+  <script src="../js/maaletabell.js"></script>
+  <script src="../js/polspenningforsok.js"></script>
+</body>
+</html>

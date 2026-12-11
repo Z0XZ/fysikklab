@@ -1,0 +1,57 @@
+% Laget automatisk av elevark/lag_elevark.py fra opplegg/repetisjon-straling-klima.html. Endringer her blir overskrevet.
+\documentclass[11pt]{article}
+\usepackage{elevark}
+\begin{document}
+\elevarkhode{Fysikk 1 · Stråling og klima}{Repetisjon: stråling og klima}{https://fysikklab.no/opplegg/repetisjon-straling-klima.html}{Opplegget på nett}
+
+Alle legemer sender ut elektromagnetisk stråling, og jordas temperatur bestemmes av balansen mellom strålingen inn og ut. Her er en oversikt over lovene og strålingsbalansen, og blandede oppgaver med løsningsforslag.
+
+\section*{Jordas strålingsbalanse}
+
+\begin{center}\small
+\begin{tabularx}{\linewidth}{YY}
+\toprule
+Inn & Sollys, mest synlig lys. Omtrent 30~\% reflekteres (albedo), resten tas opp av bakken og atmosfæren. \\
+Ut & Infrarød stråling fra bakken og atmosfæren. \\
+Drivhuseffekten & Drivhusgasser som vanndamp og $CO_{2}$ slipper sollyset gjennom, men tar opp og sender ut igjen infrarød stråling, også ned mot bakken. Da blir bakken varmere enn den ellers ville vært. \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+I likevekt sender jorda ut like mye energi som den tar opp. Hvis atmosfæren holder igjen mer infrarød stråling, øker temperaturen til balansen er gjenopprettet.
+
+\section*{Formler}
+
+\begin{itemize}
+\item Wiens forskyvningslov: $λ_{\mathrm{maks}}T = 2{,}90 \cdot 10^{-3}\,\mathrm{m}$ $K$.
+\item Stefan–Boltzmanns lov: utstrålt effekt per areal er $I = σT^{4}$. For en kule: $P = σ \cdot 4πR^{2} \cdot T^{4}$.
+\item Intensitet i avstand $r$ fra en kilde som stråler effekten $P$: $I = P/(4πr^{2})$.
+\item Strålingsbalanse for jorda: $S(1 - a) \cdot πR^{2} = σT^{4} \cdot 4πR^{2}$, som gir $T^{4} = S(1 - a)/(4σ)$.
+\end{itemize}
+
+Konstanter: $σ = 5{,}67 \cdot 10^{-8} W/(m^{2} K^{4})$, $b = 2{,}90 \cdot 10^{-3}\,\mathrm{m}$ $K$. Sola: $R = 6{,}96 \cdot 10^{8}\,\mathrm{m}$, $T = 5780$ $K$. Avstand sol–jord: $1{,}496 \cdot 10^{11}\,\mathrm{m}$. Solarkonstanten $S = 1361$ $W/m^{2}$.
+
+\section*{Oppgaver}
+
+Regn med temperaturer i kelvin.
+
+\begin{oppgaveliste}
+\oppgave \fase{forklar}{Begrep}Er påstandene sanne eller usanne? Begrunn svaret.
+
+a) Bare varme gjenstander sender ut stråling.\newline b) Jorda sender ut mest stråling i det synlige området.\newline c) Drivhusgassene tar opp det meste av sollyset på vei inn.\newline d) Når temperaturen øker, flytter toppen i spekteret seg mot kortere bølgelengder.\newline e) Uten drivhuseffekten ville gjennomsnittstemperaturen ved bakken vært under frysepunktet.
+\svar
+\oppgave \fase{test}{Regn}Bruk Wiens lov og finn bølgelengden der strålingen er sterkest for sola (5780 $K$), jorda (288 $K$) og et menneske (310 $K$). I hvilke deler av spekteret ligger de? Sjekk med simuleringen.\footnote{\url{fysikklab.no/sim/svart-legeme}}
+\svar
+\oppgave \fase{test}{Regn}Finn den totale effekten sola stråler ut. Hvor stor er intensiteten når strålingen når jorda? Sammenlign med den målte solarkonstanten.
+\svar
+\oppgave \fase{test}{Regn}Bruk strålingsbalansen og finn temperaturen jorda ville hatt uten drivhuseffekt, med albedo 0,30. Sammenlign med den målte gjennomsnittstemperaturen, 15 °C. Se Jordas energibalanse.\footnote{\url{fysikklab.no/sim/energibalanse}}
+\svar
+\oppgave \fase{test}{Regn}Mars er 1,52 ganger så langt fra sola som jorda og har albedo 0,25. Finn intensiteten fra sola ved Mars og strålingsbalansetemperaturen.
+\svar
+\oppgave \fase{test}{Regn}Når is og snø smelter, blir albedoen mindre. Hvor mye øker strålingsbalansetemperaturen hvis albedoen går fra 0,30 til 0,28? Forklar hvorfor dette kalles en positiv tilbakekobling.
+\svar
+\oppgave \fase{utfordring}{Sammensatt}En dobling av $CO_{2}$ i atmosfæren gir et ekstra strålingspådriv på omtrent 3,7 $W/m^{2}$. Uten tilbakekoblinger må jorda da stråle ut 3,7 $W/m^{2}$ mer for å komme i balanse. Bruk at $ΔI \approx 4σT^{3} \cdot ΔT$ med $T = 255$ $K$, og finn temperaturøkningen. Hvorfor anslår klimaforskerne en større oppvarming enn dette?
+\svar
+\end{oppgaveliste}
+
+\end{document}

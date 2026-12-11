@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="nb">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Repetisjon: kjerner og stjerner – fysikklab.no</title>
+  <meta name="description" content="Repetisjon i Fysikk 1: kjernens oppbygning, radioaktivt henfall, halveringstid, bindingsenergi, fisjon og fusjon og energien i stjernene, med blandede oppgaver og løsningsforslag.">
+  <script src="../js/tema.js"></script>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="icon" href="../favicon.ico" sizes="32x32">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png">
+  <link rel="canonical" href="https://fysikklab.no/opplegg/repetisjon-kjerner-stjerner">
+</head>
+<body>
+  <a class="hopp" href="#innhold">Hopp til innholdet</a>
+  <header class="topp">
+    <div class="ramme">
+      <a class="logo" href="../">fysikklab<span>.no</span></a>
+      <nav aria-label="Hovedmeny"><ul class="meny">
+        <li><a href="../simuleringer">Simuleringer</a></li>
+        <li><a href="../undervisningsopplegg" aria-current="page">Undervisningsopplegg</a></li>
+        <li><a href="../programmering">Programmering</a></li>
+        <li><a href="../laerer/">Til læreren</a></li>
+      </ul></nav>
+      <button id="tema-knapp" class="tema-knapp" type="button" aria-label="Bytt mellom lys og mørk modus">
+        <svg class="ikon-sol" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9L7 7M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg>
+        <svg class="ikon-mane" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg>
+      </button>
+    </div>
+  </header>
+  <main id="innhold">
+    <section class="side sim-side">
+      <div class="ramme">
+        <p class="brodsmuler"><a href="../undervisningsopplegg">Undervisningsopplegg</a> / Fysikk 1 · Kjerner og stjerner</p>
+        <h1>Repetisjon: kjerner og stjerner</h1>
+        <p class="ingress">Atomkjernen er liten, men energien som er bundet i den, driver både kjernekraftverk og stjernene. Her er en oversikt over henfallstypene og formlene, og blandede oppgaver med løsningsforslag.</p>
+
+        <div class="tekst opplegg">
+          <h2>Henfallstyper</h2>
+          <div class="tabell-ramme">
+            <table class="sim-tabell alle tekst-tabell">
+              <thead><tr><th scope="col">Henfall</th><th scope="col">Hva sendes ut</th><th scope="col">Endring i kjernen</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">Alfa (α)</th><td>Heliumkjerne, ⁴₂He</td><td>Z minker med 2, A minker med 4</td></tr>
+                <tr><th scope="row">Beta-minus (β⁻)</th><td>Elektron og antinøytrino</td><td>Et nøytron blir et proton: Z øker med 1, A er uendret</td></tr>
+                <tr><th scope="row">Beta-pluss (β⁺)</th><td>Positron og nøytrino</td><td>Et proton blir et nøytron: Z minker med 1, A er uendret</td></tr>
+                <tr><th scope="row">Gamma (γ)</th><td>Foton med høy energi</td><td>Kjernen går til et lavere energinivå. Z og A er uendret</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>I en kjernereaksjon er nukleontallet og ladningen bevart. Massen er ikke bevart: massesvinnet blir til energi. Både fisjon av tunge kjerner og fusjon av lette kjerner frigjør energi, fordi produktene har større bindingsenergi per nukleon.</p>
+
+          <h2>Formler</h2>
+          <ul>
+            <li>Henfallsloven: N = N₀ · (½)<sup>t/T</sup>, der T er halveringstiden. Aktiviteten A følger samme lov.</li>
+            <li>Masse og energi: E = mc². 1 u tilsvarer 931,5 MeV.</li>
+            <li>Bindingsenergi: E<sub>b</sub> = Δm · c², der Δm er summen av massene til nukleonene minus massen til kjernen.</li>
+            <li>Massetap i en stjerne: Δm/Δt = L/c², der L er luminositeten (utstrålt effekt).</li>
+          </ul>
+          <p>Masser: m(¹H-atom) = 1,007825 u, m<sub>n</sub> = 1,008665 u, m(⁴He-atom) = 4,002603 u, 1 u = 1,66 · 10⁻²⁷ kg. Sola: L = 3,83 · 10²⁶ W. c = 3,00 · 10⁸ m/s, 1 eV = 1,60 · 10⁻¹⁹ J.</p>
+        </div>
+
+        <section class="oppgaver" aria-labelledby="oppgaver-tittel">
+          <h2 id="oppgaver-tittel">Oppgaver</h2>
+          <p class="elevark-lenke"><a class="knapp lys" href="../elevark/opplegg/repetisjon-kjerner-stjerner.pdf" download>Last ned elevark (PDF)</a></p>
+          <p class="del-inngang">Når du bruker atommasser, er elektronene med på begge sider, så de faller bort.</p>
+          <ol class="oppgaveliste">
+          <li><span class="fase forklar">Begrep</span><div><p>Er påstandene sanne eller usanne? Begrunn svaret.</p><p>a) Isotoper av samme grunnstoff har like mange protoner.<br>b) Halveringstiden er tiden det tar før alle kjernene er omdannet.<br>c) Massen til en kjerne er mindre enn summen av massene til protonene og nøytronene.<br>d) Gammastråling endrer nukleontallet til kjernen.<br>e) Sola får energien sin fra fusjon av hydrogen til helium.</p></div></li>
+          <li><span class="fase test">Reaksjoner</span><div><p>Skriv reaksjonslikningene: a) ²³⁸U sender ut en alfapartikkel. b) ¹⁴C henfaller med β⁻. c) ⁶⁰Co henfaller med β⁻ og sender deretter ut gammastråling.</p></div></li>
+          <li><span class="fase test">Regn</span><div><p>Jod-131 har halveringstid 8,0 døgn. En prøve har aktiviteten 400 MBq. Hva er aktiviteten etter 24 døgn? Hvor lang tid tar det før aktiviteten er under 1 % av startverdien? <a href="../sim/radioaktivt-henfall">Sjekk med simuleringen.</a></p></div></li>
+          <li><span class="fase test">Regn</span><div><p>En trebit fra en gammel boplass har 25 % så mye ¹⁴C per gram karbon som levende tre. Halveringstiden til ¹⁴C er 5730 år. Hvor gammel er trebiten?</p></div></li>
+          <li><span class="fase test">Regn</span><div><p>Finn bindingsenergien og bindingsenergien per nukleon for ⁴He. <a href="../sim/bindingsenergi">Sammenlign med Bindingsenergi per nukleon.</a></p></div></li>
+          <li><span class="fase test">Regn</span><div><p>Hvor mye masse mister sola hvert sekund fordi den stråler ut energi? Sola har massen 2,0 · 10³⁰ kg. Hvor stor del av massen mister den på 10 milliarder år?</p></div></li>
+          <li><span class="fase utfordring">Sammensatt</span><div><p>I sola blir fire hydrogenkjerner til én heliumkjerne i flere trinn, og hver gang frigjøres 26,7 MeV. Hvor mange slike reaksjoner skjer i sola per sekund? Hvor mange kilogram hydrogen brukes opp hvert sekund? Hvor i HR-diagrammet ligger sola, og hva skjer når hydrogenet i kjernen tar slutt? <a href="../sim/hr-diagram">Se HR-diagrammet.</a></p></div></li>
+          </ol>
+
+          <details class="fasit">
+            <summary>Løsningsforslag</summary>
+            <ol>
+              <li>a) Sann. De har forskjellig antall nøytroner. b) Usann. Etter én halveringstid er halvparten igjen, etter to en firedel og så videre. c) Sann. Forskjellen er massesvinnet, som tilsvarer bindingsenergien. d) Usann. Bare energien til kjernen endres. e) Sann.</li>
+              <li>a) ²³⁸₉₂U → ²³⁴₉₀Th + ⁴₂He. b) ¹⁴₆C → ¹⁴₇N + e⁻ + antinøytrino. c) ⁶⁰₂₇Co → ⁶⁰₂₈Ni* + e⁻ + antinøytrino, og ⁶⁰₂₈Ni* → ⁶⁰₂₈Ni + γ.</li>
+              <li>24 døgn er tre halveringstider: A = 400 · (½)³ = 50 MBq. Under 1 %: (½)<sup>t/T</sup> = 0,01 gir t = T · lg 100/lg 2 ≈ 6,6 · 8,0 ≈ 53 døgn.</li>
+              <li>25 % er (½)², altså to halveringstider: 2 · 5730 ≈ 1,1 · 10⁴ år.</li>
+              <li>Δm = 2 · 1,007825 + 2 · 1,008665 − 4,002603 = 0,030377 u. E<sub>b</sub> = 0,030377 · 931,5 ≈ 28,3 MeV, og per nukleon ≈ 7,07 MeV.</li>
+              <li>Δm/Δt = L/c² = 3,83 · 10²⁶/(9,00 · 10¹⁶) ≈ 4,3 · 10⁹ kg/s. På 10 milliarder år (3,16 · 10¹⁷ s) blir det ≈ 1,3 · 10²⁷ kg, under 0,1 % av massen.</li>
+              <li>Antall reaksjoner: 3,83 · 10²⁶/(26,7 · 10⁶ · 1,60 · 10⁻¹⁹) ≈ 9,0 · 10³⁷ per sekund. Hydrogen: 4 · 9,0 · 10³⁷ · 1,67 · 10⁻²⁷ kg ≈ 6,0 · 10¹¹ kg/s, omtrent 600 millioner tonn hvert sekund. Sola ligger på hovedserien. Når hydrogenet i kjernen tar slutt, blir den en rød kjempe og til slutt en hvit dverg.</li>
+            </ol>
+            <p><strong>Bruk i timen:</strong> Passer som repetisjon før en vurdering, som lekse eller som stasjoner i timen. Oppgavene er laget for fysikklab.no og er ikke hentet fra lærebøker eller prøver. Begrepstesten <a href="begrep-kjerner-stjerner">Kjerner og stjerner</a> passer som oppvarming.</p>
+          </details>
+        </section>
+      </div>
+    </section>
+  </main>
+  <footer class="bunn">
+    <div class="ramme">
+      <span>© 2026 fysikklab.no · <a href="../om-meg">Om fysikklab.no</a></span>
+      <span>Ingen innlogging, informasjonskapsler eller sporing.</span>
+    </div>
+  </footer>
+
+</body>
+</html>

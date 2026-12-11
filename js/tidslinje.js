@@ -24,8 +24,9 @@ const tlAar = (h) => (h.aar < 0 ? `${h.ca ? "ca. " : ""}${-h.aar} f.Kr.` : `${h.
   const l = Sim.lerret(el, tegn);
 
   // ---------- Filtre ----------
+  // Kategoriboksene har id (tl-kat-<kategori>), så valget kommer med i lenken fra «Vis for klassen»
   const fk = $("tl-kat");
-  fk.innerHTML = Object.entries(TL_KAT).map(([k, [n, c]]) => `<label class="tl-chip"><input type="checkbox" value="${k}" checked><span style="--c:${c}">${n}</span></label>`).join("");
+  fk.innerHTML = Object.entries(TL_KAT).map(([k, [n, c]]) => `<label class="tl-chip"><input type="checkbox" id="tl-kat-${k}" value="${k}" checked><span style="--c:${c}">${n}</span></label>`).join("");
   fk.addEventListener("change", (e) => { const v = e.target.value; e.target.checked ? filter.kat.add(v) : filter.kat.delete(v); oppdaterFilter(); });
   $("tl-niva").addEventListener("change", (e) => { filter.niva = e.target.value; oppdaterFilter(); });
   function oppdaterFilter() {

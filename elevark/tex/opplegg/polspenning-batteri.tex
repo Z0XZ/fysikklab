@@ -1,0 +1,62 @@
+% Laget automatisk av elevark/lag_elevark.py fra opplegg/polspenning-batteri.html. Endringer her blir overskrevet.
+\documentclass[11pt]{article}
+\usepackage{elevark}
+\begin{document}
+\elevarkhode{Fysikk 1 · Elektrisitet}{Polspenning og indre resistans i et batteri}{https://fysikklab.no/opplegg/polspenning-batteri.html}{Opplegget på nett}
+
+Et batteri gir ikke alltid samme spenning. Jo mer strøm vi trekker, jo lavere blir polspenningen. Dere måler spenningen og strømmen for ulike motstander, tilpasser en rett linje og finner både emsen og den indre resistansen til batteriet.
+
+\section*{Hensikt}
+
+\begin{itemize}
+\item Undersøke hvordan polspenningen avhenger av strømmen.
+\item Bestemme emsen og den indre resistansen fra en rett linje.
+\item Øve på å koble amperemeter i serie og voltmeter i parallell.
+\end{itemize}
+
+\section*{Utstyr}
+
+\begin{itemize}
+\item Et flatbatteri på 4,5~V, eller tre AA-batterier i en holder. Brukte batterier gir tydeligere resultater, fordi den indre resistansen er større.
+\item En reostat, eller noen motstander mellom 4,7~Ω og 47~Ω.
+\item To multimetre og ledninger med krokodilleklemmer.
+\end{itemize}
+
+\section*{Sikkerhet}
+
+\begin{itemize}
+\item Ikke kortslutt batteriet. Da blir strømmen stor, og batteriet og ledningene kan bli varme.
+\item Bryt kretsen mellom hver måling, slik at batteriet ikke tappes unødig.
+\end{itemize}
+
+\section*{Teorien}
+
+Inne i batteriet er det en indre resistans $r$. Når strømmen $I$ går, taper ladningene spenningen rI inne i batteriet. Spenningen mellom polene blir $U = ε - rI$, der $ε$ er emsen. Grafen av $U$ mot $I$ er en rett linje. Stigningstallet er −r, og der linjen krysser U-aksen $(I = 0)$, er $U = ε$.
+
+\section*{Framgangsmåte}
+
+\begin{enumerate}
+\item Koble batteriet i serie med reostaten (eller en motstand) og amperemeteret. Koble voltmeteret direkte over polene på batteriet.
+\item Mål spenningen uten noe tilkoblet. Det er nesten emsen.
+\item Still inn reostaten, eller bytt motstand, slik at strømmen blir omtrent 0,1~A. Les av $I$ og $U$, og bryt kretsen.
+\item Gjenta for seks til åtte ulike strømmer opp mot 0,8~A.
+\end{enumerate}
+
+\section*{Oppgaver}
+
+\begin{oppgaveliste}
+\oppgave \fase{gjett}{Gjett}Hva skjer med spenningen over polene når dere trekker mer strøm fra batteriet?
+\svar
+\oppgave \fase{test}{Mål}Gjør målingene, eller trykk på «Fyll inn eksempel». Ligger punktene på en rett linje? Hvilken ems og indre resistans får dere?
+\svar
+\oppgave \fase{forklar}{Forklar}Hvorfor er spenningen dere måler uten noe tilkoblet, nesten lik emsen? Hvorfor er den ikke helt lik?
+\svar
+\oppgave \fase{forklar}{Forklar}Hvorfor ville det vært en dårlig idé å finne kortslutningsstrømmen ved å måle den?
+\svar
+\oppgave \fase{test}{Test}Bruk resultatene til å forutsi strømmen og polspenningen med en motstand dere ikke har brukt ennå. Mål og sammenlign.
+\svar
+\oppgave \fase{utfordring}{Utfordring}Regn ut effekten i den ytre motstanden, $P = UI$, for hver måling. Ved hvilken motstand er den størst? Sammenlign med den indre resistansen.
+\svar
+\end{oppgaveliste}
+
+\end{document}

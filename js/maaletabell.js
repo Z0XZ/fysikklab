@@ -13,6 +13,8 @@
 //     eksempel: { inn: { id: "verdi" }, rader: [{ w: "8,2", … }, …] },
 //   })
 // Hjelpefunksjonen Maaletabell.tall("2,5") gir 2.5, og null hvis feltet er tomt.
+// Maaletabell.regresjon(pkt, origo) gir { a, b, ua, ub, r2, rest }, med standardusikkerheten i a og b fra spredningen
+// rundt linjen. Den brukes også av sim/dataanalyse, som tabellen kan sende punktene til.
 
 function Maaletabell(o) {
   const $ = Sim.$;
@@ -37,29 +39,33 @@ function Maaletabell(o) {
   const plass = rot.querySelector("[data-tabell]") || rot;
   plass.append(ramme);
   if (o.linje !== "uten-graf") plass.append(lerretEl);
+  const medLinje = o.linje === "fri" || o.linje === "origo";
+  const fitEl = document.createElement("p");
+  fitEl.className = "sim-hint maaletabell-fit";
+  fitEl.setAttribute("aria-live", "polite");
+  if (medLinje) plass.append(fitEl);
   const l = o.linje !== "uten-graf" ? Sim.lerret(lerretEl, tegn) : null;
   const knapper = document.createElement("div");
   knapper.className = "sim-styring mange";
-  knapper.innerHTML = `<div class="sim-knapper"><button class="knapp lys" type="button" data-g="ny">Ny rad</button>${o.eksempel ? '<button class="knapp lys" type="button" data-g="eks">Fyll inn eksempel</button>' : ""}<button class="knapp lys" type="button" data-g="kopier">Kopier tabellen</button><button class="knapp lys" type="button" data-g="csv">Last ned som CSV</button><button class="knapp lys" type="button" data-g="tom">Tøm tabellen</button></div>`;
+  knapper.innerHTML = `<div class="sim-knapper"><button class="knapp lys" type="button" data-g="ny">Ny rad</button>${o.eksempel ? '<button class="knapp lys" type="button" data-g="eks">Fyll inn eksempel</button>' : ""}<button class="knapp lys" type="button" data-g="kopier">Kopier tabellen</button><button class="knapp lys" type="button" data-g="csv">Last ned som CSV</button><button class="knapp lys" type="button" data-g="tom">Tøm tabellen</button>${medLinje ? '<button class="knapp lys" type="button" data-g="analyser">Analyser i dataverktøyet</button>' : ""}</div>`;
   plass.append(knapper);
 
   const inn = () => Object.fromEntries((o.innstillinger || []).map((id) => [id, $(id) ? $(id).value : ""]));
   let siste = { celler: [], pkt: [] }, fit = null;
 
   function tilpass(pkt) {
-    if (o.linje === "origo") {
-      let sxy = 0, sxx = 0;
-      for (const p of pkt) { sxy += p.x * p.y; sxx += p.x * p.x; }
-      return pkt.length >= 1 && sxx > 0 ? { a: sxy / sxx, b: 0 } : null;
-    }
-    if (o.linje === "fri") {
-      const n = pkt.length; if (n < 2) return null;
-      const mx = pkt.reduce((s, p) => s + p.x, 0) / n, my = pkt.reduce((s, p) => s + p.y, 0) / n;
-      let sxy = 0, sxx = 0;
-      for (const p of pkt) { sxy += (p.x - mx) * (p.y - my); sxx += (p.x - mx) ** 2; }
-      return sxx > 0 ? { a: sxy / sxx, b: my - sxy / sxx * mx } : null;
-    }
-    return null;
+    return medLinje ? Maaletabell.regresjon(pkt, o.linje === "origo") : null;
+  }
+
+  function visFit() {
+    if (!medLinje) return;
+    if (!fit) { fitEl.textContent = ""; return; }
+    const m = Maaletabell.medUsikkerhet;
+    let t = `Stigningstall ${m(fit.a, fit.ua)}`;
+    if (o.linje === "fri") t += `, konstantledd ${m(fit.b, fit.ub)}`;
+    if (fit.ua !== null && fit.a !== 0) t += `. Relativ usikkerhet i stigningstallet: ${Sim.komma(Math.abs(fit.ua / fit.a) * 100, 1)} %`;
+    if (fit.r2 !== null) t += `. R² = ${Sim.komma(fit.r2, 4)}`;
+    fitEl.textContent = t + ".";
   }
 
   function tegnTabell() {
@@ -74,6 +80,7 @@ function Maaletabell(o) {
       const td = tbody.querySelector(`[data-c="${i}-${j}"]`);
       if (td) td.textContent = siste.celler[i]?.[j] ?? "";
     }));
+    visFit();
     const res = o.resultater ? o.resultater(fit, siste.pkt, inn(), siste) : {};
     for (const [id, tekst] of Object.entries(res)) if ($(id)) $(id).textContent = tekst;
     Sim.lagre(o.nokkel, { rader, inn: inn() });
@@ -144,6 +151,11 @@ function Maaletabell(o) {
     if (g === "tom") { if (!confirm("Vil du tømme tabellen?")) return; rader = Array.from({ length: o.startRader || 5 }, tom); tegnTabell(); }
     if (g === "kopier") Sim.kopier(somTekst("\t"), e.target);
     if (g === "csv") Sim.lastNed(somTekst(","), o.csv || "maalinger.csv");
+    if (g === "analyser") {
+      const tekst = (h) => String(h || "").replace(/<sub>(.*?)<\/sub>/g, "$1").replace(/<[^>]+>/g, "");
+      const q = new URLSearchParams({ x: tekst(o.graf?.xTekst), y: tekst(o.graf?.yTekst), linje: o.linje, d: siste.pkt.map((p) => `${+p.x.toPrecision(6)};${+p.y.toPrecision(6)}`).join("|") });
+      window.open("../sim/dataanalyse#" + q.toString(), "_blank");
+    }
   });
   tegnTabell();
   return { oppdater };
@@ -151,4 +163,41 @@ function Maaletabell(o) {
 Maaletabell.tall = (s) => {
   const v = parseFloat(String(s ?? "").replace(",", ".").replace("−", "-"));
   return isFinite(v) ? v : null;
+};
+
+// Minste kvadraters metode for y = ax + b (eller y = ax når origo er sann).
+// ua og ub er standardusikkerheten fra spredningen rundt linjen (null når det er for få punkter).
+Maaletabell.regresjon = (pkt, origo = false) => {
+  const n = pkt.length;
+  if (n < (origo ? 1 : 2)) return null;
+  const mx = pkt.reduce((s, p) => s + p.x, 0) / n, my = pkt.reduce((s, p) => s + p.y, 0) / n;
+  let a, b = 0, sxx = 0, sxy = 0, syy = 0;
+  for (const p of pkt) { sxx += (p.x - mx) ** 2; sxy += (p.x - mx) * (p.y - my); syy += (p.y - my) ** 2; }
+  if (origo) {
+    const sx2 = pkt.reduce((s, p) => s + p.x * p.x, 0);
+    if (!(sx2 > 0)) return null;
+    a = pkt.reduce((s, p) => s + p.x * p.y, 0) / sx2;
+  } else {
+    if (!(sxx > 0)) return null;
+    a = sxy / sxx; b = my - a * mx;
+  }
+  const rest = pkt.map((p) => p.y - (a * p.x + b));
+  const sres = rest.reduce((s, e) => s + e * e, 0), fg = n - (origo ? 1 : 2);
+  const s2 = fg > 0 ? sres / fg : null;
+  const ua = s2 === null ? null : Math.sqrt(s2 / (origo ? pkt.reduce((s, p) => s + p.x * p.x, 0) : sxx));
+  const ub = s2 === null || origo ? null : Math.sqrt(s2 * (1 / n + mx * mx / sxx));
+  const r2 = syy > 0 ? 1 - sres / syy : null;
+  return { a, b, ua, ub, r2, rest, n };
+};
+// Verdi med usikkerhet, der usikkerheten har to gjeldende siffer: «0,408 ± 0,0020» eller «(6,6 ± 0,12) · 10⁻³⁴».
+Maaletabell.medUsikkerhet = (v, u) => {
+  if (u === null || u === undefined || !isFinite(u) || u <= 0) return Sim.tall(v, 4);
+  const HEV = { "-": "⁻", 0: "⁰", 1: "¹", 2: "²", 3: "³", 4: "⁴", 5: "⁵", 6: "⁶", 7: "⁷", 8: "⁸", 9: "⁹" };
+  const stor = Math.max(Math.abs(v), u);
+  const E = stor > 0 ? Math.floor(Math.log10(stor)) : 0;
+  const skala = E >= -3 && E <= 5 ? 0 : E;
+  const vs = v / 10 ** skala, us = u / 10 ** skala;
+  const d = Math.max(0, 1 - Math.floor(Math.log10(us)));
+  const t = `${Sim.komma(vs, d)} ± ${Sim.komma(us, d)}`;
+  return skala ? `(${t}) · 10${String(skala).split("").map((c) => HEV[c]).join("")}` : t;
 };

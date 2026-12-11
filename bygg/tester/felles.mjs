@@ -32,7 +32,7 @@ export function spillsider() {
 // Teller feil og skriver dem ut. slutt() avslutter med feilkode hvis noe gikk galt.
 let antallFeil = 0;
 export function sjekk(ok, melding) {
-  if (!ok) { antallFeil++; if (antallFeil <= 40) console.log("  FEIL:", melding); }
+  if (!ok) { antallFeil++; if (antallFeil <= (process.env.VIS ? 1e6 : 40)) console.log("  FEIL:", melding); }
   return ok;
 }
 export function slutt(navn) {
@@ -55,23 +55,29 @@ export async function nettleser() {
   const { chromium } = await import("playwright-core");
   return chromium.launch({ executablePath: CHROME });
 }
-// Sender sidene fra repoet (adresser uten .html, som på fysikklab.no) og Supabase-kallene til PGlite
-export async function rute(ctx, db) {
+// Sender sidene fra repoet (adresser uten .html, som på fysikklab.no) og Supabase-kallene til PGlite.
+// Objekter (ikke lister) sendes som jsonb, og parametere som heter noe i UUID, som uuid (som i Supabase).
+// valg.mangler(): gir 404 som når SQL-en ikke er kjørt i Supabase.
+const UUID = new Set(["p_hemmelig", "p_elev"]);
+export async function rute(ctx, db, valg = {}) {
   await ctx.route("http://localhost:8765/**", async (route) => {
     const u = new URL(route.request().url()); let sti = ROT + decodeURIComponent(u.pathname);
     if (sti.endsWith("/")) sti += "index.html";
     if (!fs.existsSync(sti) && fs.existsSync(sti + ".html")) sti += ".html";
-    if (!fs.existsSync(sti)) return route.fulfill({ status: 404, body: "" });
-    const typer = { html: "text/html", js: "text/javascript", css: "text/css", svg: "image/svg+xml", json: "application/json" };
+    if (!fs.existsSync(sti) || fs.statSync(sti).isDirectory()) return route.fulfill({ status: 404, body: "" });
+    const typer = { html: "text/html", js: "text/javascript", css: "text/css", svg: "image/svg+xml", json: "application/json", png: "image/png", xml: "text/xml", csv: "text/csv" };
     await route.fulfill({ status: 200, contentType: (typer[sti.split(".").pop()] || "application/octet-stream") + "; charset=utf-8", body: fs.readFileSync(sti) });
   });
   if (!db) return;
   await ctx.route("https://*.supabase.co/rest/v1/rpc/**", async (route) => {
     const navn = route.request().url().split("/rpc/")[1], data = JSON.parse(route.request().postData() || "{}");
-    const nokler = Object.keys(data), arg = nokler.map((k, i) => `${k} => $${i + 1}`).join(", ");
+    if (valg.mangler && valg.mangler()) return route.fulfill({ status: 404, contentType: "application/json", body: JSON.stringify({ message: `Could not find the function public.${navn} in the schema cache` }) });
+    const nokler = Object.keys(data);
+    const erObj = (v) => v !== null && typeof v === "object" && !Array.isArray(v);   // lister sendes som Postgres-lister
+    const arg = nokler.map((k, i) => `${k} => $${i + 1}${erObj(data[k]) ? "::jsonb" : UUID.has(k) ? "::uuid" : ""}`).join(", ");
     try {
       await db.exec("set role anon");
-      const r = (await db.query(`select ${navn}(${arg}) as r`, nokler.map((k) => data[k]))).rows[0].r;
+      const r = (await db.query(`select ${navn}(${arg}) as r`, nokler.map((k) => (erObj(data[k]) ? JSON.stringify(data[k]) : data[k])))).rows[0].r;
       await db.exec("reset role");
       await route.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify(r) });
     } catch (e) {

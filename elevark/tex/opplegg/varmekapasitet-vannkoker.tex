@@ -1,0 +1,63 @@
+% Laget automatisk av elevark/lag_elevark.py fra opplegg/varmekapasitet-vannkoker.html. Endringer her blir overskrevet.
+\documentclass[11pt]{article}
+\usepackage{elevark}
+\begin{document}
+\elevarkhode{Fysikk 1 · Termofysikk}{Oppvarming av vann i en vannkoker}{https://fysikklab.no/opplegg/varmekapasitet-vannkoker.html}{Opplegget på nett}
+
+Hvor mye av den elektriske energien til en vannkoker havner egentlig i vannet? Dere måler temperaturen mens vannet varmes, finner hvor raskt temperaturen stiger, og bruker $Q = cmΔT$ til å regne ut den nyttige effekten og virkningsgraden.
+
+\section*{Hensikt}
+
+\begin{itemize}
+\item Undersøke hvordan temperaturen i vann endrer seg når vi tilfører energi med konstant effekt.
+\item Bruke stigningstallet i en T,t-graf til å finne effekten som går til vannet.
+\item Bestemme virkningsgraden til vannkokeren og diskutere hvor resten av energien blir av.
+\end{itemize}
+
+\section*{Utstyr}
+
+\begin{itemize}
+\item Vannkoker. Effekten står på typeskiltet under kokeren, ofte 1800–2200~W.
+\item Digitalt termometer med metallføler, eller en temperatursensor.
+\item Kjøkkenvekt eller målebeger, og stoppeklokke (mobil).
+\end{itemize}
+
+\section*{Sikkerhet}
+
+\begin{itemize}
+\item Vannet blir svært varmt. Stopp målingene før vannet koker, og hold hender og ansikt unna dampen.
+\item Ikke la termometerledningen eller hånden komme nær kontakten eller sokkelen.
+\end{itemize}
+
+\section*{Teorien}
+
+Energien som trengs for å varme massen $m$ med $ΔT$, er $Q = cmΔT$, der $c = 4180$ $J/(kg$ $K$) for vann. Hvis vannet får effekten $P_{\mathrm{nyttig}}$, er $Q = P_{\mathrm{nyttig}} \cdot t$. Da stiger temperaturen jevnt: $T = T_{0} + P_{\mathrm{nyttig}}/(cm) \cdot t$. Grafen av $T$ mot $t$ blir en rett linje med stigningstall $P_{\mathrm{nyttig}}/(cm)$. Virkningsgraden er η = $P_{\mathrm{nyttig}}/P$.
+
+\section*{Framgangsmåte}
+
+\begin{enumerate}
+\item Les av effekten på typeskiltet, og fyll den inn under. Vei opp omtrent 1~kg kaldt vann i kokeren, og fyll inn massen.
+\item Sett termometeret i vannet, og les av starttemperaturen.
+\item Slå på kokeren og start klokka samtidig. Les av temperaturen hvert 20. sekund. Rør gjerne forsiktig med føleren.
+\item Stopp når vannet er rundt 75 °C. Slå av kokeren.
+\item Ekstra: Gjenta med halvparten så mye vann, eller med lokket av og på.
+\end{enumerate}
+
+\section*{Oppgaver}
+
+\begin{oppgaveliste}
+\oppgave \fase{gjett}{Gjett}Hvor stor del av energien fra stikkontakten tror dere havner i vannet? Hvor blir resten av?
+\svar
+\oppgave \fase{test}{Mål}Gjør målingene, eller trykk på «Fyll inn eksempel». Ligger punktene på en rett linje? Hvilken nyttig effekt og virkningsgrad får dere?
+\svar
+\oppgave \fase{forklar}{Forklar}Hvorfor stiger temperaturen jevnt, og ikke raskere og raskere? Hva ville skjedd med grafen nær 100 °C?
+\svar
+\oppgave \fase{forklar}{Forklar}En elev antar at all energien går til vannet, og regner ut $c = P/(m$ · stigningstall). Hvilken verdi får eleven med eksempeltallene? Er den for stor eller for liten, og hvorfor?
+\svar
+\oppgave \fase{test}{Test}Hva skjer med stigningstallet hvis dere bruker halvparten så mye vann? Test, eller regn ut hva dere venter.
+\svar
+\oppgave \fase{utfordring}{Utfordring}Hvor lang tid tar det å koke opp 1,5 $L$ vann fra 10 °C med denne vannkokeren? Hva koster det, med en strømpris på 1,20~kr/kWh?
+\svar
+\end{oppgaveliste}
+
+\end{document}

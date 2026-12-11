@@ -1,0 +1,57 @@
+% Laget automatisk av elevark/lag_elevark.py fra opplegg/repetisjon-elektrisitet.html. Endringer her blir overskrevet.
+\documentclass[11pt]{article}
+\usepackage{elevark}
+\begin{document}
+\elevarkhode{Fysikk 1 · Elektrisitet}{Repetisjon: elektrisitet}{https://fysikklab.no/opplegg/repetisjon-elektrisitet.html}{Opplegget på nett}
+
+I en elektrisk krets flytter ladningene energi fra spenningskilden til komponentene. Her er en oversikt over størrelsene og koblingsreglene, og blandede oppgaver med løsningsforslag.
+
+\section*{Serie- og parallellkobling}
+
+\begin{center}\small
+\begin{tabularx}{\linewidth}{YYY}
+\toprule
+\textbf{} & \textbf{Seriekobling} & \textbf{Parallellkobling} \\
+\midrule
+Strøm & Like stor gjennom alle & Deler seg: $I = I_{1} + I_{2}$ + … \\
+Spenning & Deler seg: $U = U_{1} + U_{2}$ + … & Like stor over alle \\
+Resistans & $R = R_{1} + R_{2}$ + … & $1/R = 1/R_{1} + 1/R_{2}$ + …, mindre enn den minste \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+Strømmen brukes ikke opp i en komponent. Det er energien som overføres. Spenningen forteller hvor mye energi hver coulomb ladning gir fra seg.
+
+\section*{Formler}
+
+\begin{itemize}
+\item Strøm: $I = Q/t$. Elementærladningen er $e = 1{,}60 \cdot 10^{-19}\,\mathrm{C}$.
+\item Ohms lov: $U = RI$. Resistans i en ledning: $R = ρL/A$.
+\item Effekt: $P = UI = RI^{2} = U^{2}/R$. Energi: $E = Pt$, og 1~kWh = 3,6~MJ.
+\item Polspenning: $U = ε - rI$, der $ε$ er emsen og $r$ er den indre resistansen. Strømmen i kretsen er $I = ε/(R + r)$.
+\end{itemize}
+
+\section*{Oppgaver}
+
+Ledningene har ingen resistans hvis ikke noe annet står.
+
+\begin{oppgaveliste}
+\oppgave \fase{forklar}{Begrep}Er påstandene sanne eller usanne? Begrunn svaret.
+
+a) Strømmen brukes opp i en lyspære, så den er mindre etter pæra.\newline b) Den totale resistansen i en parallellkobling er mindre enn den minste resistansen.\newline c) Polspenningen til et batteri er alltid lik emsen.\newline d) To like pærer i serie lyser svakere enn én pære alene på samme batteri.\newline e) Resistansen i en glødetråd øker når den blir varm.
+\svar
+\oppgave \fase{test}{Regn}En strøm på 0,50~A går gjennom en ledning i 2,0~min. Hvor stor ladning har passert, og hvor mange elektroner er det?
+\svar
+\oppgave \fase{test}{Regn}To motstander på 100~Ω og 200~Ω kobles til et batteri på 12~V. Finn strømmen og spenningen over hver motstand når de står i serie, og strømmen gjennom hver og den totale strømmen når de står i parallell. Bygg kretsen i Kretsbyggeren.\footnote{\url{fysikklab.no/sim/kretsbygger}}
+\svar
+\oppgave \fase{test}{Regn}En skjøteledning har to kobberledere som er 25~m lange og har tverrsnitt 1,5~mm². Resistiviteten til kobber er $1{,}7 \cdot 10^{-8} Ωm$. Finn resistansen i én leder og i hele ledningen (strømmen går fram og tilbake). Se Resistans i en ledning.\footnote{\url{fysikklab.no/sim/resistans}}
+\svar
+\oppgave \fase{test}{Regn}Et batteri har ems 9,0~V og indre resistans 1,5~Ω. Det kobles til en motstand på 12~Ω. Finn strømmen, polspenningen og effekten i motstanden. Hvor mye effekt går tapt inne i batteriet? Sjekk med simuleringen.\footnote{\url{fysikklab.no/sim/polspenning}}
+\svar
+\oppgave \fase{test}{Regn}En vannkoker har effekten 2,0~kW på 230~V. Finn strømmen og resistansen. Hvis den brukes 5~min hver dag i et år, hvor mange kWh blir det, og hva koster det med en strømpris på 1,20~kr/kWh?
+\svar
+\oppgave \fase{utfordring}{Sammensatt}Du måler polspenningen til et batteri. Ved strømmen 0,20~A er den 4,4~V, og ved 0,60~A er den 3,6~V. Finn emsen og den indre resistansen. Hvor stor blir strømmen hvis batteriet kortsluttes? Vis at effekten i den ytre motstanden er størst når $R = r$, og finn denne effekten.
+\svar
+\end{oppgaveliste}
+
+\end{document}

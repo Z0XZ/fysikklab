@@ -1,0 +1,60 @@
+% Laget automatisk av elevark/lag_elevark.py fra opplegg/repetisjon-kjerner-stjerner.html. Endringer her blir overskrevet.
+\documentclass[11pt]{article}
+\usepackage{elevark}
+\begin{document}
+\elevarkhode{Fysikk 1 · Kjerner og stjerner}{Repetisjon: kjerner og stjerner}{https://fysikklab.no/opplegg/repetisjon-kjerner-stjerner.html}{Opplegget på nett}
+
+Atomkjernen er liten, men energien som er bundet i den, driver både kjernekraftverk og stjernene. Her er en oversikt over henfallstypene og formlene, og blandede oppgaver med løsningsforslag.
+
+\section*{Henfallstyper}
+
+\begin{center}\small
+\begin{tabularx}{\linewidth}{YYY}
+\toprule
+\textbf{Henfall} & \textbf{Hva sendes ut} & \textbf{Endring i kjernen} \\
+\midrule
+Alfa $(α)$ & Heliumkjerne, $^{4}_{2}\mathrm{He}$ & $Z$ minker med 2, $A$ minker med 4 \\
+Beta-minus $(β^{-})$ & Elektron og antinøytrino & Et nøytron blir et proton: $Z$ øker med 1, $A$ er uendret \\
+Beta-pluss $(β^{+})$ & Positron og nøytrino & Et proton blir et nøytron: $Z$ minker med 1, $A$ er uendret \\
+Gamma $(γ)$ & Foton med høy energi & Kjernen går til et lavere energinivå. $Z$ og $A$ er uendret \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+I en kjernereaksjon er nukleontallet og ladningen bevart. Massen er ikke bevart: massesvinnet blir til energi. Både fisjon av tunge kjerner og fusjon av lette kjerner frigjør energi, fordi produktene har større bindingsenergi per nukleon.
+
+\section*{Formler}
+
+\begin{itemize}
+\item Henfallsloven: $N = N_{0} \cdot (\tfrac{1}{2})^{t/T}$, der $T$ er halveringstiden. Aktiviteten $A$ følger samme lov.
+\item Masse og energi: $E = mc^{2}$. 1~u tilsvarer 931,5~MeV.
+\item Bindingsenergi: $E_{\mathrm{b}} = Δm \cdot c^{2}$, der $Δm$ er summen av massene til nukleonene minus massen til kjernen.
+\item Massetap i en stjerne: $Δm/Δt = L/c^{2}$, der $L$ er luminositeten (utstrålt effekt).
+\end{itemize}
+
+Masser: m(¹H-atom) = 1,007825~u, $m_{n} = 1{,}008665\,\mathrm{u}$, m(⁴He-atom) = 4,002603~u, 1~u = $1{,}66 \cdot 10^{-27}\,\mathrm{kg}$. Sola: $L = 3{,}83 \cdot 10^{26}\,\mathrm{W}$. $c = 3{,}00 \cdot 10^{8}\,\mathrm{m/s}$, 1~eV = $1{,}60 \cdot 10^{-19}\,\mathrm{J}$.
+
+\section*{Oppgaver}
+
+Når du bruker atommasser, er elektronene med på begge sider, så de faller bort.
+
+\begin{oppgaveliste}
+\oppgave \fase{forklar}{Begrep}Er påstandene sanne eller usanne? Begrunn svaret.
+
+a) Isotoper av samme grunnstoff har like mange protoner.\newline b) Halveringstiden er tiden det tar før alle kjernene er omdannet.\newline c) Massen til en kjerne er mindre enn summen av massene til protonene og nøytronene.\newline d) Gammastråling endrer nukleontallet til kjernen.\newline e) Sola får energien sin fra fusjon av hydrogen til helium.
+\svar
+\oppgave \fase{test}{Reaksjoner}Skriv reaksjonslikningene: a) ${}^{238}\mathrm{U}$ sender ut en alfapartikkel. b) ${}^{14}\mathrm{C}$ henfaller med $β^{-}$. c) ${}^{60}\mathrm{Co}$ henfaller med $β^{-}$ og sender deretter ut gammastråling.
+\svar
+\oppgave \fase{test}{Regn}Jod-131 har halveringstid 8,0 døgn. En prøve har aktiviteten 400 MBq. Hva er aktiviteten etter 24 døgn? Hvor lang tid tar det før aktiviteten er under 1~\% av startverdien? Sjekk med simuleringen.\footnote{\url{fysikklab.no/sim/radioaktivt-henfall}}
+\svar
+\oppgave \fase{test}{Regn}En trebit fra en gammel boplass har 25~\% så mye ${}^{14}\mathrm{C}$ per gram karbon som levende tre. Halveringstiden til ${}^{14}\mathrm{C}$ er 5730~år. Hvor gammel er trebiten?
+\svar
+\oppgave \fase{test}{Regn}Finn bindingsenergien og bindingsenergien per nukleon for ${}^{4}\mathrm{He}$. Sammenlign med Bindingsenergi per nukleon.\footnote{\url{fysikklab.no/sim/bindingsenergi}}
+\svar
+\oppgave \fase{test}{Regn}Hvor mye masse mister sola hvert sekund fordi den stråler ut energi? Sola har massen $2{,}0 \cdot 10^{30}\,\mathrm{kg}$. Hvor stor del av massen mister den på 10 milliarder år?
+\svar
+\oppgave \fase{utfordring}{Sammensatt}I sola blir fire hydrogenkjerner til én heliumkjerne i flere trinn, og hver gang frigjøres 26,7~MeV. Hvor mange slike reaksjoner skjer i sola per sekund? Hvor mange kilogram hydrogen brukes opp hvert sekund? Hvor i HR-diagrammet ligger sola, og hva skjer når hydrogenet i kjernen tar slutt? Se HR-diagrammet.\footnote{\url{fysikklab.no/sim/hr-diagram}}
+\svar
+\end{oppgaveliste}
+
+\end{document}

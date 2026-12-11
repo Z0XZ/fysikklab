@@ -32,6 +32,7 @@ KUN_OPPGAVER = {
     "opplegg/generator-transformator": "Generatoren, transformatoren og strømnettet – arbeidsark",
     "opplegg/kvanteobjekter": "Bølger og partikler på samme tid – arbeidsark",
     "opplegg/kvantetilstander": "Konsekvenser av kvantetilstander – arbeidsark",
+    "opplegg/pastander-energi-klima": "Påstander om energi og klima – påstandskort",
 }
 # QR-koden på arbeidsarkene peker til simuleringen, ikke til lærersiden
 QR = {
@@ -397,7 +398,8 @@ RETTELSER = {
     "opplegg/ballistisk-pendel": [("$I$ støtet", "I støtet"), ("$mv = (m$ + M)V", "$mv = (m + M)V$"), ("= (m$ + M)g · $L(1 - \\cos  θ)$", "= (m + M)g \\cdot L(1 - \\cos θ)$")],
     "opplegg/eggslipp": [("poeng = 10 · høyde i cm / masse i gram",
         "$\\displaystyle \\text{poeng} = 10 \\cdot \\frac{\\text{høyde i cm}}{\\text{masse i gram}}$")],
-    "*": [("verktøyet under", "verktøyet på nettsiden"), (" $km/s$", "~km/s"), ("10^{-34}$ $Js = 4{,}14 \\cdot 10^{-15}$ eVs", "10^{-34}\\,\\mathrm{Js} = 4{,}14 \\cdot 10^{-15}\\,\\mathrm{eVs}$"), ("\\section*{Oppgaver til elevene}", "\\section*{Oppgaver}")],
+    "*": [("verktøyet under", "verktøyet på nettsiden"), (" $km/s$", "~km/s"), (" $kr/kWh$", "~kr/kWh"), ("10^{-34}$ $Js = 4{,}14 \\cdot 10^{-15}$ eVs", "10^{-34}\\,\\mathrm{Js} = 4{,}14 \\cdot 10^{-15}\\,\\mathrm{eVs}$"), ("\\section*{Oppgaver til elevene}", "\\section*{Oppgaver}")],
+    "opplegg/repetisjon-kjerner-stjerner": [("$^{4}_{2}He$", "$^{4}_{2}\\mathrm{He}$")],
     "opplegg/repetisjon-felt": [("blandede oppgaver med løsningsforslag.", "blandede oppgaver."),
         ("Hver oppgave har en lenke til en simulering der du kan sjekke svaret.", "Simuleringene i fotnotene kan du bruke til å sjekke svarene.")],
     "opplegg/kraftsensorer": [("Skriv inn i tabellen under.", r"""Skriv inn i tabellen.

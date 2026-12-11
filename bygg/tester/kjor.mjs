@@ -28,12 +28,18 @@ const steg = [
   ["Lenker og sitemap", () => kjor("Lenker og sitemap", "python3", ["lenker.py"])],
   ["Konkurransen: spill.sql mot brettene", () => kjor("Konkurransen: spill.sql mot brettene", "node", ["spill-sql.mjs"])],
   ["Vanlige feil gir ikke poeng", () => kjor("Vanlige feil gir ikke poeng", "node", ["feilmetoder.mjs"])],
+  ["Oppgavegeneratoren, banken og Udir-settene", () => kjor("Oppgavegeneratoren, banken og Udir-settene", "node", ["oppgaver.mjs"])],
 ];
 if (!rask && chrome) steg.push(
   ["Spillsidene i Chrome", () => kjor("Spillsidene i Chrome", "node", ["spill-nettleser.mjs"])],
   ["Oppdrag i Chrome", () => kjor("Oppdrag i Chrome", "node", ["oppdrag-nettleser.mjs"])],
   ["Fagfilteret i Chrome", () => kjor("Fagfilteret i Chrome", "node", ["filter-nettleser.mjs"])],
   ["Årsplanen i Chrome", () => kjor("Årsplanen i Chrome", "node", ["arsplan-nettleser.mjs"])],
+  ["Avstemningen i Chrome", () => kjor("Avstemningen i Chrome", "node", ["avstemning-nettleser.mjs"])],
+  ["Meld fra om feil i Chrome", () => kjor("Meld fra om feil i Chrome", "node", ["meld-nettleser.mjs"])],
+  ["Lag prøve og tidligere eksamener i Chrome", () => kjor("Lag prøve og tidligere eksamener i Chrome", "node", ["prove-nettleser.mjs"])],
+  ["Søk, Vis for klassen og innstillinger i Chrome", () => kjor("Søk, Vis for klassen og innstillinger i Chrome", "node", ["verktoy-nettleser.mjs"])],
+  ["Forsøkssidene med måletabell i Chrome", () => kjor("Forsøkssidene med måletabell i Chrome", "node", ["forsok-nettleser.mjs"])],
 );
 const feilet = steg.filter(([, f]) => !f()).map(([n]) => n);
 if (!rask && !chrome) console.log(`(Hoppet over nettlesertestene: fant ikke Chrome på ${CHROME}. Sett CHROME=sti.)`);

@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="nb">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Oppvarming av vann i en vannkoker – fysikklab.no</title>
+  <meta name="description" content="Forsøk i Fysikk 1: Mål temperaturen i vann som varmes i en vannkoker, finn stigningstallet i T,t-grafen og bestem nyttig effekt og virkningsgrad med Q = cmΔT.">
+  <script src="../js/tema.js"></script>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="icon" href="../favicon.ico" sizes="32x32">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png">
+  <link rel="canonical" href="https://fysikklab.no/opplegg/varmekapasitet-vannkoker">
+</head>
+<body>
+  <a class="hopp" href="#innhold">Hopp til innholdet</a>
+  <header class="topp">
+    <div class="ramme">
+      <a class="logo" href="../">fysikklab<span>.no</span></a>
+      <nav aria-label="Hovedmeny"><ul class="meny">
+        <li><a href="../simuleringer">Simuleringer</a></li>
+        <li><a href="../undervisningsopplegg" aria-current="page">Undervisningsopplegg</a></li>
+        <li><a href="../programmering">Programmering</a></li>
+        <li><a href="../laerer/">Til læreren</a></li>
+      </ul></nav>
+      <button id="tema-knapp" class="tema-knapp" type="button" aria-label="Bytt mellom lys og mørk modus">
+        <svg class="ikon-sol" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9L7 7M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg>
+        <svg class="ikon-mane" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg>
+      </button>
+    </div>
+  </header>
+  <main id="innhold">
+    <section class="side sim-side">
+      <div class="ramme">
+        <p class="brodsmuler"><a href="../undervisningsopplegg">Undervisningsopplegg</a> / Fysikk 1 · Termofysikk</p>
+        <h1>Oppvarming av vann i en vannkoker</h1>
+        <p class="ingress">Hvor mye av den elektriske energien til en vannkoker havner egentlig i vannet? Dere måler temperaturen mens vannet varmes, finner hvor raskt temperaturen stiger, og bruker Q = cmΔT til å regne ut den nyttige effekten og virkningsgraden.</p>
+
+        <aside class="forsok-info" aria-label="Om forsøket">
+          <dl class="forsok-fakta">
+            <div class="tid-totalt"><dt>Tidsbruk</dt><dd>45 minutter</dd></div>
+            <div><dt>Arbeidsform</dt><dd>Grupper på 2–3</dd></div>
+            <div><dt>Utstyr</dt><dd>Vannkoker med kjent effekt, digitalt termometer eller temperatursensor, kjøkkenvekt, stoppeklokke</dd></div>
+            <div><dt>Simulering</dt><dd><a href="../sim/oppvarmingskurve">Oppvarmingskurve</a></dd></div>
+          </dl>
+          <nav class="innholdsliste" aria-label="Innhold på siden" hidden><p class="innholdsliste-tittel">Innhold</p><ol></ol></nav>
+        </aside>
+
+        <div class="tekst opplegg">
+          <h2>Hensikt</h2>
+          <ul>
+            <li>Undersøke hvordan temperaturen i vann endrer seg når vi tilfører energi med konstant effekt.</li>
+            <li>Bruke stigningstallet i en T,t-graf til å finne effekten som går til vannet.</li>
+            <li>Bestemme virkningsgraden til vannkokeren og diskutere hvor resten av energien blir av.</li>
+          </ul>
+
+          <h2>Utstyr</h2>
+          <ul>
+            <li>Vannkoker. Effekten står på typeskiltet under kokeren, ofte 1800–2200 W.</li>
+            <li>Digitalt termometer med metallføler, eller en temperatursensor.</li>
+            <li>Kjøkkenvekt eller målebeger, og stoppeklokke (mobil).</li>
+          </ul>
+
+          <h2>Sikkerhet</h2>
+          <ul>
+            <li>Vannet blir svært varmt. Stopp målingene før vannet koker, og hold hender og ansikt unna dampen.</li>
+            <li>Ikke la termometerledningen eller hånden komme nær kontakten eller sokkelen.</li>
+          </ul>
+
+          <h2 data-tid="5 min">Teorien</h2>
+          <p>Energien som trengs for å varme massen m med ΔT, er Q = cmΔT, der c = 4180 J/(kg K) for vann. Hvis vannet får effekten P<sub>nyttig</sub>, er Q = P<sub>nyttig</sub> · t. Da stiger temperaturen jevnt: T = T<sub>0</sub> + P<sub>nyttig</sub>/(cm) · t. Grafen av T mot t blir en rett linje med stigningstall P<sub>nyttig</sub>/(cm). Virkningsgraden er η = P<sub>nyttig</sub>/P.</p>
+
+          <h2 data-tid="20 min">Framgangsmåte</h2>
+          <ol>
+            <li>Les av effekten på typeskiltet, og fyll den inn under. Vei opp omtrent 1 kg kaldt vann i kokeren, og fyll inn massen.</li>
+            <li>Sett termometeret i vannet, og les av starttemperaturen.</li>
+            <li>Slå på kokeren og start klokka samtidig. Les av temperaturen hvert 20. sekund. Rør gjerne forsiktig med føleren.</li>
+            <li>Stopp når vannet er rundt 75 °C. Slå av kokeren.</li>
+            <li>Ekstra: Gjenta med halvparten så mye vann, eller med lokket av og på.</li>
+          </ol>
+        </div>
+
+        <figure id="vk" class="sim egne-data">
+          <h2 data-tid="5 min">Resultater</h2>
+          <div class="sim-styring mange uten-topp">
+            <label for="vk-P">Effekt fra typeskiltet P (W)<input id="vk-P" type="text" inputmode="decimal"></label>
+            <label for="vk-m">Masse vann m (g)<input id="vk-m" type="text" inputmode="decimal"></label>
+          </div>
+          <div data-tabell></div>
+          <dl class="sim-tall">
+            <div><dt>stigningstall ΔT/Δt</dt><dd id="vk-stig"></dd></div>
+            <div><dt>nyttig effekt = cm · stigningstall</dt><dd id="vk-nyttig"></dd></div>
+            <div><dt>virkningsgrad η</dt><dd id="vk-eta"></dd></div>
+            <div><dt>starttemperatur fra linjen</dt><dd id="vk-T0"></dd></div>
+          </dl>
+          <figcaption class="sim-hint">Linjen er tilpasset med konstantledd, med c = 4180 J/(kg K). Eksemplet er oppdiktede tall, ikke ekte målinger.</figcaption>
+        </figure>
+
+        <section class="oppgaver" aria-labelledby="oppgaver-tittel">
+          <h2 id="oppgaver-tittel" data-tid="15 min">Oppgaver</h2>
+          <p class="elevark-lenke"><a class="knapp lys" href="../elevark/opplegg/varmekapasitet-vannkoker.pdf" download>Last ned elevark (PDF)</a></p>
+          <ol class="oppgaveliste">
+          <li><span class="fase tipp">Gjett</span><div><p>Hvor stor del av energien fra stikkontakten tror dere havner i vannet? Hvor blir resten av?</p></div></li>
+          <li><span class="fase test">Mål</span><div><p>Gjør målingene, eller trykk på «Fyll inn eksempel». Ligger punktene på en rett linje? Hvilken nyttig effekt og virkningsgrad får dere?</p></div></li>
+          <li><span class="fase forklar">Forklar</span><div><p>Hvorfor stiger temperaturen jevnt, og ikke raskere og raskere? Hva ville skjedd med grafen nær 100 °C?</p></div></li>
+          <li><span class="fase forklar">Forklar</span><div><p>En elev antar at all energien går til vannet, og regner ut c = P/(m · stigningstall). Hvilken verdi får eleven med eksempeltallene? Er den for stor eller for liten, og hvorfor?</p></div></li>
+          <li><span class="fase test">Test</span><div><p>Hva skjer med stigningstallet hvis dere bruker halvparten så mye vann? Test, eller regn ut hva dere venter.</p></div></li>
+          <li><span class="fase utfordring">Utfordring</span><div><p>Hvor lang tid tar det å koke opp 1,5 L vann fra 10 °C med denne vannkokeren? Hva koster det, med en strømpris på 1,20 kr/kWh?</p></div></li>
+          </ol>
+
+          <details class="fasit">
+            <summary>Løsningsforslag og tips til læreren</summary>
+            <ol>
+              <li>Mange gjetter for lavt. En vannkoker har varmeelementet inne i vannet, så virkningsgraden er høy, ofte 80–90 %. Resten varmer opp selve kokeren og lufta, og noe går til fordamping.</li>
+              <li>Eksemplet (2000 W og 1000 g) gir stigningstall 0,408 K/s, nyttig effekt ≈ 1,70 kW og virkningsgrad ≈ 85 %.</li>
+              <li>Effekten er konstant, og c er nesten konstant, så hvert sekund gir samme temperaturøkning. Nær 100 °C blir varmetapet større og mer vann fordamper, så grafen flater ut. Ved kokepunktet står temperaturen stille mens vannet fordamper.</li>
+              <li>c = 2000/(1,00 · 0,408) ≈ 4,9 · 10³ J/(kg K). Det er for stort, fordi vi har regnet som om vannet fikk hele effekten. Vannet fikk mindre energi enn vi trodde, og da ser det ut som det trenger mer energi per grad.</li>
+              <li>Stigningstallet er P<sub>nyttig</sub>/(cm). Med halvparten så mye vann blir det omtrent dobbelt så stort. Virkningsgraden kan bli litt lavere, fordi kokeren selv da tar en større del av energien.</li>
+              <li>Q = 4180 · 1,5 · 90 ≈ 5,6 · 10⁵ J. t = Q/P<sub>nyttig</sub> = 5,64 · 10⁵/1700 ≈ 330 s, omtrent 5,5 min. Tilført energi: 2000 W · 332 s ≈ 0,18 kWh, som koster omtrent 0,22 kr.</li>
+            </ol>
+            <p><strong>Bruk i timen:</strong> 45 minutter. Forsøket passer når klassen har lært om Q = cmΔT og virkningsgrad. Det er enkelt å gjennomføre med utstyr fra et kjøkken, og passer også som hjemmeforsøk. Med en temperatursensor (for eksempel en logger koblet til datamaskinen) kan dere måle hvert sekund og se utflatingen nær kokepunktet. Se også <a href="../sim/oppvarmingskurve">Oppvarmingskurve</a> og <a href="repetisjon-termofysikk">Repetisjon: temperatur og varme</a>.</p>
+          </details>
+        </section>
+      </div>
+    </section>
+  </main>
+  <footer class="bunn">
+    <div class="ramme">
+      <span>© 2026 fysikklab.no · <a href="../om-meg">Om fysikklab.no</a></span>
+      <span>Ingen innlogging, informasjonskapsler eller sporing.</span>
+    </div>
+  </footer>
+  <script src="../js/felles.js"></script>
+  <script src="../js/maaletabell.js"></script>
+  <script src="../js/varmeforsok.js"></script>
+</body>
+</html>

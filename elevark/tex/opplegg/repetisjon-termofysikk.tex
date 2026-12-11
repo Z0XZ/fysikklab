@@ -1,0 +1,59 @@
+% Laget automatisk av elevark/lag_elevark.py fra opplegg/repetisjon-termofysikk.html. Endringer her blir overskrevet.
+\documentclass[11pt]{article}
+\usepackage{elevark}
+\begin{document}
+\elevarkhode{Fysikk 1 · Termofysikk}{Repetisjon: temperatur og varme}{https://fysikklab.no/opplegg/repetisjon-termofysikk.html}{Opplegget på nett}
+
+Termofysikken handler om hvordan energi flytter seg som varme og arbeid, og hva som skjer med stoffet når det blir varmere eller kaldere. Her er en oversikt over begrepene og formlene, og blandede oppgaver med løsningsforslag.
+
+\section*{Begrepene}
+
+\begin{center}\small
+\begin{tabularx}{\linewidth}{YY}
+\toprule
+Temperatur & Et mål for den gjennomsnittlige kinetiske energien til partiklene. Måles i kelvin eller grader celsius. 0 $K$ er det absolutte nullpunktet. \\
+Indre energi & Summen av den kinetiske og potensielle energien til alle partiklene i stoffet. \\
+Varme & Energi som går fra et varmt til et kaldt område fordi temperaturen er forskjellig. \\
+Faseovergang & Ved smelting og fordamping går den tilførte energien til å bryte bindinger. Temperaturen står stille til overgangen er ferdig. \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+Termofysikkens andre lov sier at varme av seg selv bare går fra varmt til kaldt. En varmepumpe kan flytte varme fra kaldt til varmt, men da må vi tilføre arbeid, vanligvis elektrisk energi.
+
+\section*{Formler}
+
+\begin{itemize}
+\item Temperatur: $T$ (i $K) = t$ (i °C) + 273. En temperaturendring er like stor i $K$ og °C.
+\item Oppvarming: $Q = cmΔT$. Faseovergang: $Q = L_{\mathrm{s}}m$ (smelting) og $Q = L_{\mathrm{f}}m$ (fordamping).
+\item Termofysikkens første lov: $ΔU = Q + W$, der $Q$ er varmen tilført systemet og $W$ er arbeidet gjort på systemet.
+\item Varmepumpe: varmefaktoren er $COP = Q_{\mathrm{varm}}/W$. Energibevaring gir $Q_{\mathrm{varm}} = Q_{\mathrm{kald}} + W$.
+\item Virkningsgrad: η = nyttig energi / tilført energi.
+\end{itemize}
+
+Verdier: $c_{\mathrm{vann}} = 4180$ $J/(kg$ $K$), $c_{\mathrm{is}} = 2100$ $J/(kg$ $K$), $c_{\mathrm{aluminium}} = 900$ $J/(kg$ $K$), $c_{\mathrm{stål}} = 450$ $J/(kg$ $K$), $L_{s,is} = 334$ $kJ/kg$.
+
+\section*{Oppgaver}
+
+Se bort fra varmetap til omgivelsene hvis ikke noe annet står.
+
+\begin{oppgaveliste}
+\oppgave \fase{forklar}{Begrep}Er påstandene sanne eller usanne? Begrunn svaret.
+
+a) Temperatur og indre energi er det samme.\newline b) Når is smelter, står temperaturen stille selv om vi tilfører varme.\newline c) Varme kan gå av seg selv fra en kald gjenstand til en varm.\newline d) En kopp kokende vann har mer indre energi enn et basseng med vann på 20 °C.\newline e) Vann trenger mer energi enn jern for å bli like mye varmere, når massen er den samme.
+\svar
+\oppgave \fase{test}{Regn}En vannkoker på 2000~W varmer 1,5 $L$ vann fra 12 °C til 100 °C. Virkningsgraden er 80~\%. Hvor mye energi får vannet, og hvor lang tid tar det?
+\svar
+\oppgave \fase{test}{Regn}Du tar 0,50~kg is på −18 °C ut av fryseren og lar den bli til vann på 20 °C. Hvor mye energi må isen få i hvert av de tre trinnene, og til sammen? Skisser temperaturen som funksjon av tilført energi. Sjekk med simuleringen.\footnote{\url{fysikklab.no/sim/oppvarmingskurve}}
+\svar
+\oppgave \fase{test}{Regn}En aluminiumsbit på 0,250~kg varmes til 95 °C i kokende vann og slippes ned i 0,400~kg vann på 18 °C i et isolert beger. Finn sluttemperaturen.
+\svar
+\oppgave \fase{test}{Regn}En gass i en sylinder får tilført 500~J varme. Samtidig utvider gassen seg og gjør et arbeid på 200~J på stempelet. Hvor mye endrer den indre energien seg? Blir gassen varmere eller kaldere? Se Partikkelmodellen.\footnote{\url{fysikklab.no/sim/partikkelmodell}}
+\svar
+\oppgave \fase{test}{Regn}En varmepumpe leverer 7,0~kW varme til et hus og har varmefaktor 3,5. Hvor stor elektrisk effekt bruker den, og hvor mye varme henter den fra uteluften per sekund? Hvorfor bryter ikke dette med energibevaringen?
+\svar
+\oppgave \fase{utfordring}{Sammensatt}En bil på 1200~kg i 90~km/h bremser til stopp. All den kinetiske energien går til de fire bremseskivene, som er av stål og har massen 6,0~kg hver. Hvor mye blir skivene varmere? Hva skjer hvis bilen bremser mange ganger etter hverandre ned en lang bakke?
+\svar
+\end{oppgaveliste}
+
+\end{document}

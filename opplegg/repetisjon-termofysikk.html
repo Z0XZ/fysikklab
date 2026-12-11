@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="nb">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Repetisjon: temperatur og varme – fysikklab.no</title>
+  <meta name="description" content="Repetisjon i Fysikk 1: temperatur, indre energi, varmekapasitet, faseoverganger, termofysikkens lover og varmepumper, med blandede oppgaver og løsningsforslag.">
+  <script src="../js/tema.js"></script>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="icon" href="../favicon.ico" sizes="32x32">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png">
+  <link rel="canonical" href="https://fysikklab.no/opplegg/repetisjon-termofysikk">
+</head>
+<body>
+  <a class="hopp" href="#innhold">Hopp til innholdet</a>
+  <header class="topp">
+    <div class="ramme">
+      <a class="logo" href="../">fysikklab<span>.no</span></a>
+      <nav aria-label="Hovedmeny"><ul class="meny">
+        <li><a href="../simuleringer">Simuleringer</a></li>
+        <li><a href="../undervisningsopplegg" aria-current="page">Undervisningsopplegg</a></li>
+        <li><a href="../programmering">Programmering</a></li>
+        <li><a href="../laerer/">Til læreren</a></li>
+      </ul></nav>
+      <button id="tema-knapp" class="tema-knapp" type="button" aria-label="Bytt mellom lys og mørk modus">
+        <svg class="ikon-sol" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9L7 7M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg>
+        <svg class="ikon-mane" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg>
+      </button>
+    </div>
+  </header>
+  <main id="innhold">
+    <section class="side sim-side">
+      <div class="ramme">
+        <p class="brodsmuler"><a href="../undervisningsopplegg">Undervisningsopplegg</a> / Fysikk 1 · Termofysikk</p>
+        <h1>Repetisjon: temperatur og varme</h1>
+        <p class="ingress">Termofysikken handler om hvordan energi flytter seg som varme og arbeid, og hva som skjer med stoffet når det blir varmere eller kaldere. Her er en oversikt over begrepene og formlene, og blandede oppgaver med løsningsforslag.</p>
+
+        <div class="tekst opplegg">
+          <h2>Begrepene</h2>
+          <div class="tabell-ramme">
+            <table class="sim-tabell alle tekst-tabell">
+              <tbody>
+                <tr><th scope="row">Temperatur</th><td>Et mål for den gjennomsnittlige kinetiske energien til partiklene. Måles i kelvin eller grader celsius. 0 K er det absolutte nullpunktet.</td></tr>
+                <tr><th scope="row">Indre energi</th><td>Summen av den kinetiske og potensielle energien til alle partiklene i stoffet.</td></tr>
+                <tr><th scope="row">Varme</th><td>Energi som går fra et varmt til et kaldt område fordi temperaturen er forskjellig.</td></tr>
+                <tr><th scope="row">Faseovergang</th><td>Ved smelting og fordamping går den tilførte energien til å bryte bindinger. Temperaturen står stille til overgangen er ferdig.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>Termofysikkens andre lov sier at varme av seg selv bare går fra varmt til kaldt. En varmepumpe kan flytte varme fra kaldt til varmt, men da må vi tilføre arbeid, vanligvis elektrisk energi.</p>
+
+          <h2>Formler</h2>
+          <ul>
+            <li>Temperatur: T (i K) = t (i °C) + 273. En temperaturendring er like stor i K og °C.</li>
+            <li>Oppvarming: Q = cmΔT. Faseovergang: Q = L<sub>s</sub>m (smelting) og Q = L<sub>f</sub>m (fordamping).</li>
+            <li>Termofysikkens første lov: ΔU = Q + W, der Q er varmen tilført systemet og W er arbeidet gjort på systemet.</li>
+            <li>Varmepumpe: varmefaktoren er COP = Q<sub>varm</sub>/W. Energibevaring gir Q<sub>varm</sub> = Q<sub>kald</sub> + W.</li>
+            <li>Virkningsgrad: η = nyttig energi / tilført energi.</li>
+          </ul>
+          <p>Verdier: c<sub>vann</sub> = 4180 J/(kg K), c<sub>is</sub> = 2100 J/(kg K), c<sub>aluminium</sub> = 900 J/(kg K), c<sub>stål</sub> = 450 J/(kg K), L<sub>s,is</sub> = 334 kJ/kg.</p>
+        </div>
+
+        <section class="oppgaver" aria-labelledby="oppgaver-tittel">
+          <h2 id="oppgaver-tittel">Oppgaver</h2>
+          <p class="elevark-lenke"><a class="knapp lys" href="../elevark/opplegg/repetisjon-termofysikk.pdf" download>Last ned elevark (PDF)</a></p>
+          <p class="del-inngang">Se bort fra varmetap til omgivelsene hvis ikke noe annet står.</p>
+          <ol class="oppgaveliste">
+          <li><span class="fase forklar">Begrep</span><div><p>Er påstandene sanne eller usanne? Begrunn svaret.</p><p>a) Temperatur og indre energi er det samme.<br>b) Når is smelter, står temperaturen stille selv om vi tilfører varme.<br>c) Varme kan gå av seg selv fra en kald gjenstand til en varm.<br>d) En kopp kokende vann har mer indre energi enn et basseng med vann på 20 °C.<br>e) Vann trenger mer energi enn jern for å bli like mye varmere, når massen er den samme.</p></div></li>
+          <li><span class="fase test">Regn</span><div><p>En vannkoker på 2000 W varmer 1,5 L vann fra 12 °C til 100 °C. Virkningsgraden er 80 %. Hvor mye energi får vannet, og hvor lang tid tar det?</p></div></li>
+          <li><span class="fase test">Regn</span><div><p>Du tar 0,50 kg is på −18 °C ut av fryseren og lar den bli til vann på 20 °C. Hvor mye energi må isen få i hvert av de tre trinnene, og til sammen? Skisser temperaturen som funksjon av tilført energi. <a href="../sim/oppvarmingskurve">Sjekk med simuleringen.</a></p></div></li>
+          <li><span class="fase test">Regn</span><div><p>En aluminiumsbit på 0,250 kg varmes til 95 °C i kokende vann og slippes ned i 0,400 kg vann på 18 °C i et isolert beger. Finn sluttemperaturen.</p></div></li>
+          <li><span class="fase test">Regn</span><div><p>En gass i en sylinder får tilført 500 J varme. Samtidig utvider gassen seg og gjør et arbeid på 200 J på stempelet. Hvor mye endrer den indre energien seg? Blir gassen varmere eller kaldere? <a href="../sim/partikkelmodell">Se Partikkelmodellen.</a></p></div></li>
+          <li><span class="fase test">Regn</span><div><p>En varmepumpe leverer 7,0 kW varme til et hus og har varmefaktor 3,5. Hvor stor elektrisk effekt bruker den, og hvor mye varme henter den fra uteluften per sekund? Hvorfor bryter ikke dette med energibevaringen?</p></div></li>
+          <li><span class="fase utfordring">Sammensatt</span><div><p>En bil på 1200 kg i 90 km/h bremser til stopp. All den kinetiske energien går til de fire bremseskivene, som er av stål og har massen 6,0 kg hver. Hvor mye blir skivene varmere? Hva skjer hvis bilen bremser mange ganger etter hverandre ned en lang bakke?</p></div></li>
+          </ol>
+
+          <details class="fasit">
+            <summary>Løsningsforslag</summary>
+            <ol>
+              <li>a) Usann. Temperaturen er et mål for den gjennomsnittlige kinetiske energien per partikkel. Den indre energien avhenger også av hvor mange partikler det er, og av den potensielle energien. b) Sann. Energien går til å bryte bindinger. c) Usann (termofysikkens andre lov). Det krever arbeid, som i et kjøleskap. d) Usann. Bassenget har mye større masse og derfor mye mer indre energi. e) Sann. Vann har mye større spesifikk varmekapasitet enn jern.</li>
+              <li>Vannet får Q = cmΔT = 4180 · 1,5 · 88 ≈ 5,5 · 10⁵ J. Nyttig effekt er 0,80 · 2000 = 1600 W, så t = 5,52 · 10⁵/1600 ≈ 345 s, omtrent 5,7 min.</li>
+              <li>Isen varmes til 0 °C: 0,50 · 2100 · 18 = 18,9 kJ. Smelting: 0,50 · 334 = 167 kJ. Vannet varmes til 20 °C: 0,50 · 4180 · 20 = 41,8 kJ. Til sammen ≈ 2,3 · 10⁵ J. Grafen stiger bratt, er vannrett under smeltingen (den lengste delen) og stiger så slakere enn for isen, fordi vann har større c.</li>
+              <li>Varmen aluminiumet gir fra seg, tar vannet opp: 0,250 · 900 · (95 − T) = 0,400 · 4180 · (T − 18). Det gir T ≈ 27 °C.</li>
+              <li>Gassen får 500 J som varme, men gir fra seg 200 J som arbeid, så W = −200 J. ΔU = 500 − 200 = 300 J. Den indre energien øker, og gassen blir varmere.</li>
+              <li>W = Q<sub>varm</sub>/COP = 7,0/3,5 = 2,0 kW. Fra uteluften: 7,0 − 2,0 = 5,0 kW, altså 5,0 kJ hvert sekund. Varmepumpen lager ikke energi. Den flytter varme fra uteluften inn i huset og bruker elektrisk energi til å gjøre det.</li>
+              <li>E<sub>k</sub> = ½ · 1200 · 25² = 375 kJ. Hver skive får 93,8 kJ, så ΔT = 93 750/(6,0 · 450) ≈ 35 K. Ned en lang bakke rekker ikke skivene å kjøle seg ned mellom bremsingene. De kan bli så varme at bremsene virker dårligere. Derfor bør en bruke motorbremsen.</li>
+            </ol>
+            <p><strong>Bruk i timen:</strong> Passer som repetisjon før en vurdering, som lekse eller som stasjoner i timen. Oppgavene er laget for fysikklab.no og er ikke hentet fra lærebøker eller prøver. Begrepstesten <a href="begrep-termofysikk">Temperatur og varme</a> passer som oppvarming.</p>
+          </details>
+        </section>
+      </div>
+    </section>
+  </main>
+  <footer class="bunn">
+    <div class="ramme">
+      <span>© 2026 fysikklab.no · <a href="../om-meg">Om fysikklab.no</a></span>
+      <span>Ingen innlogging, informasjonskapsler eller sporing.</span>
+    </div>
+  </footer>
+
+</body>
+</html>

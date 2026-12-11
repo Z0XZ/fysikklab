@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="nb">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Repetisjon: elektrisitet – fysikklab.no</title>
+  <meta name="description" content="Repetisjon i Fysikk 1: ladning, strøm, spenning, resistans, serie- og parallellkobling, polspenning og elektrisk energi, med blandede oppgaver og løsningsforslag.">
+  <script src="../js/tema.js"></script>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="icon" href="../favicon.ico" sizes="32x32">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png">
+  <link rel="canonical" href="https://fysikklab.no/opplegg/repetisjon-elektrisitet">
+</head>
+<body>
+  <a class="hopp" href="#innhold">Hopp til innholdet</a>
+  <header class="topp">
+    <div class="ramme">
+      <a class="logo" href="../">fysikklab<span>.no</span></a>
+      <nav aria-label="Hovedmeny"><ul class="meny">
+        <li><a href="../simuleringer">Simuleringer</a></li>
+        <li><a href="../undervisningsopplegg" aria-current="page">Undervisningsopplegg</a></li>
+        <li><a href="../programmering">Programmering</a></li>
+        <li><a href="../laerer/">Til læreren</a></li>
+      </ul></nav>
+      <button id="tema-knapp" class="tema-knapp" type="button" aria-label="Bytt mellom lys og mørk modus">
+        <svg class="ikon-sol" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9L7 7M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg>
+        <svg class="ikon-mane" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg>
+      </button>
+    </div>
+  </header>
+  <main id="innhold">
+    <section class="side sim-side">
+      <div class="ramme">
+        <p class="brodsmuler"><a href="../undervisningsopplegg">Undervisningsopplegg</a> / Fysikk 1 · Elektrisitet</p>
+        <h1>Repetisjon: elektrisitet</h1>
+        <p class="ingress">I en elektrisk krets flytter ladningene energi fra spenningskilden til komponentene. Her er en oversikt over størrelsene og koblingsreglene, og blandede oppgaver med løsningsforslag.</p>
+
+        <div class="tekst opplegg">
+          <h2>Serie- og parallellkobling</h2>
+          <div class="tabell-ramme">
+            <table class="sim-tabell alle tekst-tabell">
+              <thead><tr><th scope="col"></th><th scope="col">Seriekobling</th><th scope="col">Parallellkobling</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">Strøm</th><td>Like stor gjennom alle</td><td>Deler seg: I = I<sub>1</sub> + I<sub>2</sub> + …</td></tr>
+                <tr><th scope="row">Spenning</th><td>Deler seg: U = U<sub>1</sub> + U<sub>2</sub> + …</td><td>Like stor over alle</td></tr>
+                <tr><th scope="row">Resistans</th><td>R = R<sub>1</sub> + R<sub>2</sub> + …</td><td>1/R = 1/R<sub>1</sub> + 1/R<sub>2</sub> + …, mindre enn den minste</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>Strømmen brukes ikke opp i en komponent. Det er energien som overføres. Spenningen forteller hvor mye energi hver coulomb ladning gir fra seg.</p>
+
+          <h2>Formler</h2>
+          <ul>
+            <li>Strøm: I = Q/t. Elementærladningen er e = 1,60 · 10⁻¹⁹ C.</li>
+            <li>Ohms lov: U = RI. Resistans i en ledning: R = ρL/A.</li>
+            <li>Effekt: P = UI = RI² = U²/R. Energi: E = Pt, og 1 kWh = 3,6 MJ.</li>
+            <li>Polspenning: U = ε − rI, der ε er emsen og r er den indre resistansen. Strømmen i kretsen er I = ε/(R + r).</li>
+          </ul>
+        </div>
+
+        <section class="oppgaver" aria-labelledby="oppgaver-tittel">
+          <h2 id="oppgaver-tittel">Oppgaver</h2>
+          <p class="elevark-lenke"><a class="knapp lys" href="../elevark/opplegg/repetisjon-elektrisitet.pdf" download>Last ned elevark (PDF)</a></p>
+          <p class="del-inngang">Ledningene har ingen resistans hvis ikke noe annet står.</p>
+          <ol class="oppgaveliste">
+          <li><span class="fase forklar">Begrep</span><div><p>Er påstandene sanne eller usanne? Begrunn svaret.</p><p>a) Strømmen brukes opp i en lyspære, så den er mindre etter pæra.<br>b) Den totale resistansen i en parallellkobling er mindre enn den minste resistansen.<br>c) Polspenningen til et batteri er alltid lik emsen.<br>d) To like pærer i serie lyser svakere enn én pære alene på samme batteri.<br>e) Resistansen i en glødetråd øker når den blir varm.</p></div></li>
+          <li><span class="fase test">Regn</span><div><p>En strøm på 0,50 A går gjennom en ledning i 2,0 min. Hvor stor ladning har passert, og hvor mange elektroner er det?</p></div></li>
+          <li><span class="fase test">Regn</span><div><p>To motstander på 100 Ω og 200 Ω kobles til et batteri på 12 V. Finn strømmen og spenningen over hver motstand når de står i serie, og strømmen gjennom hver og den totale strømmen når de står i parallell. <a href="../sim/kretsbygger">Bygg kretsen i Kretsbyggeren.</a></p></div></li>
+          <li><span class="fase test">Regn</span><div><p>En skjøteledning har to kobberledere som er 25 m lange og har tverrsnitt 1,5 mm². Resistiviteten til kobber er 1,7 · 10⁻⁸ Ωm. Finn resistansen i én leder og i hele ledningen (strømmen går fram og tilbake). <a href="../sim/resistans">Se Resistans i en ledning.</a></p></div></li>
+          <li><span class="fase test">Regn</span><div><p>Et batteri har ems 9,0 V og indre resistans 1,5 Ω. Det kobles til en motstand på 12 Ω. Finn strømmen, polspenningen og effekten i motstanden. Hvor mye effekt går tapt inne i batteriet? <a href="../sim/polspenning">Sjekk med simuleringen.</a></p></div></li>
+          <li><span class="fase test">Regn</span><div><p>En vannkoker har effekten 2,0 kW på 230 V. Finn strømmen og resistansen. Hvis den brukes 5 min hver dag i et år, hvor mange kWh blir det, og hva koster det med en strømpris på 1,20 kr/kWh?</p></div></li>
+          <li><span class="fase utfordring">Sammensatt</span><div><p>Du måler polspenningen til et batteri. Ved strømmen 0,20 A er den 4,4 V, og ved 0,60 A er den 3,6 V. Finn emsen og den indre resistansen. Hvor stor blir strømmen hvis batteriet kortsluttes? Vis at effekten i den ytre motstanden er størst når R = r, og finn denne effekten.</p></div></li>
+          </ol>
+
+          <details class="fasit">
+            <summary>Løsningsforslag</summary>
+            <ol>
+              <li>a) Usann. Strømmen er like stor før og etter. Det er energien som overføres til pæra. b) Sann. Hver ny gren gir ladningene en vei til. c) Usann. U = ε − rI, så polspenningen er mindre enn emsen når det går strøm. d) Sann. Den totale resistansen dobles, så strømmen og effekten i hver pære blir mindre. e) Sann.</li>
+              <li>Q = It = 0,50 · 120 = 60 C. Antall elektroner: 60/(1,60 · 10⁻¹⁹) ≈ 3,8 · 10²⁰.</li>
+              <li>Serie: R = 300 Ω og I = 12/300 = 0,040 A. U<sub>100</sub> = 4,0 V og U<sub>200</sub> = 8,0 V. Parallell: 12 V over hver, I<sub>100</sub> = 0,12 A og I<sub>200</sub> = 0,060 A, til sammen 0,18 A. Det stemmer med R = 66,7 Ω.</li>
+              <li>R = ρL/A = 1,7 · 10⁻⁸ · 25/(1,5 · 10⁻⁶) ≈ 0,28 Ω per leder. Hele ledningen: 50 m, altså ≈ 0,57 Ω.</li>
+              <li>I = ε/(R + r) = 9,0/13,5 ≈ 0,67 A. U = RI = 8,0 V (eller 9,0 − 1,5 · 0,667). P = RI² ≈ 5,3 W. Tap i batteriet: rI² ≈ 0,67 W.</li>
+              <li>I = P/U = 2000/230 ≈ 8,7 A. R = U²/P ≈ 26 Ω. Energi: 2,0 kW · (5/60) h · 365 ≈ 61 kWh. Kostnad ≈ 73 kr.</li>
+              <li>U = ε − rI gir 4,4 = ε − 0,20r og 3,6 = ε − 0,60r. Det gir r = 0,8/0,4 = 2,0 Ω og ε = 4,8 V. Kortslutning: I = ε/r = 2,4 A. P = ε²R/(R + r)². Prøv for eksempel R = 1, 2 og 4 Ω: P = 2,56, 2,88 og 2,56 W, så toppen er ved R = r = 2,0 Ω, der P = ε²/(4r) ≈ 2,9 W. (Med derivasjon: dP/dR = 0 gir R = r.)</li>
+            </ol>
+            <p><strong>Bruk i timen:</strong> Passer som repetisjon før en vurdering, som lekse eller som stasjoner i timen. Oppgavene er laget for fysikklab.no og er ikke hentet fra lærebøker eller prøver. Begrepstesten <a href="begrep-elektrisitet">Elektrisitet</a> passer som oppvarming.</p>
+          </details>
+        </section>
+      </div>
+    </section>
+  </main>
+  <footer class="bunn">
+    <div class="ramme">
+      <span>© 2026 fysikklab.no · <a href="../om-meg">Om fysikklab.no</a></span>
+      <span>Ingen innlogging, informasjonskapsler eller sporing.</span>
+    </div>
+  </footer>
+
+</body>
+</html>

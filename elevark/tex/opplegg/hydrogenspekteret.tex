@@ -1,0 +1,65 @@
+% Laget automatisk av elevark/lag_elevark.py fra opplegg/hydrogenspekteret.html. Endringer her blir overskrevet.
+\documentclass[11pt]{article}
+\usepackage{elevark}
+\begin{document}
+\elevarkhode{Fysikk 1 · Atommodeller}{Hydrogenspekteret med gitter}{https://fysikklab.no/opplegg/hydrogenspekteret.html}{Opplegget på nett}
+
+Lyset fra et hydrogenrør består av noen få skarpe farger. Dere måler bølgelengdene med et gitter og tester om de passer med Bohrs modell. Stigningstallet i grafen gir energien som skal til for å rive elektronet løs fra hydrogenatomet.
+
+\section*{Hensikt}
+
+\begin{itemize}
+\item Måle bølgelengdene til linjene i hydrogenspekteret med et gitter.
+\item Teste Bohrs modell, der fotonene i den synlige serien kommer fra sprang ned til $n = 2$.
+\item Bestemme ioniseringsenergien til hydrogen fra stigningstallet.
+\end{itemize}
+
+\section*{Utstyr}
+
+\begin{itemize}
+\item Spektralrør med hydrogen og tilhørende spenningskilde.
+\item Gitter med kjent antall linjer per millimeter.
+\item En meterstav eller et målebånd som legges vannrett rett bak røret, og et målebånd for avstanden fra gitteret til staven.
+\end{itemize}
+
+\section*{Sikkerhet}
+
+\begin{itemize}
+\item Spektralrøret drives med høy spenning. Ikke rør kontaktene mens spenningskilden er på.
+\item Røret blir varmt. La det kjøle seg ned før det tas ut.
+\end{itemize}
+
+\section*{Teorien}
+
+Et gitter sender lys med bølgelengde $λ$ ut i vinkelen $θ$ gitt ved $d \sin  θ = λ$ (første orden), der $d$ er avstanden mellom linjene i gitteret. Ser vi gjennom gitteret mot røret, ser vi linjene i avstanden $x$ til siden for røret. Er avstanden fra gitteret til staven $L$, er $\tan  θ = x/L$.
+
+I Bohrs modell har hydrogen energinivåene $E_{n} = -E_{\mathrm{ion}}/n^{2}$. De synlige linjene kommer fra sprang fra $n = 3$, 4, 5 og 6 ned til $n = 2$. Med $E = hc/λ$ gir det $1/λ = (E_{\mathrm{ion}}/hc) \cdot (1/4 - 1/n^{2})$. Grafen av $1/λ$ mot $1/4 - 1/n^{2}$ er en rett linje gjennom origo med stigningstall $E_{\mathrm{ion}}/hc$.
+
+\section*{Framgangsmåte}
+
+\begin{enumerate}
+\item Fyll inn antall linjer per millimeter i gitteret.
+\item Legg staven vannrett rett bak røret. Still gitteret opp i høyden $L$ fra staven, for eksempel 50~cm, og fyll inn $L$.
+\item Se gjennom gitteret mot røret. Finn de fargede linjene til høyre og venstre for røret.
+\item For hver linje: Les av avstanden $x$ fra røret til linjen på begge sider, og bruk gjennomsnittet.
+\item Skriv inn hvilket nivå $n$ linjen kommer fra: rød $n = 3$, blågrønn $n = 4$, fiolett $n = 5$ og svak fiolett $n = 6$. Den svakeste er ofte vanskelig å se.
+\end{enumerate}
+
+\section*{Oppgaver}
+
+\begin{oppgaveliste}
+\oppgave \fase{gjett}{Gjett}Hvorfor ser vi bare noen få farger, og ikke en hel regnbue, når vi ser hydrogenrøret gjennom gitteret?
+\svar
+\oppgave \fase{test}{Mål}Gjør målingene, eller trykk på «Fyll inn eksempel». Hvilke bølgelengder får dere? Sammenlign med tabellverdiene 656, 486, 434 og 410~nm.
+\svar
+\oppgave \fase{forklar}{Forklar}Ligger punktene på en rett linje gjennom origo? Hva forteller det om Bohrs modell for hydrogen?
+\svar
+\oppgave \fase{forklar}{Forklar}Hvorfor ser vi ingen linjer fra sprang ned til $n = 1$? Regn ut bølgelengden for spranget fra $n = 2$ til $n = 1$.
+\svar
+\oppgave \fase{test}{Test}Se på et annet spektralrør, for eksempel helium eller neon, eller på en lysstoffrør-lampe. Hva er likt, og hva er forskjellig?
+\svar
+\oppgave \fase{utfordring}{Utfordring}Den røde linjen fra andre orden ligger lenger ute. Hvor langt ute venter dere å se den med eksempeloppsettet? Hvorfor ser vi ingen tredje orden?
+\svar
+\end{oppgaveliste}
+
+\end{document}

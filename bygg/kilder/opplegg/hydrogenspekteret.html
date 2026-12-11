@@ -1,0 +1,95 @@
+tittel: Hydrogenspekteret med gitter – fysikklab.no
+beskrivelse: Forsøk i Fysikk 1: Mål bølgelengdene til de synlige linjene i hydrogenspekteret med et gitter, plott 1/λ mot 1/4 − 1/n² og bestem ioniseringsenergien til hydrogen.
+fagside: undervisningsopplegg.html
+fag: Undervisningsopplegg
+tema: Fysikk 1 · Atommodeller
+script: maaletabell.js,spekterforsok.js
+meny: undervisningsopplegg.html
+---
+<h1>Hydrogenspekteret med gitter</h1>
+<p class="ingress">Lyset fra et hydrogenrør består av noen få skarpe farger. Dere måler bølgelengdene med et gitter og tester om de passer med Bohrs modell. Stigningstallet i grafen gir energien som skal til for å rive elektronet løs fra hydrogenatomet.</p>
+
+<aside class="forsok-info" aria-label="Om forsøket">
+  <dl class="forsok-fakta">
+    <div class="tid-totalt"><dt>Tidsbruk</dt><dd>45–60 minutter</dd></div>
+    <div><dt>Arbeidsform</dt><dd>Grupper på 3, eller demonstrasjon</dd></div>
+    <div><dt>Utstyr</dt><dd>Spektralrør med hydrogen og spenningskilde, gitter (for eksempel 600 linjer/mm), meterstav eller to målebånd, mørklagt rom</dd></div>
+    <div><dt>Simulering</dt><dd><a href="../sim/bohr-spekter">Bohrs atommodell og spekter</a></dd></div>
+  </dl>
+  <nav class="innholdsliste" aria-label="Innhold på siden" hidden><p class="innholdsliste-tittel">Innhold</p><ol></ol></nav>
+</aside>
+
+<div class="tekst opplegg">
+  <h2>Hensikt</h2>
+  <ul>
+    <li>Måle bølgelengdene til linjene i hydrogenspekteret med et gitter.</li>
+    <li>Teste Bohrs modell, der fotonene i den synlige serien kommer fra sprang ned til n = 2.</li>
+    <li>Bestemme ioniseringsenergien til hydrogen fra stigningstallet.</li>
+  </ul>
+
+  <h2>Utstyr</h2>
+  <ul>
+    <li>Spektralrør med hydrogen og tilhørende spenningskilde.</li>
+    <li>Gitter med kjent antall linjer per millimeter.</li>
+    <li>En meterstav eller et målebånd som legges vannrett rett bak røret, og et målebånd for avstanden fra gitteret til staven.</li>
+  </ul>
+
+  <h2>Sikkerhet</h2>
+  <ul>
+    <li>Spektralrøret drives med høy spenning. Ikke rør kontaktene mens spenningskilden er på.</li>
+    <li>Røret blir varmt. La det kjøle seg ned før det tas ut.</li>
+  </ul>
+
+  <h2 data-tid="10 min">Teorien</h2>
+  <p>Et gitter sender lys med bølgelengde λ ut i vinkelen θ gitt ved d sin θ = λ (første orden), der d er avstanden mellom linjene i gitteret. Ser vi gjennom gitteret mot røret, ser vi linjene i avstanden x til siden for røret. Er avstanden fra gitteret til staven L, er tan θ = x/L.</p>
+  <p>I Bohrs modell har hydrogen energinivåene E<sub>n</sub> = −E<sub>ion</sub>/n². De synlige linjene kommer fra sprang fra n = 3, 4, 5 og 6 ned til n = 2. Med E = hc/λ gir det 1/λ = (E<sub>ion</sub>/hc) · (1/4 − 1/n²). Grafen av 1/λ mot 1/4 − 1/n² er en rett linje gjennom origo med stigningstall E<sub>ion</sub>/hc.</p>
+
+  <h2 data-tid="20 min">Framgangsmåte</h2>
+  <ol>
+    <li>Fyll inn antall linjer per millimeter i gitteret.</li>
+    <li>Legg staven vannrett rett bak røret. Still gitteret opp i høyden L fra staven, for eksempel 50 cm, og fyll inn L.</li>
+    <li>Se gjennom gitteret mot røret. Finn de fargede linjene til høyre og venstre for røret.</li>
+    <li>For hver linje: Les av avstanden x fra røret til linjen på begge sider, og bruk gjennomsnittet.</li>
+    <li>Skriv inn hvilket nivå n linjen kommer fra: rød n = 3, blågrønn n = 4, fiolett n = 5 og svak fiolett n = 6. Den svakeste er ofte vanskelig å se.</li>
+  </ol>
+</div>
+
+<figure id="hs" class="sim egne-data">
+  <h2 data-tid="5 min">Resultater</h2>
+  <div class="sim-styring mange uten-topp">
+    <label for="hs-N">Gitter (linjer per mm)<input id="hs-N" type="text" inputmode="decimal"></label>
+    <label for="hs-L">Avstand gitter–stav L (cm)<input id="hs-L" type="text" inputmode="decimal"></label>
+  </div>
+  <div data-tabell></div>
+  <dl class="sim-tall tre">
+    <div><dt>stigningstall E<sub>ion</sub>/hc</dt><dd id="hs-stig"></dd></div>
+    <div><dt>ioniseringsenergi E<sub>ion</sub></dt><dd id="hs-E"></dd></div>
+    <div><dt>avvik fra 13,6 eV</dt><dd id="hs-avvik"></dd></div>
+  </dl>
+  <figcaption class="sim-hint">Linjen er tilpasset gjennom origo, med hc = 1240 eV nm. Eksemplet er oppdiktede tall, ikke ekte målinger.</figcaption>
+</figure>
+
+<section class="oppgaver" aria-labelledby="oppgaver-tittel">
+  <h2 id="oppgaver-tittel" data-tid="15 min">Oppgaver</h2>
+  <ol class="oppgaveliste">
+  <li><span class="fase tipp">Gjett</span><div><p>Hvorfor ser vi bare noen få farger, og ikke en hel regnbue, når vi ser hydrogenrøret gjennom gitteret?</p></div></li>
+  <li><span class="fase test">Mål</span><div><p>Gjør målingene, eller trykk på «Fyll inn eksempel». Hvilke bølgelengder får dere? Sammenlign med tabellverdiene 656, 486, 434 og 410 nm.</p></div></li>
+  <li><span class="fase forklar">Forklar</span><div><p>Ligger punktene på en rett linje gjennom origo? Hva forteller det om Bohrs modell for hydrogen?</p></div></li>
+  <li><span class="fase forklar">Forklar</span><div><p>Hvorfor ser vi ingen linjer fra sprang ned til n = 1? Regn ut bølgelengden for spranget fra n = 2 til n = 1.</p></div></li>
+  <li><span class="fase test">Test</span><div><p>Se på et annet spektralrør, for eksempel helium eller neon, eller på en lysstoffrør-lampe. Hva er likt, og hva er forskjellig?</p></div></li>
+  <li><span class="fase utfordring">Utfordring</span><div><p>Den røde linjen fra andre orden ligger lenger ute. Hvor langt ute venter dere å se den med eksempeloppsettet? Hvorfor ser vi ingen tredje orden?</p></div></li>
+  </ol>
+
+  <details class="fasit">
+    <summary>Løsningsforslag og tips til læreren</summary>
+    <ol>
+      <li>Hydrogenatomet har bare bestemte energinivåer, så det kan bare sende ut fotoner med bestemte energier og bølgelengder.</li>
+      <li>Eksemplet (600 linjer/mm og L = 50,0 cm) gir omtrent 656, 488, 434 og 410 nm, innenfor 0,5 % av tabellverdiene.</li>
+      <li>Ja. Stigningstallet blir ≈ 11,0 μm⁻¹, og ioniseringsenergien ≈ 13,6 eV. Modellen E<sub>n</sub> = −13,6 eV/n² passer godt for hydrogen.</li>
+      <li>Spranget fra n = 2 til n = 1 har energi 13,6 · (1 − 1/4) = 10,2 eV, og λ = 1240/10,2 ≈ 122 nm. Alle sprang ned til n = 1 gir ultrafiolett lys, som øyet ikke ser.</li>
+      <li>Hvert grunnstoff har sitt eget mønster av linjer, et fingeravtrykk. Lysstoffrør inneholder kvikksølvdamp og har blant annet en tydelig grønn linje på 546 nm, i tillegg til det hvite lyset fra pulveret på innsiden av røret.</li>
+      <li>d = 1/600 mm = 1,667 μm. Andre orden: sin θ = 2 · 0,656/1,667 = 0,787, så θ ≈ 51,9°, og x = 50 · tan 51,9° ≈ 64 cm. Tredje orden gir sin θ = 1,18, som er umulig.</li>
+    </ol>
+    <p><strong>Bruk i timen:</strong> 45–60 minutter. Forsøket passer etter Bohrs modell og energinivåene i hydrogen. Det gir et sterkt inntrykk å se linjene selv. Har skolen bare ett hydrogenrør, kan gruppene bytte på, eller læreren kan gjøre det som demonstrasjon mens elevene leser av. Uten spektralrør kan elevene bruke et billig spektroskop eller et CD-gitter på ulike lyskilder, og bare sammenligne mønstrene. Se også <a href="../sim/bohr-spekter">Bohrs atommodell og spekter</a> og <a href="repetisjon-atommodeller">Repetisjon: atommodeller og spektre</a>.</p>
+  </details>
+</section>

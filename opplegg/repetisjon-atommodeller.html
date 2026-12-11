@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="nb">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Repetisjon: atommodeller og spektre – fysikklab.no</title>
+  <meta name="description" content="Repetisjon i Fysikk 1: Rutherfords forsøk, Bohrs atommodell, energinivåer i hydrogen, fotoner og linjespektre, med blandede oppgaver og løsningsforslag.">
+  <script src="../js/tema.js"></script>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="icon" href="../favicon.ico" sizes="32x32">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png">
+  <link rel="canonical" href="https://fysikklab.no/opplegg/repetisjon-atommodeller">
+</head>
+<body>
+  <a class="hopp" href="#innhold">Hopp til innholdet</a>
+  <header class="topp">
+    <div class="ramme">
+      <a class="logo" href="../">fysikklab<span>.no</span></a>
+      <nav aria-label="Hovedmeny"><ul class="meny">
+        <li><a href="../simuleringer">Simuleringer</a></li>
+        <li><a href="../undervisningsopplegg" aria-current="page">Undervisningsopplegg</a></li>
+        <li><a href="../programmering">Programmering</a></li>
+        <li><a href="../laerer/">Til læreren</a></li>
+      </ul></nav>
+      <button id="tema-knapp" class="tema-knapp" type="button" aria-label="Bytt mellom lys og mørk modus">
+        <svg class="ikon-sol" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9L7 7M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg>
+        <svg class="ikon-mane" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg>
+      </button>
+    </div>
+  </header>
+  <main id="innhold">
+    <section class="side sim-side">
+      <div class="ramme">
+        <p class="brodsmuler"><a href="../undervisningsopplegg">Undervisningsopplegg</a> / Fysikk 1 · Atommodeller</p>
+        <h1>Repetisjon: atommodeller og spektre</h1>
+        <p class="ingress">Atommodellene har endret seg etter hvert som nye forsøk ga resultater de gamle modellene ikke kunne forklare. Her er en oversikt over modellene og formlene, og blandede oppgaver med løsningsforslag.</p>
+
+        <div class="tekst opplegg">
+          <h2>Fra modell til modell</h2>
+          <div class="tabell-ramme">
+            <table class="sim-tabell alle tekst-tabell">
+              <thead><tr><th scope="col">Modell</th><th scope="col">Hovedidé</th><th scope="col">Hva den ikke klarte</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">Thomson</th><td>Elektroner i en jevnt fordelt positiv ladning</td><td>At noen alfapartikler sprett tilbake fra gullfolie</td></tr>
+                <tr><th scope="row">Rutherford</th><td>Liten, tung, positiv kjerne med elektroner rundt</td><td>Hvorfor atomet er stabilt, og hvorfor spektrene har linjer</td></tr>
+                <tr><th scope="row">Bohr</th><td>Elektronene har bare bestemte energinivåer. Et foton sendes ut eller tas opp ved et sprang mellom nivåer.</td><td>Atomer med mer enn ett elektron</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>Et emisjonsspektrum har lyse linjer, og et absorpsjonsspektrum har mørke linjer på de samme bølgelengdene. Linjene er et fingeravtrykk for grunnstoffet.</p>
+
+          <h2>Formler</h2>
+          <ul>
+            <li>Fotonenergi: E = hf = hc/λ.</li>
+            <li>Hydrogen: E<sub>n</sub> = −13,6 eV/n². Et foton fra et sprang har energien E<sub>øvre</sub> − E<sub>nedre</sub>.</li>
+            <li>Gitter: d sin θ = nλ, der d er avstanden mellom spaltene.</li>
+            <li>Synlig lys: omtrent 400 nm (fiolett) til 700 nm (rødt).</li>
+          </ul>
+          <p>Konstanter: h = 4,14 · 10⁻¹⁵ eVs = 6,63 · 10⁻³⁴ Js, c = 3,00 · 10⁸ m/s, e = 1,60 · 10⁻¹⁹ C, k = 8,99 · 10⁹ Nm²/C². Nyttig: hc = 1242 eV nm.</p>
+        </div>
+
+        <section class="oppgaver" aria-labelledby="oppgaver-tittel">
+          <h2 id="oppgaver-tittel">Oppgaver</h2>
+          <p class="elevark-lenke"><a class="knapp lys" href="../elevark/opplegg/repetisjon-atommodeller.pdf" download>Last ned elevark (PDF)</a></p>
+          <p class="del-inngang">Regn i elektronvolt og nanometer der det går, med hc = 1242 eV nm.</p>
+          <ol class="oppgaveliste">
+          <li><span class="fase forklar">Begrep</span><div><p>Er påstandene sanne eller usanne? Begrunn svaret.</p><p>a) I Rutherfords forsøk gikk de fleste alfapartiklene rett gjennom gullfolien.<br>b) Et hydrogenatom i grunntilstanden kan ta opp et foton med hvilken som helst energi under 13,6 eV.<br>c) Energinivåene i hydrogen er negative fordi elektronet er bundet til kjernen.<br>d) Et absorpsjonsspektrum har mørke linjer på de samme bølgelengdene som de lyse linjene i emisjonsspekteret.<br>e) Bohrs modell forklarer spektrene til alle grunnstoffer.</p></div></li>
+          <li><span class="fase test">Regn</span><div><p>Finn energien i elektronvolt til et foton med bølgelengde 486 nm. Hvilken farge har lyset?</p></div></li>
+          <li><span class="fase test">Regn</span><div><p>Et elektron i hydrogen faller fra n = 4 til n = 2. Finn energien og bølgelengden til fotonet. Sammenlign med oppgave 2. <a href="../sim/bohr-spekter">Sjekk med simuleringen.</a></p></div></li>
+          <li><span class="fase test">Regn</span><div><p>Hvor mye energi trengs for å ionisere et hydrogenatom i grunntilstanden? Hva er den lengste bølgelengden et foton kan ha og fortsatt klare det? Hvilken del av spekteret er det?</p></div></li>
+          <li><span class="fase test">Regn</span><div><p>Et gitter har 600 linjer per millimeter. Den røde hydrogenlinjen har bølgelengden 656 nm. Finn vinkelen til første og andre ordens maksimum. Hvorfor finnes det ikke et tredje?</p></div></li>
+          <li><span class="fase test">Regn</span><div><p>Hydrogenatomer er eksitert til n = 3. Hvilke fotoner kan de sende ut når de faller tilbake til grunntilstanden? Finn bølgelengdene. Hvilke ser vi?</p></div></li>
+          <li><span class="fase utfordring">Sammensatt</span><div><p>En alfapartikkel (ladning 2e) med kinetisk energi 5,0 MeV skytes rett mot en gullkjerne (ladning 79e). Hvor nær kjernen kommer den før den snur? Bruk at den elektriske potensielle energien er E<sub>p</sub> = kq<sub>1</sub>q<sub>2</sub>/r. Sammenlign med radiusen til et atom, omtrent 10⁻¹⁰ m. Hva forteller dette om kjernen? <a href="../sim/rutherford">Se Rutherfords forsøk.</a></p></div></li>
+          </ol>
+
+          <details class="fasit">
+            <summary>Løsningsforslag</summary>
+            <ol>
+              <li>a) Sann. Det viste at atomet stort sett er tomt rom. b) Usann. Atomet kan bare ta opp fotoner med energi lik forskjellen mellom to nivåer, for eksempel 10,2 eV eller 12,1 eV. Over 13,6 eV ioniseres atomet. c) Sann. Null er valgt for et fritt elektron langt unna. d) Sann. e) Usann. Den virker bare for atomer og ioner med ett elektron.</li>
+              <li>E = hc/λ = 1242/486 ≈ 2,56 eV. Blågrønt lys.</li>
+              <li>ΔE = 13,6 · (1/4 − 1/16) = 2,55 eV. λ = 1242/2,55 ≈ 487 nm. Det er den samme linjen som i oppgave 2, den blågrønne linjen i hydrogenspekteret.</li>
+              <li>13,6 eV. λ = 1242/13,6 ≈ 91 nm, ultrafiolett.</li>
+              <li>d = 1 mm/600 = 1,667 · 10⁻⁶ m. sin θ<sub>1</sub> = 656 · 10⁻⁹/1,667 · 10⁻⁶ = 0,394, så θ<sub>1</sub> ≈ 23°. sin θ<sub>2</sub> = 0,787, så θ<sub>2</sub> ≈ 52°. For n = 3 blir sin θ = 1,18 > 1, og det er umulig.</li>
+              <li>Tre sprang: 3 → 2 (1,89 eV, ≈ 6,6 · 10² nm, rødt), 2 → 1 (10,2 eV, ≈ 122 nm) og 3 → 1 (12,1 eV, ≈ 103 nm). Bare 3 → 2 er synlig. De to andre er ultrafiolette.</li>
+              <li>All kinetisk energi blir potensiell: r = k · 2e · 79e/E<sub>k</sub> = 8,99 · 10⁹ · 158 · 1,60 · 10⁻¹⁹/(5,0 · 10⁶) ≈ 4,5 · 10⁻¹⁴ m (E<sub>k</sub> i eV, så én e forkortes). Det er over tusen ganger mindre enn atomet. Kjernen må være mindre enn dette, altså svært liten sammenlignet med atomet.</li>
+            </ol>
+            <p><strong>Bruk i timen:</strong> Passer som repetisjon før en vurdering, som lekse eller som stasjoner i timen. Oppgavene er laget for fysikklab.no og er ikke hentet fra lærebøker eller prøver. Begrepstesten <a href="begrep-atommodeller">Atommodeller og spektre</a> passer som oppvarming.</p>
+          </details>
+        </section>
+      </div>
+    </section>
+  </main>
+  <footer class="bunn">
+    <div class="ramme">
+      <span>© 2026 fysikklab.no · <a href="../om-meg">Om fysikklab.no</a></span>
+      <span>Ingen innlogging, informasjonskapsler eller sporing.</span>
+    </div>
+  </footer>
+
+</body>
+</html>

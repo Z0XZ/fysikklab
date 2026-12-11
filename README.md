@@ -41,7 +41,8 @@ Ren HTML, CSS og JavaScript uten byggesteg. Se siden lokalt med `python3 bygg/vi
 | `js/pingpong.js`, `js/syklotron.js` | Fysikk 2: elektrostatisk ping-pong, syklotron |
 | `js/mobilfelt.js` | Opplegg: magnetfelt rundt en leder målt med mobilen |
 | `js/eoverm.js`, `js/millikan.js`, `js/millikantabell.js` | Fysikk 2: e/m for elektronet, Millikans oljedråpeforsøk |
-| `js/maaletabell.js` | Felles måletabell for forsøk: innfylling, utregnede kolonner, graf, linjetilpasning, eksempeldata og CSV |
+| `js/maaletabell.js` | Felles måletabell for forsøk: innfylling, utregnede kolonner, graf, linjetilpasning med usikkerhet (`Maaletabell.regresjon`), eksempeldata, CSV og sending til dataverktøyet |
+| `js/dataanalyse.js` | Analyser egne måledata (`sim/dataanalyse`): lim inn data, linearisér, linje med usikkerhet, residualplot og gjentatte målinger |
 | `js/sentripetal.js`, `js/heismobil.js`, `js/eovermforsok.js` | Opplegg: sentripetalakselerasjon med mobilen, heisen med mobilen, forsøk med e/m |
 | `js/begrepstest.js` | Begrepstester (`opplegg/begrep-*.html`): flervalg med tilbakemelding med en gang, ingenting lagres |
 | `opplegg/repetisjon-*.html`, `opplegg/kompetansemaal.html` | Repetisjonssider, og lærersiden som sorterer alle ressursene etter kompetansemålene i FYS01-02 |

@@ -1,0 +1,54 @@
+% Laget automatisk av elevark/lag_elevark.py fra opplegg/terning-henfall.html. Endringer her blir overskrevet.
+\documentclass[11pt]{article}
+\usepackage{elevark}
+\begin{document}
+\elevarkhode{Fysikk 1 · Kjerner og stjerner}{Radioaktivt henfall med terninger}{https://fysikklab.no/opplegg/terning-henfall.html}{Opplegget på nett}
+
+Det er umulig å si når én bestemt kjerne henfaller, men med mange kjerner blir mønsteret svært forutsigbart. Dere bruker terninger som modell for radioaktive kjerner, finner halveringstiden fra en graf og sammenligner med det sannsynlighetsregningen sier.
+
+\section*{Hensikt}
+
+\begin{itemize}
+\item Se at tilfeldige enkelthendelser gir en forutsigbar eksponentiell nedgang når det er mange av dem.
+\item Linearisere henfallsloven med logaritmer og finne henfallskonstanten og halveringstiden.
+\item Diskutere hva modellen sier og ikke sier om ekte radioaktive kjerner.
+\end{itemize}
+
+\section*{Utstyr}
+
+\begin{itemize}
+\item Vanlige seksidede terninger. Har dere få, kan hver gruppe bruke 20–30, og så legger klassen sammen tallene.
+\item Et brett eller en eske med kant, så terningene ikke triller ut.
+\end{itemize}
+
+\section*{Teorien}
+
+Hver terning er en «kjerne». Den «henfaller» når den viser seks, med sannsynligheten 1/6 per kast. Hvis $N$ terninger er igjen, henfaller i gjennomsnitt $N/6$ av dem i neste kast. Da blir $N = N_{0} \cdot (5/6)^{n}$ etter $n$ kast, som kan skrives $N = N_{0}e^{-λn}$ med henfallskonstanten $λ = -\ln (5/6) \approx 0{,}182$ per kast. Tar vi logaritmen, får vi ln $N = \ln  N_{0} - λn$, en rett linje med stigningstall $-λ$. Halveringstiden er $T_{\tfrac{1}{2}} = \ln  2/λ$.
+
+\section*{Framgangsmåte}
+
+\begin{enumerate}
+\item Tell terningene. Skriv antallet inn som kast 0.
+\item Kast alle terningene. Ta bort alle som viser seks, og tell hvor mange som er igjen.
+\item Kast de som er igjen, og gjenta til dere har gjort ti kast.
+\item Slå gjerne sammen tallene fra alle gruppene, så blir $N$ større og spredningen mindre.
+\end{enumerate}
+
+\section*{Oppgaver}
+
+\begin{oppgaveliste}
+\oppgave \fase{gjett}{Gjett}Hvor mange kast tror dere det tar før halvparten av terningene er borte? Kan dere si hvilken terning som går sist?
+\svar
+\oppgave \fase{test}{Mål}Gjør forsøket, eller trykk på «Fyll inn eksempel». Ligger punktene på en rett linje? Hvilken halveringstid får dere, og hvor godt stemmer den med teorien?
+\svar
+\oppgave \fase{forklar}{Forklar}Hvorfor plotter vi ln $N$ mot antall kast? Hvordan ser grafen av $N$ mot antall kast ut?
+\svar
+\oppgave \fase{forklar}{Forklar}Punktene på slutten, når det er få terninger igjen, spriker mest. Hvorfor? Hvordan blir dette for et ekte radioaktivt stoff med $10^{20}$ kjerner?
+\svar
+\oppgave \fase{test}{Test}Hva skjer med halveringstiden hvis terningen henfaller når den viser fem eller seks? Regn ut, og test hvis dere har tid.
+\svar
+\oppgave \fase{utfordring}{Utfordring}På hvilke måter er terninger en god modell for radioaktive kjerner, og på hvilke måter er den dårlig?
+\svar
+\end{oppgaveliste}
+
+\end{document}

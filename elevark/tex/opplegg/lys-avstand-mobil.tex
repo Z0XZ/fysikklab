@@ -1,0 +1,55 @@
+% Laget automatisk av elevark/lag_elevark.py fra opplegg/lys-avstand-mobil.html. Endringer her blir overskrevet.
+\documentclass[11pt]{article}
+\usepackage{elevark}
+\begin{document}
+\elevarkhode{Fysikk 1 · Stråling og klima}{Lysstyrke og avstand med mobilen}{https://fysikklab.no/opplegg/lys-avstand-mobil.html}{Opplegget på nett}
+
+Hvorfor får Mars mye mindre energi fra sola enn jorda? Strålingen fra en liten kilde sprer seg utover en kuleflate, og intensiteten avtar med kvadratet av avstanden. Dere tester dette med en lampe og lyssensoren i mobilen.
+
+\section*{Hensikt}
+
+\begin{itemize}
+\item Undersøke hvordan intensiteten fra en lyskilde avhenger av avstanden.
+\item Linearisere med $1/r^{2}$ og vurdere om modellen $I = P/(4πr^{2})$ passer.
+\item Bruke resultatet til å forklare forskjellen på solinnstrålingen ved jorda og ved Mars.
+\end{itemize}
+
+\section*{Utstyr}
+
+\begin{itemize}
+\item Mobil med phyphox, eller en annen app som viser lyssensoren. Sensoren sitter vanligvis øverst på forsiden, ved kameraet. Noen mobiler gir ikke tilgang til lyssensoren. Da kan en lærer- eller skolemobil brukes.
+\item En liten lyskilde som lyser omtrent likt i alle retninger: en liten lyspære eller en LED uten reflektor.
+\item Målebånd, og et rom som kan mørklegges.
+\end{itemize}
+
+\section*{Teorien}
+
+En kilde som stråler effekten $P$ likt i alle retninger, sprer energien over en kuleflate med areal $4πr^{2}$. Intensiteten er $I = P/(4πr^{2})$, så den avtar med kvadratet av avstanden: dobbel avstand gir en firedel. Lyssensoren måler belysningsstyrke i lux, som er proporsjonal med intensiteten av synlig lys. Rommet er sjelden helt mørkt, så sensoren måler i tillegg et bakgrunnslys. Modellen blir $E = k/r^{2} + E_{\mathrm{bakgrunn}}$, og grafen av $E$ mot $1/r^{2}$ er en rett linje.
+
+\section*{Framgangsmåte}
+
+\begin{enumerate}
+\item Mørklegg rommet. Legg mobilen på bordet med sensoren rett mot lyskilden. Hold lampen i samme høyde som sensoren.
+\item Mål bakgrunnslyset med lampen av.
+\item Slå på lampen. Mål belysningsstyrken med avstander fra 20~cm til 70~cm. Mål avstanden fra lyskilden til sensoren.
+\item Stå stille og unngå skygge og refleks fra klærne mens dere leser av.
+\end{enumerate}
+
+\section*{Oppgaver}
+
+\begin{oppgaveliste}
+\oppgave \fase{gjett}{Gjett}Hvis dere dobler avstanden til lampen, hvor mye svakere blir lyset?
+\svar
+\oppgave \fase{test}{Mål}Gjør målingene, eller trykk på «Fyll inn eksempel». Ligger punktene på en rett linje? Stemmer konstantleddet med bakgrunnslyset dere målte?
+\svar
+\oppgave \fase{forklar}{Forklar}Hvorfor plotter vi mot $1/r^{2}$ og ikke mot $r$? Hva ville skjedd med grafen hvis lyskilden hadde en reflektor, som en vanlig lommelykt?
+\svar
+\oppgave \fase{forklar}{Forklar}Punktene nærmest lampen passer ofte dårligst. Hva kan grunnen være?
+\svar
+\oppgave \fase{test}{Test}Mål ved en avstand dere ikke har brukt, for eksempel 90~cm, og sammenlign med modellen.
+\svar
+\oppgave \fase{utfordring}{Utfordring}Solinnstrålingen ved jorda er 1361 $W/m^{2}$. Mars er 1,52 ganger så langt unna sola. Hvor stor er innstrålingen ved Mars? Hvor stor ved Jupiter, som er 5,2 ganger så langt unna?
+\svar
+\end{oppgaveliste}
+
+\end{document}
