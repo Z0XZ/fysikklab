@@ -40,12 +40,12 @@ export function slutt(navn) {
   process.exit(antallFeil ? 1 : 0);
 }
 
-// Databasen: PGlite med bygg/supabase/spill.sql, som i Supabase (rollene anon og authenticated)
-export async function database() {
+// Databasen: PGlite med SQL-filene i bygg/supabase (standard spill.sql), som i Supabase (rollene anon og authenticated)
+export async function database(filer = ["spill.sql"]) {
   const { PGlite } = await import("@electric-sql/pglite");
   const db = new PGlite();
   await db.exec("create role anon; create role authenticated;");
-  await db.exec(fs.readFileSync(path.join(ROT, "bygg/supabase/spill.sql"), "utf8"));
+  for (const f of filer) await db.exec(fs.readFileSync(path.join(ROT, "bygg/supabase", f), "utf8"));
   return db;
 }
 

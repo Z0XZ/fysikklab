@@ -45,6 +45,7 @@ Ren HTML, CSS og JavaScript uten byggesteg. Se siden lokalt med `python3 bygg/vi
 | `js/sentripetal.js`, `js/heismobil.js`, `js/eovermforsok.js` | Opplegg: sentripetalakselerasjon med mobilen, heisen med mobilen, forsøk med e/m |
 | `js/begrepstest.js` | Begrepstester (`opplegg/begrep-*.html`): flervalg med tilbakemelding med en gang, ingenting lagres |
 | `opplegg/repetisjon-*.html`, `opplegg/kompetansemaal.html` | Repetisjonssider, og lærersiden som sorterer alle ressursene etter kompetansemålene i FYS01-02 |
+| `laerer/arsplan.html` | Veiledende årsplan med ressurser per uke. Læreren velger startuke og ferier og kan dele ukens eller månedens plan med elevene |
 | `bygg/` | Kildefiler og byggeskript for de nyeste opplegg-, simulerings- og programmeringssidene, begrepstestene, repetisjonssidene og kompetansemålsiden. Se `bygg/README.md`. |
 | `js/pykjorer.js`, `js/pyarbeider.js`, `js/vendor/codemirror/` | Kjørbare Python-bokser på programmeringssidene (Pyodide i en Web Worker, CodeMirror 5 som editor, MIT-lisens) |
 | `jupyter/`, `jupyterlite/` | JupyterLite: Jupyter i nettleseren. `jupyter/` er den ferdige appen, `jupyterlite/` har notatbøkene og byggeoppskriften |

@@ -16,6 +16,7 @@ Hva som bygges:
     kilder/utdanningsvalg/*.html                 opplegget for 10. klasse på fysikklab.no/utdanningsvalg (ikke lenket fra resten av sida)
     kilder/joulekalender/*.html                  joulekalenderen på fysikklab.no/joulekalender (data og fasit ligger i Supabase, ikke her)
     kilder/laerer/index.html                     lærersiden fysikklab.no/laerer/ (Til læreren i menyen)
+    arsplan.py                                   lærersiden laerer/arsplan.html: veiledende årsplan med ressurser per uke (bygges sist, leser kortene fra oversiktssidene)
     kilder/avstemning/*.html                     avstemning i klassen: elevsiden (index) og lærersiden (laerer). SQL i supabase/avstemning.sql
     kilder/spill/*.html                          fysikkspillene på fysikklab.no/spill. Konkurransen og topplisten: SQL i supabase/spill.sql
     oppgaver.py                                  oppgavegeneratoren (oppgaver/*.html og js/oppgaver/temaer.js). Malene: js/oppgaver/f1-*.js
@@ -121,14 +122,15 @@ def main():
     sjekk = "--sjekk" in sys.argv
     tmp = tempfile.mkdtemp()
     sider = [k for k in kilder(tmp) if not args or f"{k[0]}/{k[1]}" in args]
-    if not args or "opplegg/kompetansemaal" in args:
-        sider.append(("opplegg", "kompetansemaal", None))
+    for mappe, navn in [("opplegg", "kompetansemaal"), ("laerer", "arsplan")]:   # leser de ferdige sidene, så de bygges sist
+        if not args or f"{mappe}/{navn}" in args:
+            sider.append((mappe, navn, None))
     endret = 0
     for mappe, navn, kilde in sider:
-        if kilde is None:   # kompetansemål leser titlene fra de ferdige sidene
-            d = os.path.join(tmp, "km"); os.makedirs(d, exist_ok=True)
-            modul("kompetansemaal").bygg(ROT, d)
-            kilde = os.path.join(d, "kompetansemaal.html")
+        if kilde is None:   # kompetansemål og årsplan leser titlene og kortene fra de ferdige sidene
+            d = os.path.join(tmp, "sist"); os.makedirs(d, exist_ok=True)
+            modul(navn).bygg(ROT, d)
+            kilde = os.path.join(d, navn + ".html")
         tekst = open(kilde, encoding="utf-8").read()
         if mappe in ("programmering", "utdanningsvalg"): tekst = kodeside(tekst)
         s = lag_side(tekst)

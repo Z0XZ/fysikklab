@@ -33,6 +33,7 @@ if (!rask && chrome) steg.push(
   ["Spillsidene i Chrome", () => kjor("Spillsidene i Chrome", "node", ["spill-nettleser.mjs"])],
   ["Oppdrag i Chrome", () => kjor("Oppdrag i Chrome", "node", ["oppdrag-nettleser.mjs"])],
   ["Fagfilteret i Chrome", () => kjor("Fagfilteret i Chrome", "node", ["filter-nettleser.mjs"])],
+  ["Årsplanen i Chrome", () => kjor("Årsplanen i Chrome", "node", ["arsplan-nettleser.mjs"])],
 );
 const feilet = steg.filter(([, f]) => !f()).map(([n]) => n);
 if (!rask && !chrome) console.log(`(Hoppet over nettlesertestene: fant ikke Chrome på ${CHROME}. Sett CHROME=sti.)`);

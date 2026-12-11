@@ -26,6 +26,7 @@ Kjør `--sjekk` først. Hvis den viser endringer du ikke har gjort i kildene, er
 | `oppgaver.py` | Oppgavegeneratoren: temaene (fag, kapittel, navn, lenker) og sidene i `oppgaver/`, og `js/oppgaver/temaer.js`. Oppgavemalene skrives i `js/oppgaver/f1-*.js` og `f2-*.js` (se kommentaren øverst i `js/oppgaver/motor.js`). Endre aldri id-en til en mal eller et tema som er i bruk, den står i lenker. |
 | `indeks.py` | Søkeindeksen `sok.json`, `sitemap.xml` og `robots.txt` for hele nettstedet, også de håndskrevne sidene. Kjøres til slutt i `bygg.py`, eller alene med `python3 bygg/indeks.py`. Sider med `robots: noindex` og videresendinger tas ikke med. |
 | `kompetansemaal.py` | Lærersiden `opplegg/kompetansemaal.html`. Bygges sist, fordi den henter titlene fra de andre sidene. Legg nye sider inn i listene `F1` og `F2`. |
+| `arsplan.py` | Lærersiden `laerer/arsplan.html`: veiledende årsplan for Fysikk 1 og 2 (rekkefølge og uker etter kapitlene i Kraft), med kompetansemål og ressurser per uke. Bygges sist, fordi den henter kortene fra simuleringer, undervisningsopplegg, programmering og spillblokka, og temaene fra `oppgaver.py`. Skriptet er `js/arsplan.js`. |
 
 De andre sidene på fysikklab.no er ikke med her og redigeres direkte.
 
