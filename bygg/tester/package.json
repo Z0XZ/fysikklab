@@ -1,0 +1,14 @@
+{
+  "name": "fysikklab-tester",
+  "private": true,
+  "description": "Tester for fysikklab.no. Se README.md.",
+  "type": "module",
+  "scripts": {
+    "test": "node kjor.mjs",
+    "rask": "node kjor.mjs --rask"
+  },
+  "devDependencies": {
+    "@electric-sql/pglite": "^0.2.17",
+    "playwright-core": "^1.65.2"
+  }
+}

@@ -1,3 +1,4 @@
 .DS_Store
 .jupyterlite.doit.db
 __pycache__/
+bygg/tester/node_modules/

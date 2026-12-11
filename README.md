@@ -56,6 +56,10 @@ Ren HTML, CSS og JavaScript uten byggesteg. Se siden lokalt med `python3 bygg/vi
 | `js/vendor/qrcode/` | QR-koder (qrcode-generator 1.4.4, MIT-lisens) |
 | `CNAME` | Domenet for GitHub Pages |
 
+## Tester
+
+Testene ligger i `bygg/tester/` (se `bygg/tester/README.md`). Første gang: `cd bygg/tester && npm install`. Deretter `npm test` for alt (3–4 minutter) eller `npm run rask` uten nettlesertestene. Kjør dem før du committer endringer i spillene, `bygg/supabase/spill.sql` eller byggingen.
+
 ## Python i nettleseren
 
 Kodeblokker blir kjørbare når de pakkes inn slik, og siden laster `js/pykjorer.js` (se `programmering/python-horisontalt-kast.html`):
