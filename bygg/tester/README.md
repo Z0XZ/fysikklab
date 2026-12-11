@@ -35,7 +35,7 @@ Chrome ligger på standardplassen på Mac. På en annen maskin setter du stien m
 | `spill-nettleser.mjs` | Hver spillside i Chrome: alle brettene i øvemodus (fasit fra løsningsforslaget skal gi treff), en konkurranserunde, lagring på topplisten og mobilbredde. |
 | `oppdrag-nettleser.mjs` | Hvert oppdrag spilles to ganger med de samme tallene. Første gang med feil svar og løsninger (0 poeng), andre gang med riktige svar (100 poeng). |
 | `filter-nettleser.mjs` | Fagfilteret på Simuleringer, spilloversikten og Oppdrag, og at fagvalget følger med mellom sidene. |
-| `arsplan-nettleser.mjs` | Årsplanen: ukene og feriene i kalenderen, tilpasning (startuke, ferier, uker per tema), uke- og månedsvisning, elevlenken og at alle ressursene finnes. Lagrede planer mot `arsplan.sql` i PGlite: lagre, navn og meldinger, elevvisning uten nøkkel, redigeringslenke, sletting og at feil nøkkel avvises. Klokka står fast på 11.12.2026. |
+| `arsplan-nettleser.mjs` | Årsplanen: ukene og feriene i kalenderen, tilpasning (startuke, ferier, uker per tema), uke- og månedsvisning, elevlenken og at alle ressursene finnes. Prøver: låst vurdering og egne prøver skalerer temaene riktig, varsler ved ferie og for lite tid, pensum og lenken til «Lag prøve» med kapitlene krysset av. Lagrede planer mot `arsplan.sql` i PGlite: lagre, navn og meldinger, elevvisning uten nøkkel, redigeringslenke, sletting og at feil nøkkel avvises. Klokka står fast på 11.12.2026. |
 
 Nye spillsider og oppdrag blir med av seg selv. Sidene finnes fra `data-baner` i `spill/*.html`, og oppdragene fra `js/spill/oppdrag.js`.
 

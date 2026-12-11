@@ -12,6 +12,11 @@
 //   ?plan=KODE#n=NØKKEL  redigeringslenken. Nøkkelen huskes i nettleseren (fysikklab-arsplaner), og endringer lagres
 //                        på serveren av seg selv. Med nøkkelen kan læreren også skrive en melding til elevene per uke.
 // Uten nøkkel (eller med &elev=1) vises planen som for elevene.
+//
+// Prøver: læreren kan låse vurderingene i planen til en uke (&las=6-50) og legge inn egne prøver
+// (&prove=navn~uke~fra~til, til = -1 for en prøve midt i et tema). Hele prøveuka går til prøven. Er prøven låst
+// (en låst vurdering, eller en egen prøve med pensum til og med et tema), får temaene foran den flere eller færre uker,
+// så pensum er ferdig uka før. En prøve midt i et tema tar bare uka si, og resten skyves.
 
 (function () {
   const rot = document.getElementById("arsplan");
@@ -93,6 +98,33 @@
   else if (!elev && lagret.uker) for (const f of ["f1", "f2"]) if (Array.isArray(lagret.uker[f])) v.uker[f] = lagret.uker[f];
   for (const f of ["f1", "f2"]) if (v.uker[f] && (v.uker[f].length !== DATA[f].length || v.uker[f].some((n) => n > 20))) v.uker[f] = null;
 
+  // Prøver: låste vurderinger { enhet: uke } og egne prøver [{ n: navn, u: uke, f: fra (enhet), t: til (enhet, -1 = midt i et tema) }]
+  const kanLases = (f, i) => !!DATA[f][i] && (DATA[f][i].type === "vurdering" || DATA[f][i].type === "eksamen");
+  const erTema = (f, i) => !!DATA[f][i] && DATA[f][i].type === "tema";
+  const forsteTema = (f) => DATA[f].findIndex((e) => e.type === "tema");
+  function rensLas(f, o) {
+    const ut = {};
+    if (o && typeof o === "object") for (const [i, u] of Object.entries(o)) if (kanLases(f, +i) && heltall(u, 1, 53, null)) ut[+i] = +u;
+    return ut;
+  }
+  function rensProver(f, l) {
+    if (!Array.isArray(l)) return [];
+    return l.slice(0, 12).filter((x) => x && typeof x === "object").map((x) => ({
+      n: String(x.n || "Prøve").replace(/[~|]/g, "").slice(0, 40) || "Prøve",
+      u: heltall(x.u, 1, 53, null),
+      f: erTema(f, +x.f) ? +x.f : forsteTema(f),
+      t: erTema(f, +x.t) ? +x.t : -1,
+    }));
+  }
+  const lesLas = (t) => Object.fromEntries((t || "").split(",").map((x) => x.split("-")).filter((x) => x.length === 2));
+  const lesProver = (t) => (t || "").split("|").filter(Boolean).map((x) => { const [n, u, f, tt] = x.split("~"); return { n, u, f, t: tt }; });
+  v.las = { f1: {}, f2: {} };
+  v.prover = { f1: [], f2: [] };
+  if (param.has("las")) v.las[v.fag] = rensLas(v.fag, lesLas(param.get("las")));
+  else if (!elev && lagret.las) for (const f of ["f1", "f2"]) v.las[f] = rensLas(f, lagret.las[f]);
+  if (param.has("prove")) v.prover[v.fag] = rensProver(v.fag, lesProver(param.get("prove")));
+  else if (!elev && lagret.prover) for (const f of ["f1", "f2"]) v.prover[f] = rensProver(f, lagret.prover[f]);
+
   // Innstillingene til en lagret plan
   function brukInnst(fag, o) {
     v.fag = fag;
@@ -102,8 +134,11 @@
     v.ferie = Array.isArray(o.ferie) ? o.ferie.filter((u) => Number.isInteger(u) && u >= 1 && u <= 53) : null;
     v.uker = { f1: null, f2: null };
     if (Array.isArray(o.u) && o.u.length === DATA[fag].length && o.u.every((n) => Number.isInteger(n) && n >= 0 && n <= 20)) v.uker[fag] = o.u;
+    v.las = { f1: {}, f2: {}, [fag]: rensLas(fag, o.l) };
+    v.prover = { f1: [], f2: [], [fag]: rensProver(fag, o.p) };
   }
-  const innst = () => ({ aar: v.aar, start: v.start, slutt: v.slutt, ferie: v.ferie, u: erStandardUker(v.fag) ? null : ukeantall(v.fag) });
+  const innst = () => ({ aar: v.aar, start: v.start, slutt: v.slutt, ferie: v.ferie, u: erStandardUker(v.fag) ? null : ukeantall(v.fag),
+    l: Object.keys(v.las[v.fag]).length ? v.las[v.fag] : null, p: v.prover[v.fag].length ? v.prover[v.fag] : null });
 
   const ferie = () => v.ferie || standardFerie(v.aar);
   const ukeantall = (f) => v.uker[f] || DATA[f].map((e) => e.uker);
@@ -125,7 +160,7 @@
   function lagre(endret) {
     if (lp) { if (lp.nokkel && endret) lagreServer(); return; }
     if (elev) return;
-    try { localStorage.setItem(NOKKEL, JSON.stringify({ fag: v.fag, aar: v.aar, start: v.start, slutt: v.slutt, ferie: v.ferie, uker: v.uker })); } catch (e) { /* ingen lagring */ }
+    try { localStorage.setItem(NOKKEL, JSON.stringify({ fag: v.fag, aar: v.aar, start: v.start, slutt: v.slutt, ferie: v.ferie, uker: v.uker, las: v.las, prover: v.prover })); } catch (e) { /* ingen lagring */ }
   }
   function adresse(forElev) {
     const p = new URLSearchParams();
@@ -141,33 +176,128 @@
     if (v.slutt !== 25) p.set("slutt", v.slutt);
     if (v.ferie) p.set("ferie", v.ferie.join(","));
     if (!erStandardUker(v.fag)) p.set("u", ukeantall(v.fag).join(","));
+    const las = Object.entries(v.las[v.fag]);
+    if (las.length) p.set("las", las.map(([i, u]) => `${i}-${u}`).join(","));
+    if (v.prover[v.fag].length) p.set("prove", v.prover[v.fag].map((x) => [x.n, x.u || "", x.f, x.t].join("~")).join("|"));
     if (v.vis !== "aar") p.set("vis", v.vis);
     if (forElev || elev) p.set("elev", "1");
     return location.pathname + "?" + p.toString().replace(/%2C/g, ",");
   }
 
   // ---------- Planen: enhetene plassert på ukene ----------
+  // Låste prøver deler planen i bolker. I hver bolk får temaene flere eller færre uker (i forhold til ukeantallene),
+  // så prøven havner i uka den er låst til. Oppstart, vurderinger og egne prøver beholder ukene sine. Et tema får minst én uke.
   function lagPlan() {
-    const enheter = DATA[v.fag];
-    const antall = ukeantall(v.fag);
+    const f = v.fag, enheter = DATA[f], antall = ukeantall(f);
     const fri = new Set(ferie());
-    const uker = [];                     // { m (mandag), uke, ferie, enhet, nr, av }
+    const uker = [];                     // { m (mandag), uke, ferie, enhet, nr, av, prove }
     let m = mandag(v.aar, v.start);
     const slutt = mandag(v.aar + 1, v.slutt);
     while (m <= slutt) { uker.push({ m, uke: isoUke(m).uke }); m = new Date(m.getTime() + 7 * DAG); }
     const skole = uker.filter((u) => !(u.ferie = fri.has(u.uke)));
-    // Fyll-enheten (til slutt) får resten av ukene
-    const fast = antall.reduce((s, n, i) => s + (enheter[i].type === "fyll" ? 0 : n), 0);
-    const n = antall.map((a, i) => (enheter[i].type === "fyll" ? Math.max(0, skole.length - fast) : a));
-    let j = 0;
-    const plass = enheter.map((e, i) => {
-      const mine = skole.slice(j, j + n[i]);
-      mine.forEach((u, k) => Object.assign(u, { enhet: i, nr: k, av: mine.length }));
-      j += n[i];
-      return mine;
+    const varsler = [];
+    const ikkeLedig = (u) => (fri.has(u) ? "ferie" : uker.some((x) => x.uke === u) ? "allerede satt av til en annen prøve" : "utenfor skoleåret");
+
+    // Prøver midt i et tema tar bare uka si
+    const ledige = skole.slice();
+    v.prover[f].forEach((p, k) => {
+      if (p.t !== -1 || !p.u) return;
+      const u = ledige.find((x) => x.uke === p.u);
+      if (!u) { varsler.push(`${p.n} i uke ${p.u}: uka er ${ikkeLedig(p.u)}.`); return; }
+      u.prove = Object.assign({ k }, p);
+      ledige.splice(ledige.indexOf(u), 1);
     });
-    const utenfor = enheter.map((e, i) => i).filter((i) => n[i] > 0 && plass[i].length < n[i] && enheter[i].type !== "fyll");
-    return { uker, plass, utenfor, n };
+
+    // Rekkefølgen: enhetene, med egne prøver rett etter temaet pensum går til og med
+    const rekke = [];
+    enheter.forEach((e, i) => {
+      rekke.push({ i, n: antall[i], las: v.las[f][i] || null, navn: e.navn });
+      v.prover[f].map((p, k) => ({ p, k })).filter((x) => x.p.t === i && x.p.u).sort((a, b) => a.p.u - b.p.u)
+        .forEach((x) => rekke.push({ prove: Object.assign({ k: x.k }, x.p), n: 1, las: x.p.u, navn: x.p.n }));
+    });
+    const brukt = rekke.map((r) => r.n);
+    const skalerbar = (j) => rekke[j].i !== undefined && enheter[rekke[j].i].type === "tema" && rekke[j].n > 0;
+    function fordel(js, maal) {   // største rest, minst én uke hver
+      const sum = js.reduce((a, j) => a + rekke[j].n, 0);
+      const eksakt = js.map((j) => (rekke[j].n * maal) / sum);
+      const n = eksakt.map((x) => Math.max(1, Math.floor(x)));
+      let diff = maal - n.reduce((a, b) => a + b, 0);
+      const q = js.map((_, x) => x);
+      while (diff > 0) { q.sort((a, b) => eksakt[b] - n[b] - (eksakt[a] - n[a])); n[q[0]]++; diff--; }
+      while (diff < 0) { const k = q.filter((x) => n[x] > 1).sort((a, b) => n[b] - eksakt[b] - (n[a] - eksakt[a]))[0]; n[k]--; diff++; }
+      js.forEach((j, x) => (brukt[j] = n[x]));
+    }
+    let pos = 0, start = 0;
+    rekke.forEach((r, k) => {
+      if (!r.las || r.n === 0) return;
+      const a = ledige.findIndex((x) => x.uke === r.las);
+      if (a < 0) { varsler.push(`${r.navn} er låst til uke ${r.las}, men uka er ${ikkeLedig(r.las)}.`); return; }
+      const bolk = []; for (let j = start; j < k; j++) bolk.push(j);
+      const tid = a - pos;
+      const skal = bolk.filter(skalerbar);
+      const fast = bolk.filter((j) => !skalerbar(j)).reduce((s2, j) => s2 + rekke[j].n, 0);
+      const minst = fast + skal.length;
+      if (tid < minst) {
+        varsler.push(`For lite tid før ${r.navn} i uke ${r.las}: Det som kommer før, trenger minst ${minst} ${minst === 1 ? "uke" : "uker"}, men det er bare ${tid} ${tid === 1 ? "skoleuke" : "skoleuker"}. Flytt prøven, eller sett 0 uker på noe av det som kommer før.`);
+        return;
+      }
+      if (skal.length) fordel(skal, tid - fast);
+      else if (tid > fast) r.foran = tid - fast;   // ingen temaer å strekke: ledige uker før prøven
+      pos = a + r.n; start = k + 1;
+    });
+    // Fyll-enheten (til slutt) får resten av ukene
+    const iFyll = rekke.findIndex((r) => r.i !== undefined && enheter[r.i].type === "fyll");
+    if (iFyll >= 0) {
+      const andre = rekke.reduce((s2, r, k) => s2 + (k === iFyll ? 0 : brukt[k] + (r.foran || 0)), 0);
+      brukt[iFyll] = Math.max(0, ledige.length - andre);
+    }
+    let j = 0;
+    const plass = enheter.map(() => []);
+    const nEnhet = enheter.map(() => 0);
+    rekke.forEach((r, k) => {
+      j += r.foran || 0;
+      const mine = ledige.slice(j, j + brukt[k]);
+      j += brukt[k];
+      if (r.prove) {
+        mine.forEach((u) => { u.prove = r.prove; });
+        if (!mine.length) varsler.push(`${r.navn} får ikke plass før uke ${v.slutt}.`);
+      } else { plass[r.i] = mine; nEnhet[r.i] = brukt[k]; }
+    });
+    plass.forEach((liste, i) => liste.forEach((u, k) => Object.assign(u, { enhet: i, nr: k, av: liste.length })));
+    const utenfor = enheter.map((e, i) => i).filter((i) => nEnhet[i] > 0 && plass[i].length < nEnhet[i] && enheter[i].type !== "fyll");
+    return { uker, plass, utenfor, n: nEnhet, varsler };
+  }
+
+  // Pensum for en prøve: temaene fra og med «fra» til og med «til». En prøve midt i et tema går til temaet uka før.
+  function pensum(plan, u) {
+    const p = u.prove;
+    let til = p.t, midt = false;
+    if (til === -1) {
+      const foer = plan.uker.slice(0, plan.uker.indexOf(u)).reverse().find((x) => x.enhet !== undefined && erTema(v.fag, x.enhet));
+      til = foer ? foer.enhet : -1; midt = true;
+    }
+    const liste = [];
+    for (let i = p.f; i <= til; i++) if (erTema(v.fag, i)) liste.push(i);
+    return { liste, midt };
+  }
+  function pensumTekst(liste, midt) {
+    if (!liste.length) return "";
+    const navn = (i) => DATA[v.fag][i].navn;
+    const siste = midt ? `deler av ${navn(liste[liste.length - 1])}` : navn(liste[liste.length - 1]);
+    if (liste.length === 1) return midt ? siste[0].toUpperCase() + siste.slice(1) : siste;
+    if (liste.length === 2) return `${navn(liste[0])} og ${siste}`;
+    return `${navn(liste[0])} til og med ${siste} (${liste.length} temaer)`;
+  }
+  function proveLenke(liste, tittel) {
+    const kap = [...new Set(liste.flatMap((i) => DATA[v.fag][i].pk || []))];
+    if (!kap.length) return "";
+    const q = new URLSearchParams({ forvalg: "heldag", fag: v.fag, kap: kap.join("|"), tittel });
+    return ` <a href="../oppgaver/prove?${q.toString()}">${elev ? "Øv til prøven" : "Lag prøven eller øv til den"}</a>`;
+  }
+  function proveBlokk(plan, u) {
+    const { liste, midt } = pensum(plan, u);
+    const t = pensumTekst(liste, midt);
+    return `<p class="ap-pensum">${t ? `Pensum: ${esc(t)}.` : ""}${proveLenke(liste, u.prove.n)}</p>`;
   }
 
   // Ressursene den gitte uka i enheten: forsøk, simuleringer og oppgaver fordeles på ukene,
@@ -213,7 +343,16 @@
       <button type="button" class="knapp liten" data-ap-meldlagre="${k}">Lagre meldingen</button> <button type="button" class="knapp liten lys" data-ap-meld="">Avbryt</button></div>`;
     return `${vis}<button type="button" class="ap-lenkeknapp" data-ap-meld="${k}">${t ? "Endre meldingen" : "+ Melding til elevene"}</button>`;
   }
-  const ferieRad = (u) => `<li class="ap-uke ap-fri${erIDag(u) ? " ap-naa" : ""}"><p class="ap-uketittel">Uke ${u.uke} <span class="ap-dato">${ukeDatoer(u.m)}</span> · Ferie${erIDag(u) ? ' <span class="ap-merke">Denne uken</span>' : ""}</p></li>`;
+  const iDagMerke = (u) => (erIDag(u) ? ' <span class="ap-merke">Denne uken</span>' : "");
+  // Ferie, prøve og ledig uke, inne i et tema (li) eller mellom to enheter (div)
+  function spesialUke(u, plan, inni) {
+    const tittel = `Uke ${u.uke} <span class="ap-dato">${ukeDatoer(u.m)}</span>`;
+    let klasse, innhold;
+    if (u.ferie) { klasse = "ap-fri"; innhold = `<p class="ap-uketittel">${tittel} · Ferie${iDagMerke(u)}</p>`; }
+    else if (u.prove) { klasse = "ap-proveuke"; innhold = `<p class="ap-uketittel">${tittel} · <span class="ap-provenavn">${esc(u.prove.n)}</span>${iDagMerke(u)}</p>${proveBlokk(plan, u)}${melding(u)}`; }
+    else { klasse = "ap-fri"; innhold = `<p class="ap-uketittel">${tittel} · Ledig uke${iDagMerke(u)}</p>`; }
+    return inni ? `<li class="ap-uke ${klasse}${erIDag(u) ? " ap-naa" : ""}">${innhold}</li>` : `<div class="ap-ekstra ${klasse === "ap-proveuke" ? "ap-proveboks" : "ap-ferie"}${erIDag(u) ? " ap-naa" : ""}">${innhold}</div>`;
+  }
   const ukerTekst = (liste) => (liste.length === 1 ? `Uke ${liste[0].uke}` : `Uke ${liste[0].uke}–${liste[liste.length - 1].uke}`);
 
   // Viser ukene i utvalget, gruppert etter enhet. Ferie mellom to enheter får egen rad.
@@ -222,11 +361,11 @@
     let gruppe = null;
     const lukk = () => { if (gruppe) { ut.push(enhetBoks(gruppe, plan, aapen)); gruppe = null; } };
     utvalg.forEach((u, k) => {
-      if (u.ferie || u.enhet === undefined) {
-        const neste = utvalg.slice(k + 1).find((x) => !x.ferie && x.enhet !== undefined);
-        if (gruppe && neste && neste.enhet === gruppe.enhet) { gruppe.rader.push(ferieRad(u)); return; }
+      if (u.ferie || u.prove || u.enhet === undefined) {
+        const neste = utvalg.slice(k + 1).find((x) => !x.ferie && !x.prove && x.enhet !== undefined);
+        if (gruppe && neste && neste.enhet === gruppe.enhet) { gruppe.rader.push(spesialUke(u, plan, true)); return; }
         lukk();
-        ut.push(`<div class="ap-ferie">${u.ferie ? `Uke ${u.uke} <span class="ap-dato">${ukeDatoer(u.m)}</span> · Ferie` : `Uke ${u.uke} · Ikke med i planen`}${erIDag(u) ? ' <span class="ap-merke">Denne uken</span>' : ""}</div>`);
+        ut.push(spesialUke(u, plan, false));
         return;
       }
       if (!gruppe || gruppe.enhet !== u.enhet) { lukk(); gruppe = { enhet: u.enhet, uker: [], rader: [] }; }
@@ -240,9 +379,13 @@
     const hele = plan.plass[g.enhet];
     const naa = hele.some(erIDag);
     const omfang = `${hele.length} ${hele.length === 1 ? "uke" : "uker"}`;
-    const kap = !elev && e.kap ? ` · kapittel ${e.kap} i Kraft` : "";
+    const kap = (!elev && e.kap ? ` · kapittel ${e.kap} i Kraft` : "") + (!elev && v.las[v.fag][g.enhet] ? ` · låst til uke ${v.las[v.fag][g.enhet]}` : "");
     const km = e.km.length ? `<p class="ap-km-tittel">Kompetansemål: Eleven skal kunne</p><ul class="ap-km">${e.km.map((t) => `<li>${esc(t)}</li>`).join("")}</ul>` : "";
-    const tekst = e.tekst ? `<p>${esc(e.tekst)}</p>` : "";
+    let tekst = e.tekst ? `<p>${esc(e.tekst)}</p>` : "";
+    if (e.type === "vurdering" && e.dekker) {
+      const liste = e.dekker.filter((i) => plan.plass[i].length);
+      tekst += `<p class="ap-pensum">Pensum: ${esc(pensumTekst(liste, false))}.${proveLenke(liste, e.navn)}</p>`;
+    }
     return `<details class="ap-enhet ap-${e.type}${naa ? " ap-naa" : ""}"${aapen || naa ? " open" : ""}>
       <summary><span class="ap-uker">${ukerTekst(hele)}</span> <span class="ap-navn">${esc(e.navn)}</span> <span class="ap-omfang">${omfang}${kap}</span></summary>
       <div class="ap-innhold">${tekst}${km}<ul class="ap-ukeliste">${g.rader.join("")}</ul></div></details>`;
@@ -286,7 +429,16 @@
     const aar = [standardAar() - 1, standardAar(), standardAar() + 1];
     if (!aar.includes(v.aar)) aar.push(v.aar);
     const antall = ukeantall(v.fag);
-    const rader = DATA[v.fag].map((e, i) => `<tr><td>${esc(e.navn)}</td><td>${e.type === "fyll" ? `<span class="ap-dato">resten (${plan.n[i]})</span>` : `<input type="number" min="0" max="20" value="${antall[i]}" data-ap-uker="${i}" aria-label="Uker til ${esc(e.navn)}">`}</td><td class="ap-dato">${e.type === "fyll" ? "" : e.uker}</td></tr>`).join("");
+    const rader = DATA[v.fag].map((e, i) => `<tr><td>${esc(e.navn)}</td><td>${e.type === "fyll" ? '<span class="ap-dato">resten</span>' : `<input type="number" min="0" max="20" value="${antall[i]}" data-ap-uker="${i}" aria-label="Uker til ${esc(e.navn)}">`}</td><td${plan.n[i] !== antall[i] && e.type !== "fyll" ? ' class="ap-tilpasset"' : ""}>${plan.n[i]}${plan.n[i] !== antall[i] && e.type !== "fyll" ? " (tilpasset)" : ""}</td><td class="ap-dato">${e.type === "fyll" ? "" : e.uker}</td></tr>`).join("");
+    const temaValg = (valgt, medMidt) => (medMidt ? `<option value="-1"${valgt === -1 ? " selected" : ""}>midt i et tema (flytter ikke planen)</option>` : "")
+      + DATA[v.fag].map((e, i) => (e.type === "tema" ? `<option value="${i}"${valgt === i ? " selected" : ""}>${esc(e.navn)}</option>` : "")).join("");
+    const lasRader = DATA[v.fag].map((e, i) => (kanLases(v.fag, i) ? `<tr><td>${esc(e.navn)}</td><td><input type="number" min="1" max="53" value="${v.las[v.fag][i] || ""}" placeholder="–" data-ap-las="${i}" aria-label="Lås ${esc(e.navn)} til uke"></td><td class="ap-dato">${plan.plass[i].length ? ukerTekst(plan.plass[i]) : "ikke med"}</td></tr>` : "")).join("");
+    const proveRader = v.prover[v.fag].map((p, k) => `<tr>
+      <td><input type="text" maxlength="40" value="${esc(p.n)}" data-ap-pf="n" data-k="${k}" aria-label="Navn på prøven"></td>
+      <td><input type="number" min="1" max="53" value="${p.u || ""}" placeholder="uke" data-ap-pf="u" data-k="${k}" aria-label="Uke"></td>
+      <td><select data-ap-pf="f" data-k="${k}" aria-label="Pensum fra">${temaValg(p.f, false)}</select></td>
+      <td><select data-ap-pf="t" data-k="${k}" aria-label="Pensum til og med">${temaValg(p.t, true)}</select></td>
+      <td><button type="button" class="ap-lenkeknapp" data-ap-pslett="${k}">Fjern</button></td></tr>`).join("");
     return `<details class="ap-tilpass"><summary>Tilpass planen</summary>
       <div class="ap-felt">
         <label>Skoleår <select data-ap-felt="aar">${aar.sort().map((a) => `<option value="${a}"${a === v.aar ? " selected" : ""}>${a}–${String(a + 1).slice(2)}</option>`).join("")}</select></label>
@@ -295,8 +447,13 @@
         <label class="ap-bred">Ferieuker <input type="text" value="${ferie().join(", ")}" data-ap-felt="ferie" inputmode="numeric"></label>
       </div>
       <p class="ap-dato">Forslaget er høstferie i uke 40, jul, vinterferie i uke 8 og påske (${standardFerie(v.aar).join(", ")}). Skriv ukenumrene med komma mellom.</p>
-      <table class="ap-tabell"><thead><tr><th>Tema</th><th>Uker</th><th>Forslag</th></tr></thead><tbody>${rader}</tbody></table>
-      <p><button type="button" class="knapp liten lys" data-ap-nullstill>Tilbake til forslaget</button></p>
+      <div class="ap-rull"><table class="ap-tabell"><thead><tr><th>Tema</th><th>Uker</th><th>I planen</th><th>Forslag</th></tr></thead><tbody>${rader}</tbody></table></div>
+      <p><button type="button" class="knapp liten lys" data-ap-nullstill>Tilbake til forslaget</button> <span class="ap-dato">(ukene og feriene, ikke prøvene)</span></p>
+      <h3 class="ap-h3">Prøver</h3>
+      <p class="ap-dato">Hele prøveuka er satt av til prøven. Låser du en vurdering til en uke, eller gir en egen prøve pensum «til og med» et tema, får temaene før prøven flere eller færre uker, så pensum er ferdig uka før. En prøve «midt i et tema» tar bare uka si, og resten av planen skyves en uke.</p>
+      <div class="ap-rull"><table class="ap-tabell"><thead><tr><th>Vurdering i planen</th><th>Lås til uke</th><th>I planen nå</th></tr></thead><tbody>${lasRader}</tbody></table></div>
+      ${proveRader ? `<div class="ap-rull"><table class="ap-tabell ap-prover"><thead><tr><th>Egen prøve</th><th>Uke</th><th>Pensum fra</th><th>Til og med</th><th></th></tr></thead><tbody>${proveRader}</tbody></table></div>` : ""}
+      <p><button type="button" class="knapp liten lys" data-ap-pny>+ Legg til prøve</button></p>
     </details>`;
   }
 
@@ -328,8 +485,9 @@
       overskrift = `<div class="ap-nav"><button type="button" class="knapp liten lys" data-ap-flytt="-1" aria-label="Forrige">‹</button> <strong>${nav}</strong> <button type="button" class="knapp liten lys" data-ap-flytt="1" aria-label="Neste">›</button>${v.flytt ? ' <button type="button" class="knapp liten lys" data-ap-flytt="0">I dag</button>' : ""}</div>`;
       innhold = utvalg.length ? tegnUker(utvalg, plan, true) : '<p class="ap-dato">Ingen skoleuker i denne måneden.</p>';
     }
-    const advarsel = plan.utenfor.length
-      ? `<p class="jk-merknad">Planen får ikke plass før uke ${v.slutt}: ${plan.utenfor.map((i) => esc(DATA[v.fag][i].navn)).join(", ")} mangler uker. Endre antall uker per tema eller siste skoleuke.</p>` : "";
+    const meldinger = plan.varsler.slice();
+    if (plan.utenfor.length) meldinger.push(`Planen får ikke plass før uke ${v.slutt}: ${plan.utenfor.map((i) => DATA[v.fag][i].navn).join(", ")} mangler uker. Endre antall uker per tema eller siste skoleuke.`);
+    const advarsel = meldinger.length && !elev ? meldinger.map((t) => `<p class="jk-merknad">${esc(t)}</p>`).join("") : "";
     const aapne = rot.querySelector(".ap-tilpass") && rot.querySelector(".ap-tilpass").open;
     const navn = lp && lp.navn ? ` · ${esc(lp.navn)}` : "";
     rot.innerHTML = `${kontroller()}${tilpass(plan)}<h2 class="ap-tittel">${FAGNAVN[v.fag]} ${v.aar}–${String(v.aar + 1).slice(2)}${navn}</h2>${overskrift}${advarsel}<div class="ap-plan">${innhold}</div>`;
@@ -355,6 +513,8 @@
       if (t) lp.notater[k] = t; else delete lp.notater[k];
       skriver = null; endre();
     }
+    else if (b.hasAttribute("data-ap-pny")) { v.prover[v.fag].push({ n: "Kapittelprøve", u: null, f: forsteTema(v.fag), t: -1 }); endre(); }
+    else if (b.dataset.apPslett !== undefined) { v.prover[v.fag].splice(+b.dataset.apPslett, 1); endre(); }
     else if (b.hasAttribute("data-ap-lagre")) lagreNy(b);
     else if (b.hasAttribute("data-ap-slett")) slett();
     else if (b.hasAttribute("data-ap-utskrift")) { for (const d of rot.querySelectorAll(".ap-enhet")) d.open = true; window.print(); }
@@ -379,6 +539,15 @@
       const liste = ukeantall(v.fag).slice();
       liste[+t.dataset.apUker] = heltall(t.value, 0, 20, liste[+t.dataset.apUker]);
       v.uker[v.fag] = liste;
+    } else if (t.dataset.apLas !== undefined) {
+      const u = heltall(t.value, 1, 53, null);
+      if (u) v.las[v.fag][+t.dataset.apLas] = u; else delete v.las[v.fag][+t.dataset.apLas];
+    } else if (t.dataset.apPf) {
+      const p = v.prover[v.fag][+t.dataset.k], felt = t.dataset.apPf;
+      if (felt === "n") p.n = t.value.replace(/[~|]/g, "").trim().slice(0, 40) || "Prøve";
+      else if (felt === "u") p.u = heltall(t.value, 1, 53, null);
+      else p[felt] = +t.value;
+      if (p.t !== -1 && p.t < p.f) p.f = p.t;
     } else if (t.hasAttribute("data-ap-navn")) {
       lp.navn = t.value.trim().slice(0, 60);
       mine[lp.kode] = Object.assign(mine[lp.kode] || {}, { navn: lp.navn }); lagreMine();

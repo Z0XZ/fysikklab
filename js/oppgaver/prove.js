@@ -18,6 +18,7 @@
 // (frøet stokker alternativene), og en del av en tidligere eksamensoppgave er «@mal.bokstav» (for eksempel
 // «@h2023-1.c» for flervalg 1c eller «@h2023-2.b» for oppgave 2b). Oppgavene i en del er skilt med _.
 // Eldre lenker (h2~… fra heldagssiden og e2~… fra eksamenssiden) virker fortsatt.
+// Oppsettet kan få fag, kapitler og tittel i adressen (?fag=f1&kap=Krefter|Energi&tittel=…), som årsplanen bruker.
 // Svarene lagres bare i nettleseren (localStorage), under en nøkkel laget fra hele lenken.
 (function () {
   "use strict";
@@ -493,6 +494,13 @@
     if (forvalgFraAdresse) v.forvalg = forvalgFraAdresse;
     if (!FAGNAVN[v.fag]) v.fag = "f2";
     v.kap = { f1: [], f2: [], ...v.kap };
+    // Fra årsplanen (laerer/arsplan): ?forvalg=heldag&fag=f1&kap=Krefter|Energi&tittel=Heldagsprøve
+    const fraPlan = new URLSearchParams(location.search);
+    if (fraPlan.get("kap") && FAGNAVN[fraPlan.get("fag")]) {
+      v.fag = fraPlan.get("fag");
+      v.kap = { ...v.kap, [v.fag]: fraPlan.get("kap").split("|").filter((k) => kapitler(v.fag).includes(k)) };
+      if (fraPlan.get("tittel")) v.tittel = fraPlan.get("tittel").slice(0, 80);
+    }
     const antEks = (k) => O.eksamensoppgaver().filter((m) => m.eksamen.kap.includes(k) && !m.eksamen.flervalg).length;
     app.innerHTML = `<section class="opg-steg" aria-labelledby="hd-s1"><h2 id="hd-s1"><span class="opg-stegnr">1</span> Velg prøve og fag</h2>
         <p class="opg-fagvalg" role="group" aria-label="Type prøve">${FORVALG.map(([id, navn]) => `<button type="button" class="filter-knapp" data-forvalg="${id}">${navn}</button>`).join("")}</p>

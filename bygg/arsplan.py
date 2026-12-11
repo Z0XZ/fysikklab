@@ -16,6 +16,8 @@
 #   type       tema (standard), oppstart, vurdering (repetisjon av enhetene i «dekker»), eksamen eller fyll
 #              (fyll tar resten av ukene fram til siste skoleuke)
 #   lenker     faste lenker (sti, tittel, type), for eksempel til prøvesidene
+# Læreren kan låse vurderingene til en uke og legge inn egne prøver. Da skalerer js/arsplan.js temaene foran prøven,
+# så pensum er ferdig uka før. pk (kapitlene på «Lag prøve») brukes i lenken til prøven.
 # Js-koden i js/arsplan.js fordeler ressursene på ukene og plasserer ukene i kalenderen.
 import html, json, os, re, sys
 
@@ -23,7 +25,6 @@ HER = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HER)
 import kompetansemaal, oppgaver
 
-PROVE = ("oppgaver/prove", "Lag prøve: øv til heldagsprøve", "Prøve")
 REP = {"type": "vurdering", "uker": 1}
 
 F1 = [
@@ -33,14 +34,14 @@ F1 = [
     {"navn": "Krefter", "kap": 3, "uker": 5, "blokker": ["Krefter"], "oppgaver": ["Krefter"], "km": [4, 5], "vurdering": "kapittel 1–3"},
     {"navn": "Mekanisk energi", "kap": 4, "uker": 3, "blokker": ["Mekanisk energi"], "oppgaver": ["Energi"], "km": [4, 7]},
     {"navn": "Bevegelsesmengde og støt", "kap": 5, "uker": 2, "blokker": ["Bevegelsesmengde og støt"], "oppgaver": ["Bevegelsesmengde"], "km": [6]},
-    dict(REP, navn="Halvårsvurdering", dekker=[1, 2, 3, 4, 5], lenker=[PROVE]),
+    dict(REP, navn="Halvårsvurdering", dekker=[1, 2, 3, 4, 5]),
     {"navn": "Termofysikk", "kap": 6, "uker": 3, "blokker": ["Termofysikk"], "oppgaver": ["Termofysikk"], "km": [9, 7], "vurdering": "kapittel 4–6"},
     {"navn": "Elektrisitet", "kap": 7, "uker": 4, "blokker": ["Elektrisitet"], "oppgaver": ["Elektrisitet"], "km": [8], "vurdering": "kapittel 5–7"},
     {"navn": "Atommodeller", "kap": 8, "uker": 2, "blokker": ["Atommodeller"], "oppgaver": ["Atomfysikk"], "km": [12]},
     {"navn": "Stråling og klima", "kap": 9, "uker": 3, "blokker": ["Stråling og klima"], "oppgaver": ["Stråling og klima"], "km": [10, 11, 2]},
-    dict(REP, navn="Repetisjon og vurdering", dekker=[8, 9, 10], lenker=[PROVE]),
+    dict(REP, navn="Repetisjon og vurdering", dekker=[8, 9, 10]),
     {"navn": "Kjerner og stjerner", "kap": 10, "uker": 3, "blokker": ["Kjerner og stjerner"], "oppgaver": ["Kjernefysikk"], "km": [13]},
-    dict(REP, navn="Helårsvurdering", dekker=[1, 2, 3, 4, 5, 7, 8, 9, 10, 12], lenker=[PROVE]),
+    dict(REP, navn="Helårsvurdering", dekker=[1, 2, 3, 4, 5, 7, 8, 9, 10, 12]),
     {"navn": "Utforske og vurdere med fysikk", "kap": 11, "uker": 1, "km": [0, 1, 2],
      "tekst": "Et lite prosjekt der elevene planlegger et forsøk eller lager en modell, og vurderer påstander om energi og klima.",
      "lenker": [("programmering/python-ekte-data", None, "Programmering"), ("programmering/python-regresjon", None, "Programmering")]},
@@ -52,16 +53,16 @@ F2 = [
     {"navn": "Oppstart", "type": "oppstart", "uker": 1, "tekst": "Repetisjon av det viktigste fra Fysikk 1 og hvordan dere jobber i faget."},
     {"navn": "Tenke og gjøre fysikk", "kap": 1, "uker": 1, "blokker": ["Tenke og gjøre fysikk"], "km": [0, 2, 1]},
     {"navn": "Bevegelse og krefter i to dimensjoner", "kap": 2, "uker": 4, "blokker": ["Bevegelse og krefter i to dimensjoner"], "oppgaver": ["Bevegelse i to dimensjoner"], "km": [3, 2]},
-    dict(REP, navn="Repetisjon og vurdering", dekker=[1, 2], lenker=[PROVE]),
+    dict(REP, navn="Repetisjon og vurdering", dekker=[1, 2]),
     {"navn": "Sirkelbevegelse", "kap": 3, "uker": 3, "blokker": ["Sirkelbevegelse"], "oppgaver": ["Sirkelbevegelse"], "km": [4], "vurdering": "kapittel 1–3"},
     {"navn": "Spesiell relativitetsteori", "kap": 4, "uker": 3, "blokker": ["Spesiell relativitetsteori"], "oppgaver": ["Spesiell relativitetsteori"], "km": [9, 1]},
     {"navn": "Elektriske felt og krefter", "kap": 5, "uker": 3, "blokker": ["Elektriske felt og krefter"], "oppgaver": ["Elektriske felt"], "km": [5]},
-    dict(REP, navn="Halvårsvurdering", dekker=[1, 2, 4, 5, 6], lenker=[PROVE]),
+    dict(REP, navn="Halvårsvurdering", dekker=[1, 2, 4, 5, 6]),
     {"navn": "Magnetiske felt og krefter", "kap": 6, "uker": 2, "blokker": ["Magnetiske felt og krefter"], "oppgaver": ["Magnetiske felt"], "km": [5]},
     {"navn": "Elektromagnetisk induksjon", "kap": 7, "uker": 3, "blokker": ["Elektromagnetisk induksjon"], "oppgaver": ["Elektromagnetisk induksjon"], "km": [7, 8], "vurdering": "kapittel 5–7"},
     {"navn": "Gravitasjon og generell relativitetsteori", "kap": 8, "uker": 4, "blokker": ["Gravitasjon", "Generell relativitetsteori"], "oppgaver": ["Gravitasjon"], "km": [5, 6, 9], "vurdering": "kapittel 4 og 8"},
     {"navn": "Kvantefysikk", "kap": 9, "uker": 3, "blokker": ["Kvantefysikk"], "oppgaver": ["Kvantefysikk"], "km": [10]},
-    dict(REP, navn="Helårsvurdering", dekker=[1, 2, 4, 5, 6, 8, 9, 10, 11], lenker=[PROVE]),
+    dict(REP, navn="Helårsvurdering", dekker=[1, 2, 4, 5, 6, 8, 9, 10, 11]),
     {"navn": "Utforske og vurdere med fysikk", "kap": 10, "uker": 2, "km": [11, 1, 2],
      "tekst": "Elevene utforsker en selvvalgt problemstilling, teoretisk eller praktisk, og presenterer den.",
      "lenker": [("programmering/python-ekte-data", None, "Programmering"), ("programmering/python-monte-carlo", None, "Programmering")]},
@@ -126,8 +127,10 @@ def enheter(fag, plan, ROT, kort):
             for sti, t, typ in kort[(fag, b)]: legg(sti, t, typ)
         for k in e.get("oppgaver", []):
             for tid, navn, *_ in kapitler[k]: legg("oppgaver/" + tid, "Oppgaver: " + navn, "Oppgaver")
+        # pk: kapitlene på «Lag prøve» (oppgaver/prove) som hører til temaet. Kapittel 1 har bare begrepsspørsmålene om målinger.
+        pk = e.get("oppgaver", []) or (["Målinger og usikkerhet"] if e.get("kap") == 1 else [])
         d = {"navn": e["navn"], "type": e.get("type", "tema"), "uker": e["uker"],
-             "km": [mal[i][0] for i in e.get("km", [])], "ressurser": ress}
+             "km": [mal[i][0] for i in e.get("km", [])], "ressurser": ress, "pk": pk}
         for n in ("kap", "tekst", "vurdering", "dekker"):
             if n in e: d[n] = e[n]
         ut.append(d)
@@ -160,6 +163,8 @@ meny: laerer/
   <p>Rekkefølgen og antall uker per tema følger kapitlene i læreverket Kraft (Fysikk 1 og Fysikk 2), slik at planen passer for dem som bruker den boka. Bruker dere en annen bok, kan dere endre antall uker per tema under «Tilpass planen». Ukeantallene er bare veiledende. Kompetansemålene er fra <a href="https://www.udir.no/lk20/fys01-02">læreplanen i fysikk</a> (FYS01-02). Hvilke mål og ressurser som hører til hvert tema, er vår egen vurdering. Se også <a href="../opplegg/kompetansemaal">ressurser etter kompetansemål</a>.</p>
   <p>Feriene er forslag: høstferie i uke 40, juleferie, vinterferie i uke 8 og påske. Skolerutene varierer mellom fylkene, så sjekk dem og endre ukene. Innstillingene lagres i nettleseren og står i adressen, så du kan lagre lenken eller dele den med en kollega.</p>
   <p>«Del med elevene» lager en lenke uten innstillingene og lærernotatene. Lenken til «Denne uken» eller «Denne måneden» viser alltid uka eller måneden eleven åpner den, så du kan legge den fast i læringsplattformen.</p>
+  <h2>Prøver</h2>
+  <p>Under «Tilpass planen» kan du låse vurderingene i planen til en uke, for eksempel halvårsvurderingen til uke 50, eller legge inn egne prøver. Hele prøveuka er satt av til prøven. Temaene før prøven får flere eller færre uker, så pensum er ferdig uka før, og tabellen viser hvilke temaer som er tilpasset. En kapittelprøve «midt i et tema» tar bare uka si. Hver prøve får en lenke til «Lag prøve» med pensum ferdig krysset av, og elevene ser prøven og pensum i planen sin.</p>
   <h2>Lagre planen</h2>
   <p>«Lagre planen» gir planen en kode, for eksempel K7X2QM, og den lagres på serveren til fysikklab.no. Da ser elevene alltid den siste versjonen, og du kan skrive en kort melding til elevene for hver uke, for eksempel «Prøve torsdag». Du trenger ingen konto. I stedet får du en redigeringslenke. Den huskes i nettleseren du lagret med, og med den kan du endre planen fra en annen maskin. Mister du den, kan du ikke endre planen, men du kan lage en ny.</p>
   <p>Alle som har koden, kan lese planen. Ikke skriv elevnavn eller andre personopplysninger i navnet eller meldingene. Planer som ingen har åpnet på to år, kan bli slettet.</p>

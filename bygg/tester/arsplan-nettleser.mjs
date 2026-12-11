@@ -176,6 +176,86 @@ await p.click("[data-ap-slett]"); await p.waitForURL(/\?fag=f1/);
 sjekk(!(await iDb(kode)), "planen ble ikke slettet");
 sjekk(!(await p.evaluate((k) => (JSON.parse(localStorage.getItem("fysikklab-arsplaner")) || {})[k], kode)), "den slettede planen står fortsatt under «Dine planer»");
 
+// ---------- Prøver ----------
+// Standardplanen for Fysikk 1 2026–27 (start uke 34, ferie 40, 52, 53, 8, 12): halvårsvurderingen er i uke 51.
+const ctx4 = await b.newContext({ viewport: { width: 1200, height: 900 } }); await rute(ctx4, db);
+const q = await ctx4.newPage(); q.on("pageerror", (x) => feil.push(x.message));
+await q.clock.setFixedTime(new Date("2026-12-11T10:00:00"));
+const uker = async () => Object.fromEntries(await q.$$eval(".ap-enhet", (d) => d.map((x) => [x.querySelector(".ap-navn").textContent, x.querySelector(".ap-uker").textContent])));
+const sett = async (sel, verdi) => { await q.fill(sel, String(verdi)); await q.press(sel, "Enter"); await q.waitForTimeout(60); };
+const varsler = () => q.$$eval(".jk-merknad", (e) => e.map((x) => x.textContent));
+const HALV = data.f1.findIndex((x) => x.navn === "Halvårsvurdering");
+const BEVM = data.f1.findIndex((x) => x.navn === "Bevegelsesmengde og støt");
+const INTRO = data.f1.findIndex((x) => x.navn === "Introduksjon til fysikk");
+await q.goto(`${ADR}/laerer/arsplan?fag=f1`); await q.waitForSelector(".ap-plan");
+sjekk((await uker())["Halvårsvurdering"] === "Uke 51", "halvårsvurderingen er ikke i uke 51 i standardplanen");
+await q.click(".ap-tilpass summary");
+// Lås halvårsvurderingen til uke 50: temaene 1–5 får 14 uker i stedet for 15 (største rest: 1, 4, 4, 3, 2)
+await sett(`[data-ap-las="${HALV}"]`, 50);
+let u = await uker();
+const ventet = { "Introduksjon til fysikk": "Uke 35", "Rettlinjet bevegelse": "Uke 36–39", "Krefter": "Uke 41–44", "Mekanisk energi": "Uke 45–47", "Bevegelsesmengde og støt": "Uke 48–49", "Halvårsvurdering": "Uke 50" };
+for (const [n, t] of Object.entries(ventet)) sjekk(u[n] === t, `låst til uke 50: ${n} er ${u[n]}, ventet ${t}`);
+sjekk((await q.$$eval(".ap-tilpasset", (e) => e.length)) === 1, "tabellen viser ikke at ett tema er tilpasset");
+sjekk(q.url().includes(`las=${HALV}-50`), "låsen står ikke i adressen");
+sjekk((await q.$eval(".ap-enhet.ap-vurdering .ap-pensum", (x) => x.textContent)).includes("Introduksjon til fysikk til og med Bevegelsesmengde og støt (5 temaer)"), "halvårsvurderingen viser ikke pensum");
+// Ferie og for lite tid gir varsel
+await sett(`[data-ap-las="${HALV}"]`, 40);
+sjekk((await varsler()).some((t) => t.includes("uke 40") && t.includes("ferie")), "ingen varsel når prøven er låst til en ferieuke");
+await sett(`[data-ap-las="${HALV}"]`, 38);
+sjekk((await varsler()).some((t) => t.startsWith("For lite tid før Halvårsvurdering")), "ingen varsel når det er for lite tid");
+await sett(`[data-ap-las="${HALV}"]`, 50);
+sjekk((await varsler()).length === 0, `varsler etter gyldig lås: ${await varsler()}`);
+// Kapittelprøve midt i Krefter i uke 43: tar uka, og temaene før halvårsvurderingen får 13 uker (1, 3, 4, 3, 2)
+await q.click("[data-ap-pny]"); await q.waitForTimeout(60);
+await sett('[data-ap-pf="n"][data-k="0"]', "Kapittelprøve i krefter");
+await sett('[data-ap-pf="u"][data-k="0"]', 43);
+u = await uker();
+const ventet2 = { "Rettlinjet bevegelse": "Uke 36–38", "Krefter": "Uke 39–44", "Mekanisk energi": "Uke 45–47", "Bevegelsesmengde og støt": "Uke 48–49", "Halvårsvurdering": "Uke 50" };
+for (const [n, t] of Object.entries(ventet2)) sjekk(u[n] === t, `med kapittelprøve i uke 43: ${n} er ${u[n]}, ventet ${t}`);
+const krefter = await q.$$eval(".ap-enhet", (d) => d.find((x) => x.querySelector(".ap-navn").textContent === "Krefter").querySelectorAll(".ap-uke:not(.ap-fri):not(.ap-proveuke)").length);
+sjekk(krefter === 4, `Krefter har ${krefter} undervisningsuker, ventet 4`);
+const rad43 = await q.$eval(".ap-proveuke", (x) => ({ t: x.textContent, h: x.querySelector(".ap-pensum a").getAttribute("href") }));
+sjekk(rad43.t.includes("Uke 43") && rad43.t.includes("Kapittelprøve i krefter") && rad43.t.includes("Introduksjon til fysikk til og med deler av Krefter"), `prøveuka: ${rad43.t}`);
+const kap43 = new URL(rad43.h, ADR + "/laerer/").searchParams;
+sjekk(kap43.get("kap") === "Målinger og usikkerhet|Rettlinjet bevegelse|Krefter" && kap43.get("fag") === "f1" && kap43.get("tittel") === "Kapittelprøve i krefter", `lenken til Lag prøve: ${rad43.h}`);
+// Pensum fra Rettlinjet bevegelse
+await q.selectOption('[data-ap-pf="f"][data-k="0"]', String(INTRO + 1)); await q.waitForTimeout(60);
+sjekk((await q.$eval(".ap-proveuke .ap-pensum", (x) => x.textContent)).includes("Rettlinjet bevegelse og deler av Krefter"), "pensum fra Rettlinjet bevegelse vises ikke");
+// Egen heldagsprøve med pensum til og med Bevegelsesmengde i uke 50, uten låst halvårsvurdering
+await sett(`[data-ap-las="${HALV}"]`, "");
+await q.click("[data-ap-pslett=\"0\"]"); await q.waitForTimeout(60);
+await q.click("[data-ap-pny]"); await q.waitForTimeout(60);
+await sett('[data-ap-pf="n"][data-k="0"]', "Heldagsprøve");
+await q.selectOption('[data-ap-pf="t"][data-k="0"]', String(BEVM)); await q.waitForTimeout(60);
+await sett('[data-ap-pf="u"][data-k="0"]', 50);
+u = await uker();
+sjekk(u["Bevegelsesmengde og støt"] === "Uke 48–49" && u["Halvårsvurdering"] === "Uke 51", `heldagsprøve i uke 50: ${JSON.stringify(u)}`);
+const boks = await q.$eval(".ap-proveboks", (x) => x.textContent);
+sjekk(boks.includes("Uke 50") && boks.includes("Heldagsprøve") && boks.includes("(5 temaer)"), `heldagsprøven: ${boks}`);
+// Lenken til Lag prøve krysser av kapitlene
+const lenkeHd = await q.$eval(".ap-proveboks .ap-pensum a", (x) => x.href);
+const hd = await ctx4.newPage(); hd.on("pageerror", (x) => feil.push(x.message));
+await hd.goto(lenkeHd); await hd.waitForSelector('[data-velgfag="f1"] [data-kap]');
+const kryss = await hd.$$eval('[data-velgfag="f1"] [data-kap]', (b) => b.filter((x) => x.checked).map((x) => x.dataset.kap));
+sjekk(JSON.stringify(kryss) === JSON.stringify(["Målinger og usikkerhet", "Rettlinjet bevegelse", "Krefter", "Energi", "Bevegelsesmengde"]), `Lag prøve krysset av ${kryss}`);
+sjekk(await hd.$eval("#hd-tittel", (x) => x.value) === "Heldagsprøve", "tittelen fulgte ikke med til Lag prøve");
+await hd.close();
+// Elevlenken viser prøvene, men ikke varsler og låser
+await q.click("[data-ap-del]");
+const elevLenkeQ = await q.$eval("[data-ap-lenke]", (x) => x.value);
+const eq = await ctx2.newPage(); eq.on("pageerror", (x) => feil.push(x.message));
+await eq.clock.setFixedTime(new Date("2026-12-11T10:00:00"));
+await eq.goto(elevLenkeQ.replace("http://localhost:8765", ADR)); await eq.waitForSelector(".ap-plan");
+sjekk((await eq.$eval(".ap-proveboks", (x) => x.textContent)).includes("Heldagsprøve"), "eleven ser ikke heldagsprøven");
+sjekk((await eq.$eval(".ap-proveboks a", (x) => x.textContent)) === "Øv til prøven", "eleven får ikke lenken «Øv til prøven»");
+// Prøvene lagres i en lagret plan
+await q.click("[data-ap-lagre]"); await q.waitForSelector(".ap-lagret");
+const kodeQ = await q.$eval(".ap-kode", (x) => x.textContent);
+const innstQ = (await iDb(kodeQ)).innst;
+sjekk(Array.isArray(innstQ.p) && innstQ.p[0].n === "Heldagsprøve" && innstQ.p[0].u === 50 && innstQ.p[0].t === BEVM, `prøvene i den lagrede planen: ${JSON.stringify(innstQ.p)}`);
+await eq.goto(`${ADR}/laerer/arsplan?plan=${kodeQ}`); await eq.waitForSelector(".ap-plan");
+sjekk((await eq.$eval(".ap-proveboks", (x) => x.textContent)).includes("Uke 50"), "den lagrede planen viser ikke heldagsprøven");
+
 sjekk(feil.length === 0, "feil i konsollen: " + feil.join(" | "));
 await b.close();
 slutt("arsplan-nettleser");
