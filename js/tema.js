@@ -131,3 +131,23 @@
   s.defer = true;
   document.head.append(s);
 })();
+
+// «Ny»- og «Oppdatert»-merker på kortene. bygg/nytt.py setter data-ny="ÅÅÅÅ-MM-DD|Ny" på kort som peker til en
+// side i endringsloggen. Merket vises i NY_DAGER dager etter datoen (samme tall som DAGER_NY i nytt.py).
+(function () {
+  const NY_DAGER = 30;
+  document.addEventListener("DOMContentLoaded", () => {
+    const naa = Date.now();
+    for (const li of document.querySelectorAll("li[data-ny]")) {
+      const [dato, merke] = li.dataset.ny.split("|");
+      const alder = (naa - Date.parse(dato + "T00:00:00")) / 864e5;
+      if (!(alder >= 0 && alder < NY_DAGER)) continue;
+      const tittel = li.querySelector(".sim-kort-tittel");
+      if (!tittel || tittel.querySelector(".ny-merke")) continue;
+      const s = document.createElement("span");
+      s.className = "ny-merke" + (merke === "Ny" ? "" : " oppdatert");
+      s.textContent = merke;
+      tittel.append(" ", s);
+    }
+  });
+})();

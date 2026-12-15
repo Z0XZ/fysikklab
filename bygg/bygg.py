@@ -19,6 +19,7 @@ Hva som bygges:
     arsplan.py                                   lærersiden laerer/arsplan.html: veiledende årsplan med ressurser per uke (bygges sist, leser kortene fra oversiktssidene)
     kilder/avstemning/*.html                     avstemning i klassen: elevsiden (index) og lærersiden (laerer). SQL i supabase/avstemning.sql
     kilder/spill/*.html                          fysikkspillene på fysikklab.no/spill. Konkurransen og topplisten: SQL i supabase/spill.sql
+    nytt.py                                      «Nytt på fysikklab.no»: laerer/nytt.html, nytt.xml (RSS), boksen på forsiden og Til læreren, og «Ny»-merker på kortene
     oppgaver.py                                  oppgavegeneratoren (oppgaver/*.html og js/oppgaver/temaer.js). Malene: js/oppgaver/f1-*.js
     Til slutt lager indeks.py søkeindeksen sok.json, sitemap.xml og robots.txt.
 
@@ -111,7 +112,7 @@ def kilder(tmp):
         for f in sorted(os.listdir(os.path.join(HER, "kilder", mappe))):
             if f.endswith(".html"):
                 ut.append((mappe, f[:-5], os.path.join(HER, "kilder", mappe, f)))
-    for mod, mappe in [("begrep", "opplegg"), ("repetisjon", "opplegg"), ("formelsamling", "opplegg"), ("oppgaver", "oppgaver")]:
+    for mod, mappe in [("begrep", "opplegg"), ("repetisjon", "opplegg"), ("formelsamling", "opplegg"), ("oppgaver", "oppgaver"), ("nytt", "laerer")]:
         d = os.path.join(tmp, mod); os.makedirs(d)
         modul(mod).bygg(d)
         ut += [(mappe, f[:-5], os.path.join(d, f)) for f in sorted(os.listdir(d))]
@@ -138,7 +139,8 @@ def main():
         s = elevark_lenke(s, mappe, navn)
         s = uten_html(s)
         mål = os.path.join(ROT, mappe, navn + ".html")
-        s = modul("indeks").kanonisk(modul("spilltips").sett_inn(s, os.path.relpath(mål, ROT)), os.path.relpath(mål, ROT))
+        rel = os.path.relpath(mål, ROT)
+        s = modul("indeks").kanonisk(modul("nytt").sett_inn(modul("spilltips").sett_inn(s, rel), rel), rel)
         gammel = open(mål, encoding="utf-8").read() if os.path.exists(mål) else ""
         if s != gammel:
             endret += 1
@@ -150,6 +152,11 @@ def main():
             open(mål, "w", encoding="utf-8").write(s)
     shutil.rmtree(tmp)
     if modul("oppgaver").skriv_js(sjekk): endret += 1
+    # Nytt på fysikklab.no: RSS-feeden, og boksen og «Ny»-merkene på de håndskrevne sidene
+    nytt = modul("nytt")
+    hand = nytt.handskrevne(not sjekk)
+    if hand and sjekk: print("Nytt-boksen eller merkene ville blitt endret i:", ", ".join(hand))
+    endret += len(hand) + (1 if nytt.rss(not sjekk) else 0)
     print(f"{len(sider)} sider bygget, {endret} {'ville blitt endret' if sjekk else 'endret'}")
     # Søkeindeksen, sitemap.xml og robots.txt for hele nettstedet (også de håndskrevne sidene)
     if not sjekk: print(f"sok.json og sitemap.xml: {modul('indeks').lag()} sider")

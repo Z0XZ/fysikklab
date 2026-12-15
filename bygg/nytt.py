@@ -1,0 +1,280 @@
+#!/usr/bin/env python3
+# «Nytt på fysikklab.no»: endringsloggen for lærere.
+#
+# Lista NYTT under er den eneste kilden. Ut fra den lager byggingen
+#   laerer/nytt.html      hele loggen, gruppert per måned, nyeste først
+#   nytt.xml              RSS-feed (lærere kan følge den i en RSS-leser)
+#   boksen «Nytt»         de siste oppføringene på forsiden og på Til læreren (mellom <!-- nytt --> og <!-- /nytt -->)
+#   «Ny»-merke            kortene på oversiktssidene som peker til en side i lista, får data-ny="dato|merke".
+#                         js/tema.js viser merket i 30 dager etter datoen, så ingenting må fjernes for hånd.
+#
+# En oppføring:
+#   dato    "ÅÅÅÅ-MM-DD"
+#   type    "Nytt", "Forbedret" eller "Rettet" (Rettet gir ikke merke på kortene)
+#   fag     "f1", "f2" eller "begge" ("" hvis det gjelder hele nettstedet)
+#   tittel  kort, skrevet for lærere
+#   tekst   én til to setninger (HTML er lov, men ingen lenker: de står i sider)
+#   sider   [(sti, lenketekst)], stiene fra rota uten .html (for eksempel "sim/dataanalyse" eller "spill/")
+#
+# Skriv nyeste øverst. Byggingen stopper hvis en dato er ugyldig, rekkefølgen er feil eller en side ikke finnes.
+import datetime, email.utils, html, os, posixpath, re
+
+HER = os.path.dirname(os.path.abspath(__file__))
+ROT = os.path.dirname(HER)
+DOMENE = "https://fysikklab.no/"
+DAGER_NY = 30   # brukes i js/tema.js (NY_DAGER) – endre begge steder
+
+NYTT = [
+    dict(dato="2026-12-15", type="Forbedret", fag="begge", tittel="Fysikkspillene: startbildet røper ikke svaret",
+         tekst="Før eleven har svart, viser figurene i spillene verken fart, vinkel, høyde eller avstand som avslører svaret. Katapulten i Berg-og-dal-banen har fått en kort teoriboks om fjærkraft og fjærenergi, siden det ikke står i alle læreverk.",
+         sider=[("spill/berg-og-dalbane", "Berg-og-dal-banen"), ("spill/treff-maalet", "Treff målet"), ("spill/rett-i-bane", "Rett i bane")]),
+    dict(dato="2026-12-11", type="Nytt", fag="begge", tittel="Dataverktøy for egne måledata",
+         tekst="Lim inn målinger, lineariser med ln- eller potensakser og få stigningstallet med standardusikkerhet, R² og residualplot. Del B regner gjennomsnitt og usikkerhet for gjentatte målinger. Alle forsøk med måletabell viser nå usikkerheten i stigningstallet, og kan sende punktene til verktøyet.",
+         sider=[("sim/dataanalyse", "Analyser egne måledata")]),
+    dict(dato="2026-12-11", type="Nytt", fag="f1", tittel="Fem nye forsøk i Fysikk 1",
+         tekst="Forsøk med måletabell, graf og eksempeldata i termofysikk, elektrisitet, atommodeller, stråling og kjernefysikk.",
+         sider=[("opplegg/varmekapasitet-vannkoker", "Varmekapasitet med vannkoker"), ("opplegg/polspenning-batteri", "Polspenning og indre resistans"),
+                ("opplegg/hydrogenspekteret", "Hydrogenspekteret"), ("opplegg/lys-avstand-mobil", "Lysstyrke og avstand med mobilen"),
+                ("opplegg/terning-henfall", "Radioaktivt henfall med terninger")]),
+    dict(dato="2026-12-11", type="Nytt", fag="f1", tittel="Repetisjon for resten av Fysikk 1, og påstandsøkt om energi og klima",
+         tekst="Repetisjonssider med blandede oppgaver og løsningsforslag i termofysikk, elektrisitet, atommodeller, stråling og klima og kjerner og stjerner. Påstandskortene om energi og klima er en ferdig økt for diskusjon i grupper.",
+         sider=[("opplegg/repetisjon-termofysikk", "Termofysikk"), ("opplegg/repetisjon-elektrisitet", "Elektrisitet"),
+                ("opplegg/repetisjon-atommodeller", "Atommodeller"), ("opplegg/repetisjon-straling-klima", "Stråling og klima"),
+                ("opplegg/repetisjon-kjerner-stjerner", "Kjerner og stjerner"), ("opplegg/pastander-energi-klima", "Påstander om energi og klima")]),
+    dict(dato="2026-12-11", type="Nytt", fag="begge", tittel="Årsplan for Fysikk 1 og 2",
+         tekst="Veiledende årsplan med ressurser for hver uke. Sett startuke, ferier og prøver, så tilpasser planen seg. Planen lagres uten konto, og elevene får en egen lenke til denne uka.",
+         sider=[("laerer/arsplan", "Årsplanen")]),
+    dict(dato="2026-12-11", type="Nytt", fag="f1", tittel="Fem nye fysikkspill for Fysikk 1",
+         tekst="La det bli lys (elektrisitet), Perfekt temperatur (termofysikk), Spektrallampa (atommodeller), Stjerneovnen (kjerner og stjerner) og Gullhårplaneten (stråling og klima). Elevene må regne riktig for å få poeng, og kan konkurrere om topplisten.",
+         sider=[("spill/la-det-bli-lys", "La det bli lys"), ("spill/perfekt-temperatur", "Perfekt temperatur"), ("spill/spektrallampa", "Spektrallampa"),
+                ("spill/stjerneovnen", "Stjerneovnen"), ("spill/gullhaarplaneten", "Gullhårplaneten")]),
+    dict(dato="2026-12-10", type="Nytt", fag="begge", tittel="Fysikkspill med toppliste",
+         tekst="Spill der elevene regner ut svaret og ser det kjøres: Treff målet, Feltlabyrinten, Rett i bane og Berg-og-dal-banen, og Oppdrag med flere steg. Øvemodus gir nye tall hver gang. I konkurransen får eleven ett forsøk per brett. Se også «Fysikkspill i timen» på Til læreren.",
+         sider=[("spill/", "Fysikkspill"), ("spill/treff-maalet", "Treff målet"), ("spill/feltlabyrinten", "Feltlabyrinten"), ("spill/rett-i-bane", "Rett i bane"),
+                ("spill/berg-og-dalbane", "Berg-og-dal-banen"), ("spill/oppdrag", "Oppdrag"), ("laerer/", "Fysikkspill i timen")]),
+    dict(dato="2026-12-09", type="Nytt", fag="f2", tittel="Eksamensøving i Fysikk 2",
+         tekst="Udir-eksamenene V2023–V2026 med egne figurer og løsninger, og egne sammensatte oppgaver. Elevene vurderer seg selv etter løsningsforslaget.",
+         sider=[("oppgaver/eksamen", "Eksamensøving")]),
+    dict(dato="2026-12-09", type="Nytt", fag="begge", tittel="Øv til heldagsprøve",
+         tekst="Elevene velger Del 1 og Del 2, kapitler og varighet, og får en prøve med nye tall. Etterpå får de tilpasset øving på det de bommet på.",
+         sider=[("oppgaver/heldag", "Øv til heldagsprøve")]),
+    dict(dato="2026-12-09", type="Nytt", fag="", tittel="Meld fra om feil på alle sider",
+         tekst="Nederst på hver side er det en lenke for å melde fra om feil eller komme med ønsker. Ingen innlogging, og e-post er valgfritt.",
+         sider=[("laerer/", "Til læreren")]),
+    dict(dato="2026-12-08", type="Nytt", fag="f1", tittel="Begrepstester for alle temaer i Fysikk 1",
+         tekst="Sju nye begrepstester om typiske misoppfatninger, fra målinger til kjerner og stjerner. De kan også brukes som avstemning i klassen.",
+         sider=[("opplegg/begrep-maling", "Målinger"), ("opplegg/begrep-bevegelse", "Bevegelse"), ("opplegg/begrep-elektrisitet", "Elektrisitet"),
+                ("opplegg/begrep-termofysikk", "Termofysikk"), ("opplegg/begrep-straling-klima", "Stråling og klima"),
+                ("opplegg/begrep-atommodeller", "Atommodeller"), ("opplegg/begrep-kjerner-stjerner", "Kjerner og stjerner")]),
+    dict(dato="2026-12-08", type="Nytt", fag="begge", tittel="Oppgavegenerator for Fysikk 1 og 2",
+         tekst="Regneoppgaver med nye tall hver gang i alle temaer. Lag egne oppgavesett med utskrift og varianter, og del dem med en lenke. Regnespørsmål kan også brukes i avstemningen.",
+         sider=[("oppgaver/", "Oppgaver"), ("oppgaver/laerer", "Lag oppgavesett")]),
+    dict(dato="2026-12-07", type="Nytt", fag="", tittel="Avstemning i klassen",
+         tekst="Vis et spørsmål på tavla, og la elevene svare anonymt på mobilen med QR-kode. Du ser fordelingen og kan stemme på nytt etter diskusjon.",
+         sider=[("avstemning/laerer", "Start en avstemning")]),
+    dict(dato="2026-11-30", type="Forbedret", fag="f1", tittel="Kretstegneren regner ut strøm og spenning",
+         tekst="Komponentene kan få navn og verdi, og tegneren regner ut strøm og spenning. Du velger hvilke verdier som vises på figuren.",
+         sider=[("sim/kretstegner", "Kretstegneren")]),
+    dict(dato="2026-11-29", type="Nytt", fag="f1", tittel="Nye simuleringer i Fysikk 1",
+         tekst="Simuleringer i elektrisitet, termofysikk, stråling og klima, atommodeller og kjerner og stjerner, blant annet kretsbygger, oppvarmingskurve, energibalanse, Bohrs modell og HR-diagram.",
+         sider=[("sim/kretsbygger", "Kretsbygger"), ("sim/oppvarmingskurve", "Oppvarmingskurve"), ("sim/energibalanse", "Energibalanse"),
+                ("sim/bohr-spekter", "Bohrs modell"), ("sim/hr-diagram", "HR-diagram")]),
+    dict(dato="2026-11-28", type="Nytt", fag="begge", tittel="Formelsamling for Fysikk 1 og 2",
+         tekst="Formelsamling med filter, PDF-er for utskrift, nuklidetabell og interaktivt periodesystem.",
+         sider=[("opplegg/formelsamling", "Formelsamlingen")]),
+]
+
+MERKE = {"Nytt": "Ny", "Forbedret": "Oppdatert"}
+FAGNAVN = {"f1": "Fysikk 1", "f2": "Fysikk 2", "begge": "Fysikk 1 og 2", "": ""}
+MANED = ["januar", "februar", "mars", "april", "mai", "juni", "juli", "august", "september", "oktober", "november", "desember"]
+
+
+def norm(sti):
+    """Stien til en side fra rota, uten .html, index og skråstrek til slutt: 'spill/index.html' → 'spill'."""
+    sti = sti.split("#")[0].split("?")[0]
+    sti = re.sub(r"\.html$", "", sti)
+    sti = re.sub(r"(^|/)index$", "", sti)
+    return sti.strip("/")
+
+
+def finnes(sti):
+    s = norm(sti)
+    return any(os.path.exists(os.path.join(ROT, p)) for p in ([s + ".html", os.path.join(s, "index.html")] if s else ["index.html"]))
+
+
+def sjekk():
+    forrige = None
+    for o in NYTT:
+        d = datetime.date.fromisoformat(o["dato"])
+        assert forrige is None or d <= forrige, f"nytt.py: {o['tittel']} står ikke i rekkefølge (nyeste først)"
+        assert o["type"] in ("Nytt", "Forbedret", "Rettet"), f"nytt.py: ukjent type {o['type']}"
+        assert o["fag"] in FAGNAVN, f"nytt.py: ukjent fag {o['fag']}"
+        assert o["sider"], f"nytt.py: {o['tittel']} mangler sider"
+        assert "<a " not in o["tekst"], f"nytt.py: lenker i teksten til {o['tittel']} (bruk sider)"
+        for sti, _ in o["sider"]:
+            assert finnes(sti), f"nytt.py: siden {sti} i «{o['tittel']}» finnes ikke"
+        forrige = d
+
+
+def anker(o):
+    slug = o["tittel"].lower()
+    for a, b in (("æ", "ae"), ("ø", "o"), ("å", "a")): slug = slug.replace(a, b)
+    return o["dato"] + "-" + re.sub(r"[^a-z0-9]+", "-", slug).strip("-")[:50]
+
+
+def href(sti, prefiks):
+    s = norm(sti)
+    return prefiks + (s + "/" if sti.endswith("/") and s else s) if s else (prefiks or "./")
+
+
+def dato_lang(d):
+    d = datetime.date.fromisoformat(d); return f"{d.day}. {MANED[d.month - 1]} {d.year}"
+
+
+def dato_kort(d):
+    d = datetime.date.fromisoformat(d); return f"{d.day}. {MANED[d.month - 1][:3]}."
+
+
+# ---------------------------------------------------------------- Siden laerer/nytt
+def bygg(utmappe):
+    sjekk()
+    deler = ["""tittel: Nytt på fysikklab.no – fysikklab.no
+beskrivelse: Nye og forbedrede ressurser på fysikklab.no for fysikklærere: simuleringer, forsøk, spill, oppgaver og lærerverktøy. Følg med på RSS.
+fagside: laerer/index.html
+fag: Til læreren
+tema: Nytt på fysikklab.no
+script: -
+meny: laerer/
+---
+<h1>Nytt på fysikklab.no</h1>
+<p class="ingress">Nye og forbedrede ressurser, nyeste først. Du kan følge med i en RSS-leser med <a href="../nytt.xml">RSS-feeden</a>. Nye sider får også merket «Ny» på oversiktssidene i 30 dager.</p>
+"""]
+    maned = None
+    for o in NYTT:
+        d = datetime.date.fromisoformat(o["dato"])
+        if (d.year, d.month) != maned:
+            if maned: deler.append("</ul>\n")
+            maned = (d.year, d.month)
+            deler.append(f'<h2 class="nytt-maned">{MANED[d.month - 1].capitalize()} {d.year}</h2>\n<ul class="nytt-liste">\n')
+        lenker = ", ".join(f'<a href="{href(s, "../")}">{html.escape(t)}</a>' for s, t in o["sider"])
+        fag = f' <span class="fag-merke">{FAGNAVN[o["fag"]]}</span>' if o["fag"] else ""
+        deler.append(f'''  <li class="nytt-post" id="{anker(o)}">
+    <p class="nytt-meta"><span class="nytt-type nytt-{o["type"].lower()}">{o["type"]}</span> <time datetime="{o["dato"]}">{dato_lang(o["dato"])}</time>{fag}</p>
+    <h3>{html.escape(o["tittel"])}</h3>
+    <p>{o["tekst"]}</p>
+    <p class="nytt-lenker">{"Til siden" if len(o["sider"]) == 1 else "Til sidene"}: {lenker}</p>
+  </li>
+''')
+    deler.append("</ul>\n")
+    open(os.path.join(utmappe, "nytt.html"), "w", encoding="utf-8").write("".join(deler))
+
+
+# ---------------------------------------------------------------- Boksen, RSS-lenken og merkene
+def boks(prefiks, antall=4):
+    rader = "\n".join(f'    <li><time datetime="{o["dato"]}">{dato_kort(o["dato"])}</time> <a href="{prefiks}laerer/nytt#{anker(o)}">{html.escape(o["tittel"])}</a></li>'
+                      for o in NYTT[:antall])
+    return f'''<div class="nytt-boks">
+  <h3>Nytt på fysikklab.no</h3>
+  <ul>
+{rader}
+  </ul>
+  <p><a href="{prefiks}laerer/nytt">Alt som er nytt</a> · <a href="{prefiks}nytt.xml">RSS</a></p>
+</div>'''
+
+
+BOKS = re.compile(r"(<!-- nytt -->).*?(<!-- /nytt -->)", re.S)
+KORT = re.compile(r'<li((?:\s[^>]*)?)>(\s*<a class="sim-kort" href=")([^"]+)(")')
+RSS_TAG = '<link rel="alternate" type="application/rss+xml" title="Nytt på fysikklab.no" href="{}nytt.xml">'
+
+
+def siste_per_side():
+    """{sti: (dato, merke)} for hver side. «Ny» går foran «Oppdatert» så lenge siden fortsatt er ny,
+    så en side som ble forbedret noen dager etter at den kom, beholder merket «Ny»."""
+    ny, oppd = {}, {}
+    for o in NYTT:
+        for sti, _ in o["sider"]:
+            if o["type"] == "Nytt": ny.setdefault(norm(sti), o["dato"])
+            elif o["type"] == "Forbedret": oppd.setdefault(norm(sti), o["dato"])
+    ut = {}
+    for sti in set(ny) | set(oppd):
+        n, f = ny.get(sti), oppd.get(sti)
+        if n and (not f or datetime.date.fromisoformat(f) - datetime.date.fromisoformat(n) < datetime.timedelta(days=DAGER_NY)):
+            ut[sti] = (n, "Ny")
+        else:
+            ut[sti] = (f, "Oppdatert")
+    return ut
+
+
+def sett_inn(s, sti):
+    """sti: siden fra rota, for eksempel 'laerer/index.html'. Setter inn boksen, RSS-lenken og data-ny på kortene."""
+    mappe = posixpath.dirname(sti)
+    prefiks = "../" * (mappe.count("/") + 1) if mappe else ""
+    if BOKS.search(s):
+        s = BOKS.sub(lambda m: m.group(1) + "\n" + boks(prefiks) + "\n" + m.group(2), s)
+    if norm(sti) in ("", "laerer", "laerer/nytt") and "application/rss+xml" not in s:
+        i = s.find("</head>")
+        linje = s.rfind("\n", 0, i) + 1
+        s = s[:linje] + "  " + RSS_TAG.format(prefiks) + "\n" + s[linje:]
+    nye = siste_per_side()
+    def merk(m):
+        attr = re.sub(r'\s*data-ny="[^"]*"', "", m.group(1))
+        h = m.group(3)
+        mål = norm(posixpath.normpath(posixpath.join(mappe, h))) if not re.match(r"[a-z]+:", h) else None
+        if mål in nye: attr += f' data-ny="{nye[mål][0]}|{nye[mål][1]}"'
+        return f"<li{attr}>{m.group(2)}{h}{m.group(4)}"
+    return KORT.sub(merk, s)
+
+
+# Håndskrevne sider (ikke laget av bygg.py) som får boksen eller merkene
+HANDSKREVNE = ["index.html", "simuleringer.html", "undervisningsopplegg.html", "programmering.html", "stem.html"]
+
+
+def handskrevne(skriv=True):
+    endret = []
+    for f in HANDSKREVNE:
+        p = os.path.join(ROT, f)
+        if not os.path.exists(p): continue
+        gammel = open(p, encoding="utf-8").read()
+        ny = sett_inn(gammel, f)
+        if ny != gammel:
+            endret.append(f)
+            if skriv: open(p, "w", encoding="utf-8").write(ny)
+    return endret
+
+
+def rss(skriv=True):
+    def tid(d):
+        return email.utils.format_datetime(datetime.datetime.fromisoformat(d + "T12:00:00+01:00"))
+    poster = []
+    for o in NYTT[:30]:
+        lenker = "".join(f'<li><a href="{DOMENE}{href(s, "")}">{html.escape(t)}</a></li>' for s, t in o["sider"])
+        beskr = f'<p>{o["tekst"]}</p><ul>{lenker}</ul>'
+        tittel = ("" if o["type"] == "Nytt" else o["type"] + ": ") + o["tittel"]
+        poster.append(f"""    <item>
+      <title>{html.escape(tittel)}</title>
+      <link>{DOMENE}{href(o["sider"][0][0], "")}</link>
+      <guid isPermaLink="false">fysikklab-nytt-{anker(o)}</guid>
+      <pubDate>{tid(o["dato"])}</pubDate>
+      <description>{html.escape(beskr)}</description>
+    </item>""")
+    xml = f"""<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Nytt på fysikklab.no</title>
+    <link>{DOMENE}laerer/nytt</link>
+    <atom:link href="{DOMENE}nytt.xml" rel="self" type="application/rss+xml"/>
+    <description>Nye og forbedrede ressurser for fysikklærere på fysikklab.no</description>
+    <language>nb</language>
+    <lastBuildDate>{tid(NYTT[0]["dato"])}</lastBuildDate>
+{chr(10).join(poster)}
+  </channel>
+</rss>
+"""
+    p = os.path.join(ROT, "nytt.xml")
+    gammel = open(p, encoding="utf-8").read() if os.path.exists(p) else ""
+    if xml != gammel and skriv: open(p, "w", encoding="utf-8").write(xml)
+    return xml != gammel
+
+
+if __name__ == "__main__":
+    sjekk(); print("nytt.py: OK,", len(NYTT), "oppføringer")

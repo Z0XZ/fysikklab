@@ -1534,3 +1534,25 @@ h2[data-tid]::after { content: attr(data-tid); display: inline-block; vertical-a
 .treff-del { display: inline-flex; flex-wrap: wrap; align-items: center; gap: .4rem; margin-right: .75rem; }
 .treff-del input { width: 7rem; }
 .treff-del select { font: inherit; padding: .4rem .45rem; background: var(--papir); color: var(--blekk); border: 1px solid var(--rute-sterk); border-radius: 4px; }
+
+/* Nytt på fysikklab.no (bygg/nytt.py): merker på kortene, boksen på forsiden og Til læreren, og siden laerer/nytt */
+.ny-merke { display: inline-block; vertical-align: .2em; margin-left: .15rem; padding: .05rem .4rem; font-family: var(--mono); font-size: .7rem; font-weight: 600; letter-spacing: .02em; color: var(--papir); background: var(--f2); border-radius: 3px; }
+.ny-merke.oppdatert { color: var(--f2); background: transparent; border: 1px solid var(--f2); }
+.nytt-boks { margin-top: 1.25rem; max-width: 38em; padding: .9rem 1.1rem; border: 1px solid var(--rute-sterk); border-radius: 6px; }
+.nytt-boks h3 { margin: 0 0 .4rem; font-size: 1.05rem; }
+.nytt-boks ul { margin: 0; padding: 0; list-style: none; }
+.nytt-boks li { margin: .3rem 0; }
+.nytt-boks time { display: inline-block; min-width: 4.2em; font-family: var(--mono); font-size: .8rem; color: var(--dempet); }
+.nytt-boks p { margin: .6rem 0 0; font-size: .9375rem; }
+.nytt-maned { margin-top: 2rem; }
+.nytt-liste { margin: 0; padding: 0; list-style: none; max-width: 44em; }
+.nytt-post { padding: 1rem 0; border-bottom: 1px solid var(--rute); }
+.nytt-post h3 { margin: .3rem 0 .35rem; }
+.nytt-post p { margin: .3rem 0; }
+.nytt-post:target { background: color-mix(in srgb, var(--f2) 8%, transparent); }
+.nytt-meta { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; font-size: .875rem; color: var(--dempet); }
+.nytt-meta .fag-merke { margin-top: 0; }
+.nytt-type { padding: .05rem .45rem; font-family: var(--mono); font-size: .75rem; font-weight: 600; border-radius: 3px; color: var(--papir); background: var(--f2); }
+.nytt-type.nytt-forbedret { color: var(--f2); background: transparent; border: 1px solid var(--f2); }
+.nytt-type.nytt-rettet { color: var(--dempet); background: transparent; border: 1px solid var(--rute-sterk); }
+.nytt-lenker { font-size: .9375rem; }

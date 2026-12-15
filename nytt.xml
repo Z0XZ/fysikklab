@@ -1,0 +1,123 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Nytt på fysikklab.no</title>
+    <link>https://fysikklab.no/laerer/nytt</link>
+    <atom:link href="https://fysikklab.no/nytt.xml" rel="self" type="application/rss+xml"/>
+    <description>Nye og forbedrede ressurser for fysikklærere på fysikklab.no</description>
+    <language>nb</language>
+    <lastBuildDate>Tue, 15 Dec 2026 12:00:00 +0100</lastBuildDate>
+    <item>
+      <title>Forbedret: Fysikkspillene: startbildet røper ikke svaret</title>
+      <link>https://fysikklab.no/spill/berg-og-dalbane</link>
+      <guid isPermaLink="false">fysikklab-nytt-2026-12-15-fysikkspillene-startbildet-roper-ikke-svaret</guid>
+      <pubDate>Tue, 15 Dec 2026 12:00:00 +0100</pubDate>
+      <description>&lt;p&gt;Før eleven har svart, viser figurene i spillene verken fart, vinkel, høyde eller avstand som avslører svaret. Katapulten i Berg-og-dal-banen har fått en kort teoriboks om fjærkraft og fjærenergi, siden det ikke står i alle læreverk.&lt;/p&gt;&lt;ul&gt;&lt;li&gt;&lt;a href=&quot;https://fysikklab.no/spill/berg-og-dalbane&quot;&gt;Berg-og-dal-banen&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href=&quot;https://fysikklab.no/spill/treff-maalet&quot;&gt;Treff målet&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href=&quot;https://fysikklab.no/spill/rett-i-bane&quot;&gt;Rett i bane&lt;/a&gt;&lt;/li&gt;&lt;/ul&gt;</description>
+    </item>
+    <item>
+      <title>Dataverktøy for egne måledata</title>
+      <link>https://fysikklab.no/sim/dataanalyse</link>
+      <guid isPermaLink="false">fysikklab-nytt-2026-12-11-dataverktoy-for-egne-maledata</guid>
+      <pubDate>Fri, 11 Dec 2026 12:00:00 +0100</pubDate>
+      <description>&lt;p&gt;Lim inn målinger, lineariser med ln- eller potensakser og få stigningstallet med standardusikkerhet, R² og residualplot. Del B regner gjennomsnitt og usikkerhet for gjentatte målinger. Alle forsøk med måletabell viser nå usikkerheten i stigningstallet, og kan sende punktene til verktøyet.&lt;/p&gt;&lt;ul&gt;&lt;li&gt;&lt;a href=&quot;https://fysikklab.no/sim/dataanalyse&quot;&gt;Analyser egne måledata&lt;/a&gt;&lt;/li&gt;&lt;/ul&gt;</description>
+    </item>
+    <item>
+      <title>Fem nye forsøk i Fysikk 1</title>
+      <link>https://fysikklab.no/opplegg/varmekapasitet-vannkoker</link>
+      <guid isPermaLink="false">fysikklab-nytt-2026-12-11-fem-nye-forsok-i-fysikk-1</guid>
+      <pubDate>Fri, 11 Dec 2026 12:00:00 +0100</pubDate>
+      <description>&lt;p&gt;Forsøk med måletabell, graf og eksempeldata i termofysikk, elektrisitet, atommodeller, stråling og kjernefysikk.&lt;/p&gt;&lt;ul&gt;&lt;li&gt;&lt;a href=&quot;https://fysikklab.no/opplegg/varmekapasitet-vannkoker&quot;&gt;Varmekapasitet med vannkoker&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href=&quot;https://fysikklab.no/opplegg/polspenning-batteri&quot;&gt;Polspenning og indre resistans&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href=&quot;https://fysikklab.no/opplegg/hydrogenspekteret&quot;&gt;Hydrogenspekteret&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href=&quot;https://fysikklab.no/opplegg/lys-avstand-mobil&quot;&gt;Lysstyrke og avstand med mobilen&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href=&quot;https://fysikklab.no/opplegg/terning-henfall&quot;&gt;Radioaktivt henfall med terninger&lt;/a&gt;&lt;/li&gt;&lt;/ul&gt;</description>
+    </item>
+    <item>
+      <title>Repetisjon for resten av Fysikk 1, og påstandsøkt om energi og klima</title>
+      <link>https://fysikklab.no/opplegg/repetisjon-termofysikk</link>
+      <guid isPermaLink="false">fysikklab-nytt-2026-12-11-repetisjon-for-resten-av-fysikk-1-og-pastandsokt-o</guid>
+      <pubDate>Fri, 11 Dec 2026 12:00:00 +0100</pubDate>
+      <description>&lt;p&gt;Repetisjonssider med blandede oppgaver og løsningsforslag i termofysikk, elektrisitet, atommodeller, stråling og klima og kjerner og stjerner. Påstandskortene om energi og klima er en ferdig økt for diskusjon i grupper.&lt;/p&gt;&lt;ul&gt;&lt;li&gt;&lt;a href=&quot;https://fysikklab.no/opplegg/repetisjon-termofysikk&quot;&gt;Termofysikk&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href=&quot;https://fysikklab.no/opplegg/repetisjon-elektrisitet&quot;&gt;Elektrisitet&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href=&quot;https://fysikklab.no/opplegg/repetisjon-atommodeller&quot;&gt;Atommodeller&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href=&quot;https://fysikklab.no/opplegg/repetisjon-straling-klima&quot;&gt;Stråling og klima&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href=&quot;https://fysikklab.no/opplegg/repetisjon-kjerner-stjerner&quot;&gt;Kjerner og stjerner&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href=&quot;https://fysikklab.no/opplegg/pastander-energi-klima&quot;&gt;Påstander om energi og klima&lt;/a&gt;&lt;/li&gt;&lt;/ul&gt;</description>
+    </item>
+    <item>
+      <title>Årsplan for Fysikk 1 og 2</title>
+      <link>https://fysikklab.no/laerer/arsplan</link>
+      <guid isPermaLink="false">fysikklab-nytt-2026-12-11-arsplan-for-fysikk-1-og-2</guid>
+      <pubDate>Fri, 11 Dec 2026 12:00:00 +0100</pubDate>
+      <description>&lt;p&gt;Veiledende årsplan med ressurser for hver uke. Sett startuke, ferier og prøver, så tilpasser planen seg. Planen lagres uten konto, og elevene får en egen lenke til denne uka.&lt;/p&gt;&lt;ul&gt;&lt;li&gt;&lt;a href=&quot;https://fysikklab.no/laerer/arsplan&quot;&gt;Årsplanen&lt;/a&gt;&lt;/li&gt;&lt;/ul&gt;</description>
+    </item>
+    <item>
+      <title>Fem nye fysikkspill for Fysikk 1</title>
+      <link>https://fysikklab.no/spill/la-det-bli-lys</link>
+      <guid isPermaLink="false">fysikklab-nytt-2026-12-11-fem-nye-fysikkspill-for-fysikk-1</guid>
+      <pubDate>Fri, 11 Dec 2026 12:00:00 +0100</pubDate>
+      <description>&lt;p&gt;La det bli lys (elektrisitet), Perfekt temperatur (termofysikk), Spektrallampa (atommodeller), Stjerneovnen (kjerner og stjerner) og Gullhårplaneten (stråling og klima). Elevene må regne riktig for å få poeng, og kan konkurrere om topplisten.&lt;/p&gt;&lt;ul&gt;&lt;li&gt;&lt;a href=&quot;https://fysikklab.no/spill/la-det-bli-lys&quot;&gt;La det bli lys&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href=&quot;https://fysikklab.no/spill/perfekt-temperatur&quot;&gt;Perfekt temperatur&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href=&quot;https://fysikklab.no/spill/spektrallampa&quot;&gt;Spektrallampa&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href=&quot;https://fysikklab.no/spill/stjerneovnen&quot;&gt;Stjerneovnen&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href=&quot;https://fysikklab.no/spill/gullhaarplaneten&quot;&gt;Gullhårplaneten&lt;/a&gt;&lt;/li&gt;&lt;/ul&gt;</description>
+    </item>
+    <item>
+      <title>Fysikkspill med toppliste</title>
+      <link>https://fysikklab.no/spill/</link>
+      <guid isPermaLink="false">fysikklab-nytt-2026-12-10-fysikkspill-med-toppliste</guid>
+      <pubDate>Thu, 10 Dec 2026 12:00:00 +0100</pubDate>
+      <description>&lt;p&gt;Spill der elevene regner ut svaret og ser det kjøres: Treff målet, Feltlabyrinten, Rett i bane og Berg-og-dal-banen, og Oppdrag med flere steg. Øvemodus gir nye tall hver gang. I konkurransen får eleven ett forsøk per brett. Se også «Fysikkspill i timen» på Til læreren.&lt;/p&gt;&lt;ul&gt;&lt;li&gt;&lt;a href=&quot;https://fysikklab.no/spill/&quot;&gt;Fysikkspill&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href=&quot;https://fysikklab.no/spill/treff-maalet&quot;&gt;Treff målet&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href=&quot;https://fysikklab.no/spill/feltlabyrinten&quot;&gt;Feltlabyrinten&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href=&quot;https://fysikklab.no/spill/rett-i-bane&quot;&gt;Rett i bane&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href=&quot;https://fysikklab.no/spill/berg-og-dalbane&quot;&gt;Berg-og-dal-banen&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href=&quot;https://fysikklab.no/spill/oppdrag&quot;&gt;Oppdrag&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href=&quot;https://fysikklab.no/laerer/&quot;&gt;Fysikkspill i timen&lt;/a&gt;&lt;/li&gt;&lt;/ul&gt;</description>
+    </item>
+    <item>
+      <title>Eksamensøving i Fysikk 2</title>
+      <link>https://fysikklab.no/oppgaver/eksamen</link>
+      <guid isPermaLink="false">fysikklab-nytt-2026-12-09-eksamensoving-i-fysikk-2</guid>
+      <pubDate>Wed, 09 Dec 2026 12:00:00 +0100</pubDate>
+      <description>&lt;p&gt;Udir-eksamenene V2023–V2026 med egne figurer og løsninger, og egne sammensatte oppgaver. Elevene vurderer seg selv etter løsningsforslaget.&lt;/p&gt;&lt;ul&gt;&lt;li&gt;&lt;a href=&quot;https://fysikklab.no/oppgaver/eksamen&quot;&gt;Eksamensøving&lt;/a&gt;&lt;/li&gt;&lt;/ul&gt;</description>
+    </item>
+    <item>
+      <title>Øv til heldagsprøve</title>
+      <link>https://fysikklab.no/oppgaver/heldag</link>
+      <guid isPermaLink="false">fysikklab-nytt-2026-12-09-ov-til-heldagsprove</guid>
+      <pubDate>Wed, 09 Dec 2026 12:00:00 +0100</pubDate>
+      <description>&lt;p&gt;Elevene velger Del 1 og Del 2, kapitler og varighet, og får en prøve med nye tall. Etterpå får de tilpasset øving på det de bommet på.&lt;/p&gt;&lt;ul&gt;&lt;li&gt;&lt;a href=&quot;https://fysikklab.no/oppgaver/heldag&quot;&gt;Øv til heldagsprøve&lt;/a&gt;&lt;/li&gt;&lt;/ul&gt;</description>
+    </item>
+    <item>
+      <title>Meld fra om feil på alle sider</title>
+      <link>https://fysikklab.no/laerer/</link>
+      <guid isPermaLink="false">fysikklab-nytt-2026-12-09-meld-fra-om-feil-pa-alle-sider</guid>
+      <pubDate>Wed, 09 Dec 2026 12:00:00 +0100</pubDate>
+      <description>&lt;p&gt;Nederst på hver side er det en lenke for å melde fra om feil eller komme med ønsker. Ingen innlogging, og e-post er valgfritt.&lt;/p&gt;&lt;ul&gt;&lt;li&gt;&lt;a href=&quot;https://fysikklab.no/laerer/&quot;&gt;Til læreren&lt;/a&gt;&lt;/li&gt;&lt;/ul&gt;</description>
+    </item>
+    <item>
+      <title>Begrepstester for alle temaer i Fysikk 1</title>
+      <link>https://fysikklab.no/opplegg/begrep-maling</link>
+      <guid isPermaLink="false">fysikklab-nytt-2026-12-08-begrepstester-for-alle-temaer-i-fysikk-1</guid>
+      <pubDate>Tue, 08 Dec 2026 12:00:00 +0100</pubDate>
+      <description>&lt;p&gt;Sju nye begrepstester om typiske misoppfatninger, fra målinger til kjerner og stjerner. De kan også brukes som avstemning i klassen.&lt;/p&gt;&lt;ul&gt;&lt;li&gt;&lt;a href=&quot;https://fysikklab.no/opplegg/begrep-maling&quot;&gt;Målinger&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href=&quot;https://fysikklab.no/opplegg/begrep-bevegelse&quot;&gt;Bevegelse&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href=&quot;https://fysikklab.no/opplegg/begrep-elektrisitet&quot;&gt;Elektrisitet&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href=&quot;https://fysikklab.no/opplegg/begrep-termofysikk&quot;&gt;Termofysikk&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href=&quot;https://fysikklab.no/opplegg/begrep-straling-klima&quot;&gt;Stråling og klima&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href=&quot;https://fysikklab.no/opplegg/begrep-atommodeller&quot;&gt;Atommodeller&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href=&quot;https://fysikklab.no/opplegg/begrep-kjerner-stjerner&quot;&gt;Kjerner og stjerner&lt;/a&gt;&lt;/li&gt;&lt;/ul&gt;</description>
+    </item>
+    <item>
+      <title>Oppgavegenerator for Fysikk 1 og 2</title>
+      <link>https://fysikklab.no/oppgaver/</link>
+      <guid isPermaLink="false">fysikklab-nytt-2026-12-08-oppgavegenerator-for-fysikk-1-og-2</guid>
+      <pubDate>Tue, 08 Dec 2026 12:00:00 +0100</pubDate>
+      <description>&lt;p&gt;Regneoppgaver med nye tall hver gang i alle temaer. Lag egne oppgavesett med utskrift og varianter, og del dem med en lenke. Regnespørsmål kan også brukes i avstemningen.&lt;/p&gt;&lt;ul&gt;&lt;li&gt;&lt;a href=&quot;https://fysikklab.no/oppgaver/&quot;&gt;Oppgaver&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href=&quot;https://fysikklab.no/oppgaver/laerer&quot;&gt;Lag oppgavesett&lt;/a&gt;&lt;/li&gt;&lt;/ul&gt;</description>
+    </item>
+    <item>
+      <title>Avstemning i klassen</title>
+      <link>https://fysikklab.no/avstemning/laerer</link>
+      <guid isPermaLink="false">fysikklab-nytt-2026-12-07-avstemning-i-klassen</guid>
+      <pubDate>Mon, 07 Dec 2026 12:00:00 +0100</pubDate>
+      <description>&lt;p&gt;Vis et spørsmål på tavla, og la elevene svare anonymt på mobilen med QR-kode. Du ser fordelingen og kan stemme på nytt etter diskusjon.&lt;/p&gt;&lt;ul&gt;&lt;li&gt;&lt;a href=&quot;https://fysikklab.no/avstemning/laerer&quot;&gt;Start en avstemning&lt;/a&gt;&lt;/li&gt;&lt;/ul&gt;</description>
+    </item>
+    <item>
+      <title>Forbedret: Kretstegneren regner ut strøm og spenning</title>
+      <link>https://fysikklab.no/sim/kretstegner</link>
+      <guid isPermaLink="false">fysikklab-nytt-2026-11-30-kretstegneren-regner-ut-strom-og-spenning</guid>
+      <pubDate>Mon, 30 Nov 2026 12:00:00 +0100</pubDate>
+      <description>&lt;p&gt;Komponentene kan få navn og verdi, og tegneren regner ut strøm og spenning. Du velger hvilke verdier som vises på figuren.&lt;/p&gt;&lt;ul&gt;&lt;li&gt;&lt;a href=&quot;https://fysikklab.no/sim/kretstegner&quot;&gt;Kretstegneren&lt;/a&gt;&lt;/li&gt;&lt;/ul&gt;</description>
+    </item>
+    <item>
+      <title>Nye simuleringer i Fysikk 1</title>
+      <link>https://fysikklab.no/sim/kretsbygger</link>
+      <guid isPermaLink="false">fysikklab-nytt-2026-11-29-nye-simuleringer-i-fysikk-1</guid>
+      <pubDate>Sun, 29 Nov 2026 12:00:00 +0100</pubDate>
+      <description>&lt;p&gt;Simuleringer i elektrisitet, termofysikk, stråling og klima, atommodeller og kjerner og stjerner, blant annet kretsbygger, oppvarmingskurve, energibalanse, Bohrs modell og HR-diagram.&lt;/p&gt;&lt;ul&gt;&lt;li&gt;&lt;a href=&quot;https://fysikklab.no/sim/kretsbygger&quot;&gt;Kretsbygger&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href=&quot;https://fysikklab.no/sim/oppvarmingskurve&quot;&gt;Oppvarmingskurve&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href=&quot;https://fysikklab.no/sim/energibalanse&quot;&gt;Energibalanse&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href=&quot;https://fysikklab.no/sim/bohr-spekter&quot;&gt;Bohrs modell&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href=&quot;https://fysikklab.no/sim/hr-diagram&quot;&gt;HR-diagram&lt;/a&gt;&lt;/li&gt;&lt;/ul&gt;</description>
+    </item>
+    <item>
+      <title>Formelsamling for Fysikk 1 og 2</title>
+      <link>https://fysikklab.no/opplegg/formelsamling</link>
+      <guid isPermaLink="false">fysikklab-nytt-2026-11-28-formelsamling-for-fysikk-1-og-2</guid>
+      <pubDate>Sat, 28 Nov 2026 12:00:00 +0100</pubDate>
+      <description>&lt;p&gt;Formelsamling med filter, PDF-er for utskrift, nuklidetabell og interaktivt periodesystem.&lt;/p&gt;&lt;ul&gt;&lt;li&gt;&lt;a href=&quot;https://fysikklab.no/opplegg/formelsamling&quot;&gt;Formelsamlingen&lt;/a&gt;&lt;/li&gt;&lt;/ul&gt;</description>
+    </item>
+  </channel>
+</rss>
