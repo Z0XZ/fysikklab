@@ -6,7 +6,11 @@
 //   tekst(p)        oppgaveteksten (HTML)
 //   symbol, enhet   det eleven skal finne
 //   losning(p)      løsningsforslaget, en liste med linjer (HTML)
-//   scene(p, svar)  animasjonen med elevens svar: { omr, T, tegn(d, t) } i meter og sekunder (se js/spill/treff.js)
+//   scene(p, svar, foer)  animasjonen med elevens svar: { omr, T, tegn(d, t, foer) } i meter og sekunder (se js/spill/treff.js).
+//                   foer = true betyr startbildet før skuddet. Det skal ikke avsløre svaret: ingen fart, vinkel, avstand
+//                   eller vindusstørrelse som avhenger av riktig svar.
+//   skisse(p)       (valgfri) verdien startbildet tegnes med i stedet for riktig svar, når figuren ellers ville vist svaret
+//   info            (valgfri) kort teori i HTML, vises i en sammenleggbar boks under oppgaveteksten
 //   utfall(p, svar) en kort tekst om hvordan det gikk, for eksempel «Ballen landet 0,8 m for kort.»
 //
 // VIKTIG: I konkurransen trekker serveren tallene og regner ut fasit (bygg/supabase/spill.sql, fl_treff_brett).
@@ -113,10 +117,11 @@ const TREFF = (() => {
       gen: (r) => ({ h: r.tall(1, 5, 1), u: r.tall(1, 4, 1) }),
       fasit: (p) => p.u * Math.sqrt((2 * p.h) / g),
       symbol: "x", enhet: "m",
+      skisse: (p) => 0.8 * p.h,   // startbildet skal ikke vise vogna i riktig avstand
       tekst: (p) => `Du holder en ball ${k(p.h, 1)} m over et gulv. En vogn kommer kjørende mot deg med konstant fart ${k(p.u, 1)} m/s. Ballen skal lande midt i vogna. Hvor langt unna (vannrett) må midten av vogna være når du slipper ballen? Se bort fra luftmotstand og høyden på vogna.`,
       losning: (p) => { const tf = Math.sqrt((2 * p.h) / g); return ["Falltiden finner vi fra h = ½gt²: t = √(2h/g)", `t = √(2 · ${k(p.h, 1)} m / 9,81 m/s²) = ${t3(tf)} s`, `Vogna må kjøre x = ut = ${k(p.u, 1)} m/s · ${t3(tf)} s = ${t3(TYPER.slipp.fasit(p))} m mens ballen faller.`]; },
-      scene(p, x) {
-        const tf = Math.sqrt((2 * p.h) / g), x1 = Math.max(x, p.u * tf) * 1.2 + 1.2;
+      scene(p, x, foer) {
+        const tf = Math.sqrt((2 * p.h) / g), x1 = (foer ? x : Math.max(x, p.u * tf)) * 1.2 + 1.2;
         return {
           omr: { x0: -1.5, x1, y0: 0, y1: p.h * 1.25 }, T: tf + 0.3,
           tegn(d, t) {
@@ -238,10 +243,12 @@ const TREFF = (() => {
       gen: (r) => ({ h: r.heltall(50, 300, 10), v: r.heltall(100, 250, 5) }),
       fasit: (p) => (p.v / 3.6) * Math.sqrt((2 * p.h) / g),
       symbol: "x", enhet: "m",
+      skisse: (p) => p.h,   // startbildet skal ikke vise flyet i riktig avstand
       tekst: (p) => `Et lite fly flyr vannrett med farten ${p.v} km/h, ${p.h} m over bakken. Det skal slippe en nødpakke som skal lande på et merke på bakken. Hvor langt før merket (målt vannrett) må pakken slippes? Se bort fra luftmotstand.`,
       losning: (p) => { const tf = Math.sqrt((2 * p.h) / g); return [`Falltiden: t = √(2h/g) = √(2 · ${p.h} m / 9,81 m/s²) = ${t3(tf)} s`, `Pakken har samme vannrette fart som flyet: v = ${p.v} km/h / 3,6 = ${t3(p.v / 3.6)} m/s`, `x = vt = ${t3(p.v / 3.6)} m/s · ${t3(tf)} s = ${t3(TYPER.nodpakke.fasit(p))} m`]; },
-      scene(p, x) {
-        const v = p.v / 3.6, tf = Math.sqrt((2 * p.h) / g), fasit = v * tf, x0 = -Math.min(Math.max(x, fasit), 2.5 * fasit) * 1.15;
+      scene(p, x, foer) {
+        // Før skuddet lages vinduet bare ut fra x (skissen), ellers også ut fra hvor pakken lander
+        const v = p.v / 3.6, tf = Math.sqrt((2 * p.h) / g), fasit = foer ? x : v * tf, x0 = -Math.min(Math.max(x, fasit), 2.5 * fasit) * 1.15;
         return {
           omr: { x0, x1: 0.35 * fasit + 10, y0: 0, y1: p.h * 1.2 }, T: tf,
           tegn(d, t) {
@@ -260,6 +267,7 @@ const TREFF = (() => {
       gen: (r) => { const p = { th: r.heltall(20, 70, 5), L: r.heltall(10, 60) }; return p.th !== 45 ? p : null; },
       fasit: (p) => Math.sqrt((g * p.L) / sin(2 * p.th)),
       symbol: "v₀", enhet: "m/s",
+      skisse: (p) => Math.sqrt(10 * p.L),   // vinduet i startbildet skal ikke avhenge av riktig fart
       tekst: (p) => `Du kaster en ball fra bakken med vinkelen ${p.th}° over vannrett. Ballen skal lande på flagget, ${p.L} m unna på vannrett mark. Hvor stor må startfarten være? Se bort fra luftmotstand og høyden du kaster fra.`,
       losning: (p) => [`Flytiden: y = v₀ sin θ · t − ½gt² = 0 gir t = 2v₀ sin θ / g.`, "Kastlengden: L = v₀ cos θ · t = v₀² sin 2θ / g", `v₀ = √(gL / sin 2θ) = √(9,81 m/s² · ${p.L} m / sin ${2 * p.th}°) = ${t3(TYPER.flat.fasit(p))} m/s`],
       scene(p, v) { return kastScene(p, v, p.th, g); },
@@ -271,6 +279,7 @@ const TREFF = (() => {
       gen: (r) => { const p = { v: r.heltall(12, 25), L: r.heltall(8, 60) }; return (g * p.L) / (p.v * p.v) < 0.9 && (g * p.L) / (p.v * p.v) > 0.25 ? p : null; },
       fasit: (p) => { const a = (0.5 * Math.asin((g * p.L) / (p.v * p.v))) / RAD; return [a, 90 - a]; },
       symbol: "θ", enhet: "°",
+      skisse: () => 45,
       tekst: (p) => `Du kaster en ball fra bakken med farten ${p.v} m/s. Ballen skal lande på flagget, ${p.L} m unna på vannrett mark. Hvilken vinkel over vannrett må du kaste med? (Det finnes to svar. Begge gir full uttelling.) Se bort fra luftmotstand.`,
       losning: (p) => { const [a, b] = TYPER.vinkel.fasit(p); return ["Kastlengden er L = v₀² sin 2θ / g, så sin 2θ = gL/v₀².", `sin 2θ = 9,81 m/s² · ${p.L} m / (${p.v} m/s)² = ${t3((g * p.L) / (p.v * p.v))}`, `2θ = ${t3(2 * a)}° eller 180° − ${t3(2 * a)}° = ${t3(2 * b)}°, så θ = ${t3(a)}° eller θ = ${t3(b)}°`]; },
       scene(p, th) { return kastScene(p, p.v, th, g); },
@@ -282,6 +291,7 @@ const TREFF = (() => {
       gen: (r) => { const p = { h0: r.tall(1.8, 2.4, 1), th: r.heltall(45, 60, 5), L: r.tall(4, 7, 1) }; return p.h0 + p.L * tan(p.th) - 3.05 > 0.3 ? p : null; },
       fasit: (p) => Math.sqrt((g * p.L * p.L) / (2 * cos(p.th) ** 2 * (p.h0 + p.L * tan(p.th) - 3.05))),
       symbol: "v₀", enhet: "m/s",
+      skisse: () => 9,
       tekst: (p) => `Du kaster en basketball fra høyden ${k(p.h0, 1)} m over gulvet, med vinkelen ${p.th}° over vannrett. Midten av kurven er 3,05 m over gulvet og ${k(p.L, 1)} m unna (vannrett). Hvor stor må startfarten være for at ballen skal gå midt i kurven? Se bort fra luftmotstand.`,
       losning: (p) => ["Baneformelen: y = h₀ + x tan θ − gx² / (2v₀² cos² θ)", `Med x = ${k(p.L, 1)} m og y = 3,05 m: v₀ = √(gL² / (2cos² θ · (h₀ + L tan θ − 3,05 m)))`, `v₀ = ${t3(TYPER.kurv.fasit(p))} m/s`],
       scene(p, v) {
@@ -304,6 +314,7 @@ const TREFF = (() => {
       gen: (r) => { const p = { s: r.tall(1, 3, 1), t: r.tall(0.6, 1.8, 2), th: r.heltall(25, 65, 5), L: r.heltall(10, 40) }; const gp = (2 * p.s) / (p.t * p.t); return p.th !== 45 && gp >= 1 && gp <= 30 ? p : null; },
       fasit: (p) => Math.sqrt((((2 * p.s) / (p.t * p.t)) * p.L) / sin(2 * p.th)),
       symbol: "v₀", enhet: "m/s",
+      skisse: (p) => Math.sqrt(10 * p.L),
       tekst: (p) => `Du er på en ukjent planet uten atmosfære. Du slipper en stein fra ${k(p.s, 1)} m høyde, og den bruker ${k(p.t, 2)} s ned til bakken. Nå skal du kaste en ball fra bakken med vinkelen ${p.th}° over vannrett, slik at den lander på flagget ${p.L} m unna på vannrett mark. Hvor stor må startfarten være?`,
       losning: (p) => { const gp = (2 * p.s) / (p.t * p.t); return [`Tyngdeakselerasjonen: s = ½gt² gir g = 2s/t² = 2 · ${k(p.s, 1)} m / (${k(p.t, 2)} s)² = ${t3(gp)} m/s²`, "Kastlengden: L = v₀² sin 2θ / g", `v₀ = √(gL / sin 2θ) = √(${t3(gp)} m/s² · ${p.L} m / sin ${2 * p.th}°) = ${t3(TYPER.planet.fasit(p))} m/s`]; },
       scene(p, v) { return kastScene(p, v, p.th, (2 * p.s) / (p.t * p.t), true); },
@@ -315,6 +326,7 @@ const TREFF = (() => {
       gen: (r) => ({ u: r.tall(2, 6, 1), x0: r.heltall(10, 30), th: r.heltall(30, 60, 5) }),
       fasit: (p) => { const a = 2 * sin(p.th) * cos(p.th), b = -2 * p.u * sin(p.th), c = -g * p.x0; return (-b + Math.sqrt(b * b - 4 * a * c)) / (2 * a); },
       symbol: "v₀", enhet: "m/s",
+      skisse: (p) => Math.sqrt(10 * (p.x0 + 3 * p.u)),
       tekst: (p) => `En vogn kjører bort fra deg i en rett linje med konstant fart ${k(p.u, 1)} m/s. Akkurat når midten av vogna er ${p.x0} m unna, kaster du en ball fra bakken med vinkelen ${p.th}° over vannrett, rett etter vogna. Ballen skal lande midt i vogna. Hvor stor må startfarten være? Se bort fra luftmotstand og høyden på vogna.`,
       losning: (p) => ["Flytiden: t = 2v₀ sin θ / g. På den tiden må ballen komme like langt som vogna: v₀ cos θ · t = x₀ + ut.", "Innsatt: (2 sin θ cos θ)·v₀² − (2u sin θ)·v₀ − g x₀ = 0. Det er en andregradslikning i v₀.", `Den positive løsningen er v₀ = ${t3(TYPER.vogn.fasit(p))} m/s`],
       scene(p, v) {

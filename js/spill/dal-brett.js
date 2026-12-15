@@ -159,13 +159,13 @@
     const pad = 0.05 * (x1 - x0);
     return {
       omr: { x0: x0 - pad - (oppsett.venstre || 0), x1: x1 + pad, y0: 0, y1: Math.max(y1 * 1.2, (x1 - x0) / 4) }, T: B[B.length - 1].t,
-      tegn(d, t) {
+      tegn(d, t, foer) {
         d.bakke();
         tegnSpor(d, oppsett.segs);
         if (oppsett.pynt) oppsett.pynt(d);
         const b = ved(B, t);
         vogn(d, b);
-        maaler(d, b, oppsett.gmaaler);
+        if (!foer) maaler(d, b, oppsett.gmaaler);   // før skuddet ville måleren vist startfarten (svaret på katapulten)
       },
     };
   }
@@ -178,6 +178,7 @@
       gen: (r) => ({ h1: r.heltall(10, 40), v1: r.tall(3, 12, 1) }),
       fasit: (p) => p.h1 + (p.v1 * p.v1) / (2 * g),
       symbol: "h₀", enhet: "m",
+      skisse: (p) => 1.25 * p.h1,   // startbildet skal ikke vise riktig høyde
       tekst: (p) => `Du designer en berg-og-dal-bane. Vogna starter i ro på toppen av den første bakken og triller ned uten friksjon. Den neste bakken er ${p.h1} m høy, og vogna skal passere toppen av den med farten ${k(p.v1, 1)} m/s. Hvor høy må den første bakken være?`,
       losning: (p) => ["Mekanisk energi er bevart: mgh₀ = mgh₁ + ½mv₁², så h₀ = h₁ + v₁²/(2g).", `h₀ = ${p.h1} m + (${k(p.v1, 1)} m/s)² / (2 · 9,81 m/s²) = ${t3(NYE.topp.fasit(p))} m`],
       scene(p, h0) {
@@ -229,12 +230,15 @@
       },
       fasit: (p) => p.h1 + (p.F * p.L) / (p.m * g),
       symbol: "h₀", enhet: "m",
+      skisse: (p) => 1.25 * p.h1,
       tekst: (p) => `En vogn med massen ${p.m} kg starter i ro. Fra starten til toppen av neste bakke er sporet ${p.L} m langt, og friksjonen bremser vogna med en konstant kraft på ${p.F} N hele veien. Toppen av bakken er ${p.h1} m over bakken. Vogna skal akkurat så vidt komme opp på toppen. Hvor høyt må vogna starte?`,
       losning: (p) => ["Den potensielle energien i starten går til potensiell energi på toppen og til friksjonsarbeid: mgh₀ = mgh₁ + FL.", "Det gir h₀ = h₁ + FL/(mg).", `h₀ = ${p.h1} m + ${p.F} N · ${p.L} m / (${p.m} kg · 9,81 m/s²) = ${t3(NYE.friksjon.fasit(p))} m`],
+      // Sporet er L langt fra starten til toppen uansett h₀. Startbakken går a vannrett, og det rette stykket b blir
+      // det som er igjen. Ingen mål i figuren avhenger av riktig svar. (gen sikrer b ≥ 10 m når h₀ er riktig.)
       spor(p, h0) {
-        const hf = NYE.friksjon.fasit(p), a = 1.2 * hf, c = 1.2 * p.h1, b = p.L - Math.sqrt(2.44) * (hf + p.h1), tap = p.F / p.m;
+        const a = 1.2 * p.h1, c = 1.2 * p.h1, b = Math.max(1, p.L - Math.hypot(a, h0) - Math.hypot(c, p.h1)), tap = p.F / p.m;
         const x2 = a + b, x3 = x2 + c, x4 = x3 + 5;
-        return { segs: [linje(0, h0, a, 0, tap), linje(a, 0, x2, 0, tap), linje(x2, 0, x3, p.h1, tap), linje(x3, p.h1, x4, p.h1, tap), linje(x4, p.h1, x4 + c, 0, tap), linje(x4 + c, 0, x4 + c + 8, 0, tap)], x3, x4 };
+        return { lengde: Math.hypot(a, h0) + b + Math.hypot(c, p.h1), segs: [linje(0, h0, a, 0, tap), linje(a, 0, x2, 0, tap), linje(x2, 0, x3, p.h1, tap), linje(x3, p.h1, x4, p.h1, tap), linje(x4, p.h1, x4 + c, 0, tap), linje(x4 + c, 0, x4 + c + 8, 0, tap)], x3, x4 };
       },
       scene(p, h0) {
         const sp = NYE.friksjon.spor(p, h0);
@@ -245,7 +249,7 @@
         const sp = NYE.friksjon.spor(p, h0), kj = kjor(sp.segs, 0);
         const forbi = kj.bilder.some((b) => b.x > sp.x3 + 0.1);
         if (!forbi) { const y = (kj.snu || kj.bilder[kj.bilder.length - 1]).y; return y < 0.05 ? "Vogna stoppet før den kom til bakken." : `Vogna stoppet ${t3(p.h1 - y, 2)} m under toppen og trillet tilbake.`; }
-        const v2 = 2 * g * (h0 - p.h1) - 2 * (p.F / p.m) * (Math.hypot(1.2 * NYE.friksjon.fasit(p), h0) + p.L - Math.hypot(1.2 * NYE.friksjon.fasit(p), NYE.friksjon.fasit(p)));
+        const v2 = 2 * g * (h0 - p.h1) - 2 * (p.F / p.m) * sp.lengde;
         return `Vogna kom over toppen med farten ${k(Math.sqrt(Math.max(v2, 0)), 1)} m/s. Den skulle akkurat så vidt komme opp.`;
       },
     },
@@ -255,6 +259,10 @@
       fasit: (p) => (2 * p.m * g * p.h) / (p.x * p.x) / 1000,
       symbol: "k", enhet: "kN/m",
       tekst: (p) => `En vogn med massen ${p.m} kg skytes ut av en fjær som er trykket sammen ${k(p.x, 1)} m. Så kjører vogna rett opp i et tårn som er ${p.h} m høyt. Den skal akkurat så vidt komme opp på toppen av tårnet. Hvor stor må fjærkonstanten være? Se bort fra friksjon.`,
+      info:
+        "<p><strong>Fjærkraft.</strong> Jo mer du trykker sammen (eller strekker) en fjær, jo hardere skyver den tilbake. For de fleste fjærer er kraften proporsjonal med sammentrykningen <i>x</i>: <strong><i>F</i> = <i>kx</i></strong> (Hookes lov). Fjærkonstanten <i>k</i> måles i N/m og forteller hvor stiv fjæra er. En fjær med <i>k</i> = 2000 N/m trenger en kraft på 2000 N for å trykkes sammen 1 m.</p>" +
+        "<p><strong>Fjærenergi.</strong> Arbeidet du gjør når du trykker sammen fjæra, lagres som elastisk potensiell energi. Kraften vokser jevnt fra 0 til <i>kx</i>, så arbeidet er arealet av trekanten under <i>F</i>–<i>x</i>-grafen: <strong><i>E</i><sub>p</sub> = ½<i>kx</i>²</strong>. Når fjæra slippes, blir denne energien til bevegelsesenergi, som igjen kan bli potensiell energi i tyngdefeltet.</p>" +
+        "<p>Legg merke til kvadratet: trykker du fjæra dobbelt så langt sammen, lagrer den fire ganger så mye energi.</p>",
       losning: (p) => ["Fjærenergien blir potensiell energi på toppen: ½kx² = mgh, så k = 2mgh/x².", `k = 2 · ${p.m} kg · 9,81 m/s² · ${p.h} m / (${k(p.x, 1)} m)² = ${t3(NYE.katapult.fasit(p) * 1000)} N/m = ${t3(NYE.katapult.fasit(p))} kN/m`],
       scene(p, kk) {
         const v0 = p.x * Math.sqrt((kk * 1000) / p.m), b = p.h / Math.tan(70 * RAD), x1 = 8 + b, x2 = x1 + 6;
@@ -303,6 +311,7 @@
       gen: (r) => ({ r: r.heltall(5, 15), n: r.tall(0.5, 2, 1) }),
       fasit: (p) => 2 * p.r + ((p.n + 1) * p.r) / 2,
       symbol: "h₀", enhet: "m",
+      skisse: (p) => 2.5 * p.r,   // lavere enn alle riktige svar
       tekst: (p) => `Vogna starter i ro og triller ned i en loop med radius ${p.r} m, uten friksjon. På toppen av loopen skal passasjerene kjenne en normalkraft fra setet som er ${k(p.n, 1)} ganger tyngden sin (${k(p.n, 1)} g). Hvor høyt over bunnen av loopen må vogna starte?`,
       losning: (p) => ["På toppen virker både tyngden og normalkraften nedover, mot sentrum: mg + N = mv²/r. Med N = n · mg blir v² = (n + 1)gr.", "Energibevaring fra starten til toppen (høyden 2r): mgh₀ = mg · 2r + ½mv², så h₀ = 2r + (n + 1)r/2.",
         `h₀ = 2 · ${p.r} m + (${k(p.n, 1)} + 1) · ${p.r} m / 2 = ${t3(NYE.loop.fasit(p))} m`],
@@ -326,6 +335,7 @@
       gen: (r) => ({ h: r.heltall(15, 50), n: r.tall(3, 5, 1) }),
       fasit: (p) => (2 * p.h) / (p.n - 1),
       symbol: "r", enhet: "m",
+      skisse: (p) => 1.2 * p.h,   // større enn alle riktige svar
       tekst: (p) => `Vogna starter i ro ${p.h} m over bunnen av en dump og triller ned uten friksjon. Bunnen av dumpa er formet som en sirkelbue. Passasjerene skal ikke kjenne mer enn ${k(p.n, 1)} g, altså skal normalkraften fra setet være høyst ${k(p.n, 1)} ganger tyngden. Hvor liten kan radien i bunnen av dumpa være?`,
       losning: (p) => ["Farten i bunnen: ½mv² = mgh, så v² = 2gh.", "I bunnen er N − mg = mv²/r. Med N = n · mg blir (n − 1)g = 2gh/r, så r = 2h/(n − 1).", `r = 2 · ${p.h} m / (${k(p.n, 1)} − 1) = ${t3(NYE.dump.fasit(p))} m`],
       scene(p, r) {
@@ -349,6 +359,7 @@
       gen: (r) => ({ H: r.heltall(10, 30), r: r.heltall(10, 40) }),
       fasit: (p) => p.H + p.r / 2,
       symbol: "h₀", enhet: "m",
+      skisse: (p) => p.H + 3,   // lavere enn alle riktige svar
       tekst: (p) => `Toppen av en bakke ligger ${p.H} m over bakken. Akkurat på toppen krummer sporet som en sirkel med radius ${p.r} m. Passasjerene skal kjenne seg vektløse akkurat på toppen. Vogna starter i ro og triller uten friksjon. Hvor høyt må vogna starte?`,
       losning: (p) => ["Vektløs betyr at normalkraften er null. Da er tyngden alene sentripetalkraften: mg = mv²/r, så v² = gr.", "Energibevaring: mgh₀ = mgH + ½mv² = mgH + ½mgr, så h₀ = H + r/2.", `h₀ = ${p.H} m + ${p.r} m / 2 = ${t3(NYE.vektlos.fasit(p))} m`],
       scene(p, h0) {
@@ -377,6 +388,7 @@
       },
       fasit: (p) => Math.atan((p.v / 3.6) ** 2 / (g * p.r)) / RAD,
       symbol: "θ", enhet: "°",
+      skisse: () => 30,
       tekst: (p) => `Vogna kjører gjennom en sving med radius ${p.r} m med farten ${p.v} km/h. Sporet skal doseres (helle innover i svingen) slik at passasjerene verken blir presset utover eller innover i setet. Hvor stor må doseringsvinkelen θ være?`,
       losning: (p) => {
         const v = p.v / 3.6;
@@ -386,7 +398,7 @@
         const a = (p.v / 3.6) ** 2 / p.r, alfa = Math.atan(a / g), tr = th * RAD, T = 2;
         return {
           omr: { x0: -7, x1: 7, y0: 0, y1: 6.5 }, T,
-          tegn(d, t) {
+          tegn(d, t, foer) {
             const { c, f, X, Y } = d;
             d.bakke();
             // Sporet i snitt: heller opp mot høyre (utsiden av svingen). Sentrum av svingen er til venstre.
@@ -406,7 +418,7 @@
             c.strokeStyle = f.blekk; c.lineWidth = 1.5; c.beginPath(); c.moveTo(X(px), Y(py)); c.lineTo(X(lx), Y(ly)); c.stroke();
             c.fillStyle = f.f2; c.beginPath(); c.arc(X(lx), Y(ly), 5, 0, 2 * Math.PI); c.fill();
             d.tekst(X(-6.5), Y(5.8), "← sentrum av svingen", "left", f.dempet, 12);
-            d.tekst(X(6.5), Y(5.8), `θ = ${t3(th)}°`, "right", f.blekk, 13);
+            d.tekst(X(6.5), Y(5.8), foer ? "θ = ?" : `θ = ${t3(th)}°`, "right", f.blekk, 13);
           },
         };
       },

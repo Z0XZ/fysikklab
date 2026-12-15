@@ -23,7 +23,7 @@
 
   // ------------------------------------------------------------ Tegning
   const lerret = $("tr-lerret");
-  const l = Sim.lerret(lerret, () => tegnScene(S.siste || null, S.sisteT || 0));
+  const l = Sim.lerret(lerret, () => tegnScene(S.siste || null, S.sisteT || 0, S.foer));
   // Tegner i verdenskoordinater (meter). Bakken (y = 0) ligger nede, og skalaen er lik i begge retninger.
   function tegner(omr) {
     const c = l.ctx, f = l.f, B = l.b, H = l.h, m = 24;
@@ -124,14 +124,15 @@
     };
     return d;
   }
-  function tegnScene(sc, t = 0) {
+  // foer = true: startbildet før skuddet. Da skal scenen ikke vise noe som avslører svaret (fart, vinkel o.l.).
+  function tegnScene(sc, t = 0, foer = false) {
     // Husk scenen før vi sjekker størrelsen: første gang siden lastes har lerretet ennå ikke fått størrelse,
     // og da tegnes scenen når Sim.lerret kaller tilbake etter tilpassingen.
-    S.siste = sc; S.sisteT = t;
+    S.siste = sc; S.sisteT = t; S.foer = foer;
     if (!l.b) return;
     l.tom();
     if (!sc) return;
-    sc.tegn(tegner(sc.omr), t);
+    sc.tegn(tegner(sc.omr), t, foer);
   }
 
   function animer(sc, ferdig) {
@@ -156,6 +157,10 @@
     const T = TYPER[b.type];
     $("tr-tittel").textContent = overskrift || T.navn;
     $("tr-oppg").innerHTML = T.tekst(b.p);
+    // Kort teori til brett som bruker noe som ikke står i alle læreverk (T.info er HTML)
+    const inf = info();
+    inf.hidden = !T.info; inf.open = false;
+    $("tr-info-innhold").innerHTML = T.info || "";
     $("tr-symbol").textContent = T.symbol + " =";
     $("tr-enhet").textContent = T.enhet;
     const inn = $("tr-svar");
@@ -169,8 +174,10 @@
     $("tr-resultat").innerHTML = ""; $("tr-resultat").className = "treff-resultat";
     $("tr-los").hidden = true; $("tr-los").open = false;
     $("tr-igjen").hidden = true; $("tr-neste").hidden = true;
-    // Startbildet: scenen uten skudd (skalaen er laget ut fra riktig svar, men ingenting vises av det)
-    tegnScene(T.scene(b.p, T.deler ? fasitFor(b) : forste(fasitFor(b))), 0);
+    // Startbildet: scenen uten skudd. Brett der figuren ville vist svaret (for eksempel høyden på startbakken)
+    // har T.skisse(p), en verdi som ikke avhenger av svaret. Ellers tegnes scenen med riktig svar, men med foer = true.
+    const start = T.skisse ? T.skisse(b.p) : T.deler ? fasitFor(b) : forste(fasitFor(b));
+    tegnScene(T.scene(b.p, start, true), 0, true);   // scene(p, svar, foer): foer = startbildet
   }
   // Beholderen for svarfeltene til brett med flere deler. Lages i skjemaet hvis siden ikke har den.
   function deler() {
@@ -178,7 +185,17 @@
     if (!el) { el = document.createElement("span"); el.id = "tr-deler"; el.className = "treff-deler"; $("tr-skjema").insertBefore(el, $("tr-skyt")); }
     return el;
   }
-  const retningTekst = (x) => (x < 0 ? "inn i skjermen (⊗)" : "ut av skjermen (⊙)");
+  // Teoriboksen lages rett under oppgaveteksten første gang den trengs
+  function info() {
+    let el = $("tr-info");
+    if (!el) {
+      el = document.createElement("details"); el.id = "tr-info"; el.className = "treff-los treff-info";
+      el.innerHTML = '<summary>Litt teori</summary><div id="tr-info-innhold"></div>';
+      $("tr-oppg").after(el);
+    }
+    return el;
+  }
+  const retningTekst =(x) => (x < 0 ? "inn i skjermen (⊗)" : "ut av skjermen (⊙)");
   // Leser svaret: et tall, eller en liste for brett med flere deler. Gir { svar } eller { feil }.
   function lesSvar(T) {
     if (!T.deler) {

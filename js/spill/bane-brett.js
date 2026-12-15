@@ -166,6 +166,7 @@
       },
       fasit: (p) => (Math.cbrt((G * p.M * 1e24 * (p.T * 3600) ** 2) / (4 * Math.PI * Math.PI)) - p.R * 1e6) / 1000,
       symbol: "h", enhet: "km",
+      skisse: (p) => p.R * 1000,   // startbildet: vinduet lages ut fra r = 2R, ikke fra riktig svar
       tekst: (p) => `En planet har massen ${k(p.M, 1)} · 10²⁴ kg og radien ${k(p.R, 1)} · 10⁶ m, og den roterer én gang rundt sin egen akse på ${k(p.T, 1)} timer. En satellitt over ekvator skal hele tiden stå rett over den samme bakkestasjonen. Hvor høyt over overflaten må satellitten gå?`,
       losning: (p) => {
         const T = p.T * 3600, r = (NYE.stille.fasit(p) * 1000) + p.R * 1e6;
@@ -174,17 +175,18 @@
           `h = r − R = ${vit(r)} m − ${k(p.R, 1)} · 10⁶ m = ${t3(NYE.stille.fasit(p))} km`];
       },
       scene(p, h) {
-        const GM = G * p.M * 1e24, R = p.R * 1e6, T = p.T * 3600, rf = R + NYE.stille.fasit(p) * 1000, r = R + Math.max(h, 0) * 1000;
-        const wp = TO_PI / T, ws = Math.sqrt(GM / r ** 3), rv = Math.max(rf, Math.min(r, 1.8 * rf));
+        // Vinduet avhenger bare av svaret eleven ga (og R), så startbildet viser ikke riktig høyde
+        const GM = G * p.M * 1e24, R = p.R * 1e6, T = p.T * 3600, r = R + Math.max(h, 0) * 1000;
+        const wp = TO_PI / T, ws = Math.sqrt(GM / r ** 3), rv = Math.max(1.5 * R, Math.min(r, 30 * R));
         return {
           omr: vindu(1.15 * rv), T,
-          tegn(d, t) {
+          tegn(d, t, foer) {
             const v0 = Math.PI / 2, vp = v0 + wp * t, vs = v0 + ws * t;
-            sirkel(d, r, d.f.dempet);
+            if (!foer) sirkel(d, r, d.f.dempet);
             planet(d, R, "", vp);
             // Linja rett opp fra bakkestasjonen
             d.linje(R * Math.cos(vp), R * Math.sin(vp), 1.12 * rv * Math.cos(vp), 1.12 * rv * Math.sin(vp), true);
-            satellitt(d, r * Math.cos(vs), r * Math.sin(vs));
+            if (!foer) satellitt(d, r * Math.cos(vs), r * Math.sin(vs));
             d.tekst(12, 16, `t = ${k(t / 3600, 1)} h av ${k(p.T, 1)} h`, "left", d.f.blekk, 14);
           },
         };

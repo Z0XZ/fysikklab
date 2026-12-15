@@ -42,6 +42,10 @@ for (const { side, baner, lager } of spillsider().filter((s) => !bare || s.side 
     for (const type of TREFF.BANER[bane].brett) {
       const T = TREFF.TYPER[type];
       await p.selectOption("#tr-type", type); await p.waitForTimeout(80);
+      // Teoriboksen vises bare på brett med info, og med riktig innhold
+      const infoSynlig = await p.isVisible("#tr-info");
+      sjekk(infoSynlig === !!T.info, `${side}/${type}: teoriboksen er ${infoSynlig ? "synlig" : "skjult"}`);
+      if (T.info) sjekk((await p.innerHTML("#tr-info-innhold")) === T.info, `${side}/${type}: feil innhold i teoriboksen`);
       await svar(p, T, T.deler ? T.deler.map(() => 1) : [1]); await skyt(p);
       const fasit = lesFasit(await p.textContent("#tr-los-innhold strong"));
       await p.click("#tr-igjen"); await p.waitForTimeout(50);

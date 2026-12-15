@@ -1486,6 +1486,7 @@ h2[data-tid]::after { content: attr(data-tid); display: inline-block; vertical-a
 .treff-los { margin: .75rem 1.1rem 1rem; }
 .treff-los summary { cursor: pointer; font-weight: 600; }
 .treff-los p { margin: .4rem 0; }
+.treff-info { margin: -.25rem 1.1rem .75rem; max-width: 70ch; }
 .treff-spill > :last-child { margin-bottom: 1rem; }
 .treff-boks { margin: 1.25rem 0; padding: 1rem 1.2rem; background: var(--flate); border: 1px solid var(--rute-sterk); border-radius: 6px; }
 .treff-boks h2 { margin-top: 0; font-size: 1.2rem; }
