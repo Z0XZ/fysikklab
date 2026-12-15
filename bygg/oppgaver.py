@@ -267,7 +267,14 @@ def side_oversikt():
             deler.append(f'<div class="tema-blokk">\n<h2>{fnavn} · {kap}</h2>\n<ul class="opg-temaliste">\n{kort}\n</ul>\n</div>')
     return hode("Oppgaver i fysikk", "Regneoppgaver i Fysikk 1 og Fysikk 2 med nye tall hver gang: hele Fysikk 1, og i Fysikk 2 mekanikk, gravitasjon, relativitet, felt, induksjon og kvantefysikk. Sjekk svaret med enhet og gjeldende siffer, og se løsningsforslaget.", "Oppgaver i fysikk", ekstra_skript="filter.js,") + f"""<h1>Oppgaver i fysikk</h1>
 <p class="ingress" data-sokhint="For eksempel friksjon, kast eller halveringstid">Regneoppgaver med nye tall hver gang. Skriv svaret med enhet, og få beskjed med en gang om det er riktig. Mange vanlige feil får en egen tilbakemelding, for eksempel hvis du har byttet om sin og cos eller glemt å regne om til kelvin.</p>
-<p class="opg-laererlenke"><a class="knapp" href="prove.html">Lag prøve</a> <a class="knapp" href="eksamen.html">Tidligere eksamener i Fysikk 2</a> <a class="knapp lys" href="laerer.html">For lærere: lag et oppgavesett</a></p>
+<div class="opg-prover">
+<h2>Prøver og eksamen</h2>
+<ul class="opg-temaliste">
+  <li><a class="f1" href="prove.html"><strong>Øv til heldagsprøve eller eksamen</strong><span>Lag en øvingsprøve med nye tall i Fysikk 1 eller Fysikk 2. Velg kapitlene dere har hatt og hvor lang prøven skal være.</span></a></li>
+  <li><a class="f2" href="eksamen.html"><strong>Tidligere eksamener i Fysikk 2</strong><span>Udir-eksamenene fra V2023 til V2026 med egne figurer, løsningsforslag og egenvurdering.</span></a></li>
+</ul>
+<p class="opg-laererlenke"><a class="knapp lys" href="laerer.html">For lærere: lag et oppgavesett</a></p>
+</div>
 
 {chr(10).join(deler)}
 

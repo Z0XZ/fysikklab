@@ -1556,3 +1556,7 @@ h2[data-tid]::after { content: attr(data-tid); display: inline-block; vertical-a
 .nytt-type.nytt-forbedret { color: var(--f2); background: transparent; border: 1px solid var(--f2); }
 .nytt-type.nytt-rettet { color: var(--dempet); background: transparent; border: 1px solid var(--rute-sterk); }
 .nytt-lenker { font-size: .9375rem; }
+.del-lenker { display: flex; flex-wrap: wrap; gap: 0 1.75rem; margin: 0; }
+.opg-prover { margin: 1.5rem 0 1rem; }
+.opg-prover h2 { margin-bottom: .75rem; }
+.opg-prover .opg-temaliste { margin-bottom: .75rem; }

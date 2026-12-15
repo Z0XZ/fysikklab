@@ -25,6 +25,9 @@ DOMENE = "https://fysikklab.no/"
 DAGER_NY = 30   # brukes i js/tema.js (NY_DAGER) – endre begge steder
 
 NYTT = [
+    dict(dato="2026-12-15", type="Forbedret", fag="begge", tittel="Prøver og eksamen er lettere å finne",
+         tekst="«Øv til heldagsprøve eller eksamen» og «Tidligere eksamener i Fysikk 2» har fått egne kort under Undervisningsopplegg og Til læreren, lenker på forsiden og en egen del øverst på Oppgaver-siden.",
+         sider=[("oppgaver/prove", "Øv til heldagsprøve eller eksamen"), ("oppgaver/eksamen", "Tidligere eksamener i Fysikk 2")]),
     dict(dato="2026-12-15", type="Forbedret", fag="begge", tittel="Fysikkspillene: startbildet røper ikke svaret",
          tekst="Før eleven har svart, viser figurene i spillene verken fart, vinkel, høyde eller avstand som avslører svaret. Katapulten i Berg-og-dal-banen har fått en kort teoriboks om fjærkraft og fjærenergi, siden det ikke står i alle læreverk.",
          sider=[("spill/berg-og-dalbane", "Berg-og-dal-banen"), ("spill/treff-maalet", "Treff målet"), ("spill/rett-i-bane", "Rett i bane")]),
@@ -57,7 +60,7 @@ NYTT = [
          sider=[("oppgaver/eksamen", "Eksamensøving")]),
     dict(dato="2026-12-09", type="Nytt", fag="begge", tittel="Øv til heldagsprøve",
          tekst="Elevene velger Del 1 og Del 2, kapitler og varighet, og får en prøve med nye tall. Etterpå får de tilpasset øving på det de bommet på.",
-         sider=[("oppgaver/heldag", "Øv til heldagsprøve")]),
+         sider=[("oppgaver/prove", "Øv til heldagsprøve")]),
     dict(dato="2026-12-09", type="Nytt", fag="", tittel="Meld fra om feil på alle sider",
          tekst="Nederst på hver side er det en lenke for å melde fra om feil eller komme med ønsker. Ingen innlogging, og e-post er valgfritt.",
          sider=[("laerer/", "Til læreren")]),
