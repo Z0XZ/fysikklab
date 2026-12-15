@@ -151,3 +151,22 @@
     }
   });
 })();
+
+// Innhold som bare gjelder deler av året: data-maaneder="11,12" vises bare i november og desember.
+// Elementet bør ha hidden i HTML-en, så det ikke blinker fram utenfor sesongen.
+// Og: en lenke til #id inne i en sammenleggbar <details> (for eksempel laerer/#spill) åpner boksen.
+(function () {
+  const vis = () => {
+    const m = new Date().getMonth() + 1;
+    for (const el of document.querySelectorAll("[data-maaneder]"))
+      el.hidden = !el.dataset.maaneder.split(",").map(Number).includes(m);
+  };
+  const apne = () => {
+    if (!location.hash) return;
+    let el; try { el = document.querySelector(decodeURIComponent(location.hash)); } catch (e) { return; }
+    const d = el && el.closest("details");
+    if (d && !d.open) { d.open = true; el.scrollIntoView(); }
+  };
+  document.addEventListener("DOMContentLoaded", () => { vis(); apne(); });
+  window.addEventListener("hashchange", apne);
+})();

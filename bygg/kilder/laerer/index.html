@@ -7,66 +7,29 @@ script: -
 meny: laerer/
 ---
 <h1>Til læreren</h1>
-<p class="ingress">Alt på fysikklab.no er gratis og laget for å brukes i timen, i Fysikk 1 og Fysikk 2. Her er ressursene som er laget for deg som lærer, og en kort forklaring av hvordan siden er bygd opp.</p>
+<p class="ingress">Alt på fysikklab.no er gratis og laget for å brukes i timen, i Fysikk 1 og Fysikk 2. Her er verktøyene og ressursene som er laget for deg som lærer. Veiledningen står nederst.</p>
 
-<!-- nytt --><!-- /nytt -->
-
-<div class="tekst opplegg">
-  <h2>Slik er siden bygd opp</h2>
+<nav class="laerer-verktoy" aria-label="Verktøy for lærere">
   <ul>
-    <li><strong><a href="../simuleringer">Simuleringer</a>:</strong> Hver simulering har oppgaver og løsningsforslag på samme side. Oppgavene følger tre steg: elevene gjetter først, tester i simuleringen og forklarer til slutt. Nederst står en del «Til læreren» med tips til bruken.</li>
-    <li><strong><a href="../undervisningsopplegg">Undervisningsopplegg</a>:</strong> Forsøk med tidsbruk, utstyr og måletabeller, ferdige økter på 90 minutter, repetisjonssider og begrepstester.</li>
-    <li><strong><a href="../spill/">Fysikkspill</a>:</strong> Spill der elevene må regne riktig for å vinne, med øvemodus og konkurranse med toppliste. De ligger også øverst på <a href="../simuleringer">Simuleringer</a>, og simuleringer om samme tema lenker til dem. Se <a href="#spill">Fysikkspill i timen</a> lenger ned.</li>
-    <li><strong><a href="../programmering">Programmering</a>:</strong> Python i fysikk. Koden kan kjøres rett i nettleseren, uten installasjon.</li>
-    <li><strong>Elevark:</strong> Mange sider har knappen «Last ned elevark (PDF)». Elevarket har oppgavene uten fasit og er klart til utskrift.</li>
-    <li><strong>Personvern:</strong> Ingen innlogging, informasjonskapsler eller sporing. Elevene trenger ingen konto.</li>
+    <li><a href="../avstemning/laerer"><svg class="sim-ikon" viewBox="0 0 120 72" aria-hidden="true"><rect class="strek-dempet" x="10" y="8" width="62" height="46" rx="3" style="fill:none"/><path class="strek-blekk" d="M20 44V36M32 44V22M44 44V30M56 44V16" style="stroke-width:5"/><rect class="strek-dempet" x="82" y="22" width="26" height="44" rx="4" style="fill:none"/><circle class="fyll-f2" cx="95" cy="38" r="5"/><path class="strek-dempet" d="M89 52H101" style="fill:none"/></svg><span>Avstemning</span></a></li>
+    <li><a href="../oppgaver/laerer"><svg class="sim-ikon" viewBox="0 0 120 72" aria-hidden="true"><rect class="strek-dempet" x="12" y="6" width="56" height="60" rx="3" style="fill:none"/><path class="strek-blekk" d="M20 18H58M20 28H52M20 38H56" style="stroke-width:2"/><path class="strek-f2" d="M20 52l4 4 8-9" style="stroke-width:2.5;fill:none"/><rect class="strek-dempet" x="78" y="14" width="30" height="30" rx="5" style="fill:none"/><circle class="fyll-f1" cx="86" cy="22" r="2.6"/><circle class="fyll-f1" cx="93" cy="29" r="2.6"/><circle class="fyll-f1" cx="100" cy="36" r="2.6"/><path class="strek-f1" d="M82 58H104M98 52l6 6-6 6" style="stroke-width:2;fill:none"/></svg><span>Lag oppgavesett</span></a></li>
+    <li><a href="../oppgaver/prove"><svg class="sim-ikon" viewBox="0 0 120 72" aria-hidden="true"><rect class="strek-dempet" x="30" y="6" width="60" height="60" rx="3" style="fill:none"/><path class="strek-blekk" d="M40 20H80M40 32H76M40 44H66" style="stroke-width:2"/><path class="strek-f2" d="M62 54l6 6 12-14" style="stroke-width:3;fill:none"/></svg><span>Lag prøve</span></a></li>
+    <li><a href="arsplan"><svg class="sim-ikon" viewBox="0 0 120 72" aria-hidden="true"><rect class="strek-dempet" x="14" y="8" width="92" height="56" rx="3" style="fill:none"/><path class="strek-dempet" d="M14 22H106M37 22V64M60 22V64M83 22V64M14 43H106" style="fill:none"/><rect class="fyll-f1" x="17" y="25" width="17" height="15" rx="1"/><rect class="fyll-f1" x="40" y="25" width="17" height="15" rx="1" style="opacity:.6"/><rect class="fyll-f2" x="63" y="46" width="17" height="15" rx="1"/><path class="strek-blekk" d="M30 4V12M90 4V12" style="stroke-width:3"/></svg><span>Årsplan</span></a></li>
+    <li><a href="../sim/figurgenerator"><svg class="sim-ikon" viewBox="0 0 120 72" aria-hidden="true"><path class="strek-blekk" d="M10 64H110V14Z" style="fill:none;stroke-width:2"/><rect class="strek-blekk" x="-14" y="-10" width="28" height="20" transform="translate(51.53 32.06) rotate(-26.57)" style="fill:none;stroke-width:2"/><path class="strek-f1" d="M51.5 32V57M47.5 51L51.5 58L55.5 51" style="stroke-width:2.5;fill:none"/><path class="strek-f2" d="M47 23L39 7M38 14L38.5 6L45 10.5" style="stroke-width:2.5;fill:none"/></svg><span>Figurgenerator</span></a></li>
+    <li><a href="../sim/kretstegner"><svg class="sim-ikon" viewBox="0 0 120 72" aria-hidden="true"><path class="strek-blekk" d="M20 14H50M70 14H100V58H20V40M20 30V14" style="stroke-width:2"/><rect class="strek-blekk" x="50" y="8" width="20" height="12" style="fill:#fffdf8;stroke-width:2"/><path class="strek-blekk" d="M10 30H30" style="stroke-width:2"/><path class="strek-blekk" d="M14 40H26" style="stroke-width:4"/><circle class="strek-blekk" cx="60" cy="58" r="8" style="fill:#fffdf8;stroke-width:2"/><path class="strek-blekk" d="M54 52L66 64M66 52L54 64" style="stroke-width:1.5"/></svg><span>Kretstegner</span></a></li>
+    <li><a href="../opplegg/formelsamling"><svg class="sim-ikon" viewBox="0 0 120 72" aria-hidden="true"><rect class="strek-dempet" x="24" y="6" width="72" height="60" rx="3" style="fill:none"/><path class="strek-f1" d="M34 20H52M34 34H58M34 48H50" style="stroke-width:2"/><path class="strek-f2" d="M64 20H86M68 34H86M64 48H86" style="stroke-width:2"/></svg><span>Formelsamling</span></a></li>
+    <li><a href="../opplegg/kompetansemaal"><svg class="sim-ikon" viewBox="0 0 120 72" aria-hidden="true"><rect class="strek-dempet" x="24" y="6" width="72" height="60" rx="3" style="fill:none"/><path class="strek-f2" d="M33 20l4 4 7-8M33 36l4 4 7-8" style="stroke-width:2.5;fill:none"/><path class="strek-blekk" d="M52 20H86M52 36H82M52 52H84" style="stroke-width:2"/><rect class="strek-dempet" x="33" y="47" width="10" height="10" rx="1" style="fill:none"/></svg><span>Kompetansemål</span></a></li>
   </ul>
-</div>
+</nav>
+
+<!-- nytt-linje --><!-- /nytt-linje -->
 
 <div class="tema-blokk">
   <h2>I timen</h2>
-  
   <ul class="sim-kort-liste">
     <li><a class="sim-kort" href="../avstemning/laerer"><svg class="sim-ikon" viewBox="0 0 120 72" aria-hidden="true"><rect class="strek-dempet" x="10" y="8" width="62" height="46" rx="3" style="fill:none"/><path class="strek-blekk" d="M20 44V36M32 44V22M44 44V30M56 44V16" style="stroke-width:5"/><rect class="strek-dempet" x="82" y="22" width="26" height="44" rx="4" style="fill:none"/><circle class="fyll-f2" cx="95" cy="38" r="5"/><path class="strek-dempet" d="M89 52H101" style="fill:none"/></svg><span class="sim-kort-tekst"><span class="sim-kort-tittel">Avstemning i klassen</span><span>Vis et spørsmål på tavla, og la elevene svare anonymt på mobilen. Se fordelingen, la dem diskutere og stem på nytt. Bruk begrepstestene eller egne spørsmål.</span><span class="fag-merke">Fysikk 1 og 2</span></span></a></li>
     <li><a class="sim-kort" href="../spill/"><svg class="sim-ikon" viewBox="0 0 120 72" aria-hidden="true"><path class="strek-dempet" d="M8 64H112" style="fill:none"/><path class="strek-dempet" d="M14 60Q52 -6 92 60" style="fill:none;stroke-dasharray:5 4"/><circle class="fyll-f1" cx="14" cy="58" r="5"/><path class="strek-blekk" d="M94 64V40" style="fill:none"/><path class="fyll-f2" d="M94 40l14 4-14 4z"/></svg><span class="sim-kort-tekst"><span class="sim-kort-tittel">Fysikkspill</span><span>Konkurranse i klassen med egen toppliste: Elevene får hver sine tall og ett forsøk per brett.</span><span class="fag-merke">Fysikk 1 og 2</span></span></a></li>
-  </ul>
-</div>
-
-<div class="tekst opplegg" id="spill">
-  <h2>Fysikkspill i timen</h2>
-  <p>I <a href="../spill/">fysikkspillene</a> må elevene regne riktig for å vinne. Alle spillene har en øvemodus der elevene kan prøve så mye de vil og se løsningsforslag. Alle spillene unntatt Oppdrag har i tillegg en konkurranse:</p>
-  <ul>
-    <li>Hver elev får egne tall, og bare ett forsøk per brett. Tallene trekkes og poengene regnes ut på serveren, så det lønner seg ikke å prøve seg fram eller kopiere svar fra sidemannen.</li>
-    <li>Svar innenfor 0,5 % gir full pott. Ved 5 % avvik eller mer gir brettet 0 poeng, så elevene bør ikke runde av underveis.</li>
-    <li>Etter runden kan elevene legge seg inn på topplisten. Be dem bruke fornavn eller kallenavn, ikke fullt navn, siden topplisten er åpen for alle.</li>
-  </ul>
-  <p><strong>Egen toppliste for klassen:</strong> Velg en gruppekode, for eksempel <code>3sta-fredag</code>. Elevene skriver koden når de lagrer resultatet, og topplisten kan filtreres på koden. Lenken <code>fysikklab.no/spill/feltlabyrinten?modus=konk&amp;gruppe=3sta-fredag</code> åpner konkurransen med koden fylt inn. Bytt ut spillnavnet og koden. Treff målet og Berg-og-dal-banen har én bane for hvert fag. Legg til <code>&amp;bane=f1</code> eller <code>&amp;bane=f2</code> for Treff målet og <code>&amp;bane=dal1</code> (Fysikk 1) eller <code>&amp;bane=dal2</code> (Fysikk 2) for Berg-og-dal-banen.</p>
-  <p><strong>Forslag til økt:</strong> La elevene øve på et par brett i par i 10–15 minutter, og kjør så en konkurranse på 20–30 minutter med kalkulator og formelsamling. Avslutt med å gå gjennom brettet flest bommet på. Nederst på hver spillside står «Tips til læreren», og de fleste har også spørsmål til diskusjon etterpå.</p>
-  <p><strong>Oppdrag</strong> er laget for å spilles alene: Et sammensatt problem i fem steg, med hint og løsning mot poengtrekk. Det passer som lekse eller som avslutning på et tema. Resultatet lagres bare i nettleseren til eleven.</p>
-</div>
-
-<div class="tekst opplegg">
-  <h3>Knappene øverst på siden</h3>
-  <ul class="laerer-knapper">
-    <li><svg class="laerer-ikon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg> <strong>Søk</strong> i alle simuleringer, opplegg, begrepstester og programmeringsoppgaver. Tastatursnarvei: <kbd>/</kbd>.</li>
-    <li><svg class="laerer-ikon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4z"/><path d="M14 14h2.5v2.5H14zM18 18h2v2h-2zM14 19.5h2M19 14v2.5"/></svg> <strong>Vis for klassen</strong> viser en stor QR-kode og en kort adresse til siden du står på, så elevene raskt kommer til samme side. På simuleringene kan innstillingene tas med, så elevene får nøyaktig samme oppsett som du viser.</li>
-    <li><svg class="laerer-ikon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18M4.5 4v11h15V4M12 15v3.5M8 21l4-2.5 4 2.5"/><path d="M8 11.5l2.5-3 2 2 3-3.5"/></svg> <strong>Tavlemodus</strong> gjør teksten større på hele nettstedet, for projektor og tavle. Valget huskes til du slår det av.</li>
-    <li><svg class="laerer-ikon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg> <strong>Fullskjerm</strong> finnes under hver simulering, med simuleringen til venstre og tall og styring til høyre.</li>
-    <li><strong>Fagvalget</strong> (Alle fag, Fysikk 1 eller Fysikk 2) viser bare innholdet for faget ditt på oversiktssidene.</li>
-  </ul>
-</div>
-
-<div class="tema-blokk">
-  <h2>Planlegging og repetisjon</h2>
-  
-  <ul class="sim-kort-liste">
-    <li><a class="sim-kort" href="arsplan"><svg class="sim-ikon" viewBox="0 0 120 72" aria-hidden="true"><rect class="strek-dempet" x="14" y="8" width="92" height="56" rx="3" style="fill:none"/><path class="strek-dempet" d="M14 22H106M37 22V64M60 22V64M83 22V64M14 43H106" style="fill:none"/><rect class="fyll-f1" x="17" y="25" width="17" height="15" rx="1"/><rect class="fyll-f1" x="40" y="25" width="17" height="15" rx="1" style="opacity:.6"/><rect class="fyll-f2" x="63" y="46" width="17" height="15" rx="1"/><path class="strek-blekk" d="M30 4V12M90 4V12" style="stroke-width:3"/></svg><span class="sim-kort-tekst"><span class="sim-kort-tittel">Årsplan</span><span>Veiledende plan for skoleåret med kompetansemål og ressurser for hver uke. Velg startuke og ferier, og del ukens eller månedens plan med elevene.</span><span class="fag-merke">Fysikk 1 og 2</span></span></a></li>
-    <li><a class="sim-kort" href="../opplegg/kompetansemaal"><svg class="sim-ikon" viewBox="0 0 120 72" aria-hidden="true"><rect class="strek-dempet" x="24" y="6" width="72" height="60" rx="3" style="fill:none"/><path class="strek-f2" d="M33 20l4 4 7-8M33 36l4 4 7-8" style="stroke-width:2.5;fill:none"/><path class="strek-blekk" d="M52 20H86M52 36H82M52 52H84" style="stroke-width:2"/><rect class="strek-dempet" x="33" y="47" width="10" height="10" rx="1" style="fill:none"/></svg><span class="sim-kort-tekst"><span class="sim-kort-tittel">Ressurser etter kompetansemål</span><span>Alt på fysikklab.no sortert etter kompetansemålene i Fysikk 1 og Fysikk 2, med lenker til ressurser på andre nettsteder.</span><span class="fag-merke">Fysikk 1 og 2</span></span></a></li>
-    <li><a class="sim-kort" href="../opplegg/formelsamling"><svg class="sim-ikon" viewBox="0 0 120 72" aria-hidden="true"><rect class="strek-dempet" x="24" y="6" width="72" height="60" rx="3" style="fill:none"/><path class="strek-f1" d="M34 20H52M34 34H58M34 48H50" style="stroke-width:2"/><path class="strek-f2" d="M64 20H86M68 34H86M64 48H86" style="stroke-width:2"/></svg><span class="sim-kort-tekst"><span class="sim-kort-tittel">Formelsamling for Fysikk 1 og 2</span><span>Formlene sortert etter tema, med forklaring av symbolene, konstanter og tabeller. Last ned som PDF.</span><span class="fag-merke">Fysikk 1 og 2</span></span></a></li>
     <li><a class="sim-kort" href="../undervisningsopplegg?type=begrepstest"><svg class="sim-ikon" viewBox="0 0 120 72" aria-hidden="true"><rect class="strek-dempet" x="14" y="8" width="92" height="56" rx="4" style="fill:none"/><circle class="strek-dempet" cx="30" cy="24" r="5" style="fill:none"/><circle class="fyll-f2" cx="30" cy="40" r="5"/><circle class="strek-dempet" cx="30" cy="56" r="5" style="fill:none"/><path class="strek-blekk" d="M42 24H92M42 40H84M42 56H88" style="stroke-width:2"/></svg><span class="sim-kort-tekst"><span class="sim-kort-tittel">Begrepstester</span><span>Flervalgsspørsmål om typiske misoppfatninger, med tilbakemelding med en gang. Passer som oppstart, exit ticket eller avstemning i klassen.</span><span class="fag-merke">Fysikk 1 og 2</span></span></a></li>
-    <li><a class="sim-kort" href="../undervisningsopplegg?type=repetisjon"><svg class="sim-ikon" viewBox="0 0 120 72" aria-hidden="true"><rect class="strek-dempet" x="14" y="10" width="92" height="52" rx="4" style="fill:none"/><path class="strek-f1" d="M24 24H56M24 36H56M24 48H56"/><path class="strek-f2" d="M64 24H96M64 36H96M64 48H96"/></svg><span class="sim-kort-tekst"><span class="sim-kort-tittel">Repetisjonssider</span><span>Oversikt over hvert tema, formler og blandede oppgaver med løsningsforslag. Fine før prøver og eksamen.</span><span class="fag-merke">Fysikk 1 og 2</span></span></a></li>
-    <li><a class="sim-kort" href="../oppgaver/prove"><svg class="sim-ikon" viewBox="0 0 120 72" aria-hidden="true"><rect class="strek-dempet" x="30" y="6" width="60" height="60" rx="3" style="fill:none"/><path class="strek-blekk" d="M40 20H80M40 32H76M40 44H66" style="stroke-width:2"/><path class="strek-f2" d="M62 54l6 6 12-14" style="stroke-width:3;fill:none"/></svg><span class="sim-kort-tekst"><span class="sim-kort-tittel">Øv til heldagsprøve eller eksamen</span><span>Lag en øvingsprøve med nye tall i Fysikk 1 eller Fysikk 2, med del 1 uten hjelpemidler og del 2. Velg kapitlene dere har hatt og hvor lang prøven skal være.</span><span class="fag-merke">Fysikk 1 og 2</span></span></a></li>
-    <li><a class="sim-kort" href="../oppgaver/eksamen"><svg class="sim-ikon" viewBox="0 0 120 72" aria-hidden="true"><rect class="strek-dempet" x="22" y="6" width="56" height="60" rx="3" style="fill:none"/><path class="strek-blekk" d="M32 20H68M32 32H64M32 44H66" style="stroke-width:2"/><circle class="strek-f2" cx="88" cy="46" r="15" style="fill:none;stroke-width:2.5"/><path class="strek-f2" d="M88 37V46L95 51" style="stroke-width:2.5;fill:none"/></svg><span class="sim-kort-tekst"><span class="sim-kort-tittel">Tidligere eksamener i Fysikk 2</span><span>Udir-eksamenene fra V2023 til V2026 med egne figurer og løsningsforslag. Elevene retter regnesvarene automatisk og vurderer resten selv.</span><span class="fag-merke">Fysikk 2</span></span></a></li>
   </ul>
 </div>
 
@@ -81,11 +44,61 @@ meny: laerer/
 </div>
 
 <div class="tema-blokk">
+  <h2>Planlegging og vurdering</h2>
+  <ul class="sim-kort-liste">
+    <li><a class="sim-kort" href="arsplan"><svg class="sim-ikon" viewBox="0 0 120 72" aria-hidden="true"><rect class="strek-dempet" x="14" y="8" width="92" height="56" rx="3" style="fill:none"/><path class="strek-dempet" d="M14 22H106M37 22V64M60 22V64M83 22V64M14 43H106" style="fill:none"/><rect class="fyll-f1" x="17" y="25" width="17" height="15" rx="1"/><rect class="fyll-f1" x="40" y="25" width="17" height="15" rx="1" style="opacity:.6"/><rect class="fyll-f2" x="63" y="46" width="17" height="15" rx="1"/><path class="strek-blekk" d="M30 4V12M90 4V12" style="stroke-width:3"/></svg><span class="sim-kort-tekst"><span class="sim-kort-tittel">Årsplan</span><span>Veiledende plan for skoleåret med kompetansemål og ressurser for hver uke. Velg startuke og ferier, og del ukens eller månedens plan med elevene.</span><span class="fag-merke">Fysikk 1 og 2</span></span></a></li>
+    <li><a class="sim-kort" href="../opplegg/kompetansemaal"><svg class="sim-ikon" viewBox="0 0 120 72" aria-hidden="true"><rect class="strek-dempet" x="24" y="6" width="72" height="60" rx="3" style="fill:none"/><path class="strek-f2" d="M33 20l4 4 7-8M33 36l4 4 7-8" style="stroke-width:2.5;fill:none"/><path class="strek-blekk" d="M52 20H86M52 36H82M52 52H84" style="stroke-width:2"/><rect class="strek-dempet" x="33" y="47" width="10" height="10" rx="1" style="fill:none"/></svg><span class="sim-kort-tekst"><span class="sim-kort-tittel">Ressurser etter kompetansemål</span><span>Alt på fysikklab.no sortert etter kompetansemålene i Fysikk 1 og Fysikk 2, med lenker til ressurser på andre nettsteder.</span><span class="fag-merke">Fysikk 1 og 2</span></span></a></li>
+    <li><a class="sim-kort" href="../opplegg/formelsamling"><svg class="sim-ikon" viewBox="0 0 120 72" aria-hidden="true"><rect class="strek-dempet" x="24" y="6" width="72" height="60" rx="3" style="fill:none"/><path class="strek-f1" d="M34 20H52M34 34H58M34 48H50" style="stroke-width:2"/><path class="strek-f2" d="M64 20H86M68 34H86M64 48H86" style="stroke-width:2"/></svg><span class="sim-kort-tekst"><span class="sim-kort-tittel">Formelsamling for Fysikk 1 og 2</span><span>Formlene sortert etter tema, med forklaring av symbolene, konstanter og tabeller. Last ned som PDF.</span><span class="fag-merke">Fysikk 1 og 2</span></span></a></li>
+    <li><a class="sim-kort" href="../undervisningsopplegg?type=repetisjon"><svg class="sim-ikon" viewBox="0 0 120 72" aria-hidden="true"><rect class="strek-dempet" x="14" y="10" width="92" height="52" rx="4" style="fill:none"/><path class="strek-f1" d="M24 24H56M24 36H56M24 48H56"/><path class="strek-f2" d="M64 24H96M64 36H96M64 48H96"/></svg><span class="sim-kort-tekst"><span class="sim-kort-tittel">Repetisjonssider</span><span>Oversikt over hvert tema, formler og blandede oppgaver med løsningsforslag. Fine før prøver og eksamen.</span><span class="fag-merke">Fysikk 1 og 2</span></span></a></li>
+    <li><a class="sim-kort" href="../oppgaver/prove"><svg class="sim-ikon" viewBox="0 0 120 72" aria-hidden="true"><rect class="strek-dempet" x="30" y="6" width="60" height="60" rx="3" style="fill:none"/><path class="strek-blekk" d="M40 20H80M40 32H76M40 44H66" style="stroke-width:2"/><path class="strek-f2" d="M62 54l6 6 12-14" style="stroke-width:3;fill:none"/></svg><span class="sim-kort-tekst"><span class="sim-kort-tittel">Øv til heldagsprøve eller eksamen</span><span>Lag en øvingsprøve med nye tall i Fysikk 1 eller Fysikk 2, med del 1 uten hjelpemidler og del 2. Velg kapitlene dere har hatt og hvor lang prøven skal være.</span><span class="fag-merke">Fysikk 1 og 2</span></span></a></li>
+    <li><a class="sim-kort" href="../oppgaver/eksamen"><svg class="sim-ikon" viewBox="0 0 120 72" aria-hidden="true"><rect class="strek-dempet" x="22" y="6" width="56" height="60" rx="3" style="fill:none"/><path class="strek-blekk" d="M32 20H68M32 32H64M32 44H66" style="stroke-width:2"/><circle class="strek-f2" cx="88" cy="46" r="15" style="fill:none;stroke-width:2.5"/><path class="strek-f2" d="M88 37V46L95 51" style="stroke-width:2.5;fill:none"/></svg><span class="sim-kort-tekst"><span class="sim-kort-tittel">Tidligere eksamener i Fysikk 2</span><span>Udir-eksamenene fra V2023 til V2026 med egne figurer og løsningsforslag. Elevene retter regnesvarene automatisk og vurderer resten selv.</span><span class="fag-merke">Fysikk 2</span></span></a></li>
+  </ul>
+</div>
+
+<div class="tema-blokk" data-maaneder="11,12" hidden>
   <h2>Joulekalender</h2>
   
   <ul class="sim-kort-liste">
     <li><a class="sim-kort" href="../joulekalender/"><svg class="sim-ikon" viewBox="0 0 120 72" aria-hidden="true"><rect class="strek-dempet" x="16" y="10" width="88" height="56" rx="4" style="fill:none"/><path class="strek-dempet" d="M16 24H104M38 10V24M60 10V24M82 10V24" style="fill:none"/><path class="fyll-f1" d="M60 30l3.6 8.4 9 .6-6.9 5.8 2.2 8.8L60 48.8l-7.9 4.8 2.2-8.8-6.9-5.8 9-.6Z"/></svg><span class="sim-kort-tekst"><span class="sim-kort-tittel">Joulekalender</span><span>Seks luker med fysikkoppgaver i desember. Klassen løser oppgavene sammen, og dere konkurrerer mot klasser fra hele landet.</span><span class="fag-merke">Fysikk 1 og 2</span></span></a></li>
   </ul>
+</div>
+
+<div class="tekst opplegg laerer-veiledning">
+  <h2>Veiledning</h2>
+  <details id="bygd-opp">
+    <summary><strong>Slik er siden bygd opp</strong> <span>Simuleringer, undervisningsopplegg, spill, programmering, elevark og personvern.</span></summary>
+  <ul>
+    <li><strong><a href="../simuleringer">Simuleringer</a>:</strong> Hver simulering har oppgaver og løsningsforslag på samme side. Oppgavene følger tre steg: elevene gjetter først, tester i simuleringen og forklarer til slutt. Nederst står en del «Til læreren» med tips til bruken.</li>
+    <li><strong><a href="../undervisningsopplegg">Undervisningsopplegg</a>:</strong> Forsøk med tidsbruk, utstyr og måletabeller, ferdige økter på 90 minutter, repetisjonssider og begrepstester.</li>
+    <li><strong><a href="../spill/">Fysikkspill</a>:</strong> Spill der elevene må regne riktig for å vinne, med øvemodus og konkurranse med toppliste. De ligger også øverst på <a href="../simuleringer">Simuleringer</a>, og simuleringer om samme tema lenker til dem. Se <a href="#spill">Fysikkspill i timen</a> lenger ned.</li>
+    <li><strong><a href="../programmering">Programmering</a>:</strong> Python i fysikk. Koden kan kjøres rett i nettleseren, uten installasjon.</li>
+    <li><strong>Elevark:</strong> Mange sider har knappen «Last ned elevark (PDF)». Elevarket har oppgavene uten fasit og er klart til utskrift.</li>
+    <li><strong>Personvern:</strong> Ingen innlogging, informasjonskapsler eller sporing. Elevene trenger ingen konto.</li>
+  </ul>
+  </details>
+  <details id="spill">
+    <summary><strong>Fysikkspill i timen</strong> <span>Konkurranse med egne tall, egen toppliste for klassen og forslag til økt.</span></summary>
+  <p>I <a href="../spill/">fysikkspillene</a> må elevene regne riktig for å vinne. Alle spillene har en øvemodus der elevene kan prøve så mye de vil og se løsningsforslag. Alle spillene unntatt Oppdrag har i tillegg en konkurranse:</p>
+  <ul>
+    <li>Hver elev får egne tall, og bare ett forsøk per brett. Tallene trekkes og poengene regnes ut på serveren, så det lønner seg ikke å prøve seg fram eller kopiere svar fra sidemannen.</li>
+    <li>Svar innenfor 0,5 % gir full pott. Ved 5 % avvik eller mer gir brettet 0 poeng, så elevene bør ikke runde av underveis.</li>
+    <li>Etter runden kan elevene legge seg inn på topplisten. Be dem bruke fornavn eller kallenavn, ikke fullt navn, siden topplisten er åpen for alle.</li>
+  </ul>
+  <p><strong>Egen toppliste for klassen:</strong> Velg en gruppekode, for eksempel <code>3sta-fredag</code>. Elevene skriver koden når de lagrer resultatet, og topplisten kan filtreres på koden. Lenken <code>fysikklab.no/spill/feltlabyrinten?modus=konk&amp;gruppe=3sta-fredag</code> åpner konkurransen med koden fylt inn. Bytt ut spillnavnet og koden. Treff målet og Berg-og-dal-banen har én bane for hvert fag. Legg til <code>&amp;bane=f1</code> eller <code>&amp;bane=f2</code> for Treff målet og <code>&amp;bane=dal1</code> (Fysikk 1) eller <code>&amp;bane=dal2</code> (Fysikk 2) for Berg-og-dal-banen.</p>
+  <p><strong>Forslag til økt:</strong> La elevene øve på et par brett i par i 10–15 minutter, og kjør så en konkurranse på 20–30 minutter med kalkulator og formelsamling. Avslutt med å gå gjennom brettet flest bommet på. Nederst på hver spillside står «Tips til læreren», og de fleste har også spørsmål til diskusjon etterpå.</p>
+  <p><strong>Oppdrag</strong> er laget for å spilles alene: Et sammensatt problem i fem steg, med hint og løsning mot poengtrekk. Det passer som lekse eller som avslutning på et tema. Resultatet lagres bare i nettleseren til eleven.</p>
+  </details>
+  <details id="knapper">
+    <summary><strong>Knappene øverst på siden</strong> <span>Søk, Vis for klassen, tavlemodus, fullskjerm og fagvalg.</span></summary>
+  <ul class="laerer-knapper">
+    <li><svg class="laerer-ikon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg> <strong>Søk</strong> i alle simuleringer, opplegg, begrepstester og programmeringsoppgaver. Tastatursnarvei: <kbd>/</kbd>.</li>
+    <li><svg class="laerer-ikon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4z"/><path d="M14 14h2.5v2.5H14zM18 18h2v2h-2zM14 19.5h2M19 14v2.5"/></svg> <strong>Vis for klassen</strong> viser en stor QR-kode og en kort adresse til siden du står på, så elevene raskt kommer til samme side. På simuleringene kan innstillingene tas med, så elevene får nøyaktig samme oppsett som du viser.</li>
+    <li><svg class="laerer-ikon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18M4.5 4v11h15V4M12 15v3.5M8 21l4-2.5 4 2.5"/><path d="M8 11.5l2.5-3 2 2 3-3.5"/></svg> <strong>Tavlemodus</strong> gjør teksten større på hele nettstedet, for projektor og tavle. Valget huskes til du slår det av.</li>
+    <li><svg class="laerer-ikon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg> <strong>Fullskjerm</strong> finnes under hver simulering, med simuleringen til venstre og tall og styring til høyre.</li>
+    <li><strong>Fagvalget</strong> (Alle fag, Fysikk 1 eller Fysikk 2) viser bare innholdet for faget ditt på oversiktssidene.</li>
+  </ul>
+  </details>
+  <p class="laerer-jul" data-maaneder="1,2,3,4,5,6,7,8,9,10">Joulekalenderen med fysikkoppgaver for klassen åpner i desember: <a href="../joulekalender/">Joulekalender</a>.</p>
 </div>
 
 <div class="tekst opplegg">

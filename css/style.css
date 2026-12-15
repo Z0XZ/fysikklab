@@ -1560,3 +1560,15 @@ h2[data-tid]::after { content: attr(data-tid); display: inline-block; vertical-a
 .opg-prover { margin: 1.5rem 0 1rem; }
 .opg-prover h2 { margin-bottom: .75rem; }
 .opg-prover .opg-temaliste { margin-bottom: .75rem; }
+
+/* Til læreren: verktøyraden øverst, nytt-linja og veiledningen nederst */
+.laerer-verktoy ul { list-style: none; margin: 1.5rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(7.75rem, 1fr)); gap: .6rem; }
+.laerer-verktoy a { display: flex; flex-direction: column; align-items: center; gap: .35rem; height: 100%; padding: .7rem .5rem .6rem; text-align: center; font-weight: 600; font-size: .9375rem; color: var(--blekk); text-decoration: none; background: var(--flate); border: 1px solid var(--rute-sterk); border-radius: 6px; }
+.laerer-verktoy a:hover, .laerer-verktoy a:focus-visible { border-color: var(--blekk); }
+.laerer-verktoy .sim-ikon { width: 70px; height: 42px; }
+.nytt-linje { margin: 1rem 0 0; font-size: .9375rem; color: var(--dempet); }
+.nytt-linje time { font-family: var(--mono); font-size: .8rem; margin: 0 .2rem; }
+.laerer-veiledning details { border-bottom: 1px solid var(--rute); padding: .6rem 0; }
+.laerer-veiledning summary { cursor: pointer; }
+.laerer-veiledning summary span { color: var(--dempet); font-size: .9375rem; }
+.laerer-veiledning details[open] summary { margin-bottom: .4rem; }

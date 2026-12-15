@@ -97,8 +97,12 @@ sjekk(await p.$$eval('[data-velgfag="f2"] [data-kap]', (b) => b.every((x) => x.c
 await p.click("#hd-lag"); await p.waitForSelector("#hd-start");
 await p.evaluate(() => { window.__ut = []; OPPG_SIDE.skriv = (h) => window.__ut.push(h); });
 await p.click("#hd-skriv"); await p.click("#hd-skriv-los");
+// Utskriftene lages asynkront, så vent til begge finnes (ellers feiler testen av og til når maskinen er travel)
+await p.waitForFunction(() => window.__ut.length >= 2, null, { timeout: 15000 }).catch(() => {});
 const ark = await p.evaluate(() => window.__ut);
-sjekk(ark.length === 2 && ark[0].length > 1000 && ark[1].length > ark[0].length, "utskriften av prøven og løsningen mangler");
+// Løsningsforslaget er ikke alltid lengre enn prøven (oppgavene trekkes tilfeldig), så sjekk innholdet i stedet
+sjekk(ark.length === 2 && ark[0].length > 1000 && ark[1].length > 1000 && !ark[0].includes("Løsningsforslag") && ark[1].includes("Løsningsforslag"),
+  `utskriften av prøven og løsningen mangler (${ark.length} ark, lengder ${ark.map((a) => a.length).join(", ")})`);
 
 // 4) Gamle lenker
 const gl = await p.evaluate(() => { const q = OPPG.begrep.find((x) => x.fag === "f2"); const m = OPPG.maler().find((x) => x.tema === "kast"); return { h: `h2~f2~~60~120~1~!${q.s}.${q.i}.1~${m.id}.1`, e: `e2~f2~~120~180~1~!${q.s}.${q.i}.1~v2025-3.1` }; });

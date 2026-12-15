@@ -4,7 +4,8 @@
 # Lista NYTT under er den eneste kilden. Ut fra den lager byggingen
 #   laerer/nytt.html      hele loggen, gruppert per måned, nyeste først
 #   nytt.xml              RSS-feed (lærere kan følge den i en RSS-leser)
-#   boksen «Nytt»         de siste oppføringene på forsiden og på Til læreren (mellom <!-- nytt --> og <!-- /nytt -->)
+#   boksen «Nytt»         de siste oppføringene på forsiden (mellom <!-- nytt --> og <!-- /nytt -->), og én linje
+#                         med den nyeste på Til læreren (mellom <!-- nytt-linje --> og <!-- /nytt-linje -->)
 #   «Ny»-merke            kortene på oversiktssidene som peker til en side i lista, får data-ny="dato|merke".
 #                         js/tema.js viser merket i 30 dager etter datoen, så ingenting må fjernes for hånd.
 #
@@ -25,6 +26,9 @@ DOMENE = "https://fysikklab.no/"
 DAGER_NY = 30   # brukes i js/tema.js (NY_DAGER) – endre begge steder
 
 NYTT = [
+    dict(dato="2026-12-15", type="Forbedret", fag="", tittel="Til læreren: verktøyene står øverst",
+         tekst="Avstemning, oppgavesett, prøver, årsplan, figurgenerator, kretstegner, formelsamling og kompetansemål ligger nå i en rad øverst på Til læreren. Veiledningen, blant annet «Fysikkspill i timen», er samlet nederst i bokser som kan åpnes.",
+         sider=[("laerer/", "Til læreren")]),
     dict(dato="2026-12-15", type="Forbedret", fag="begge", tittel="Prøver og eksamen er lettere å finne",
          tekst="«Øv til heldagsprøve eller eksamen» og «Tidligere eksamener i Fysikk 2» har fått egne kort under Undervisningsopplegg og Til læreren, lenker på forsiden og en egen del øverst på Oppgaver-siden.",
          sider=[("oppgaver/prove", "Øv til heldagsprøve eller eksamen"), ("oppgaver/eksamen", "Tidligere eksamener i Fysikk 2")]),
@@ -185,7 +189,16 @@ def boks(prefiks, antall=4):
 </div>'''
 
 
+def nyeste_linje(prefiks):
+    """Én linje med den nyeste oppføringen (Til læreren)."""
+    o = NYTT[0]
+    return (f'<p class="nytt-linje"><span class="nytt-type nytt-{o["type"].lower()}">{o["type"]}</span> '
+            f'<time datetime="{o["dato"]}">{dato_kort(o["dato"])}</time> <a href="{prefiks}laerer/nytt#{anker(o)}">{html.escape(o["tittel"])}</a>'
+            f' · <a href="{prefiks}laerer/nytt">Alt som er nytt</a></p>')
+
+
 BOKS = re.compile(r"(<!-- nytt -->).*?(<!-- /nytt -->)", re.S)
+LINJE = re.compile(r"(<!-- nytt-linje -->).*?(<!-- /nytt-linje -->)", re.S)
 KORT = re.compile(r'<li((?:\s[^>]*)?)>(\s*<a class="sim-kort" href=")([^"]+)(")')
 RSS_TAG = '<link rel="alternate" type="application/rss+xml" title="Nytt på fysikklab.no" href="{}nytt.xml">'
 
@@ -214,6 +227,8 @@ def sett_inn(s, sti):
     prefiks = "../" * (mappe.count("/") + 1) if mappe else ""
     if BOKS.search(s):
         s = BOKS.sub(lambda m: m.group(1) + "\n" + boks(prefiks) + "\n" + m.group(2), s)
+    if LINJE.search(s):
+        s = LINJE.sub(lambda m: m.group(1) + nyeste_linje(prefiks) + m.group(2), s)
     if norm(sti) in ("", "laerer", "laerer/nytt") and "application/rss+xml" not in s:
         i = s.find("</head>")
         linje = s.rfind("\n", 0, i) + 1
