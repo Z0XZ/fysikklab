@@ -7,7 +7,7 @@
 // Endrer du gen eller fasit her, må du endre det samme der. IKKE endre id-ene. De ligger i lagrede runder.
 (function (TREFF) {
   "use strict";
-  const { TYPER, BANER, k, t3, vit } = TREFF;
+  const { TYPER, BANER, k, t3, vit, sif, grad } = TREFF;
   const G = 6.67e-11, TO_PI = 2 * Math.PI;
   // Navn, masse (kg), radius (m). Samme rekkefølge som i spill.sql.
   const PLANETER = [["jorda", 5.97e24, 6.37e6], ["Mars", 6.42e23, 3.39e6], ["månen", 7.35e22, 1.74e6]];
@@ -142,7 +142,7 @@
       gen: (r) => { const i = r.heltall(0, 2); return { i, h: r.heltall(HOYDE[i][0], HOYDE[i][1], 10) }; },
       fasit: (p) => Math.sqrt((G * PLANETER[p.i][1]) / (PLANETER[p.i][2] + 1000 * p.h)),
       symbol: "v", enhet: "m/s",
-      tekst: (p) => `En satellitt skal gå i sirkelbane ${p.h} km over overflaten til ${PLANETER[p.i][0]}. Hvor stor fart må den ha? ${STOR[p.i]} har massen ${masse(PLANETER[p.i][1])} kg og radien ${vit(PLANETER[p.i][2])} m.`,
+      tekst: (p) => `En satellitt skal gå i sirkelbane ${sif(p.h)} km over overflaten til ${PLANETER[p.i][0]}. Hvor stor fart må den ha? ${STOR[p.i]} har massen ${masse(PLANETER[p.i][1])} kg og radien ${vit(PLANETER[p.i][2])} m.`,
       losning: (p) => {
         const [, M, R] = PLANETER[p.i], r = R + 1000 * p.h;
         return ["Gravitasjonskraften er sentripetalkraften: GMm/r² = mv²/r, så v = √(GM/r).", `Radien i banen er r = R + h = ${vit(R)} m + ${vit(1000 * p.h)} m = ${vit(r)} m.`,
@@ -150,7 +150,7 @@
       },
       scene(p, v) {
         const [navn, M, R] = PLANETER[p.i], r0 = R + 1000 * p.h, T = TO_PI * Math.sqrt(r0 ** 3 / (G * M));
-        return sirkelScene(G * M, R, r0, v, T, STOR[p.i], `${p.h} km`);
+        return sirkelScene(G * M, R, r0, v, T, STOR[p.i], `${sif(p.h)} km`);
       },
       utfall(p, v) {
         const [navn, M, R] = PLANETER[p.i];
@@ -167,12 +167,12 @@
       fasit: (p) => (Math.cbrt((G * p.M * 1e24 * (p.T * 3600) ** 2) / (4 * Math.PI * Math.PI)) - p.R * 1e6) / 1000,
       symbol: "h", enhet: "km",
       skisse: (p) => p.R * 1000,   // startbildet: vinduet lages ut fra r = 2R, ikke fra riktig svar
-      tekst: (p) => `En planet har massen ${k(p.M, 1)} · 10²⁴ kg og radien ${k(p.R, 1)} · 10⁶ m, og den roterer én gang rundt sin egen akse på ${k(p.T, 1)} timer. En satellitt over ekvator skal hele tiden stå rett over den samme bakkestasjonen. Hvor høyt over overflaten må satellitten gå?`,
+      tekst: (p) => `En planet har massen ${sif(p.M)} · 10²⁴ kg og radien ${sif(p.R)} · 10⁶ m, og den roterer én gang rundt sin egen akse på ${sif(p.T)} timer. En satellitt over ekvator skal hele tiden stå rett over den samme bakkestasjonen. Hvor høyt over overflaten må satellitten gå?`,
       losning: (p) => {
         const T = p.T * 3600, r = (NYE.stille.fasit(p) * 1000) + p.R * 1e6;
-        return ["Satellitten må ha samme omløpstid som planeten bruker på én rotasjon: T = " + `${k(p.T, 1)} h = ${vit(T)} s.`,
-          "GMm/r² = m(2π/T)²r gir r³ = GMT²/(4π²).", `r = ∛(6,67 · 10⁻¹¹ · ${k(p.M, 1)} · 10²⁴ · (${vit(T)})² / (4π²)) m = ${vit(r)} m`,
-          `h = r − R = ${vit(r)} m − ${k(p.R, 1)} · 10⁶ m = ${t3(NYE.stille.fasit(p))} km`];
+        return ["Satellitten må ha samme omløpstid som planeten bruker på én rotasjon: T = " + `${sif(p.T)} h = ${vit(T)} s.`,
+          "GMm/r² = m(2π/T)²r gir r³ = GMT²/(4π²).", `r = ∛(6,67 · 10⁻¹¹ · ${sif(p.M)} · 10²⁴ · (${vit(T)})² / (4π²)) m = ${vit(r)} m`,
+          `h = r − R = ${vit(r)} m − ${sif(p.R)} · 10⁶ m = ${t3(NYE.stille.fasit(p))} km`];
       },
       scene(p, h) {
         // Vinduet avhenger bare av svaret eleven ga (og R), så startbildet viser ikke riktig høyde
@@ -187,7 +187,7 @@
             // Linja rett opp fra bakkestasjonen
             d.linje(R * Math.cos(vp), R * Math.sin(vp), 1.12 * rv * Math.cos(vp), 1.12 * rv * Math.sin(vp), true);
             if (!foer) satellitt(d, r * Math.cos(vs), r * Math.sin(vs));
-            d.tekst(12, 16, `t = ${k(t / 3600, 1)} h av ${k(p.T, 1)} h`, "left", d.f.blekk, 14);
+            d.tekst(12, 16, `t = ${k(t / 3600, 1)} h av ${sif(p.T)} h`, "left", d.f.blekk, 14);
           },
         };
       },
@@ -204,7 +204,7 @@
       gen: (r) => { const i = r.heltall(0, 2); return { i, h: r.heltall(HOYDE[i][0], HOYDE[i][1], 10) }; },
       fasit: (p) => (TO_PI * Math.sqrt((PLANETER[p.i][2] + 1000 * p.h) ** 3 / (G * PLANETER[p.i][1]))) / 60,
       symbol: "T", enhet: "min",
-      tekst: (p) => `En satellitt går i sirkelbane ${p.h} km over overflaten til ${PLANETER[p.i][0]}. Den har akkurat passert over et krater. Kameraet skal ta et nytt bilde når satellitten er rett over krateret igjen, etter én runde. Hvor mange minutter skal timeren stilles på? Se bort fra at ${PLANETER[p.i][0]} roterer. ${STOR[p.i]} har massen ${masse(PLANETER[p.i][1])} kg og radien ${vit(PLANETER[p.i][2])} m.`,
+      tekst: (p) => `En satellitt går i sirkelbane ${sif(p.h)} km over overflaten til ${PLANETER[p.i][0]}. Den har akkurat passert over et krater. Kameraet skal ta et nytt bilde når satellitten er rett over krateret igjen, etter én runde. Hvor mange minutter skal timeren stilles på? Se bort fra at ${PLANETER[p.i][0]} roterer. ${STOR[p.i]} har massen ${masse(PLANETER[p.i][1])} kg og radien ${vit(PLANETER[p.i][2])} m.`,
       losning: (p) => {
         const [, M, R] = PLANETER[p.i], r = R + 1000 * p.h, v = Math.sqrt((G * M) / r);
         return [`Farten i sirkelbanen er v = √(GM/r) med r = ${vit(r)} m: v = ${t3(v)} m/s.`, `Omløpstiden er T = 2πr/v = ${t3(NYE.kamera.fasit(p) * 60, 4)} s = ${t3(NYE.kamera.fasit(p))} min.`];
@@ -242,7 +242,7 @@
       gen: (r) => { const i = r.heltall(1, 2); return { i, h: r.heltall(OPP[i][0], OPP[i][1], 50) }; },
       fasit: (p) => { const [, M, R] = PLANETER[p.i]; return Math.sqrt(2 * G * M * (1 / R - 1 / (R + 1000 * p.h))); },
       symbol: "v₀", enhet: "m/s",
-      tekst: (p) => `En sonde skytes rett opp fra overflaten til ${PLANETER[p.i][0]}. Den skal akkurat nå opp til en plattform ${p.h} km over overflaten og snu der. Hvor stor startfart må den ha? ${STOR[p.i]} har massen ${masse(PLANETER[p.i][1])} kg og radien ${vit(PLANETER[p.i][2])} m. Se bort fra luftmotstand.`,
+      tekst: (p) => `En sonde skytes rett opp fra overflaten til ${PLANETER[p.i][0]}. Den skal akkurat nå opp til en plattform ${sif(p.h)} km over overflaten og snu der. Hvor stor startfart må den ha? ${STOR[p.i]} har massen ${masse(PLANETER[p.i][1])} kg og radien ${vit(PLANETER[p.i][2])} m. Se bort fra luftmotstand.`,
       losning: (p) => {
         const [, M, R] = PLANETER[p.i];
         return ["Tyngdeakselerasjonen avtar med høyden, så vi bruker energibevaring med potensiell energi E<sub>p</sub> = −GMm/r.", "½mv₀² − GMm/R = 0 − GMm/(R + h), så v₀ = √(2GM(1/R − 1/(R + h))).",
@@ -261,7 +261,7 @@
             planet(d, R, "");
             d.tekst(d.X(0), d.Y(R) + 18, STOR[p.i], "center", d.f.blekk, 13);
             d.linje(-0.12 * R, H, 0.12 * R, H);
-            d.tekst(d.X(0.13 * R), d.Y(H), `plattform, ${p.h} km`, "left", d.f.f2, 12);
+            d.tekst(d.X(0.13 * R), d.Y(H), `plattform, ${sif(p.h)} km`, "left", d.f.f2, 12);
             const [i] = [ut.findIndex((q) => q[0] > t)], [x, y] = ved(ut, t), opp = i < 0 || i === 0 || ut[Math.max(1, i)][2] >= ut[Math.max(1, i) - 1][2];
             d.c.strokeStyle = d.f.dempet; d.c.lineWidth = 1.5; d.c.setLineDash([4, 4]); d.c.beginPath(); d.c.moveTo(d.X(0), d.Y(R)); d.c.lineTo(d.X(0), d.Y(y)); d.c.stroke(); d.c.setLineDash([]);
             rakett(d, x, y, opp ? Math.PI / 2 : -Math.PI / 2);
@@ -281,7 +281,7 @@
       gen: (r) => ({ i: r.heltall(0, 2), h: r.heltall(0, 3000, 100) }),
       fasit: (p) => Math.sqrt((2 * G * PLANETER[p.i][1]) / (PLANETER[p.i][2] + 1000 * p.h)) / 1000,
       symbol: "v", enhet: "km/s",
-      tekst: (p) => `En romsonde er ${p.h === 0 ? "på overflaten til" : `${p.h} km over overflaten til`} ${PLANETER[p.i][0]}. Hvor stor fart må den minst få rett utover for at den skal slippe unna og aldri komme tilbake? ${STOR[p.i]} har massen ${masse(PLANETER[p.i][1])} kg og radien ${vit(PLANETER[p.i][2])} m. Se bort fra luftmotstand og andre himmellegemer.`,
+      tekst: (p) => `En romsonde er ${p.h === 0 ? "på overflaten til" : `${sif(p.h)} km over overflaten til`} ${PLANETER[p.i][0]}. Hvor stor fart må den minst få rett utover for at den skal slippe unna og aldri komme tilbake? ${STOR[p.i]} har massen ${masse(PLANETER[p.i][1])} kg og radien ${vit(PLANETER[p.i][2])} m. Se bort fra luftmotstand og andre himmellegemer.`,
       losning: (p) => {
         const [, M, R] = PLANETER[p.i], r = R + 1000 * p.h;
         return ["Sonden slipper så vidt unna når den totale energien er null: ½mv² − GMm/r = 0, så v = √(2GM/r).", `Avstanden fra sentrum er r = ${vit(r)} m.`,
@@ -312,10 +312,10 @@
       gen: (r) => ({ r: r.tall(1.5, 9, 1), T: r.tall(1.5, 20, 1) }),
       fasit: (p) => (4 * Math.PI * Math.PI * (p.r * 1e8) ** 3) / (G * (p.T * 86400) ** 2),
       symbol: "M", enhet: "kg",
-      tekst: (p) => `En måne går i sirkelbane rundt en ukjent planet. Radien i banen er ${k(p.r, 1)} · 10⁸ m, og omløpstiden er ${k(p.T, 1)} døgn. Hvor stor masse har planeten? (Skriv for eksempel 5,2 · 10^24.) Animasjonen viser hvordan månen ville gått hvis planeten hadde massen du har regnet ut.`,
+      tekst: (p) => `En måne går i sirkelbane rundt en ukjent planet. Radien i banen er ${sif(p.r)} · 10⁸ m, og omløpstiden er ${sif(p.T)} døgn. Hvor stor masse har planeten? (Skriv for eksempel 5,2 · 10^24.) Animasjonen viser hvordan månen ville gått hvis planeten hadde massen du har regnet ut.`,
       losning: (p) => {
         const T = p.T * 86400;
-        return [`Omløpstiden er T = ${k(p.T, 1)} · 86 400 s = ${vit(T)} s.`, "GMm/r² = m(2π/T)²r gir M = 4π²r³/(GT²).", `M = 4π² · (${k(p.r, 1)} · 10⁸ m)³ / (6,67 · 10⁻¹¹ · (${vit(T)} s)²) = ${vit(NYE.planetmasse.fasit(p))} kg`];
+        return [`Omløpstiden er T = ${sif(p.T)} · 86 400 s = ${vit(T)} s.`, "GMm/r² = m(2π/T)²r gir M = 4π²r³/(GT²).", `M = 4π² · (${sif(p.r)} · 10⁸ m)³ / (6,67 · 10⁻¹¹ · (${vit(T)} s)²) = ${vit(NYE.planetmasse.fasit(p))} kg`];
       },
       scene(p, M) {
         const r0 = p.r * 1e8, T = p.T * 86400, v = (TO_PI * r0) / T;

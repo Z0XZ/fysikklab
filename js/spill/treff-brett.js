@@ -39,6 +39,17 @@ const TREFF = (() => {
     return `${k(m, n - 1)} · 10${ex < 0 ? "⁻" : ""}${String(Math.abs(ex)).split("").map((c) => SUP[c]).join("")}`;
   }
   // Som t3, men med tierpotens for veldig store og veldig små tall
+  // Tall fra oppgaveteksten (måleverdier): minst tre gjeldende siffer, så et svar med tre gjeldende siffer alltid
+  // havner innenfor 0,5 % og gir full pott. Tall med flere siffer (for eksempel 7,016003 u eller 1800 MW) vises som før.
+  const desimaler = (x) => { let d = 0; while (d < 6 && Math.abs(Math.round(x * 10 ** d) - x * 10 ** d) > 1e-6 * Math.max(1, Math.abs(x) * 10 ** d)) d++; return d; };
+  function sif(x, n = 3) {
+    if (!Number.isFinite(x)) return "–";
+    if (x === 0) return "0";
+    const e = Math.floor(Math.log10(Math.abs(x)));
+    return k(x, Math.max(0, n - 1 - e, desimaler(x)));
+  }
+  // Temperaturer i °C med minst én desimal (det er differansene som teller, og de får da tre gjeldende siffer)
+  const grad = (x) => k(x, Math.max(1, desimaler(x)));
   const tall = (x, n = 3) => (Number.isFinite(x) && x !== 0 && (Math.abs(x) >= 1e6 || Math.abs(x) < 1e-3) ? vit(x, n) : t3(x, n));
 
   // Poeng for ett brett: 100 når svaret er innenfor 0,5 % av fasit, 0 ved 5 % eller mer, rett linje imellom.
@@ -63,6 +74,12 @@ const TREFF = (() => {
   // Bevegelse med konstant akselerasjon langs en akse
   const pos = (x0, v0, a, t) => x0 + v0 * t + 0.5 * a * t * t;
 
+  // Kort teori om fjærer (T.info). Står ikke i alle læreverk, så brettene med fjær viser den (Fjærkanonen, Katapulten).
+  const FJAERINFO =
+    "<p><strong>Fjærkraft.</strong> Jo mer du trykker sammen (eller strekker) en fjær, jo hardere skyver den tilbake. For de fleste fjærer er kraften proporsjonal med sammentrykningen <i>x</i>: <strong><i>F</i> = <i>kx</i></strong> (Hookes lov). Fjærkonstanten <i>k</i> (også kalt fjærstivheten) måles i N/m og forteller hvor stiv fjæra er. En fjær med <i>k</i> = 2000 N/m trenger en kraft på 2000 N for å trykkes sammen 1 m.</p>" +
+    "<p><strong>Fjærenergi.</strong> Arbeidet du gjør når du trykker sammen fjæra, lagres som elastisk potensiell energi. Kraften vokser jevnt fra 0 til <i>kx</i>, så arbeidet er arealet av trekanten under <i>F</i>–<i>x</i>-grafen: <strong><i>E</i><sub>p</sub> = ½<i>kx</i>²</strong>. Når fjæra slippes, blir denne energien til bevegelsesenergi, som igjen kan bli potensiell energi i tyngdefeltet.</p>" +
+    "<p>Legg merke til kvadratet: trykker du fjæra dobbelt så langt sammen, lagrer den fire ganger så mye energi.</p>";
+
   const TYPER = {
     // ---------------------------------------------------------------- Fysikk 1
     ballong: {
@@ -70,8 +87,8 @@ const TREFF = (() => {
       gen: (r) => ({ h: r.tall(5, 30, 1) }),
       fasit: (p) => Math.sqrt(2 * g * p.h),
       symbol: "v₀", enhet: "m/s",
-      tekst: (p) => `En ballong henger stille ${k(p.h, 1)} m over bakken. Du skyter en ball rett opp fra bakken, rett under ballongen. Ballen skal akkurat nå opp til ballongen og snu der. Hvor stor startfart må ballen ha? Se bort fra luftmotstand.`,
-      losning: (p) => ["I toppunktet er farten null. Bevegelseslikningen v² − v₀² = 2as med v = 0 og a = −g gir v₀ = √(2gh).", `v₀ = √(2 · 9,81 m/s² · ${k(p.h, 1)} m) = ${t3(TYPER.ballong.fasit(p))} m/s`],
+      tekst: (p) => `En ballong henger stille ${sif(p.h)} m over bakken. Du skyter en ball rett opp fra bakken, rett under ballongen. Ballen skal akkurat nå opp til ballongen og snu der. Hvor stor startfart må ballen ha? Se bort fra luftmotstand.`,
+      losning: (p) => ["I toppunktet er farten null. Bevegelseslikningen v² − v₀² = 2as med v = 0 og a = −g gir v₀ = √(2gh).", `v₀ = √(2 · 9,81 m/s² · ${sif(p.h)} m) = ${t3(TYPER.ballong.fasit(p))} m/s`],
       scene(p, v) {
         const top = (v * v) / (2 * g), H = Math.max(p.h, Math.min(top, 3 * p.h)) * 1.15;
         const T = Math.min(v / g, Math.sqrt((2 * H) / g) + 0.5);
@@ -81,7 +98,7 @@ const TREFF = (() => {
             d.bakke(-H, H);
             const y = pos(0, v, -g, Math.min(t, T));
             d.ballong(0, p.h, Math.abs(y - p.h) < 0.02 * p.h && t >= T);
-            d.strek(0.12 * H, 0, 0.12 * H, p.h, `${k(p.h, 1)} m`);
+            d.strek(0.12 * H, 0, 0.12 * H, p.h, `${sif(p.h)} m`);
             d.kule(0, y);
           },
         };
@@ -94,8 +111,8 @@ const TREFF = (() => {
       gen: (r) => { const p = { v: r.heltall(40, 110), s: r.heltall(25, 90) }, a = (p.v / 3.6) ** 2 / (2 * p.s); return a >= 1.5 && a <= 9 ? p : null; },
       fasit: (p) => (p.v / 3.6) ** 2 / (2 * p.s),
       symbol: "a", enhet: "m/s²",
-      tekst: (p) => `En bil kjører med farten ${p.v} km/h. Når bilen er ${p.s} m fra en stopplinje, begynner sjåføren å bremse. Hvor stor må akselerasjonen være (regnet positiv) for at bilen skal stoppe akkurat ved linja? Regn akselerasjonen som konstant.`,
-      losning: (p) => [`Farten i m/s: v₀ = ${p.v} km/h / 3,6 = ${t3(p.v / 3.6)} m/s`, "v² − v₀² = 2as med v = 0 gir a = v₀²/(2s) (størrelsen).", `a = (${t3(p.v / 3.6)} m/s)² / (2 · ${p.s} m) = ${t3(TYPER.brems.fasit(p))} m/s²`],
+      tekst: (p) => `En bil kjører med farten ${sif(p.v)} km/h. Når bilen er ${sif(p.s)} m fra en stopplinje, begynner sjåføren å bremse. Hvor stor må akselerasjonen være (regnet positiv) for at bilen skal stoppe akkurat ved linja? Regn akselerasjonen som konstant.`,
+      losning: (p) => [`Farten i m/s: v₀ = ${sif(p.v)} km/h / 3,6 = ${t3(p.v / 3.6)} m/s`, "v² − v₀² = 2as med v = 0 gir a = v₀²/(2s) (størrelsen).", `a = (${t3(p.v / 3.6)} m/s)² / (2 · ${sif(p.s)} m) = ${t3(TYPER.brems.fasit(p))} m/s²`],
       scene(p, a) {
         const v0 = p.v / 3.6, stopp = (v0 * v0) / (2 * a), x1 = Math.min(Math.max(p.s, stopp), 2.5 * p.s) * 1.12 + 5;
         const T = Math.min(v0 / a, 12);
@@ -104,7 +121,7 @@ const TREFF = (() => {
           tegn(d, t) {
             d.bakke(-20, x1 + 20);
             d.stopplinje(p.s);
-            d.strek(0, -1.2, p.s, -1.2, `${p.s} m`);
+            d.strek(0, -1.2, p.s, -1.2, `${sif(p.s)} m`);
             d.bil(Math.min(pos(0, v0, -a, Math.min(t, T)), x1 + 10), 0);
           },
         };
@@ -118,8 +135,8 @@ const TREFF = (() => {
       fasit: (p) => p.u * Math.sqrt((2 * p.h) / g),
       symbol: "x", enhet: "m",
       skisse: (p) => 0.8 * p.h,   // startbildet skal ikke vise vogna i riktig avstand
-      tekst: (p) => `Du holder en ball ${k(p.h, 1)} m over et gulv. En vogn kommer kjørende mot deg med konstant fart ${k(p.u, 1)} m/s. Ballen skal lande midt i vogna. Hvor langt unna (vannrett) må midten av vogna være når du slipper ballen? Se bort fra luftmotstand og høyden på vogna.`,
-      losning: (p) => { const tf = Math.sqrt((2 * p.h) / g); return ["Falltiden finner vi fra h = ½gt²: t = √(2h/g)", `t = √(2 · ${k(p.h, 1)} m / 9,81 m/s²) = ${t3(tf)} s`, `Vogna må kjøre x = ut = ${k(p.u, 1)} m/s · ${t3(tf)} s = ${t3(TYPER.slipp.fasit(p))} m mens ballen faller.`]; },
+      tekst: (p) => `Du holder en ball ${sif(p.h)} m over et gulv. En vogn kommer kjørende mot deg med konstant fart ${sif(p.u)} m/s. Ballen skal lande midt i vogna. Hvor langt unna (vannrett) må midten av vogna være når du slipper ballen? Se bort fra luftmotstand og høyden på vogna.`,
+      losning: (p) => { const tf = Math.sqrt((2 * p.h) / g); return ["Falltiden finner vi fra h = ½gt²: t = √(2h/g)", `t = √(2 · ${sif(p.h)} m / 9,81 m/s²) = ${t3(tf)} s`, `Vogna må kjøre x = ut = ${sif(p.u)} m/s · ${t3(tf)} s = ${t3(TYPER.slipp.fasit(p))} m mens ballen faller.`]; },
       scene(p, x, foer) {
         const tf = Math.sqrt((2 * p.h) / g), x1 = (foer ? x : Math.max(x, p.u * tf)) * 1.2 + 1.2;
         return {
@@ -140,8 +157,8 @@ const TREFF = (() => {
       gen: (r) => { const p = { vA: r.heltall(10, 20), d: r.heltall(20, 60), L: r.heltall(150, 400, 10) }, a = TYPER.innhenting.fasit(p); return a >= 1 && a <= 8 ? p : null; },
       fasit: (p) => (2 * p.L) / ((p.L - p.d) / p.vA) ** 2,
       symbol: "a", enhet: "m/s²",
-      tekst: (p) => `Bil A kjører med konstant fart ${p.vA} m/s. Akkurat når A er ${p.d} m foran bil B, starter B fra ro med konstant akselerasjon. Målstreken er ${p.L} m foran B. Hvor stor må akselerasjonen til B være for at B skal ta igjen A akkurat på målstreken?`,
-      losning: (p) => { const t = (p.L - p.d) / p.vA; return [`A har ${p.L - p.d} m igjen til målstreken. Det tar t = ${p.L - p.d} m / ${p.vA} m/s = ${t3(t)} s.`, "B må kjøre L på samme tid fra ro: L = ½at², så a = 2L/t².", `a = 2 · ${p.L} m / (${t3(t)} s)² = ${t3(TYPER.innhenting.fasit(p))} m/s²`]; },
+      tekst: (p) => `Bil A kjører med konstant fart ${sif(p.vA)} m/s. Akkurat når A er ${sif(p.d)} m foran bil B, starter B fra ro med konstant akselerasjon. Målstreken er ${sif(p.L)} m foran B. Hvor stor må akselerasjonen til B være for at B skal ta igjen A akkurat på målstreken?`,
+      losning: (p) => { const t = (p.L - p.d) / p.vA; return [`A har ${p.L - p.d} m igjen til målstreken. Det tar t = ${p.L - p.d} m / ${sif(p.vA)} m/s = ${t3(t)} s.`, "B må kjøre L på samme tid fra ro: L = ½at², så a = 2L/t².", `a = 2 · ${sif(p.L)} m / (${t3(t)} s)² = ${t3(TYPER.innhenting.fasit(p))} m/s²`]; },
       scene(p, a) {
         const T = (p.L - p.d) / p.vA, x1 = p.L * 1.1;
         return {
@@ -162,8 +179,9 @@ const TREFF = (() => {
       gen: (r) => { const p = { m: r.tall(0.1, 0.5, 2), kf: r.heltall(100, 800, 10), h: r.tall(0.2, 1.5, 2) }, x = TYPER.fjaer.fasit(p); return x >= 2 && x <= 30 ? p : null; },
       fasit: (p) => 100 * Math.sqrt((2 * p.m * g * p.h) / p.kf),
       symbol: "x", enhet: "cm",
-      tekst: (p) => `En kloss med massen ${k(p.m, 2)} kg ligger inntil en fjær med fjærstivheten ${p.kf} N/m. Vi trykker fjæra sammen og slipper. Klossen glir bortover og opp en bakke uten friksjon. Den skal akkurat nå opp til flagget, som står ${k(p.h, 2)} m over startnivået. Hvor mye må fjæra trykkes sammen? Oppgi svaret i centimeter.`,
-      losning: (p) => ["Energibevaring: den elastiske energien i fjæra blir potensiell energi: ½kx² = mgh", "x = √(2mgh/k)", `x = √(2 · ${k(p.m, 2)} kg · 9,81 m/s² · ${k(p.h, 2)} m / ${p.kf} N/m) = ${t3(TYPER.fjaer.fasit(p) / 100)} m = ${t3(TYPER.fjaer.fasit(p))} cm`],
+      info: FJAERINFO,
+      tekst: (p) => `En kloss med massen ${sif(p.m)} kg ligger inntil en fjær med fjærstivheten ${sif(p.kf)} N/m. Vi trykker fjæra sammen og slipper. Klossen glir bortover og opp en bakke uten friksjon. Den skal akkurat nå opp til flagget, som står ${sif(p.h)} m over startnivået. Hvor mye må fjæra trykkes sammen? Oppgi svaret i centimeter.`,
+      losning: (p) => ["Energibevaring: den elastiske energien i fjæra blir potensiell energi: ½kx² = mgh", "x = √(2mgh/k)", `x = √(2 · ${sif(p.m)} kg · 9,81 m/s² · ${sif(p.h)} m / ${sif(p.kf)} N/m) = ${t3(TYPER.fjaer.fasit(p) / 100)} m = ${t3(TYPER.fjaer.fasit(p))} cm`],
       scene(p, xcm) {
         const x = xcm / 100, v = x * Math.sqrt(p.kf / p.m), topp = (v * v) / (2 * g), V = 30;   // bakken heller 30°
         const L = Math.max(p.h, Math.min(topp, 2.5 * p.h)) / sin(V) * 1.2, as = g * sin(V), Tbakke = v / as;
@@ -174,7 +192,9 @@ const TREFF = (() => {
             d.bakke(-1, flat);
             d.linje(flat, 0, flat + L * cos(V), L * sin(V));
             d.linje(flat + L * cos(V), L * sin(V), flat + L * cos(V), 0, true);
-            d.fjaer(-0.4, 0, 0.2);
+            // Fjæra står på bakken og går inn til venstre side av klossen (klossen er minst 18 × 12 piksler)
+            const kb = Math.max(0.12 * d.s, 18) / d.s, kh = Math.max(0.08 * d.s, 12);
+            d.fjaer(-0.4, -kb / 2, 0, kh);
             d.flagg(flat + p.h / tan(V), p.h);
             let sx, sy, ang = 0;
             const t1 = flat / Math.max(v, 0.01);
@@ -192,8 +212,8 @@ const TREFF = (() => {
       gen: (r) => { const p = { m: r.heltall(10, 40), mu: r.tall(0.05, 0.2, 2), d: r.tall(2, 8, 1), L: r.heltall(10, 30) }; return p.L > p.d + 2 ? p : null; },
       fasit: (p) => (p.mu * p.m * g * p.L) / p.d,
       symbol: "F", enhet: "N",
-      tekst: (p) => `Du skyver en slede med massen ${p.m} kg bortover et vannrett, snødekt jorde. Friksjonstallet er ${k(p.mu, 2)}. Du skyver med en konstant, vannrett kraft F over de første ${k(p.d, 1)} m og slipper. Sleden skal stoppe akkurat ved målet, ${p.L} m fra start. Hvor stor må kraften være?`,
-      losning: (p) => [`Friksjonen virker hele veien: R = μmg = ${k(p.mu, 2)} · ${p.m} kg · 9,81 m/s² = ${t3(p.mu * p.m * g)} N`, "Sleden starter og stopper i ro, så arbeidet fra F er like stort som arbeidet fra friksjonen: Fd = RL", `F = RL/d = ${t3(p.mu * p.m * g)} N · ${p.L} m / ${k(p.d, 1)} m = ${t3(TYPER.slede.fasit(p))} N`],
+      tekst: (p) => `Du skyver en slede med massen ${sif(p.m)} kg bortover et vannrett, snødekt jorde. Friksjonstallet er ${sif(p.mu)}. Du skyver med en konstant, vannrett kraft F over de første ${sif(p.d)} m og slipper. Sleden skal stoppe akkurat ved målet, ${sif(p.L)} m fra start. Hvor stor må kraften være?`,
+      losning: (p) => [`Friksjonen virker hele veien: R = μmg = ${sif(p.mu)} · ${sif(p.m)} kg · 9,81 m/s² = ${t3(p.mu * p.m * g)} N`, "Sleden starter og stopper i ro, så arbeidet fra F er like stort som arbeidet fra friksjonen: Fd = RL", `F = RL/d = ${t3(p.mu * p.m * g)} N · ${sif(p.L)} m / ${sif(p.d)} m = ${t3(TYPER.slede.fasit(p))} N`],
       scene(p, F) {
         const R = p.mu * p.m * g, a1 = (F - R) / p.m, ok = a1 > 0;
         const v1 = ok ? Math.sqrt(2 * a1 * p.d) : 0, t1 = ok ? v1 / a1 : 0, a2 = p.mu * g, t2 = v1 / a2, stopp = ok ? p.d + (v1 * v1) / (2 * a2) : 0;
@@ -221,8 +241,8 @@ const TREFF = (() => {
       gen: (r) => { const p = { h: r.tall(2, 20, 1), L: r.tall(3, 25, 1) }, v = TYPER.stup.fasit(p); return v >= 2 && v <= 25 ? p : null; },
       fasit: (p) => p.L * Math.sqrt(g / (2 * p.h)),
       symbol: "v₀", enhet: "m/s",
-      tekst: (p) => `Du står på kanten av en klippe, ${k(p.h, 1)} m over et vannrett platå, og kaster en ball vannrett. Ballen skal lande på flagget, ${k(p.L, 1)} m fra foten av klippen (målt vannrett). Hvor stor må startfarten være? Se bort fra luftmotstand.`,
-      losning: (p) => { const tf = Math.sqrt((2 * p.h) / g); return ["Loddrett: ballen faller h = ½gt², så t = √(2h/g).", `t = √(2 · ${k(p.h, 1)} m / 9,81 m/s²) = ${t3(tf)} s`, `Vannrett er farten konstant: v₀ = L/t = ${k(p.L, 1)} m / ${t3(tf)} s = ${t3(TYPER.stup.fasit(p))} m/s`]; },
+      tekst: (p) => `Du står på kanten av en klippe, ${sif(p.h)} m over et vannrett platå, og kaster en ball vannrett. Ballen skal lande på flagget, ${sif(p.L)} m fra foten av klippen (målt vannrett). Hvor stor må startfarten være? Se bort fra luftmotstand.`,
+      losning: (p) => { const tf = Math.sqrt((2 * p.h) / g); return ["Loddrett: ballen faller h = ½gt², så t = √(2h/g).", `t = √(2 · ${sif(p.h)} m / 9,81 m/s²) = ${t3(tf)} s`, `Vannrett er farten konstant: v₀ = L/t = ${sif(p.L)} m / ${t3(tf)} s = ${t3(TYPER.stup.fasit(p))} m/s`]; },
       scene(p, v) {
         const tf = Math.sqrt((2 * p.h) / g), xl = v * tf, x1 = Math.min(Math.max(p.L, xl), 2.5 * p.L) * 1.15 + 1;
         return {
@@ -244,8 +264,8 @@ const TREFF = (() => {
       fasit: (p) => (p.v / 3.6) * Math.sqrt((2 * p.h) / g),
       symbol: "x", enhet: "m",
       skisse: (p) => p.h,   // startbildet skal ikke vise flyet i riktig avstand
-      tekst: (p) => `Et lite fly flyr vannrett med farten ${p.v} km/h, ${p.h} m over bakken. Det skal slippe en nødpakke som skal lande på et merke på bakken. Hvor langt før merket (målt vannrett) må pakken slippes? Se bort fra luftmotstand.`,
-      losning: (p) => { const tf = Math.sqrt((2 * p.h) / g); return [`Falltiden: t = √(2h/g) = √(2 · ${p.h} m / 9,81 m/s²) = ${t3(tf)} s`, `Pakken har samme vannrette fart som flyet: v = ${p.v} km/h / 3,6 = ${t3(p.v / 3.6)} m/s`, `x = vt = ${t3(p.v / 3.6)} m/s · ${t3(tf)} s = ${t3(TYPER.nodpakke.fasit(p))} m`]; },
+      tekst: (p) => `Et lite fly flyr vannrett med farten ${sif(p.v)} km/h, ${sif(p.h)} m over bakken. Det skal slippe en nødpakke som skal lande på et merke på bakken. Hvor langt før merket (målt vannrett) må pakken slippes? Se bort fra luftmotstand.`,
+      losning: (p) => { const tf = Math.sqrt((2 * p.h) / g); return [`Falltiden: t = √(2h/g) = √(2 · ${sif(p.h)} m / 9,81 m/s²) = ${t3(tf)} s`, `Pakken har samme vannrette fart som flyet: v = ${sif(p.v)} km/h / 3,6 = ${t3(p.v / 3.6)} m/s`, `x = vt = ${t3(p.v / 3.6)} m/s · ${t3(tf)} s = ${t3(TYPER.nodpakke.fasit(p))} m`]; },
       scene(p, x, foer) {
         // Før skuddet lages vinduet bare ut fra x (skissen), ellers også ut fra hvor pakken lander
         const v = p.v / 3.6, tf = Math.sqrt((2 * p.h) / g), fasit = foer ? x : v * tf, x0 = -Math.min(Math.max(x, fasit), 2.5 * fasit) * 1.15;
@@ -268,8 +288,8 @@ const TREFF = (() => {
       fasit: (p) => Math.sqrt((g * p.L) / sin(2 * p.th)),
       symbol: "v₀", enhet: "m/s",
       skisse: (p) => Math.sqrt(10 * p.L),   // vinduet i startbildet skal ikke avhenge av riktig fart
-      tekst: (p) => `Du kaster en ball fra bakken med vinkelen ${p.th}° over vannrett. Ballen skal lande på flagget, ${p.L} m unna på vannrett mark. Hvor stor må startfarten være? Se bort fra luftmotstand og høyden du kaster fra.`,
-      losning: (p) => [`Flytiden: y = v₀ sin θ · t − ½gt² = 0 gir t = 2v₀ sin θ / g.`, "Kastlengden: L = v₀ cos θ · t = v₀² sin 2θ / g", `v₀ = √(gL / sin 2θ) = √(9,81 m/s² · ${p.L} m / sin ${2 * p.th}°) = ${t3(TYPER.flat.fasit(p))} m/s`],
+      tekst: (p) => `Du kaster en ball fra bakken med vinkelen ${sif(p.th)}° over vannrett. Ballen skal lande på flagget, ${sif(p.L)} m unna på vannrett mark. Hvor stor må startfarten være? Se bort fra luftmotstand og høyden du kaster fra.`,
+      losning: (p) => [`Flytiden: y = v₀ sin θ · t − ½gt² = 0 gir t = 2v₀ sin θ / g.`, "Kastlengden: L = v₀ cos θ · t = v₀² sin 2θ / g", `v₀ = √(gL / sin 2θ) = √(9,81 m/s² · ${sif(p.L)} m / sin ${2 * p.th}°) = ${t3(TYPER.flat.fasit(p))} m/s`],
       scene(p, v) { return kastScene(p, v, p.th, g); },
       utfall: (p, v) => landingTekst((v * v * sin(2 * p.th)) / g - p.L, p.L),
     },
@@ -280,8 +300,8 @@ const TREFF = (() => {
       fasit: (p) => { const a = (0.5 * Math.asin((g * p.L) / (p.v * p.v))) / RAD; return [a, 90 - a]; },
       symbol: "θ", enhet: "°",
       skisse: () => 45,
-      tekst: (p) => `Du kaster en ball fra bakken med farten ${p.v} m/s. Ballen skal lande på flagget, ${p.L} m unna på vannrett mark. Hvilken vinkel over vannrett må du kaste med? (Det finnes to svar. Begge gir full uttelling.) Se bort fra luftmotstand.`,
-      losning: (p) => { const [a, b] = TYPER.vinkel.fasit(p); return ["Kastlengden er L = v₀² sin 2θ / g, så sin 2θ = gL/v₀².", `sin 2θ = 9,81 m/s² · ${p.L} m / (${p.v} m/s)² = ${t3((g * p.L) / (p.v * p.v))}`, `2θ = ${t3(2 * a)}° eller 180° − ${t3(2 * a)}° = ${t3(2 * b)}°, så θ = ${t3(a)}° eller θ = ${t3(b)}°`]; },
+      tekst: (p) => `Du kaster en ball fra bakken med farten ${sif(p.v)} m/s. Ballen skal lande på flagget, ${sif(p.L)} m unna på vannrett mark. Hvilken vinkel over vannrett må du kaste med? (Det finnes to svar. Begge gir full uttelling.) Se bort fra luftmotstand.`,
+      losning: (p) => { const [a, b] = TYPER.vinkel.fasit(p); return ["Kastlengden er L = v₀² sin 2θ / g, så sin 2θ = gL/v₀².", `sin 2θ = 9,81 m/s² · ${sif(p.L)} m / (${sif(p.v)} m/s)² = ${t3((g * p.L) / (p.v * p.v))}`, `2θ = ${t3(2 * a)}° eller 180° − ${t3(2 * a)}° = ${t3(2 * b)}°, så θ = ${t3(a)}° eller θ = ${t3(b)}°`]; },
       scene(p, th) { return kastScene(p, p.v, th, g); },
       utfall: (p, th) => landingTekst((p.v * p.v * sin(2 * th)) / g - p.L, p.L),
     },
@@ -292,8 +312,8 @@ const TREFF = (() => {
       fasit: (p) => Math.sqrt((g * p.L * p.L) / (2 * cos(p.th) ** 2 * (p.h0 + p.L * tan(p.th) - 3.05))),
       symbol: "v₀", enhet: "m/s",
       skisse: () => 9,
-      tekst: (p) => `Du kaster en basketball fra høyden ${k(p.h0, 1)} m over gulvet, med vinkelen ${p.th}° over vannrett. Midten av kurven er 3,05 m over gulvet og ${k(p.L, 1)} m unna (vannrett). Hvor stor må startfarten være for at ballen skal gå midt i kurven? Se bort fra luftmotstand.`,
-      losning: (p) => ["Baneformelen: y = h₀ + x tan θ − gx² / (2v₀² cos² θ)", `Med x = ${k(p.L, 1)} m og y = 3,05 m: v₀ = √(gL² / (2cos² θ · (h₀ + L tan θ − 3,05 m)))`, `v₀ = ${t3(TYPER.kurv.fasit(p))} m/s`],
+      tekst: (p) => `Du kaster en basketball fra høyden ${sif(p.h0)} m over gulvet, med vinkelen ${sif(p.th)}° over vannrett. Midten av kurven er 3,05 m over gulvet og ${sif(p.L)} m unna (vannrett). Hvor stor må startfarten være for at ballen skal gå midt i kurven? Se bort fra luftmotstand.`,
+      losning: (p) => ["Baneformelen: y = h₀ + x tan θ − gx² / (2v₀² cos² θ)", `Med x = ${sif(p.L)} m og y = 3,05 m: v₀ = √(gL² / (2cos² θ · (h₀ + L tan θ − 3,05 m)))`, `v₀ = ${t3(TYPER.kurv.fasit(p))} m/s`],
       scene(p, v) {
         const vx = v * cos(p.th), vy = v * sin(p.th), ymaks = p.h0 + (vy * vy) / (2 * g);
         const tk = (p.L + 1.2) / vx, tg = (vy + Math.sqrt(vy * vy + 2 * g * p.h0)) / g;
@@ -315,8 +335,8 @@ const TREFF = (() => {
       fasit: (p) => Math.sqrt((((2 * p.s) / (p.t * p.t)) * p.L) / sin(2 * p.th)),
       symbol: "v₀", enhet: "m/s",
       skisse: (p) => Math.sqrt(10 * p.L),
-      tekst: (p) => `Du er på en ukjent planet uten atmosfære. Du slipper en stein fra ${k(p.s, 1)} m høyde, og den bruker ${k(p.t, 2)} s ned til bakken. Nå skal du kaste en ball fra bakken med vinkelen ${p.th}° over vannrett, slik at den lander på flagget ${p.L} m unna på vannrett mark. Hvor stor må startfarten være?`,
-      losning: (p) => { const gp = (2 * p.s) / (p.t * p.t); return [`Tyngdeakselerasjonen: s = ½gt² gir g = 2s/t² = 2 · ${k(p.s, 1)} m / (${k(p.t, 2)} s)² = ${t3(gp)} m/s²`, "Kastlengden: L = v₀² sin 2θ / g", `v₀ = √(gL / sin 2θ) = √(${t3(gp)} m/s² · ${p.L} m / sin ${2 * p.th}°) = ${t3(TYPER.planet.fasit(p))} m/s`]; },
+      tekst: (p) => `Du er på en ukjent planet uten atmosfære. Du slipper en stein fra ${sif(p.s)} m høyde, og den bruker ${sif(p.t)} s ned til bakken. Nå skal du kaste en ball fra bakken med vinkelen ${sif(p.th)}° over vannrett, slik at den lander på flagget ${sif(p.L)} m unna på vannrett mark. Hvor stor må startfarten være?`,
+      losning: (p) => { const gp = (2 * p.s) / (p.t * p.t); return [`Tyngdeakselerasjonen: s = ½gt² gir g = 2s/t² = 2 · ${sif(p.s)} m / (${sif(p.t)} s)² = ${t3(gp)} m/s²`, "Kastlengden: L = v₀² sin 2θ / g", `v₀ = √(gL / sin 2θ) = √(${t3(gp)} m/s² · ${sif(p.L)} m / sin ${2 * p.th}°) = ${t3(TYPER.planet.fasit(p))} m/s`]; },
       scene(p, v) { return kastScene(p, v, p.th, (2 * p.s) / (p.t * p.t), true); },
       utfall: (p, v) => landingTekst((v * v * sin(2 * p.th)) / ((2 * p.s) / (p.t * p.t)) - p.L, p.L),
     },
@@ -327,7 +347,7 @@ const TREFF = (() => {
       fasit: (p) => { const a = 2 * sin(p.th) * cos(p.th), b = -2 * p.u * sin(p.th), c = -g * p.x0; return (-b + Math.sqrt(b * b - 4 * a * c)) / (2 * a); },
       symbol: "v₀", enhet: "m/s",
       skisse: (p) => Math.sqrt(10 * (p.x0 + 3 * p.u)),
-      tekst: (p) => `En vogn kjører bort fra deg i en rett linje med konstant fart ${k(p.u, 1)} m/s. Akkurat når midten av vogna er ${p.x0} m unna, kaster du en ball fra bakken med vinkelen ${p.th}° over vannrett, rett etter vogna. Ballen skal lande midt i vogna. Hvor stor må startfarten være? Se bort fra luftmotstand og høyden på vogna.`,
+      tekst: (p) => `En vogn kjører bort fra deg i en rett linje med konstant fart ${sif(p.u)} m/s. Akkurat når midten av vogna er ${sif(p.x0)} m unna, kaster du en ball fra bakken med vinkelen ${sif(p.th)}° over vannrett, rett etter vogna. Ballen skal lande midt i vogna. Hvor stor må startfarten være? Se bort fra luftmotstand og høyden på vogna.`,
       losning: (p) => ["Flytiden: t = 2v₀ sin θ / g. På den tiden må ballen komme like langt som vogna: v₀ cos θ · t = x₀ + ut.", "Innsatt: (2 sin θ cos θ)·v₀² − (2u sin θ)·v₀ − g x₀ = 0. Det er en andregradslikning i v₀.", `Den positive løsningen er v₀ = ${t3(TYPER.vogn.fasit(p))} m/s`],
       scene(p, v) {
         const vx = v * cos(p.th), vy = v * sin(p.th), tf = (2 * vy) / g, xs = Math.max(p.x0 + p.u * tf, vx * tf);
@@ -394,6 +414,6 @@ const TREFF = (() => {
     return Number.isFinite(v) ? v : null;
   }
 
-  return { TYPER, BANER, poeng, avvik, poengDeler, treffDeler, TREFFGRENSE, lagBrett, trekker, lesTall, k, t3, vit, tall, g };
+  return { sif, grad, FJAERINFO, TYPER, BANER, poeng, avvik, poengDeler, treffDeler, TREFFGRENSE, lagBrett, trekker, lesTall, k, t3, vit, tall, g };
 })();
 if (typeof module !== "undefined") module.exports = TREFF;

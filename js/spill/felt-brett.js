@@ -10,7 +10,7 @@
 // Endrer du gen eller fasit her, må du endre det samme der. IKKE endre id-ene. De ligger i lagrede runder.
 (function (TREFF) {
   "use strict";
-  const { TYPER, BANER, k, t3 } = TREFF;
+  const { TYPER, BANER, k, t3, sif, grad } = TREFF;
   // Konstantene i formelsamlingen
   const e = 1.60e-19, mp = 1.67e-27, me = 9.11e-31, u = 1.66e-27;
   const IONER = [["⁷Li⁺", 7], ["¹²C⁺", 12], ["¹⁴N⁺", 14], ["¹⁶O⁺", 16], ["²³Na⁺", 23], ["³⁵Cl⁺", 35], ["³⁹K⁺", 39], ["⁴⁰Ar⁺", 40]];
@@ -212,8 +212,8 @@
       gen: (r) => ({ v: r.tall(2, 8, 1), r: r.heltall(8, 20) }),
       fasit: (p) => (1000 * mp * p.v * 1e5) / (e * (p.r / 100)),
       symbol: "B", enhet: "mT",
-      tekst: (p) => `Et proton kommer inn i et magnetfelt med farten ${k(p.v, 1)} · 10⁵ m/s. Det skal svinge en kvart sirkel med radius ${p.r} cm og gå ut gjennom spalten. Hvor sterkt må magnetfeltet være?`,
-      losning: (p) => ["Magnetkraften er sentripetalkraften: qvB = mv²/r, så B = mv/(qr).", `B = 1,67 · 10⁻²⁷ kg · ${k(p.v, 1)} · 10⁵ m/s / (1,60 · 10⁻¹⁹ C · ${k(p.r / 100, 2)} m) = ${vit(NYE.sving.fasit(p) / 1000)} T = ${t3(NYE.sving.fasit(p))} mT`],
+      tekst: (p) => `Et proton kommer inn i et magnetfelt med farten ${sif(p.v)} · 10⁵ m/s. Det skal svinge en kvart sirkel med radius ${sif(p.r)} cm og gå ut gjennom spalten. Hvor sterkt må magnetfeltet være?`,
+      losning: (p) => ["Magnetkraften er sentripetalkraften: qvB = mv²/r, så B = mv/(qr).", `B = 1,67 · 10⁻²⁷ kg · ${sif(p.v)} · 10⁵ m/s / (1,60 · 10⁻¹⁹ C · ${k(p.r / 100, 2)} m) = ${vit(NYE.sving.fasit(p) / 1000)} T = ${t3(NYE.sving.fasit(p))} mT`],
       verden(p, B) {
         const r = p.r / 100, w = 0.45 * r;
         return {
@@ -221,7 +221,7 @@
           rom: [[-0.7 * r, 0, -w / 2, w / 2], [0, 1.45 * r, -w / 2, r], [r - w / 2, r + w / 2, r, 1.75 * r]],
           felt: [{ r: [0, 1.45 * r, -w / 2, r], Bz: -B / 1000, etikett: "B = ?" }],
           spalte: { akse: "y", verdi: 1.4 * r, retning: 1, midt: r, fra: r - w / 2, til: r + w / 2, ord: ["til høyre for", "til venstre for"] },
-          merker: [{ p: [0, -w / 2 - 0.12 * r, r, -w / 2 - 0.12 * r], t: `r = ${p.r} cm` }],
+          merker: [{ p: [0, -w / 2 - 0.12 * r, r, -w / 2 - 0.12 * r], t: `r = ${sif(p.r)} cm` }],
         };
       },
     },
@@ -231,8 +231,8 @@
       gen: (r) => { const p = { v: r.tall(2, 9, 1), B: r.heltall(20, 150, 5), d: r.tall(1, 4, 1) }; return (mp * p.v * 1e5) / (e * p.B / 1000) >= 2.5 * p.d / 100 ? p : null; },
       fasit: (p) => p.v * 1e5 * (p.B / 1000) * (p.d / 100),
       symbol: "U", enhet: "V",
-      tekst: (p) => `Protoner med ulike farter kommer inn mellom to parallelle plater. Det er et magnetfelt på ${p.B} mT mellom platene, og avstanden mellom dem er ${k(p.d, 1)} cm. Bare protoner med farten ${k(p.v, 1)} · 10⁵ m/s skal gå rett fram og ut gjennom spalten. Hvor stor må spenningen mellom platene være?`,
-      losning: (p) => ["Protonet går rett fram når den elektriske kraften og magnetkraften er like store: qE = qvB, så E = vB.", "Feltet mellom platene er E = U/d, så U = vBd.", `U = ${k(p.v, 1)} · 10⁵ m/s · ${k(p.B / 1000, 3)} T · ${k(p.d / 100, 3)} m = ${t3(NYE.filter.fasit(p))} V`],
+      tekst: (p) => `Protoner med ulike farter kommer inn mellom to parallelle plater. Det er et magnetfelt på ${sif(p.B)} mT mellom platene, og avstanden mellom dem er ${sif(p.d)} cm. Bare protoner med farten ${sif(p.v)} · 10⁵ m/s skal gå rett fram og ut gjennom spalten. Hvor stor må spenningen mellom platene være?`,
+      losning: (p) => ["Protonet går rett fram når den elektriske kraften og magnetkraften er like store: qE = qvB, så E = vB.", "Feltet mellom platene er E = U/d, så U = vBd.", `U = ${sif(p.v)} · 10⁵ m/s · ${k(p.B / 1000, 3)} T · ${k(p.d / 100, 3)} m = ${t3(NYE.filter.fasit(p))} V`],
       verden(p, U) {
         const d = p.d / 100, v = p.v * 1e5, B = p.B / 1000;
         const L = Math.min((1.2 * mp * v) / (e * B), 12 * d);
@@ -241,7 +241,7 @@
           rom: [[-0.35 * L, 1.35 * L, -d / 2, d / 2]],
           felt: [{ r: [0, L, -d / 2, d / 2], Ey: -U / d, Bz: -B, plater: [[0, d / 2, L, d / 2, "+"], [0, -d / 2, L, -d / 2, "−"]] }],
           spalte: { akse: "x", verdi: 1.2 * L, retning: 1, midt: 0, fra: -d / 2, til: d / 2, ord: ["over", "under"] },
-          merker: [{ p: [-0.15 * L, -d / 2, -0.15 * L, d / 2], t: `${k(p.d, 1)} cm` }, { p: [0, d / 2 + 0.15 * L, L, d / 2 + 0.15 * L], t: `B = ${p.B} mT, U = ?` }],
+          merker: [{ p: [-0.15 * L, -d / 2, -0.15 * L, d / 2], t: `${sif(p.d)} cm` }, { p: [0, d / 2 + 0.15 * L, L, d / 2 + 0.15 * L], t: `B = ${sif(p.B)} mT, U = ?` }],
         };
       },
     },
@@ -250,8 +250,8 @@
       gen: (r) => { const p = { v: r.tall(1, 4, 1), L: r.heltall(4, 10), d: r.tall(2, 4, 1), y: r.heltall(3, 12) }; return p.y <= 4 * p.d ? p : null; },
       fasit: (p) => (2 * (p.y / 1000) * me * (p.d / 100) * (p.v * 1e7) ** 2) / (e * (p.L / 100) ** 2),
       symbol: "U", enhet: "V",
-      tekst: (p) => `Et elektron kommer inn midt mellom to parallelle plater med farten ${k(p.v, 1)} · 10⁷ m/s. Platene er ${p.L} cm lange og ${k(p.d, 1)} cm fra hverandre. Elektronet skal gå ut gjennom en spalte ved enden av platene, ${p.y} mm over midtlinja. Hvor stor må spenningen mellom platene være? Se bort fra tyngdekraften.`,
-      losning: (p) => ["Mellom platene er den loddrette akselerasjonen a = qE/m = qU/(md), og den vannrette farten v er konstant.", "Tiden mellom platene er t = L/v, så avbøyningen er y = ½at² = qUL²/(2mdv²). Det gir U = 2ymdv²/(qL²).", `U = 2 · ${k(p.y / 1000, 3)} m · 9,11 · 10⁻³¹ kg · ${k(p.d / 100, 3)} m · (${k(p.v, 1)} · 10⁷ m/s)² / (1,60 · 10⁻¹⁹ C · (${k(p.L / 100, 2)} m)²) = ${t3(NYE.avboy.fasit(p))} V`],
+      tekst: (p) => `Et elektron kommer inn midt mellom to parallelle plater med farten ${sif(p.v)} · 10⁷ m/s. Platene er ${sif(p.L)} cm lange og ${sif(p.d)} cm fra hverandre. Elektronet skal gå ut gjennom en spalte ved enden av platene, ${sif(p.y)} mm over midtlinja. Hvor stor må spenningen mellom platene være? Se bort fra tyngdekraften.`,
+      losning: (p) => ["Mellom platene er den loddrette akselerasjonen a = qE/m = qU/(md), og den vannrette farten v er konstant.", "Tiden mellom platene er t = L/v, så avbøyningen er y = ½at² = qUL²/(2mdv²). Det gir U = 2ymdv²/(qL²).", `U = 2 · ${k(p.y / 1000, 3)} m · 9,11 · 10⁻³¹ kg · ${k(p.d / 100, 3)} m · (${sif(p.v)} · 10⁷ m/s)² / (1,60 · 10⁻¹⁹ C · (${k(p.L / 100, 2)} m)²) = ${t3(NYE.avboy.fasit(p))} V`],
       verden(p, U) {
         const L = p.L / 100, d = p.d / 100, yy = p.y / 1000;
         return {
@@ -259,8 +259,8 @@
           rom: [[-0.4 * L, 1.3 * L, -d / 2, d / 2]],
           felt: [{ r: [0, L, -d / 2, d / 2], Ey: -U / d, plater: [[0, d / 2, L, d / 2, "+"], [0, -d / 2, L, -d / 2, "−"]], etikett: "U = ?" }],
           spalte: { akse: "x", verdi: L, retning: 1, midt: yy, fra: -d / 2, til: d / 2, ord: ["over", "under"] },
-          merker: [{ p: [-0.4 * L, 0, 1.3 * L, 0], stiplet: true }, { p: [0, -d / 2 - 0.1 * L, L, -d / 2 - 0.1 * L], t: `${p.L} cm` },
-            { p: [-0.2 * L, -d / 2, -0.2 * L, d / 2], t: `${k(p.d, 1)} cm` }, { p: [1.12 * L, 0, 1.12 * L, yy], t: `${p.y} mm` }],
+          merker: [{ p: [-0.4 * L, 0, 1.3 * L, 0], stiplet: true }, { p: [0, -d / 2 - 0.1 * L, L, -d / 2 - 0.1 * L], t: `${sif(p.L)} cm` },
+            { p: [-0.2 * L, -d / 2, -0.2 * L, d / 2], t: `${sif(p.d)} cm` }, { p: [1.12 * L, 0, 1.12 * L, yy], t: `${sif(p.y)} mm` }],
         };
       },
     },
@@ -269,10 +269,10 @@
       gen: (r) => ({ B: r.heltall(50, 300, 10), D: r.heltall(10, 30) }),
       fasit: (p) => (e * (p.B / 1000) ** 2 * (p.D / 200) ** 2) / (2 * mp),
       symbol: "U", enhet: "V",
-      tekst: (p) => `Et proton starter i ro ved den positive plata og akselereres gjennom spenningen U. Så går det inn i et magnetfelt på ${p.B} mT, snur i en halvsirkel og skal gå ut gjennom spalten ${p.D} cm over inngangen. Hvor stor må spenningen U være?`,
+      tekst: (p) => `Et proton starter i ro ved den positive plata og akselereres gjennom spenningen U. Så går det inn i et magnetfelt på ${sif(p.B)} mT, snur i en halvsirkel og skal gå ut gjennom spalten ${sif(p.D)} cm over inngangen. Hvor stor må spenningen U være?`,
       losning: (p) => {
         const r = p.D / 200, v = (e * (p.B / 1000) * r) / mp;
-        return [`Halvsirkelen har diameter ${p.D} cm, så radien er r = ${k(r, 3)} m.`, `I magnetfeltet er qvB = mv²/r, så v = qBr/m = 1,60 · 10⁻¹⁹ C · ${k(p.B / 1000, 3)} T · ${k(r, 3)} m / 1,67 · 10⁻²⁷ kg = ${vit(v)} m/s.`,
+        return [`Halvsirkelen har diameter ${sif(p.D)} cm, så radien er r = ${k(r, 3)} m.`, `I magnetfeltet er qvB = mv²/r, så v = qBr/m = 1,60 · 10⁻¹⁹ C · ${k(p.B / 1000, 3)} T · ${k(r, 3)} m / 1,67 · 10⁻²⁷ kg = ${vit(v)} m/s.`,
           `Arbeidet fra det elektriske feltet blir kinetisk energi: qU = ½mv², så U = mv²/(2q) = ${t3(NYE.usving.fasit(p))} V.`];
       },
       verden(p, U) {
@@ -281,9 +281,9 @@
           navn: "Protonet", merke: "p⁺", q: e, m: mp, skala: 2.8 * r, start: { x: -ga, y: 0, vx: 0, vy: 0 },
           rom: [[-ga, xb, -w / 2, w / 2], [xb, xb + 1.5 * r, -w / 2, 2.7 * r], [-ga - 0.7 * r, xb, 2 * r - w / 2, 2 * r + w / 2]],
           felt: [{ r: [-ga, 0, -w / 2, w / 2], Ex: U / ga, plater: [[-ga, -w / 2, -ga, w / 2, "+"], [0, -w / 2, 0, w / 2, "−", true]] },
-            { r: [xb, xb + 1.5 * r, -w / 2, 2.7 * r], Bz: -p.B / 1000, etikett: `B = ${p.B} mT` }],
+            { r: [xb, xb + 1.5 * r, -w / 2, 2.7 * r], Bz: -p.B / 1000, etikett: `B = ${sif(p.B)} mT` }],
           spalte: { akse: "x", verdi: -ga - 0.35 * r, retning: -1, midt: 2 * r, fra: 2 * r - w / 2, til: 2 * r + w / 2, ord: ["over", "under"] },
-          merker: [{ p: [-ga - 0.65 * r, 0, -ga - 0.65 * r, 2 * r], t: `${p.D} cm` }, { p: [-ga, -w / 2 - 0.15 * r, 0, -w / 2 - 0.15 * r], t: "U = ?" }],
+          merker: [{ p: [-ga - 0.65 * r, 0, -ga - 0.65 * r, 2 * r], t: `${sif(p.D)} cm` }, { p: [-ga, -w / 2 - 0.15 * r, 0, -w / 2 - 0.15 * r], t: "U = ?" }],
         };
       },
     },
@@ -292,8 +292,8 @@
       gen: (r) => { const p = { Ua: r.heltall(500, 3000, 50), L: r.heltall(4, 10), d: r.tall(2, 4, 1), y: r.heltall(3, 12) }; return p.y <= 4 * p.d ? p : null; },
       fasit: (p) => (4 * p.d * p.Ua * (p.y / 10)) / (p.L * p.L),
       symbol: "U₂", enhet: "V",
-      tekst: (p) => `Et elektron starter i ro og akselereres gjennom spenningen U₁ = ${p.Ua} V. Så går det inn midt mellom to avbøyningsplater som er ${p.L} cm lange og ${k(p.d, 1)} cm fra hverandre. Elektronet skal gå ut gjennom en spalte ved enden av platene, ${p.y} mm over midtlinja. Hvor stor må spenningen U₂ mellom avbøyningsplatene være?`,
-      losning: (p) => ["Etter akselerasjonen er ½mv² = eU₁, så mv² = 2eU₁.", "Mellom platene er avbøyningen y = eU₂L²/(2mdv²). Setter vi inn mv² = 2eU₁, får vi y = U₂L²/(4dU₁). Massen og ladningen faller bort.", "Det gir U₂ = 4dU₁y/L².", `U₂ = 4 · ${k(p.d / 100, 3)} m · ${p.Ua} V · ${k(p.y / 1000, 3)} m / (${k(p.L / 100, 2)} m)² = ${t3(NYE.kanon.fasit(p))} V`],
+      tekst: (p) => `Et elektron starter i ro og akselereres gjennom spenningen U₁ = ${sif(p.Ua)} V. Så går det inn midt mellom to avbøyningsplater som er ${sif(p.L)} cm lange og ${sif(p.d)} cm fra hverandre. Elektronet skal gå ut gjennom en spalte ved enden av platene, ${sif(p.y)} mm over midtlinja. Hvor stor må spenningen U₂ mellom avbøyningsplatene være?`,
+      losning: (p) => ["Etter akselerasjonen er ½mv² = eU₁, så mv² = 2eU₁.", "Mellom platene er avbøyningen y = eU₂L²/(2mdv²). Setter vi inn mv² = 2eU₁, får vi y = U₂L²/(4dU₁). Massen og ladningen faller bort.", "Det gir U₂ = 4dU₁y/L².", `U₂ = 4 · ${k(p.d / 100, 3)} m · ${sif(p.Ua)} V · ${k(p.y / 1000, 3)} m / (${k(p.L / 100, 2)} m)² = ${t3(NYE.kanon.fasit(p))} V`],
       verden(p, U2) {
         const L = p.L / 100, d = p.d / 100, yy = p.y / 1000, ga = 0.3 * L, xp = 0.2 * L;
         return {
@@ -302,8 +302,8 @@
           felt: [{ r: [-ga, 0, -d / 2, d / 2], Ex: -p.Ua / ga, plater: [[-ga, -d / 2, -ga, d / 2, "−"], [0, -d / 2, 0, d / 2, "+", true]] },
             { r: [xp, xp + L, -d / 2, d / 2], Ey: -U2 / d, plater: [[xp, d / 2, xp + L, d / 2, "+"], [xp, -d / 2, xp + L, -d / 2, "−"]], etikett: "U₂ = ?" }],
           spalte: { akse: "x", verdi: xp + L, retning: 1, midt: yy, fra: -d / 2, til: d / 2, ord: ["over", "under"] },
-          merker: [{ p: [-ga, 0, xp + 1.3 * L, 0], stiplet: true }, { p: [-ga, -d / 2 - 0.1 * L, 0, -d / 2 - 0.1 * L], t: `U₁ = ${p.Ua} V` },
-            { p: [xp, -d / 2 - 0.1 * L, xp + L, -d / 2 - 0.1 * L], t: `${p.L} cm` }, { p: [xp + 1.12 * L, 0, xp + 1.12 * L, yy], t: `${p.y} mm` }],
+          merker: [{ p: [-ga, 0, xp + 1.3 * L, 0], stiplet: true }, { p: [-ga, -d / 2 - 0.1 * L, 0, -d / 2 - 0.1 * L], t: `U₁ = ${sif(p.Ua)} V` },
+            { p: [xp, -d / 2 - 0.1 * L, xp + L, -d / 2 - 0.1 * L], t: `${sif(p.L)} cm` }, { p: [xp + 1.12 * L, 0, xp + 1.12 * L, yy], t: `${sif(p.y)} mm` }],
         };
       },
     },
@@ -316,11 +316,11 @@
       },
       fasit: (p) => (1000 * Math.sqrt((2 * IONER[p.i][1] * u * p.U) / e)) / (p.D / 200),
       symbol: "B", enhet: "mT",
-      tekst: (p) => `I et massespektrometer blir ${IONER[p.i][0]}-ioner akselerert fra ro gjennom spenningen ${p.U} V. Så går de inn i et magnetfelt, gjør en halvsirkel og skal treffe detektoren ${p.D} cm fra inngangen. Regn massen til ionet som ${IONER[p.i][1]} u = ${IONER[p.i][1]} · 1,66 · 10⁻²⁷ kg. Hvor sterkt må magnetfeltet være?`,
+      tekst: (p) => `I et massespektrometer blir ${IONER[p.i][0]}-ioner akselerert fra ro gjennom spenningen ${sif(p.U)} V. Så går de inn i et magnetfelt, gjør en halvsirkel og skal treffe detektoren ${sif(p.D)} cm fra inngangen. Regn massen til ionet som ${IONER[p.i][1]} u = ${IONER[p.i][1]} · 1,66 · 10⁻²⁷ kg. Hvor sterkt må magnetfeltet være?`,
       losning: (p) => {
         const m = IONER[p.i][1] * u, v = Math.sqrt((2 * e * p.U) / m), r = p.D / 200;
         return [`Massen er m = ${IONER[p.i][1]} · 1,66 · 10⁻²⁷ kg = ${vit(m)} kg.`, `Etter akselerasjonen er qU = ½mv², så v = √(2qU/m) = ${vit(v)} m/s.`,
-          `Halvsirkelen har radius r = ${p.D} cm / 2 = ${k(r, 3)} m. Magnetkraften er sentripetalkraften: qvB = mv²/r, så B = mv/(qr).`, `B = ${vit(m)} kg · ${vit(v)} m/s / (1,60 · 10⁻¹⁹ C · ${k(r, 3)} m) = ${t3(NYE.masse.fasit(p))} mT`];
+          `Halvsirkelen har radius r = ${sif(p.D)} cm / 2 = ${k(r, 3)} m. Magnetkraften er sentripetalkraften: qvB = mv²/r, så B = mv/(qr).`, `B = ${vit(m)} kg · ${vit(v)} m/s / (1,60 · 10⁻¹⁹ C · ${k(r, 3)} m) = ${t3(NYE.masse.fasit(p))} mT`];
       },
       verden(p, B) {
         const r = p.D / 200, w = 0.4 * r, ga = 0.3 * r, xb = 0.25 * r, ion = IONER[p.i];
@@ -330,7 +330,7 @@
           felt: [{ r: [-ga, 0, -w / 2, w / 2], Ex: p.U / ga, plater: [[-ga, -w / 2, -ga, w / 2, "+"], [0, -w / 2, 0, w / 2, "−", true]] },
             { r: [xb, xb + 1.5 * r, -w / 2, 2.7 * r], Bz: -B / 1000, etikett: "B = ?" }],
           spalte: { akse: "x", verdi: xb, retning: -1, midt: 2 * r, fra: 2 * r - w / 2, til: 2 * r + w / 2, ord: ["over", "under"] },
-          merker: [{ p: [xb - 0.2 * r, 0, xb - 0.2 * r, 2 * r], t: `${p.D} cm` }, { p: [-ga, -w / 2 - 0.15 * r, 0, -w / 2 - 0.15 * r], t: `${p.U} V` }],
+          merker: [{ p: [xb - 0.2 * r, 0, xb - 0.2 * r, 2 * r], t: `${sif(p.D)} cm` }, { p: [-ga, -w / 2 - 0.15 * r, 0, -w / 2 - 0.15 * r], t: `${sif(p.U)} V` }],
         };
       },
     },
@@ -343,7 +343,7 @@
       },
       fasit: (p) => (1000 * mp * Math.sqrt((2 * e * p.U) / mp)) / (e * (p.r2 / 100)),
       symbol: "B₂", enhet: "mT",
-      tekst: (p) => `Et proton starter i ro og akselereres gjennom spenningen ${p.U} V. Det første magnetfeltet (B₁ = ${p.B1} mT) er allerede stilt inn, så protonet svinger 90° inn i korridoren. I det andre magnetfeltet skal protonet svinge 90° tilbake med radius ${p.r2} cm og gå ut gjennom spalten. Hvor sterkt må det andre magnetfeltet B₂ være?`,
+      tekst: (p) => `Et proton starter i ro og akselereres gjennom spenningen ${sif(p.U)} V. Det første magnetfeltet (B₁ = ${sif(p.B1)} mT) er allerede stilt inn, så protonet svinger 90° inn i korridoren. I det andre magnetfeltet skal protonet svinge 90° tilbake med radius ${sif(p.r2)} cm og gå ut gjennom spalten. Hvor sterkt må det andre magnetfeltet B₂ være?`,
       losning: (p) => {
         const v = Math.sqrt((2 * e * p.U) / mp);
         return [`Etter akselerasjonen er eU = ½mv², så v = √(2eU/m) = ${vit(v)} m/s. Farten er den samme i begge magnetfeltene, og B₁ trenger du ikke.`, "I det andre feltet er qvB₂ = mv²/r₂, så B₂ = mv/(qr₂).",
@@ -357,10 +357,10 @@
           rom: [[-ga, 0, -w / 2, w / 2], [0, 1.25 * r1 + w / 2, -w / 2, r1], [r1 - w / 2, r1 + w / 2, r1, y2],
             [r1 - w / 2, r1 + r2, y2, y2 + 1.4 * r2 + w / 2], [r1 + r2, r1 + 1.8 * r2, y2 + r2 - w / 2, y2 + r2 + w / 2]],
           felt: [{ r: [-ga, 0, -w / 2, w / 2], Ex: p.U / ga, plater: [[-ga, -w / 2, -ga, w / 2, "+"], [0, -w / 2, 0, w / 2, "−", true]] },
-            { r: [0, 1.25 * r1 + w / 2, -w / 2, r1], Bz: -p.B1 / 1000, etikett: `B₁ = ${p.B1} mT` },
+            { r: [0, 1.25 * r1 + w / 2, -w / 2, r1], Bz: -p.B1 / 1000, etikett: `B₁ = ${sif(p.B1)} mT` },
             { r: [r1 - w / 2, r1 + r2, y2, y2 + 1.4 * r2 + w / 2], Bz: B2 / 1000, etikett: "B₂ = ?" }],
           spalte: { akse: "x", verdi: r1 + 1.5 * r2, retning: 1, midt: y2 + r2, fra: y2 + r2 - w / 2, til: y2 + r2 + w / 2, ord: ["over", "under"] },
-          merker: [{ p: [r1, y2 - 0.12 * r2, r1 + r2, y2 - 0.12 * r2], t: `r₂ = ${p.r2} cm` }, { p: [-ga, -w / 2 - 0.1 * mn, 0, -w / 2 - 0.1 * mn], t: `${p.U} V` }],
+          merker: [{ p: [r1, y2 - 0.12 * r2, r1 + r2, y2 - 0.12 * r2], t: `r₂ = ${sif(p.r2)} cm` }, { p: [-ga, -w / 2 - 0.1 * mn, 0, -w / 2 - 0.1 * mn], t: `${sif(p.U)} V` }],
         };
       },
     },
@@ -389,7 +389,7 @@
     },
     deler: [{ symbol: "B₁", enhet: "mT", retning: true }, { symbol: "B₂", enhet: "mT", retning: true }],
     symbol: "B", enhet: "mT",
-    tekst: (p) => `${PARTIKLER[p.q].ubestemt[0].toUpperCase() + PARTIKLER[p.q].ubestemt.slice(1)} starter i ro og akselereres gjennom spenningen ${p.U} V. I det første magnetfeltet skal det svinge 90° mot ${p.s === 0 ? "venstre" : "høyre"} (sett i fartsretningen) med radius ${p.r1} cm. I det andre magnetfeltet skal det svinge 90° tilbake med radius ${p.r2} cm og gå ut gjennom spalten. Hvor sterke må de to magnetfeltene være, og hvilken retning må de ha?`,
+    tekst: (p) => `${PARTIKLER[p.q].ubestemt[0].toUpperCase() + PARTIKLER[p.q].ubestemt.slice(1)} starter i ro og akselereres gjennom spenningen ${sif(p.U)} V. I det første magnetfeltet skal det svinge 90° mot ${p.s === 0 ? "venstre" : "høyre"} (sett i fartsretningen) med radius ${sif(p.r1)} cm. I det andre magnetfeltet skal det svinge 90° tilbake med radius ${sif(p.r2)} cm og gå ut gjennom spalten. Hvor sterke må de to magnetfeltene være, og hvilken retning må de ha?`,
     losning: (p) => {
       const P = PARTIKLER[p.q], v = fart2(p), [b1, b2] = NYE.begge.fasit(p);
       return [`Etter akselerasjonen er eU = ½mv², så v = √(2eU/m) = ${vit(v)} m/s. Farten er den samme i begge feltene.`,
@@ -408,7 +408,7 @@
           { r: [0, 1.25 * r1 + w / 2, -w / 2, r1], Bz: svar[0] / 1000, etikett: "B₁ = ?", ukjent: true },
           { r: [r1 - w / 2, r1 + r2, y2, y2 + 1.4 * r2 + w / 2], Bz: svar[1] / 1000, etikett: "B₂ = ?", ukjent: true }],
         spalte: { akse: "x", verdi: r1 + 1.5 * r2, retning: 1, midt: y2 + r2, fra: y2 + r2 - w / 2, til: y2 + r2 + w / 2, ord: ["over", "under"] },
-        merker: [{ p: [0, r1 + 0.1 * mn, r1, r1 + 0.1 * mn], t: `r₁ = ${p.r1} cm` }, { p: [r1, y2 - 0.12 * r2, r1 + r2, y2 - 0.12 * r2], t: `r₂ = ${p.r2} cm` }, { p: [-ga, -w / 2 - 0.1 * mn, 0, -w / 2 - 0.1 * mn], t: `${p.U} V` }],
+        merker: [{ p: [0, r1 + 0.1 * mn, r1, r1 + 0.1 * mn], t: `r₁ = ${sif(p.r1)} cm` }, { p: [r1, y2 - 0.12 * r2, r1 + r2, y2 - 0.12 * r2], t: `r₂ = ${sif(p.r2)} cm` }, { p: [-ga, -w / 2 - 0.1 * mn, 0, -w / 2 - 0.1 * mn], t: `${sif(p.U)} V` }],
       };
       return p.s === 0 ? V : speil(V);
     },

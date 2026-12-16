@@ -11,7 +11,7 @@
 // Endrer du gen eller fasit her, må du endre det samme der. IKKE endre id-ene. De ligger i lagrede runder.
 (function (TREFF) {
   "use strict";
-  const { TYPER, BANER, k, t3, vit } = TREFF;
+  const { TYPER, BANER, k, t3, vit, sif, grad } = TREFF;
   const { pil, termometer, stjerne, stjernefarge, planet, logmaaler } = TREFF.fig;
   const SIGMA = 5.67e-8, WIEN = 2.9e-3, RSOL = 6.96e8;
   const HCK = (6.63e-34 * 3.0e8) / 1.38e-23;   // hc/k i m·K, til Planck-kurven i figuren
@@ -62,9 +62,9 @@
       gen: (r) => ({ l: r.heltall(250, 1200, 10) }),
       fasit: (p) => WIEN / (p.l * 1e-9),
       symbol: "T", enhet: "K",
-      tekst: (p) => `Du måler spekteret fra en stjerne. Strålingen er sterkest ved bølgelengden ${p.l} nm. Hva er overflatetemperaturen til stjerna? Wiens konstant er a = 2,90 · 10⁻³ K·m.`,
+      tekst: (p) => `Du måler spekteret fra en stjerne. Strålingen er sterkest ved bølgelengden ${sif(p.l)} nm. Hva er overflatetemperaturen til stjerna? Wiens konstant er a = 2,90 · 10⁻³ K·m.`,
       losning: (p) => ["Wiens forskyvningslov: λ<sub>topp</sub> = a/T, så T = a/λ<sub>topp</sub>. Husk å gjøre om nm til m.",
-        `T = 2,90 · 10⁻³ K·m / (${p.l} · 10⁻⁹ m) = ${t3(NYE.wien.fasit(p))} K`],
+        `T = 2,90 · 10⁻³ K·m / (${sif(p.l)} · 10⁻⁹ m) = ${t3(NYE.wien.fasit(p))} K`],
       scene(p, Tk) {
         const fasit = NYE.wien.fasit(p);
         return {
@@ -78,7 +78,7 @@
             c.fillStyle = "rgba(200, 200, 255, 0.18)"; c.fillRect(X(xl(380)), Y(46), X(xl(750)) - X(xl(380)), Y(10) - Y(46));
             d.tekst(X(xl(565)), Y(48), "synlig", "center", f.dempet, 11);
             c.strokeStyle = f.f2; c.lineWidth = 2; c.setLineDash([5, 4]); c.beginPath(); c.moveTo(X(xl(p.l)), Y(10)); c.lineTo(X(xl(p.l)), Y(44)); c.stroke(); c.setLineDash([]);
-            d.tekst(X(xl(p.l)) + 5, Y(42), `målt topp: ${p.l} nm`, "left", f.f2, 12);
+            d.tekst(X(xl(p.l)) + 5, Y(42), `målt topp: ${sif(p.l)} nm`, "left", f.f2, 12);
             if (u > 0 && Tk > 0) {
               const Tn = 1500 + (Tk - 1500) * myk(u);
               planck(d, 30, 96, 10, 10 + 30 * Math.min(1, u * 2), Tn, f.f1);
@@ -92,8 +92,8 @@
       },
       utfall(p, Tk) {
         const fasit = NYE.wien.fasit(p);
-        if (TREFF.avvik(Tk, fasit) <= 0.005) return `Riktig. Med ${kelvin(fasit)} ligger toppen akkurat på ${p.l} nm.`;
-        return `Med ${kelvin(Tk)} ligger toppen på ${t3((WIEN / Tk) * 1e9)} nm, ikke på ${p.l} nm.`;
+        if (TREFF.avvik(Tk, fasit) <= 0.005) return `Riktig. Med ${kelvin(fasit)} ligger toppen akkurat på ${sif(p.l)} nm.`;
+        return `Med ${kelvin(Tk)} ligger toppen på ${t3((WIEN / Tk) * 1e9)} nm, ikke på ${sif(p.l)} nm.`;
       },
     },
     stjerneradius: {
@@ -104,9 +104,9 @@
       },
       fasit: (p) => Math.sqrt(Lexp(p) / (4 * Math.PI * SIGMA * p.T ** 4)),
       symbol: "R", enhet: "m",
-      tekst: (p) => `En stjerne har overflatetemperaturen ${p.T} K og stråler ut effekten ${vit(Lexp(p), 2)} W. Hvor stor radius har stjerna? Stefan–Boltzmanns konstant er σ = 5,67 · 10⁻⁸ W/(m²·K⁴).`,
+      tekst: (p) => `En stjerne har overflatetemperaturen ${sif(p.T)} K og stråler ut effekten ${vit(Lexp(p))} W. Hvor stor radius har stjerna? Stefan–Boltzmanns konstant er σ = 5,67 · 10⁻⁸ W/(m²·K⁴).`,
       losning: (p) => ["Stjerna stråler fra hele overflaten: L = 4πR²σT⁴. Løs for R.",
-        `R = √(L/(4πσT⁴)) = √(${vit(Lexp(p), 2)} W / (4π · 5,67 · 10⁻⁸ W/(m²·K⁴) · (${p.T} K)⁴))`,
+        `R = √(L/(4πσT⁴)) = √(${vit(Lexp(p))} W / (4π · 5,67 · 10⁻⁸ W/(m²·K⁴) · (${sif(p.T)} K)⁴))`,
         `R = ${vit(NYE.stjerneradius.fasit(p))} m`],
       scene(p, R) {
         const fasit = NYE.stjerneradius.fasit(p), rr = (x) => Math.min(22, 5 * Math.sqrt(x / RSOL));
@@ -138,9 +138,9 @@
       },
       fasit: (p) => L26(p) / (4 * Math.PI * (p.r * 1e11) ** 2),
       symbol: "S", enhet: "W/m²",
-      tekst: (p) => `En stjerne stråler ut effekten ${vit(L26(p), 2)} W. En planet går i bane ${k(p.r, 2)} · 10¹¹ m fra stjerna. Hvor stor er innstrålingen (solkonstanten) ved planeten?`,
+      tekst: (p) => `En stjerne stråler ut effekten ${vit(L26(p))} W. En planet går i bane ${sif(p.r)} · 10¹¹ m fra stjerna. Hvor stor er innstrålingen (solkonstanten) ved planeten?`,
       losning: (p) => ["Strålingen fra stjerna fordeler seg på en kuleflate med radius r: S = L/(4πr²).",
-        `S = ${vit(L26(p), 2)} W / (4π · (${k(p.r, 2)} · 10¹¹ m)²) = ${t3(NYE.innstraling.fasit(p))} W/m²`],
+        `S = ${vit(L26(p))} W / (4π · (${sif(p.r)} · 10¹¹ m)²) = ${t3(NYE.innstraling.fasit(p))} W/m²`],
       scene(p, I) {
         const fasit = NYE.innstraling.fasit(p);
         return {
@@ -151,8 +151,8 @@
             c.strokeStyle = "rgba(230, 170, 40, 0.5)"; c.lineWidth = 1.5;
             for (let i = -2; i <= 2; i++) { c.beginPath(); c.moveTo(X(14), Y(32 + i)); c.lineTo(X(xp - 4), Y(32 + i * 2.5)); c.stroke(); }
             planet(d, xp, 32, 3, null);
-            d.strek(10, 22, xp, 22, `r = ${k(p.r, 2)} · 10¹¹ m`);
-            d.tekst(X(10), Y(42), `L = ${vit(L26(p), 2)} W`, "center", f.blekk, 12);
+            d.strek(10, 22, xp, 22, `r = ${sif(p.r)} · 10¹¹ m`);
+            d.tekst(X(10), Y(42), `L = ${vit(L26(p))} W`, "center", f.blekk, 12);
             if (u > 0) d.tekst(X(xp), Y(42), `${t3(I)} W/m²`, "center", f.f1, 13);
             if (u >= 1) d.tekst(X(88), Y(46), "Jorda: 1361 W/m²", "center", f.dempet, 12);
             logmaaler(d, { x0: 20, x1: 92, y: 8, svar: I, fasit, u, fmt: (v) => `${t3(v)} W/m²` });
@@ -171,9 +171,9 @@
       gen: (r) => ({ S: r.heltall(400, 3000, 10), al: r.tall(0.2, 0.7, 2) }),
       fasit: (p) => Te(p.S, p.al),
       symbol: "T", enhet: "K",
-      tekst: (p) => `En planet uten atmosfære får innstrålingen S = ${p.S} W/m². Albedoen er α = ${k(p.al, 2)}. Hvilken temperatur får planeten når den er i strålingsbalanse? Regn med at hele planeten har samme temperatur.`,
+      tekst: (p) => `En planet uten atmosfære får innstrålingen S = ${sif(p.S)} W/m². Albedoen er α = ${sif(p.al)}. Hvilken temperatur får planeten når den er i strålingsbalanse? Regn med at hele planeten har samme temperatur.`,
       losning: (p) => ["Planeten tar imot (1 − α)S·πR² og stråler ut σT⁴·4πR². I balanse er de like: T = ((1 − α)S/(4σ))^(1/4).",
-        `T = ((1 − ${k(p.al, 2)}) · ${p.S} W/m² / (4 · 5,67 · 10⁻⁸ W/(m²·K⁴)))^(1/4) = ${t3(NYE.likevekt.fasit(p))} K`],
+        `T = ((1 − ${sif(p.al)}) · ${sif(p.S)} W/m² / (4 · 5,67 · 10⁻⁸ W/(m²·K⁴)))^(1/4) = ${t3(NYE.likevekt.fasit(p))} K`],
       scene(p, Tk) {
         const fasit = NYE.likevekt.fasit(p);
         return {
@@ -200,10 +200,10 @@
       },
       fasit: (p) => 1 - (4 * SIGMA * p.T ** 4) / p.S,
       symbol: "α", enhet: "",
-      tekst: (p) => `En planet uten atmosfære får innstrålingen S = ${p.S} W/m². Du måler at likevektstemperaturen er ${p.T} K. Hvor stor er albedoen til planeten, altså hvor stor andel av sollyset reflekteres?`,
+      tekst: (p) => `En planet uten atmosfære får innstrålingen S = ${sif(p.S)} W/m². Du måler at likevektstemperaturen er ${sif(p.T)} K. Hvor stor er albedoen til planeten, altså hvor stor andel av sollyset reflekteres?`,
       losning: (p) => ["Strålingsbalansen er (1 − α)S·πR² = σT⁴·4πR². Løs for α: α = 1 − 4σT⁴/S.",
-        `4σT⁴ = 4 · 5,67 · 10⁻⁸ W/(m²·K⁴) · (${p.T} K)⁴ = ${t3(4 * SIGMA * p.T ** 4)} W/m²`,
-        `α = 1 − ${t3(4 * SIGMA * p.T ** 4)} / ${p.S} = ${t3(NYE.albedo.fasit(p))}`],
+        `4σT⁴ = 4 · 5,67 · 10⁻⁸ W/(m²·K⁴) · (${sif(p.T)} K)⁴ = ${t3(4 * SIGMA * p.T ** 4)} W/m²`,
+        `α = 1 − ${t3(4 * SIGMA * p.T ** 4)} / ${sif(p.S)} = ${t3(NYE.albedo.fasit(p))}`],
       scene(p, al) {
         const fasit = NYE.albedo.fasit(p), a = Math.min(al, 0.999);
         return {
@@ -211,15 +211,15 @@
           tegn(d, t) {
             const u = fram(t), av = 0.5 + (a - 0.5) * myk(u);
             planetbilde(d, { S: p.S, al: u > 0 ? av : 0.5, altekst: u > 0 ? `α = ${k(u >= 1 ? al : av, 2)}` : "α = ?", f: null, Tv: u > 0 ? Te(p.S, av) : null, u,
-              ter: { mal: p.T, malTekst: `mål: ${p.T} K`, lo: Te(p.S, fasit * (1 + GRENSE)), hi: Te(p.S, fasit * (1 - GRENSE)) } });
+              ter: { mal: p.T, malTekst: `mål: ${sif(p.T)} K`, lo: Te(p.S, fasit * (1 + GRENSE)), hi: Te(p.S, fasit * (1 - GRENSE)) } });
           },
         };
       },
       utfall(p, al) {
         const fasit = NYE.albedo.fasit(p);
-        if (TREFF.avvik(al, fasit) <= 0.005) return `Riktig. Med α = ${t3(fasit)} blir planeten ${p.T} K.`;
+        if (TREFF.avvik(al, fasit) <= 0.005) return `Riktig. Med α = ${t3(fasit)} blir planeten ${sif(p.T)} K.`;
         if (al >= 1) return `Med α = ${t3(al)} blir alt lyset reflektert. Riktig albedo er ${t3(fasit)}.`;
-        return `Med α = ${t3(al)} blir planeten ${kelvin(Te(p.S, al))}. Målet var ${p.T} K.`;
+        return `Med α = ${t3(al)} blir planeten ${kelvin(Te(p.S, al))}. Målet var ${sif(p.T)} K.`;
       },
     },
     avstand: {
@@ -227,12 +227,12 @@
       gen: (r) => ({ a: r.tall(0.5, 9.9, 1), al: r.tall(0.2, 0.5, 2), T: r.heltall(250, 300) }),
       fasit: (p) => Math.sqrt((L26(p) * (1 - p.al)) / (16 * Math.PI * SIGMA * p.T ** 4)),
       symbol: "r", enhet: "m",
-      tekst: (p) => `En stjerne stråler ut effekten ${vit(L26(p), 2)} W. Du vil plassere en planet med albedo ${k(p.al, 2)} og uten atmosfære slik at likevektstemperaturen blir ${p.T} K. Hvor langt fra stjerna må planeten gå i bane?`,
+      tekst: (p) => `En stjerne stråler ut effekten ${vit(L26(p))} W. Du vil plassere en planet med albedo ${sif(p.al)} og uten atmosfære slik at likevektstemperaturen blir ${sif(p.T)} K. Hvor langt fra stjerna må planeten gå i bane?`,
       losning: (p) => {
         const S = (4 * SIGMA * p.T ** 4) / (1 - p.al);
         return ["Finn først hvor stor innstråling planeten trenger: (1 − α)S = 4σT⁴. Så gir S = L/(4πr²) avstanden.",
-          `S = 4σT⁴/(1 − α) = 4 · 5,67 · 10⁻⁸ W/(m²·K⁴) · (${p.T} K)⁴ / ${k(1 - p.al, 2)} = ${t3(S)} W/m²`,
-          `r = √(L/(4πS)) = √(${vit(L26(p), 2)} W / (4π · ${t3(S)} W/m²)) = ${vit(NYE.avstand.fasit(p))} m`];
+          `S = 4σT⁴/(1 − α) = 4 · 5,67 · 10⁻⁸ W/(m²·K⁴) · (${sif(p.T)} K)⁴ / ${k(1 - p.al, 2)} = ${t3(S)} W/m²`,
+          `r = √(L/(4πS)) = √(${vit(L26(p))} W / (4π · ${t3(S)} W/m²)) = ${vit(NYE.avstand.fasit(p))} m`];
       },
       scene(p, rs) {
         const fasit = NYE.avstand.fasit(p), Tr = (r) => ((L26(p) * (1 - p.al)) / (16 * Math.PI * SIGMA * r * r)) ** 0.25;
@@ -242,21 +242,21 @@
           tegn(d, t) {
             const u = fram(t), { c, f, X, Y } = d;
             stjerne(d, 6, 30, 3, "rgb(255, 225, 120)");
-            d.tekst(X(6), Y(20), `${vit(L26(p), 2)} W`, "center", f.blekk, 12);
+            d.tekst(X(6), Y(20), `${vit(L26(p))} W`, "center", f.blekk, 12);
             if (u > 0 && rs > 0) {
               const r = Math.exp(Math.log(fasit / 4) + (Math.log(rs) - Math.log(fasit / 4)) * myk(u)), Tn = Tr(r);
               planet(d, xr(r), 30, 2.5, Tn);
               d.tekst(X(xr(r)), Y(40), `${vit(u >= 1 ? rs : r)} m`, "center", f.f1, 12);
               if (u >= 1) { c.strokeStyle = f.f2; c.lineWidth = 2; c.setLineDash([4, 3]); c.beginPath(); c.moveTo(X(xr(fasit)), Y(22)); c.lineTo(X(xr(fasit)), Y(36)); c.stroke(); c.setLineDash([]); d.tekst(X(xr(fasit)), Y(18), `riktig: ${vit(fasit)} m`, "center", f.f2, 12); }
-              termometer(d, 84, { min: 150, maks: 450, steg: 50, verdi: Tn, mal: p.T, malTekst: `mål: ${p.T} K`, lo: Tr(fasit * (1 + GRENSE)), hi: Tr(fasit * (1 - GRENSE)), soner: [[273, "0 °C"], [373, "100 °C"]] });
-            } else termometer(d, 84, { min: 150, maks: 450, steg: 50, verdi: null, mal: p.T, malTekst: `mål: ${p.T} K`, soner: [[273, "0 °C"], [373, "100 °C"]] });
+              termometer(d, 84, { min: 150, maks: 450, steg: 50, verdi: Tn, mal: p.T, malTekst: `mål: ${sif(p.T)} K`, lo: Tr(fasit * (1 + GRENSE)), hi: Tr(fasit * (1 - GRENSE)), soner: [[273, "0 °C"], [373, "100 °C"]] });
+            } else termometer(d, 84, { min: 150, maks: 450, steg: 50, verdi: null, mal: p.T, malTekst: `mål: ${sif(p.T)} K`, soner: [[273, "0 °C"], [373, "100 °C"]] });
           },
         };
       },
       utfall(p, rs) {
         const fasit = NYE.avstand.fasit(p), Tn = ((L26(p) * (1 - p.al)) / (16 * Math.PI * SIGMA * rs * rs)) ** 0.25;
-        if (TREFF.avvik(rs, fasit) <= 0.005) return `Riktig. Planeten får ${p.T} K, det er ${k(p.T - 273)} °C.`;
-        return `I den avstanden blir planeten ${kelvin(Tn)}. Målet var ${p.T} K.`;
+        if (TREFF.avvik(rs, fasit) <= 0.005) return `Riktig. Planeten får ${sif(p.T)} K, det er ${k(p.T - 273)} °C.`;
+        return `I den avstanden blir planeten ${kelvin(Tn)}. Målet var ${sif(p.T)} K.`;
       },
     },
     drivhus: {
@@ -264,10 +264,10 @@
       gen: (r) => ({ S: r.heltall(500, 2500, 10), al: r.tall(0.2, 0.6, 2), f: r.tall(0.5, 0.95, 2) }),
       fasit: (p) => Ts(p.S, p.al, p.f),
       symbol: "T", enhet: "K",
-      tekst: (p) => `En planet får innstrålingen S = ${p.S} W/m² og har albedo ${k(p.al, 2)}. Atmosfæren slipper gjennom sollyset, men tar opp ${k(100 * p.f)} % av varmestrålingen fra bakken. Bruk ettlagsmodellen. Hvilken temperatur får bakken?`,
+      tekst: (p) => `En planet får innstrålingen S = ${sif(p.S)} W/m² og har albedo ${sif(p.al)}. Atmosfæren slipper gjennom sollyset, men tar opp ${sif(100 * p.f)} % av varmestrålingen fra bakken. Bruk ettlagsmodellen. Hvilken temperatur får bakken?`,
       losning: (p) => ["I ettlagsmodellen er T<sub>s</sub>⁴ = T<sub>e</sub>⁴ · 2/(2 − f), der T<sub>e</sub>⁴ = (1 − α)S/(4σ) er likevektstemperaturen uten atmosfære.",
-        `T<sub>e</sub> = ((1 − ${k(p.al, 2)}) · ${p.S} W/m² / (4σ))^(1/4) = ${t3(Te(p.S, p.al))} K`,
-        `T<sub>s</sub> = ${t3(Te(p.S, p.al))} K · (2/(2 − ${k(p.f, 2)}))^(1/4) = ${t3(NYE.drivhus.fasit(p))} K`],
+        `T<sub>e</sub> = ((1 − ${sif(p.al)}) · ${sif(p.S)} W/m² / (4σ))^(1/4) = ${t3(Te(p.S, p.al))} K`,
+        `T<sub>s</sub> = ${t3(Te(p.S, p.al))} K · (2/(2 − ${sif(p.f)}))^(1/4) = ${t3(NYE.drivhus.fasit(p))} K`],
       scene(p, Tk) {
         const fasit = NYE.drivhus.fasit(p);
         return {
@@ -294,7 +294,7 @@
       },
       fasit: (p) => 2 - (2 * p.S * (1 - p.al)) / (4 * SIGMA * p.T ** 4),
       symbol: "f", enhet: "",
-      tekst: (p) => `En planet får innstrålingen S = ${p.S} W/m² og har albedo ${k(p.al, 2)}. Du vil at bakken skal få temperaturen ${p.T} K. Bruk ettlagsmodellen. Hvor stor andel f av varmestrålingen fra bakken må atmosfæren ta opp?`,
+      tekst: (p) => `En planet får innstrålingen S = ${sif(p.S)} W/m² og har albedo ${sif(p.al)}. Du vil at bakken skal få temperaturen ${sif(p.T)} K. Bruk ettlagsmodellen. Hvor stor andel f av varmestrålingen fra bakken må atmosfæren ta opp?`,
       losning: (p) => {
         const e4 = (p.S * (1 - p.al)) / (4 * SIGMA);
         return ["I ettlagsmodellen er T<sub>s</sub>⁴ = T<sub>e</sub>⁴ · 2/(2 − f). Løs for f: f = 2 − 2T<sub>e</sub>⁴/T<sub>s</sub>⁴.",
@@ -308,15 +308,15 @@
           tegn(d, t) {
             const u = fram(t), fv = ff * myk(u);
             planetbilde(d, { S: p.S, al: p.al, f: u > 0 ? Math.min(fv, 1) : 0, ftekst: u > 0 ? `f = ${k(u >= 1 ? fs : fv, 2)}` : "f = ?", Tv: u > 0 ? Ts(p.S, p.al, fv) : null, u,
-              ter: { mal: p.T, malTekst: `mål: ${p.T} K`, lo: Ts(p.S, p.al, fasit * (1 - GRENSE)), hi: Ts(p.S, p.al, Math.min(1.999, fasit * (1 + GRENSE))) } });
+              ter: { mal: p.T, malTekst: `mål: ${sif(p.T)} K`, lo: Ts(p.S, p.al, fasit * (1 - GRENSE)), hi: Ts(p.S, p.al, Math.min(1.999, fasit * (1 + GRENSE))) } });
           },
         };
       },
       utfall(p, fs) {
         const fasit = NYE.drivhusf.fasit(p);
-        if (TREFF.avvik(fs, fasit) <= 0.005) return `Riktig. Med f = ${t3(fasit)} blir bakken ${p.T} K.`;
+        if (TREFF.avvik(fs, fasit) <= 0.005) return `Riktig. Med f = ${t3(fasit)} blir bakken ${sif(p.T)} K.`;
         if (fs > 1) return `En atmosfære kan ikke ta opp mer enn alt (f = 1). Riktig svar er f = ${t3(fasit)}.`;
-        return `Med f = ${t3(fs)} blir bakken ${kelvin(Ts(p.S, p.al, fs))}. Målet var ${p.T} K.`;
+        return `Med f = ${t3(fs)} blir bakken ${kelvin(Ts(p.S, p.al, fs))}. Målet var ${sif(p.T)} K.`;
       },
     },
   };

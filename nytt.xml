@@ -6,7 +6,14 @@
     <atom:link href="https://fysikklab.no/nytt.xml" rel="self" type="application/rss+xml"/>
     <description>Nye og forbedrede ressurser for fysikklærere på fysikklab.no</description>
     <language>nb</language>
-    <lastBuildDate>Tue, 15 Dec 2026 12:00:00 +0100</lastBuildDate>
+    <lastBuildDate>Wed, 16 Dec 2026 12:00:00 +0100</lastBuildDate>
+    <item>
+      <title>Forbedret: Fysikkspillene: alle tall har tre gjeldende siffer</title>
+      <link>https://fysikklab.no/spill/</link>
+      <guid isPermaLink="false">fysikklab-nytt-2026-12-16-fysikkspillene-alle-tall-har-tre-gjeldende-siffer</guid>
+      <pubDate>Wed, 16 Dec 2026 12:00:00 +0100</pubDate>
+      <description>&lt;p&gt;Tallene i spillene og i Oppdrag oppgis nå med tre gjeldende siffer, for eksempel 1,50 m og 25,0 °C. Et riktig svar med tre gjeldende siffer gir derfor alltid full pott, og elever som runder av etter reglene, blir ikke trukket.&lt;/p&gt;&lt;ul&gt;&lt;li&gt;&lt;a href=&quot;https://fysikklab.no/spill/&quot;&gt;Fysikkspill&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href=&quot;https://fysikklab.no/spill/oppdrag&quot;&gt;Oppdrag&lt;/a&gt;&lt;/li&gt;&lt;/ul&gt;</description>
+    </item>
     <item>
       <title>Forbedret: Til læreren: verktøyene står øverst</title>
       <link>https://fysikklab.no/laerer/</link>
@@ -26,7 +33,7 @@
       <link>https://fysikklab.no/spill/berg-og-dalbane</link>
       <guid isPermaLink="false">fysikklab-nytt-2026-12-15-fysikkspillene-startbildet-roper-ikke-svaret</guid>
       <pubDate>Tue, 15 Dec 2026 12:00:00 +0100</pubDate>
-      <description>&lt;p&gt;Før eleven har svart, viser figurene i spillene verken fart, vinkel, høyde eller avstand som avslører svaret. Katapulten i Berg-og-dal-banen har fått en kort teoriboks om fjærkraft og fjærenergi, siden det ikke står i alle læreverk.&lt;/p&gt;&lt;ul&gt;&lt;li&gt;&lt;a href=&quot;https://fysikklab.no/spill/berg-og-dalbane&quot;&gt;Berg-og-dal-banen&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href=&quot;https://fysikklab.no/spill/treff-maalet&quot;&gt;Treff målet&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href=&quot;https://fysikklab.no/spill/rett-i-bane&quot;&gt;Rett i bane&lt;/a&gt;&lt;/li&gt;&lt;/ul&gt;</description>
+      <description>&lt;p&gt;Før eleven har svart, viser figurene i spillene verken fart, vinkel, høyde eller avstand som avslører svaret. Katapulten i Berg-og-dal-banen og Fjærkanonen i Treff målet har fått en kort teoriboks om fjærkraft og fjærenergi, siden det ikke står i alle læreverk.&lt;/p&gt;&lt;ul&gt;&lt;li&gt;&lt;a href=&quot;https://fysikklab.no/spill/berg-og-dalbane&quot;&gt;Berg-og-dal-banen&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href=&quot;https://fysikklab.no/spill/treff-maalet&quot;&gt;Treff målet&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href=&quot;https://fysikklab.no/spill/rett-i-bane&quot;&gt;Rett i bane&lt;/a&gt;&lt;/li&gt;&lt;/ul&gt;</description>
     </item>
     <item>
       <title>Dataverktøy for egne måledata</title>

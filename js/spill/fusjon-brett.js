@@ -10,7 +10,7 @@
 // Endrer du gen eller fasit her, må du endre det samme der. IKKE endre id-ene. De ligger i lagrede runder.
 (function (TREFF) {
   "use strict";
-  const { TYPER, BANER, k, t3, vit } = TREFF;
+  const { TYPER, BANER, k, t3, vit, sif, grad } = TREFF;
   const { rute, skala, kjerne, glimt, stjerne, logmaaler } = TREFF.fig;
   const U = 1.66e-27, CL = 3.0e8, MEV = 1.6e-13;   // kg, m/s, J
   const T = 3.5;
@@ -47,7 +47,7 @@
     ["²³⁵U", 92, 235, 235.04393], ["²³⁸U", 92, 238, 238.050788]];
   const bindPer = ([, Z, A, m]) => ((Z * 1.007825 + (A - Z) * 1.008665 - m) * U * CL * CL) / MEV / A;
   const L = (p) => p.a * 10 ** p.e;
-  const lysTekst = (p) => vit(L(p), 2);
+  const lysTekst = (p) => vit(L(p));
 
   // ------------------------------------------------------------ Tegning
   function partikkel(d, id, x, y, r = 1) {
@@ -122,12 +122,12 @@
       gen: (r) => ({ m: r.tall(0.5, 5, 1) }),
       fasit: (p) => (p.m * 1e-3 * DT * CL * CL) / (2.014102 * 1e9),
       symbol: "E", enhet: "GJ",
-      tekst: (p) => `En tank inneholder ${k(p.m, 1)} g deuterium (²H). Alt deuteriumet fusjonerer med tritium i reaksjonen ²H + ³H → ⁴He + n. Hvor mye energi frigjøres? Atommassene er ${masser(REAK[0])}. Bruk 1 u = 1,66 · 10⁻²⁷ kg.`,
+      tekst: (p) => `En tank inneholder ${sif(p.m)} g deuterium (²H). Alt deuteriumet fusjonerer med tritium i reaksjonen ²H + ³H → ⁴He + n. Hvor mye energi frigjøres? Atommassene er ${masser(REAK[0])}. Bruk 1 u = 1,66 · 10⁻²⁷ kg.`,
       losning: (p) => {
         const N = (p.m * 1e-3) / (2.014102 * U), E1 = DT * U * CL * CL;
         return ["Finn energien fra én reaksjon med E = Δm·c². Finn så hvor mange deuteriumkjerner det er i tanken: N = m/m(²H). Hver kjerne gir én reaksjon.",
           `Δm = 5,030151 u − 5,011268 u = ${masse(DT)}, så én reaksjon gir ${vit(E1)} J`,
-          `N = ${k(p.m, 1)} · 10⁻³ kg / (2,014102 · 1,66 · 10⁻²⁷ kg) = ${vit(N)}`,
+          `N = ${sif(p.m)} · 10⁻³ kg / (2,014102 · 1,66 · 10⁻²⁷ kg) = ${vit(N)}`,
           `E = ${vit(N)} · ${vit(E1)} J = ${vit(N * E1)} J = ${t3(NYE.drivstoff.fasit(p))} GJ`];
       },
       scene(p, Es) {
@@ -150,7 +150,7 @@
       },
       utfall(p, Es) {
         const fasit = NYE.drivstoff.fasit(p);
-        if (TREFF.avvik(Es, fasit) <= 0.005) return `Riktig. ${k(p.m, 1)} g deuterium gir ${t3(fasit)} GJ.`;
+        if (TREFF.avvik(Es, fasit) <= 0.005) return `Riktig. ${sif(p.m)} g deuterium gir ${t3(fasit)} GJ.`;
         const x = Es / fasit;
         if (Math.abs(x * MDT / 2.014102 - 1) < 0.02) return `Tanken gir ${t3(fasit)} GJ. Du har delt på massen til både ²H og ³H, men tanken inneholder bare deuterium.`;
         return `Tanken gir ${t3(fasit)} GJ, ikke ${t3(Es)} GJ.`;
@@ -161,11 +161,11 @@
       gen: (r) => ({ P: r.heltall(500, 2000, 100), eta: r.heltall(30, 45) }),
       fasit: (p) => (((p.P * 1e6 * 86400) / (p.eta / 100)) * MDT * 1000) / (DT * CL * CL),
       symbol: "m", enhet: "g",
-      tekst: (p) => `Et fusjonskraftverk skal levere ${p.P} MW elektrisk effekt til en by gjennom ett døgn. Kraftverket bruker reaksjonen ²H + ³H → ⁴He + n og har virkningsgrad ${p.eta} %. Hvor mye drivstoff (deuterium og tritium til sammen) går med i løpet av døgnet? Atommassene er ${masser(REAK[0])}.`,
+      tekst: (p) => `Et fusjonskraftverk skal levere ${sif(p.P)} MW elektrisk effekt til en by gjennom ett døgn. Kraftverket bruker reaksjonen ²H + ³H → ⁴He + n og har virkningsgrad ${sif(p.eta)} %. Hvor mye drivstoff (deuterium og tritium til sammen) går med i løpet av døgnet? Atommassene er ${masser(REAK[0])}.`,
       losning: (p) => {
         const Eel = p.P * 1e6 * 86400, Etot = Eel / (p.eta / 100), E1 = DT * U * CL * CL, N = Etot / E1;
         return ["Elektrisk energi på et døgn: E = Pt. Med virkningsgraden finner du hvor mye energi fusjonen må gi. Del på energien fra én reaksjon, og gang antallet reaksjoner med massen av én ²H og én ³H.",
-          `E<sub>el</sub> = ${p.P} · 10⁶ W · 86 400 s = ${vit(Eel)} J. Fusjonen må gi ${vit(Eel)} J / ${k(p.eta / 100, 2)} = ${vit(Etot)} J`,
+          `E<sub>el</sub> = ${sif(p.P)} · 10⁶ W · 86 400 s = ${vit(Eel)} J. Fusjonen må gi ${vit(Eel)} J / ${k(p.eta / 100, 2)} = ${vit(Etot)} J`,
           `Én reaksjon: Δm = ${masse(DT)}, E = ${vit(E1)} J. Antall reaksjoner: ${vit(N)}`,
           `m = ${vit(N)} · ${masse(MDT)} · 1,66 · 10⁻²⁷ kg/u = ${vit(N * MDT * U)} kg = ${t3(NYE.kraftverk.fasit(p))} g`];
       },

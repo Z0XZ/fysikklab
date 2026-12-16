@@ -11,7 +11,7 @@
 // Endrer du gen eller fasit her, må du endre det samme der. IKKE endre id-ene. De ligger i lagrede runder.
 (function (TREFF) {
   "use strict";
-  const { TYPER, BANER, k, t3, vit } = TREFF;
+  const { TYPER, BANER, k, t3, vit, sif, grad } = TREFF;
   const { rute, pil, lysfarge, spekter, foton, logmaaler } = TREFF.fig;
   const H = 6.63e-34, CL = 3.0e8, E = 1.6e-19, BOHR = 2.18e-18;   // Js, m/s, C, J (= 13,6 eV)
   const BEV = BOHR / E;
@@ -20,7 +20,8 @@
   const fram = (t) => Math.min(1, Math.max(0, t / T));
   const del = (u, a, b) => Math.min(1, Math.max(0, (u - a) / (b - a)));
   const myk = (u) => 1 - (1 - u) ** 3;
-  const ev = (x) => `${k(x, 2)} eV`;
+  // Energinivåer trekkes fra hverandre, så alle vises med to desimaler (og minst tre gjeldende siffer: −0,930 eV)
+  const ev = (x) => `${Math.abs(x) >= 1 ? k(x, 2) : sif(x)} eV`;
   const nm = (x) => `${t3(x)} nm`;
   const LASER = [405, 450, 520, 532, 635, 650];
 
@@ -198,11 +199,11 @@
       },
       fasit: (p) => -p.Em - (1e9 * H * CL) / (p.l * E),
       symbol: "E", enhet: "eV",
-      tekst: (p) => `I spekteret fra et ukjent stoff måler du en linje med bølgelengden ${p.l} nm. Linja kommer fra et elektron som hopper ned til et nivå med energien ${ev(p.Em)}. Hvor mye energi trengs for å ionisere atomet når elektronet er i det øvre nivået, altså før det hopper?`,
+      tekst: (p) => `I spekteret fra et ukjent stoff måler du en linje med bølgelengden ${sif(p.l)} nm. Linja kommer fra et elektron som hopper ned til et nivå med energien ${ev(p.Em)}. Hvor mye energi trengs for å ionisere atomet når elektronet er i det øvre nivået, altså før det hopper?`,
       losning: (p) => {
         const dE = (1e9 * H * CL) / (p.l * E);
         return ["Finn fotonenergien fra bølgelengden og gjør om til eV. Det øvre nivået ligger så mye høyere enn det nedre. Ioniseringsenergien er avstanden fra det øvre nivået opp til 0 eV.",
-          `ΔE = hc/λ = 6,63 · 10⁻³⁴ Js · 3,00 · 10⁸ m/s / (${p.l} · 10⁻⁹ m) = ${vit(dE * E)} J = ${ev(dE)}`,
+          `ΔE = hc/λ = 6,63 · 10⁻³⁴ Js · 3,00 · 10⁸ m/s / (${sif(p.l)} · 10⁻⁹ m) = ${vit(dE * E)} J = ${ev(dE)}`,
           `E<sub>øvre</sub> = ${ev(p.Em)} + ${ev(dE)} = ${ev(-NYE.ovreniva.fasit(p))}, så det trengs ${t3(NYE.ovreniva.fasit(p))} eV`];
       },
       scene(p, x) {
@@ -220,7 +221,7 @@
             const xl = spekter(d, 50, 97, 30, 7);
             d.tekst(d.X(73.5), d.Y(44), "Spektrometer", "center", d.f.dempet, 12);
             d.c.strokeStyle = lysfarge(p.l); d.c.lineWidth = 4; d.c.beginPath(); d.c.moveTo(d.X(xl(p.l)), d.Y(30)); d.c.lineTo(d.X(xl(p.l)), d.Y(37)); d.c.stroke();
-            d.tekst(d.X(xl(p.l)), d.Y(30) + 30, `målt: ${p.l} nm`, "center", d.f.f2, 12);
+            d.tekst(d.X(xl(p.l)), d.Y(30) + 30, `målt: ${sif(p.l)} nm`, "center", d.f.f2, 12);
             if (ls && b > 0) foton(d, 36, (yE(Eo) + yE(p.Em)) / 2, xl(ls), 37, b, lysfarge(ls));
             if (ls && cc > 0) {
               d.c.globalAlpha = cc; d.c.strokeStyle = d.f.f1; d.c.lineWidth = 2; d.c.setLineDash([3, 3]);
@@ -232,9 +233,9 @@
       },
       utfall(p, x) {
         const fasit = NYE.ovreniva.fasit(p);
-        if (TREFF.avvik(x, fasit) <= 0.005) return `Riktig. Det øvre nivået ligger på ${ev(-fasit)}, og hoppet gir akkurat linja på ${p.l} nm.`;
+        if (TREFF.avvik(x, fasit) <= 0.005) return `Riktig. Det øvre nivået ligger på ${ev(-fasit)}, og hoppet gir akkurat linja på ${sif(p.l)} nm.`;
         if (-x <= p.Em) return `Med ditt svar ligger det øvre nivået ikke over det nedre, så det blir ingen linje. Riktig nivå er ${ev(-fasit)}.`;
-        return `Med ditt nivå ville linja ligget på ${nm(lambda(-x - p.Em))}, ikke på ${p.l} nm.`;
+        return `Med ditt nivå ville linja ligget på ${nm(lambda(-x - p.Em))}, ikke på ${sif(p.l)} nm.`;
       },
     },
     ionisering: {
@@ -277,12 +278,12 @@
       gen: (r) => ({ P: r.tall(1, 5, 1), l: LASER[r.heltall(0, 5)] }),
       fasit: (p) => (p.P * 1e-3 * p.l * 1e-9) / (H * CL),
       symbol: "N", enhet: "fotoner/s",
-      tekst: (p) => `En laserpeker sender ut lys med bølgelengden ${p.l} nm og effekten ${k(p.P, 1)} mW. Hvor mange fotoner sender den ut per sekund?`,
+      tekst: (p) => `En laserpeker sender ut lys med bølgelengden ${sif(p.l)} nm og effekten ${sif(p.P)} mW. Hvor mange fotoner sender den ut per sekund?`,
       losning: (p) => {
         const Ef = (H * CL) / (p.l * 1e-9);
         return ["Effekten er energien per sekund. Del den på energien til ett foton, E = hc/λ. Husk å gjøre om mW til W og nm til m.",
-          `E<sub>foton</sub> = 6,63 · 10⁻³⁴ Js · 3,00 · 10⁸ m/s / (${p.l} · 10⁻⁹ m) = ${vit(Ef)} J`,
-          `N = P/E = ${k(p.P, 1)} · 10⁻³ W / ${vit(Ef)} J = ${vit(NYE.laser.fasit(p))} per sekund`];
+          `E<sub>foton</sub> = 6,63 · 10⁻³⁴ Js · 3,00 · 10⁸ m/s / (${sif(p.l)} · 10⁻⁹ m) = ${vit(Ef)} J`,
+          `N = P/E = ${sif(p.P)} · 10⁻³ W / ${vit(Ef)} J = ${vit(NYE.laser.fasit(p))} per sekund`];
       },
       scene(p, N) {
         const fasit = NYE.laser.fasit(p), farge = lysfarge(p.l);
@@ -292,7 +293,7 @@
             const u = fram(t), { c, f, X, Y } = d;
             rute(d, 6, 30, 26, 38, f.flate, f.blekk);
             d.tekst(X(16), Y(34), "Laser", "center", f.blekk, 12);
-            d.tekst(X(16), Y(26), `${p.l} nm, ${k(p.P, 1)} mW`, "center", f.dempet, 12);
+            d.tekst(X(16), Y(26), `${sif(p.l)} nm, ${sif(p.P)} mW`, "center", f.dempet, 12);
             rute(d, 80, 28, 92, 40, f.flate, f.blekk);
             d.tekst(X(86), Y(43), "Detektor", "center", f.dempet, 12);
             if (u > 0) {

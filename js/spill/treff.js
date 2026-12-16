@@ -83,9 +83,10 @@
         c.save(); c.translate(X(x), Y(y)); c.rotate((-vinkel * Math.PI) / 180);
         c.fillStyle = f.f1; strek(f.blekk, 1.2); c.fillRect(-w / 2, -hh, w, hh); c.strokeRect(-w / 2, -hh, w, hh); c.restore();
       },
-      fjaer(x0, x1, y) {
-        strek(f.blekk, 2); c.beginPath(); c.moveTo(X(x0), Y(y)); c.lineTo(X(x0), Y(y) - 26); c.stroke();
-        strek(f.dempet, 1.5); c.beginPath(); const n = 8, py = Y(y) - 8;
+      // Fjær fra x0 til x1 på nivået y. hoyde (piksler) er høyden på det fjæra skyver, så fjæra treffer midt på det.
+      fjaer(x0, x1, y, hoyde = 16) {
+        strek(f.blekk, 2); c.beginPath(); c.moveTo(X(x0), Y(y)); c.lineTo(X(x0), Y(y) - Math.max(26, hoyde + 10)); c.stroke();
+        strek(f.dempet, 1.5); c.beginPath(); const n = 8, py = Y(y) - hoyde / 2;
         for (let i = 0; i <= n; i++) { const px = X(x0) + ((X(x1) - X(x0)) * i) / n; c.lineTo(px, py + (i % 2 ? -5 : 5) * (i > 0 && i < n ? 1 : 0)); }
         c.stroke();
       },

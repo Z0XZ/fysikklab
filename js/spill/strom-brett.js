@@ -10,7 +10,7 @@
 // Endrer du gen eller fasit her, må du endre det samme der. IKKE endre id-ene. De ligger i lagrede runder.
 (function (TREFF) {
   "use strict";
-  const { TYPER, BANER, k, t3, tall } = TREFF;
+  const { TYPER, BANER, k, t3, tall, sif, grad } = TREFF;
   const T = 2.5;                                   // animasjonens lengde i «sekunder»
   const RHO = 1.7e-8;                              // resistiviteten til kobber (Ωm), som i oppgaveteksten
   const OMR = { x0: 0, x1: 100, y0: 0, y1: 52 };
@@ -109,12 +109,12 @@
       },
       fasit: (p) => ((p.U - p.UL) * p.UL) / p.P,
       symbol: "R", enhet: "Ω",
-      tekst: (p) => `En lampe er merket «${k(p.UL, 1)} V, ${k(p.P, 1)} W». Den skal lyse normalt, men du har bare et batteri på ${k(p.U, 1)} V. Hvor stor motstand må du koble i serie med lampa? Regn med at resistansen i lampa er konstant, og se bort fra den indre resistansen i batteriet.`,
+      tekst: (p) => `En lampe er merket «${sif(p.UL)} V, ${sif(p.P)} W». Den skal lyse normalt, men du har bare et batteri på ${sif(p.U)} V. Hvor stor motstand må du koble i serie med lampa? Regn med at resistansen i lampa er konstant, og se bort fra den indre resistansen i batteriet.`,
       losning: (p) => {
         const I = p.P / p.UL;
         return ["Lampa skal ha spenningen U<sub>L</sub> og effekten P, så strømmen er I = P/U<sub>L</sub>. Den samme strømmen går gjennom motstanden, som skal ta resten av spenningen.",
-          `I = ${k(p.P, 1)} W / ${k(p.UL, 1)} V = ${t3(I)} A`,
-          `Spenningen over motstanden: U<sub>R</sub> = ${k(p.U, 1)} V − ${k(p.UL, 1)} V = ${k(p.U - p.UL, 1)} V`,
+          `I = ${sif(p.P)} W / ${sif(p.UL)} V = ${t3(I)} A`,
+          `Spenningen over motstanden: U<sub>R</sub> = ${sif(p.U)} V − ${sif(p.UL)} V = ${k(p.U - p.UL, 1)} V`,
           `R = U<sub>R</sub>/I = ${k(p.U - p.UL, 1)} V / ${t3(I)} A = ${t3(NYE.formotstand.fasit(p))} Ω`];
       },
       krets(p, R) {
@@ -129,9 +129,9 @@
           tegn(d, t) {
             const u = fram(t), paa = u > 0, glod = kr.andel * myk(Math.min(1, u / 0.6)), rok = kr.rok && u > 0.6;
             ledning(d, [[20, 18], [20, 44], [80, 44], [80, 18], [20, 18]]);
-            batteri(d, 20, 31, false, `${k(p.U, 1)} V`);
+            batteri(d, 20, 31, false, `${sif(p.U)} V`);
             motstand(d, 50, 44, false, paa ? `R = ${t3(R)} Ω` : "R = ?", d.f.f1);
-            lampe(d, 80, 31, rok ? 0 : glod, rok, `${k(p.UL, 1)} V, ${k(p.P, 1)} W`);
+            lampe(d, 80, 31, rok ? 0 : glod, rok, `${sif(p.UL)} V, ${sif(p.P)} W`);
             maaler(d, 50, 18, "A", paa ? `${t3(kr.I * Math.min(1, u / 0.6))} A` : "");
             skala(d, { x0: 30, x1: 90, y: 6, min: 0, max: 2, lo, hi, mal: 1, malTekst: "normalt", verdi: paa ? Math.min(kr.andel, 2) * myk(Math.min(1, u / 0.6)) : null, etikett: "Lysstyrke", fmt: (v) => `${k(100 * v)} %` });
             if (rok) d.tekst(d.X(80), d.Y(40), "Pæra røk!", "center", d.f.f1, 13);
@@ -140,8 +140,8 @@
       },
       utfall(p, R) {
         const kr = NYE.formotstand.krets(p, R);
-        if (TREFF.avvik(R, NYE.formotstand.fasit(p)) <= 0.005) return `Lampa fikk ${k(p.UL, 1)} V og lyste normalt.`;
-        if (kr.rok) return `Strømmen ble for stor. Lampa fikk ${t3(kr.PL)} W i stedet for ${k(p.P, 1)} W, og pæra røk.`;
+        if (TREFF.avvik(R, NYE.formotstand.fasit(p)) <= 0.005) return `Lampa fikk ${sif(p.UL)} V og lyste normalt.`;
+        if (kr.rok) return `Strømmen ble for stor. Lampa fikk ${t3(kr.PL)} W i stedet for ${sif(p.P)} W, og pæra røk.`;
         return `Lampa fikk ${t3(kr.UL)} V og lyste med ${k(100 * kr.andel)} % av full effekt.`;
       },
     },
@@ -156,9 +156,9 @@
       },
       fasit: (p) => (p.R1 * p.Rt) / (p.R1 - p.Rt),
       symbol: "R₂", enhet: "Ω",
-      tekst: (p) => `En krets trenger en resistans på ${p.Rt} Ω. Du har en motstand på ${p.R1} Ω og en eske med andre motstander. Hvor stor motstand må du koble i parallell med motstanden på ${p.R1} Ω for at den samlede resistansen skal bli ${p.Rt} Ω?`,
+      tekst: (p) => `En krets trenger en resistans på ${sif(p.Rt)} Ω. Du har en motstand på ${sif(p.R1)} Ω og en eske med andre motstander. Hvor stor motstand må du koble i parallell med motstanden på ${sif(p.R1)} Ω for at den samlede resistansen skal bli ${sif(p.Rt)} Ω?`,
       losning: (p) => ["I en parallellkobling er 1/R = 1/R₁ + 1/R₂. Løs for 1/R₂.",
-        `1/R₂ = 1/R − 1/R₁ = 1/${p.Rt} Ω − 1/${p.R1} Ω = ${t3(1 / p.Rt - 1 / p.R1, 4)} Ω⁻¹`,
+        `1/R₂ = 1/R − 1/R₁ = 1/${sif(p.Rt)} Ω − 1/${sif(p.R1)} Ω = ${t3(1 / p.Rt - 1 / p.R1, 4)} Ω⁻¹`,
         `R₂ = ${t3(NYE.parallell.fasit(p))} Ω`],
       scene(p, R2) {
         const Rtot = 1 / (1 / p.R1 + 1 / R2), fasit = NYE.parallell.fasit(p);
@@ -170,19 +170,19 @@
             ledning(d, [[30, 26], [30, 42], [70, 42], [70, 26], [30, 26]]);
             ledning(d, [[18, 34], [30, 34]], d.f.dempet); ledning(d, [[70, 34], [82, 34]], d.f.dempet);
             ledning(d, [[18, 34], [18, 14], [82, 14], [82, 34]], d.f.dempet);
-            motstand(d, 50, 42, false, `R₁ = ${p.R1} Ω`);
+            motstand(d, 50, 42, false, `R₁ = ${sif(p.R1)} Ω`);
             motstand(d, 50, 26, false, "", d.f.f1);
             d.tekst(d.X(50), d.Y(26) + Math.max(1.7 * d.s, 6) + 12, paa ? `R₂ = ${t3(R2)} Ω` : "R₂ = ?", "center", d.f.f1, 13);
             maaler(d, 50, 14, "Ω", "");
             const vis = paa ? p.Rt * 4 + (Rtot - p.Rt * 4) * myk(u) : null;
-            skala(d, { x0: 30, x1: 90, y: 4, min: 0, max: 2 * p.Rt, lo, hi, mal: p.Rt, malTekst: `mål: ${p.Rt} Ω`, verdi: vis === null ? null : Math.min(vis, 2 * p.Rt), etikett: "Ohmmeteret", fmt: (v) => `${t3(v)} Ω` });
+            skala(d, { x0: 30, x1: 90, y: 4, min: 0, max: 2 * p.Rt, lo, hi, mal: p.Rt, malTekst: `mål: ${sif(p.Rt)} Ω`, verdi: vis === null ? null : Math.min(vis, 2 * p.Rt), etikett: "Ohmmeteret", fmt: (v) => `${t3(v)} Ω` });
           },
         };
       },
       utfall(p, R2) {
         const Rtot = 1 / (1 / p.R1 + 1 / R2);
-        if (TREFF.avvik(R2, NYE.parallell.fasit(p)) <= 0.005) return `Ohmmeteret viste ${p.Rt} Ω, akkurat som kretsen trengte.`;
-        return `Ohmmeteret viste ${t3(Rtot)} Ω. Kretsen trengte ${p.Rt} Ω.`;
+        if (TREFF.avvik(R2, NYE.parallell.fasit(p)) <= 0.005) return `Ohmmeteret viste ${sif(p.Rt)} Ω, akkurat som kretsen trengte.`;
+        return `Ohmmeteret viste ${t3(Rtot)} Ω. Kretsen trengte ${sif(p.Rt)} Ω.`;
       },
     },
     sikring: {
@@ -194,10 +194,10 @@
       },
       fasit: (p) => 230 * p.Is - p.P1 - p.P2,
       symbol: "P", enhet: "W",
-      tekst: (p) => `En kurs i huset har spenningen 230 V og en sikring på ${p.Is} A. På kursen står en panelovn på ${p.P1} W og ${APPARAT[p.a]} på ${p.P2} W på. Du vil koble til en vannkoker også. Hvor stor effekt kan vannkokeren høyst ha uten at sikringen går?`,
+      tekst: (p) => `En kurs i huset har spenningen 230 V og en sikring på ${sif(p.Is)} A. På kursen står en panelovn på ${sif(p.P1)} W og ${APPARAT[p.a]} på ${sif(p.P2)} W på. Du vil koble til en vannkoker også. Hvor stor effekt kan vannkokeren høyst ha uten at sikringen går?`,
       losning: (p) => ["Sikringen går når strømmen blir større enn det den tåler. Den største effekten kursen kan gi, er P = UI. Trekk fra det som allerede står på.",
-        `P<sub>maks</sub> = 230 V · ${p.Is} A = ${tusen(230 * p.Is)} W`,
-        `P<sub>vannkoker</sub> = ${tusen(230 * p.Is)} W − ${p.P1} W − ${p.P2} W = ${tusen(NYE.sikring.fasit(p))} W`],
+        `P<sub>maks</sub> = 230 V · ${sif(p.Is)} A = ${tusen(230 * p.Is)} W`,
+        `P<sub>vannkoker</sub> = ${tusen(230 * p.Is)} W − ${sif(p.P1)} W − ${sif(p.P2)} W = ${tusen(NYE.sikring.fasit(p))} W`],
       scene(p, P) {
         const fasit = NYE.sikring.fasit(p), I = (p.P1 + p.P2 + P) / 230, gaar = P > fasit * (1 + GRENSE);
         const lo = (p.P1 + p.P2 + fasit * (1 - GRENSE)) / 230, hi = (p.P1 + p.P2 + fasit * (1 + GRENSE)) / 230;
@@ -211,9 +211,9 @@
             const sw = Math.max(7 * s, 26), sh = Math.max(3 * s, 11);
             c.fillStyle = f.flate; c.strokeStyle = f.blekk; c.lineWidth = 2; c.fillRect(X(22) - sw / 2, Y(44) - sh / 2, sw, sh); c.strokeRect(X(22) - sw / 2, Y(44) - sh / 2, sw, sh);
             c.beginPath(); if (av) { c.moveTo(X(22) - sw / 2, Y(44)); c.lineTo(X(22) - 4, Y(44) - 3); c.moveTo(X(22) + 4, Y(44) + 3); c.lineTo(X(22) + sw / 2, Y(44)); } else { c.moveTo(X(22) - sw / 2, Y(44)); c.lineTo(X(22) + sw / 2, Y(44)); } c.stroke();
-            d.tekst(X(22), Y(44) - sh / 2 - 11, `${p.Is} A`, "center", f.blekk, 13);
+            d.tekst(X(22), Y(44) - sh / 2 - 11, `${sif(p.Is)} A`, "center", f.blekk, 13);
             d.tekst(X(12) - 6, Y(32), "230 V", "right", f.blekk, 13);
-            const app = [[42, "Panelovn", `${p.P1} W`, f.blekk], [62, APPNAVN[p.a], `${p.P2} W`, f.blekk], [82, "Vannkoker", paa ? `${tusen(Math.round(P))} W` : "? W", f.f1]];
+            const app = [[42, "Panelovn", `${sif(p.P1)} W`, f.blekk], [62, APPNAVN[p.a], `${sif(p.P2)} W`, f.blekk], [82, "Vannkoker", paa ? `${tusen(Math.round(P))} W` : "? W", f.f1]];
             for (const [x, navn, eff, farge] of app) {
               ledning(d, [[x, 44], [x, 20]]);
               motstand(d, x, 32, true, "", farge);
@@ -222,7 +222,7 @@
               if (paa && !av) { c.fillStyle = "rgba(255, 200, 40, 0.8)"; c.beginPath(); c.arc(X(x), Y(39.5), 3.5, 0, 2 * Math.PI); c.fill(); }
             }
             const vis = paa ? (av ? 0 : I * myk(Math.min(1, u / 0.6))) : null;
-            skala(d, { x0: 30, x1: 90, y: 7, min: 0, max: 1.5 * p.Is, lo, hi, mal: p.Is, malTekst: `${p.Is} A`, verdi: vis, etikett: "Strøm", fmt: (v) => `${k(v, 1)} A` });
+            skala(d, { x0: 30, x1: 90, y: 7, min: 0, max: 1.5 * p.Is, lo, hi, mal: p.Is, malTekst: `${sif(p.Is)} A`, verdi: vis, etikett: "Strøm", fmt: (v) => `${k(v, 1)} A` });
             if (av) d.tekst(X(22), Y(50), "Sikringen gikk!", "center", f.f1, 13);
           },
         };
@@ -230,7 +230,7 @@
       utfall(p, P) {
         const fasit = NYE.sikring.fasit(p), I = (p.P1 + p.P2 + P) / 230;
         if (TREFF.avvik(P, fasit) <= GRENSE) return `Strømmen ble ${k(I, 1)} A. Det er akkurat på grensen for sikringen.`;
-        if (P > fasit) return `Strømmen ble ${k(I, 1)} A, og sikringen på ${p.Is} A gikk.`;
+        if (P > fasit) return `Strømmen ble ${k(I, 1)} A, og sikringen på ${sif(p.Is)} A gikk.`;
         return `Strømmen ble ${k(I, 1)} A. Sikringen holdt, men vannkokeren kunne hatt større effekt.`;
       },
     },
@@ -243,12 +243,12 @@
       },
       fasit: (p) => (p.U * p.ri) / (p.e - p.U),
       symbol: "R", enhet: "Ω",
-      tekst: (p) => `Et batteri har ems ${k(p.e, 1)} V og indre resistans ${k(p.ri, 2)} Ω. Du kobler en ytre motstand til batteriet. Hvor stor må den ytre resistansen være for at polspenningen skal bli ${k(p.U, 1)} V?`,
+      tekst: (p) => `Et batteri har ems ${sif(p.e)} V og indre resistans ${sif(p.ri)} Ω. Du kobler en ytre motstand til batteriet. Hvor stor må den ytre resistansen være for at polspenningen skal bli ${sif(p.U)} V?`,
       losning: (p) => {
         const I = (p.e - p.U) / p.ri;
         return ["Polspenningen er U = ε − R<sub>i</sub>I. Finn strømmen fra spenningsfallet i batteriet, og bruk så Ohms lov på den ytre motstanden.",
-          `I = (ε − U)/R<sub>i</sub> = (${k(p.e, 1)} V − ${k(p.U, 1)} V) / ${k(p.ri, 2)} Ω = ${t3(I)} A`,
-          `R = U/I = ${k(p.U, 1)} V / ${t3(I)} A = ${t3(NYE.polspenning.fasit(p))} Ω`];
+          `I = (ε − U)/R<sub>i</sub> = (${sif(p.e)} V − ${sif(p.U)} V) / ${sif(p.ri)} Ω = ${t3(I)} A`,
+          `R = U/I = ${sif(p.U)} V / ${t3(I)} A = ${t3(NYE.polspenning.fasit(p))} Ω`];
       },
       scene(p, R) {
         const fasit = NYE.polspenning.fasit(p), Upol = (x) => (p.e * x) / (x + p.ri), U = Upol(R);
@@ -261,22 +261,22 @@
             // Batteriet med indre resistans i en stiplet boks
             c.strokeStyle = f.dempet; c.lineWidth = 1.2; c.setLineDash([5, 4]); c.strokeRect(X(13), Y(48), X(31) - X(13), Y(14) - Y(48)); c.setLineDash([]);
             batteri(d, 22, 37, false, "");
-            d.tekst(X(13) - 6, Y(37), `ε = ${k(p.e, 1)} V`, "right", f.blekk, 13);
+            d.tekst(X(13) - 6, Y(37), `ε = ${sif(p.e)} V`, "right", f.blekk, 13);
             motstand(d, 22, 24, true, "");
-            d.tekst(X(13) - 6, Y(24), `indre: ${k(p.ri, 2)} Ω`, "right", f.blekk, 13);
+            d.tekst(X(13) - 6, Y(24), `indre: ${sif(p.ri)} Ω`, "right", f.blekk, 13);
             d.tekst(X(22), Y(50.5), "batteriet", "center", f.dempet, 11);
             motstand(d, 66, 31, true, "", f.f1);
             d.tekst(X(60), Y(31), paa ? `R = ${t3(R)} Ω` : "R = ?", "right", f.f1, 13);
             maaler(d, 84, 31, "V", "", "høyre");
             const vis = paa ? U * myk(Math.min(1, u / 0.6)) : null;
-            skala(d, { x0: 40, x1: 95, y: 3.5, min: 0, max: p.e, lo: Upol(fasit * (1 - GRENSE)), hi: Upol(fasit * (1 + GRENSE)), mal: p.U, malTekst: `mål: ${k(p.U, 2)} V`, verdi: vis, etikett: "Polspenning", fmt: (v) => `${k(v, 2)} V` });
+            skala(d, { x0: 40, x1: 95, y: 3.5, min: 0, max: p.e, lo: Upol(fasit * (1 - GRENSE)), hi: Upol(fasit * (1 + GRENSE)), mal: p.U, malTekst: `mål: ${sif(p.U)} V`, verdi: vis, etikett: "Polspenning", fmt: (v) => `${k(v, 2)} V` });
           },
         };
       },
       utfall(p, R) {
         const U = (p.e * R) / (R + p.ri);
-        if (TREFF.avvik(R, NYE.polspenning.fasit(p)) <= 0.005) return `Voltmeteret viste ${k(p.U, 1)} V, akkurat som planlagt.`;
-        return `Voltmeteret viste ${k(U, 2)} V. Målet var ${k(p.U, 2)} V.`;
+        if (TREFF.avvik(R, NYE.polspenning.fasit(p)) <= 0.005) return `Voltmeteret viste ${sif(p.U)} V, akkurat som planlagt.`;
+        return `Voltmeteret viste ${k(U, 2)} V. Målet var ${sif(p.U)} V.`;
       },
     },
     ledning: {
@@ -284,12 +284,12 @@
       gen: (r) => ({ A: AREAL[r.heltall(0, 1)], I: r.heltall(6, 16), dU: r.tall(3, 9, 1) }),
       fasit: (p) => (p.dU * p.A * 1e-6) / (2 * RHO * p.I),
       symbol: "L", enhet: "m",
-      tekst: (p) => `En skjøteledning av kobber skal forsyne en varmeovn som trekker ${p.I} A. Hver av de to lederne i ledningen har tverrsnittet ${k(p.A, 1)} mm², og resistiviteten til kobber er 1,7 · 10⁻⁸ Ωm. Spenningsfallet i ledningen skal være høyst ${k(p.dU, 1)} V. Hvor lang kan skjøteledningen være? Strømmen går fram i den ene lederen og tilbake i den andre.`,
+      tekst: (p) => `En skjøteledning av kobber skal forsyne en varmeovn som trekker ${sif(p.I)} A. Hver av de to lederne i ledningen har tverrsnittet ${sif(p.A)} mm², og resistiviteten til kobber er 1,70 · 10⁻⁸ Ωm. Spenningsfallet i ledningen skal være høyst ${sif(p.dU)} V. Hvor lang kan skjøteledningen være? Strømmen går fram i den ene lederen og tilbake i den andre.`,
       losning: (p) => {
         const R = p.dU / p.I;
         return ["Spenningsfallet er ΔU = RI, så ledningen kan ha resistansen R = ΔU/I. Resistansen i en leder er R = ρl/A, og strømmen går gjennom en leder på 2L (fram og tilbake).",
-          `R = ${k(p.dU, 1)} V / ${p.I} A = ${t3(R)} Ω`,
-          `2L = RA/ρ = ${t3(R)} Ω · ${k(p.A, 1)} · 10⁻⁶ m² / (1,7 · 10⁻⁸ Ωm) = ${t3(2 * NYE.ledning.fasit(p))} m`,
+          `R = ${sif(p.dU)} V / ${sif(p.I)} A = ${t3(R)} Ω`,
+          `2L = RA/ρ = ${t3(R)} Ω · ${sif(p.A)} · 10⁻⁶ m² / (1,70 · 10⁻⁸ Ωm) = ${t3(2 * NYE.ledning.fasit(p))} m`,
           `L = ${t3(NYE.ledning.fasit(p))} m`];
       },
       scene(p, L) {
@@ -312,14 +312,14 @@
             for (let m = 0; m <= maks; m += maks > 200 ? 50 : 25) { const x = x0 + ((x1 - x0) * m) / maks; c.beginPath(); c.moveTo(X(x), Y(18) - 4); c.lineTo(X(x), Y(18) + 4); c.stroke(); d.tekst(X(x), Y(18) + 13, `${m} m`, "center", f.dempet, 11); }
             if (paa) d.tekst(X(xl), Y(45), `L = ${t3(L)} m`, "center", f.f1, 13);
             const vis = paa ? fall(Lv) : null, fasit = NYE.ledning.fasit(p);
-            skala(d, { x0: 30, x1: 90, y: 5, min: 0, max: 2 * p.dU, lo: fall(fasit * (1 - GRENSE)), hi: fall(fasit * (1 + GRENSE)), mal: p.dU, malTekst: `grense: ${k(p.dU, 1)} V`, verdi: vis, etikett: "Spenningsfall", fmt: (v) => `${k(v, 2)} V` });
+            skala(d, { x0: 30, x1: 90, y: 5, min: 0, max: 2 * p.dU, lo: fall(fasit * (1 - GRENSE)), hi: fall(fasit * (1 + GRENSE)), mal: p.dU, malTekst: `grense: ${sif(p.dU)} V`, verdi: vis, etikett: "Spenningsfall", fmt: (v) => `${k(v, 2)} V` });
           },
         };
       },
       utfall(p, L) {
         const fall = (2 * RHO * L * p.I) / (p.A * 1e-6);
         if (TREFF.avvik(L, NYE.ledning.fasit(p)) <= GRENSE) return `Spenningsfallet i ledningen ble ${k(fall, 2)} V. Det er akkurat på grensen.`;
-        return `Spenningsfallet i ledningen ble ${k(fall, 2)} V. Grensen var ${k(p.dU, 1)} V.`;
+        return `Spenningsfallet i ledningen ble ${k(fall, 2)} V. Grensen var ${sif(p.dU)} V.`;
       },
     },
     stromregning: {
@@ -331,11 +331,11 @@
       },
       fasit: (p) => p.B / ((p.pris * p.P) / 1000),
       symbol: "t", enhet: "h",
-      tekst: (p) => `En panelovn på ${p.P} W står på hele tiden. Strømprisen er ${k(p.pris, 2)} kr/kWh. Hvor mange timer kan ovnen stå på før strømmen har kostet ${p.B} kr?`,
+      tekst: (p) => `En panelovn på ${sif(p.P)} W står på hele tiden. Strømprisen er ${sif(p.pris)} kr/kWh. Hvor mange timer kan ovnen stå på før strømmen har kostet ${sif(p.B)} kr?`,
       losning: (p) => {
         const E = p.B / p.pris;
         return ["Finn først hvor mye energi du får for pengene, og bruk så E = Pt med effekten i kW og tiden i timer.",
-          `E = ${p.B} kr / ${k(p.pris, 2)} kr/kWh = ${t3(E)} kWh`,
+          `E = ${sif(p.B)} kr / ${sif(p.pris)} kr/kWh = ${t3(E)} kWh`,
           `t = E/P = ${t3(E)} kWh / ${k(p.P / 1000, 1)} kW = ${t3(NYE.stromregning.fasit(p))} h`];
       },
       scene(p, timer) {
@@ -348,7 +348,7 @@
             c.fillStyle = f.flate; c.strokeStyle = f.blekk; c.lineWidth = 2; c.fillRect(X(8), Y(44), X(30) - X(8), Y(22) - Y(44)); c.strokeRect(X(8), Y(44), X(30) - X(8), Y(22) - Y(44));
             for (let i = 1; i < 6; i++) { const x = 8 + (22 * i) / 6; c.beginPath(); c.moveTo(X(x), Y(41)); c.lineTo(X(x), Y(25)); c.stroke(); }
             if (paa) { c.fillStyle = "rgba(255, 140, 40, 0.18)"; c.fillRect(X(8), Y(44), X(30) - X(8), Y(22) - Y(44)); }
-            d.tekst(X(19), Y(18), `${p.P} W`, "center", f.blekk, 13);
+            d.tekst(X(19), Y(18), `${sif(p.P)} W`, "center", f.blekk, 13);
             // Strømmåleren
             const mx = 48, my = 33;
             c.fillStyle = f.flate; c.fillRect(X(mx), Y(my + 11), X(mx + 40) - X(mx), Y(my - 11) - Y(my + 11)); c.strokeRect(X(mx), Y(my + 11), X(mx + 40) - X(mx), Y(my - 11) - Y(my + 11));
@@ -356,14 +356,14 @@
             d.tekst(X(mx + 3), Y(my), "Energi", "left", f.dempet, 12); d.tekst(X(mx + 37), Y(my), `${k((p.P / 1000) * h, 1)} kWh`, "right", f.blekk, 14);
             d.tekst(X(mx + 3), Y(my - 6), "Kostnad", "left", f.dempet, 12); d.tekst(X(mx + 37), Y(my - 6), `${k(kost(h), 2)} kr`, "right", f.blekk, 14);
             void s;
-            skala(d, { x0: 30, x1: 90, y: 7, min: 0, max: 1.6 * p.B, lo: kost(fasit * (1 - GRENSE)), hi: kost(fasit * (1 + GRENSE)), mal: p.B, malTekst: `${p.B} kr`, verdi: paa ? kost(h) : null, etikett: "Kostnad", fmt: (v) => `${k(v)} kr` });
+            skala(d, { x0: 30, x1: 90, y: 7, min: 0, max: 1.6 * p.B, lo: kost(fasit * (1 - GRENSE)), hi: kost(fasit * (1 + GRENSE)), mal: p.B, malTekst: `${sif(p.B)} kr`, verdi: paa ? kost(h) : null, etikett: "Kostnad", fmt: (v) => `${k(v)} kr` });
           },
         };
       },
       utfall(p, timer) {
         const E = (p.P / 1000) * timer;
-        if (TREFF.avvik(timer, NYE.stromregning.fasit(p)) <= 0.005) return `Etter ${t3(timer)} h hadde ovnen brukt ${t3(E)} kWh, og strømmen kostet akkurat ${p.B} kr.`;
-        return `Etter ${t3(timer)} h hadde ovnen brukt ${t3(E)} kWh, og strømmen kostet ${k(E * p.pris, 2)} kr. Budsjettet var ${p.B} kr.`;
+        if (TREFF.avvik(timer, NYE.stromregning.fasit(p)) <= 0.005) return `Etter ${t3(timer)} h hadde ovnen brukt ${t3(E)} kWh, og strømmen kostet akkurat ${sif(p.B)} kr.`;
+        return `Etter ${t3(timer)} h hadde ovnen brukt ${t3(E)} kWh, og strømmen kostet ${k(E * p.pris, 2)} kr. Budsjettet var ${sif(p.B)} kr.`;
       },
     },
   };

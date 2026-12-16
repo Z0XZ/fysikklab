@@ -26,6 +26,9 @@ DOMENE = "https://fysikklab.no/"
 DAGER_NY = 30   # brukes i js/tema.js (NY_DAGER) – endre begge steder
 
 NYTT = [
+    dict(dato="2026-12-16", type="Forbedret", fag="begge", tittel="Fysikkspillene: alle tall har tre gjeldende siffer",
+         tekst="Tallene i spillene og i Oppdrag oppgis nå med tre gjeldende siffer, for eksempel 1,50 m og 25,0 °C. Et riktig svar med tre gjeldende siffer gir derfor alltid full pott, og elever som runder av etter reglene, blir ikke trukket.",
+         sider=[("spill/", "Fysikkspill"), ("spill/oppdrag", "Oppdrag")]),
     dict(dato="2026-12-15", type="Forbedret", fag="", tittel="Til læreren: verktøyene står øverst",
          tekst="Avstemning, oppgavesett, prøver, årsplan, figurgenerator, kretstegner, formelsamling og kompetansemål ligger nå i en rad øverst på Til læreren. Veiledningen, blant annet «Fysikkspill i timen», er samlet nederst i bokser som kan åpnes.",
          sider=[("laerer/", "Til læreren")]),
@@ -33,7 +36,7 @@ NYTT = [
          tekst="«Øv til heldagsprøve eller eksamen» og «Tidligere eksamener i Fysikk 2» har fått egne kort under Undervisningsopplegg og Til læreren, lenker på forsiden og en egen del øverst på Oppgaver-siden.",
          sider=[("oppgaver/prove", "Øv til heldagsprøve eller eksamen"), ("oppgaver/eksamen", "Tidligere eksamener i Fysikk 2")]),
     dict(dato="2026-12-15", type="Forbedret", fag="begge", tittel="Fysikkspillene: startbildet røper ikke svaret",
-         tekst="Før eleven har svart, viser figurene i spillene verken fart, vinkel, høyde eller avstand som avslører svaret. Katapulten i Berg-og-dal-banen har fått en kort teoriboks om fjærkraft og fjærenergi, siden det ikke står i alle læreverk.",
+         tekst="Før eleven har svart, viser figurene i spillene verken fart, vinkel, høyde eller avstand som avslører svaret. Katapulten i Berg-og-dal-banen og Fjærkanonen i Treff målet har fått en kort teoriboks om fjærkraft og fjærenergi, siden det ikke står i alle læreverk.",
          sider=[("spill/berg-og-dalbane", "Berg-og-dal-banen"), ("spill/treff-maalet", "Treff målet"), ("spill/rett-i-bane", "Rett i bane")]),
     dict(dato="2026-12-11", type="Nytt", fag="begge", tittel="Dataverktøy for egne måledata",
          tekst="Lim inn målinger, lineariser med ln- eller potensakser og få stigningstallet med standardusikkerhet, R² og residualplot. Del B regner gjennomsnitt og usikkerhet for gjentatte målinger. Alle forsøk med måletabell viser nå usikkerheten i stigningstallet, og kan sende punktene til verktøyet.",

@@ -11,7 +11,7 @@
 // Endrer du gen eller fasit her, må du endre det samme der. IKKE endre id-ene. De ligger i lagrede runder.
 (function (TREFF) {
   "use strict";
-  const { TYPER, BANER, k, t3 } = TREFF;
+  const { TYPER, BANER, k, t3, sif, grad } = TREFF;
   const T = 3;
   const C = 4180, LS = 334e3, CIS = 2100, CSTEIN = 840, HGASS = 46e6;   // som i oppgavetekstene
   const OMR = { x0: 0, x1: 100, y0: 0, y1: 52 };
@@ -93,9 +93,9 @@
       },
       fasit: (p) => (p.mk * (p.T - p.Tk)) / (p.Tv - p.T),
       symbol: "m", enhet: "kg",
-      tekst: (p) => `Du skal lage et bad. I badekaret er det allerede ${p.mk} kg kaldt vann med temperaturen ${p.Tk} °C. Varmtvannet fra tanken holder ${p.Tv} °C. Hvor mye varmtvann må du tappe i tillegg for at badet skal bli ${p.T} °C? Se bort fra varmeutveksling med badekaret og lufta.`,
+      tekst: (p) => `Du skal lage et bad. I badekaret er det allerede ${sif(p.mk)} kg kaldt vann med temperaturen ${grad(p.Tk)} °C. Varmtvannet fra tanken holder ${grad(p.Tv)} °C. Hvor mye varmtvann må du tappe i tillegg for at badet skal bli ${grad(p.T)} °C? Se bort fra varmeutveksling med badekaret og lufta.`,
       losning: (p) => ["Energien varmtvannet gir fra seg, er lik energien kaldtvannet tar opp: m<sub>v</sub>c(T<sub>v</sub> − T) = m<sub>k</sub>c(T − T<sub>k</sub>). Den spesifikke varmekapasiteten c faller bort.",
-        `m<sub>v</sub> = m<sub>k</sub>(T − T<sub>k</sub>)/(T<sub>v</sub> − T) = ${p.mk} kg · (${p.T} − ${p.Tk}) °C / (${p.Tv} − ${p.T}) °C = ${t3(NYE.badevann.fasit(p))} kg`],
+        `m<sub>v</sub> = m<sub>k</sub>(T − T<sub>k</sub>)/(T<sub>v</sub> − T) = ${sif(p.mk)} kg · (${sif(p.T)} − ${sif(p.Tk)}) °C / (${sif(p.Tv)} − ${sif(p.T)}) °C = ${t3(NYE.badevann.fasit(p))} kg`],
       scene(p, mv) {
         const Tf = (m) => (p.mk * p.Tk + m * p.Tv) / (p.mk + m), fasit = NYE.badevann.fasit(p), maks = Math.max(250, p.mk + mv);
         return {
@@ -106,20 +106,20 @@
             vann(d, 10, 8, 60, 8 + h, Tn);
             kar(d, 10, 8, 60, 36);
             // Kranene: kaldt og varmt
-            for (const [x, navn, Tk] of [[22, `${p.Tk} °C`, p.Tk], [48, `${p.Tv} °C`, p.Tv]]) {
+            for (const [x, navn, Tk] of [[22, `${grad(p.Tk)} °C`, p.Tk], [48, `${grad(p.Tv)} °C`, p.Tv]]) {
               d.linje(x, 44, x, 40); rute(d, x - 3, 44, x + 3, 46, varmefarge(Tk), f.blekk);
               d.tekst(X(x), Y(48.5), navn, "center", f.dempet, 12);
             }
             if (u > 0 && u < 1) { d.c.strokeStyle = varmefarge(p.Tv); d.c.lineWidth = 4; d.c.beginPath(); d.c.moveTo(X(48), Y(40)); d.c.lineTo(X(48), Y(8 + h)); d.c.stroke(); }
-            d.tekst(X(35), Y(4), u > 0 ? `${p.mk} kg kaldt + ${t3(m)} kg varmt` : `${p.mk} kg kaldt vann`, "center", f.blekk, 12);
+            d.tekst(X(35), Y(4), u > 0 ? `${sif(p.mk)} kg kaldt + ${t3(m)} kg varmt` : `${sif(p.mk)} kg kaldt vann`, "center", f.blekk, 12);
             termometer(d, 82, { min: 0, maks: 80, steg: 10, verdi: Tn, mal: p.T, lo: Tf(fasit * (1 - GRENSE)), hi: Tf(fasit * (1 + GRENSE)) });
           },
         };
       },
       utfall(p, mv) {
         const Tf = (p.mk * p.Tk + mv * p.Tv) / (p.mk + mv);
-        if (TREFF.avvik(mv, NYE.badevann.fasit(p)) <= 0.005) return `Badet ble ${p.T} °C, akkurat passe.`;
-        return `Badet ble ${grader(Tf)}. Målet var ${p.T} °C.`;
+        if (TREFF.avvik(mv, NYE.badevann.fasit(p)) <= 0.005) return `Badet ble ${grad(p.T)} °C, akkurat passe.`;
+        return `Badet ble ${grader(Tf)}. Målet var ${grad(p.T)} °C.`;
       },
     },
     brus: {
@@ -127,12 +127,12 @@
       gen: (r) => ({ m: BRUS[r.heltall(0, 2)], T0: r.heltall(15, 30), T: r.heltall(5, 8) }),
       fasit: (p) => (1000 * p.m * C * (p.T0 - p.T)) / (LS + C * p.T),
       symbol: "m", enhet: "g",
-      tekst: (p) => `Du har ${t3(p.m)} kg brus med temperaturen ${p.T0} °C. Du vil kjøle den til ${p.T} °C ved å legge i isbiter som holder 0 °C. Hvor mye is trenger du? Brusen har samme spesifikke varmekapasitet som vann, 4,18 kJ/(kg·K), og smeltevarmen til is er 334 kJ/kg. Se bort fra varmeutveksling med glasset og lufta.`,
+      tekst: (p) => `Du har ${sif(p.m)} kg brus med temperaturen ${grad(p.T0)} °C. Du vil kjøle den til ${grad(p.T)} °C ved å legge i isbiter som holder 0 °C. Hvor mye is trenger du? Brusen har samme spesifikke varmekapasitet som vann, 4,18 kJ/(kg·K), og smeltevarmen til is er 334 kJ/kg. Se bort fra varmeutveksling med glasset og lufta.`,
       losning: (p) => {
         const Q = p.m * C * (p.T0 - p.T);
         return ["Energien brusen gir fra seg, går til å smelte isen og deretter til å varme smeltevannet fra 0 °C til sluttemperaturen: m<sub>b</sub>c(T₀ − T) = m<sub>is</sub>L<sub>s</sub> + m<sub>is</sub>c(T − 0 °C).",
           `Brusen gir fra seg Q = ${t3(p.m)} kg · 4180 J/(kg·K) · ${p.T0 - p.T} K = ${t3(Q / 1000)} kJ`,
-          `m<sub>is</sub> = Q / (L<sub>s</sub> + cT) = ${t3(Q / 1000)} kJ / (334 kJ/kg + 4,18 kJ/(kg·K) · ${p.T} K) = ${t3(NYE.brus.fasit(p) / 1000)} kg = ${t3(NYE.brus.fasit(p))} g`];
+          `m<sub>is</sub> = Q / (L<sub>s</sub> + cT) = ${t3(Q / 1000)} kJ / (334 kJ/kg + 4,18 kJ/(kg·K) · ${sif(p.T)} K) = ${t3(NYE.brus.fasit(p) / 1000)} kg = ${t3(NYE.brus.fasit(p))} g`];
       },
       scene(p, mig) {
         const mi = mig / 1000, slutt = brustilstand(p.m, p.T0, mi), fasit = NYE.brus.fasit(p) / 1000;
@@ -154,16 +154,16 @@
                 c.fillRect(X(x), Y(y + a), d.s * a, d.s * a); c.strokeRect(X(x), Y(y + a), d.s * a, d.s * a);
               }
             }
-            d.tekst(X(40), Y(4), paa ? `is: ${t3(mig)} g` : `${t3(p.m)} kg brus`, "center", f.blekk, 12);
+            d.tekst(X(40), Y(4), paa ? `is: ${t3(mig)} g` : `${sif(p.m)} kg brus`, "center", f.blekk, 12);
             termometer(d, 76, { min: -5, maks: 35, steg: 5, verdi: Tn, mal: p.T, lo: Tav(fasit * (1 + GRENSE)), hi: Tav(fasit * (1 - GRENSE)) });
           },
         };
       },
       utfall(p, mig) {
         const s = brustilstand(p.m, p.T0, mig / 1000);
-        if (TREFF.avvik(mig, NYE.brus.fasit(p)) <= 0.005) return `Isen smeltet, og brusen ble ${p.T} °C, akkurat som planlagt.`;
-        if (s.rest > 0) return `Brusen ble 0 °C, og ${t3(s.rest * 1000)} g is ble ikke smeltet. Målet var ${p.T} °C.`;
-        return `All isen smeltet, og brusen ble ${grader(s.T)}. Målet var ${p.T} °C.`;
+        if (TREFF.avvik(mig, NYE.brus.fasit(p)) <= 0.005) return `Isen smeltet, og brusen ble ${grad(p.T)} °C, akkurat som planlagt.`;
+        if (s.rest > 0) return `Brusen ble 0 °C, og ${t3(s.rest * 1000)} g is ble ikke smeltet. Målet var ${grad(p.T)} °C.`;
+        return `All isen smeltet, og brusen ble ${grader(s.T)}. Målet var ${grad(p.T)} °C.`;
       },
     },
     vannkoker: {
@@ -171,12 +171,12 @@
       gen: (r) => ({ m: r.tall(0.5, 1.7, 1), T0: r.heltall(5, 20), P: r.heltall(1800, 3000, 200), eta: r.heltall(75, 95) }),
       fasit: (p) => (p.m * C * (100 - p.T0)) / ((p.eta / 100) * p.P),
       symbol: "t", enhet: "s",
-      tekst: (p) => `En vannkoker med effekten ${p.P} W og virkningsgraden ${p.eta} % skal varme ${k(p.m, 1)} kg vann fra ${p.T0} °C til kokepunktet, 100 °C. Hvor lang tid tar det? Vann har spesifikk varmekapasitet 4,18 kJ/(kg·K).`,
+      tekst: (p) => `En vannkoker med effekten ${sif(p.P)} W og virkningsgraden ${sif(p.eta)} % skal varme ${sif(p.m)} kg vann fra ${grad(p.T0)} °C til kokepunktet, 100 °C. Hvor lang tid tar det? Vann har spesifikk varmekapasitet 4,18 kJ/(kg·K).`,
       losning: (p) => {
         const Q = p.m * C * (100 - p.T0);
         return ["Vannet trenger energien Q = mcΔT. Bare en del av den elektriske energien går til vannet: Q = ηPt, så t = Q/(ηP).",
-          `Q = ${k(p.m, 1)} kg · 4180 J/(kg·K) · ${100 - p.T0} K = ${t3(Q / 1000)} kJ`,
-          `t = Q/(ηP) = ${t3(Q)} J / (${k(p.eta / 100, 2)} · ${p.P} W) = ${t3(NYE.vannkoker.fasit(p))} s`];
+          `Q = ${sif(p.m)} kg · 4180 J/(kg·K) · ${100 - p.T0} K = ${t3(Q / 1000)} kJ`,
+          `t = Q/(ηP) = ${t3(Q)} J / (${k(p.eta / 100, 2)} · ${sif(p.P)} W) = ${t3(NYE.vannkoker.fasit(p))} s`];
       },
       scene(p, ts) {
         const Tav = (x) => Math.min(100, p.T0 + ((p.eta / 100) * p.P * x) / (p.m * C)), fasit = NYE.vannkoker.fasit(p);
@@ -193,7 +193,7 @@
               c.fillStyle = f.flate; for (let i = 0; i < 8; i++) { c.beginPath(); c.arc(X(25 + ((i * 7) % 21)), Y(10 + ((i * 5 + t * 30) % 15)), 3, 0, 2 * Math.PI); c.fill(); }
               c.strokeStyle = f.dempet; c.lineWidth = 1.5; for (const dx of [0, 3]) { c.beginPath(); c.moveTo(X(57 + dx), Y(37)); c.quadraticCurveTo(X(60 + dx), Y(42), X(57 + dx), Y(47)); c.stroke(); }
             }
-            d.tekst(X(35), Y(44), `${p.P} W · ${p.eta} %`, "center", f.blekk, 12);
+            d.tekst(X(35), Y(44), `${sif(p.P)} W · ${sif(p.eta)} %`, "center", f.blekk, 12);
             d.tekst(X(35), Y(3), u > 0 ? `t = ${k(tn)} s` : "t = 0 s", "center", f.f1, 14);
             termometer(d, 80, { min: 0, maks: 110, steg: 20, verdi: Tn, mal: 100, malTekst: "koker", lo: Tav(fasit * (1 - GRENSE)), hi: 100 });
           },
@@ -211,11 +211,11 @@
       gen: (r) => ({ m: r.heltall(10, 40), T0: r.heltall(15, 25), T1: r.heltall(150, 350, 10), P: r.tall(4.5, 9, 1) }),
       fasit: (p) => (p.m * CSTEIN * (p.T1 - p.T0)) / (p.P * 1000) / 60,
       symbol: "t", enhet: "min",
-      tekst: (p) => `Steinene i en saunaovn har massen ${p.m} kg og spesifikk varmekapasitet 0,84 kJ/(kg·K). Ovnen har effekten ${k(p.P, 1)} kW. Hvor mange minutter tar det å varme steinene fra ${p.T0} °C til ${p.T1} °C? Regn med at all energien går til steinene.`,
+      tekst: (p) => `Steinene i en saunaovn har massen ${sif(p.m)} kg og spesifikk varmekapasitet 0,840 kJ/(kg·K). Ovnen har effekten ${sif(p.P)} kW. Hvor mange minutter tar det å varme steinene fra ${grad(p.T0)} °C til ${grad(p.T1)} °C? Regn med at all energien går til steinene.`,
       losning: (p) => {
         const Q = p.m * CSTEIN * (p.T1 - p.T0);
         return ["Steinene trenger energien Q = mcΔT, og ovnen gir Q = Pt. Da er t = Q/P. Husk å regne om fra sekunder til minutter.",
-          `Q = ${p.m} kg · 840 J/(kg·K) · ${p.T1 - p.T0} K = ${t3(Q / 1e6)} MJ`,
+          `Q = ${sif(p.m)} kg · 840 J/(kg·K) · ${p.T1 - p.T0} K = ${t3(Q / 1e6)} MJ`,
           `t = Q/P = ${t3(Q)} J / ${k(p.P * 1000)} W = ${t3(Q / (p.P * 1000))} s = ${t3(NYE.sauna.fasit(p))} min`];
       },
       scene(p, tm) {
@@ -234,15 +234,15 @@
               c.beginPath(); c.ellipse(X(x), Y(y), r, r * 0.75, 0, 0, 2 * Math.PI); c.fill(); c.stroke();
             }
             d.tekst(X(35), Y(3), u > 0 ? `t = ${k(tn, 1)} min` : "t = 0 min", "center", f.f1, 14);
-            d.tekst(X(35), Y(44), `${p.m} kg stein · ${k(p.P, 1)} kW`, "center", f.blekk, 12);
+            d.tekst(X(35), Y(44), `${sif(p.m)} kg stein · ${sif(p.P)} kW`, "center", f.blekk, 12);
             termometer(d, 80, { min: 0, maks, steg: maks > 400 ? 100 : 50, verdi: Tn, mal: p.T1, lo: Tav(fasit * (1 - GRENSE)), hi: Tav(fasit * (1 + GRENSE)) });
           },
         };
       },
       utfall(p, tm) {
         const Tn = p.T0 + (p.P * 1000 * tm * 60) / (p.m * CSTEIN);
-        if (TREFF.avvik(tm, NYE.sauna.fasit(p)) <= 0.005) return `Etter ${t3(tm)} min var steinene ${p.T1} °C.`;
-        return `Etter ${t3(tm)} min var steinene ${k(Tn)} °C. Målet var ${p.T1} °C.`;
+        if (TREFF.avvik(tm, NYE.sauna.fasit(p)) <= 0.005) return `Etter ${t3(tm)} min var steinene ${grad(p.T1)} °C.`;
+        return `Etter ${t3(tm)} min var steinene ${k(Tn)} °C. Målet var ${grad(p.T1)} °C.`;
       },
     },
     snosmelting: {
@@ -250,15 +250,15 @@
       gen: (r) => ({ m: r.tall(0.5, 3, 1), Ts: -r.heltall(20, 35), eta: r.heltall(30, 60) }),
       fasit: (p) => (1000 * p.m * (CIS * -p.Ts + LS + C * 100)) / ((p.eta / 100) * HGASS),
       symbol: "m", enhet: "g",
-      tekst: (p) => `På vintertur skal du smelte ${k(p.m, 1)} kg snø med temperaturen ${k(p.Ts)} °C og varme vannet til det koker, ved 100 °C. Gassen i brenneren har brennverdi 46 MJ/kg, og ${p.eta} % av energien går til snøen og vannet. Hvor mye gass går med? Bruk c<sub>is</sub> = 2,1 kJ/(kg·K), smeltevarmen 334 kJ/kg og c<sub>vann</sub> = 4,18 kJ/(kg·K).`,
+      tekst: (p) => `På vintertur skal du smelte ${sif(p.m)} kg snø med temperaturen ${grad(p.Ts)} °C og varme vannet til det koker, ved 100 °C. Gassen i brenneren har brennverdi 46,0 MJ/kg, og ${sif(p.eta)} % av energien går til snøen og vannet. Hvor mye gass går med? Bruk c<sub>is</sub> = 2,10 kJ/(kg·K), smeltevarmen 334 kJ/kg og c<sub>vann</sub> = 4,18 kJ/(kg·K).`,
       losning: (p) => {
         const Q1 = p.m * CIS * -p.Ts, Q2 = p.m * LS, Q3 = p.m * C * 100, Q = Q1 + Q2 + Q3;
         return ["Del opp i tre trinn: varm snøen til 0 °C, smelt den, og varm vannet til 100 °C. Legg sammen, og husk at bare en del av energien fra gassen kommer fram.",
-          `Varme snøen: Q₁ = ${k(p.m, 1)} kg · 2,1 kJ/(kg·K) · ${-p.Ts} K = ${t3(Q1 / 1000)} kJ`,
-          `Smelte: Q₂ = ${k(p.m, 1)} kg · 334 kJ/kg = ${t3(Q2 / 1000)} kJ`,
-          `Varme vannet: Q₃ = ${k(p.m, 1)} kg · 4,18 kJ/(kg·K) · 100 K = ${t3(Q3 / 1000)} kJ`,
+          `Varme snøen: Q₁ = ${sif(p.m)} kg · 2,10 kJ/(kg·K) · ${-p.Ts} K = ${t3(Q1 / 1000)} kJ`,
+          `Smelte: Q₂ = ${sif(p.m)} kg · 334 kJ/kg = ${t3(Q2 / 1000)} kJ`,
+          `Varme vannet: Q₃ = ${sif(p.m)} kg · 4,18 kJ/(kg·K) · 100 K = ${t3(Q3 / 1000)} kJ`,
           `Til sammen Q = ${t3(Q / 1000)} kJ. Gassen må gi Q/η = ${t3(Q / (p.eta / 100) / 1e6)} MJ.`,
-          `m<sub>gass</sub> = ${t3(Q / (p.eta / 100) / 1e6)} MJ / 46 MJ/kg = ${t3(NYE.snosmelting.fasit(p) / 1000)} kg = ${t3(NYE.snosmelting.fasit(p))} g`];
+          `m<sub>gass</sub> = ${t3(Q / (p.eta / 100) / 1e6)} MJ / 46,0 MJ/kg = ${t3(NYE.snosmelting.fasit(p) / 1000)} kg = ${t3(NYE.snosmelting.fasit(p))} g`];
       },
       scene(p, mg) {
         const Etot = (x) => (x / 1000) * HGASS * (p.eta / 100), fasit = NYE.snosmelting.fasit(p);
@@ -282,7 +282,7 @@
             const fyll = u > 0 ? 1 - brukt : 1;
             rute(d, 5, 2.5, 13, 2.5 + 19 * fyll, f.f2, false);
             d.tekst(X(9), Y(25), u > 0 ? `${t3(mg)} g gass` : "? g gass", "center", u > 0 ? f.f1 : f.blekk, 12);
-            d.tekst(X(33), Y(44), `${k(p.m, 1)} kg snø · ${p.eta} %`, "center", f.blekk, 12);
+            d.tekst(X(33), Y(44), `${sif(p.m)} kg snø · ${sif(p.eta)} %`, "center", f.blekk, 12);
             termometer(d, 80, { min: -30, maks: 110, steg: 20, verdi: st.T, mal: 100, malTekst: "koker" });
           },
         };
@@ -301,13 +301,13 @@
       gen: (r) => ({ Q: r.heltall(10000, 25000, 500), COP: r.tall(2.5, 4.5, 1), pris: r.tall(0.8, 2.5, 2) }),
       fasit: (p) => p.Q * (1 - 1 / p.COP) * p.pris,
       symbol: "Sparing", enhet: "kr",
-      tekst: (p) => `Et hus trenger ${tusen(p.Q)} kWh varme i året. I dag kommer all varmen fra panelovner. Familien vurderer en varmepumpe med effektfaktor ${k(p.COP, 1)}. Det betyr at den gir ${k(p.COP, 1)} kWh varme for hver kWh strøm den bruker. Strømprisen er ${k(p.pris, 2)} kr/kWh. Hvor mye sparer familien på strøm i året med varmepumpa?`,
+      tekst: (p) => `Et hus trenger ${tusen(p.Q)} kWh varme i året. I dag kommer all varmen fra panelovner. Familien vurderer en varmepumpe med effektfaktor ${sif(p.COP)}. Det betyr at den gir ${sif(p.COP)} kWh varme for hver kWh strøm den bruker. Strømprisen er ${sif(p.pris)} kr/kWh. Hvor mye sparer familien på strøm i året med varmepumpa?`,
       losning: (p) => {
         const W = p.Q / p.COP;
         return ["Panelovnene gjør all strømmen om til varme, så de bruker like mye strøm som varmebehovet. Varmepumpa bruker strømmen W = Q/effektfaktor og henter resten fra uteluften (termofysikkens 1. lov: Q = W + Q<sub>ute</sub>).",
-          `Strøm med varmepumpe: W = ${tusen(p.Q)} kWh / ${k(p.COP, 1)} = ${heltall(W)} kWh`,
+          `Strøm med varmepumpe: W = ${tusen(p.Q)} kWh / ${sif(p.COP)} = ${heltall(W)} kWh`,
           `Spart strøm: ${tusen(p.Q)} kWh − ${heltall(W)} kWh = ${heltall(p.Q - W)} kWh`,
-          `Sparing: ${heltall(p.Q - W)} kWh · ${k(p.pris, 2)} kr/kWh = ${heltall(NYE.varmepumpe.fasit(p))} kr`];
+          `Sparing: ${heltall(p.Q - W)} kWh · ${sif(p.pris)} kr/kWh = ${heltall(NYE.varmepumpe.fasit(p))} kr`];
       },
       scene(p, kr) {
         const W = p.Q / p.COP, fasit = NYE.varmepumpe.fasit(p);
