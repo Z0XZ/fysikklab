@@ -116,7 +116,7 @@ def lag():
         for url, dato in kart:
             ut.write(f"  <url><loc>{html.escape(url)}</loc><lastmod>{dato}</lastmod></url>\n")
         ut.write("</urlset>\n")
-    open(os.path.join(ROT, "robots.txt"), "w", encoding="utf-8").write(f"User-agent: *\nAllow: /\n\nSitemap: {DOMENE}sitemap.xml\n")
+    open(os.path.join(ROT, "robots.txt"), "w", encoding="utf-8").write(f"User-agent: *\nAllow: /\n# JupyterLite er en app uten innhold å indeksere; Google finner ellers interne filer som gir 404\nDisallow: /jupyter/\nDisallow: /jupyterlite/\n\nSitemap: {DOMENE}sitemap.xml\n")
     return len(indeks)
 
 if __name__ == "__main__":

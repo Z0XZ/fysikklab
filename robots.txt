@@ -1,4 +1,7 @@
 User-agent: *
 Allow: /
+# JupyterLite er en app uten innhold å indeksere; Google finner ellers interne filer som gir 404
+Disallow: /jupyter/
+Disallow: /jupyterlite/
 
 Sitemap: https://fysikklab.no/sitemap.xml

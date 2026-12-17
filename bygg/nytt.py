@@ -26,6 +26,9 @@ DOMENE = "https://fysikklab.no/"
 DAGER_NY = 30   # brukes i js/tema.js (NY_DAGER) – endre begge steder
 
 NYTT = [
+    dict(dato="2026-12-17", type="Rettet", fag="", tittel="Google søker ikke lenger i innmaten til Python-notatbøkene",
+         tekst="Søkemotorene hopper nå over JupyterLite, som ga feilmeldinger i Google Search Console. Notatbøkene virker som før.",
+         sider=[("programmering", "Programmering")]),
     dict(dato="2026-12-17", type="Nytt", fag="begge", tittel="Hent deg inn: repetisjonsplan for elever som skal ta igjen stoff",
          tekst="Velg temaer og startnivå for en elev og send lenken. Eleven øver i en trapp med løste eksempler og nye tall, går opp et nivå med tre riktige på rad og avslutter hvert tema med en minitest. Eleven sender deg en kvittering, så du ser framgangen uten innlogging. Ingenting lagres hos fysikklab.no.",
          sider=[("oppgaver/hent-deg-inn-laerer", "Hent deg inn: lag repetisjonsplan")]),
