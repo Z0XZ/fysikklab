@@ -9,6 +9,8 @@
 #   oppgaver/prove.html          lag prøve: heldagsprøve (Fysikk 1 og 2) eller eksamen (Fysikk 2), med del 1 og del 2
 #   oppgaver/eksamen.html        tidligere eksamener i Fysikk 2: hele sett, flervalgsdrill og enkeltoppgaver
 #   oppgaver/heldag.html         sender videre til prove.html (eldre lenker)
+#   oppgaver/hent-deg-inn.html   «Hent deg inn»: elevens repetisjonsplan fra læreren (js/oppgaver/hent.js)
+#   oppgaver/hent-deg-inn-laerer.html  lag en repetisjonsplan og les kvitteringene fra elevene
 #   js/oppgaver/begrep.js        spørsmålene fra begrepstestene (bygg/begrep.py) med kapittel, til del 1 (skrives av skriv_js)
 #   js/oppgaver/temaer.js        temaene for JavaScript-koden (skrives av skriv_js)
 # IKKE endre id-en til et tema som er i bruk. Den står i adressen til temasiden.
@@ -273,7 +275,7 @@ def side_oversikt():
   <li><a class="f1" href="prove.html"><strong>Øv til heldagsprøve eller eksamen</strong><span>Lag en øvingsprøve med nye tall i Fysikk 1 eller Fysikk 2. Velg kapitlene dere har hatt og hvor lang prøven skal være.</span></a></li>
   <li><a class="f2" href="eksamen.html"><strong>Tidligere eksamener i Fysikk 2</strong><span>Udir-eksamenene fra V2023 til V2026 med egne figurer, løsningsforslag og egenvurdering.</span></a></li>
 </ul>
-<p class="opg-laererlenke"><a class="knapp lys" href="laerer.html">For lærere: lag et oppgavesett</a></p>
+<p class="opg-laererlenke"><a class="knapp lys" href="laerer.html">For lærere: lag et oppgavesett</a> <a class="knapp lys" href="hent-deg-inn-laerer.html">For lærere: lag en repetisjonsplan</a></p>
 </div>
 
 {chr(10).join(deler)}
@@ -376,9 +378,54 @@ def side_eksamen():
 </div>
 """
 
+# «Hent deg inn»: repetisjonsplan per elev (js/oppgaver/hent.js). Planen ligger i lenken (?p=...), og framdriften
+# lagres i elevens nettleser. Eleven sender en kvittering (kode) til læreren, som leser den på lærersiden.
+HENT_SKRIPT = SKRIPT + ",oppgaver/hent.js"
+
+def side_hent():
+    return hode("Hent deg inn", "Repetisjonsplan fra læreren: øv deg opp i ett tema om gangen med nye tall, løste eksempler og en minitest, og send en kvittering til læreren.", "Hent deg inn", robots="noindex").replace(SKRIPT, HENT_SKRIPT) + """<h1 id="hdi-tittel">Hent deg inn</h1>
+<p class="ingress">Læreren din har valgt temaene du skal øve på. Ta dem i rekkefølge. I hvert tema begynner du med et løst eksempel. Når du har tre riktige på rad, går du opp et nivå. Etter det øverste nivået tar du en kort minitest.</p>
+
+<div id="opg-app" class="opg-app" data-modus="hent">
+  <noscript><p class="jk-merknad">Siden trenger JavaScript.</p></noscript>
+</div>
+
+<div class="tekst opplegg opg-under">
+  <h2>Slik virker det</h2>
+  <ul>
+    <li><strong>Tre på rad.</strong> En oppgave teller når alle deloppgavene er riktige. Ser du på løsningsforslaget, teller ikke oppgaven, men du lærer kanskje mer av det. Hopper du over en oppgave, begynner du på nytt med raden.</li>
+    <li><strong>For vanskelig?</strong> Gå ned et nivå. Du kan gå opp igjen når du har tre riktige på rad.</li>
+    <li><strong>Svaret</strong> skriver du med enhet og riktig antall gjeldende siffer, som i resten av <a href="./">oppgavene</a>.</li>
+    <li><strong>Minitesten</strong> har tre oppgaver uten hint og løsningsforslag. Bare det første svaret på hver deloppgave teller. 75 % eller mer betyr at temaet er mestret.</li>
+    <li><strong>Lagring.</strong> Framdriften lagres bare i nettleseren din. Bruk samme maskin og nettleser hver gang. Ingenting sendes til fysikklab.no før du selv sender kvitteringen til læreren.</li>
+  </ul>
+</div>
+"""
+
+def side_hent_laerer():
+    return hode("Hent deg inn: lag repetisjonsplan", "Lærerside: lag en repetisjonsplan med temaer og startnivå for en elev som skal ta igjen stoff, og følg framgangen med kvitteringer fra eleven. Ingen innlogging, ingenting lagres på serveren.", "Hent deg inn: lag repetisjonsplan").replace(SKRIPT, HENT_SKRIPT) + """<h1>Hent deg inn: lag repetisjonsplan</h1>
+<p class="ingress">For elever som skal ta igjen stoff. Velg temaene og nivået eleven skal begynne på, og send lenken til eleven. Eleven øver med nye tall og løste eksempler, går opp et nivå med tre riktige på rad og avslutter hvert tema med en minitest. Du følger framgangen med kvitteringer som eleven sender deg.</p>
+
+<div id="opg-app" class="opg-app" data-modus="hent-laerer">
+  <noscript><p class="jk-merknad">Siden trenger JavaScript.</p></noscript>
+</div>
+
+<div class="tekst opplegg opg-under">
+  <h2>Slik virker det</h2>
+  <ul>
+    <li><strong>Planen ligger i lenken.</strong> Den inneholder temaene, startnivåene og en kode på fire tegn. Navn og resultater står aldri i lenken.</li>
+    <li><strong>Trapp per tema.</strong> Eleven begynner med et løst eksempel på nivået og får oppgaver med nye tall. Tre riktige på rad uten løsningsforslag gir neste nivå. Etter det øverste nivået kommer en minitest på tre oppgaver der bare første svar teller. Minst 75 % betyr mestret.</li>
+    <li><strong>Kvittering.</strong> Eleven skriver navnet sitt og lager en kvittering, en kode som sendes til deg, for eksempel i Teams. Lim inn kodene her, så ser du nivået, antall oppgaver og testresultatet i hvert tema. Du kan lime inn en ny kvittering fra samme elev senere. Da vises den nyeste.</li>
+    <li><strong>Ingen innlogging og ingen lagring hos fysikklab.no.</strong> Framdriften ligger i elevens nettleser, og kvitteringene i din. En elev som kan litt om programmering, kan i prinsippet lage en falsk kvittering, så bruk den som oversikt og ikke som vurdering.</li>
+    <li><strong>Etter en prøve.</strong> Velg temaene der eleven fikk minst poeng. Begynn på nivå 1 der eleven fikk nesten ingenting til, og på nivå 2 der grunnlaget er der.</li>
+  </ul>
+</div>
+"""
+
 def bygg(UT):
     """Skriver kildefilene til sidene i oppgaver/ i mappa UT."""
-    sider = {"index": side_oversikt(), "laerer": side_laerer(), "sett": side_sett(), "prove": side_prove(), "heldag": side_heldag(), "eksamen": side_eksamen()}
+    sider = {"index": side_oversikt(), "laerer": side_laerer(), "sett": side_sett(), "prove": side_prove(), "heldag": side_heldag(), "eksamen": side_eksamen(),
+             "hent-deg-inn": side_hent(), "hent-deg-inn-laerer": side_hent_laerer()}
     for fag, kap, tid, navn, beskr, lenker in TEMAER:
         sider[tid] = side_tema(fag, kap, tid, navn, beskr, lenker)
     for navn, s in sider.items():

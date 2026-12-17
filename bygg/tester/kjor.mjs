@@ -37,6 +37,7 @@ if (!rask && chrome) steg.push(
   ["Årsplanen i Chrome", () => kjor("Årsplanen i Chrome", "node", ["arsplan-nettleser.mjs"])],
   ["Avstemningen i Chrome", () => kjor("Avstemningen i Chrome", "node", ["avstemning-nettleser.mjs"])],
   ["Meld fra om feil i Chrome", () => kjor("Meld fra om feil i Chrome", "node", ["meld-nettleser.mjs"])],
+  ["Hent deg inn i Chrome", () => kjor("Hent deg inn i Chrome", "node", ["hent-nettleser.mjs"])],
   ["Lag prøve og tidligere eksamener i Chrome", () => kjor("Lag prøve og tidligere eksamener i Chrome", "node", ["prove-nettleser.mjs"])],
   ["Søk, Vis for klassen og innstillinger i Chrome", () => kjor("Søk, Vis for klassen og innstillinger i Chrome", "node", ["verktoy-nettleser.mjs"])],
   ["Forsøkssidene med måletabell i Chrome", () => kjor("Forsøkssidene med måletabell i Chrome", "node", ["forsok-nettleser.mjs"])],

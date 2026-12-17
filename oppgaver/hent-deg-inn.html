@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="nb">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hent deg inn – fysikklab.no</title>
+  <meta name="description" content="Repetisjonsplan fra læreren: øv deg opp i ett tema om gangen med nye tall, løste eksempler og en minitest, og send en kvittering til læreren.">
+  <meta name="robots" content="noindex">
+  <script src="../js/tema.js"></script>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="icon" href="../favicon.ico" sizes="32x32">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png">
+</head>
+<body>
+  <a class="hopp" href="#innhold">Hopp til innholdet</a>
+  <header class="topp">
+    <div class="ramme">
+      <a class="logo" href="../">fysikklab<span>.no</span></a>
+      <nav aria-label="Hovedmeny"><ul class="meny">
+        <li><a href="../simuleringer">Simuleringer</a></li>
+        <li><a href="../undervisningsopplegg">Undervisningsopplegg</a></li>
+        <li><a href="../programmering">Programmering</a></li>
+        <li><a href="../laerer/">Til læreren</a></li>
+      </ul></nav>
+      <button id="tema-knapp" class="tema-knapp" type="button" aria-label="Bytt mellom lys og mørk modus">
+        <svg class="ikon-sol" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9L7 7M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg>
+        <svg class="ikon-mane" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg>
+      </button>
+    </div>
+  </header>
+  <main id="innhold">
+    <section class="side sim-side">
+      <div class="ramme">
+        <p class="brodsmuler"><a href="../oppgaver/">Oppgaver</a> / Hent deg inn</p>
+        <h1 id="hdi-tittel">Hent deg inn</h1>
+        <p class="ingress">Læreren din har valgt temaene du skal øve på. Ta dem i rekkefølge. I hvert tema begynner du med et løst eksempel. Når du har tre riktige på rad, går du opp et nivå. Etter det øverste nivået tar du en kort minitest.</p>
+
+        <div id="opg-app" class="opg-app" data-modus="hent">
+          <noscript><p class="jk-merknad">Siden trenger JavaScript.</p></noscript>
+        </div>
+
+        <div class="tekst opplegg opg-under">
+          <h2>Slik virker det</h2>
+          <ul>
+            <li><strong>Tre på rad.</strong> En oppgave teller når alle deloppgavene er riktige. Ser du på løsningsforslaget, teller ikke oppgaven, men du lærer kanskje mer av det. Hopper du over en oppgave, begynner du på nytt med raden.</li>
+            <li><strong>For vanskelig?</strong> Gå ned et nivå. Du kan gå opp igjen når du har tre riktige på rad.</li>
+            <li><strong>Svaret</strong> skriver du med enhet og riktig antall gjeldende siffer, som i resten av <a href="./">oppgavene</a>.</li>
+            <li><strong>Minitesten</strong> har tre oppgaver uten hint og løsningsforslag. Bare det første svaret på hver deloppgave teller. 75 % eller mer betyr at temaet er mestret.</li>
+            <li><strong>Lagring.</strong> Framdriften lagres bare i nettleseren din. Bruk samme maskin og nettleser hver gang. Ingenting sendes til fysikklab.no før du selv sender kvitteringen til læreren.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="bunn">
+    <div class="ramme">
+      <span>© 2026 fysikklab.no · <a href="../om-meg">Om fysikklab.no</a></span>
+      <span>Ingen innlogging, informasjonskapsler eller sporing.</span>
+    </div>
+  </footer>
+  <script src="../js/felles.js"></script>
+  <script src="../js/oppgaver/motor.js"></script>
+  <script src="../js/oppgaver/figurer.js"></script>
+  <script src="../js/oppgaver/temaer.js"></script>
+  <script src="../js/oppgaver/f1-bevegelse.js"></script>
+  <script src="../js/oppgaver/f1-krefter.js"></script>
+  <script src="../js/oppgaver/f1-energi.js"></script>
+  <script src="../js/oppgaver/f1-bevegelsesmengde.js"></script>
+  <script src="../js/oppgaver/f1-termofysikk.js"></script>
+  <script src="../js/oppgaver/f1-elektrisitet.js"></script>
+  <script src="../js/oppgaver/f1-straling.js"></script>
+  <script src="../js/oppgaver/f1-atomfysikk.js"></script>
+  <script src="../js/oppgaver/f2-mekanikk.js"></script>
+  <script src="../js/oppgaver/f2-gravitasjon.js"></script>
+  <script src="../js/oppgaver/f2-relativitet.js"></script>
+  <script src="../js/oppgaver/f2-elektromagnetisme.js"></script>
+  <script src="../js/oppgaver/f2-kvantefysikk.js"></script>
+  <script src="../js/oppgaver/side.js"></script>
+  <script src="../js/oppgaver/hent.js"></script>
+</body>
+</html>

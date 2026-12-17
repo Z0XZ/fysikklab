@@ -6,7 +6,14 @@
     <atom:link href="https://fysikklab.no/nytt.xml" rel="self" type="application/rss+xml"/>
     <description>Nye og forbedrede ressurser for fysikklærere på fysikklab.no</description>
     <language>nb</language>
-    <lastBuildDate>Wed, 16 Dec 2026 12:00:00 +0100</lastBuildDate>
+    <lastBuildDate>Thu, 17 Dec 2026 12:00:00 +0100</lastBuildDate>
+    <item>
+      <title>Hent deg inn: repetisjonsplan for elever som skal ta igjen stoff</title>
+      <link>https://fysikklab.no/oppgaver/hent-deg-inn-laerer</link>
+      <guid isPermaLink="false">fysikklab-nytt-2026-12-17-hent-deg-inn-repetisjonsplan-for-elever-som-skal-t</guid>
+      <pubDate>Thu, 17 Dec 2026 12:00:00 +0100</pubDate>
+      <description>&lt;p&gt;Velg temaer og startnivå for en elev og send lenken. Eleven øver i en trapp med løste eksempler og nye tall, går opp et nivå med tre riktige på rad og avslutter hvert tema med en minitest. Eleven sender deg en kvittering, så du ser framgangen uten innlogging. Ingenting lagres hos fysikklab.no.&lt;/p&gt;&lt;ul&gt;&lt;li&gt;&lt;a href=&quot;https://fysikklab.no/oppgaver/hent-deg-inn-laerer&quot;&gt;Hent deg inn: lag repetisjonsplan&lt;/a&gt;&lt;/li&gt;&lt;/ul&gt;</description>
+    </item>
     <item>
       <title>Forbedret: Fysikkspillene: alle tall har tre gjeldende siffer</title>
       <link>https://fysikklab.no/spill/</link>
