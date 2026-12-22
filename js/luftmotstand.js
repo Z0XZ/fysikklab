@@ -60,7 +60,7 @@ function slipp(n, medLuft) {
       c.strokeStyle = farge; c.fillStyle = farge; c.lineWidth = 3;
       c.beginPath(); c.moveTo(x, y0); c.lineTo(x, y0 + lengde - r * 6); c.stroke();
       c.beginPath(); c.moveTo(x, y0 + lengde); c.lineTo(x - 5, y0 + lengde - r * 8); c.lineTo(x + 5, y0 + lengde - r * 8); c.fill();
-      c.font = "600 12px " + Sim.SANS; c.textAlign = "left"; c.textBaseline = "middle"; c.fillText(navn, x + 8, y0 + lengde - r * 4);
+      c.font = "600 12px " + Sim.SANS; c.textAlign = "left"; c.textBaseline = "middle"; c.fillText(navn, x + 8, Math.min(l.h - 8, Math.max(topp + 4, y0 + lengde - r * 4)));
     };
     pil(y, Gk * sk, f.blekk, "G");
     pil(y, -L * sk, f.f2, "L");

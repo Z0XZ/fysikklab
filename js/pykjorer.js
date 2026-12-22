@@ -143,7 +143,7 @@
           "Shift-Tab": "indentLess",
         },
       });
-      editor.getWrapperElement().setAttribute("aria-label", "Pythonkode, " + navn);
+      editor.getInputField().setAttribute("aria-label", "Pythonkode, " + navn);
       hentKode = () => editor.getValue();
       settKode = (k) => editor.setValue(k);
       editor.on("change", () => endring());

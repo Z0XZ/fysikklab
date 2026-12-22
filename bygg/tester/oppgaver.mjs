@@ -102,12 +102,35 @@ for (const m of bank) {
     feil(p === p0, `${m.id}#${fro}: ${p} poeng, men ${p0} med frø 1`);
   }
 }
+// Formlene i Udir-settene (MathML fra br, rot og fm i eksamen-udir.js): riktig nestet, riktig antall barn og ingen HTML inni
+const BARN = { mfrac: 2, msub: 2, msup: 2, msubsup: 3 };
+function formelfeil(x) {
+  const stabel = [{ navn: "", barn: 0 }];
+  for (const [, lukk, navn, tom] of x.matchAll(/<(\/?)([a-z]+)[^>]*?(\/?)>/g)) {
+    if (!/^m/.test(navn)) return `<${navn}> inni formelen`;
+    if (!lukk) { stabel[stabel.length - 1].barn++; if (!tom) stabel.push({ navn, barn: 0 }); continue; }
+    const e = stabel.pop();
+    if (e.navn !== navn) return `</${navn}> lukker <${e.navn}>`;
+    if (BARN[navn] && e.barn !== BARN[navn]) return `<${navn}> har ${e.barn} barn`;
+  }
+  return stabel.length > 1 ? `<${stabel.pop().navn}> er ikke lukket` : /undefined|[\u0001-\u0003]/.test(x) ? "uferdig tekst" : "";
+}
+const U = ctx.OPPG_UDIR;
+for (const [html, tekst] of [[U.rot(`√(${U.br("1", "2")})`), "12"], [U.fm(`<i>N</i> = <i>m</i>(${U.br("<i>v</i>²", "<i>R</i>")} + <i>g</i>)²`), "N=m(v2R+g)2"],
+  [U.fm("<i>v</i><sub>0</sub>² &lt; √(1 + <i>x</i>) cos 30°"), "v02&lt;1+xcos30°"]]) {
+  feil(!formelfeil(html), `formel: ${formelfeil(html)} i ${html}`);
+  feil(html.replace(/<[^>]*>/g, "") === tekst, `formel: «${html.replace(/<[^>]*>/g, "")}», ventet «${tekst}»`);
+}
+
 const sum = {};
 for (const m of udir) {
   for (const t of m.eksamen.temaer) feil(temaIder.has(t), `${m.id}: ukjent tema ${t}`);
   const o = O.lag(m.id, 1);
   oppgave(o, m.id);
+  for (const [f] of [o.tekst, o.data, ...o.deler.flatMap((d) => [d.sp, d.ingress, d.forklaring, ...(d.valg || []), ...(d.losning || [])])].join("\n").matchAll(/<math[\s\S]*?<\/math>/g)) feil(!formelfeil(f), `${m.id}: ${formelfeil(f)} i ${f}`);
   o.deler.forEach((d, j) => {
+    if (d.kolonner) feil(d.valg.every((v) => v.split(" · ").length === d.kolonner.length), `${m.id} ${d.nr || j + 1}: alternativene passer ikke med kolonnene (skill med « · »)`);
+    if (d.valg) feil(!/<table/.test(d.sp), `${m.id} ${d.nr || j + 1}: tabell med svaralternativer i spørsmålet. Bruk kolonner.`);
     if (d.forklar && d.poeng != null) {
       const s = d.punkter.reduce((a, x) => a + (Array.isArray(x) ? x[1] : 1), 0);
       feil(Math.abs(s - d.poeng) < 1e-9, `${m.id} ${d.nr || j + 1}: punktene gir ${s} p, men delen har ${d.poeng} p`);

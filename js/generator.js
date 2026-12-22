@@ -37,7 +37,7 @@
     const pb = Math.min(b * 0.1, 70), ph = h * 0.62, gap = Math.min(b * 0.28, h * 0.62);
     c.fillStyle = f.f1; c.fillRect(cx - gap - pb, cy - ph / 2, pb, ph);
     c.fillStyle = f.f2; c.fillRect(cx + gap, cy - ph / 2, pb, ph);
-    c.fillStyle = "#fff"; c.font = "700 20px " + Sim.SANS; c.textAlign = "center"; c.textBaseline = "middle";
+    c.fillStyle = f.papir; c.font = "700 20px " + Sim.SANS; c.textAlign = "center"; c.textBaseline = "middle";
     c.fillText("N", cx - gap - pb / 2, cy); c.fillText("S", cx + gap + pb / 2, cy);
     // Feltlinjer
     c.strokeStyle = f["rute-sterk"]; c.lineWidth = 1; c.setLineDash([4, 5]);

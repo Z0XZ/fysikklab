@@ -2,12 +2,12 @@
 // Oppgave 1, a–i
 (function () {
   "use strict";
-  const U = OPPG_UDIR, { KAP, br, kode, linje, svg, txt, pil, kule, stiplet } = U;
+  const U = OPPG_UDIR, { KAP, fm, br, kode, linje, svg, txt, pil, kule, stiplet } = U;
   const it = 'font-style="italic"', sm = 'font-size="12"';
   const fig = {};
   // a) Satellitt i sirkelbane
-  fig.a = svg(230, 180, `<circle cx="115" cy="95" r="72" stroke-dasharray="5 5" stroke-width="1.2"/>` + kule(115, 95, 22) + txt(115, 95, "M", "middle", it) + stiplet(115, 95, 181, 124) + txt(160, 120, "r", "middle", it) +
-    `<rect x="36" y="90" width="14" height="10" fill="currentColor"/>` + linje(28, 95, 58, 95, 'stroke-width="3"') + txt(43, 75, "Satellitt") + txt(115, 12, "Rundetid <tspan font-style=\"italic\">T</tspan>"),
+  fig.a = svg(225, 180, `<g transform="translate(28 0)"><circle cx="115" cy="95" r="72" stroke-dasharray="5 5" stroke-width="1.2"/>` + kule(115, 95, 22) + txt(115, 95, "M", "middle", it) + stiplet(115, 95, 181, 124) + txt(160, 104, "r", "middle", it) +
+    `<rect x="36" y="90" width="14" height="10" fill="currentColor"/>` + linje(28, 95, 58, 95, 'stroke-width="3"') + txt(37, 78, "Satellitt", "end") + txt(115, 12, "Rundetid <tspan font-style=\"italic\">T</tspan>") + "</g>",
     "En satellitt i sirkelbane med radius r rundt en planet med masse M. Rundetiden er T.");
   // b) Rutenett med krefter. Piler [dx, dy, navn] i ruter, y oppover
   const rute = (nx, ny, ox, oy, piler, navn, beveg) => {
@@ -30,7 +30,7 @@
   ];
   // c) Kloss sendes opp et skråplan
   fig.c = svg(290, 160, `<g transform="translate(0 20)">` + linje(20, 125, 280, 125) + `<g transform="rotate(-16 30 125)">` + linje(30, 125, 290, 125, 'stroke-width="2"') +
-    `<rect x="36" y="105" width="22" height="20" fill="currentColor" fill-opacity=".35"/>` + pil(40, 96, 80, 96, 1.4) + pil(170, 70, 210, 70, 1.2) + pil(170, 70, 170, 30, 1.2) + txt(218, 70, "x", "start", it) + txt(170, 22, "y", "middle", it) + "</g>" +
+    `<rect x="36" y="105" width="22" height="20" fill="currentColor" fill-opacity=".35"/>` + pil(40, 96, 80, 96, 1.4) + pil(170, 108, 210, 108, 1.2) + pil(170, 108, 170, 68, 1.2) + txt(218, 108, "x", "start", it) + txt(170, 60, "y", "middle", it) + "</g>" +
     `<path d="M80 125 A 50 50 0 0 0 78 111" stroke-width="1"/>` + txt(88, 116, "u", "start", it) + "</g>",
     "En kloss nederst på et skråplan med helningsvinkel u. Klossen sendes oppover skråplanet. x-aksen peker oppover langs skråplanet og y-aksen vinkelrett på det.");
   // d) Kloss 3m på skråplan, snor over trinse til lodd 2m
@@ -50,7 +50,7 @@
     return svg(240, 150, t, "En kloss glir på utsiden av en loddrett sirkelbue, på vei ned på høyre side. Tyngden G peker rett ned. Komponenten Gy peker inn mot sentrum av sirkelen, og Gx peker langs banen nedover.");
   })();
   // f) Kule i to snorer
-  fig.f = svg(230, 200, linje(120, 10, 180, 10, 'stroke-width="4"') + linje(120, 190, 180, 190, 'stroke-width="4"') + stiplet(150, 10, 150, 190) +
+  fig.f = svg(245, 200, linje(120, 10, 180, 10, 'stroke-width="4"') + linje(120, 190, 180, 190, 'stroke-width="4"') + stiplet(150, 10, 150, 190) +
     `<ellipse cx="150" cy="100" rx="88" ry="14" stroke-dasharray="5 4" stroke-width="1"/>` + linje(150, 10, 62, 100) + linje(150, 190, 62, 100) + kule(62, 100, 8) +
     `<path d="M150 34 A 24 24 0 0 1 133 27" stroke-width="1"/>` + txt(140, 42, "α", "middle", it) + `<path d="M150 166 A 24 24 0 0 0 133 173" stroke-width="1"/>` + txt(140, 158, "α", "middle", it) +
     txt(92, 44, "S₁", "end", it) + txt(92, 160, "S₂", "end", it),
@@ -72,7 +72,7 @@
   fig.i = svg(170, 80, linje(10, 62, 160, 62, 'stroke-width="3"') + `<circle cx="40" cy="58" r="4" fill="currentColor"/>` + pil(40, 58, 70, 32, 1.6) + `<path d="M62 58 A 22 22 0 0 0 57 44" stroke-width="1"/>` + txt(66, 50, "α", "start", it) + txt(64, 22, "v<tspan baseline-shift=\"sub\" font-size=\"10\">0</tspan>", "middle", it),
     "Ei kule skytes på skrå opp fra et vannrett underlag med startfarten v0 og vinkelen alfa over horisontalen.");
   const P = [];
-  P.push({ figur: fig.a, sp: `En satellitt går med konstant banefart i sirkelbane rundt en planet.<br>Rundetiden er <i>T</i>. Radius i sirkelbanen er <i>r</i>. En formel for massen til planeten er <i>M</i> = ${br("4π²<i>r</i>³", "γ<i>T</i>²")}.<br>Den relative usikkerheten i rundetiden er 2 %. Den relative usikkerheten i radien er 3 %.<br>Hva er den relative usikkerheten ${br("Δ<i>M</i>", "<i>M</i>")}?`,
+  P.push({ figur: fig.a, sp: `En satellitt går med konstant banefart i sirkelbane rundt en planet.<br>Rundetiden er <i>T</i>. Radius i sirkelbanen er <i>r</i>. En formel for massen til planeten er ${fm(`<i>M</i> = ${br("4π²<i>r</i>³", "γ<i>T</i>²")}`)}.<br>Den relative usikkerheten i rundetiden er 2 %. Den relative usikkerheten i radien er 3 %.<br>Hva er den relative usikkerheten ${br("Δ<i>M</i>", "<i>M</i>")}?`,
     valg: ["5 %", "6 %", "13 %", "31 %"], riktig: 2, kap: KAP.grav,
     forklaring: "Ved multiplikasjon og divisjon legges de relative usikkerhetene sammen, og en eksponent blir en faktor: ΔM/M = 3 · 3 % + 2 · 2 % = 13 %. 4π² og γ har ingen usikkerhet." });
   P.push({ figur: fig.b, sp: "Tre krefter <i>F</i><sub>1</sub>, <i>F</i><sub>2</sub> og <i>F</i><sub>3</sub> virker på en gjenstand slik at den beveger seg mot høyre. De tre kraftvektorene er i samme plan som rutenettet. I figuren ser vi vektorene <i>F</i><sub>1</sub> og <i>F</i><sub>2</sub>.<br>Hvilket alternativ viser riktig vektor <i>F</i><sub>3</sub>?",
@@ -348,7 +348,7 @@
     for (const s of [1.05, 1.1, 1.15, 1.2, 1.25]) t += txt(X(s), Y(-0.35) + 14, s.toFixed(2).replace(".", ","), "middle", sm);
     t += linje(X(1.04), Y(0), X(1.27), Y(0), 'stroke-width="1.2"') + txt(X(1.155), Y(-0.35) + 32, "Tid (s)", "middle", sm) + txt(14, Y(0.5), "Kraft (N)", "middle", `${sm} transform="rotate(-90 14 ${Y(0.5)})"`);
     t += `<path d="${maalt.map(([s, f], i) => `${i ? "L" : "M"}${X(s).toFixed(1)} ${Y(f).toFixed(1)}`).join(" ")}" stroke-dasharray="4 3" stroke-width="1.2"/>` + maalt.map(([s, f]) => `<circle cx="${X(s).toFixed(1)}" cy="${Y(f).toFixed(1)}" r="3" fill="currentColor"/>`).join("");
-    return svg(340, 220, t, "Kraften målt av kraftmåleren mot tid fra 1,05 til 1,26 sekunder. Kraften er omtrent 0,08 N fram til 1,15 s, stiger brått til et maksimum på 1,25 N ved 1,19 s, synker til et minimum på minus 0,30 N ved 1,23 s og ender på omtrent 0,15 N.");
+    return svg(340, 238, t, "Kraften målt av kraftmåleren mot tid fra 1,05 til 1,26 sekunder. Kraften er omtrent 0,08 N fram til 1,15 s, stiger brått til et maksimum på 1,25 N ved 1,19 s, synker til et minimum på minus 0,30 N ved 1,23 s og ender på omtrent 0,15 N.");
   })();
   udir("v2026", 4, { del: 2, kap: [KAP.to, KAP.sirkel], typer: ["data", "regning", "forklaring"], temaer: ["krefter-2d", "loddrett-sirkel"] }, { tittel: "Skråplan og loop", lag: () => ({
     tekst: "En bane består av et skråplan som går over i en loop. Skråplanvinkelen er 28° og radien til loopen er 9,3 cm.<br>En kloss med masse <i>m</i> = 15 g slippes fra ro i en høyde på 45 cm over bunnen av skråplanet. Etter skråplanet beveger klossen seg videre gjennom loopen.<br>Det virker friksjon mellom skråplanet og klossen, slik at farten til klossen når den er i bunnen av skråplanet, er 2,5 m/s. Se bort fra luftmotstand.", figur: bane(false),

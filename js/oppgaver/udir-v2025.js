@@ -79,7 +79,7 @@
     valg: ["ingen av påstandene", "bare påstand 1", "bare påstand 2", "begge påstandene"], riktig: 2, kap: KAP.sirkel,
     forklaring: "Loddrett: N cos α = G, så N = G / cos α > G. Påstand 1 er feil. Vannrett: N sin α = mv²/r gir v² = rg tan α, så farten avhenger av α. Påstand 2 er riktig." });
   P.push({ ingress: kode(["N = 1000", "T = 0.15", "M = 0.10", "dM = M/N", "r = 0", "L = 1", "dr = L/N", "E = 0", "", "while r < L/2:", "    r = r + dr", "    v =", "    E =", "print(2*E)"]),
-    sp: "Ei stang med masse <i>M</i> = 0,10 kg, og lengde <i>L</i> = 1,0 m, roterer i et horisontalt plan om en vertikal akse som går gjennom midten av stanga. Vinkelfarten er konstant, og rundetiden er 0,15 s. Vi tenker oss at stanga er bygget opp av <i>N</i> = 1000, like store enkeltdeler med masse <i>dM</i>. Programmet over skal beregne den kinetiske energien til hele stanga.<br>Hva skal stå på linje 12 og 13?",
+    sp: "Ei stang med masse <i>M</i> = 0,10 kg, og lengde <i>L</i> = 1,0 m, roterer i et horisontalt plan om en vertikal akse som går gjennom midten av stanga. Vinkelfarten er konstant, og rundetiden er 0,15 s. Vi tenker oss at stanga er bygget opp av <i>N</i> = 1000, like store enkeltdeler med masse <i>dM</i>. Programmet skal beregne den kinetiske energien til hele stanga.<br>Hva skal stå på linje 12 og 13?",
     kolonner: ["Linje 12", "Linje 13"],
     valg: ["<code>v = 2*3.14*r/T</code> · <code>E = 0.5*dM*v**2</code>", "<code>v = 2*3.14*r/T</code> · <code>E = E + 0.5*dM*v**2</code>", "<code>v = 2*3.14*r*T</code> · <code>E = 0.5*dM*v**2</code>", "<code>v = 2*3.14*r*T</code> · <code>E = E + 0.5*dM*v**2</code>"], riktig: 1, kap: KAP.sirkel,
     forklaring: "En del i avstanden r fra aksen har banefarten v = 2πr/T. Energien til hver del skal legges til summen: E = E + ½·dM·v². Løkka går over halve stanga, og print(2*E) dobler." });
@@ -170,7 +170,7 @@
 // Oppgave 2
 (function () {
   "use strict";
-  const U = OPPG_UDIR, { KAP, br, rot, linje, svg, txt, pil, stiplet, udir } = U;
+  const U = OPPG_UDIR, { KAP, fm, br, rot, linje, svg, txt, pil, stiplet, udir } = U;
   // a) Ek mot f for metall A. Aksen er i 10^-19 J (se merknad i løsningen)
   const figA = (() => {
     const X = (f) => 40 + f * 11, Y = (e) => 120 - e * 9;
@@ -217,15 +217,15 @@
       { nr: "b", poeng: 1, figur: figB, sp: "Figuren viser den kvadrerte av absoluttverdien av bølgefunksjonen for en kvantepartikkel. Hvilken informasjon kan arealet av det markerte området mellom <i>x</i> = 1 nm og <i>x</i> = 1,5 nm gi oss om kvantepartikkelen?", forklar: true, kap: KAP.kvant,
         punkter: [["Arealet er sannsynligheten for å finne partikkelen mellom x = 1 nm og x = 1,5 nm når vi måler posisjonen", 1]],
         losning: ["|Ψ(x)|² er sannsynlighetstettheten. Arealet under grafen mellom to x-verdier er sannsynligheten for å finne partikkelen i det området når vi måler posisjonen. Hele arealet under grafen er 1."] },
-      { nr: "c1", figur: figC, ingress: "En kloss sendes med en startfart <i>v</i><sub>0</sub> opp et skråplan fra en startposisjon. Skråplanet har helningsvinkel 30°, og toppen av skråplanet er <i>h</i> over startposisjonen. Etter skråplanet glir klossen videre over en bakketopp. Bakketoppen har høyden 2<i>h</i> over startposisjonen og er en del av en vertikal sirkel med radius 2<i>h</i>. Det virker friksjon mellom klossen og underlaget på skråplanet. Friksjonstallet mellom klossen og skråplanet er μ = " + br("1", "2√3") + ". Se bort fra luftmotstand i hele oppgaven.",
+      { nr: "c1", figur: figC, ingress: "En kloss sendes med en startfart <i>v</i><sub>0</sub> opp et skråplan fra en startposisjon. Skråplanet har helningsvinkel 30°, og toppen av skråplanet er <i>h</i> over startposisjonen. Etter skråplanet glir klossen videre over en bakketopp. Bakketoppen har høyden 2<i>h</i> over startposisjonen og er en del av en vertikal sirkel med radius 2<i>h</i>. Det virker friksjon mellom klossen og underlaget på skråplanet. Friksjonstallet mellom klossen og skråplanet er " + fm("μ = " + br("1", "2√3")) + ". Se bort fra luftmotstand i hele oppgaven.",
         sp: "Tegn en figur som viser kreftene på klossen når den glir opp skråplanet.", forklar: true, poeng: 1, kap: KAP.to,
         punkter: [["Tyngden G rett ned, normalkraften N vinkelrett ut fra skråplanet og friksjonen R nedover langs skråplanet", 1]],
         losning: ["Tre krefter: tyngden G = mg rett ned, normalkraften N vinkelrett på skråplanet, og friksjonen R langs skråplanet nedover (motsatt av bevegelsen oppover)."] },
-      { nr: "c2", sp: "Vis at akselerasjonen til klossen når den glir opp skråplanet, er <i>a</i> = −" + br("3", "4") + "<i>g</i>.", forklar: true, poeng: 2, kap: KAP.to,
+      { nr: "c2", sp: "Vis at akselerasjonen til klossen når den glir opp skråplanet, er " + fm("<i>a</i> = −" + br("3", "4") + "<i>g</i>") + ".", forklar: true, poeng: 2, kap: KAP.to,
         punkter: [["N = mg cos 30° og R = μN", 1], ["Langs skråplanet (positiv oppover): ma = −mg sin 30° − μmg cos 30°, som gir a = −g(½ + ¼) = −¾g", 1]],
         losning: ["Vinkelrett på skråplanet er det ingen akselerasjon: N = mg cos 30°, så R = μN = (1/(2√3)) · mg · (√3/2) = mg/4.", "Langs skråplanet med positiv retning oppover: ma = −mg sin 30° − R = −mg/2 − mg/4 = −¾mg.", "Altså a = −¾g."] },
       { nr: "c3", ingress: "Etter skråplanet virker det ikke friksjon. Klossen greier akkurat å passere toppunktet uten å miste kontakt med underlaget.",
-        sp: "Vis at farten til klossen i toppunktet er <i>v</i> = " + rot("2<i>hg</i>") + ".", forklar: true, poeng: 1, kap: KAP.sirkel,
+        sp: "Vis at farten til klossen i toppunktet er " + fm("<i>v</i> = " + rot("2<i>hg</i>")) + ".", forklar: true, poeng: 1, kap: KAP.sirkel,
         punkter: [["Akkurat kontakt: N = 0, så tyngden alene gir sentripetalkraften: mg = mv²/(2h), som gir v = √(2hg)", 1]],
         losning: ["I toppunktet virker tyngden ned (mot sentrum) og normalkraften opp. Newtons 2. lov mot sentrum: mg − N = mv²/r med r = 2h.", "Klossen så vidt holder kontakten, så N = 0: mg = mv²/(2h), altså v² = 2hg og v = √(2hg)."] },
       { nr: "c4", sp: "Bestem et uttrykk for startfarten <i>v</i><sub>0</sub> til klossen i startposisjonen.", forklar: true, poeng: 2, kap: KAP.to,

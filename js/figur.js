@@ -942,12 +942,12 @@
     const e = finn(valgt);
     if (!e && malApen && fig.mal && MALER[fig.mal.k]) { visMalPanel(); return; }
     if (!e) {
-      panel.innerHTML = (fig.mal && MALER[fig.mal.k] ? `<div class="fg-knapperad" style="margin:0 0 .8rem"><button type="button" class="knapp liten" data-mal="apne">Endre tallene i malen</button></div>` : "") + `<h3>Ingen ting valgt</h3><p>Klikk på noe i figuren for å endre det, eller legg til noe fra listen.</p>
+      panel.innerHTML = (fig.mal && MALER[fig.mal.k] ? `<div class="fg-knapperad" style="margin:0 0 .8rem"><button type="button" class="knapp liten" data-mal="apne">Endre tallene i malen</button></div>` : "") + `<h2>Ingen ting valgt</h2><p>Klikk på noe i figuren for å endre det, eller legg til noe fra listen.</p>
         <p class="fg-hjelp"><strong>Hurtigtaster:</strong> Delete sletter, piltastene flytter (med Shift 10 steg), Ctrl/Cmd + D dupliserer, Ctrl/Cmd + Z angrer og Esc fjerner valget.</p>`;
       return;
     }
     const t = T[e.type];
-    let h = `<h3>${t.navn}</h3>`;
+    let h = `<h2>${t.navn}</h2>`;
     for (const fe of t.felt) {
       const id = "fg-f-" + fe.k, v = e[fe.k];
       if (fe.t === "tekst") h += `<label for="${id}">${fe.navn}<input id="${id}" data-k="${fe.k}" type="text" value="${esc(v ?? "")}" autocomplete="off" spellcheck="false"></label>${fe.hjelp ? `<span class="fg-hjelp">${esc(fe.hjelp)}</span>` : ""}`;
@@ -1578,7 +1578,7 @@
   const navnHTML = (s) => tolk(s, false).map((d) => (d.niv < 0 ? `<sub>${esc(d.t)}</sub>` : d.niv > 0 ? `<sup>${esc(d.t)}</sup>` : `<i>${esc(d.t)}</i>`)).join("");
   function visMalPanel() {
     const m = MALER[fig.mal.k], v = fig.mal.v;
-    let h = `<h3>${m.navn}</h3><p>Skriv inn tallene fra oppgaven. Figuren tegnes på nytt med riktige vinkler og riktige forhold mellom kreftene.</p>`;
+    let h = `<h2>${m.navn}</h2><p>Skriv inn tallene fra oppgaven. Figuren tegnes på nytt med riktige vinkler og riktige forhold mellom kreftene.</p>`;
     for (const p of m.param) {
       const id = "fg-m-" + p.k;
       h += p.valg ? `<label for="${id}">${p.navn}<select id="${id}" data-m="${p.k}">${p.valg.map((o) => `<option${o === v[p.k] ? " selected" : ""}>${o}</option>`).join("")}</select></label>`
@@ -1587,7 +1587,7 @@
     }
     const nokler = finnNokler();
     if (nokler.length) {
-      h += `<h4 class="fg-under">Tallverdier i figuren</h4><p class="fg-hjelp">Kryss av for verdiene som skal stå i figuren. Det elevene skal regne ut, lar du stå uten kryss.</p>`;
+      h += `<h3 class="fg-under">Tallverdier i figuren</h3><p class="fg-hjelp">Kryss av for verdiene som skal stå i figuren. Det elevene skal regne ut, lar du stå uten kryss.</p>`;
       h += `<div class="fg-visliste" data-nokler="${esc(JSON.stringify(nokler))}">${nokler.map((k, i) => `<label class="avkrysning" for="fg-vis-${i}"><input id="fg-vis-${i}" type="checkbox" data-vis="${esc(k)}"${synligV(v, k) ? " checked" : ""}>${navnHTML(k)}</label>`).join("")}</div>`;
       h += `<div class="fg-knapperad"><button type="button" class="knapp liten lys" data-mal="alle">Vis alle</button><button type="button" class="knapp liten lys" data-mal="ingen">Skjul alle</button></div>`;
     }

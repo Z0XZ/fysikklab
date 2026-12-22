@@ -442,8 +442,8 @@
   // Alternativer som er figurer, står i et rutenett på 2 × 2 i full størrelse, ellers ett alternativ per linje
   function altHtml(d) {
     const bilder = !!S.rutenett(d);
-    if (S.harKolonner(d)) return `<table class="alttabell"><thead><tr><th></th>${d.kolonner.map((h) => `<th>${h}</th>`).join("")}</tr></thead><tbody>${d.alternativer.map((a, i) => `<tr><td class="alt-b">${BOKSTAV[i]}</td>${a.tekst.split(" · ").map((x) => `<td>${x}</td>`).join("")}</tr>`).join("")}</tbody></table>`;
-    return `<div class="altliste${bilder ? " rutenett" : ""}">${d.alternativer.map((a, i) => `<div class="alt"><span class="alt-b">${BOKSTAV[i]}</span>${bilder ? "" : "&nbsp;&nbsp;"}${a.tekst}</div>`).join("")}</div>`;
+    if (S.harKolonner(d)) return `<table class="alttabell"><thead><tr><td></td>${d.kolonner.map((h) => `<th>${h}</th>`).join("")}</tr></thead><tbody>${d.alternativer.map((a, i) => `<tr><td class="alt-b">${BOKSTAV[i]}</td>${S.kolonneDeler(d, a).map((x) => `<td>${x}</td>`).join("")}</tr>`).join("")}</tbody></table>`;
+    return `<div class="altliste${bilder ? " rutenett" : ""}">${d.alternativer.map((a, i) => `<div class="alt"><span class="alt-b">${BOKSTAV[i]}</span><span class="alt-t">${a.tekst}</span></div>`).join("")}</div>`;
   }
   function oppgaveHtml(p, nr, medPlass, visPoeng) {
     return `<section class="opg${p.eks && (p.o.mal.eksamen.del === 2 || p.o.mal.eksamen.kilde) ? " eks" : ""}"><div class="opg-intro"><h3>Oppgave ${nr}${p.eks ? ` <span>${poengTekst(p.deler.reduce((a, d) => a + vekt(d), 0))} poeng</span>` : ""}</h3>

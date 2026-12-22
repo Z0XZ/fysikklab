@@ -87,8 +87,8 @@
     const tx = 285, ty0 = 40, ty1 = 250, Tmin = -40, Tmax = 130, yT = (T) => ty1 - (Math.max(Tmin, Math.min(Tmax, T)) - Tmin) / (Tmax - Tmin) * (ty1 - ty0);
     c.fillStyle = f.flate; c.strokeStyle = f.blekk; c.lineWidth = 1.5; c.fillRect(tx - 7, ty0, 14, ty1 - ty0); c.strokeRect(tx - 7, ty0, 14, ty1 - ty0);
     c.fillStyle = f.f1; c.fillRect(tx - 4, yT(s.T), 8, ty1 - yT(s.T)); c.beginPath(); c.arc(tx, ty1 + 10, 12, 0, 2 * Math.PI); c.fill();
-    c.fillStyle = f.dempet; c.font = "11px " + Sim.MONO; c.textAlign = "left"; c.textBaseline = "middle";
-    for (const T of [-40, 0, 50, 100]) { c.fillText(T + " °C", tx + 12, yT(T)); c.beginPath(); c.moveTo(tx + 7, yT(T)); c.lineTo(tx + 10, yT(T)); c.strokeStyle = f.dempet; c.stroke(); }
+    c.fillStyle = f.dempet; c.font = Math.max(11, Math.min(15, 10.5 / sk)) + "px " + Sim.MONO; c.textAlign = "left"; c.textBaseline = "middle";
+    for (const T of [-40, 0, 50, 100]) { c.fillText(Sim.komma(T) + " °C", tx + 12, yT(T)); c.beginPath(); c.moveTo(tx + 7, yT(T)); c.lineTo(tx + 10, yT(T)); c.strokeStyle = f.dempet; c.stroke(); }
     c.restore();
   }
   function tegnGraf() {

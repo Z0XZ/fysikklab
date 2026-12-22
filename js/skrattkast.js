@@ -87,16 +87,16 @@ function kast(v0, vinkel, h0, luft) {
     // Fartskomponenter
     if ($("komponenter").checked) {
       const vs = 2.2;
-      const pil = (dx, dy, farge, navn) => {
+      const pil = (dx, dy, farge, navn, ned = 0) => {
         const x0 = X(d.x), y0 = Y(d.y), x1 = x0 + dx * vs, y1 = y0 - dy * vs, len = Math.hypot(x1 - x0, y1 - y0);
         if (len < 4) return;
         const ux = (x1 - x0) / len, uy = (y1 - y0) / len;
         c.strokeStyle = farge; c.fillStyle = farge; c.lineWidth = 2.5;
         c.beginPath(); c.moveTo(x0, y0); c.lineTo(x1 - ux * 6, y1 - uy * 6); c.stroke();
         c.beginPath(); c.moveTo(x1, y1); c.lineTo(x1 - ux * 9 - uy * 4.5, y1 - uy * 9 + ux * 4.5); c.lineTo(x1 - ux * 9 + uy * 4.5, y1 - uy * 9 - ux * 4.5); c.closePath(); c.fill();
-        c.font = "600 12px " + Sim.SANS; c.textAlign = "left"; c.textBaseline = "middle"; c.fillText(navn, x1 + 6, y1);
+        c.font = "600 12px " + Sim.SANS; c.textAlign = "left"; c.textBaseline = "middle"; c.fillText(navn, x1 + 6, y1 + ned);
       };
-      pil(d.vx, 0, f.dempet, "vₓ"); pil(0, d.vy, f.dempet, "vᵧ"); pil(d.vx, d.vy, f.blekk, "v");
+      pil(d.vx, 0, f.dempet, "vₓ", d.vy < 0 ? -8 : 8); pil(0, d.vy, f.dempet, "vᵧ"); pil(d.vx, d.vy, f.blekk, "v", d.vy < 0 ? 8 : -8);
     }
   }
 

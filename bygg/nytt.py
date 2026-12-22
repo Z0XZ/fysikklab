@@ -26,6 +26,12 @@ DOMENE = "https://fysikklab.no/"
 DAGER_NY = 30   # brukes i js/tema.js (NY_DAGER) – endre begge steder
 
 NYTT = [
+    dict(dato="2026-12-22", type="Rettet", fag="begge", tittel="Simuleringer og spill er lettere å lese på mobil",
+         tekst="I rundt 20 simuleringer og flere av spillene lå tekst oppå annen tekst, var kuttet i kanten eller var svært liten på mobil. Det er rettet, og figurene i Energibalanse, HR-diagram og Bohrs atommodell er høyere på små skjermer. Oppgavesidene kan ikke lenger rulles sidelengs. Kontrasten er bedre i mørk modus, kodefeltene på Python-sidene har navn for skjermlesere, og adresser som ikke finnes, viser en side med søk og lenker.",
+         sider=[("sim/energibalanse", "Energibalanse"), ("sim/hr-diagram", "HR-diagram"), ("sim/kretsbygger", "Kretsbygger"), ("spill/spektrallampa", "Spektrallampa")]),
+    dict(dato="2026-12-22", type="Rettet", fag="begge", tittel="Tidligere eksamener og formelsamlingen: figurer og rottegn",
+         tekst="Noen figurer i de tidligere eksamenene dekket programkoden ved siden av eller var kuttet i kanten. Det er rettet, og fire figurer er tegnet på nytt så de ligner mer på eksamenssettet. De bredeste figurene i flervalgsoppgavene er større. Hele formelen er nå satt i matteskrift, med parenteser som strekker seg over brøken, og alternativer med brøker har mer luft. I formelsamlingen gikk rottegnet gjennom telleren i noen brøker. Nå dekker det hele brøken.",
+         sider=[("oppgaver/eksamen", "Tidligere eksamener"), ("opplegg/formelsamling", "Formelsamling")]),
     dict(dato="2026-12-21", type="Forbedret", fag="begge", tittel="Tidligere eksamener ser mer ut som Udirs oppgaveark",
          tekst="Formlene er satt med ekte brøker og rottegn (som i LaTeX), så rottegnet strekker seg over hele brøken. Små figurer står til høyre for spørsmålet og alternativene, og svar i to deler (for eksempel retning og størrelse) står i en tabell med overskrifter som i eksamenssettet. Det gjelder både på skjermen og på utskriften. På utskriften er det også mer luft mellom flervalgsoppgavene, som i eksamenssettet. Det gjelder også prøvene i Fysikk 1 fra «Lag prøve».",
          sider=[("oppgaver/eksamen", "Tidligere eksamener"), ("oppgaver/prove", "Lag prøve")]),

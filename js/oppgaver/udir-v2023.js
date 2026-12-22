@@ -3,7 +3,7 @@
 // Oppgave 1, a–j
 (function () {
   "use strict";
-  const U = OPPG_UDIR, { KAP, br, rot, kode, linje, svg, txt, pil, kule, stiplet } = U;
+  const U = OPPG_UDIR, { KAP, fm, br, rot, kode, linje, svg, txt, pil, kule, stiplet } = U;
   const it = 'font-style="italic"', sm = 'font-size="12"';
   const sub = (a, b) => `${a}<tspan baseline-shift="sub" font-size="10">${b}</tspan>`;
   // b) Kloss trukket av en skrå kraft
@@ -34,7 +34,7 @@
   ];
   // f) Kloss på skråplan med akser
   const figF = svg(250, 140, linje(10, 130, 240, 130, 'stroke-width="3" stroke-opacity=".5"') + linje(40, 40, 200, 130, 'stroke-width="2"') + `<rect x="44" y="30" width="12" height="10" fill="currentColor" fill-opacity=".6" transform="rotate(29.4 50 40)"/>` +
-    pil(66, 38, 205, 116, 1) + pil(205, 116, 66, 38, 1) + txt(150, 70, "s", "start", it) + pil(30, 30, 48, 40, 1.2) + txt(52, 40, "x", "start", it) + pil(30, 30, 40, 12, 1.2) + txt(42, 8, "y", "start", it) + `<path d="M176 130 A 24 24 0 0 1 179 118" stroke-width="1"/>` + txt(168, 122, "u", "end", it),
+    pil(66, 38, 205, 116, 1) + pil(205, 116, 66, 38, 1) + txt(150, 70, "s", "start", it) + `<g transform="translate(70 8)">` + pil(30, 30, 48, 40, 1.2) + txt(53, 42, "x", "start", it) + pil(30, 30, 40, 12, 1.2) + txt(43, 12, "y", "start", it) + "</g>" + `<path d="M176 130 A 24 24 0 0 1 179 118" stroke-width="1"/>` + txt(168, 122, "u", "end", it),
     "Et skråplan med helningsvinkelen u. Klossen starter øverst. Strekningen s langs planet er markert, og x-aksen peker nedover langs planet.");
   // h) Lekebil på et bord
   const figH = svg(240, 155, `<rect x="10" y="20" width="120" height="8" fill="currentColor" fill-opacity=".45" stroke="none"/><rect x="124" y="20" width="6" height="100" fill="currentColor" fill-opacity=".45" stroke="none"/>` + linje(10, 120, 230, 120, 'stroke-width="3"') + `<rect x="112" y="12" width="14" height="8" rx="3" fill="currentColor"/>` + pil(112, 4, 132, 4, 1) + txt(140, 6, "v", "start", it) +
@@ -44,7 +44,7 @@
   const figI = svg(140, 130, `<circle cx="70" cy="65" r="52" stroke-width="1.2" stroke-dasharray="6 5"/>` + `<circle cx="${70 - 52 * Math.cos(0.9)}" cy="${65 - 52 * Math.sin(0.9)}" r="11" fill="currentColor" fill-opacity=".25"/>` + txt(70 - 52 * Math.cos(0.9), 66 - 52 * Math.sin(0.9), "m", "middle", it) + `<circle cx="${70 + 52 * Math.cos(0.9)}" cy="${65 + 52 * Math.sin(0.9)}" r="11" fill="currentColor" fill-opacity=".25"/>` + txt(70 + 52 * Math.cos(0.9), 66 + 52 * Math.sin(0.9), "m", "middle", it),
     "To like stjerner med masse m på hver sin side av en felles sirkelbane, rett overfor hverandre.");
   const P = [];
-  P.push({ sp: `Ei kule sendes med horisontal fart <i>v</i> utfor kanten av et bord. Kula treffer gulvet i en horisontal avstand <i>x</i> fra bordet. Høyden <i>y</i> av bordet er gitt ved formelen <i>y</i> = ${br("<i>gx</i>²", "2<i>v</i>²")}.<br>Relativ usikkerhet for avstanden <i>x</i> er 1 %. Relativ usikkerhet for farten <i>v</i> er 2 %.<br>Hva er relativ usikkerhet for høyden <i>y</i> av bordet?`,
+  P.push({ sp: `Ei kule sendes med horisontal fart <i>v</i> utfor kanten av et bord. Kula treffer gulvet i en horisontal avstand <i>x</i> fra bordet. Høyden <i>y</i> av bordet er gitt ved formelen ${fm(`<i>y</i> = ${br("<i>gx</i>²", "2<i>v</i>²")}`)}.<br>Relativ usikkerhet for avstanden <i>x</i> er 1 %. Relativ usikkerhet for farten <i>v</i> er 2 %.<br>Hva er relativ usikkerhet for høyden <i>y</i> av bordet?`,
     valg: ["3 %", "5 %", "6 %", "9 %"], riktig: 2, kap: KAP.to,
     forklaring: "Både x og v står i andre potens: Δy/y = 2 · Δx/x + 2 · Δv/v = 2 · 1 % + 2 · 2 % = 6 %." });
   P.push({ figur: figB, sp: "En kloss blir trukket med konstant fart av en kraft <i>F</i>. Friksjonstallet for friksjonen mellom klossen og underlaget er µ.<br>Hva er det riktige uttrykket for størrelsen av friksjonskraften?",
@@ -72,7 +72,7 @@
   P.push({ figur: figI, sp: "To stjerner går i sirkelbane rundt et felles sentrum. Stjernene har lik masse <i>m</i> og baneradius <i>r</i>.<br>Hvor stor er banefarten til stjernene?",
     valg: [`<i>v</i> = ${rot(br("2γ<i>m</i>", "<i>r</i>"))}`, `<i>v</i> = ${rot(br("γ<i>m</i>", "<i>r</i>"))}`, `<i>v</i> = ${rot(br("γ<i>m</i>", "2<i>r</i>"))}`, `<i>v</i> = ${rot(br("γ<i>m</i>", "4<i>r</i>"))}`], riktig: 3, kap: KAP.grav,
     forklaring: "Avstanden mellom stjernene er 2r, mens baneradien er r: γm²/(2r)² = mv²/r. Det gir v² = γm/(4r)." });
-  P.push({ sp: `En satellitt med fart <i>v</i> har høyden <i>h</i> over jordoverflata. Jordradien er <i>R</i>, og jordmassen er <i>M</i>. Farten <i>v</i> er parallell med jordoverflata og er gitt ved <i>v</i> = ${rot(br("3γ<i>M</i>", "<i>R</i> + <i>h</i>"))}.<br>Hva er riktig?`,
+  P.push({ sp: `En satellitt med fart <i>v</i> har høyden <i>h</i> over jordoverflata. Jordradien er <i>R</i>, og jordmassen er <i>M</i>. Farten <i>v</i> er parallell med jordoverflata og er gitt ved ${fm(`<i>v</i> = ${rot(br("3γ<i>M</i>", "<i>R</i> + <i>h</i>"))}`)}.<br>Hva er riktig?`,
     valg: ["Satellitten unnslipper jordas gravitasjonsfelt.", "Satellitten går i sirkelbane rundt jorda.", "Satellitten går i ellipsebane rundt jorda.", "Satellitten kolliderer med jorda."], riktig: 0, kap: KAP.grav,
     forklaring: "Unnslippingsfarten i avstanden r = R + h er √(2γM/r). Satellitten har v² = 3γM/r > 2γM/r, så den mekaniske energien er positiv, og den unnslipper." });
   U.v2023_1 = P;
@@ -112,7 +112,7 @@
     lFig("oh", "opp", "Alternativ D: figur 1 skrått opp mot høyre, figur 2 rett opp."),
   ];
   // m) Vogn med ledersløyfe på vei inn i et magnetfelt på et skråplan
-  const figM = svg(240, 130, `<path d="M20 10 L 20 120 L 230 120 Z" fill="currentColor" fill-opacity=".1" stroke-width="1.2"/>` + `<g transform="rotate(27.6 20 10)"><rect x="95" y="-48" width="80" height="48" fill="currentColor" fill-opacity=".14" stroke="none"/><rect x="62" y="-40" width="36" height="34" stroke-width="2"/><circle cx="68" cy="-4" r="3"/><circle cx="92" cy="-4" r="3"/>` + txt(150, -14, "B", "middle", it) + "</g>",
+  const figM = svg(240, 140, `<g transform="translate(0 12)"><path d="M20 10 L 20 120 L 230 120 Z" fill="currentColor" fill-opacity=".1" stroke-width="1.2"/>` + `<g transform="rotate(27.6 20 10) translate(0 10)"><rect x="82" y="-48" width="93" height="48" fill="currentColor" fill-opacity=".14" stroke="none"/><rect x="62" y="-40" width="36" height="34" stroke-width="2"/><circle cx="68" cy="-4" r="3"/><circle cx="92" cy="-4" r="3"/>` + txt(150, -14, "B", "middle", it) + "</g></g>",
     "Et skråplan som heller ned mot høyre. Ei vogn med ei loddrett, kvadratisk ledersløyfe triller nedover og er på vei inn i et avgrenset område med magnetfelt lenger ned på planet.");
   // n) Flukstetthet som funksjon av tid
   const figN = (() => {
@@ -256,7 +256,7 @@
 // Oppgave 3–7
 (function () {
   "use strict";
-  const U = OPPG_UDIR, { KAP, kode, tabell, linje, svg, txt, pil, kule, stiplet, udir } = U;
+  const U = OPPG_UDIR, { KAP, fm, kode, tabell, linje, svg, txt, pil, kule, stiplet, udir } = U;
   const it = 'font-style="italic"', sm = 'font-size="12"';
   const sub = (a, b) => `${a}<tspan baseline-shift="sub" font-size="10">${b}</tspan>`;
   const g = 9.81, G = 6.67e-11, rad = (v) => (v * Math.PI) / 180;
@@ -361,7 +361,7 @@
   udir("v2023", 7, { del: 2, kap: [KAP.sirkel], typer: ["forklaring", "data"], temaer: ["loddrett-sirkel"] }, { tittel: "Snorkraft i en pendel", lag: () => ({
     tekst: "Ei kule med masse <i>m</i> = 1,00 kg er festet i ei snor med lengde <i>L</i> = 2,00 m. Snora er festet i en kraftmåler som igjen er festet i et stativ. Kula trekkes ut til siden og slippes. Kraftmåleren måler snordraget når kula er på det laveste punktet. Dette gjentas for flere ulike høyder <i>h</i> over det laveste punktet i pendelbevegelsen.", figur: fig7,
     deler: [
-      { nr: "a", sp: `Vis at formelen for snorkraften i det laveste punktet er <i>S</i>(<i>h</i>) = <i>mg</i>(1 + ${U.br("2<i>h</i>", "<i>L</i>")}) hvis vi ser bort fra luftmotstand.`, forklar: true, poeng: 2, kap: KAP.sirkel,
+      { nr: "a", sp: `Vis at formelen for snorkraften i det laveste punktet er ${U.fm(`<i>S</i>(<i>h</i>) = <i>mg</i>(1 + ${U.br("2<i>h</i>", "<i>L</i>")})`)} hvis vi ser bort fra luftmotstand.`, forklar: true, poeng: 2, kap: KAP.sirkel,
         punkter: [["Energibevaring: mgh = ½mv², så v² = 2gh", 0.5], ["I det laveste punktet: S − mg = mv²/L", 1], ["S = mg + m · 2gh/L = mg(1 + 2h/L)", 0.5]],
         losning: ["Uten luftmotstand er den mekaniske energien bevart: mgh = ½mv², så v² = 2gh i det laveste punktet.", "I det laveste punktet peker sentripetalakselerasjonen opp mot opphengingspunktet: S − mg = mv²/L.", "S = mg + m · 2gh/L = mg(1 + 2h/L)."] },
       { nr: "b", ingress: "Nedenfor ser du resultatene av forsøket." + tabell(["<i>h</i> / m", "<i>S</i> / N"], h7.map((h, i) => [fmt(h), fmt(S7[i], 1)])),

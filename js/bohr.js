@@ -100,7 +100,7 @@
   function tegnNiva() {
     const l = niv, c = l.ctx, f = l.f, b = l.b, h = l.h;
     l.tom();
-    const topp = 28, bunn = h - 22, xa = 58, x0 = 70, x1 = Math.min(b * 0.5, 460);
+    const topp = 28, bunn = h - 22, smal = b < 560, xa = smal ? 44 : 58, x0 = xa + (smal ? 8 : 12), x1 = Math.min(b * (smal ? 0.42 : 0.5), 460);
     const yE = (e) => topp + (0 - e) / E1 * (bunn - topp) * 0.98 + 14;
     // Energiakse
     c.strokeStyle = f.blekk; c.lineWidth = 1.5;
@@ -110,15 +110,16 @@
     c.textAlign = "left"; c.textBaseline = "bottom"; c.fillText("E / eV", xa - 40, yE(0) - 22);
     // Ionisert område over E = 0
     c.fillStyle = f.rute; c.fillRect(x0, yE(0) - 20, x1 - x0, 20);
-    c.fillStyle = f.dempet; c.textBaseline = "middle"; c.fillText("fritt elektron (ionisert)", x0 + 6, yE(0) - 10);
-    // Nivåene
+    c.fillStyle = f.dempet; c.textBaseline = "middle"; c.fillText(smal ? "fritt elektron" : "fritt elektron (ionisert)", x0 + 6, yE(0) - 10);
+    // Nivåene. De øverste ligger tett, så tekstene spres og får en tynn strek inn til nivået.
+    const yt = Sim.spre(Array.from({ length: NMAKS }, (_, i) => yE(E(i + 1))), 13);
     for (let k = 1; k <= NMAKS; k++) {
       const y = yE(E(k));
       c.strokeStyle = k === n && !ionisert ? f.f1 : f.blekk; c.lineWidth = k === n && !ionisert ? 3 : 1.5;
       c.beginPath(); c.moveTo(x0, y); c.lineTo(x1, y); c.stroke();
       c.fillStyle = f.dempet; c.font = "11px " + Sim.MONO; c.textBaseline = "middle"; c.textAlign = "left";
-      if (k <= 4 || k === NMAKS) c.fillText(`n = ${k}   ${komma(E(k), 2)} eV`, x1 + 8, y + (k === NMAKS ? -4 : k === 4 ? 3 : 0));
-      else c.fillText(`n = ${k}`, x1 + 8 + (k - 5) * 0, y);
+      c.strokeStyle = f.dempet; c.lineWidth = 0.8; c.beginPath(); c.moveTo(x1 + 2, y); c.lineTo(x1 + 11, yt[k - 1]); c.stroke();
+      c.fillText(`n = ${k}${smal ? " " : "   "}${komma(E(k), 2)} eV`, x1 + 14, yt[k - 1]);
     }
     // Pilene for de siste hoppene
     piler.forEach((p, i) => {
@@ -135,7 +136,7 @@
     c.fillStyle = f.f2; c.beginPath(); c.arc(xe, ye, 7, 0, 2 * Math.PI); c.fill();
     c.strokeStyle = f.papir; c.lineWidth = 1.6; c.beginPath(); c.moveTo(xe - 3.5, ye); c.lineTo(xe + 3.5, ye); c.stroke();
     // Fotonene som bølgetog
-    const xs = x1 + 150, xe2 = b - 10;
+    const xs = x1 + (smal ? 125 : 160), xe2 = b - 10;
     for (const p of fotoner) {
       const fc = farge(p.l) || f.dempet;
       let xm, y;
@@ -145,7 +146,8 @@
       if (!farge(p.l)) { c.fillStyle = f.dempet; c.font = "11px " + Sim.SANS; c.textAlign = "center"; c.fillText(p.l < 380 ? "UV" : "IR", xm, y - 18); }
     }
     c.fillStyle = f.dempet; c.font = "12px " + Sim.SANS; c.textAlign = "center"; c.textBaseline = "top";
-    c.fillText(modus() === "emisjon" ? "fotoner som sendes ut →" : "← fotoner som sendes inn", (xs + xe2) / 2, 8);
+    if (smal) { c.textAlign = "right"; c.fillText(modus() === "emisjon" ? "fotoner ut →" : "← fotoner inn", b - 10, 6); }
+    else c.fillText(modus() === "emisjon" ? "fotoner som sendes ut →" : "← fotoner som sendes inn", (xs + xe2) / 2, 8);
   }
   function bolge(c, xm, y, l, fc) {
     const bl = Math.max(5, Math.min(26, l / 30)), len = 70;

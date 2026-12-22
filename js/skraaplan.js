@@ -62,7 +62,7 @@ function skli(theta, mus, muk, v0) {
     c.strokeStyle = farge; c.fillStyle = farge; c.lineWidth = stiplet ? 1.5 : 3; c.setLineDash(stiplet ? [5, 4] : []);
     c.beginPath(); c.moveTo(x0, y0); c.lineTo(x1 - ux * 6, y1 - uy * 6); c.stroke(); c.setLineDash([]);
     c.beginPath(); c.moveTo(x1, y1); c.lineTo(x1 - ux * 9 - uy * 4.5, y1 - uy * 9 + ux * 4.5); c.lineTo(x1 - ux * 9 + uy * 4.5, y1 - uy * 9 - ux * 4.5); c.closePath(); c.fill();
-    c.font = "600 12px " + Sim.SANS; c.textAlign = "center"; c.textBaseline = "middle"; c.fillText(navn, x1 + ux * 13, y1 + uy * 13);
+    c.font = "600 12px " + Sim.SANS; c.textAlign = "center"; c.textBaseline = "middle"; c.fillText(navn, x1 + ux * 13, Math.min(scene.h - 9, Math.max(9, y1 + uy * 13)));
   }
 
   function tegnScene() {

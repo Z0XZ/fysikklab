@@ -85,10 +85,10 @@ function sving(r, thetaGrader, mu, vKmh, m) {
     if (Math.abs(r.R) > 1 && r.utfall === "holder") pil(c, cx + dir[0] * 40, cy + dir[1] * 40 + 2, -dir[0] * r.R * sk, -dir[1] * r.R * sk, f.f2, "R");
     // Summen av kreftene peker vannrett inn mot sentrum
     if (r.utfall === "holder") {
-      const sx = Math.min(l.b - 20, gx + 160 + inn.m * r.ac * sk), sy = l.h * 0.14;
+      const sx = Math.min(l.b - 20, gx + 160 + inn.m * r.ac * sk), sy = Math.max(l.h * 0.14, 56);
       pil(c, sx, sy, -inn.m * r.ac * sk, 0, f.dempet, "", true);
       c.fillStyle = f.dempet; c.font = "600 12px " + Sim.SANS; c.textAlign = "center"; c.textBaseline = "bottom";
-      c.fillText("ΣF = mv²/r (vannrett inn mot sentrum)", sx - inn.m * r.ac * sk / 2, sy - 8);
+      Sim.hold(l, "ΣF = mv²/r (vannrett inn mot sentrum)", sx - inn.m * r.ac * sk / 2, sy - 8);
     }
   }
 

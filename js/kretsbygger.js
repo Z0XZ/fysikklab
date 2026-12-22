@@ -74,6 +74,8 @@
 
   // ---------- Tegning ----------
   let sk = 1, ox = 0, oy = 0;
+  // Skriftstørrelsen i kretsens koordinater. På små skjermer er kretsen krympet, og teksten holdes på minst 11 px.
+  const fs = (p) => Math.max(p, 11 / sk), ekstra = () => fs(13) - 13;
   function potFarge(v, vmin, vmaks) {
     const u = vmaks - vmin < 1e-6 ? 0.5 : (v - vmin) / (vmaks - vmin);
     return `rgb(${Math.round(40 + 200 * u)},${Math.round(90 + 40 * Math.sin(Math.PI * u))},${Math.round(220 - 190 * u)})`;
@@ -84,12 +86,12 @@
     const m = L / 2;
     c.strokeStyle = farge; c.lineWidth = 3; c.lineCap = "round";
     const linje = (a, b) => { c.beginPath(); c.moveTo(a, 0); c.lineTo(b, 0); c.stroke(); };
-    c.font = "13px " + Sim.MONO; c.fillStyle = f.blekk; c.textAlign = "center";
+    c.font = fs(13) + "px " + Sim.MONO; c.fillStyle = f.blekk; c.textAlign = "center";
     if (k.type === "ledning") linje(0, L);
     else if (k.type === "motstand") {
       linje(0, m - 22); linje(m + 22, L);
       c.fillStyle = f.flate; c.strokeStyle = f.blekk; c.lineWidth = 2.2; c.fillRect(m - 22, -9, 44, 18); c.strokeRect(m - 22, -9, 44, 18);
-      c.save(); c.translate(m, -18); c.rotate(-Math.atan2(y1 - y0, x1 - x0)); c.fillStyle = f.blekk; c.textBaseline = "middle"; c.fillText(komma(k.verdi, 0) + " Ω", y1 !== y0 ? 26 : 0, y1 !== y0 ? 18 : -2); c.restore();
+      c.save(); c.translate(m, -18); c.rotate(-Math.atan2(y1 - y0, x1 - x0)); c.fillStyle = f.blekk; c.textBaseline = "middle"; c.fillText(komma(k.verdi, 0) + " Ω", y1 !== y0 ? 26 + 1.2 * ekstra() : 0, y1 !== y0 ? 18 : -2 - ekstra() / 2); c.restore();
     } else if (k.type === "lampe") {
       linje(0, m - 15); linje(m + 15, L);
       const { P } = maal(key), lys = Math.max(0, Math.min(1, P / PNOM));
@@ -104,10 +106,11 @@
       c.strokeStyle = f.blekk; c.lineWidth = 3; c.beginPath(); c.moveTo(m - 6 * s, -20); c.lineTo(m - 6 * s, 20); c.stroke();
       c.lineWidth = 6; c.beginPath(); c.moveTo(m + 6 * s, -10); c.lineTo(m + 6 * s, 10); c.stroke();
       c.save(); c.translate(m, 0); c.rotate(-Math.atan2(y1 - y0, x1 - x0));
-      c.fillStyle = f.f1; c.font = "700 15px " + Sim.SANS; c.textBaseline = "middle";
+      c.fillStyle = f.f1; c.font = "700 " + fs(15) + "px " + Sim.SANS; c.textBaseline = "middle";
       const [dx, dy] = y1 !== y0 ? [0, -16 * s] : [-16 * s, 0];
       c.fillText("+", dx + (y1 !== y0 ? 20 : 0), dy + (y1 !== y0 ? 0 : -20));
-      c.fillStyle = f.blekk; c.font = "13px " + Sim.MONO; c.fillText(komma(k.verdi, 1) + " V", y1 !== y0 ? -38 : 0, y1 !== y0 ? 0 : 30);
+      c.fillStyle = f.blekk; c.font = fs(13) + "px " + Sim.MONO; { const venstre = pa[0] > 0 || sk > 0.8;   // ved venstre kant på mobil står tallet til høyre for batteriet
+        c.fillText(komma(k.verdi, 1) + " V", y1 !== y0 ? (venstre ? -38 - 1.6 * ekstra() : 50 + 1.6 * ekstra()) : 0, y1 !== y0 ? 0 : 30 + ekstra() / 2); }
       c.restore();
     } else if (k.type === "bryter") {
       linje(0, m - 20); linje(m + 20, L);
@@ -117,8 +120,8 @@
       linje(0, m - 16); linje(m + 16, L);
       c.fillStyle = f.flate; c.strokeStyle = f.blekk; c.lineWidth = 2.2; c.beginPath(); c.arc(m, 0, 16, 0, 2 * Math.PI); c.fill(); c.stroke();
       c.save(); c.translate(m, 0); c.rotate(-Math.atan2(y1 - y0, x1 - x0));
-      c.fillStyle = f.blekk; c.font = "700 14px " + Sim.SANS; c.textBaseline = "middle"; c.fillText("A", 0, 1);
-      c.fillStyle = f.f1; c.font = "13px " + Sim.MONO; c.fillText(komma(Math.abs(I.get(key) || 0), 3) + " A", y1 !== y0 ? 52 : 0, y1 !== y0 ? 0 : 30);
+      c.fillStyle = f.blekk; c.font = "700 " + Math.min(22, fs(14)) + "px " + Sim.SANS; c.textBaseline = "middle"; c.fillText("A", 0, 1);
+      c.fillStyle = f.f1; c.font = fs(13) + "px " + Sim.MONO; c.fillText(komma(Math.abs(I.get(key) || 0), 3) + " A", y1 !== y0 ? 52 + 2.1 * ekstra() : 0, y1 !== y0 ? 0 : 30 + ekstra() / 2);
       c.restore();
     }
     if (key === valgt) { c.strokeStyle = f.f1; c.lineWidth = 2; c.setLineDash([5, 4]); c.strokeRect(6, -26, L - 12, 52); c.setLineDash([]); }
@@ -127,8 +130,9 @@
   // ---------- Voltmetre ----------
   const celleSentrum = ([ci, cj]) => [MARG + (ci + 0.5) * AV, MARG + (cj + 0.5) * AV];
   const lesVm = (m) => V[nod(...m.a)] - V[nod(...m.b)];
-  const VB = 78, VH = 30;
-  function vmBoks(m) { const [x, y] = celleSentrum(m.celle); return { x: x - VB / 2, y: y - VH / 2, w: VB, h: VH, cx: x, cy: y }; }
+  function vmBoks(m) {
+    const [x, y] = celleSentrum(m.celle), VB = Math.min(104, 78 + 2.5 * ekstra()), VH = 30 + ekstra() / 2;
+    return { x: x - VB / 2, y: y - VH / 2, w: VB, h: VH, cx: x, cy: y }; }
   function tegnVoltmetre(c, f) {
     VM.forEach((m, k) => {
       const bx = vmBoks(m);
@@ -139,8 +143,8 @@
       }
       c.fillStyle = f.flate; c.strokeStyle = k === vmValgt ? f.f1 : f.f2; c.lineWidth = k === vmValgt ? 3 : 2;
       c.beginPath(); c.roundRect ? c.roundRect(bx.x, bx.y, bx.w, bx.h, 6) : c.rect(bx.x, bx.y, bx.w, bx.h); c.fill(); c.stroke();
-      c.fillStyle = f.f2; c.font = "700 12px " + Sim.SANS; c.textAlign = "left"; c.textBaseline = "middle"; c.fillText("V", bx.x + 6, bx.cy + 1);
-      c.fillStyle = f.blekk; c.font = "13px " + Sim.MONO; c.textAlign = "right"; c.fillText(komma(lesVm(m), 2), bx.x + bx.w - 6, bx.cy + 1);
+      c.fillStyle = f.f2; c.font = "700 " + Math.min(22, fs(12)) + "px " + Sim.SANS; c.textAlign = "left"; c.textBaseline = "middle"; c.fillText("V", bx.x + 6, bx.cy + 1);
+      c.fillStyle = f.blekk; c.font = fs(13) + "px " + Sim.MONO; c.textAlign = "right"; c.fillText(komma(lesVm(m), 2), bx.x + bx.w - 6, bx.cy + 1);
     });
   }
   // Velg ruta voltmeteret skal stå i: en ledig rute ved siden av målepunktene, helst på utsiden av kretsen
@@ -167,7 +171,9 @@
     if (!l.b) return;
     const c = l.ctx, f = l.f;
     l.tom();
-    sk = Math.min(l.b / W, l.h / H); ox = (l.b - W * sk) / 2; oy = (l.h - H * sk) / 2;
+    // På små skjermer kuttes noe av den tomme margen rundt rutenettet
+    const kutt = l.b < 560 ? 70 : 0;
+    sk = Math.min(l.b / (W - kutt), l.h / (H - kutt)); ox = (l.b - W * sk) / 2; oy = (l.h - H * sk) / 2;
     c.save(); c.translate(ox, oy); c.scale(sk, sk);
     // Punktene
     c.fillStyle = f["rute-sterk"];

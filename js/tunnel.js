@@ -108,7 +108,8 @@ function oppsett(beta, maaling) {
     c.fillStyle = f.dempet; c.fillText("tunnel " + komma(tun1 - tun0, 0) + " m", (X(tun0) + X(tun1)) / 2, bakke - hTun - 4 - (kollisjon ? 18 : 0));
     c.textAlign = "left"; c.textBaseline = "top"; c.font = "12px " + Sim.MONO;
     c.fillText((sys === "S" ? "Tunnelens system: t = " : "Togets system: t′ = ") + komma(tid, 3) + " µs", 10, 8);
-    c.textAlign = "right"; c.fillText(sys === "S" ? "toget kjører mot høyre →" : "← tunnelen kjører mot venstre", l.b - 10, 8);
+    if (l.b < 560) c.fillText(sys === "S" ? "toget kjører mot høyre →" : "← tunnelen kjører mot venstre", 10, 25);
+    else { c.textAlign = "right"; c.fillText(sys === "S" ? "toget kjører mot høyre →" : "← tunnelen kjører mot venstre", l.b - 10, 8); }
   }
 
   function oppdater() {

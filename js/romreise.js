@@ -76,7 +76,7 @@ function fartFor(D, tau) { const k = D / tau; return k / Math.sqrt(1 + k * k); }
       c.fillStyle = f.blekk; c.fillText("Skipsklokka: " + år(tSkip), 10, 26);
       c.fillStyle = f.dempet; if (!smal) c.fillText("(Klokkene på Jorda og ved stjerna er ikke synkronisert i dette systemet.)", 10, 44);
     }
-    c.fillStyle = f.dempet; c.textAlign = "right"; c.fillText("avstand: " + lysår(inn.sys === "jord" ? inn.m.D : r.Dskip), l.b - 10, 8);
+    c.fillStyle = f.dempet; c.textAlign = smal ? "left" : "right"; c.fillText("avstand: " + lysår(inn.sys === "jord" ? inn.m.D : r.Dskip), smal ? 10 : l.b - 10, smal ? (inn.sys === "jord" ? 62 : 44) : 8);
   }
 
   function tegnGraf() {

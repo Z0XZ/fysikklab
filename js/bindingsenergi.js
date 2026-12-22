@@ -42,8 +42,8 @@
     c.fillStyle = f.f1; c.globalAlpha = 0.06; c.fillRect(px(0), py(9.5), px(56) - px(0), py(0) - py(9.5)); c.globalAlpha = 1;
     c.fillStyle = f.f2; c.globalAlpha = 0.06; c.fillRect(px(56), py(9.5), px(245) - px(56), py(0) - py(9.5)); c.globalAlpha = 1;
     c.fillStyle = f.dempet; c.font = "12px " + Sim.SANS; c.textAlign = "center"; c.textBaseline = "top";
-    c.fillText("fusjon frigjør energi →", px(28), py(9.3));
-    c.fillText("← fisjon frigjør energi", px(150), py(9.3));
+    c.fillText(l.b < 560 ? "fusjon →" : "fusjon frigjør energi →", px(28), py(l.b < 560 ? 5 : 9.3));
+    c.fillText(l.b < 560 ? "← fisjon" : "← fisjon frigjør energi", px(150), py(l.b < 560 ? 5 : 9.3));
     for (const x of N) {
       c.fillStyle = x.nat ? f.f2 : "transparent"; c.strokeStyle = f.f2; c.lineWidth = 1.2;
       c.beginPath(); c.arc(px(x.a), py(x.B / x.a), 3, 0, 2 * Math.PI); x.nat ? c.fill() : c.stroke();

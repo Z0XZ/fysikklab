@@ -92,7 +92,7 @@ function sving(r, vb, m) {
       c.strokeStyle = farge; c.fillStyle = farge; c.lineWidth = 3;
       c.beginPath(); c.moveTo(x0, y0); c.lineTo(x1 - ex * 6, y1 - ey * 6); c.stroke();
       c.beginPath(); c.moveTo(x1, y1); c.lineTo(x1 - ex * 10 - ey * 5, y1 - ey * 10 + ex * 5); c.lineTo(x1 - ex * 10 + ey * 5, y1 - ey * 10 - ex * 5); c.closePath(); c.fill();
-      c.font = "600 12px " + Sim.SANS; c.textAlign = "center"; c.textBaseline = "middle"; c.fillText(navn, x1 + ex * 14, y1 + ey * 14);
+      c.font = "600 12px " + Sim.SANS; c.textAlign = "center"; c.textBaseline = "middle"; c.fillText(navn, x1 + ex * 14, Math.min(l.h - 8, Math.max(8, y1 + ey * 14)));
     };
     pil(X(d.x), Y(d.y), 0, inn.m * G * kSk, f.blekk, "G");
     if (d.S > 0) pil(X(d.x), Y(d.y), ux * Math.min(d.S * kSk, R * 0.9), -uy * Math.min(d.S * kSk, R * 0.9), f.f2, kraftNavn());

@@ -44,7 +44,8 @@ const laBue = (rad) => rad * 180 / Math.PI * 3600;
     c.fillStyle = leg === LA_LEGEMER.hull ? "#000" : leg === LA_LEGEMER.jorda ? f.f2 : "#f4b400";
     c.beginPath(); c.arc(mx, my, rpx, 0, 2 * Math.PI); c.fill();
     if (leg === LA_LEGEMER.hull) { c.strokeStyle = f.dempet; c.setLineDash([3, 3]); c.beginPath(); c.arc(mx, my, rpx * 1.5, 0, 2 * Math.PI); c.stroke(); c.setLineDash([]); }
-    c.fillStyle = f.dempet; c.font = "12px " + Sim.SANS; c.textAlign = "center"; c.textBaseline = "top"; c.fillText(leg.navn, mx, my + rpx + 6);
+    c.fillStyle = f.dempet; c.font = "12px " + Sim.SANS; if (my + rpx + 40 > H) { c.textAlign = "left"; c.textBaseline = "middle"; c.fillText(leg.navn, mx + rpx * 1.5 + 8, my + rpx * 0.6); }   // lavt lerret
+    else { c.textAlign = "center"; c.textBaseline = "top"; c.fillText(leg.navn, mx, my + rpx + 6); }
     // Strålen: rett inn, knekk ved legemet, rett ut mot observatøren
     const yRay = my - bpx, ox = B * 0.92;
     const oy = yRay + Math.tan(aVis) * (ox - mx);
@@ -54,12 +55,12 @@ const laBue = (rad) => rad * 180 / Math.PI * 3600;
     const yTil = oy - Math.tan(aVis) * (ox - sx);
     c.strokeStyle = f.f1; c.setLineDash([6, 5]); c.lineWidth = 1.5; c.beginPath(); c.moveTo(ox, oy); c.lineTo(sx, yTil); c.stroke(); c.setLineDash([]);
     // Stjernen der den egentlig er, og der den ser ut til å være
-    const stjerne = (x, y, farge, tekst) => { c.fillStyle = farge; c.beginPath(); c.arc(x, y, 6, 0, 2 * Math.PI); c.fill(); c.font = "12px " + Sim.SANS; c.textAlign = "left"; c.textBaseline = "middle"; c.fillText(tekst, x + 10, y); };
-    stjerne(sx, yRay, "#e0a400", "stjernen");
-    stjerne(sx, yTil, f.f1, "ser ut til å være her");
+    const stjerne = (x, y, farge, tekst, ty = y) => { c.fillStyle = farge; c.beginPath(); c.arc(x, y, 6, 0, 2 * Math.PI); c.fill(); c.font = "12px " + Sim.SANS; c.textAlign = "left"; c.textBaseline = "middle"; c.fillStyle = f.blekk; c.fillText(tekst, x + 10, ty); };
+    stjerne(sx, yRay, "#e0a400", "stjernen", Math.max(yRay, yTil + 16) + 8);
+    stjerne(sx, yTil, f.f1, "ser ut til å være her", yTil - 10);
     // Observatøren
     c.fillStyle = f.f2; c.beginPath(); c.arc(ox, oy, 7, 0, 2 * Math.PI); c.fill();
-    c.fillStyle = f.dempet; c.textAlign = "center"; c.textBaseline = "top"; c.fillText("observatør", ox, oy + 10);
+    c.fillStyle = f.dempet; c.textAlign = "center"; c.textBaseline = "top"; Sim.hold(ls, "observatør", ox, oy + 10);
     c.textAlign = "left"; c.textBaseline = "bottom"; c.fillStyle = f.dempet;
     c.fillText(forst > 1.5 ? "Vinkelen er forstørret " + Sim.tall(forst, 2) + " ganger" : forst < 0.95 ? "Vinkelen er tegnet mindre enn den er" : "Vinkelen er tegnet i riktig størrelse", 8, H - 6);
   }

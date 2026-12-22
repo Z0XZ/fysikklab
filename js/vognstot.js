@@ -148,7 +148,7 @@ function simuler({ mA, vA, mB, vB, type, E }) {
       c.font = "11px " + Sim.MONO; c.textAlign = "center"; c.textBaseline = "bottom";
       const smal = l.b < 560;
       const tekst = (smal ? "" : komma(m, 2) + " kg · ") + komma(v, 2) + " m/s", tb = c.measureText(tekst).width;
-      c.fillText(tekst, Math.min(l.b - tb / 2 - 4, Math.max(tb / 2 + 4, x0 + b / 2)), yP - 6 - (smal && navn === "B" ? 13 : 0));
+      c.fillText(tekst, Math.min(l.b - tb / 2 - 4, Math.max(tb / 2 + 4, x0 + b / 2)), yP - 6 - (navn === "B" && (smal || sx(s.xB) - sx(s.xA) < tb + 12) ? 13 : 0));
     };
     vogn(s.xA, inn.mA, s.vA, f.f1, "A", 1);
     vogn(s.xB, inn.mB, s.vB, f.f2, "B", -1);

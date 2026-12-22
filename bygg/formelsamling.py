@@ -17,6 +17,10 @@ FAGNAVN = {"f1": "Fysikk 1", "f2": "Fysikk 2"}
 ORD = {"sin", "cos", "tan", "ln", "lim"}
 GRESK = set("αβγδεηθκλμνξρστφχψω")
 
+# Rottegn som strekker seg over en hel brøk (det vanlige tegnet √ er bare én linje høyt)
+ROTTEGN = ('<svg viewBox="0 0 10 40" preserveAspectRatio="none" role="img" aria-label="kvadratroten av" fill="none" stroke="currentColor">'
+           '<path d="M0 25L2.5 23L6 39.5L10 .4" stroke-width="1.1" vector-effect="non-scaling-stroke"/></svg>')
+
 def _latin(c):
     return c.isalpha() and ord(c) < 0x370   # latinske bokstaver, også æ, ø og å
 
@@ -45,7 +49,8 @@ def h(s, rett=False):
                 a, j = _gruppe(s, j); b, j = _gruppe(s, j)
                 ut.append(f'<span class="br"><span>{h(a, rett)}</span><span>{h(b, rett)}</span></span>')
             elif navn == "sqrt":
-                a, j = _gruppe(s, j); ut.append(f'√<span class="rot">{h(a, rett)}</span>')
+                a, j = _gruppe(s, j); rot = f'<span class="rot">{h(a, rett)}</span>'
+                ut.append(f'<span class="rot-h">{ROTTEGN}{rot}</span>' if "\\frac" in a else "√" + rot)
             elif navn == "vec":
                 a, j = _gruppe(s, j); ut.append(f'<span class="vek">{h(a, rett)}</span>')
             elif navn == "bar":
@@ -427,7 +432,7 @@ def _tabell_h(tab, merknad=None):
     navn, kol, rader = tab
     kol_h = [h(k.split(", ")[1]) if ", μ" in k else k for k in kol]
     kol_h = [(k.split(", ")[0] + ", " + kh) if ", μ" in k else kh for k, kh in zip(kol, kol_h)]
-    hode = f"<thead><tr>{''.join(f'<th>{k}</th>' for k in kol_h)}</tr></thead>" if any(kol) else ""
+    hode = f"<thead><tr>{''.join(f'<th>{k}</th>' if k else '<th><span class="skjult-tekst">Navn</span></th>' for k in kol_h)}</tr></thead>" if any(kol) else ""
     r = "\n".join("        <tr>" + "".join(f"<td>{_celle_h(c)}</td>" for c in rad) + "</tr>" for rad in rader)
     m = f'\n    <p class="fm-merknad">{forkl_h(merknad)}</p>' if merknad else ""
     ekstra = " fm-bred" if navn == "Nuklidetabell" else ""
@@ -505,8 +510,9 @@ def periodesystem_h():
     for g in GRUNNSTOFF:
         z = g["z"]; r, k = _plass(z); kat = KAT_AV.get(z, "")
         merke = " ps-merket" if z in FYSIKK else ""
-        celler.append(f'<button type="button" class="ps-c kat-{kat}{merke}" style="grid-row:{r};grid-column:{k}" data-z="{z}" aria-label="{g["navn"].capitalize()}">'
-                      f'<span class="ps-z">{z}</span><span class="ps-s">{g["sym"]}</span><span class="ps-m">{_kort_masse(g["masse"])}</span></button>')
+        # Navnet for skjermlesere inneholder teksten på knappen (nummer, symbol og masse), så talestyring også virker
+        celler.append(f'<button type="button" class="ps-c kat-{kat}{merke}" style="grid-row:{r};grid-column:{k}" data-z="{z}" aria-label="{g["navn"].capitalize()}, {z} {g["sym"]} {_kort_masse(g["masse"])}">'
+                      f'<span class="ps-z">{z}</span> <span class="ps-s">{g["sym"]}</span> <span class="ps-m">{_kort_masse(g["masse"])}</span></button>')
         info[z] = _ps_info(g)
     forklaring = "".join(f'<span class="ps-forkl kat-{k}">{n}</span>' for k, (n, _) in KATEGORI.items())
     data = _json.dumps(info, ensure_ascii=False).replace("</", "<\\/")

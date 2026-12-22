@@ -21,8 +21,8 @@
   const del = (u, a, b) => Math.min(1, Math.max(0, (u - a) / (b - a)));
   const myk = (u) => 1 - (1 - u) ** 3;
   // Energinivåer trekkes fra hverandre, så alle vises med to desimaler (og minst tre gjeldende siffer: −0,930 eV)
-  const ev = (x) => `${Math.abs(x) >= 1 ? k(x, 2) : sif(x)} eV`;
-  const nm = (x) => `${t3(x)} nm`;
+  const ev = (x) => `${Math.abs(x) >= 1 ? k(x, 2) : Math.abs(x) >= 0.001 || x === 0 ? t3(x) : vit(x)} eV`;
+  const nm = (x) => `${x < 1e5 ? t3(x) : vit(x)} nm`;
   const LASER = [405, 450, 520, 532, 635, 650];
 
   function fargenavn(l) {
@@ -36,19 +36,30 @@
   // ------------------------------------------------------------ Tegning
   // Energinivåer fra x0 til x1. niv er en liste med { E (eV), navn, vis (energien skrives ved siden av) }.
   // yE regner om fra energi til høyde i figuren.
-  function nivaer(d, niv, yE, x0 = 12, x1 = 34) {
-    const { c, f, X, Y } = d;
+  // Tekster som ville ligget oppå hverandre, spres litt og får en tynn strek inn til nivået sitt.
+  // På små skjermer (d.B < 560) står nivåene lenger til venstre, så energiene får plass før spektrometeret.
+  const smal = (d) => d.B < 560;
+  const nivX = (d) => (smal(d) ? [7, 25, 16] : [12, 34, 23]);   // venstre kant, høyre kant og elektronet
+  const spekX = (d) => (smal(d) ? [54, 100] : [50, 97]);
+  function nivaer(d, niv, yE) {
+    const { c, f, X, Y } = d, [x0, x1] = nivX(d);
+    const til = (x, y, ty, r) => { if (Math.abs(ty - y) > 1.5) { c.strokeStyle = f.dempet; c.lineWidth = 0.8; c.beginPath(); c.moveTo(x + r, y); c.lineTo(x + 5 * r, ty); c.stroke(); } };
     c.strokeStyle = f.dempet; c.lineWidth = 1; c.setLineDash([4, 4]);
     c.beginPath(); c.moveTo(X(x0), Y(yE(0))); c.lineTo(X(x1), Y(yE(0))); c.stroke(); c.setLineDash([]);
-    d.tekst(X(x1) + 6, Y(yE(0)), "0 eV", "left", f.dempet, 11);
+    const medNavn = niv.filter((n) => n.navn), medE = niv.filter((n) => n.vis);
+    const yn = Sim.spre(medNavn.map((n) => Y(yE(n.E))), 12), ye = Sim.spre([Y(yE(0)), ...medE.map((n) => Y(yE(n.E)))], 13);
+    til(X(x1), Y(yE(0)), ye[0], 1); d.tekst(X(x1) + 7, ye[0], "0 eV", "left", f.dempet, 11);
     for (const n of niv) {
       c.strokeStyle = n.farge || f.blekk; c.lineWidth = n.farge ? 2.5 : 2;
       if (n.stiplet) c.setLineDash([5, 4]);
       c.beginPath(); c.moveTo(X(x0), Y(yE(n.E))); c.lineTo(X(x1), Y(yE(n.E))); c.stroke(); c.setLineDash([]);
-      if (n.navn) d.tekst(X(x0) - 6, Y(yE(n.E)), n.navn, "right", n.farge || f.dempet, 11);
-      if (n.vis) d.tekst(X(x1) + 6, Y(yE(n.E)), n.vis === true ? ev(n.E) : n.vis, "left", n.farge || f.blekk, 11);
+      const y = Y(yE(n.E)), tn = yn[medNavn.indexOf(n)], te = ye[1 + medE.indexOf(n)];
+      if (n.navn) { til(X(x0), y, tn, -1); d.tekst(X(x0) - 7, tn, n.navn, "right", n.farge || f.dempet, 11); }
+      if (n.vis) { til(X(x1), y, te, 1); d.tekst(X(x1) + 7, te, n.vis === true ? ev(n.E) : n.vis, "left", n.farge || f.blekk, 11); }
     }
   }
+  // Overskriften over spektrometeret, høyt nok til at svaret får plass under den
+  const spekTittel = (d, t) => { const [a, b] = spekX(d); d.tekst(d.X((a + b) / 2), Math.min(d.Y(44), d.Y(37) - 40), t, "center", d.f.dempet, 12); };
   function elektron(d, x, y) {
     const { c, f, X, Y } = d;
     c.fillStyle = f.f1; c.beginPath(); c.arc(X(x), Y(y), 5, 0, 2 * Math.PI); c.fill();
@@ -91,11 +102,11 @@
       tegn(d, t) {
         const u = fram(t), a = myk(del(u, 0, 0.3)), b = del(u, 0.3, 0.8), cc = del(u, 0.8, 1);
         nivaer(d, niv, yE);
-        if (u > 0) pil(d, 23, yE(Eo), 23, yE(En) + 0.3, d.f.dempet, 1.5);
-        elektron(d, 23, yE(Eo) + (yE(En) - yE(Eo)) * a);
-        const xl = spekter(d, 50, 97, 30, 7);
-        d.tekst(d.X(73.5), d.Y(44), "Spektrometer", "center", d.f.dempet, 12);
-        if (b > 0 && svar > 0) foton(d, 36, (yE(Eo) + yE(En)) / 2, xl(svar), 37, b, lysfarge(svar));
+        if (u > 0) pil(d, nivX(d)[2], yE(Eo), nivX(d)[2], yE(En) + 0.3, d.f.dempet, 1.5);
+        elektron(d, nivX(d)[2], yE(Eo) + (yE(En) - yE(Eo)) * a);
+        const xl = spekter(d, ...spekX(d), 30, 7);
+        spekTittel(d, "Spektrometer");
+        if (b > 0 && svar > 0) foton(d, nivX(d)[1] + 2, (yE(Eo) + yE(En)) / 2, xl(svar), 37, b, lysfarge(svar));
         linjer(d, xl, 30, 7, svar, fasit, cc);
       },
     };
@@ -179,10 +190,10 @@
           tegn(d, t) {
             const u = fram(t), a = myk(del(u, 0.25, 0.5)), cc = del(u, 0.55, 1);
             nivaer(d, ukjentNiv(p, [1, p.n]), yE);
-            if (u > 0) { foton(d, 2, yE(p.E1) + 2, 21, yE(p.E1) + 2, del(u, 0, 0.25), d.f.dempet); pil(d, 23, yE(p.E1), 23, yE(Eo) - 0.3, d.f.dempet, 1.5); }
-            elektron(d, 23, yE(p.E1) + (yE(Eo) - yE(p.E1)) * a);
-            const xl = lystSpekter(d, 50, 97, 30, 7);
-            d.tekst(d.X(73.5), d.Y(44), "Spekteret bak gassen", "center", d.f.dempet, 12);
+            if (u > 0) { foton(d, 0, yE(p.E1) + 2, nivX(d)[2] - 2, yE(p.E1) + 2, del(u, 0, 0.25), d.f.dempet); pil(d, nivX(d)[2], yE(p.E1), nivX(d)[2], yE(Eo) - 0.3, d.f.dempet, 1.5); }
+            elektron(d, nivX(d)[2], yE(p.E1) + (yE(Eo) - yE(p.E1)) * a);
+            const xl = lystSpekter(d, ...spekX(d), 30, 7);
+            spekTittel(d, "Spekteret bak gassen");
             linjer(d, xl, 30, 7, l, fasit, cc, true);
           },
         };
@@ -217,12 +228,12 @@
             if (u > 0) niv.push({ E: Math.min(Eo, 4), navn: "ditt", vis: `−${ev(x)}`, farge: d.f.f1 });
             if (ferdig) niv.push({ E: -fasit, navn: "riktig", vis: `−${ev(fasit)}`, farge: d.f.f2, stiplet: true });
             nivaer(d, niv, yE);
-            if (u > 0 && ls) { pil(d, 23, yE(Eo), 23, yE(p.Em) + 0.3, d.f.dempet, 1.5); elektron(d, 23, yE(Eo) + (yE(p.Em) - yE(Eo)) * a); }
-            const xl = spekter(d, 50, 97, 30, 7);
-            d.tekst(d.X(73.5), d.Y(44), "Spektrometer", "center", d.f.dempet, 12);
+            if (u > 0 && ls) { pil(d, nivX(d)[2], yE(Eo), nivX(d)[2], yE(p.Em) + 0.3, d.f.dempet, 1.5); elektron(d, nivX(d)[2], yE(Eo) + (yE(p.Em) - yE(Eo)) * a); }
+            const xl = spekter(d, ...spekX(d), 30, 7);
+            spekTittel(d, "Spektrometer");
             d.c.strokeStyle = lysfarge(p.l); d.c.lineWidth = 4; d.c.beginPath(); d.c.moveTo(d.X(xl(p.l)), d.Y(30)); d.c.lineTo(d.X(xl(p.l)), d.Y(37)); d.c.stroke();
             d.tekst(d.X(xl(p.l)), d.Y(30) + 30, `målt: ${sif(p.l)} nm`, "center", d.f.f2, 12);
-            if (ls && b > 0) foton(d, 36, (yE(Eo) + yE(p.Em)) / 2, xl(ls), 37, b, lysfarge(ls));
+            if (ls && b > 0) foton(d, nivX(d)[1] + 2, (yE(Eo) + yE(p.Em)) / 2, xl(ls), 37, b, lysfarge(ls));
             if (ls && cc > 0) {
               d.c.globalAlpha = cc; d.c.strokeStyle = d.f.f1; d.c.lineWidth = 2; d.c.setLineDash([3, 3]);
               d.c.beginPath(); d.c.moveTo(d.X(xl(ls)), d.Y(30)); d.c.lineTo(d.X(xl(ls)), d.Y(37)); d.c.stroke(); d.c.setLineDash([]); d.c.globalAlpha = 1;
@@ -254,14 +265,17 @@
           tegn(d, t) {
             const u = fram(t), a = myk(del(u, 0.3, 0.6)), b = del(u, 0.6, 1);
             nivaer(d, hydrogen(6, [p.n]), yH);
-            if (u > 0) foton(d, 2, yH(En) + 2, 21, yH(En) + 2, del(u, 0, 0.3), lysfarge(ls));
-            let y = yH(En) + (yH(Math.min(Eslutt, 0.6)) - yH(En)) * a, x = 23;
-            if (u >= 0.6 && Eslutt >= 0) x = 23 + 20 * b;                                   // elektronet forsvinner
+            if (u > 0) foton(d, 0, yH(En) + 2, nivX(d)[2] - 2, yH(En) + 2, del(u, 0, 0.3), lysfarge(ls));
+            let y = yH(En) + (yH(Math.min(Eslutt, 0.6)) - yH(En)) * a, x = nivX(d)[2];
+            if (u >= 0.6 && Eslutt >= 0) x += 20 * b;                                   // elektronet forsvinner
             else if (u >= 0.6) y = yH(Eslutt) + (yH(En) - yH(Eslutt)) * myk(b);             // for lite energi: faller tilbake
             elektron(d, x, y);
-            if (u > 0) d.tekst(d.X(70), d.Y(46), `Fotonet har ${ev(Ef)}${fs > 0 ? `, λ = ${nm(ls)}` : ""}`, "center", d.f.f1, 12);
-            d.tekst(d.X(70), d.Y(40), `Elektronet trenger ${ev(-En)}`, "center", d.f.dempet, 12);
-            if (u >= 0.6) d.tekst(d.X(70), d.Y(33), Eslutt >= 0 ? "Elektronet ble revet løs." : "For lite energi. Elektronet blir i atomet.", "center", Eslutt >= 0 ? d.f.blekk : d.f.f1, 12);
+            // På små skjermer står tekstene med fast avstand og på flere linjer
+            const lite = smal(d), xt = d.X(lite ? 74 : 70), linje = (y, nr) => (lite ? d.Y(50) + 16 * nr : d.Y(y));
+            const skriv = (y, nr, deler, farge) => (lite ? deler : [deler.join(" ")]).forEach((s, i) => d.tekst(xt, linje(y, nr + i), s, "center", farge, 12));
+            if (u > 0) skriv(46, 0, [`Fotonet har ${ev(Ef)}${fs > 0 ? "," : ""}`, ...(fs > 0 ? [`λ = ${nm(ls)}`] : [])], d.f.f1);
+            d.tekst(xt, linje(40, 2.2), `Elektronet trenger ${ev(-En)}`, "center", d.f.dempet, 12);
+            if (u >= 0.6) skriv(33, 3.4, Eslutt >= 0 ? ["Elektronet ble revet løs."] : ["For lite energi.", "Elektronet blir i atomet."], Eslutt >= 0 ? d.f.blekk : d.f.f1);
             logmaaler(d, { x0: 52, x1: 94, y: 14, svar: fs, fasit, u, fmt: (v) => `${vit(v)} Hz` });
           },
         };

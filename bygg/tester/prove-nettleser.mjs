@@ -73,10 +73,11 @@ sjekk(await q.locator(".hd-lenker a").count() > 0, "ingen lenker til videre øvi
 await q.click("#hd-ov"); await q.waitForSelector(".hd-oving");
 const antOv = await q.locator(".hd-grunn").count();
 sjekk(antOv > 0 && antOv <= 12, `øvingen har ${antOv} oppgaver`);
-const forste = q.locator(".hd-oving .opg").first();
+// Meldingen kommer i deloppgaven det svares på. Den første oppgaven kan ha både regnedel og flervalg.
+const forste = q.locator(".hd-oving .opg").first().locator(".opg-del").first();
 if (await forste.locator(".opg-alt").count()) await forste.locator(".opg-alt").first().click();
 else { await forste.locator(".opg-tall").first().fill("1"); await forste.locator(".opg-enhet").first().selectOption({ index: 1 }); await forste.locator("button[type=submit]").first().click(); }
-const mld = await tekst(q, ".hd-oving .opg .opg-melding");
+const mld = ((await forste.locator(".opg-melding").first().textContent()) || "").trim();
 sjekk(mld.length > 0, "øvingsoppgaven gir ingen melding");
 await q.reload(); await q.waitForSelector(".hd-oving");
 sjekk((await tekst(q, ".hd-oving .opg .opg-melding")) === mld, "svaret i øvingen ble ikke husket etter ny innlasting");

@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="nb">
+<!-- Vises av GitHub Pages for alle adresser som ikke finnes. Siden kan vises på hvilken som helst adresse,
+     så alle stier må starte med / (ikke relative stier). noindex holder den ute av søket og sitemap.xml. -->
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fant ikke siden | fysikklab.no</title>
+  <meta name="description" content="Siden finnes ikke. Søk på fysikklab.no eller gå videre til simuleringer, undervisningsopplegg og oppgaver.">
+  <meta name="robots" content="noindex">
+  <script src="/js/tema.js"></script>
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="icon" href="/favicon.ico" sizes="32x32">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+</head>
+<body>
+  <a class="hopp" href="#innhold">Hopp til innholdet</a>
+  <header class="topp">
+    <div class="ramme">
+      <a class="logo" href="/">fysikklab<span>.no</span></a>
+      <nav aria-label="Hovedmeny"><ul class="meny">
+        <li><a href="/simuleringer">Simuleringer</a></li>
+        <li><a href="/undervisningsopplegg">Undervisningsopplegg</a></li>
+        <li><a href="/programmering">Programmering</a></li>
+        <li><a href="/laerer/">Til læreren</a></li>
+      </ul></nav>
+      <button id="tema-knapp" class="tema-knapp" type="button" aria-label="Bytt mellom lys og mørk modus">
+        <svg class="ikon-sol" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9L7 7M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg>
+        <svg class="ikon-mane" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg>
+      </button>
+    </div>
+  </header>
+  <main id="innhold">
+    <section class="del">
+      <div class="ramme">
+        <h1>Fant ikke siden</h1>
+        <p class="del-inngang">Adressen finnes ikke på fysikklab.no. Kanskje det er en skrivefeil i adressen, eller siden har fått et nytt navn.</p>
+        <div class="knapper">
+          <button type="button" class="knapp" id="sok-her" hidden>Søk på fysikklab.no</button>
+          <a class="knapp lys" href="/">Til forsiden</a>
+        </div>
+        <h2 style="margin: 2.5rem 0 .75rem; font-size: 1.5rem">Gå videre til</h2>
+        <ul>
+          <li><a href="/simuleringer">Simuleringer</a></li>
+          <li><a href="/undervisningsopplegg">Undervisningsopplegg</a></li>
+          <li><a href="/oppgaver/">Oppgaver med nye tall hver gang</a></li>
+          <li><a href="/oppgaver/eksamen">Tidligere eksamener</a></li>
+          <li><a href="/programmering">Programmering</a></li>
+          <li><a href="/spill/">Fysikkspill</a></li>
+          <li><a href="/laerer/">Til læreren</a></li>
+        </ul>
+      </div>
+    </section>
+  </main>
+  <footer class="bunn">
+    <div class="ramme">
+      <span>© 2026 fysikklab.no · <a href="/om-meg">Om fysikklab.no</a></span>
+      <span>Ingen innlogging, informasjonskapsler eller sporing.</span>
+    </div>
+  </footer>
+  <script>
+    // Knappen åpner det samme søket som lupen i toppmenyen (js/verktoy.js)
+    addEventListener("load", () => {
+      const k = document.getElementById("sok-her"), sok = document.getElementById("sok-knapp");
+      if (sok) { k.hidden = false; k.onclick = () => sok.click(); }
+    });
+  </script>
+</body>
+</html>

@@ -257,7 +257,7 @@ side("repetisjon-elektrisitet", "Repetisjon: elektrisitet", "Fysikk 1 · Elektri
      """  <h2>Serie- og parallellkobling</h2>
   <div class="tabell-ramme">
     <table class="sim-tabell alle tekst-tabell">
-      <thead><tr><th scope="col"></th><th scope="col">Seriekobling</th><th scope="col">Parallellkobling</th></tr></thead>
+      <thead><tr><th scope="col"><span class="skjult-tekst">Størrelse</span></th><th scope="col">Seriekobling</th><th scope="col">Parallellkobling</th></tr></thead>
       <tbody>
         <tr><th scope="row">Strøm</th><td>Like stor gjennom alle</td><td>Deler seg: I = I<sub>1</sub> + I<sub>2</sub> + …</td></tr>
         <tr><th scope="row">Spenning</th><td>Deler seg: U = U<sub>1</sub> + U<sub>2</sub> + …</td><td>Like stor over alle</td></tr>
@@ -412,7 +412,7 @@ side("repetisjon-mekanikk-2", "Repetisjon: kast og sirkelbevegelse", "Fysikk 2 �
      """  <h2>Kast og sirkelbevegelse side om side</h2>
   <div class="tabell-ramme">
     <table class="sim-tabell alle tekst-tabell">
-      <thead><tr><th scope="col"></th><th scope="col">Kast (uten luftmotstand)</th><th scope="col">Jevn sirkelbevegelse</th></tr></thead>
+      <thead><tr><th scope="col"><span class="skjult-tekst">Egenskap</span></th><th scope="col">Kast (uten luftmotstand)</th><th scope="col">Jevn sirkelbevegelse</th></tr></thead>
       <tbody>
         <tr><th scope="row">Akselerasjon</th><td>g, rett ned, konstant</td><td>v²/r, inn mot sentrum, retningen endres hele tiden</td></tr>
         <tr><th scope="row">Kraftsum</th><td>tyngden mg</td><td>sentripetalkraften mv²/r, summen av de virkelige kreftene inn mot sentrum</td></tr>
@@ -496,7 +496,7 @@ side("repetisjon-gravitasjon", "Repetisjon: gravitasjon og generell relativitets
      """  <h2>Newton og Einstein</h2>
   <div class="tabell-ramme">
     <table class="sim-tabell alle tekst-tabell">
-      <thead><tr><th scope="col"></th><th scope="col">Newtons gravitasjonsteori</th><th scope="col">Einsteins generelle relativitetsteori</th></tr></thead>
+      <thead><tr><th scope="col"><span class="skjult-tekst">Spørsmål</span></th><th scope="col">Newtons gravitasjonsteori</th><th scope="col">Einsteins generelle relativitetsteori</th></tr></thead>
       <tbody>
         <tr><th scope="row">Hva er gravitasjon?</th><td>En kraft mellom masser</td><td>Masse krummer tidrommet, og legemer følger den «retteste» veien</td></tr>
         <tr><th scope="row">Lys</th><td>Påvirkes ikke (eller halvparten så mye, som en partikkel)</td><td>Bøyes av masse: 1,75″ ved solranden</td></tr>
@@ -576,7 +576,7 @@ side("repetisjon-kvantefysikk", "Repetisjon: kvantefysikk", "Fysikk 2 · Kvantef
      """  <h2>Klassiske objekter og kvanteobjekter</h2>
   <div class="tabell-ramme">
     <table class="sim-tabell alle tekst-tabell">
-      <thead><tr><th scope="col"></th><th scope="col">Klassisk objekt</th><th scope="col">Kvanteobjekt</th></tr></thead>
+      <thead><tr><th scope="col"><span class="skjult-tekst">Egenskap</span></th><th scope="col">Klassisk objekt</th><th scope="col">Kvanteobjekt</th></tr></thead>
       <tbody>
         <tr><th scope="row">Bane</th><td>Har en bestemt bane</td><td>Har ingen bestemt bane før det måles</td></tr>
         <tr><th scope="row">Dobbeltspalte</th><td>To striper bak spaltene</td><td>Interferensmønster, bygd opp treff for treff</td></tr>

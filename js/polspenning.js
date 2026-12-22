@@ -68,16 +68,23 @@
   }
 
   // ---------- Tegning ----------
+  // fs(px): skriftstørrelsen i figurens koordinater, minst 11 px på skjermen
+  let fs = (p) => p;
   function instrument(c, x, y, bokstav, verdi, f) {
     c.fillStyle = f.flate; c.strokeStyle = f.blekk; c.lineWidth = 2;
     c.beginPath(); c.arc(x, y, 20, 0, 2 * Math.PI); c.fill(); c.stroke();
-    c.fillStyle = f.blekk; c.font = "700 16px " + Sim.SANS; c.textAlign = "center"; c.textBaseline = "middle"; c.fillText(bokstav, x, y + 1);
-    c.font = "13px " + Sim.MONO; c.fillStyle = f.f1; c.fillText(verdi, x, y + (bokstav === "V" ? -34 : 36));
+    c.fillStyle = f.blekk; c.font = "700 " + Math.min(21, fs(16)) + "px " + Sim.SANS; c.textAlign = "center"; c.textBaseline = "middle"; c.fillText(bokstav, x, y + 1);
+    c.font = fs(13) + "px " + Sim.MONO; c.fillStyle = f.f1; c.textAlign = bokstav === "V" ? "right" : "center";
+    if (bokstav === "V") {   // tallet står over voltmeteret, med bakgrunn så ledningen ikke går gjennom det
+      const w = c.measureText(verdi).width, ty = y - 24 - fs(13) * 0.7;
+      c.fillStyle = f.flate; c.fillRect(634 - w - 3, ty - fs(13) * 0.65, w + 6, fs(13) * 1.3); c.fillStyle = f.f1; c.fillText(verdi, 634, ty);
+    } else c.fillText(verdi, x, y + 23 + fs(13));
   }
   function tegnKrets() {
     const l = krets, c = l.ctx, f = l.f, B = l.b, Hh = l.h;
     l.tom();
-    const sk = Math.min(B / 640, Hh / 300), ox = (B - 640 * sk) / 2, oy = (Hh - 300 * sk) / 2;
+    const sk = Math.min(B / 640, Hh / 300), ox = (B - 640 * sk) / 2, oy = (Hh - 300 * sk) / 2, smal = sk < 0.8;
+    fs = (p) => Math.max(p, 11.5 / sk);
     c.save(); c.translate(ox, oy); c.scale(sk, sk);
     // Ledningene: rektangel med batteriet til venstre, motstanden til høyre og amperemeteret øverst
     const xv = 110, xh = 520, yt = 70, yb = 240;
@@ -92,18 +99,20 @@
     c.lineWidth = 2.5; c.beginPath(); c.moveTo(xv, 128); c.lineTo(xv, 145); c.stroke();
     c.fillStyle = f.flate; c.fillRect(xv - 8, 145, 16, 40); c.strokeRect(xv - 8, 145, 16, 40);
     c.beginPath(); c.moveTo(xv, 185); c.lineTo(xv, 210); c.stroke();
-    c.fillStyle = f.dempet; c.font = "13px " + Sim.SANS; c.textAlign = "right"; c.textBaseline = "middle";
+    // På små skjermer står tallene til høyre for batteriet, der det er plass til større skrift
+    const bx = smal ? xv + 50 : xv - 46;
+    c.fillStyle = f.dempet; c.font = fs(13) + "px " + Sim.SANS; c.textAlign = smal ? "left" : "right"; c.textBaseline = "middle";
     const skjult = $("pl-batteri").value === "ukjent" && !$("pl-vis").checked;
-    c.fillText("ε" + (skjult ? "" : " = " + komma(b.e, 1) + " V"), xv - 46, 123);
-    c.fillText("r" + (skjult ? "" : " = " + komma(b.r, 2) + " Ω"), xv - 46, 165);
-    c.fillText(b.navn, xv - 46, 222);
-    c.fillStyle = f.f1; c.font = "700 14px " + Sim.SANS; c.textAlign = "left"; c.fillText("+", xv + 22, 112);
+    c.fillText("ε" + (skjult ? "" : " = " + komma(b.e, 1) + " V"), bx, 123);
+    c.fillText("r" + (skjult ? "" : " = " + komma(b.r, 2) + " Ω"), bx, 165);
+    if (smal) c.fillText(b.navn, xv - 40, yb + 24); else c.fillText(b.navn, xv - 46, 222);
+    c.fillStyle = f.f1; c.font = "700 " + fs(14) + "px " + Sim.SANS; c.textAlign = "left"; c.fillText("+", xv + 22, 112);
     // Ytre motstand (variabel)
     c.fillStyle = f.flate; c.strokeStyle = f.blekk; c.lineWidth = 2.5;
     c.fillRect(xh - 14, 120, 28, 70); c.strokeRect(xh - 14, 120, 28, 70);
     c.beginPath(); c.moveTo(xh - 30, 200); c.lineTo(xh + 30, 110); c.stroke();
     c.beginPath(); c.moveTo(xh + 30, 110); c.lineTo(xh + 18, 113); c.lineTo(xh + 26, 121); c.closePath(); c.fillStyle = f.blekk; c.fill();
-    c.fillStyle = f.dempet; c.font = "13px " + Sim.SANS; c.textAlign = "right"; c.fillText("R = " + komma(R, R < 1 ? 2 : R < 10 ? 1 : 0) + " Ω", xh - 36, 160);
+    c.fillStyle = f.dempet; c.font = fs(13) + "px " + Sim.SANS; c.textAlign = "right"; c.fillText("R = " + komma(R, R < 1 ? 2 : R < 10 ? 1 : 0) + " Ω", xh - 36, 160);
     // Voltmeteret er koblet parallelt med R, altså over polene på batteriet
     const xV = 605;
     c.strokeStyle = f.blekk; c.lineWidth = 1.8;

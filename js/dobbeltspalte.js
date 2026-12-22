@@ -62,7 +62,7 @@ const DS_H = 6.626e-34, DS_ME = 9.109e-31, DS_E = 1.602e-19;
 
   function tegnScene() {
     if (!ls.b) return;
-    const c = ls.ctx, f = ls.f, b = ls.b, h = ls.h;
+    const c = ls.ctx, f = ls.f, b = ls.b, h = ls.h - 14;   // plass til teksten under skjermen
     ls.tom();
     const xs = b * 0.08, xv = b * 0.35, xsk = b * 0.62, sb = b * 0.3, cy = h / 2, sy = (h * 0.42) / halv;
     // Kilde

@@ -3,11 +3,11 @@
 // Oppgave 1, a–j
 (function () {
   "use strict";
-  const U = OPPG_UDIR, { KAP, br, kode, linje, svg, txt, pil, kule, stiplet } = U;
+  const U = OPPG_UDIR, { KAP, fm, br, kode, linje, svg, txt, pil, kule, stiplet } = U;
   const it = 'font-style="italic"';
   const sub = (a, b) => `${a}<tspan baseline-shift="sub" font-size="10">${b}</tspan>`;
   const P = [];
-  P.push({ sp: `Vi kan bestemme massen, <i>m</i>, til et ion ved å måle radien, <i>r</i>, til banen ionet følger gjennom et magnetfelt med flukstetthet (feltstyrke) <i>B</i>. Da bruker vi formelen <i>m</i> = ${br("<i>qBr</i>", "<i>v</i>")}, hvor <i>q</i> er ladningen til ionet og <i>v</i> er farten til ionet. Størrelsene <i>B</i>, <i>r</i> og <i>v</i> er alle målt med en usikkerhet på 2 %.<br>Hvor stor er usikkerheten i <i>m</i>?`,
+  P.push({ sp: `Vi kan bestemme massen, <i>m</i>, til et ion ved å måle radien, <i>r</i>, til banen ionet følger gjennom et magnetfelt med flukstetthet (feltstyrke) <i>B</i>. Da bruker vi formelen ${fm(`<i>m</i> = ${br("<i>qBr</i>", "<i>v</i>")}`)}, hvor <i>q</i> er ladningen til ionet og <i>v</i> er farten til ionet. Størrelsene <i>B</i>, <i>r</i> og <i>v</i> er alle målt med en usikkerhet på 2 %.<br>Hvor stor er usikkerheten i <i>m</i>?`,
     valg: ["2 %", "4 %", "6 %", "8 %"], riktig: 2, kap: KAP.mag,
     forklaring: "I et produkt eller en kvotient legger vi sammen de relative usikkerhetene: Δm/m = ΔB/B + Δr/r + Δv/v = 2 % + 2 % + 2 % = 6 %." });
   P.push({ sp: "Ei kule skytes med startfart <i>v</i> fra et horisontalt underlag. Startfarten danner utgangsvinkelen α med underlaget, der 0° &lt; α &lt; 45°. Kula lander etter tiden <i>t</i><sub>0</sub>. Se bort fra luftmotstand.<br>Kula skytes på nytt med startfart <i>v</i> og utgangsvinkel 2α. Kula lander nå etter tiden <i>t</i><sub>1</sub>.<br>Hva er riktig om tiden <i>t</i><sub>1</sub>?",
@@ -85,7 +85,6 @@
   const it = 'font-style="italic"';
   const sub = (a, b) => `${a}<tspan baseline-shift="sub" font-size="10">${b}</tspan>`;
   const P = U.h2023_1;
-  const tab2 = (h, rader) => tabell(["", ...h], rader.map((r, i) => ["ABCD"[i], ...r]));
   // k) Ladd partikkel mellom plater
   const figK = (() => {
     let t = `<rect x="80" y="14" width="110" height="6" fill="currentColor" fill-opacity=".4"/><rect x="80" y="84" width="110" height="6" fill="currentColor" fill-opacity=".4"/>`;
@@ -93,8 +92,9 @@
     t += pil(182, 40, 182, 72, 1.2) + txt(196, 64, "E", "start", it) + kule(14, 52, 4) + pil(22, 52, 54, 52, 1.2) + txt(36, 42, sub("v", "0"), "middle", it) + `<path d="M18 52 L 80 52 Q 150 50 190 30 Q 215 18 245 4" stroke-width="1" stroke-dasharray="3 3"/>`;
     return svg(250, 100, t, "En partikkel kommer inn vannrett med farten v0 mellom to vannrette plater. Det elektriske feltet peker loddrett nedover. Den stiplede banen bøyer av oppover mellom platene.");
   })();
-  P.push({ figur: figK, sp: "En ladd partikkel beveger seg med farten <i>v</i><sub>0</sub> horisontalt inn mellom to ladde plater. Det elektriske feltet mellom platene har retning vertikalt nedover. Den stiplede linja viser partikkelbanen.<br>Hvilket fortegn har ladningen på partikkelen, og hva er riktig om farten <i>v</i> til partikkelen etter at den har passert feltet?" + tab2(["Ladning", "Fart"], [["positiv", "<i>v</i> &gt; <i>v</i><sub>0</sub>"], ["positiv", "<i>v</i> = <i>v</i><sub>0</sub>"], ["negativ", "<i>v</i> &gt; <i>v</i><sub>0</sub>"], ["negativ", "<i>v</i> = <i>v</i><sub>0</sub>"]]),
-    valg: ["A", "B", "C", "D"], riktig: 2, kap: KAP.el,
+  P.push({ figur: figK, sp: "En ladd partikkel beveger seg med farten <i>v</i><sub>0</sub> horisontalt inn mellom to ladde plater. Det elektriske feltet mellom platene har retning vertikalt nedover. Den stiplede linja viser partikkelbanen.<br>Hvilket fortegn har ladningen på partikkelen, og hva er riktig om farten <i>v</i> til partikkelen etter at den har passert feltet?",
+    kolonner: ["Ladning", "Fart"],
+    valg: ["positiv · <i>v</i> &gt; <i>v</i><sub>0</sub>", "positiv · <i>v</i> = <i>v</i><sub>0</sub>", "negativ · <i>v</i> &gt; <i>v</i><sub>0</sub>", "negativ · <i>v</i> = <i>v</i><sub>0</sub>"], riktig: 2, kap: KAP.el,
     forklaring: "Partikkelen bøyes av oppover, mot feltretningen. Kraften er altså motsatt rettet feltet, og ladningen er negativ. Den elektriske kraften gjør positivt arbeid fordi partikkelen flytter seg i kraftretningen, så farten øker: v &gt; v<sub>0</sub>." });
   // l) Elektron i E- og B-felt
   const figL = (() => {
@@ -114,8 +114,9 @@
       `<path d="M13 86 L 100 86 Q 160 86 200 132" stroke-width="1" stroke-dasharray="3 2"/>` + kule(200, 132, 4) + txt(206, 146, "Partikkel B", "start", 'font-size="11"');
     return svg(290, 150, t, "Et magnetfelt ut av papirplanet (prikker) til høyre. To partikler kommer inn parallelt mot høyre. Partikkel A bøyer av oppover i en liten halvsirkel. Partikkel B bøyer av nedover i en mye større bue.");
   })();
-  P.push({ figur: figM, sp: "Partiklene A og B beveger seg parallelt i papirplanet med like stor fart. Deretter kommer de inn i et område hvor det er et homogent magnetfelt. Banene til partiklene er vist på figuren. Partikkel B har masse <i>m</i>.<br>Hva er riktig om ladningen og massen til partikkel A?" + tab2(["Ladning til partikkel A", "Masse til partikkel A"], [["positiv", "større enn <i>m</i>"], ["positiv", "mindre enn <i>m</i>"], ["negativ", "større enn <i>m</i>"], ["negativ", "mindre enn <i>m</i>"]]),
-    valg: ["A", "B", "C", "D"], riktig: 3, kap: KAP.mag,
+  P.push({ figur: figM, sp: "Partiklene A og B beveger seg parallelt i papirplanet med like stor fart. Deretter kommer de inn i et område hvor det er et homogent magnetfelt. Banene til partiklene er vist på figuren. Partikkel B har masse <i>m</i>.<br>Hva er riktig om ladningen og massen til partikkel A?",
+    kolonner: ["Ladning til partikkel A", "Masse til partikkel A"],
+    valg: ["positiv · større enn <i>m</i>", "positiv · mindre enn <i>m</i>", "negativ · større enn <i>m</i>", "negativ · mindre enn <i>m</i>"], riktig: 3, kap: KAP.mag,
     forklaring: "Feltet peker ut av papiret. For en positiv partikkel som beveger seg mot høyre, peker qv × B nedover. B bøyes nedover og er positiv, og A bøyes oppover og er negativ. Radien er r = mv/(|q|B). Med samme fart (og like stor ladning) betyr mindre radius mindre masse, så A har mindre masse enn m." });
   // n) Kryssende ledere
   const figN = (() => {
@@ -263,7 +264,7 @@
     [60, 80, 100, 120, 140].map((x) => pil(x, 112, x, 40, 0.6)).join("") + `<path d="M58 84 L 92 62 L 146 66 L 112 88 Z" stroke-width="2"/>` + linje(20, 75, 75, 75, 'stroke-width="1.4"') + linje(129, 75, 186, 75, 'stroke-width="1.4"'),
     "En forenklet generator: en rektangulær ledersløyfe som roterer om en vannrett aksel mellom en nordpol nederst og en sørpol øverst. Magnetfeltet peker oppover fra N mot S.");
   udir("h2023", 4, { del: 2, kap: [KAP.to, KAP.ind], typer: ["regning", "forklaring"], temaer: ["generator-transformator", "induksjon"] }, { tittel: "Vindturbin og generator", lag: () => ({
-    tekst: `En vindturbin omdanner kinetisk energi fra vinden til elektrisk energi. Den maksimale effekten turbinen kan hente ut fra vinden, er gitt ved <i>P</i><sub>maks</sub> = 0,45 · ${br("1", "2")} ρπ<i>r</i>²<i>v</i>³, hvor ρ er luftas massetetthet, <i>r</i> er lengden av rotorbladene, og <i>v</i> er vindfarten.`,
+    tekst: `En vindturbin omdanner kinetisk energi fra vinden til elektrisk energi. Den maksimale effekten turbinen kan hente ut fra vinden, er gitt ved ${U.fm(`<i>P</i><sub>maks</sub> = 0,45 · ${br("1", "2")} ρπ<i>r</i>²<i>v</i>³`)}, hvor ρ er luftas massetetthet, <i>r</i> er lengden av rotorbladene, og <i>v</i> er vindfarten.`,
     deler: [
       { nr: "a", sp: "Hvorfor vil små endringer i vindfarten gi store endringer i effekten turbinen kan hente ut?", forklar: true, poeng: 1.5, kap: KAP.to,
         punkter: [["Effekten er proporsjonal med v³", 0.5], ["En relativ endring i v gir omtrent tre ganger så stor relativ endring i P (dobbel fart gir 8 ganger effekten)", 0.5], ["Fysisk: Den kinetiske energien per volum luft er ½ρv², og volumet luft per sekund er proporsjonalt med v", 0.5]],
@@ -280,7 +281,7 @@
       { nr: "d", sp: "Hvorfor er det ikke mulig å omforme all den kinetiske energien i vinden til elektrisk energi?", forklar: true, poeng: 1.5, kap: KAP.to,
         punkter: [["Skulle all energien tas ut, måtte lufta stoppe helt bak turbinen, og da kommer det ikke ny luft gjennom", 1], ["Lufta må ha fart når den forlater turbinen, og tar med seg kinetisk energi. I tillegg er det tap (friksjon, varme i generatoren, turbulens)", 0.5]],
         losning: ["Skulle all den kinetiske energien tas ut, måtte lufta stoppe helt bak turbinen. Da ville den hope seg opp og stenge for ny luft som skal strømme gjennom rotoren.", "Lufta må ha en viss fart når den forlater turbinen, og den tar med seg kinetisk energi. Den teoretiske øvre grensen (Betz' lov) er omtrent 59 %.", "I tillegg er det tap til friksjon i lagre og gir, varme i generatoren og turbulens rundt rotorbladene. Faktoren 0,45 i formelen tar hensyn til dette."] },
-      { nr: "e", figur: fig4, ingress: `Noe av den kinetiske energien i vinden blir omdannet til elektrisk energi i en vekselstrømgenerator. Spenningen generatoren leverer, oppgis vanligvis som effektivverdi, ε<sub>e</sub> = ${br("ε<sub>maks</sub>", "√2")}, hvor ε<sub>maks</sub> er den maksimale induserte spenningen.<br>Figuren viser en forenklet modell av en generator. Den magnetiske fluksen gjennom ledersløyfa er gitt ved Φ(<i>t</i>) = 3,2 cos(100π<i>t</i>), der <i>t</i> er gitt i sekunder og Φ i Wb.`,
+      { nr: "e", figur: fig4, ingress: `Noe av den kinetiske energien i vinden blir omdannet til elektrisk energi i en vekselstrømgenerator. Spenningen generatoren leverer, oppgis vanligvis som effektivverdi, ${U.fm(`ε<sub>e</sub> = ${br("ε<sub>maks</sub>", "√2")}`)}, hvor ε<sub>maks</sub> er den maksimale induserte spenningen.<br>Figuren viser en forenklet modell av en generator. Den magnetiske fluksen gjennom ledersløyfa er gitt ved Φ(<i>t</i>) = 3,2 cos(100π<i>t</i>), der <i>t</i> er gitt i sekunder og Φ i Wb.`,
         sp: "Vis at effektivverdien av den induserte spenningen i denne generatoren er 0,71 kV.", forklar: true, poeng: 1.5, kap: KAP.ind,
         punkter: [["Faradays lov: ε = −Φ′(t) = 3,2 · 100π sin(100πt)", 0.5], ["ε<sub>maks</sub> = 320π V = 1005 V", 0.5], ["ε<sub>e</sub> = 1005 V / √2 = 711 V = 0,71 kV", 0.5]],
         losning: ["Faradays lov: ε(t) = −Φ′(t) = 3,2 · 100π sin(100πt) V.", "ε<sub>maks</sub> = 320π V = 1005 V.", "ε<sub>e</sub> = ε<sub>maks</sub>/√2 = 1005 V / √2 = 711 V ≈ 0,71 kV."] },
@@ -328,7 +329,7 @@
       { nr: "c", sp: "Hvor langt fra startposisjonen er klossen når den har kommet ned fra skråplanet?", symbol: "x", svar: xc, enhet: "m", sif: 2, poeng: 1.5, kap: KAP.to,
         losning: ["I x-retning virker ingen kraft, så farten er konstant: x = v<sub>0</sub> cos α · t = 1,5 m/s · cos 45° · 0,4325 s = 0,46 m."],
         feil: [[(v0 * v0 * Math.sin(2 * a5)) / g, "Akselerasjonen i planet er g/2, ikke g. Da blir flytida dobbelt så lang."]] },
-      { nr: "d", sp: `Vis at posisjonen til klossen er gitt ved <i>y</i> = <i>x</i> − ${br("<i>gx</i>²", "2<i>v</i><sub>0</sub>²")} mens den glir på skråplanet.`, forklar: true, poeng: 1.5, kap: KAP.to,
+      { nr: "d", sp: `Vis at posisjonen til klossen er gitt ved ${U.fm(`<i>y</i> = <i>x</i> − ${br("<i>gx</i>²", "2<i>v</i><sub>0</sub>²")}`)} mens den glir på skråplanet.`, forklar: true, poeng: 1.5, kap: KAP.to,
         punkter: [["Fra x = v<sub>0</sub> cos α · t er t = x/(v<sub>0</sub> cos α)", 0.5], ["Innsatt i y(t): y = x tan α − (g/4) · x²/(v<sub>0</sub>² cos² α)", 0.5], ["Med tan 45° = 1 og cos² 45° = ½: y = x − gx²/(2v<sub>0</sub>²)", 0.5]],
         losning: ["Fra x = v<sub>0</sub> cos α · t er t = x / (v<sub>0</sub> cos α).", "Innsatt i y(t) = v<sub>0</sub> sin α · t − (g/4)t²: y = x tan α − (g/4) · x² / (v<sub>0</sub>² cos² α).", "Med α = 45° er tan α = 1 og cos² α = ½, så y = x − (g/4) · 2x²/v<sub>0</sub>² = x − gx²/(2v<sub>0</sub>²)."] },
       { nr: "e", ingress: "Ole gjennomfører et fysikkforsøk som beskrevet ovenfor. Tabellen nedenfor viser måleverdiene fra forsøket." + tabell(["<i>x</i>-posisjon / m", "<i>y</i>-posisjon / m"], xs.map((x, i) => [fmt(x, 2), fmt(ys[i], 3)])),

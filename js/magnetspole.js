@@ -92,7 +92,7 @@ function msDFluks(z, phi0) { const u = z / MS_A; return phi0 * (-3 * u / MS_A) *
     const venstreN = snu < 0;
     c.fillStyle = venstreN ? f.f1 : f.f2; c.fillRect(mx - mL / 2 * s, cy - mH / 2 * s, mL / 2 * s, mH * s);
     c.fillStyle = venstreN ? f.f2 : f.f1; c.fillRect(mx, cy - mH / 2 * s, mL / 2 * s, mH * s);
-    c.fillStyle = "#fff"; c.font = "700 " + Math.max(11, Math.round(mH * s * 0.6)) + "px " + Sim.SANS; c.textAlign = "center"; c.textBaseline = "middle";
+    c.fillStyle = f.papir; c.font = "700 " + Math.max(11, Math.round(mH * s * 0.6)) + "px " + Sim.SANS; c.textAlign = "center"; c.textBaseline = "middle";
     c.fillText(venstreN ? "N" : "S", mx - mL / 4 * s, cy + 1); c.fillText(venstreN ? "S" : "N", mx + mL / 4 * s, cy + 1);
     // Fremre halvdel av vindingene, farget etter strømretningen
     for (let i = 0; i < vind; i++) {

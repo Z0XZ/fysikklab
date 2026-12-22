@@ -31,7 +31,19 @@
     const ox = m + (B - 2 * m - s * (omr.x1 - omr.x0)) / 2;
     const X = (x) => ox + (x - omr.x0) * s, Y = (y) => H - m - (y - omr.y0) * s;
     const strek = (farge, b = 1.5, stiplet = false) => { c.strokeStyle = farge; c.lineWidth = b; c.setLineDash(stiplet ? [5, 4] : []); };
-    const tekst = (x, y, t, just = "center", farge = f.blekk, str = 13) => { c.fillStyle = farge; c.font = `${str}px ${Sim.SANS}`; c.textAlign = just; c.textBaseline = "middle"; c.fillText(t, x, y); };
+    const skrevet = [];   // boksene til tekstene som er skrevet i dette bildet
+    const tekst = (x, y, t, just = "center", farge = f.blekk, str = 13) => { c.fillStyle = farge; c.font = `${str}px ${Sim.SANS}`; c.textAlign = just; c.textBaseline = "middle";
+      if (x <= 0 || x >= B) { c.fillText(t, x, y); return; }
+      // Tekst nær kanten kuttes ikke. Den flyttes litt opp eller ned hvis den ville havnet oppå en annen.
+      if (String(t).trim()) {
+        const q = c.measureText(t), inn = Math.max(0, 4 - x + q.actualBoundingBoxLeft) - Math.max(0, x + q.actualBoundingBoxRight - B + 4);
+        const boks = (dy) => [x + inn - q.actualBoundingBoxLeft, y + dy - q.actualBoundingBoxAscent - 1, x + inn + q.actualBoundingBoxRight, y + dy + q.actualBoundingBoxDescent + 1];
+        const ledig = (r) => r[1] > 0 && r[3] < H && !skrevet.some((o) => r[0] < o[2] && r[2] > o[0] && r[1] < o[3] && r[3] > o[1]);
+        const dy = [0, -3, 3, -6, 6, -9, 9, -12, 12, -15, 15, -18, 18, -22, 22, -26, 26, -30, 30].find((v) => ledig(boks(v))) ?? 0;
+        skrevet.push(boks(dy)); y += dy;
+      }
+      Sim.hold(l, t, x, y);
+    };
     const d = {
       s, X, Y, c, f, B, H, tekst,
       bakke(x0, x1, planet = false) {

@@ -45,18 +45,45 @@
 
   let X, Y;
   function akser(c, f) {
-    const m = { v: 56, h: 16, o: 18, n: 34 };
+    const m = { v: l.b < 560 ? 40 : 56, h: 16, o: 18, n: l.b < 560 ? 40 : 34 };
     const lt0 = Math.log10(150000), lt1 = Math.log10(2300), ll0 = -4.5, ll1 = 6.3;
     X = (T) => m.v + (Math.log10(T) - lt0) / (lt1 - lt0) * (l.b - m.v - m.h);
     Y = (L) => l.h - m.n - (Math.log10(L) - ll0) / (ll1 - ll0) * (l.h - m.n - m.o);
     c.strokeStyle = f.rute; c.lineWidth = 1; c.fillStyle = f.dempet; c.font = "11px " + Sim.MONO;
     c.textAlign = "center"; c.textBaseline = "top";
-    for (const T of [100000, 40000, 20000, 10000, 6000, 4000, 3000]) { c.beginPath(); c.moveTo(X(T), Y(10 ** ll0)); c.lineTo(X(T), Y(10 ** ll1)); c.stroke(); c.fillText(T.toLocaleString("nb-NO"), X(T), l.h - m.n + 5); }
+    for (const T of [100000, 40000, 20000, 10000, 6000, 4000, 3000]) { c.beginPath(); c.moveTo(X(T), Y(10 ** ll0)); c.lineTo(X(T), Y(10 ** ll1)); c.stroke(); }
+    // Tallene som ikke får plass, hoppes over. Endene og 10 000 K settes først.
+    const tall = Sim.lapper(l, 3);
+    for (const T of [100000, 3000, 10000, 40000, 20000, 6000, 4000]) tall.sett(T.toLocaleString("nb-NO"), [[X(T), l.h - m.n + 5, "center", "top"]]);
     c.textAlign = "right"; c.textBaseline = "middle";
     for (let e = -4; e <= 6; e++) { c.beginPath(); c.moveTo(X(150000), Y(10 ** e)); c.lineTo(X(2300), Y(10 ** e)); c.stroke(); c.fillText("10" + String(e).replace("-", "⁻").split("").map((t) => ({ 0: "⁰", 1: "¹", 2: "²", 3: "³", 4: "⁴", 5: "⁵", 6: "⁶" }[t] || t)).join(""), m.v - 6, Y(10 ** e)); }
     c.strokeStyle = f.blekk; c.lineWidth = 1.5; c.beginPath(); c.moveTo(X(150000), Y(10 ** ll1)); c.lineTo(X(150000), Y(10 ** ll0)); c.lineTo(X(2300), Y(10 ** ll0)); c.stroke();
-    c.textAlign = "right"; c.textBaseline = "bottom"; c.fillText("overflatetemperatur T / K", l.b - m.h, l.h - m.n - 4);
+    c.textAlign = "right"; c.textBaseline = "bottom"; c.fillText("overflatetemperatur T / K", l.b - m.h, l.b < 560 ? l.h - 5 : l.h - m.n - 4);
     c.textAlign = "left"; c.textBaseline = "top"; c.fillText("lysstyrke L / L☉", m.v + 6, 2);
+  }
+  const radius = (s) => Math.max(4, Math.min(16, 4 + 2.2 * Math.log10(RAD(s.T, s.L) * 10)));
+  // Navnene settes der det er plass: til høyre, venstre, under eller over stjernen. Plassen til stjernene, aksene og
+  // de andre navnene er sperret. Stjernene får plass først, så områdene og til slutt radiene.
+  function navn(c, f, radier) {
+    const lapp = Sim.lapper(l), kant = X(150000), bunn = Y(10 ** -4.5), smal = l.b < 560;
+    lapp.sperr(0, 0, kant + 1, l.h); lapp.sperr(0, bunn - (smal ? 0 : 20), l.b, l.h); lapp.sperr(kant, 0, kant + 125, 15);
+    for (const s of STJERNER) { const r = radius(s); lapp.sperr(X(s.T) - r, Y(s.L) - r, X(s.T) + r, Y(s.L) + r); }
+    c.fillStyle = f.blekk;
+    for (const s of [...STJERNER].sort((a, b) => (b === valgt) - (a === valgt))) {
+      const r = radius(s) + 4, x = X(s.T), y = Y(s.L);
+      c.font = (s === valgt ? "600 " : "") + "12px " + Sim.SANS;
+      lapp.sett(s.navn, [[x + r, y], [x - r, y, "right"], [x, y + r, "center", "top"], [x, y - r, "center", "bottom"], [x + r - 4, y + r - 2, "left", "top"], [x - r + 4, y + r - 2, "right", "top"], [x + r - 4, y - r + 2, "left", "bottom"], [x - r + 4, y - r + 2, "right", "bottom"]]);
+    }
+    c.fillStyle = f.f2; c.font = "600 12px " + Sim.SANS;
+    lapp.sett("hovedserien", [[X(17000) + 16, Y(300)], [X(17000) - 14, Y(300), "right"], [X(22000) - 14, Y(1500), "right"], [X(7000) - 16, Y(1.5), "right"]]);
+    c.fillStyle = f.dempet; c.font = "12px " + Sim.SANS;
+    for (const t of ["kjemper og superkjemper", "kjemper"]) if (lapp.sett(t, [[X(5200), Y(3e4)], [X(7000), Y(3e3), "center"], [X(2400), Y(8e3), "right"], [X(2400), Y(3e3), "right"], [X(2400), Y(30), "right"]])) break;
+    lapp.sett("hvite dverger", [[X(30000), Y(0.0012)], [X(30000), Y(0.004)], [X(60000), Y(0.0012)]]);
+    c.font = "11px " + Sim.SANS;
+    for (const R of radier) {
+      const plasser = [70000, 25000, 9000, 3000, 50000, 35000, 15000, 6000, 4000].map((T) => [T, R * R * (T / TSOL) ** 4]).filter(([, L]) => L > 10 ** -4 && L < 10 ** 5.6);
+      lapp.sett(smal ? `${String(R).replace(".", ",")} R☉` : `R = ${komma(R, R < 1 ? 2 : 0)} R☉`, plasser.flatMap(([T, L]) => [[X(T) + 4, Y(L) - 2, "left", "bottom"], [X(T) - 4, Y(L) + 3, "right", "top"]]));
+    }
   }
 
   function tegn() {
@@ -75,9 +102,6 @@
           første ? c.moveTo(X(T), Y(L)) : c.lineTo(X(T), Y(L)); første = false;
         }
         c.stroke();
-        // Etiketten settes langt til venstre der linja er synlig, så den ikke dekker stjernenavnene
-        const Tl = [70000, 25000, 9000, 3000].find((T) => { const L = R * R * (T / TSOL) ** 4; return L > 10 ** -4 && L < 10 ** 5.6; });
-        if (Tl) { const Ll = R * R * (Tl / TSOL) ** 4; c.textAlign = "left"; c.textBaseline = "bottom"; c.fillText(`R = ${komma(R, R < 1 ? 2 : 0)} R☉`, X(Tl) + 4, Y(Ll) - 2); }
       }
       c.setLineDash([]);
     }
@@ -85,19 +109,13 @@
     const hs = [[38000, 1e5], [30000, 3e4], [17000, 600], [9940, 25], [7400, 5], [5772, 1], [4500, 0.2], [3800, 0.04], [3000, 0.0012]];
     c.strokeStyle = f.f2; c.globalAlpha = 0.25; c.lineWidth = 22; c.lineJoin = "round"; c.lineCap = "round";
     c.beginPath(); hs.forEach(([T, L], i) => (i ? c.lineTo(X(T), Y(L)) : c.moveTo(X(T), Y(L)))); c.stroke(); c.globalAlpha = 1;
-    c.fillStyle = f.f2; c.font = "600 12px " + Sim.SANS; c.textAlign = "left"; c.textBaseline = "middle";
-    c.fillText("hovedserien", X(17000) + 16, Y(300));
-    c.fillStyle = f.dempet; c.font = "12px " + Sim.SANS;
-    c.fillText("kjemper og superkjemper", X(5200), Y(3e4));
-    c.fillText("hvite dverger", X(30000), Y(0.0012));
     // Stjernene
     for (const s of STJERNER) {
-      const r = Math.max(4, Math.min(16, 4 + 2.2 * Math.log10(RAD(s.T, s.L) * 10)));
+      const r = radius(s);
       c.fillStyle = farge(s.T); c.strokeStyle = f.blekk; c.lineWidth = s === valgt ? 2.5 : 0.8;
       c.beginPath(); c.arc(X(s.T), Y(s.L), r, 0, 2 * Math.PI); c.fill(); c.stroke();
-      c.fillStyle = f.blekk; c.font = (s === valgt ? "600 " : "") + "12px " + Sim.SANS; c.textAlign = "left"; c.textBaseline = "middle";
-      c.fillText(s.navn, X(s.T) + r + 4, Y(s.L));
     }
+    navn(c, f, $("hr-radius").checked ? [1, 100, 0.01, 10, 0.1, 1000] : []);
     // Utviklingsveien
     if (vei) {
       const p = VEIER[vei].pkt, n = Math.min(p.length - 1, Math.floor(veiT)), u = Math.min(1, veiT - n);

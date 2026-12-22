@@ -3,7 +3,7 @@
 // Oppgave 1, a–j
 (function () {
   "use strict";
-  const U = OPPG_UDIR, { KAP, br, rot, kode, linje, ladning, svg, txt, pil, kule, stiplet } = U;
+  const U = OPPG_UDIR, { KAP, fm, br, rot, kode, linje, ladning, svg, txt, pil, kule, stiplet } = U;
   const it = 'font-style="italic"', sm = 'font-size="12"';
   const sub = (a, b) => `${a}<tspan baseline-shift="sub" font-size="10">${b}</tspan>`;
   const vegg = (x, y1, y2) => `<rect x="${x - 4}" y="${y1}" width="8" height="${y2 - y1}" fill="currentColor" fill-opacity=".45" stroke="none"/>`;
@@ -23,7 +23,7 @@
     linje(105, 15, 168, 78, 'stroke-width="1"') + txt(144, 42, "r", "start", it),
     "En halvsirkel med radius r står loddrett med åpningen opp. En kloss slippes fra kanten øverst til venstre og glir ned til det laveste punktet.");
   // f) Gjenstand som slippes avstanden r fra sentrum av jorda
-  const figF = svg(200, 140, `<circle cx="50" cy="100" r="30" fill="currentColor" fill-opacity=".12"/>` + stiplet(50, 100, 180, 18) + `<circle cx="180" cy="18" r="4" fill="currentColor" fill-opacity=".5"/>` + txt(122, 46, "r", "middle", it) + txt(50, 100, "Jorda", "middle", sm),
+  const figF = svg(200, 140, `<circle cx="50" cy="100" r="30" fill="currentColor" fill-opacity=".12"/>` + stiplet(50, 100, 180, 18) + `<circle cx="50" cy="100" r="2" fill="currentColor"/>` + `<circle cx="180" cy="18" r="4" fill="currentColor" fill-opacity=".5"/>` + txt(122, 46, "r", "middle", it) + txt(50, 115, "Jorda", "middle", sm),
     "Jorda og en liten gjenstand avstanden r fra sentrum av jorda. Den stiplede linja går fra sentrum av jorda til gjenstanden.");
   // g) To satellitter i sirkelbaner
   const figG = svg(170, 160, `<circle cx="85" cy="80" r="16" fill="currentColor" fill-opacity=".15"/>` + `<circle cx="85" cy="80" r="44" stroke-width="1" stroke-dasharray="3 4"/>` + `<circle cx="85" cy="80" r="72" stroke-width="1" stroke-dasharray="3 4"/>` +
@@ -46,7 +46,7 @@
     `<circle cx="110" cy="100" r="2.5" fill="currentColor"/>` + txt(118, 96, "P", "start") + stiplet(110, 100, 90, 85) + txt(92, 100, "d", "end", it) + stiplet(110, 100, 110, 150) + txt(116, 128, "2d", "start", it),
     "En lang rett leder går skrått opp mot høyre med strømmen 1 A oppover langs lederen. En annen lang rett leder ligger vannrett lenger ned. Punktet P ligger til høyre for den skrå lederen, i avstanden d fra den, og i avstanden 2d over den vannrette lederen.");
   const P = [];
-  P.push({ sp: `Det er gjort et forsøk med to gjenstander med masse <i>m</i> og <i>M</i>. Den relative usikkerheten for radien <i>r</i> er 1 %, og den relative usikkerheten for farten <i>v</i> er 3 %. Se bort fra usikkerheten i <i>m</i> og <i>M</i>. En formel for <i>g</i> er <i>g</i> = ${br("<i>mv</i>²", "<i>Mr</i>")}.<br>Hva blir den relative usikkerheten i <i>g</i>?`,
+  P.push({ sp: `Det er gjort et forsøk med to gjenstander med masse <i>m</i> og <i>M</i>. Den relative usikkerheten for radien <i>r</i> er 1 %, og den relative usikkerheten for farten <i>v</i> er 3 %. Se bort fra usikkerheten i <i>m</i> og <i>M</i>. En formel for <i>g</i> er ${fm(`<i>g</i> = ${br("<i>mv</i>²", "<i>Mr</i>")}`)}.<br>Hva blir den relative usikkerheten i <i>g</i>?`,
     valg: ["2 %", "4 %", "7 %", "9 %"], riktig: 2, kap: KAP.sirkel,
     forklaring: "v står i andre potens: Δg/g = 2 · Δv/v + Δr/r = 2 · 3 % + 1 % = 7 %." });
   P.push({ figur: figB, sp: `Ei kule med masse <i>m</i> henger i ro mellom to vertikale vegger. Se figur. Snor 1 danner en vinkel med veggen, og snor 2 er horisontal, som vist i figuren. Vi har snorkreftene <i>S</i><sub>1</sub> og <i>S</i><sub>2</sub> fra henholdsvis snor 1 og snor 2.<br>Hva er riktig?`,

@@ -39,7 +39,10 @@ if (!rask && chrome) steg.push(
   ["Meld fra om feil i Chrome", () => kjor("Meld fra om feil i Chrome", "node", ["meld-nettleser.mjs"])],
   ["Hent deg inn i Chrome", () => kjor("Hent deg inn i Chrome", "node", ["hent-nettleser.mjs"])],
   ["Lag prøve og tidligere eksamener i Chrome", () => kjor("Lag prøve og tidligere eksamener i Chrome", "node", ["prove-nettleser.mjs"])],
+  ["Oppsettet av Udir-settene på skjerm og papir", () => kjor("Oppsettet av Udir-settene på skjerm og papir", "node", ["oppsett-nettleser.mjs"])],
   ["Søk, Vis for klassen og innstillinger i Chrome", () => kjor("Søk, Vis for klassen og innstillinger i Chrome", "node", ["verktoy-nettleser.mjs"])],
+  ["Tekst i figurene og sidebredde på mobil i Chrome", () => kjor("Tekst i figurene og sidebredde på mobil i Chrome", "node", ["mobil-nettleser.mjs"])],
+  ["Tekst i spillfigurene på mobil i Chrome", () => kjor("Tekst i spillfigurene på mobil i Chrome", "node", ["spillfigurer-nettleser.mjs"])],
   ["Forsøkssidene med måletabell i Chrome", () => kjor("Forsøkssidene med måletabell i Chrome", "node", ["forsok-nettleser.mjs"])],
 );
 const feilet = steg.filter(([, f]) => !f()).map(([n]) => n);

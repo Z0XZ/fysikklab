@@ -84,8 +84,8 @@ const fart = (d, U) => (d.n * MI.e * U / MI.d - d.m * MI.g) / (6 * Math.PI * MI.
     pil(xd, midt + 6, -30, f.blekk, "mg");
 
     // Høyre (eller under): synsfeltet i mikroskopet
-    const R = smal ? Math.min(b * 0.36, h * 0.27) : Math.min(b * 0.22, h * 0.42);
-    const cx = smal ? b / 2 : b * 0.74, cy = smal ? h * 0.72 : h / 2;
+    const R = smal ? Math.min(b * 0.36, h * 0.25) : Math.min(b * 0.22, h * 0.42);
+    const cx = smal ? b / 2 : b * 0.74, cy = smal ? h - R - 24 : h / 2;
     c.save();
     c.beginPath(); c.arc(cx, cy, R, 0, 2 * Math.PI); c.fillStyle = f.flate; c.fill(); c.clip();
     c.strokeStyle = f["rute-sterk"]; c.lineWidth = 1; c.font = "10px " + Sim.MONO; c.fillStyle = f.dempet; c.textAlign = "left"; c.textBaseline = "middle";

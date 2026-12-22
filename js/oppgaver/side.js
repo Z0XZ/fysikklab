@@ -136,11 +136,12 @@
   const altKlasse = (d) => rutenett(d) || (harKolonner(d) ? " kolonner" : "");
   const altTekst = (d, a) => (harKolonner(d) ? kolonneDeler(d, a).map((x, k) => `<span class="opg-kol"><span class="hopp">${d.kolonner[k]}: </span>${x}</span>`).join("") : a.tekst);
   const altHode = (d) => (harKolonner(d) ? `<div class="opg-kolhode" aria-hidden="true"><span class="opg-alt-b">A</span> <span class="opg-alt-t">${d.kolonner.map((h) => `<span class="opg-kol">${h}</span>`).join("")}</span></div>` : "");
-  // En liten figur står til høyre for spørsmålet og alternativene, som hos Udir. Store figurer står mellom dem.
+  // En liten figur står til høyre for spørsmålet og alternativene, som hos Udir. De bredeste (over 340) blir for små der og står mellom dem.
+  // Er alternativene figurer, trenger de hele bredden. Da står bare en ganske liten figur til høyre for spørsmålet.
   const vedSiden = (d) => {
-    if (!d.alternativer || !d.figur || rutenett(d)) return false;
-    const b = d.figur.match(/^\s*<svg[^>]*\bwidth="(\d+(?:\.\d+)?)"/);
-    return !!b && +b[1] <= 260;
+    if (!d.alternativer || !d.figur) return false;
+    const b = d.figur.match(/^\s*<svg[^>]*?\swidth="(\d+(?:\.\d+)?)"/);
+    return !!b && +b[1] <= (rutenett(d) ? 120 : 340);
   };
   // En oppgave med bare ett flervalgsspørsmål: figuren til oppgaven flyttes ned mellom spørsmålet og alternativene,
   // som på Udirs eksamener. Har oppgaven flere deloppgaver, hører figuren til alle og blir stående øverst.
@@ -151,7 +152,7 @@
   }
   function delHtml(d, sp) {
     if (!d.alternativer) return ingressHtml(d) + sp;
-    const ingress = d.ingress ? `<div class="opg-ingress">${d.ingress}</div>` : "";
+    const ingress = d.ingress ? `<div class="opg-ingress${blokkEtter(d) ? " blokk" : ""}">${d.ingress}</div>` : "";
     if (vedSiden(d)) return `<figure class="opg-figur opg-delfigur ved">${d.figur}</figure>` + (blokkEtter(d) ? sp + ingress : ingress + sp);
     const figur = d.figur ? `<figure class="opg-figur opg-delfigur">${d.figur}</figure>` : "";
     return blokkEtter(d) ? sp + figur + ingress : ingress + sp + figur;
@@ -264,15 +265,15 @@
     th, td { border: 1px solid #999; padding: 1mm 1.5mm; text-align: left; vertical-align: top; }
     table.opg-data { width: auto; margin: 1mm 0 2mm; } table.opg-data td { text-align: right; }
     pre { font: 8pt/1.35 ui-monospace, Menlo, Consolas, monospace; white-space: pre-wrap; margin: 1mm 0; padding: 1.5mm 2mm; border: 1px solid #bbb; }
-    .opg-ingress { margin: 1mm 0; } .opg-delfigur { float: none; width: auto; margin: 1mm 0; } .opg-delfigur svg { width: auto; max-width: 80mm; max-height: 55mm; }
+    .opg-ingress { margin: 1mm 0; } .opg-delfigur { float: none; width: auto; margin: 1mm 0; } .opg-delfigur svg { width: auto; max-width: 100mm; max-height: 60mm; }
     math { font-family: "STIX Two Math", "Cambria Math", "Latin Modern Math", math; font-size: 1.1em; } .kn { color: #777; margin-right: 2mm; } blockquote { margin: 1mm 0 1mm 4mm; padding-left: 2mm; border-left: 2px solid #999; }
     .alt svg { width: 22mm; height: auto; vertical-align: middle; }
-    .altliste { margin: 1mm 0 0; break-inside: avoid; } .altliste .alt { display: block; margin: 0.6mm 0 0 6mm; }
-    .altliste.rutenett { display: grid; grid-template-columns: 1fr 1fr; gap: 4mm 8mm; margin: 2mm 0 0 6mm; }
+    .altliste { margin: 1mm 0 0; break-inside: avoid; } .opg-ingress.blokk { clear: both; } .opg-fig { overflow: visible; } .ved ~ .opg-ingress blockquote { display: flow-root; } .altliste .alt { display: flex; gap: 3mm; align-items: baseline; margin: 0.6mm 0 0 6mm; }
+    .altliste.rutenett { clear: both; display: grid; grid-template-columns: 1fr 1fr; gap: 4mm 8mm; margin: 2mm 0 0 6mm; }
     .altliste.rutenett .alt { display: flex; align-items: flex-start; gap: 2.5mm; margin: 0; }
-    .altliste.rutenett .alt-b { font-weight: 700; } .altliste.rutenett .alt svg { width: 100%; max-width: 72mm; max-height: 46mm; height: auto; vertical-align: top; }
-    ol.deler > li { display: flow-root; } .opg-delfigur.ved { float: right; margin: 0 0 2mm 6mm; } .opg-delfigur.ved svg { max-width: 62mm; max-height: 52mm; }
-    .altliste .alt:has(math) { margin-top: 1.6mm; }
+    .altliste.rutenett .alt-b { font-weight: 700; } .altliste.rutenett .alt-t { flex: 1; } .altliste.rutenett .alt svg { width: 100%; max-width: 72mm; max-height: 46mm; height: auto; vertical-align: top; }
+    ol.deler > li { display: flow-root; } .opg-delfigur.ved { float: right; margin: 0 0 2mm 6mm; } .opg-delfigur.ved svg { max-width: 62mm; max-height: 52mm; } .opg-delfigur.ved:has(~ .rutenett) svg { max-width: 32mm; }
+    .altliste .alt:has(math) { margin-top: 3mm; }
     table.alttabell { width: auto; margin: 1.5mm 0 0 6mm; font: inherit; break-inside: avoid; }
     .alttabell th, .alttabell td { border: 0; border-bottom: 0.6pt solid #888; padding: 1mm 7mm 1mm 0; text-align: left; vertical-align: middle; }
     .alttabell th { font-weight: normal; vertical-align: bottom; max-width: 62mm; } .alttabell td.alt-b { padding-right: 4mm; }
@@ -362,8 +363,8 @@
     app.innerHTML = `<section class="opg-steg" aria-labelledby="opg-s1"><h2 id="opg-s1"><span class="opg-stegnr">1</span> Velg oppgaver</h2>
         <p class="opg-fagvalg" role="group" aria-label="Fag">${fagListe.map((f) => `<button type="button" class="filter-knapp ${f}" data-fagvalg="${f}">${FAGNAVN[f]}</button>`).join("")}</p>
         ${fagListe.map((f) => `<div class="opg-velg" data-velgfag="${f}">${kapitler(f).map((k) => `<fieldset><legend>${esc(k)}</legend>${O.temaer.filter((t) => t.fag === f && t.kapittel === k).map((t) => `
-          <details class="opg-temavalg"><summary><label><input type="checkbox" data-tema="${t.id}"> ${esc(t.navn)}</label> <span class="jk-dempet">${malerI(t.id).length} typer</span></summary>
-            <ul>${malerI(t.id).map((m) => `<li><label><input type="checkbox" data-mal="${m.id}" data-i-tema="${t.id}"> ${esc(m.tittel)} <span class="opg-niva">Nivå ${m.nivaa}</span></label></li>`).join("")}</ul></details>`).join("")}</fieldset>`).join("")}</div>`).join("")}
+          <div class="opg-temavalg"><p><label><input type="checkbox" data-tema="${t.id}"> ${esc(t.navn)}</label> <button type="button" class="opg-visliste" aria-expanded="false" aria-controls="opg-typer-${t.id}" aria-label="${malerI(t.id).length} typer i ${esc(t.navn)}">${malerI(t.id).length} typer</button></p>
+            <ul id="opg-typer-${t.id}" hidden>${malerI(t.id).map((m) => `<li><label><input type="checkbox" data-mal="${m.id}" data-i-tema="${t.id}"> ${esc(m.tittel)} <span class="opg-niva">Nivå ${m.nivaa}</span></label></li>`).join("")}</ul></div>`).join("")}</fieldset>`).join("")}</div>`).join("")}
         <div class="opg-innst">
           <label>Antall oppgaver <input type="number" id="opg-antall" min="1" max="30" value="6"></label>
           <label>Nivå <select id="opg-nivaa"><option value="">Alle</option><option value="1">Bare nivå 1</option><option value="2">Nivå 1 og 2</option><option value="3">Nivå 2 og 3</option></select></label>
@@ -402,6 +403,10 @@
     const $ = (s) => app.querySelector(s);
     const malBokser = [...app.querySelectorAll("[data-mal]")], temaBokser = [...app.querySelectorAll("[data-tema]")];
     let sett = { tittel: "Oppgaver i Fysikk 1", losning: true, varianter: 1, oppg: [] };
+
+    // Knappen «N typer» viser og skjuler oppgavetypene i temaet
+    const apneTema = (knapp, apen) => { knapp.setAttribute("aria-expanded", String(apen)); knapp.closest(".opg-temavalg").querySelector("ul").hidden = !apen; };
+    for (const k of app.querySelectorAll(".opg-visliste")) k.onclick = () => apneTema(k, k.getAttribute("aria-expanded") !== "true");
 
     let fag = null;
     function visFag(f) {
@@ -552,8 +557,7 @@
     } else if (tema(startTema)) {
       malBokser.forEach((m) => (m.checked = m.dataset.iTema === startTema));
       oppdaterTema();
-      const d = app.querySelector(`[data-tema="${startTema}"]`).closest("details");
-      d.open = true;
+      apneTema(app.querySelector(`[aria-controls="opg-typer-${startTema}"]`), true);
       $("#opg-tittel").value = "Oppgaver: " + tema(startTema).navn.toLowerCase();
     }
   }
@@ -608,7 +612,7 @@
   }
 
   // Til prøvene (js/oppgaver/prove.js) og tidligere eksamener, som bruker samme utskrift og løsningsforslag
-  window.OPPG_SIDE = { tekstHtml, ingressHtml, delHtml, rutenett, altKlasse, altTekst, altHode, harKolonner, udirFigur, delPoeng, kryssAndel, punktListe, poengTekst, esc, tema, visOppgave, utskrift, skriv, svarTekst, konstanter, settLenke, ENHET_VALG, PREFIKS_VALG, BOKSTAV };
+  window.OPPG_SIDE = { tekstHtml, ingressHtml, delHtml, rutenett, altKlasse, altTekst, altHode, harKolonner, kolonneDeler, udirFigur, delPoeng, kryssAndel, punktListe, poengTekst, esc, tema, visOppgave, utskrift, skriv, svarTekst, konstanter, settLenke, ENHET_VALG, PREFIKS_VALG, BOKSTAV };
 
   if (app.dataset.modus === "ov") ov();
   else if (app.dataset.modus === "laerer") laerer();

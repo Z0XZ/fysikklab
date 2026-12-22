@@ -41,7 +41,7 @@ const gammaAv = (b) => 1 / Math.sqrt(1 - b * b);
     const l = scene, c = l.ctx, f = l.f, smal = l.b < 560;
     l.tom();
     const s = tilstand(inn.m, inn.F, tid * inn.tc);
-    const x0 = smal ? 90 : 150, b = l.b - x0 - 30, maksV = 3;   // fartsmålerne går til 3c
+    const x0 = smal ? 14 : 150, b = l.b - x0 - 30, maksV = 3;   // fartsmålerne går til 3c
     const X = (v) => x0 + Math.min(v / C, maksV) / maksV * b;
     const rader = [["klassisk, v = p/m", s.vKl, f.dempet], ["relativistisk", s.vRel, f.f1]];
     rader.forEach(([navn, v, farge], k) => {
@@ -49,15 +49,15 @@ const gammaAv = (b) => 1 / Math.sqrt(1 - b * b);
       c.fillStyle = f.flate; c.fillRect(x0, y, b, h);
       c.fillStyle = farge; c.fillRect(x0, y, X(v) - x0, h);
       if (v / C > maksV) { c.fillStyle = farge; c.font = "600 14px " + Sim.SANS; c.textAlign = "right"; c.textBaseline = "middle"; c.fillText("→", x0 + b + 18, y + h / 2); }
-      c.fillStyle = f.blekk; c.font = "600 12px " + Sim.SANS; c.textAlign = "right"; c.textBaseline = "middle";
-      c.fillText(navn, x0 - 10, y + h / 2);
+      c.fillStyle = f.blekk; c.font = "600 12px " + Sim.SANS; c.textAlign = smal ? "left" : "right"; c.textBaseline = "middle";
+      c.fillText(navn, smal ? x0 : x0 - 10, smal ? y - 9 : y + h / 2);   // på mobil står navnet over fartsmåleren
       c.font = "12px " + Sim.MONO; c.textAlign = "left"; c.textBaseline = "top"; c.fillStyle = f.dempet;
       c.fillText("v = " + komma(v / C, 4) + "c", x0 + 4, y + h + 4);
     });
     // Lysfarten
     c.strokeStyle = f.f2; c.lineWidth = 2; c.setLineDash([6, 4]);
     c.beginPath(); c.moveTo(X(C), 14); c.lineTo(X(C), l.h - 10); c.stroke(); c.setLineDash([]);
-    c.fillStyle = f.f2; c.font = "600 12px " + Sim.SANS; c.textAlign = "left"; c.textBaseline = "top"; c.fillText("c", X(C) + 5, 8);
+    c.fillStyle = f.f2; c.font = "600 12px " + Sim.SANS; c.textAlign = "left"; c.textBaseline = "top"; c.fillText("c", X(C) + 5, smal ? l.h - 22 : 8);
     c.fillStyle = f.dempet; c.font = "12px " + Sim.MONO; c.textAlign = "right"; c.fillText("t = " + komma(tid, 2) + " · mc/F = " + tidTekst(tid * inn.tc), l.b - 8, 8);
   }
 

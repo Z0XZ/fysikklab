@@ -376,7 +376,7 @@
   function visPanel() {
     const e = finn(valgt);
     if (!e) {
-      let h = `<h3>${verktoy === "velg" ? "Tallverdier i figuren" : T[verktoy].navn}</h3>`;
+      let h = `<h2>${verktoy === "velg" ? "Tallverdier i figuren" : T[verktoy].navn}</h2>`;
       if (verktoy !== "velg") {
         h += T[verktoy].punkt ? `<p>Klikk der du vil sette den.</p>` : `<p>Dra fra et punkt til et annet i rutenettet. ${verktoy === "ledning" ? "" : "Et klikk gir en komponent med standard lengde."} Hold inne Shift for å tegne på skrå.</p>`;
       } else {
@@ -397,7 +397,7 @@
       return;
     }
     const t = T[e.type];
-    let h = `<h3>${t.navn}</h3>`;
+    let h = `<h2>${t.navn}</h2>`;
     if (e.type === "tekst") h += `<label for="kt-f-tekst">Tekst<input id="kt-f-tekst" data-k="tekst" type="text" value="${esc(e.tekst || "")}" autocomplete="off" spellcheck="false"></label>`;
     else if (t.etikett !== false && e.type !== "knute") h += `<label for="kt-f-etikett">Navn<input id="kt-f-etikett" data-k="etikett" type="text" value="${esc(e.etikett || "")}" autocomplete="off" spellcheck="false"></label><span class="fg-hjelp">R_1 gir R₁, \\varepsilon gir ε og \\Omega gir Ω.</span>`;
     if (t.enhet && !t.beregnet) h += `<label for="kt-f-verdi">${t.verdinavn} (${t.enhet})<input id="kt-f-verdi" data-k="verdi" type="text" inputmode="decimal" value="${esc(e.verdi ?? "")}" autocomplete="off"></label>`;

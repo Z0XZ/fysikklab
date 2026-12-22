@@ -6,7 +6,21 @@
     <atom:link href="https://fysikklab.no/nytt.xml" rel="self" type="application/rss+xml"/>
     <description>Nye og forbedrede ressurser for fysikklærere på fysikklab.no</description>
     <language>nb</language>
-    <lastBuildDate>Mon, 21 Dec 2026 12:00:00 +0100</lastBuildDate>
+    <lastBuildDate>Tue, 22 Dec 2026 12:00:00 +0100</lastBuildDate>
+    <item>
+      <title>Rettet: Simuleringer og spill er lettere å lese på mobil</title>
+      <link>https://fysikklab.no/sim/energibalanse</link>
+      <guid isPermaLink="false">fysikklab-nytt-2026-12-22-simuleringer-og-spill-er-lettere-a-lese-pa-mobil</guid>
+      <pubDate>Tue, 22 Dec 2026 12:00:00 +0100</pubDate>
+      <description>&lt;p&gt;I rundt 20 simuleringer og flere av spillene lå tekst oppå annen tekst, var kuttet i kanten eller var svært liten på mobil. Det er rettet, og figurene i Energibalanse, HR-diagram og Bohrs atommodell er høyere på små skjermer. Oppgavesidene kan ikke lenger rulles sidelengs. Kontrasten er bedre i mørk modus, kodefeltene på Python-sidene har navn for skjermlesere, og adresser som ikke finnes, viser en side med søk og lenker.&lt;/p&gt;&lt;ul&gt;&lt;li&gt;&lt;a href=&quot;https://fysikklab.no/sim/energibalanse&quot;&gt;Energibalanse&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href=&quot;https://fysikklab.no/sim/hr-diagram&quot;&gt;HR-diagram&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href=&quot;https://fysikklab.no/sim/kretsbygger&quot;&gt;Kretsbygger&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href=&quot;https://fysikklab.no/spill/spektrallampa&quot;&gt;Spektrallampa&lt;/a&gt;&lt;/li&gt;&lt;/ul&gt;</description>
+    </item>
+    <item>
+      <title>Rettet: Tidligere eksamener og formelsamlingen: figurer og rottegn</title>
+      <link>https://fysikklab.no/oppgaver/eksamen</link>
+      <guid isPermaLink="false">fysikklab-nytt-2026-12-22-tidligere-eksamener-og-formelsamlingen-figurer-og-</guid>
+      <pubDate>Tue, 22 Dec 2026 12:00:00 +0100</pubDate>
+      <description>&lt;p&gt;Noen figurer i de tidligere eksamenene dekket programkoden ved siden av eller var kuttet i kanten. Det er rettet, og fire figurer er tegnet på nytt så de ligner mer på eksamenssettet. De bredeste figurene i flervalgsoppgavene er større. Hele formelen er nå satt i matteskrift, med parenteser som strekker seg over brøken, og alternativer med brøker har mer luft. I formelsamlingen gikk rottegnet gjennom telleren i noen brøker. Nå dekker det hele brøken.&lt;/p&gt;&lt;ul&gt;&lt;li&gt;&lt;a href=&quot;https://fysikklab.no/oppgaver/eksamen&quot;&gt;Tidligere eksamener&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href=&quot;https://fysikklab.no/opplegg/formelsamling&quot;&gt;Formelsamling&lt;/a&gt;&lt;/li&gt;&lt;/ul&gt;</description>
+    </item>
     <item>
       <title>Forbedret: Tidligere eksamener ser mer ut som Udirs oppgaveark</title>
       <link>https://fysikklab.no/oppgaver/eksamen</link>

@@ -2,7 +2,7 @@
 // Oppgave 1, a–j
 (function () {
   "use strict";
-  const U = OPPG_UDIR, { KAP, br, rot, kode, linje, ladning, svg, txt, pil, kule, stiplet } = U;
+  const U = OPPG_UDIR, { KAP, fm, br, rot, kode, linje, ladning, svg, txt, pil, kule, stiplet } = U;
   const it = 'font-style="italic"', sm = 'font-size="12"';
   const sub = (a, b) => `${a}<tspan baseline-shift="sub" font-size="10">${b}</tspan>`;
   // Rutenett med piler fra et punkt, [dx, dy] i ruter med y oppover
@@ -17,7 +17,7 @@
   const fig = {};
   // a) Kloss i sirkelbane på et bord, snor gjennom et hull til et lodd
   fig.a = svg(220, 120, `<polygon points="40,40 200,40 180,75 20,75" fill="currentColor" fill-opacity=".08"/>` + `<ellipse cx="110" cy="57" rx="60" ry="12" stroke-dasharray="4 3" stroke-width="1"/>` + linje(110, 57, 52, 53, 'stroke-width="1"') +
-    `<rect x="44" y="46" width="10" height="9" fill="currentColor" fill-opacity=".6"/>` + txt(44, 38, "m", "middle", it) + txt(82, 48, "r", "middle", it) + linje(110, 57, 110, 100, 'stroke-width="1"') + `<polygon points="104,112 116,112 113,100 107,100" fill="currentColor"/>` + txt(122, 106, "M", "start", it),
+    `<rect x="44" y="46" width="10" height="9" fill="currentColor" fill-opacity=".6"/>` + txt(38, 51, "m", "end", it) + txt(84, 62, "r", "middle", it) + linje(110, 57, 110, 100, 'stroke-width="1"') + `<polygon points="104,112 116,112 113,100 107,100" fill="currentColor"/>` + txt(122, 106, "M", "start", it),
     "En kloss med masse m går i en sirkel med radius r på et bord. Snora går gjennom et hull i midten av bordet ned til et lodd med masse M som henger i ro under bordet.");
   // b) Bil sett forfra med pendel i posisjon P (venstre) eller Q (høyre)
   fig.b = svg(230, 140, `<rect x="70" y="10" width="140" height="95" fill="currentColor" fill-opacity=".04"/>` + linje(70, 80, 210, 80) + `<circle cx="100" cy="92" r="8"/><circle cx="180" cy="92" r="8"/>` +
@@ -57,8 +57,8 @@
     fartGraf("Alternativ D: farten avtar slakt til null og blir så negativ med brattere helning.", "M15 30 L 85 50 L 125 100"),
   ];
   // g) Planet sett ovenfra
-  fig.g = svg(150, 140, `<circle cx="75" cy="72" r="58" stroke-width="1.6"/>` + pil(75, 72, 120, 52, 1.2) + txt(96, 72, "R", "middle", it) + txt(30, 34, "M", "middle", it) + `<rect x="70" y="5" width="10" height="9" fill="currentColor"/>` +
-    `<path d="M115 25 A 64 64 0 0 1 140 72" stroke-width="1"/><polygon points="117,22 125,24 119,30" fill="currentColor"/>`,
+  fig.g = svg(168, 150, `<circle cx="85" cy="84" r="58" stroke-width="1.6"/>` + pil(61.2, 100.7, 37.5, 117.3, 1.2) + pil(61.2, 100.7, 85, 84, 1.2) + txt(55, 91, "R", "middle", it) + txt(24, 38, "M", "middle", it) +
+    `<rect x="80" y="16" width="10" height="10" fill="currentColor"/><path d="M154 72 A 70 70 0 0 0 134.5 34.5" stroke-width="1"/><polygon points="129.5,29.5 138,33.4 133.4,38" fill="currentColor"/>`,
     "En planet med masse M og radius R sett ovenfra. En liten gjenstand ligger på ekvator. Planeten roterer.");
   // h) Positiv ladning i et inhomogent felt med feltlinjer som sprer seg mot høyre
   fig.h = (() => {
@@ -76,7 +76,7 @@
     pil(40, 60, 40, 30, 1) + pil(40, 60, 40, 90, 1) + txt(32, 60, "d", "end", it),
     "To vannrette plater med avstanden d og spenningen U mellom seg. Ei kule med masse m og ladning q holdes i ro mellom platene av ei snor som går rett ned til gulvet. Snorkraften er S.");
   const P = [];
-  P.push({ figur: fig.a, sp: `En kloss med masse <i>m</i> og et lodd med masse <i>M</i> er festet i hver sin ende av ei snor. Klossen beveger seg med konstant fart i en sirkelbane med radius <i>r</i> på overflata av et bord. Snora går gjennom et hull i bordet slik at loddet henger i ro på undersiden av bordet. Tyngdeakselerasjonen kan skrives som <i>g</i> = ${br("<i>m</i>", "<i>M</i>")} · ${br("4π²<i>r</i>", "<i>T</i>²")}.<br>Den relative usikkerheten i rundetiden <i>T</i> er 1 %, og den relative usikkerheten i radien <i>r</i> er 4 %.<br>Hva blir den relative usikkerheten i <i>g</i>?`,
+  P.push({ figur: fig.a, sp: `En kloss med masse <i>m</i> og et lodd med masse <i>M</i> er festet i hver sin ende av ei snor. Klossen beveger seg med konstant fart i en sirkelbane med radius <i>r</i> på overflata av et bord. Snora går gjennom et hull i bordet slik at loddet henger i ro på undersiden av bordet. Tyngdeakselerasjonen kan skrives som ${fm(`<i>g</i> = ${br("<i>m</i>", "<i>M</i>")} · ${br("4π²<i>r</i>", "<i>T</i>²")}`)}.<br>Den relative usikkerheten i rundetiden <i>T</i> er 1 %, og den relative usikkerheten i radien <i>r</i> er 4 %.<br>Hva blir den relative usikkerheten i <i>g</i>?`,
     valg: ["2 %", "4 %", "5 %", "6 %"], riktig: 3, kap: KAP.sirkel,
     forklaring: "m og M regnes som eksakte. T står i andre potens, så Δg/g = Δr/r + 2 · ΔT/T = 4 % + 2 · 1 % = 6 %." });
   P.push({ figur: fig.b, sp: "En bil kjører med konstant banefart <i>v</i> i en horisontal, sirkelformet sving. I figuren er bilen sett forfra. I taket i bilen er det festet en pendel. I figuren vises to posisjoner til pendelen, P og Q, der en av dem er riktig. Retningen til akselerasjonen <i>a</i> til bilen er vist i figuren.<br>Det er gitt to påstander:<br>1 Hvis <i>v</i> dobles, vil <i>a</i> bli dobbelt så stor.<br>2 Riktig posisjon til pendelen er P.<br>Hva er riktig?",
@@ -116,7 +116,7 @@
 // Oppgave 1, k–t, og registrering av oppgave 1
 (function () {
   "use strict";
-  const U = OPPG_UDIR, { KAP, br, rot, linje, kryss, ladning, svg, txt, pil, kule, stiplet, udir } = U;
+  const U = OPPG_UDIR, { KAP, fm, br, rot, linje, kryss, ladning, svg, txt, pil, kule, stiplet, udir } = U;
   const it = 'font-style="italic"', sm = 'font-size="12"';
   const P = U.h2025_1;
   const prikk = (x, y) => `<circle cx="${x}" cy="${y}" r="2.4" fill="currentColor"/>`;
@@ -189,7 +189,7 @@
     kolonner: ["Sett fra siden peker den magnetiske kraften på kobberstaven", "Strømretningen gjennom kobberstaven er"],
     valg: ["mot venstre · fra P til Q", "mot venstre · fra Q til P", "mot høyre · fra P til Q", "mot høyre · fra Q til P"], riktig: 0, kap: KAP.mag,
     forklaring: "Staven er i ro, så kraftsummen er null. Tyngdekomponenten trekker staven nedover skinnene (mot høyre sett fra siden). Den magnetiske kraften står vinkelrett på det loddrette feltet, altså vannrett, og må peke mot venstre for å gi en komponent oppover langs skinnene. F = IL × B med B loddrett ned gir da strøm fra P (nærmest oss) til Q." });
-  P.push({ ingress: (() => { let t = `<rect x="10" y="10" width="80" height="80" fill="currentColor" fill-opacity=".12" stroke-width="2"/>` + linje(50, 10, 50, 90, 'stroke-width="2"') + linje(10, 50, 90, 50, 'stroke-width="2"'); for (const x of [30, 70]) for (const y of [30, 70]) t += kryss(x, y, 4); return `<figure class="opg-figur">${svg(100, 100, t + txt(24, 20, "B", "middle", it), "Et kvadratisk rutenett med fire ruter i et magnetfelt inn i papiret.")}</figure>`; })(),
+  P.push({ figur: (() => { let t = `<rect x="10" y="10" width="80" height="80" fill="currentColor" fill-opacity=".12" stroke-width="2"/>` + linje(50, 10, 50, 90, 'stroke-width="2"') + linje(10, 50, 90, 50, 'stroke-width="2"'); for (const x of [30, 70]) for (const y of [30, 70]) t += kryss(x, y, 4); return svg(100, 100, t + txt(24, 20, "B", "middle", it), "Et kvadratisk rutenett med fire ruter i et magnetfelt inn i papiret."); })(),
     sp: "Flere ledere er koblet sammen og danner et kvadratisk rutenett. Hele det kvadratiske rutenettet ligger i et homogent magnetfelt som peker inn i papiret.<br>Den magnetiske flukstettheten <b>øker</b>.<br>Hvilken av figurene viser riktig indusert strømretning i rutenettet?<br>Der det ikke er angitt strømretning, går det ingen strøm.",
     valg: nAlt, riktig: 0, kap: KAP.ind,
     forklaring: "Fluksen inn i papiret øker, så hver rute får en indusert strøm mot klokka. I de indre lederne har to naboruter like store, motsatt rettede strømmer, så der går det ingen strøm. Strømmen går bare langs ytterkanten, mot klokka (A)." });
@@ -206,7 +206,7 @@
   P.push({ sp: "I et forsøk med fotoelektrisk effekt blir lys med en bestemt frekvens sendt inn mot en metallplate, og det blir frigitt elektroner.<br>Det er gitt to påstander:<br>1 Dersom vi øker frekvensen til lyset, blir det frigitt flere elektroner.<br>2 Det finnes en minste frekvens lyset kan ha for at det skal bli frigitt elektroner.<br>Hva er riktig?",
     valg: ["ingen av påstandene", "bare påstand 1", "bare påstand 2", "begge påstandene"], riktig: 2, kap: KAP.kvant,
     forklaring: "Høyere frekvens gir elektroner med mer kinetisk energi, ikke flere elektroner. Antallet bestemmes av intensiteten (antall fotoner). Påstand 1 er feil. Det finnes en grensefrekvens f₀ = W/h, så påstand 2 er riktig." });
-  P.push({ figur: figS, sp: `I et comptonstøt treffer et foton 1 med bølgelengden λ<sub>1</sub> et elektron som er i ro. Etter støtet går et foton 2 med bølgelengden λ<sub>2</sub> i motsatt retning av foton 1.<br>Sammenhengen mellom bølgelengdene før og etter støtet er gitt ved formelen λ<sub>2</sub> − λ<sub>1</sub> = ${br("<i>h</i>", "<i>m</i><sub>e</sub><i>c</i>")}(1 − cos θ), der vinkelen θ er vinkelen mellom fartsretningene til de to fotonene.<br>Hva er riktig?`,
+  P.push({ figur: figS, sp: `I et comptonstøt treffer et foton 1 med bølgelengden λ<sub>1</sub> et elektron som er i ro. Etter støtet går et foton 2 med bølgelengden λ<sub>2</sub> i motsatt retning av foton 1.<br>Sammenhengen mellom bølgelengdene før og etter støtet er gitt ved formelen ${fm(`λ<sub>2</sub> − λ<sub>1</sub> = ${br("<i>h</i>", "<i>m</i><sub>e</sub><i>c</i>")}(1 − cos θ)`)}, der vinkelen θ er vinkelen mellom fartsretningene til de to fotonene.<br>Hva er riktig?`,
     kolonner: ["Forskjellen i bølgelengde mellom fotonene er", "Kinetisk energi til elektronet etter støtet er"],
     valg: [`${br("<i>h</i>", "<i>m</i><sub>e</sub><i>c</i>")} · ${br("<i>hc</i>", "λ<sub>1</sub>")} + ${br("<i>hc</i>", "λ<sub>2</sub>")}`, `${br("2<i>h</i>", "<i>m</i><sub>e</sub><i>c</i>")} · ${br("<i>hc</i>", "λ<sub>1</sub>")} + ${br("<i>hc</i>", "λ<sub>2</sub>")}`, `${br("2<i>h</i>", "<i>m</i><sub>e</sub><i>c</i>")} · ${br("<i>hc</i>", "λ<sub>1</sub>")} − ${br("<i>hc</i>", "λ<sub>2</sub>")}`, `${br("<i>h</i>", "<i>m</i><sub>e</sub><i>c</i>")} · ${br("<i>hc</i>", "λ<sub>2</sub>")} − ${br("<i>hc</i>", "λ<sub>1</sub>")}`], riktig: 2, kap: KAP.kvant,
     forklaring: "Fotonet går rett tilbake, så θ = 180° og 1 − cos θ = 2. Det gir λ₂ − λ₁ = 2h/(m<sub>e</sub>c). Elektronet får energien fotonet mister: E<sub>k</sub> = hc/λ₁ − hc/λ₂ (positiv fordi λ₂ > λ₁)." });

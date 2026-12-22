@@ -33,9 +33,9 @@
     "Ei pendelkule på ei snor. Posisjon 1: kula er ute på siden av banen, men ikke i ytterstillingen. Posisjon 2: kula er i det laveste punktet, med snora loddrett.");
   // g) Kloss på utsiden av en sirkelbane, med tyngden dekomponert
   const figG = (() => {
-    const cx = 100, cy = 150, r = 110, v = (-35 * Math.PI) / 180, px = cx + r * Math.sin(-v), py = cy - r * Math.cos(v);
+    const cx = 115, cy = 150, r = 110, v = (-35 * Math.PI) / 180, px = cx + r * Math.sin(-v), py = cy - r * Math.cos(v);
     const ux = Math.sin(-v), uy = -Math.cos(v);
-    return svg(230, 160, `<path d="M${cx - r} ${cy} A ${r} ${r} 0 0 1 ${cx + r} ${cy}" stroke-width="1.6"/>` + `<rect x="${px - 8}" y="${py - 16}" width="16" height="14" fill="currentColor" fill-opacity=".4" transform="rotate(35 ${px} ${py})"/>` +
+    return svg(235, 160, `<path d="M${cx - r} ${cy} A ${r} ${r} 0 0 1 ${cx + r} ${cy}" stroke-width="1.6"/>` + `<rect x="${px - 8}" y="${py - 16}" width="16" height="14" fill="currentColor" fill-opacity=".4" transform="rotate(35 ${px} ${py})"/>` +
       pil(px, py - 6, px, py + 40, 1.6) + txt(px + 6, py + 40, "G", "start", it) + pil(px, py - 6, px - ux * 37.7, py - 6 - uy * 37.7, 1.2) + txt(px - ux * 37.7 - 10, py - 6 - uy * 37.7, sub("G", "y"), "end", it) +
       pil(px, py - 6, px + Math.cos(v) * 22.9, py - 6 - Math.sin(v) * 22.9, 1.2) + txt(px + Math.cos(v) * 22.9 + 6, py - 6 - Math.sin(v) * 22.9, sub("G", "x"), "start", it),
       "En kloss glir på utsiden av en sirkelformet bane med radius r, et stykke til høyre for toppen. Tyngden G peker loddrett ned. Den er dekomponert i Gy inn mot sentrum av sirkelen og Gx langs banen.");
@@ -203,7 +203,7 @@
 // Oppgave 2
 (function () {
   "use strict";
-  const U = OPPG_UDIR, { KAP, br, linje, svg, txt, pil, kule, stiplet, udir } = U;
+  const U = OPPG_UDIR, { KAP, fm, br, linje, svg, txt, pil, kule, stiplet, udir } = U;
   const it = 'font-style="italic"', sm = 'font-size="12"';
   const prikk = (x, y) => `<circle cx="${x}" cy="${y}" r="2" fill="currentColor"/>`;
   // a) Elektron i elektrisk felt (opp) og magnetfelt (ut av papiret)
@@ -240,7 +240,7 @@
     tekst: "",
     deler: [
       { nr: "a1", figur: figA, ingress: "Et elektron beveger seg inn i et område med både et homogent elektrisk felt med feltstyrke <i>E</i>, og et homogent magnetisk felt med flukstetthet <i>B</i>. Det elektriske feltet har retning oppover, mens retningen til det magnetiske feltet er ut av papirplanet. Idet elektronet kommer inn i området, er farten <i>v</i> vinkelrett på begge feltene. Se bort fra alle andre felt enn det elektriske og det magnetiske feltet.<br>Elektronet beveger seg i en rettlinjet bane gjennom området.",
-        sp: `Vis at farten til elektronet er gitt ved <i>v</i> = ${br("<i>E</i>", "<i>B</i>")}.`, forklar: true, poeng: 2, kap: KAP.mag,
+        sp: `Vis at farten til elektronet er gitt ved ${fm(`<i>v</i> = ${br("<i>E</i>", "<i>B</i>")}`)}.`, forklar: true, poeng: 2, kap: KAP.mag,
         punkter: [["Den elektriske kraften eE peker nedover (motsatt E fordi elektronet er negativt)", 0.5], ["Den magnetiske kraften evB peker oppover (F = −ev × B)", 0.5], ["Rettlinjet bane med konstant fart: kraftsummen er null, evB = eE, så v = E/B", 1]],
         losning: ["Elektronet er negativt, så den elektriske kraften F<sub>e</sub> = eE peker nedover, motsatt av E.", "Den magnetiske kraften er F<sub>m</sub> = −e v × B. Med v mot høyre og B ut av papiret peker v × B nedover, så F<sub>m</sub> = evB peker oppover.", "Banen er rettlinjet, så kreftene må oppheve hverandre: evB = eE, som gir v = E/B."] },
       { nr: "a2", ingress: "Et nytt elektron kommer inn i feltet med samme fartsretning som det første elektronet, men med en mindre fart.<br>Håkon påstår at kraftsummen på det nye elektronet har retning nedover like etter at det kommer inn i området.<br>Johanna påstår at størrelsen på den magnetiske kraften på det nye elektronet vil være konstant så lenge elektronet beveger seg i området.",

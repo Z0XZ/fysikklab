@@ -112,8 +112,9 @@ function sirkel(q, m, U, B) {
     c.strokeStyle = f.dempet; c.setLineDash([4, 4]); c.lineWidth = 1;
     c.beginPath(); c.moveTo(X(0), l.h); c.lineTo(X(0), y0); c.stroke(); c.setLineDash([]);
     c.fillStyle = f.dempet; c.font = "11px " + Sim.MONO; c.textBaseline = "bottom";
-    c.textAlign = side < 0 ? "left" : "right";
-    c.fillText("U = " + komma(inn.U, 0) + " V", X(0) - side * 8, l.h - 4);
+    const uTekst = "U = " + komma(inn.U, 0) + " V", uSide = side < 0 && X(0) + 12 + c.measureText(uTekst).width > l.b ? 1 : side;   // bytter side hvis det er trangt
+    c.textAlign = uSide < 0 ? "left" : "right";
+    c.fillText(uTekst, X(0) - uSide * 8, l.h - 4);
     // Målestokk
     const lengde = Sim.steglengde(rMaks, 2), lPx = lengde * sk;
     const xs = side < 0 ? 12 : l.b - 12 - lPx, ys = 34;

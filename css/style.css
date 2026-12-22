@@ -80,6 +80,8 @@ body {
 h1, h2, h3 { font-family: var(--serif); font-weight: 600; line-height: 1.12; margin: 0; text-wrap: balance; }
 h2 { font-size: clamp(1.75rem, 3.6vw, 2.5rem); }
 h3 { font-size: 1.3rem; }
+/* Tekst som bare skjermlesere leser, for eksempel overskriften i en tom hjørnecelle */
+.skjult-tekst { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 p { margin: 0; }
 a { color: inherit; }
 :focus-visible { outline: 3px solid var(--f1); outline-offset: 3px; border-radius: 2px; }
@@ -196,8 +198,8 @@ html.har-fullskjerm { overflow: hidden; }
 .fag-kort.f1 { --farge: var(--f1); }
 .fag-kort.f2 { --farge: var(--f2); }
 .fag-kort .niva { font-family: var(--mono); font-size: .875rem; color: var(--dempet); }
-.fag-kort h3 { font-size: clamp(1.9rem, 3.4vw, 2.6rem); margin-top: .15rem; }
-a.fag-kort:hover h3 { color: var(--farge); }
+.fag-kort h2, .fag-kort h3 { font-size: clamp(1.9rem, 3.4vw, 2.6rem); margin-top: .15rem; }
+a.fag-kort:hover h2, a.fag-kort:hover h3 { color: var(--farge); }
 .fag-kort .pil { color: var(--farge); }
 .tema { display: flex; flex-wrap: wrap; gap: .4rem; margin: 1rem 0 0; padding: 0; list-style: none; }
 .tema li { border: 1px solid var(--rute-sterk); border-radius: 3px; padding: .05rem .55rem; font-size: .9375rem; }
@@ -394,6 +396,9 @@ a.fag-kort:hover h3 { color: var(--farge); }
 
 @media (max-width: 760px) {
   .sim-panel.bred-venstre { grid-template-columns: minmax(0, 1fr); }
+  .sim-tall.tre { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .sim canvas.mobil-hoy { aspect-ratio: 1 / 1; }
+  .sim canvas.mobil-krets { aspect-ratio: 16 / 9.6; }
   .sim canvas.forhold-berg { aspect-ratio: 16 / 10; }
   .sim canvas.forhold-sprett { aspect-ratio: 16 / 12; }
   .sim canvas.forhold-trapp { aspect-ratio: 16 / 10; }
@@ -812,7 +817,7 @@ h2[data-tid]::after { content: attr(data-tid); display: inline-block; vertical-a
 .tl-info h3 { font-size: 1rem; margin-top: 1rem; }
 .tl-meta { color: var(--dempet); margin-top: .25rem; }
 .tl-merker { display: flex; flex-wrap: wrap; gap: .35rem; margin: .5rem 0 .6rem; }
-.tl-merke { --c: var(--dempet); font-family: var(--mono); font-size: .75rem; padding: .05rem .5rem; border: 1px solid var(--c); border-radius: 3px; color: var(--c); background: color-mix(in srgb, var(--c) 10%, transparent); }
+.tl-merke { --c: var(--dempet); font-family: var(--mono); font-size: .75rem; padding: .05rem .5rem; border: 1px solid var(--c); border-radius: 3px; color: color-mix(in srgb, var(--c) 60%, var(--blekk)); background: color-mix(in srgb, var(--c) 10%, transparent); }
 .tl-merke.tl-niva { --c: var(--blekk); }
 .tl-lenker { margin: .4rem 0 0; padding-left: 1.2rem; }
 .tl-lenker li + li { margin-top: .2rem; }
@@ -837,7 +842,8 @@ h2[data-tid]::after { content: attr(data-tid); display: inline-block; vertical-a
 .fg-linje { display: flex; flex-wrap: wrap; gap: .45rem .6rem; align-items: center; font-size: .875rem; margin: .55rem 0; }
 .fg-linje .knapp { padding: .3rem .75rem; font-size: .8125rem; }
 .fg-linje .knapp:disabled { opacity: .4; cursor: default; }
-.fg-linje label { display: inline-flex; align-items: center; gap: .35rem; }
+.fg-linje label { display: inline-flex; align-items: center; gap: .35rem; min-width: 0; max-width: 100%; }
+.fg-linje select { min-width: 0; max-width: 100%; }
 .fg-linje select, .fg-linje input[type="number"], .fg-egenskaper input[type="text"], .fg-egenskaper input[type="number"], .fg-egenskaper select {
   font: inherit; font-size: .875rem; padding: .25rem .4rem; border: 1px solid var(--rute-sterk); border-radius: 4px; background: var(--flate); color: var(--blekk);
 }
@@ -845,7 +851,7 @@ h2[data-tid]::after { content: attr(data-tid); display: inline-block; vertical-a
 .fg-linje .skille { width: 1px; align-self: stretch; background: var(--rute-sterk); }
 .fg-status { font-size: .8125rem; color: var(--dempet); min-height: 1.3em; margin: 0; }
 .fg-egenskaper { border: 1px solid var(--rute); border-radius: 8px; background: var(--flate); padding: .8rem .9rem; font-size: .875rem; }
-.fg-egenskaper h3 { font-size: 1.1rem; margin-bottom: .25rem; }
+.fg-egenskaper h2 { font-size: 1.1rem; margin-bottom: .25rem; }
 .fg-egenskaper p { margin: .5rem 0 0; }
 .fg-egenskaper label { display: block; margin-top: .55rem; }
 .fg-egenskaper label input[type="text"], .fg-egenskaper label input[type="number"], .fg-egenskaper label select { display: block; width: 100%; margin-top: .2rem; }
@@ -858,7 +864,7 @@ h2[data-tid]::after { content: attr(data-tid); display: inline-block; vertical-a
 @media (max-width: 760px) {
   .fg-app { grid-template-columns: minmax(0, 1fr); }
 }
-.fg-egenskaper h4.fg-under { font-family: var(--sans); font-size: .875rem; font-weight: 600; margin: 1rem 0 0; padding-top: .6rem; border-top: 1px solid var(--rute); }
+.fg-egenskaper h3.fg-under { font-family: var(--sans); font-size: .875rem; font-weight: 600; margin: 1rem 0 0; padding-top: .6rem; border-top: 1px solid var(--rute); }
 .fg-visliste { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 .5rem; }
 .fg-visliste label.avkrysning { margin-top: .4rem; font-family: var(--serif); font-size: .95rem; }
 
@@ -1058,7 +1064,7 @@ h2[data-tid]::after { content: attr(data-tid); display: inline-block; vertical-a
 .sesong { border-bottom: 1px solid var(--rute-sterk); background: color-mix(in srgb, var(--f1) 8%, var(--papir)); font-size: .95rem; }
 .sesong a { display: block; padding-block: .55rem; color: var(--blekk); text-decoration: none; }
 .sesong a:hover #sesong-tekst, .sesong a:focus-visible #sesong-tekst { text-decoration: underline; text-underline-offset: 3px; }
-.sesong-merke { margin-right: .4rem; font-family: var(--mono); font-size: .75rem; font-weight: 600; letter-spacing: .02em; text-transform: uppercase; color: var(--f1); }
+.sesong-merke { margin-right: .4rem; font-family: var(--mono); font-size: .75rem; font-weight: 600; letter-spacing: .02em; text-transform: uppercase; color: color-mix(in srgb, var(--f1) 80%, var(--blekk)); }
 
 /* Formelsamling (bygg/formelsamling.py). Filteret er js/filter.js. */
 .fm-topp { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 1rem 2rem; }
@@ -1086,6 +1092,9 @@ h2[data-tid]::after { content: attr(data-tid); display: inline-block; vertical-a
 .br > span { padding: 0 .15em; }
 .br > span + span { border-top: 1px solid currentColor; }
 .rot { border-top: 1px solid currentColor; padding: 0 .1em; white-space: nowrap; }
+.rot-h { position: relative; display: inline-block; vertical-align: middle; padding-left: .62em; }
+.rot-h > svg { position: absolute; left: 0; top: 0; width: .64em; height: 100%; overflow: visible; }
+.rot-h > .rot { display: block; padding-top: .12em; }
 .vek, .strek { position: relative; display: inline-block; }
 .strek { text-decoration: overline; text-decoration-thickness: 1px; }
 .vek::after { content: ""; position: absolute; left: 10%; right: 0; top: .02em; height: .32em; background: no-repeat right center / auto 100% url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 6'%3E%3Cpath d='M0 3H9M6 .5L9 3L6 5.5' fill='none' stroke='black' stroke-width='1'/%3E%3C/svg%3E"), linear-gradient(currentColor, currentColor) no-repeat left center / calc(100% - .2em) 1px; }
@@ -1138,7 +1147,7 @@ h2[data-tid]::after { content: attr(data-tid); display: inline-block; vertical-a
 
 /* Avstemning i klassen (js/avstemning.js) */
 .av-start { display: flex; flex-wrap: wrap; align-items: flex-end; gap: .75rem 1.5rem; margin: 1.25rem 0 2rem; padding: 1rem 1.25rem; border: 1.5px solid var(--f2); border-radius: 8px; background: var(--flate); }
-.av-start label { display: grid; gap: .3rem; font-weight: 600; }
+.av-start label { display: grid; grid-template-columns: minmax(0, auto); gap: .3rem; min-width: 0; max-width: 100%; font-weight: 600; }
 .av-start select { font: inherit; font-weight: 400; padding: .45rem .5rem; color: var(--blekk); background: var(--papir); border: 1px solid var(--rute-sterk); border-radius: 4px; max-width: 100%; }
 .av-start p { margin: 0; }
 .av-panel { margin: 1.25rem 0 2rem; padding: 1.25rem 1.5rem; border: 1.5px solid var(--f2); border-radius: 8px; background: var(--flate); }
@@ -1240,11 +1249,13 @@ h2[data-tid]::after { content: attr(data-tid); display: inline-block; vertical-a
 .opg-kontroller { display: flex; flex-wrap: wrap; gap: .75rem 1.25rem; align-items: end; margin-bottom: 1.25rem; padding: .9rem 1rem; background: var(--flate); border: 1px solid var(--rute); border-radius: 8px; }
 .opg-kontroller label, .opg-innst label { display: flex; flex-direction: column; gap: .25rem; font-size: .875rem; color: var(--dempet); }
 .opg-kontroller select, .opg-innst select, .opg-innst input[type="number"], .opg-innst input[type="text"] { font: inherit; font-size: 1rem; color: var(--blekk); background: var(--papir); border: 1px solid var(--rute-sterk); border-radius: 4px; padding: .35rem .5rem; }
+.opg-kontroller label, .opg-innst label { min-width: 0; max-width: 100%; }
+.opg-kontroller select, .opg-innst select { max-width: 100%; }
 .opg-innst input[type="number"] { width: 6rem; }
 .opg-kontroller label.opg-avkrysning, .opg-innst label.opg-avkrysning { flex-direction: row; align-items: center; gap: .45rem; color: var(--blekk); font-size: .9375rem; }
 .opg { background: var(--flate); border: 1px solid var(--rute-sterk); border-radius: 8px; padding: 1.1rem 1.25rem 1.25rem; margin-bottom: 1.25rem; }
 .opg-hode { display: flex; justify-content: space-between; gap: 1rem; margin: 0 0 .7rem; font-size: .875rem; color: var(--dempet); }
-.opg-niva { flex: none; font-family: var(--mono); font-size: .75rem; padding: .05rem .45rem; border: 1px solid var(--rute-sterk); border-radius: 3px; color: var(--dempet); white-space: nowrap; }
+.opg-niva { flex: none; align-self: flex-start; font-family: var(--mono); font-size: .75rem; padding: .05rem .45rem; border: 1px solid var(--rute-sterk); border-radius: 3px; color: var(--dempet); white-space: nowrap; }
 .opg-tekst { overflow: hidden; }
 .opg-tekst p { margin: 0 0 .6rem; font-size: 1.0625rem; line-height: 1.55; }
 .opg-figur { float: right; width: min(20rem, 45%); margin: 0 0 .6rem 1.25rem; color: var(--blekk); }
@@ -1302,9 +1313,13 @@ h2[data-tid]::after { content: attr(data-tid); display: inline-block; vertical-a
 .opg-velg[hidden] { display: none; }
 .opg-velg fieldset { margin: 0; padding: .6rem .9rem .8rem; border: 1px solid var(--rute-sterk); border-radius: 8px; background: var(--flate); }
 .opg-velg legend { font-weight: 700; padding: 0 .3rem; }
-.opg-temavalg summary { display: flex; align-items: center; justify-content: space-between; gap: .5rem; padding: .3rem 0; cursor: pointer; }
-.opg-temavalg summary label { display: flex; align-items: center; gap: .45rem; cursor: pointer; }
-.opg-temavalg summary > .jk-dempet { white-space: nowrap; }
+.opg-temavalg p { display: flex; align-items: center; justify-content: space-between; gap: .5rem; margin: 0; }
+.opg-temavalg p label { display: flex; align-items: center; gap: .45rem; min-height: 2.1rem; cursor: pointer; }
+.opg-temavalg input { flex: none; width: 1.05rem; height: 1.05rem; }
+.opg-visliste { flex: none; min-height: 1.75rem; padding: 0 .3rem; font: inherit; font-size: .9375rem; white-space: nowrap; color: var(--dempet); background: none; border: 0; border-radius: 4px; cursor: pointer; }
+.opg-visliste::before { content: "▸"; display: inline-block; margin-right: .3rem; }
+.opg-visliste[aria-expanded="true"]::before { transform: rotate(90deg); }
+.opg-visliste:hover { color: var(--f1); }
 .opg-temavalg ul { list-style: none; margin: .1rem 0 .4rem 1.55rem; padding: 0; font-size: .9375rem; }
 .opg-temavalg li label { display: flex; align-items: baseline; gap: .45rem; padding: .15rem 0; cursor: pointer; }
 .opg-temavalg li .opg-niva { margin-left: auto; }
@@ -1396,11 +1411,15 @@ math { font-family: "STIX Two Math", "Cambria Math", "Latin Modern Math", math; 
 .opg-sitat { margin: .4rem 0; padding: .5rem .8rem; border-left: 3px solid var(--rute-sterk); background: var(--flate); border-radius: 0 6px 6px 0; font-size: .9375rem; }
 .opg-sitat p { margin: 0 0 .2rem; }
 .opg-alt svg { width: 90px; height: auto; flex: none; }
-.opg-alternativer.rutenett { grid-template-columns: 1fr 1fr; max-width: 46rem; }
+.opg-alternativer.rutenett { clear: both; grid-template-columns: 1fr 1fr; max-width: 46rem; }
 .opg-alternativer.rutenett .opg-alt { align-items: flex-start; padding: .6rem .75rem; }
 .opg-alternativer.rutenett .opg-alt svg { width: 100%; max-height: 13rem; }
 @media (max-width: 34rem) { .opg-alternativer.rutenett { grid-template-columns: 1fr; } }
 .opg-del { display: flow-root; }
+.opg-ingress.blokk { clear: both; }
+.opg-ingress svg { max-width: 100%; height: auto; }
+.opg-fig { overflow: visible; }
+.ved ~ .opg-ingress .opg-sitat { display: flow-root; }
 .opg-delfigur.ved { float: right; margin: .2rem 0 .6rem 1.5rem; max-width: 42%; }
 /* På smale skjermer står figuren under spørsmålet, som før */
 @media (max-width: 40rem) {

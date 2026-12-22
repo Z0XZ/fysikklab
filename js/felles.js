@@ -108,6 +108,50 @@ const Sim = (() => {
     return { start, pause, stopp, get kjorer() { return tilstand === "kjorer"; }, get tilstand() { return tilstand; } };
   }
 
+  // Skriver tekst som alltid holder seg innenfor lerretet: Den flyttes sidelengs hvis den ellers ville blitt kuttet.
+  function hold(l, tekst, x, y, marg = 4) {
+    const c = l.ctx, q = c.measureText(tekst), v = x - q.actualBoundingBoxLeft, h = x + q.actualBoundingBoxRight;
+    c.fillText(tekst, v < marg ? x + marg - v : h > l.b - marg ? x - (h - l.b + marg) : x, y);
+  }
+
+  // Navnelapper som ikke legger seg oppå hverandre. sperr() reserverer plass (for eksempel til en stjerne), og
+  // sett() skriver teksten på den første av plassene [x, y, textAlign, textBaseline] der den får plass på lerretet.
+  // Gir false hvis ingen av plassene er ledige. Da skrives teksten ikke.
+  function lapper(l, luft = 2) {
+    const c = l.ctx, opptatt = [];
+    const kolliderer = (r) => opptatt.some((o) => r[0] < o[2] && r[2] > o[0] && r[1] < o[3] && r[3] > o[1]);
+    return {
+      sperr: (x0, y0, x1, y1) => opptatt.push([x0, y0, x1, y1]),
+      sett(tekst, plasser) {
+        for (const [x, y, just = "left", linje = "middle"] of plasser) {
+          c.textAlign = just; c.textBaseline = linje;
+          const q = c.measureText(tekst);
+          const r = [x - q.actualBoundingBoxLeft - luft, y - q.actualBoundingBoxAscent - luft, x + q.actualBoundingBoxRight + luft, y + q.actualBoundingBoxDescent + luft];
+          if (r[0] < 0 || r[1] < 0 || r[2] > l.b || r[3] > l.h || kolliderer(r)) continue;
+          opptatt.push(r); c.fillText(tekst, x, y);
+          return true;
+        }
+        return false;
+      },
+    };
+  }
+
+  // Sprer høyder (piksler) som ligger tettere enn avst, så lite som mulig. Rekkefølgen i lista beholdes.
+  function spre(ys, avst) {
+    const grupper = [];
+    for (const [y, i] of ys.map((y, i) => [y, i]).sort((a, b) => a[0] - b[0])) {
+      grupper.push({ midt: y, medl: [i] });
+      while (grupper.length > 1) {
+        const b = grupper[grupper.length - 1], a = grupper[grupper.length - 2], na = a.medl.length, nb = b.medl.length;
+        if (b.midt - a.midt >= (avst * (na + nb)) / 2) break;
+        grupper.splice(-2, 2, { midt: (a.midt * na + b.midt * nb) / (na + nb), medl: [...a.medl, ...b.medl] });
+      }
+    }
+    const ut = [];
+    for (const g of grupper) g.medl.forEach((i, k) => (ut[i] = g.midt + (k - (g.medl.length - 1) / 2) * avst));
+    return ut;
+  }
+
   function steglengde(spenn, antall = 4) {
     const r = spenn / antall, p = 10 ** Math.floor(Math.log10(r));
     return [1, 2, 5, 10].map((k) => k * p).find((s) => s >= r * 0.999);
@@ -323,5 +367,5 @@ const Sim = (() => {
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", innholdsliste);
   else innholdsliste();
 
-  return { MONO, SANS, $, komma, tall, farger, verdi, lerret, avspiller, akser, steglengde, hent, lagre, kopier, lastNed, tekstskala, punkt };
+  return { MONO, SANS, $, komma, tall, farger, verdi, lerret, avspiller, akser, steglengde, hent, lagre, kopier, lastNed, tekstskala, punkt, hold, lapper, spre };
 })();

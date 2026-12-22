@@ -77,9 +77,16 @@
     c.fillStyle = "rgba(40, 40, 60, 0.85)"; c.fillRect(X(x0), Y(y + h), X(x1) - X(x0), Y(y) - Y(y + h));
     for (let l = 380; l < 750; l += 2) { c.fillStyle = lysfarge(l, 0.35); c.fillRect(X(xl(l)), Y(y + h), Math.max(1, X(xl(l + 2)) - X(xl(l))) + 0.5, Y(y) - Y(y + h)); }
     c.strokeStyle = f.blekk; c.lineWidth = 1.5; c.strokeRect(X(x0), Y(y + h), X(x1) - X(x0), Y(y) - Y(y + h));
-    for (const l of [100, 200, 400, 700, 1000, 2000].filter((v) => v >= lmin && v <= lmaks)) {
-      c.strokeStyle = f.dempet; c.lineWidth = 1; c.beginPath(); c.moveTo(X(xl(l)), Y(y)); c.lineTo(X(xl(l)), Y(y) + 5); c.stroke();
-      d.tekst(X(xl(l)), Y(y) + 14, `${l} nm`, "center", f.dempet, 11);
+    // På små skjermer står enheten bare på det siste tallet, og tall som ikke får plass, hoppes over
+    const merker = [100, 200, 400, 700, 1000, 2000].filter((v) => v >= lmin && v <= lmaks), siste = merker[merker.length - 1];
+    const tett = X(x1) - X(x0) < 300, bredde = (l) => (tett && l !== siste ? 6.5 * String(l).length : 6.5 * String(l).length + 21);
+    let ledig = -Infinity;
+    for (const l of merker) {
+      const x = X(xl(l));
+      c.strokeStyle = f.dempet; c.lineWidth = 1; c.beginPath(); c.moveTo(x, Y(y)); c.lineTo(x, Y(y) + 5); c.stroke();
+      if (l !== siste && (x - bredde(l) / 2 < ledig || x + bredde(l) / 2 + 5 > X(xl(siste)) - bredde(siste) / 2)) continue;
+      ledig = x + bredde(l) / 2 + 5;
+      d.tekst(x, Y(y) + 14, tett && l !== siste ? String(l) : `${l} nm`, "center", f.dempet, 11);
     }
     d.tekst(X(xl(Math.sqrt(lmin * 380))), Y(y + h) - 9, "UV", "center", f.dempet, 11);
     d.tekst(X(xl(530)), Y(y + h) - 9, "synlig", "center", f.dempet, 11);

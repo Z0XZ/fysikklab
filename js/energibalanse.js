@@ -74,6 +74,7 @@
     }
   }
   function tegnFigur() {
+    if (fig.b < 560) return tegnSmal();
     const l = fig, c = l.ctx, F = l.f, b = l.b, h = l.h;
     l.tom();
     const s = strommer(), sk = Math.min(0.11, 0.32 * h / 340), w = (x) => x * sk;
@@ -85,7 +86,7 @@
     c.fillText(`atmosfæren (absorberer ${komma(100 * f, 0)} % av IR fra bakken)`, b - 10, yAtm - h * 0.07 + 10);
     c.textAlign = "left";
     c.fillStyle = a > 0.45 ? "#e8eef2" : "#5f7d4e"; c.fillRect(0, yBakke, b, h - yBakke);
-    c.fillStyle = a > 0.45 ? "#46505a" : "#f3f6ef"; c.fillText(`bakken: ${komma(T, 1)} K = ${C_(T)}`, 10, yBakke + (h - yBakke) / 2);
+    c.fillStyle = a > 0.45 ? "#46505a" : "#ffffff"; c.fillText(`bakken: ${komma(T, 1)} K = ${C_(T)}`, 10, yBakke + (h - yBakke) / 2);
     c.fillStyle = F.dempet; c.fillText("verdensrommet", 10, 14);
     // Sollys inn og reflektert
     const xs = b * 0.16, xr = b * 0.30;
@@ -95,7 +96,7 @@
     const xb = b * 0.55, xg = b * 0.70, xn = b * 0.84;
     if (s.atmAbs > 0.5) pil(c, xb, yBakke, xb, yAtm, w(s.atmAbs), IR, `absorberes ${komma(s.atmAbs, 0)}`, F, -1);
     if (s.gjennom > 0.5) pil(c, xb + w(s.atmAbs) / 2 + w(s.gjennom) / 2 + 2, yBakke, xb + w(s.atmAbs) / 2 + w(s.gjennom) / 2 + 2, yTopp, w(s.gjennom), IR, `rett ut ${komma(s.gjennom, 0)}`, F, 1);
-    c.fillStyle = F.blekk; c.font = "12px " + Sim.MONO; c.textAlign = "center"; c.textBaseline = "top";
+    c.fillStyle = a > 0.45 ? "#46505a" : "#ffffff"; c.font = "12px " + Sim.MONO; c.textAlign = "center"; c.textBaseline = "top";
     c.fillText(`bakken stråler ${komma(s.bakke, 0)}`, xb, yBakke + 4);
     // Atmosfæren stråler like mye opp og ned
     if (s.atm > 0.5) {
@@ -105,6 +106,37 @@
     // Sum ut øverst
     c.fillStyle = F.blekk; c.font = "600 12px " + Sim.SANS; c.textAlign = "right"; c.textBaseline = "top";
     c.fillText(`inn ${komma(s.inn, 0)} W/m², ut ${komma(s.ut, 0)} W/m²`, b - 10, 8);
+  }
+  // På mobil: navnene står på to linjer over og ved siden av pilene, og tekstene om bakken står på bakken
+  function tegnSmal() {
+    const l = fig, c = l.ctx, F = l.f, b = l.b, h = l.h;
+    l.tom();
+    const s = strommer(), sk = Math.min(0.1, 0.1 * b / 356, 0.12 * b / Math.max(s.inn, s.bakke)), w = (x) => Math.max(2, x * sk);
+    const yTopp = h * 0.18, yAtm = h * 0.48, yBakke = h * 0.84, band = h * 0.07;
+    const SOL = "#e0a100", IR = F.f1;
+    const to = (navn, tall, x, y, just = "center") => {
+      c.fillStyle = F.blekk; c.font = "11px " + Sim.SANS; c.textAlign = just; c.textBaseline = "middle";
+      Sim.hold(l, navn, x, y - 7); c.font = "600 12px " + Sim.MONO; Sim.hold(l, komma(tall, 0), x, y + 7);
+    };
+    c.fillStyle = F.f2; c.globalAlpha = 0.08 + 0.3 * f; c.fillRect(0, yAtm - band, b, 2 * band); c.globalAlpha = 1;
+    c.fillStyle = a > 0.45 ? "#e8eef2" : "#5f7d4e"; c.fillRect(0, yBakke, b, h - yBakke);
+    c.fillStyle = a > 0.45 ? "#46505a" : "#ffffff"; c.font = "12px " + Sim.SANS; c.textAlign = "left"; c.textBaseline = "middle";
+    c.fillText(`bakken: ${komma(T, 1)} K = ${C_(T)}`, 10, yBakke + (h - yBakke) * 0.3);
+    c.fillText(`bakken stråler ${komma(s.bakke, 0)} W/m²`, 10, yBakke + (h - yBakke) * 0.7);
+    c.fillStyle = F.dempet; c.fillText("verdensrommet", 8, 12);
+    c.fillStyle = F.blekk; c.font = "600 12px " + Sim.SANS; c.textAlign = "right";
+    c.fillText(`inn ${komma(s.inn, 0)} W/m², ut ${komma(s.ut, 0)} W/m²`, b - 8, 12);
+    const xs = b * 0.1, xr = b * 0.28, xb = b * 0.55, xg = xb + (s.atmAbs > 0.5 ? w(s.atmAbs) / 2 + 3 : 0) + w(s.gjennom) / 2, xn = b * 0.9, yn = yTopp - 17;
+    pil(c, xs, yTopp, xs, yBakke, w(s.inn), SOL, "", F); to("inn", s.inn, xs, yn);
+    pil(c, xr, yBakke - 2, xr, yTopp, w(s.refl), SOL, "", F); to("reflektert", s.refl, xr, yn);
+    if (s.atmAbs > 0.5) { pil(c, xb, yBakke, xb, yAtm, w(s.atmAbs), IR, "", F); to("absorberes", s.atmAbs, xb - w(s.atmAbs) / 2 - 7, (yAtm + band + yBakke) / 2, "right"); }
+    if (s.gjennom > 0.5) { pil(c, xg, yBakke, xg, yTopp, w(s.gjennom), IR, "", F); to("rett ut", s.gjennom, xg, yn); }
+    if (s.atm > 0.5) {
+      pil(c, xn, yAtm - band, xn, yTopp, w(s.atm), IR, "", F); to("opp", s.atm, xn, yn);
+      pil(c, xn, yAtm + band, xn, yBakke, w(s.atm), IR, "", F); to("tilbake", s.atm, xn - w(s.atm) / 2 - 7, (yAtm + band + yBakke) / 2, "right");
+    }
+    c.fillStyle = F.blekk; c.font = "11px " + Sim.SANS; c.textAlign = "right"; c.textBaseline = "middle";
+    c.fillText("atmosfæren", b - 8, yAtm - 7); c.fillText(`tar opp ${komma(100 * f, 0)} %`, b - 8, yAtm + 7);
   }
   function tegnGraf() {
     const l = graf, c = l.ctx, F = l.f;
