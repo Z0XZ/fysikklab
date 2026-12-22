@@ -1,10 +1,20 @@
 // Små figurer til oppgavegeneratoren (js/oppgaver/motor.js). Hver funksjon gir en SVG som tekst.
-// Figurene tegnes med currentColor, så de følger lys og mørk modus på siden og blir svarte på utskrift.
+// Omriss, piler og tekst tegnes med currentColor, så de følger lys og mørk modus på siden og blir svarte på utskrift.
+// Flatene har faste farger etter hva de viser: fyll("kloss"), fyll("bakke") og så videre. Fargene er lyse, så teksten
+// oppå kan leses, og omrisset gjør at figurene også virker i svart-hvitt. Mørk modus har egne farger i css/style.css (--fig-…).
 (function () {
   "use strict";
   const r1 = (x) => Math.round(x * 10) / 10;
   const rad = (v) => (v * Math.PI) / 180;
   const FONT = 'font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="14" fill="currentColor"';
+
+  const FARGE = {
+    kloss: "#f6b27e", kule: "#f7cf5e", hode: "#f3d3b8", vogn: "#a8cbee", vogn2: "#7fa9d6", bakke: "#dbe7c6", bord: "#e6cda6",
+    planet: "#a5d1bd", maane: "#d5d8de", vann: "#b7dcf3", metall: "#aeb9c6", metall2: "#e3e8ee", pluss: "#f5a39a", minus: "#9fc6f2",
+    nord: "#f0857b", syd: "#8fbcee", felt: "#d9e9fb", felt2: "#eef5fd", areal: "#bcd6f5", kurve: "#1d5fae", motstand: "#fbe6a8",
+  };
+  const fyll = (navn) => `fill="var(--fig-${navn}, ${FARGE[navn]})"`;
+  const strek = (navn) => `stroke="var(--fig-${navn}, ${FARGE[navn]})"`;
 
   function svg(b, h, innhold, tekst) {
     return `<svg class="opg-fig" viewBox="0 0 ${b} ${h}" width="${b}" height="${h}" role="img" aria-label="${tekst}" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round">${innhold}</svg>`;
@@ -20,7 +30,7 @@
       `<polygon points="${p.map((q) => q.map(r1).join(",")).join(" ")}" fill="currentColor" stroke="none"/>`;
   }
   const kloss = (b, h, etikett = "") =>
-    `<rect x="${-b / 2}" y="${-h / 2}" width="${b}" height="${h}" rx="2" fill="currentColor" fill-opacity=".09"/>` + (etikett ? tekst(0, 1, etikett) : "");
+    `<rect x="${-b / 2}" y="${-h / 2}" width="${b}" height="${h}" rx="2" ${fyll("kloss")}/>` + (etikett ? tekst(0, 1, etikett) : "");
 
   // Kloss på et skråplan med helningsvinkel vinkel (grader). pil: "opp" (en kraft F oppover langs planet) eller ingen.
   function skraaplan({ vinkel, pil: retning = "", etikett = "m" }) {
@@ -29,7 +39,7 @@
     const A = [B[0] - L, B[1]], C = [B[0] - L, B[1] - L * Math.tan(a)];
     const u = [Math.cos(a), Math.sin(a)], n = [Math.sin(a), -Math.cos(a)];
     const len = L / Math.cos(a), P = [C[0] + u[0] * 0.45 * len + n[0] * 16, C[1] + u[1] * 0.45 * len + n[1] * 16];
-    let s = `<polygon points="${[A, B, C].map((q) => q.map(r1).join(",")).join(" ")}" fill="currentColor" fill-opacity=".04"/>`;
+    let s = `<polygon points="${[A, B, C].map((q) => q.map(r1).join(",")).join(" ")}" ${fyll("bakke")}/>`;
     s += `<line x1="10" y1="${B[1]}" x2="330" y2="${B[1]}" stroke-width="1"/>`;
     const r = 40, E = [B[0] - r * Math.cos(a), B[1] - r * Math.sin(a)];
     s += `<path d="M${B[0] - r} ${B[1]} A${r} ${r} 0 0 1 ${r1(E[0])} ${r1(E[1])}" stroke-width="1.2"/>`;
@@ -81,11 +91,11 @@
 
   // Kloss på et bord, med en snor over en trinse til et lodd som henger fritt
   function trinse({ m1 = "m₁", m2 = "m₂" } = {}) {
-    let s = `<rect x="20" y="92" width="225" height="10" fill="currentColor" fill-opacity=".09"/>`;
+    let s = `<rect x="20" y="92" width="225" height="10" ${fyll("bord")}/>`;
     s += `<line x1="40" y1="102" x2="40" y2="190"/><line x1="225" y1="102" x2="225" y2="190"/>`;
     s += `<g transform="translate(110 72)">${kloss(70, 40)}</g>` + tekst(110, 73, m1, "middle", 'font-style="italic"');
     s += `<line x1="245" y1="97" x2="262" y2="80" stroke-width="1.4"/>`;
-    s += `<circle cx="262" cy="80" r="14" fill="currentColor" fill-opacity=".06"/><circle cx="262" cy="80" r="2" fill="currentColor"/>`;
+    s += `<circle cx="262" cy="80" r="14" ${fyll("metall2")}/><circle cx="262" cy="80" r="2" fill="currentColor"/>`;
     s += `<line x1="145" y1="66" x2="262" y2="66" stroke-width="1.4"/><line x1="276" y1="80" x2="276" y2="140" stroke-width="1.4"/>`;
     s += `<g transform="translate(276 158)">${kloss(36, 36)}</g>` + tekst(276, 159, m2, "middle", 'font-style="italic"');
     return svg(320, 200, s, "Kloss på et bord med en snor over en trinse til et lodd som henger fritt");
@@ -97,7 +107,7 @@
     const Y1 = y(h1), Y2 = y(h2);
     let s = `<line x1="10" y1="175" x2="330" y2="175" stroke-width="1"/>`;
     s += `<path d="M40 ${r1(Y1)} C 95 ${r1(Y1)}, 105 172, 160 172 S 250 ${r1(Y2)}, 290 ${r1(Y2)}" stroke-width="2"/>`;
-    s += `<circle cx="40" cy="${r1(Y1 - 9)}" r="8" fill="currentColor" fill-opacity=".25"/>`;
+    s += `<circle cx="40" cy="${r1(Y1 - 9)}" r="8" ${fyll("kule")}/>`;
     s += `<line x1="22" y1="175" x2="22" y2="${r1(Y1)}" stroke-width="1" stroke-dasharray="3 3"/>` + tekst(14, (175 + Y1) / 2, e1, "end", 'font-style="italic"');
     if (h2 > 0) {
       s += `<circle cx="290" cy="${r1(Y2)}" r="3" fill="currentColor"/>`;
@@ -109,7 +119,7 @@
   // To lodd som henger i hver sin ende av en snor over en trinse (Atwoods maskin)
   function atwood({ m1 = "m₁", m2 = "m₂" } = {}) {
     let s = `<line x1="110" y1="12" x2="190" y2="12" stroke-width="2.5"/><line x1="150" y1="12" x2="150" y2="36" stroke-width="1.4"/>`;
-    s += `<circle cx="150" cy="50" r="22" fill="currentColor" fill-opacity=".06"/><circle cx="150" cy="50" r="2.5" fill="currentColor"/>`;
+    s += `<circle cx="150" cy="50" r="22" ${fyll("metall2")}/><circle cx="150" cy="50" r="2.5" fill="currentColor"/>`;
     s += `<line x1="128" y1="50" x2="128" y2="150" stroke-width="1.4"/><line x1="172" y1="50" x2="172" y2="110" stroke-width="1.4"/>`;
     s += `<g transform="translate(128 170)">${kloss(42, 40)}</g>` + tekst(128, 171, m1, "middle", 'font-style="italic"');
     s += `<g transform="translate(172 126)">${kloss(34, 32)}</g>` + tekst(172, 127, m2, "middle", 'font-style="italic"');
@@ -135,7 +145,7 @@
     s += tekst(X0 - 6, Y0 + 11, "0", "end", 'font-size="11"');
     s += pil(X0, Y0, X0 + B + 16, Y0, 1.4) + pil(X0, Y0, X0, Y0 - H - 16, 1.4);
     s += tekst(X0 + B + 14, Y0 - 12, xEtikett, "end", 'font-size="12"') + tekst(X0 + 8, Y0 - H - 14, yEtikett, "start", 'font-size="12"');
-    s += `<polyline points="${punkter.map(([x, y]) => `${r1(px(x))},${r1(py(y))}`).join(" ")}" stroke-width="2.6"/>`;
+    s += `<polyline points="${punkter.map(([x, y]) => `${r1(px(x))},${r1(py(y))}`).join(" ")}" ${strek("kurve")} stroke-width="2.6"/>`;
     return svg(380, 222, s, aria);
   }
 
@@ -144,7 +154,7 @@
   // Resistor (rektangel) med midtpunkt (x, y), liggende eller stående, og etikett
   function motstand(x, y, liggende, etikett, side = "") {
     const b = liggende ? 44 : 16, h = liggende ? 16 : 44;
-    let s = `<rect x="${r1(x - b / 2)}" y="${r1(y - h / 2)}" width="${b}" height="${h}" fill="currentColor" fill-opacity=".06"/>`;
+    let s = `<rect x="${r1(x - b / 2)}" y="${r1(y - h / 2)}" width="${b}" height="${h}" ${fyll("motstand")}/>`;
     if (etikett) s += liggende ? tekst(x, y - 20, etikett) : side === "v" ? tekst(x - 14, y, etikett, "end") : tekst(x + 14, y, etikett, "start");
     return s;
   }
@@ -211,7 +221,7 @@
     for (let x = x1 + 6; x < x2; x += 12) s += `<line x1="${x}" y1="${y}" x2="${x + 8}" y2="${y - 8}" stroke-width=".8"/>`;
     return s;
   };
-  const kule = (x, y, r = 9, ekstra = "") => `<circle cx="${r1(x)}" cy="${r1(y)}" r="${r}" fill="currentColor" fill-opacity=".25" ${ekstra}/>`;
+  const kule = (x, y, r = 9, ekstra = "") => `<circle cx="${r1(x)}" cy="${r1(y)}" r="${r}" ${fyll("kule")} ${ekstra}/>`;
 
   // Lodd som henger i to snorer festet i taket. a og b er vinklene mellom snorene og taket (grader).
   function snorer({ a, b, etikett = "m" }) {
@@ -238,7 +248,7 @@
     let s = `<line x1="10" y1="${Y0}" x2="340" y2="${Y0}" stroke-width="1.2"/>`;
     const start = P(0);
     if (h) {
-      s += `<rect x="36" y="${r1(start[1])}" width="${X0 - 36}" height="${r1(Y0 - start[1])}" fill="currentColor" fill-opacity=".09"/>`;
+      s += `<rect x="36" y="${r1(start[1])}" width="${X0 - 36}" height="${r1(Y0 - start[1])}" ${fyll("bord")}/>`;
       s += `<line x1="24" y1="${r1(start[1])}" x2="24" y2="${Y0}" stroke-width="1" stroke-dasharray="3 3"/>` + tekst(18, (start[1] + Y0) / 2, "h", "end", 'font-style="italic"');
     }
     const pk = []; for (let i = 0; i <= 40; i++) pk.push(P((tl * i) / 40));
@@ -260,11 +270,11 @@
     let s = "";
     if (type === "bane") {
       s += `<circle cx="${C[0]}" cy="${C[1]}" r="${R}" stroke-width="2.2"/><line x1="15" y1="${C[1] + R}" x2="335" y2="${C[1] + R}" stroke-width="2.2"/>`;
-      s += `<rect x="${C[0] - 16}" y="${C[1] - R + 3}" width="32" height="16" rx="3" fill="currentColor" fill-opacity=".25"/>`;
+      s += `<rect x="${C[0] - 16}" y="${C[1] - R + 3}" width="32" height="16" rx="3" ${fyll("vogn")}/>`;
     } else {
       s += `<circle cx="${C[0]}" cy="${C[1]}" r="${R}" stroke-width="1" stroke-dasharray="4 4"/><circle cx="${C[0]}" cy="${C[1]}" r="3" fill="currentColor"/>`;
       s += `<line x1="${C[0]}" y1="${C[1]}" x2="${C[0]}" y2="${C[1] - R + 8}" stroke-width="1.4"/>`;
-      s += type === "botte" ? `<path d="M${C[0] - 13} ${C[1] - R + 8} L${C[0] + 13} ${C[1] - R + 8} L${C[0] + 9} ${C[1] - R - 12} L${C[0] - 9} ${C[1] - R - 12} Z" fill="currentColor" fill-opacity=".25"/>` : kule(C[0], C[1] - R);
+      s += type === "botte" ? `<path d="M${C[0] - 13} ${C[1] - R + 8} L${C[0] + 13} ${C[1] - R + 8} L${C[0] + 9} ${C[1] - R - 12} L${C[0] - 9} ${C[1] - R - 12} Z" ${fyll("vann")}/>` : kule(C[0], C[1] - R);
     }
     s += `<line x1="${C[0]}" y1="${C[1]}" x2="${C[0] + R}" y2="${C[1]}" stroke-width="1" stroke-dasharray="3 3"/>` + tekst(C[0] + R / 2, C[1] - 10, "r", "middle", 'font-style="italic"');
     const aria = { bane: "Vogn på toppen av en loop med radius r", snor: "Kule som svinges i en loddrett sirkel i en snor med lengde r", botte: "Bøtte som svinges i en loddrett sirkel med radius r" }[type];
@@ -274,7 +284,7 @@
   // Bil på toppen av en bakketopp formet som en sirkelbue
   function bakketopp() {
     let s = `<path d="M15 110 A260 260 0 0 1 335 110" stroke-width="2.2"/>`;
-    s += `<rect x="153" y="31" width="44" height="16" rx="4" fill="currentColor" fill-opacity=".25"/><circle cx="163" cy="49" r="5" fill="currentColor"/><circle cx="187" cy="49" r="5" fill="currentColor"/>`;
+    s += `<rect x="153" y="31" width="44" height="16" rx="4" ${fyll("vogn")}/><circle cx="163" cy="49" r="5" fill="currentColor"/><circle cx="187" cy="49" r="5" fill="currentColor"/>`;
     s += stiplet(175, 60, 175, 125) + tekst(183, 85, "r", "start", 'font-style="italic"') + tekst(183, 103, "(mot sentrum)", "start", 'font-size="11"');
     return svg(350, 130, s, "Bil på toppen av en bakketopp som er formet som en sirkelbue med radius r");
   }
@@ -284,7 +294,7 @@
     const a = rad(Math.max(5, Math.min(40, vinkel))), Y = 170, X0 = 70, L = 250;
     const E = [X0 + L * Math.cos(a), Y - L * Math.sin(a)], M = [X0 + 0.55 * L * Math.cos(a), Y - 0.55 * L * Math.sin(a)];
     let s = `<line x1="10" y1="${Y}" x2="340" y2="${Y}" stroke-width="1"/>`;
-    s += `<polygon points="${X0},${Y} ${r1(E[0])},${r1(E[1])} ${r1(E[0])},${Y}" fill="currentColor" fill-opacity=".05"/>`;
+    s += `<polygon points="${X0},${Y} ${r1(E[0])},${r1(E[1])} ${r1(E[0])},${Y}" ${fyll("bakke")}/>`;
     s += `<line x1="${X0}" y1="${Y}" x2="${r1(E[0])}" y2="${r1(E[1])}" stroke-width="2.2"/>`;
     s += `<g transform="translate(${r1(M[0] + 15 * Math.sin(a))} ${r1(M[1] - 15 * Math.cos(a))}) rotate(${r1(-vinkel)})">${kloss(56, 26)}</g>`;
     s += bue(X0, Y, 46, -a, 0) + tekst(X0 + 62 * Math.cos(a / 2), Y - 62 * Math.sin(a / 2), etikett);
@@ -320,7 +330,7 @@
   // To parallelle plater med homogent felt (+ øverst). bane: et elektron som kommer inn fra venstre og bøyes mot plussplata.
   function plater({ bane = false } = {}) {
     const X1 = 70, X2 = 290, Y1 = 40, Y2 = 150;
-    let s = `<rect x="${X1}" y="${Y1 - 8}" width="${X2 - X1}" height="8" fill="currentColor" fill-opacity=".25"/><rect x="${X1}" y="${Y2}" width="${X2 - X1}" height="8" fill="currentColor" fill-opacity=".25"/>`;
+    let s = `<rect x="${X1}" y="${Y1 - 8}" width="${X2 - X1}" height="8" ${fyll("pluss")}/><rect x="${X1}" y="${Y2}" width="${X2 - X1}" height="8" ${fyll("minus")}/>`;
     s += tekst(X2 + 14, Y1 - 4, "+", "middle", 'font-size="18"') + tekst(X2 + 14, Y2 + 4, "−", "middle", 'font-size="18"');
     for (let x = X1 + 25; x < X2; x += 45) s += pil(x, Y1 + 6, x, Y2 - 6, 1) ;
     s += tekst(X1 + 20 - 14, (Y1 + Y2) / 2 - 22, "E", "end", 'font-style="italic"');
@@ -338,10 +348,12 @@
   }
 
   // To punktladninger på en linje og punktet P mellom dem. p er hvor langt P ligger fra Q₁ (andel av avstanden).
+  // Står fortegnet i etiketten, får ladningen farge etter det
+  const ladet = (q) => (/[−-]/.test(q) ? "minus" : q.includes("+") ? "pluss" : "kule");
   function ladninger({ q1 = "Q₁", q2 = "Q₂", p = 0.5 }) {
     const X1 = 50, X2 = 300, Y = 70, xp = X1 + p * (X2 - X1);
     let s = `<line x1="${X1}" y1="${Y}" x2="${X2}" y2="${Y}" stroke-width="1" stroke-dasharray="4 4"/>`;
-    s += `<circle cx="${X1}" cy="${Y}" r="13" fill="currentColor" fill-opacity=".15"/><circle cx="${X2}" cy="${Y}" r="13" fill="currentColor" fill-opacity=".15"/>`;
+    s += `<circle cx="${X1}" cy="${Y}" r="13" ${fyll(ladet(q1))}/><circle cx="${X2}" cy="${Y}" r="13" ${fyll(ladet(q2))}/>`;
     s += tekst(X1, Y - 28, q1) + tekst(X2, Y - 28, q2) + `<circle cx="${r1(xp)}" cy="${Y}" r="3.5" fill="currentColor"/>` + tekst(xp, Y - 18, "P", "middle", 'font-style="italic"');
     return svg(350, 100, s, "To punktladninger på en linje med punktet P mellom dem");
   }
@@ -352,8 +364,8 @@
     let s = "";
     for (let x = 85; x < 330; x += 40) for (const y of [62, 128]) s += `<g stroke-width="1" stroke-opacity=".55"><line x1="${x - 5}" y1="${y - 5}" x2="${x + 5}" y2="${y + 5}"/><line x1="${x - 5}" y1="${y + 5}" x2="${x + 5}" y2="${y - 5}"/></g>`;
     s += `<line x1="${X0}" y1="${Y1}" x2="335" y2="${Y1}" stroke-width="2"/><line x1="${X0}" y1="${Y2}" x2="335" y2="${Y2}" stroke-width="2"/>`;
-    s += ledning(X0, Y1, X0, 73) + `<rect x="${X0 - 8}" y="73" width="16" height="44" fill="currentColor" fill-opacity=".06"/>` + ledning(X0, 117, X0, Y2) + tekst(X0 - 14, 95, "R", "end", 'font-style="italic"');
-    s += `<rect x="${XS - 5}" y="${Y1 - 10}" width="10" height="${Y2 - Y1 + 20}" fill="currentColor" fill-opacity=".35"/>`;
+    s += ledning(X0, Y1, X0, 73) + `<rect x="${X0 - 8}" y="73" width="16" height="44" ${fyll("motstand")}/>` + ledning(X0, 117, X0, Y2) + tekst(X0 - 14, 95, "R", "end", 'font-style="italic"');
+    s += `<rect x="${XS - 5}" y="${Y1 - 10}" width="10" height="${Y2 - Y1 + 20}" ${fyll("metall")}/>`;
     s += pil(XS + 10, 95, XS + 60, 95) + tekst(XS + 66, 95, "v", "start", 'font-style="italic"');
     s += `<line x1="${XS - 22}" y1="${Y1}" x2="${XS - 22}" y2="${Y2}" stroke-width="1" stroke-dasharray="3 3"/>` + tekst(XS - 28, 75, "L", "end", 'font-style="italic"');
     s += tekst(330, 20, "B inn i arket", "end", 'font-size="12"');
@@ -362,7 +374,7 @@
 
   // Ladd partikkel som kommer inn i et magnetfelt (inn i arket) og går i en halvsirkel
   function magnetbane() {
-    let s = `<rect x="120" y="10" width="220" height="190" fill="currentColor" fill-opacity=".03" stroke-width="1"/>`;
+    let s = `<rect x="120" y="10" width="220" height="190" ${fyll("felt")} stroke-width="1"/>`;
     for (let x = 140; x < 340; x += 32) for (let y = 28; y < 200; y += 32) s += `<g stroke-width="1" stroke-opacity=".55"><line x1="${x - 4}" y1="${y - 4}" x2="${x + 4}" y2="${y + 4}"/><line x1="${x - 4}" y1="${y + 4}" x2="${x + 4}" y2="${y - 4}"/></g>`;
     const Y = 180, R = 75, C = [120, Y - R];
     s += kule(40, Y, 6) + pil(48, Y, 110, Y, 1.8) + tekst(78, Y + 14, "v", "middle", 'font-style="italic"');
@@ -373,6 +385,6 @@
   }
 
   // Byggesteinene, til figurer som bare brukes i én oppgave (for eksempel i eksamensoppgavene)
-  const deler = { svg, tekst, pil, kule, ledning, stiplet, r1 };
+  const deler = { svg, tekst, pil, kule, ledning, stiplet, r1, fyll, strek };
   window.OPPG_FIGUR = { deler, skraaplan, trekk, trinse, bakke, atwood, graf, krets, snorer, kast, loop, bakketopp, dosert, kjegle, pendel, plater, ladninger, skinner, magnetbane };
 })();

@@ -12,7 +12,7 @@
 (function () {
   "use strict";
   const { mal, tall: T, medEnhet: ME } = OPPG;
-  const FIG = OPPG_FIGUR, { svg, tekst: txt, pil, kule, r1 } = FIG.deler;
+  const FIG = OPPG_FIGUR, { svg, tekst: txt, pil, kule, r1, fyll } = FIG.deler;
   const RAD = Math.PI / 180, sin = (v) => Math.sin(v * RAD), cos = (v) => Math.cos(v * RAD), grader = (x) => x / RAD;
   const JORDA = { M: 5.97e24, R: 6.37e6 };
   const KAP = {
@@ -99,9 +99,9 @@
 
   // Ionebane i et magnetfelt (inn i arket): ionet kommer inn fra venstre gjennom en åpning
   function figMasse() {
-    let s = `<rect x="150" y="20" width="190" height="170" fill="currentColor" fill-opacity=".05" stroke-width="1"/>`;
+    let s = `<rect x="150" y="20" width="190" height="170" ${fyll("felt")} stroke-width="1"/>`;
     for (let x = 175; x < 340; x += 35) for (let y = 45; y < 190; y += 35) s += `<g stroke-width="1" stroke-opacity=".55"><line x1="${x - 5}" y1="${y - 5}" x2="${x + 5}" y2="${y + 5}"/><line x1="${x - 5}" y1="${y + 5}" x2="${x + 5}" y2="${y - 5}"/></g>`;
-    s += `<rect x="30" y="80" width="6" height="90" fill="currentColor" fill-opacity=".35"/><rect x="100" y="80" width="6" height="40" fill="currentColor" fill-opacity=".35"/><rect x="100" y="132" width="6" height="38" fill="currentColor" fill-opacity=".35"/>`;
+    s += `<rect x="30" y="80" width="6" height="90" ${fyll("pluss")}/><rect x="100" y="80" width="6" height="40" ${fyll("minus")}/><rect x="100" y="132" width="6" height="38" ${fyll("minus")}/>`;
     s += txt(33, 70, "+") + txt(103, 70, "−") + txt(68, 190, "U", "middle", 'font-style="italic"');
     s += kule(48, 126, 5) + pil(60, 126, 140, 126, 1.6) + txt(120, 140, "v", "middle", 'font-style="italic"');
     s += txt(330, 205, "B inn i arket", "end", 'font-size="12"');
@@ -369,7 +369,7 @@
     const raskere = v0 > vt;
     const t = (x) => String(Number(x));
     const fig = (() => {
-      let g = `<rect x="20" y="130" width="300" height="95" fill="currentColor" fill-opacity=".03" stroke-width="1"/>`;
+      let g = `<rect x="20" y="130" width="300" height="95" ${fyll("felt")} stroke-width="1"/>`;
       for (let x = 40; x < 320; x += 30) for (let yy = 148; yy < 225; yy += 28) g += `<circle cx="${x}" cy="${yy}" r="2.2" fill="currentColor" stroke="none" opacity=".6"/>`;
       g += `<rect x="130" y="15" width="80" height="70" stroke-width="2.4"/>`;
       g += txt(170, 50, "m, R", "middle", "");

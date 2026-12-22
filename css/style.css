@@ -40,6 +40,10 @@
     --t-okt: #cfa0f0;
     --t-rep: #dcc76a;
     --t-begrep: #f29abd;
+    /* flatene i oppgavefigurene (js/oppgaver/figurer.js) */
+    --fig-kloss: #a85a24; --fig-kule: #a07a12; --fig-hode: #8a6a50; --fig-vogn: #2f5f92; --fig-vogn2: #24496f; --fig-bakke: #3d4f2c; --fig-bord: #6b5230;
+    --fig-planet: #2c6e58; --fig-maane: #525b69; --fig-vann: #23577a; --fig-metall: #5d6a7b; --fig-metall2: #333e4f; --fig-pluss: #a3423a; --fig-minus: #2f63a0;
+    --fig-nord: #b0443b; --fig-syd: #2f63a0; --fig-felt: #1f3450; --fig-felt2: #1a2738; --fig-areal: #2b4f7c; --fig-kurve: #7db4ff; --fig-motstand: #6b5a1c;
   }
 }
 
@@ -59,6 +63,9 @@
   --t-okt: #cfa0f0;
   --t-rep: #dcc76a;
   --t-begrep: #f29abd;
+  --fig-kloss: #a85a24; --fig-kule: #a07a12; --fig-hode: #8a6a50; --fig-vogn: #2f5f92; --fig-vogn2: #24496f; --fig-bakke: #3d4f2c; --fig-bord: #6b5230;
+  --fig-planet: #2c6e58; --fig-maane: #525b69; --fig-vann: #23577a; --fig-metall: #5d6a7b; --fig-metall2: #333e4f; --fig-pluss: #a3423a; --fig-minus: #2f63a0;
+  --fig-nord: #b0443b; --fig-syd: #2f63a0; --fig-felt: #1f3450; --fig-felt2: #1a2738; --fig-areal: #2b4f7c; --fig-kurve: #7db4ff; --fig-motstand: #6b5a1c;
 }
 
 :root[data-tema="lys"] { color-scheme: light; }

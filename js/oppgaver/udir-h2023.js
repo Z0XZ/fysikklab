@@ -14,10 +14,10 @@
     valg: ["<i>t</i><sub>1</sub> &lt; <i>t</i><sub>0</sub>", "<i>t</i><sub>1</sub> = <i>t</i><sub>0</sub>", "<i>t</i><sub>1</sub> &gt; <i>t</i><sub>0</sub>", "Det er umulig å vite om kastet tar kortere, like lang eller lengre tid."], riktig: 2, kap: KAP.to,
     forklaring: "Flytida er t = 2v sin α / g. Siden α &lt; 45°, er 2α &lt; 90°, og da er sin 2α &gt; sin α. Den loddrette startfarten blir større, så t<sub>1</sub> &gt; t<sub>0</sub>." });
   // c og d) Bil og ball, sett ovenfra
-  const bil = (x, y, stiplet_) => `<rect x="${x}" y="${y}" width="34" height="16" rx="6" fill="currentColor" fill-opacity="${stiplet_ ? ".08" : ".25"}"${stiplet_ ? ' stroke-dasharray="3 2"' : ""}/>`;
-  const figC = svg(150, 80, `<rect x="14" y="8" width="44" height="22" rx="7" fill="currentColor" fill-opacity=".15"/>` + txt(36, 20, "Bil", "middle") + pil(58, 22, 118, 22, 1.2) + txt(124, 18, "v", "start", it) + kule(30, 38, 4) + txt(38, 46, "Ball", "start", 'font-size="11"') + pil(30, 44, 30, 74, 1.2),
+  const bil = (x, y, stiplet_) => `<rect x="${x}" y="${y}" width="34" height="16" rx="6" ${U.fyll("vogn")}${stiplet_ ? ' stroke-dasharray="3 2"' : ""}/>`;
+  const figC = svg(150, 80, `<rect x="14" y="8" width="44" height="22" rx="7" ${U.fyll("vogn")}/>` + txt(36, 20, "Bil", "middle") + pil(58, 22, 118, 22, 1.2) + txt(124, 18, "v", "start", it) + kule(30, 38, 4) + txt(38, 46, "Ball", "start", 'font-size="11"') + pil(30, 44, 30, 74, 1.2),
     "Sett ovenfra: Bilen kjører mot høyre med farten v. Ballen kastes ut av vinduet vinkelrett på fartsretningen, altså rett ut til siden.");
-  const bilAlt = (bx, navn) => svg(180, 80, bil(14, 12, true) + `<circle cx="31" cy="34" r="4" fill="none" stroke-dasharray="2 2"/>` + bil(110, 12, false) + `<circle cx="${bx}" cy="64" r="4.5" fill="currentColor" fill-opacity=".7"/>`, navn);
+  const bilAlt = (bx, navn) => svg(180, 80, bil(14, 12, true) + `<circle cx="31" cy="34" r="4" fill="none" stroke-dasharray="2 2"/>` + bil(110, 12, false) + `<circle cx="${bx}" cy="64" r="4.5" ${U.fyll("kule")}/>`, navn);
   const cAlt = [
     bilAlt(8, "Alternativ A: Ballen lander bak stedet der den ble kastet."),
     bilAlt(72, "Alternativ B: Ballen lander et stykke framover, men bak bilen."),
@@ -31,9 +31,9 @@
     valg: cAlt, riktig: 1, kap: KAP.to,
     forklaring: "Ballen har fortsatt farten v framover når den kastes, men luftmotstanden bremser den. Ballen kommer derfor kortere fram enn bilen, men lander et stykke framover fra stedet der den ble kastet (B)." });
   // e) Kloss opp og ned et skråplan
-  const figE = svg(200, 70, linje(10, 62, 60, 62, 'stroke-width="2"') + `<path d="M60 62 Q 70 62 80 57" stroke-width="2"/>` + linje(80, 57, 190, 8, 'stroke-width="2"') + `<rect x="126" y="19" width="18" height="12" fill="currentColor" fill-opacity=".6" transform="rotate(-24 135 31)"/>` + pil(150, 16, 168, 8, 1),
+  const figE = svg(200, 70, linje(10, 62, 60, 62, 'stroke-width="2"') + `<path d="M60 62 Q 70 62 80 57" stroke-width="2"/>` + linje(80, 57, 190, 8, 'stroke-width="2"') + `<rect x="126" y="19" width="18" height="12" ${U.fyll("kloss")} transform="rotate(-24 135 31)"/>` + pil(150, 16, 168, 8, 1),
     "En kloss glir oppover et skråplan.");
-  const vtGraf = (d, navn) => svg(150, 100, pil(14, 92, 14, 6, 1) + linje(14, 50, 140, 50, 'stroke-width="1"') + txt(22, 14, "Fart", "start", 'font-size="11"') + txt(140, 44, "Tid", "end", 'font-size="11"') + `<path d="${d}" stroke-width="2"/>`, navn);
+  const vtGraf = (d, navn) => svg(150, 100, pil(14, 92, 14, 6, 1) + linje(14, 50, 140, 50, 'stroke-width="1"') + txt(22, 14, "Fart", "start", 'font-size="11"') + txt(140, 44, "Tid", "end", 'font-size="11"') + `<path d="${d}" ${U.strek("kurve")} stroke-width="2"/>`, navn);
   const eAlt = [
     vtGraf("M16 14 L 56 50 L 132 82", "Alternativ A: To rette linjer. Farten avtar raskt til null og blir så negativ med en slakere linje."),
     vtGraf("M16 12 C 50 14, 60 40, 76 54 S 110 86, 132 88", "Alternativ B: En krum kurve som går fra positiv til negativ fart."),
@@ -59,17 +59,17 @@
   P.push({ figur: figG, sp: "En motorsyklist kjører med konstant banefart inni en vertikal loop. Figuren viser motorsykkelen i fire ulike posisjoner.<br>Ranger størrelsen på normalkraften fra underlaget på motorsykkelen i de fire ulike posisjonene fra minst til størst.",
     valg: ["1, 4, 2, 3", "1, 2, 4, 3", "4, 1, 3, 2", "4, 3, 1, 2"], riktig: 1, kap: KAP.sirkel,
     forklaring: "Med vinkelen φ målt fra toppen av loopen er N + mg cos φ = mv²/r, altså N = mv²/r − mg cos φ. Banefarten er konstant, så N er minst der cos φ er størst: toppen (1) &lt; posisjon 2 (cos φ ≈ 0,7) &lt; siden (4, cos φ = 0) &lt; bunnen (3, cos φ = −1)." });
-  const figH = svg(220, 110, `<circle cx="60" cy="70" r="34" fill="currentColor" fill-opacity=".2"/>` + txt(24, 34, "M", "end", it) + stiplet(60, 70, 196, 16) + kule(200, 14, 3) + txt(207, 12, "m", "start", it) + txt(132, 36, "d", "middle", it),
+  const figH = svg(220, 110, `<circle cx="60" cy="70" r="34" ${U.fyll("planet")}/>` + txt(24, 34, "M", "end", it) + stiplet(60, 70, 196, 16) + kule(200, 14, 3) + txt(207, 12, "m", "start", it) + txt(132, 36, "d", "middle", it),
     "En planet med masse M og en astronaut med masse m i avstanden d fra sentrum av planeten.");
   P.push({ figur: figH, sp: `En astronaut med masse <i>m</i> er i en avstand <i>d</i> fra sentrum av en planet med masse <i>M</i>. Både astronauten og planeten er langt unna alle andre himmellegemer.<br>Hva viser uttrykket ${br("γ<i>M</i>", "<i>d</i>²")}?`,
     valg: ["gravitasjonsfeltstyrken ved astronauten", "unnslipningsfarten til astronauten", "gravitasjonskraften på astronauten", "den potensielle energien til astronauten"], riktig: 0, kap: KAP.grav,
     forklaring: "Gravitasjonsfeltstyrken er g = G/m = γM/d². Gravitasjonskraften er γmM/d², og den potensielle energien er −γmM/d." });
-  const figI = svg(150, 120, `<circle cx="75" cy="68" r="44" fill="currentColor" fill-opacity=".2"/>` + `<rect x="69" y="16" width="12" height="9" fill="currentColor"/>` + txt(86, 14, "m", "start", it) + txt(26, 36, "M", "end", it) + stiplet(75, 68, 106, 99) + txt(96, 78, "R", "start", it) + `<path d="M40 22 A 50 50 0 0 1 112 20" stroke-width="1"/>` + pil(108, 18, 114, 22, 1),
+  const figI = svg(150, 120, `<circle cx="75" cy="68" r="44" ${U.fyll("planet")}/>` + `<rect x="69" y="16" width="12" height="9" ${U.fyll("kloss")}/>` + txt(86, 14, "m", "start", it) + txt(26, 36, "M", "end", it) + stiplet(75, 68, 106, 99) + txt(96, 78, "R", "start", it) + `<path d="M40 22 A 50 50 0 0 1 112 20" stroke-width="1"/>` + pil(108, 18, 114, 22, 1),
     "En planet med masse M og radius R som roterer. Et legeme med masse m ligger på overflata ved ekvator.");
   P.push({ figur: figI, sp: "En planet har masse <i>M</i> og radius <i>R</i>. Et legeme med masse <i>m</i> er i ro på planetens overflate ved ekvator. Planeten roterer svært fort, slik at normalkraften på legemet er halvparten av gravitasjonskraften.<br>Hva er riktig uttrykk for summen av kreftene på legemet?",
     valg: [`Σ<i>F</i> = ${br("2γ<i>mM</i>", "<i>R</i>²")}`, `Σ<i>F</i> = ${br("γ<i>mM</i>", "2<i>R</i>²")}`, `Σ<i>F</i> = ${br("γ<i>mM</i>", "4<i>R</i>²")}`, "Σ<i>F</i> = 0"], riktig: 1, kap: KAP.grav,
     forklaring: "Legemet følger planeten rundt i en sirkelbane, så kraftsummen er ikke null. Gravitasjonskraften G = γmM/R² peker inn mot sentrum, og normalkraften N = G/2 peker ut. ΣF = G − N = G/2 = γmM/(2R²)." });
-  const figJ = svg(200, 72, `<circle cx="24" cy="34" r="9" fill="currentColor" fill-opacity=".2"/>` + txt(24, 34, "A", "middle", 'font-size="11"') + txt(24, 14, "m", "middle", it) + txt(24, 60, "q", "middle", it) + stiplet(34, 34, 158, 34) + `<circle cx="172" cy="34" r="14" fill="currentColor" fill-opacity=".2"/>` + txt(172, 34, "B", "middle", 'font-size="11"') + txt(172, 64, "Q", "middle", it),
+  const figJ = svg(200, 72, `<circle cx="24" cy="34" r="9" ${U.fyll("kule")}/>` + txt(24, 34, "A", "middle", 'font-size="11"') + txt(24, 14, "m", "middle", it) + txt(24, 60, "q", "middle", it) + stiplet(34, 34, 158, 34) + `<circle cx="172" cy="34" r="14" ${U.fyll("kule")}/>` + txt(172, 34, "B", "middle", 'font-size="11"') + txt(172, 64, "Q", "middle", it),
     "Partikkel A med masse m og ladning q til venstre og partikkel B med ladning Q til høyre.");
   P.push({ figur: figJ, ingress: kode(["q = 1.5e-8", "Q = 2*q", "k = 8.99e9", "m = 0.00005", "", "t = 0", "r = 0.01          # Posisjon ved t = 0", "v = 0             # Fart ved t = 0", "dt = 0.0001", "", "while r < 0.1:", "    a =", "    v = v + a*dt", "    r = r + v*dt", "    t = t + dt", "print(v)"]),
     sp: "En partikkel A med masse <i>m</i> og ladning <i>q</i> slippes fra ro i nærheten av en annen partikkel B med ladning <i>Q</i>. Partikkel B holdes fast. Programmet regner ut farten til partikkel A når den er 0,1 meter fra B.<br>Hva er riktig kode for linje 12?",
@@ -87,7 +87,7 @@
   const P = U.h2023_1;
   // k) Ladd partikkel mellom plater
   const figK = (() => {
-    let t = `<rect x="80" y="14" width="110" height="6" fill="currentColor" fill-opacity=".4"/><rect x="80" y="84" width="110" height="6" fill="currentColor" fill-opacity=".4"/>`;
+    let t = `<rect x="80" y="14" width="110" height="6" ${U.fyll("metall")}/><rect x="80" y="84" width="110" height="6" ${U.fyll("metall")}/>`;
     for (let x = 88; x <= 182; x += 10) t += linje(x, 20, x, 84, 'stroke-width=".6" stroke-opacity=".6"');
     t += pil(182, 40, 182, 72, 1.2) + txt(196, 64, "E", "start", it) + kule(14, 52, 4) + pil(22, 52, 54, 52, 1.2) + txt(36, 42, sub("v", "0"), "middle", it) + `<path d="M18 52 L 80 52 Q 150 50 190 30 Q 215 18 245 4" stroke-width="1" stroke-dasharray="3 3"/>`;
     return svg(250, 100, t, "En partikkel kommer inn vannrett med farten v0 mellom to vannrette plater. Det elektriske feltet peker loddrett nedover. Den stiplede banen bøyer av oppover mellom platene.");
@@ -146,7 +146,7 @@
     valg: ["1 og 2", "1 og 3", "2 og 3", "1, 2 og 3"], riktig: 1, kap: KAP.ind,
     forklaring: "Feltet peker inn i papiret. Etter Lenz' lov motvirker den induserte strømmen endringen i fluks. 1: Fluksen inn i papiret avtar, så strømmen lager felt inn i papiret, altså med klokka. 2: Arealet i kretsen øker, så fluksen inn i papiret øker. Strømmen lager felt ut av papiret, altså mot klokka. 3: Fluksen inn i papiret avtar, så strømmen går med klokka." });
   // p) Romskip og to personer
-  const figP = svg(260, 120, stiplet(4, 30, 256, 30) + `<path d="M90 22 L 190 22 Q 214 22 226 30 Q 214 38 190 38 L 90 38 Z" fill="currentColor" fill-opacity=".2"/>` + `<path d="M90 22 L 78 12 L 102 22 M90 38 L 78 48 L 102 38" stroke-width="1.2"/>` + pil(150, 8, 90, 8, 0.8) + pil(150, 8, 226, 8, 0.8) +
+  const figP = svg(260, 120, stiplet(4, 30, 256, 30) + `<path d="M90 22 L 190 22 Q 214 22 226 30 Q 214 38 190 38 L 90 38 Z" ${U.fyll("vogn")}/>` + `<path d="M90 22 L 78 12 L 102 22 M90 38 L 78 48 L 102 38" stroke-width="1.2"/>` + pil(150, 8, 90, 8, 0.8) + pil(150, 8, 226, 8, 0.8) +
     linje(4, 96, 256, 96, 'stroke-width="2"') + `<circle cx="70" cy="70" r="5"/>` + linje(70, 75, 70, 90) + linje(70, 90, 64, 96) + linje(70, 90, 76, 96) + `<circle cx="190" cy="70" r="5"/>` + linje(190, 75, 190, 90) + linje(190, 90, 184, 96) + linje(190, 90, 196, 96) + pil(130, 110, 70, 110, 0.8) + pil(130, 110, 190, 110, 0.8),
     "Et romskip beveger seg parallelt med linja mellom to personer som står på jorda. Lengden av romskipet og avstanden mellom personene er markert med piler.");
   P.push({ figur: figP, sp: "Et romskip har svært høy fart i forhold til jorda. En romfarer om bord måler lengden av romskipet til å være <i>L</i><sub>0</sub>. Observert fra jorda er lengden av romskipet <i>L</i>. To personer på jorda måler at avstanden mellom dem er <i>D</i><sub>0</sub>. Observert fra romskipet er avstanden mellom personene <i>D</i>. Romskipet beveger seg parallelt med linja mellom de to personene.<br>Hva er riktig?",
@@ -163,7 +163,7 @@
   const psiGraf = (amp, navn, tittel) => {
     const x0 = 16, y0 = 104, b = 160, n = amp.length; let d = `M${x0} ${y0}`;
     for (let i = 0; i <= 400; i++) { const x = (i / 400) * b, k = Math.min(n - 1, Math.floor((x / b) * n)), s = Math.sin((Math.PI * x * n) / b); d += ` L${(x0 + x).toFixed(1)} ${(y0 - 80 * amp[k] * s * s).toFixed(1)}`; }
-    return svg(190, 128, pil(x0, y0 + 6, x0, 6, 1) + pil(x0, y0, x0 + b + 10, y0, 1) + txt(x0 + 6, 14, "|Ψ|²", "start", it) + txt(x0 + b + 8, y0 + 14, "x", "end", it) + txt(186, 14, tittel, "end", 'font-size="11"') + `<path d="${d}" stroke-width="1.6"/>`, navn);
+    return svg(190, 128, pil(x0, y0 + 6, x0, 6, 1) + pil(x0, y0, x0 + b + 10, y0, 1) + txt(x0 + 6, 14, "|Ψ|²", "start", it) + txt(x0 + b + 8, y0 + 14, "x", "end", it) + txt(186, 14, tittel, "end", 'font-size="11"') + `<path d="${d}" ${U.strek("kurve")} stroke-width="1.6"/>`, navn);
   };
   const figS = `<div class="opg-figurrad">${psiGraf([0.55, 0.55, 0.55, 0.55, 0.55, 0.55, 0.55], "Partikkel A: sju like høye topper jevnt fordelt over hele området.", "Partikkel A")}${psiGraf([0.18, 0.45, 0.85, 1, 0.75, 0.45, 0.18], "Partikkel B: sju topper der de midterste er høyest og de ytterste lavest.", "Partikkel B")}</div>`;
   P.push({ ingress: "Nedenfor ser du den kvadrerte av bølgefunksjonen til to kvantepartikler." + figS, sp: "Det er gitt to påstander:<br>1. Partikkel A har større uskarphet i posisjonen enn partikkel B.<br>2. Partikkel B har ingen uskarphet i bevegelsesmengde.<br>Hva er riktig?",
@@ -190,7 +190,7 @@
     pil(60, 92, 60, 140, 1.6) + txt(66, 136, "G", "start", it) + pil(60, 92, 82, 54, 1.6) + txt(88, 56, "S", "start", it) + pil(60, 92, 16, 92, 1.6) + txt(20, 78, sub("F", "e"), "start", it) +
     pil(160, 92, 160, 140, 1.6) + txt(154, 136, "G", "end", it) + pil(160, 92, 138, 54, 1.6) + txt(132, 56, "S", "end", it) + pil(160, 92, 204, 92, 1.6) + txt(200, 78, sub("F", "e"), "end", it),
     "Kreftene på kulene: tyngden G loddrett ned, snorkraften S langs snora mot opphengingspunktet og den elektriske kraften Fe vannrett bort fra den andre kula.");
-  const fig2b = svg(260, 130, `<path d="M40 30 L 180 30 L 220 52 L 180 74 L 40 74 Z" fill="currentColor" fill-opacity=".06"/>` + pil(60, 14, 140, 14, 1.2) + `<circle cx="150" cy="56" r="3"/>` + linje(150, 59, 150, 70) + txt(142, 62, "Albert", "end", 'font-size="11"') + linje(10, 120, 250, 120, 'stroke-width="4" stroke-opacity=".5"') + `<circle cx="130" cy="104" r="3"/>` + linje(130, 107, 130, 118) + txt(140, 100, "Bror", "start", 'font-size="11"'),
+  const fig2b = svg(260, 130, `<path d="M40 30 L 180 30 L 220 52 L 180 74 L 40 74 Z" ${U.fyll("vogn")}/>` + pil(60, 14, 140, 14, 1.2) + `<circle cx="150" cy="56" r="3"/>` + linje(150, 59, 150, 70) + txt(142, 62, "Albert", "end", 'font-size="11"') + linje(10, 120, 250, 120, 'stroke-width="4" stroke-opacity=".5"') + `<circle cx="130" cy="104" r="3"/>` + linje(130, 107, 130, 118) + txt(140, 100, "Bror", "start", 'font-size="11"'),
     "Et romskip med Albert om bord beveger seg mot høyre. Bror står på jorda.");
   udir("h2023", 2, { del: 1, kap: [KAP.el, KAP.rel, KAP.kvant, KAP.mag], typer: ["forklaring", "regning"], temaer: ["coulomb", "tid-og-lengde", "generell-relativitet", "fotoelektrisk-effekt", "magnetisk-kraft"] }, { tittel: "Ladde kuler, tidsforlengelse, fotoelektrisk effekt og kraft på leder", lag: () => ({
     tekst: "",
@@ -221,7 +221,7 @@
   const G = 6.67e-11, M = 5.974e24, R = 6371e3, rp = 12000e3, ra = 26000e3, vp = 6740;
   const fig3 = (() => {
     const s = 1 / 200e3, E = [84, 100], a = ((rp + ra) / 2) * s, b = Math.sqrt(rp * ra) * s, cx = E[0] - rp * s + a;
-    return svg(240, 200, `<circle cx="${E[0]}" cy="${E[1]}" r="${R * s}" fill="currentColor" fill-opacity=".25"/>` + `<circle cx="${E[0]}" cy="${E[1]}" r="${rp * s}" stroke-width="1" stroke-dasharray="3 3"/>` + `<ellipse cx="${cx}" cy="${E[1]}" rx="${a}" ry="${b}" stroke-width="1" stroke-dasharray="5 3"/>` +
+    return svg(240, 200, `<circle cx="${E[0]}" cy="${E[1]}" r="${R * s}" ${U.fyll("planet")}/>` + `<circle cx="${E[0]}" cy="${E[1]}" r="${rp * s}" stroke-width="1" stroke-dasharray="3 3"/>` + `<ellipse cx="${cx}" cy="${E[1]}" rx="${a}" ry="${b}" stroke-width="1" stroke-dasharray="5 3"/>` +
       kule(E[0] - rp * s, E[1], 4) + pil(E[0], E[1], E[0] + ra * s, E[1], 1) + txt(E[0] + 100, E[1] - 10, "26 000 km", "middle", 'font-size="11"') + pil(E[0], E[1], E[0] + rp * s * Math.cos(1.2), E[1] + rp * s * Math.sin(1.2), 1) + txt(E[0] + 16, E[1] + 70, "12 000 km", "start", 'font-size="11"'),
       "Jorda med den sirkelformede banen med radius 12 000 km (stiplet) og ellipsebanen (stiplet). Ellipsebanen starter der satellitten er, på venstre side av jorda i avstanden 12 000 km, og går ut til 26 000 km fra sentrum av jorda på høyre side.");
   })();
@@ -260,7 +260,7 @@
   // 4) Vindturbin
   const rho = 1.22, rb = 68, P4 = 3.45e6, vw = Math.cbrt(P4 / (0.45 * 0.5 * rho * Math.PI * rb * rb)), T4 = (2 * Math.PI * rb) / 70, E4 = P4 * T4;
   const epsEff = (3.2 * 100 * Math.PI) / Math.SQRT2;
-  const fig4 = svg(200, 150, `<rect x="40" y="8" width="120" height="30" fill="currentColor" fill-opacity=".18"/>` + txt(100, 28, "S", "middle") + `<rect x="40" y="112" width="120" height="30" fill="currentColor" fill-opacity=".18"/>` + txt(100, 132, "N", "middle") +
+  const fig4 = svg(200, 150, `<rect x="40" y="8" width="120" height="30" ${U.fyll("syd")}/>` + txt(100, 28, "S", "middle") + `<rect x="40" y="112" width="120" height="30" ${U.fyll("nord")}/>` + txt(100, 132, "N", "middle") +
     [60, 80, 100, 120, 140].map((x) => pil(x, 112, x, 40, 0.6)).join("") + `<path d="M58 84 L 92 62 L 146 66 L 112 88 Z" stroke-width="2"/>` + linje(20, 75, 75, 75, 'stroke-width="1.4"') + linje(129, 75, 186, 75, 'stroke-width="1.4"'),
     "En forenklet generator: en rektangulær ledersløyfe som roterer om en vannrett aksel mellom en nordpol nederst og en sørpol øverst. Magnetfeltet peker oppover fra N mot S.");
   udir("h2023", 4, { del: 2, kap: [KAP.to, KAP.ind], typer: ["regning", "forklaring"], temaer: ["generator-transformator", "induksjon"] }, { tittel: "Vindturbin og generator", lag: () => ({
@@ -301,7 +301,7 @@
     while (y >= 0) { const v = Math.hypot(vx, vy); vx -= (fr * vx) / v * dt; vy -= (g / 2 + (fr * vy) / v) * dt; x += vx * dt; y += vy * dt; pts.push([x, y]); }
     return pts;
   };
-  const fig5 = svg(260, 150, `<path d="M20 130 L 200 130 L 250 40 L 70 40 Z" fill="currentColor" fill-opacity=".08"/>` + linje(200, 130, 220, 145, 'stroke-width="1"') + linje(20, 130, 40, 145, 'stroke-width="1"') + linje(40, 145, 220, 145, 'stroke-width="1"') +
+  const fig5 = svg(260, 150, `<path d="M20 130 L 200 130 L 250 40 L 70 40 Z" ${U.fyll("bakke")}/>` + linje(200, 130, 220, 145, 'stroke-width="1"') + linje(20, 130, 40, 145, 'stroke-width="1"') + linje(40, 145, 220, 145, 'stroke-width="1"') +
     pil(70, 130, 240, 130, 1.2) + txt(244, 134, "x", "start", it) + pil(70, 130, 116, 46, 1.2) + txt(112, 40, "y", "end", it) + kule(70, 130, 4) + pil(70, 130, 102, 104, 1.4) + txt(104, 100, sub("v", "0"), "start", it) +
     `<path d="M70 130 Q 130 50 190 130" stroke-width="1" stroke-dasharray="4 3"/>` + `<path d="M92 130 A 22 22 0 0 0 86 118" stroke-width="1"/>` + txt(96, 122, "α", "start", it) + txt(34, 142, "θ", "middle", it),
     "Et skråplan med helningsvinkelen theta. x-aksen går vannrett langs den nederste kanten av skråplanet, og y-aksen går rett oppover langs skråplanet. Klossen sendes fra origo med farten v0 i vinkelen alfa med x-aksen og følger en stiplet bue i planet tilbake til den nederste kanten.");
@@ -312,9 +312,9 @@
     for (const x of [0.1, 0.2, 0.3]) t += linje(X(x), 120, X(x), 124) + txt(X(x), 136, fmt(x, 1), "middle", 'font-size="11"');
     for (const y of [0.05, 0.1]) t += linje(36, Y(y), 40, Y(y)) + txt(33, Y(y) + 4, fmt(y, 2), "end", 'font-size="11"');
     const b = bane(0.15).filter((_, i, a) => i % 20 === 0 || i === a.length - 1);
-    t += `<path d="M${b.map(([x, y]) => `${X(x).toFixed(1)} ${Y(Math.max(y, 0)).toFixed(1)}`).join(" L")}" stroke-width="1.6"/>`;
-    xs.forEach((x, i) => { t += `<circle cx="${X(x)}" cy="${Y(ys[i])}" r="3" fill="currentColor" stroke="none"/>`; });
-    t += linje(256, 30, 276, 30, 'stroke-width="1.6"') + txt(280, 34, "µ = 0,15", "start", 'font-size="11"') + `<circle cx="266" cy="52" r="3" fill="currentColor" stroke="none"/>` + txt(280, 56, "målt", "start", 'font-size="11"');
+    t += `<path d="M${b.map(([x, y]) => `${X(x).toFixed(1)} ${Y(Math.max(y, 0)).toFixed(1)}`).join(" L")}" ${U.strek("kurve")} stroke-width="1.6"/>`;
+    xs.forEach((x, i) => { t += `<circle cx="${X(x)}" cy="${Y(ys[i])}" r="3" ${U.fyll("kurve")} stroke="none"/>`; });
+    t += linje(256, 30, 276, 30, `${U.strek("kurve")} stroke-width="1.6"`) + txt(280, 34, "µ = 0,15", "start", 'font-size="11"') + `<circle cx="266" cy="52" r="3" ${U.fyll("kurve")} stroke="none"/>` + txt(280, 56, "målt", "start", 'font-size="11"');
     return svg(350, 145, t, "Ole sin graf: y som funksjon av x. Den heltrukne kurven er modellen med friksjonstall 0,15, og punktene er måleverdiene. Opp til x = 0,15 m ligger punktene på kurven. For større x ligger punktene over kurven, og kurven når y = 0 litt før x = 0,35 m, mens målingen der er 0,027 m.");
   })();
   udir("h2023", 5, { del: 2, kap: [KAP.to], typer: ["regning", "forklaring", "data"], temaer: ["kast", "krefter-2d"] }, { tittel: "Skrått kast på et skråplan", lag: () => ({

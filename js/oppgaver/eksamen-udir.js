@@ -10,7 +10,7 @@
 (function () {
   "use strict";
   const { mal } = OPPG;
-  const FIG = OPPG_FIGUR, { svg, tekst: txt, pil, kule, stiplet } = FIG.deler;
+  const FIG = OPPG_FIGUR, { svg, tekst: txt, pil, kule, stiplet, fyll, strek } = FIG.deler;
   const KAP = {
     to: "Bevegelse i to dimensjoner", sirkel: "Sirkelbevegelse", grav: "Gravitasjon", rel: "Spesiell relativitetsteori",
     el: "Elektriske felt", mag: "Magnetiske felt", ind: "Elektromagnetisk induksjon", kvant: "Kvantefysikk",
@@ -91,7 +91,7 @@
   const tabell = (hode, rader) => `<table class="opg-data"><thead><tr>${hode.map((h) => `<th>${h}</th>`).join("")}</tr></thead><tbody>${rader.map((r) => `<tr>${r.map((x) => `<td>${x}</td>`).join("")}</tr>`).join("")}</tbody></table>`;
   const linje = (x1, y1, x2, y2, ekstra = "") => `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" ${ekstra}/>`;
   const kryss = (x, y, r = 5) => `<g stroke-width="1" stroke-opacity=".6">${linje(x - r, y - r, x + r, y + r)}${linje(x - r, y + r, x + r, y - r)}</g>`;
-  const ladning = (x, y, fortegn) => `<circle cx="${x}" cy="${y}" r="9" fill="currentColor" fill-opacity=".12"/>${txt(x, y + 1, fortegn, "middle", 'font-weight="700"')}`;
+  const ladning = (x, y, fortegn) => `<circle cx="${x}" cy="${y}" r="9" ${fyll(fortegn === "+" ? "pluss" : "minus")}/>${txt(x, y + 1, fortegn, "middle", 'font-weight="700"')}`;
   // Et rutenett med en kraftfigur: piler fra midten, gitt i ruter [dx, dy] (y oppover)
   function kraftrute(piler, navn) {
     let s = "";
@@ -104,5 +104,5 @@
     mal({ id: `${sett}-${nr}`, tittel: `${SETT[sett]}, oppgave ${nr}${def.tittel ? ": " + def.tittel : ""}`,
       eksamen: { ...eks, kilde: sett, kildenavn: SETT[sett], nr }, lag: () => { const o = def.lag(); return { ...o, deler: o.deler.map(formelValg) }; } });
   }
-  window.OPPG_UDIR = { KAP, SETT, br, rot, fm, kode, sitat, tabell, linje, kryss, ladning, kraftrute, udir, svg, txt, pil, kule, stiplet };
+  window.OPPG_UDIR = { KAP, SETT, br, rot, fm, kode, sitat, tabell, linje, kryss, ladning, kraftrute, udir, svg, txt, pil, kule, stiplet, fyll, strek };
 })();
