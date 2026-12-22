@@ -57,7 +57,7 @@ function bremsing(vKmh, tr, mu, D) {
     // Hinderet
     c.fillStyle = f.blekk; c.fillRect(X(inn.D) - 2, y - 40, 4, 34);
     c.beginPath(); c.arc(X(inn.D), y - 46, 6, 0, 2 * Math.PI); c.fill();
-    c.textAlign = "center"; c.textBaseline = "bottom"; c.fillStyle = f.dempet; c.fillText(komma(inn.D, 0) + " m", X(inn.D), y - 54);
+    c.textAlign = "right"; c.textBaseline = "middle"; c.fillStyle = f.dempet; c.fillText(komma(inn.D, 0) + " m", X(inn.D) - 11, y - 46);
     // Bilen (fronten er posisjonen)
     const xb = X(b.pos(tid));
     c.fillStyle = tid >= b.tr ? f.f2 : f.f1;

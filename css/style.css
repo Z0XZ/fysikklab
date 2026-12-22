@@ -155,39 +155,64 @@ html.tavlemodus { font-size: 125%; }
 .sim-styring label { display: block; font-size: .875rem; }
 .sim-styring output { font-family: var(--mono); font-variant-numeric: tabular-nums; float: right; }
 .sim-styring input { display: block; width: 100%; margin: .35rem 0 0; accent-color: var(--f1); }
-.sim-styring .knapp { padding: .4rem 1.1rem; }
+.sim-styring .knapp, .fs-start .knapp { padding: .4rem 1.1rem; }
 .sim-hint { padding: 0 1rem .8rem; font-size: .875rem; color: var(--dempet); }
 
-/* Fullskjerm for simuleringer (js/felles.js). Lerretene til venstre, tall og styring til høyre. */
+/* Oppsett på PC og fullskjerm (js/felles.js). Lerretene til venstre, tall og styring til høyre.
+   --fs-b er bredden på lerretene og --fs-p bredden på panelet. Begge regnes ut i skriptet. */
 .fullskjerm-knapp { margin-left: auto; }
 .fullskjerm-knapp svg, .fs-topp svg { width: 1em; height: 1em; margin-right: .4em; vertical-align: -.15em; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
-html.har-fullskjerm { overflow: hidden; }
+.sim.spalter { display: grid; grid-template-columns: var(--fs-b) minmax(0, 1fr); overflow: visible; }
+.fs-over, .fs-under { grid-column: 1 / -1; }
+.fs-over { padding: .6rem 1rem .7rem; border-bottom: 1px solid var(--rute); }
+.fs-over h2, .fullskjerm .fs-panel > h2 { margin: 0; font-size: 1.25rem; }
+.fullskjerm .fs-panel > h2 { padding: .75rem 1rem 0; }
+.fs-over .del-inngang { margin-top: .2rem; max-width: none; padding: 0; }
+.fs-under { padding-top: .75rem; border-top: 1px solid var(--rute); }
+.spalter > .fs-lerret { min-width: 0; border-right: 1px solid var(--rute); }
+.spalter > .fs-lerret > canvas + canvas { border-top: 1px solid var(--rute); }
+.spalter > .fs-panel { min-width: 0; }
+.spalter > .fs-panel.fast { position: sticky; top: 0; align-self: start; }
+html.har-fullskjerm { overflow: hidden; font-size: max(100%, 1.75vh); }
+html.har-fullskjerm.tavlemodus { font-size: max(125%, 2vh); }
 .sim.fullskjerm {
-  position: fixed; inset: 0; z-index: 1000; width: 100%; height: 100%; max-width: none; margin: 0;
-  border: 0; border-radius: 0; display: grid; grid-template-columns: minmax(0, 1fr) minmax(17rem, 24rem);
+  position: fixed; inset: 0; z-index: 1000; width: 100%; height: 100%; max-width: none; margin: 0 !important;
+  border: 0; border-radius: 0; display: grid; grid-template-columns: minmax(0, 1fr) var(--fs-p, 22rem);
 }
 .sim.fullskjerm:fullscreen { background: var(--flate); }
 .sim.fullskjerm::backdrop { background: var(--flate); }
-.fs-lerret { display: flex; flex-direction: column; justify-content: safe center; gap: 1rem; padding: 1rem; overflow: auto; min-height: 0; }
-.fs-lerret > * { flex: none; width: 100%; margin-inline: auto; max-width: calc((100dvh - 3.75rem - var(--fs-fast, 0px)) * var(--fs-skala, 100)); }
-.fs-panel { overflow: auto; min-height: 0; border-left: 1px solid var(--rute); }
+.fullskjerm > .fs-lerret { display: flex; flex-direction: column; justify-content: safe center; padding: 1rem; overflow: auto; min-height: 0; }
+.fullskjerm > .fs-lerret > * { flex: none; width: 100%; max-width: var(--fs-b, 100%); margin-inline: auto; }
+.fullskjerm > .fs-panel { overflow: auto; min-height: 0; border-left: 1px solid var(--rute); }
 .fs-topp {
-  position: sticky; top: 0; z-index: 1; display: flex; align-items: center; justify-content: space-between; gap: .75rem;
+  position: sticky; top: 0; z-index: 3; display: flex; align-items: center; justify-content: space-between; gap: .75rem;
   padding: .6rem 1rem; background: var(--flate); border-bottom: 1px solid var(--rute);
 }
 .fs-topp strong { font-family: var(--serif); font-size: 1.1rem; line-height: 1.2; }
 .fs-topp .knapp { flex: none; padding: .3rem .8rem; font-size: .875rem; }
-.fs-topp + * { border-top: 0; }
-.fs-panel .sim-tall { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-.fs-panel .sim-styring, .fs-panel .sim-styring.mange { grid-template-columns: minmax(0, 1fr); }
+.fs-topp ~ * .fullskjerm-knapp { display: none; } /* linja øverst har allerede en avsluttknapp */
+.fs-topp + *, .fs-panel > :first-child { border-top: 0; }
+.fs-panel .sim-tall, .fs-panel .sim-tall.tre { grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr)); }
+.fs-panel .sim-tall dd { white-space: normal; }
+.fs-panel .sim-styring, .fs-panel .sim-styring.mange { grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr)); }
 .fs-panel .sim-panel { grid-template-columns: minmax(0, 1fr); }
+.fullskjerm > .fs-lerret > .bred-venstre { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
 .fs-panel .sim-tabell th, .fs-panel .sim-tabell td { padding: .4rem .5rem; }
 .fs-panel .sim-panel-del + .sim-panel-del { border-left: 0; border-top: 1px solid var(--rute); }
-@media (max-aspect-ratio: 1 / 1) {
-  .sim.fullskjerm { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); }
-  .fs-panel { border-left: 0; border-top: 1px solid var(--rute); }
-  .fs-lerret > * { max-width: calc((58dvh - var(--fs-fast, 0px)) * var(--fs-skala, 100)); }
-}
+/* Startknappen ligger fast nederst når panelet er lengre enn skjermen */
+.fs-panel > .fs-start { position: sticky; bottom: 0; z-index: 2; padding: .6rem 1rem .75rem; background: var(--flate); border-top: 1px solid var(--rute); }
+.fs-lerret .graf-forklaring { padding-block: .4rem; }
+.fs-stabel.sim.fullskjerm { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); }
+.fs-stabel > .fs-panel { border-left: 0; border-top: 1px solid var(--rute); }
+/* Verktøy uten lerret (figurgeneratoren, kretstegneren og enhetsøvingen) i fullskjerm */
+.fs-rad { display: flex; margin-top: 1rem; }
+.fs-rad .fullskjerm-knapp { padding: .3rem .8rem; font-size: .875rem; }
+.fs-enkel.fullskjerm { position: fixed; inset: 0; z-index: 1000; width: 100%; height: 100%; max-width: none; margin: 0 !important; padding: 0 1.5rem 1.5rem; overflow: auto; align-content: start; background: var(--papir); border: 0; border-radius: 0; }
+.fs-enkel.fullskjerm > .fs-topp { grid-column: 1 / -1; margin-inline: -1.5rem; }
+@media print { .sim.spalter { display: block; width: auto !important; margin-left: 0 !important; } }
+.fs-enkel.fullskjerm .fg-midt { max-width: calc((100dvh - 15rem) * 1.5); width: 100%; margin-inline: auto; }
+figure.fs-enkel.fullskjerm { display: block; font-size: 1.35rem; }
+.fs-panel .fullskjerm-knapp { padding: .3rem .7rem; font-size: .875rem; }
 
 /* Seksjoner */
 .del { padding-block: clamp(2.5rem, 6vw, 4.5rem); border-top: 1px solid var(--rute-sterk); }
@@ -268,6 +293,22 @@ a.fag-kort:hover h2, a.fag-kort:hover h3 { color: var(--farge); }
 /* Simuleringssider */
 .sim-side .ingress { max-width: 40em; margin-top: 1rem; font-size: 1.15rem; color: var(--dempet); }
 .sim-bred { margin-top: 2rem; }
+/* På PC står overskrift og ingress tett, så figuren kommer høyt på siden */
+@media (min-width: 1000px) {
+  .side.sim-side { padding-top: 1.1rem; }
+  .sim-side h1 { font-size: 2rem; margin-top: .15rem; }
+  .sim-side .ingress { max-width: none; margin-top: .35rem; font-size: 1rem; line-height: 1.45; }
+  .sim-side .sim-bred { margin-top: 1rem; }
+  .sim-side .treff-valg { margin: .7rem 0; }
+  .sim-side .oppdrag { margin-top: 1.25rem; }
+  .oppdrag h2 { font-size: 1.5rem; }
+  #op-liste-del > h2 { margin-bottom: .6rem; }
+}
+/* Tavlemodus på små PC-skjermer: hele toppmenyen får plass på én linje */
+@media (min-width: 1151px) and (max-width: 1500px) {
+  html.tavlemodus .topp .ramme { column-gap: .6rem; padding-inline: 1.25rem; }
+  html.tavlemodus .meny { column-gap: 1rem; font-size: .95rem; }
+}
 .sim canvas.statisk { cursor: default; }
 .sim canvas.forhold-baner { aspect-ratio: 16 / 7.5; }
 .sim canvas.forhold-graf { aspect-ratio: 16 / 9; }

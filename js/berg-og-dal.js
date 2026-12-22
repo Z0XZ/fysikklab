@@ -162,7 +162,7 @@ function nyVogn(v0) { return { x: 0, v: v0, w: 0, t: 0, status: "klar" }; }
         c.beginPath(); c.arc(sx(x), sy(y), 7, 0, 2 * Math.PI); c.fill(); c.stroke();
       }
       c.fillStyle = f.dempet; c.textAlign = i === 0 ? "left" : "center"; c.textBaseline = "top";
-      c.fillText((scene.b < 560 ? "" : navn[i] + " ") + komma(y, 1) + " m", i === 0 ? sx(-1) : sx(x), sy(y) + 12);
+      c.fillText((scene.b < 900 ? "" : navn[i] + " ") + komma(y, 1) + " m", i === 0 ? sx(-1) : sx(x), sy(y) + 16);
     });
 
     // Vogna står oppå skinnene

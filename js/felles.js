@@ -10,10 +10,18 @@ const Sim = (() => {
   // Tavlemodus (knappen står i menyen, se js/tema.js) gir større tekst. Lerretene zoomes: simuleringen tegnes
   // som om lerretet var mindre og skaleres opp, så tekst, linjer og piler i figurene blir større.
   const TEKST_ZOOM = 1.35;
-  const tekstskala = () => (document.documentElement.classList.contains("tavlemodus") ? TEKST_ZOOM : 1);
+  // I fullskjerm vokser teksten med skjermen, så den kan leses bakerst i rommet. Lerretet skal likevel ikke oppføre
+  // seg som smalere enn 580 px når det er bredt (da bytter mange figurer til mobiloppsettet), og aldri smalere enn en
+  // mobil. Derfor dempes store tekster på små lerreter.
+  function tekstskala(el) {
+    const tavle = document.documentElement.classList.contains("tavlemodus"), b = el.getBoundingClientRect().width;
+    let z = tavle ? TEKST_ZOOM : 1;
+    if (el.closest(".fullskjerm")) z = Math.max(z, Math.min(1.8, innerHeight / 620) * (tavle ? 1.15 : 1));
+    return Math.max(1, Math.min(z, b >= 900 ? b / 580 : b >= 580 ? b / 420 : b / 330));
+  }
   // Punktet til en peker i lerretets koordinater (de samme som l.b og l.h)
   function punkt(el, e) {
-    const r = el.getBoundingClientRect(), z = tekstskala();
+    const r = el.getBoundingClientRect(), z = tekstskala(el);
     return [(e.clientX - r.left) / z, (e.clientY - r.top) / z];
   }
 
@@ -57,7 +65,7 @@ const Sim = (() => {
     const ctx = el.getContext("2d");
     const l = { el, ctx, b: 0, h: 0, f: farger(), tegn };
     l.tilpass = () => {
-      const r = el.getBoundingClientRect(), dpr = window.devicePixelRatio || 1, z = tekstskala();
+      const r = el.getBoundingClientRect(), dpr = window.devicePixelRatio || 1, z = tekstskala(el);
       el.width = Math.round(r.width * dpr);
       el.height = Math.round(r.height * dpr);
       ctx.setTransform(dpr * z, 0, 0, dpr * z, 0, 0);
@@ -89,10 +97,10 @@ const Sim = (() => {
     }
     function start() {
       if (tilstand === "ferdig" && nullstill) nullstill();
-      // Er toppen av lerretet rullet ut av skjermen, rulles det inn igjen, så starten av simuleringen synes
+      // Er en del av lerretet utenfor skjermen, rulles det inn, så hele simuleringen synes
       if (el && !el.closest(".fullskjerm")) {
         const r = el.getBoundingClientRect();
-        if (r.top < 0 && r.height < innerHeight) {
+        if ((r.top < 0 || r.bottom > innerHeight) && r.height < innerHeight) {
           const rolig = matchMedia("(prefers-reduced-motion: reduce)").matches;
           el.scrollIntoView({ behavior: rolig ? "auto" : "smooth", block: "nearest" });
         }
@@ -231,12 +239,17 @@ const Sim = (() => {
     setTimeout(() => URL.revokeObjectURL(url), 1000);
   }
 
-  // ---------- Fullskjerm ----------
-  // Hver simulering (figure.sim med lerret) får en knapp for fullskjerm, nyttig på projektoren i klasserommet.
-  // I fullskjerm ligger lerretene til venstre og tall, styring og forklaringer til høyre
-  // (under hverandre på stående skjermer). Lerretene skaleres slik at de får plass i høyden.
-  // Bruker Fullscreen API der det finnes. Ellers (for eksempel på iPhone) fyller figuren hele vinduet.
-  function fullskjerm() {
+  // ---------- Oppsett på PC, og fullskjerm ----------
+  // Hver figur med lerret (figure.sim og figuren i spillene) kan stå på tre måter:
+  //   flyt         alt under hverandre, som i HTML-en (mobil og smale vinduer)
+  //   spalter      lerretene til venstre, og tall og styring til høyre. Brukes på PC, så eleven ser figuren og
+  //                kontrollene samtidig. Overskriften står over og hjelpeteksten under.
+  //   fullskjerm   som spalter, men figuren fyller skjermen (Fullscreen API, eller hele vinduet der det mangler)
+  // Bredden på lerretene regnes ut slik at de får plass i høyden, og resten av bredden går til panelet.
+  // Startknappen (.fs-start) ligger fast nederst i vinduet når panelet er langt.
+  const SPALTER_FRA = 1000;   // vindusbredden (px) der spaltene begynner
+  const MIN_LERRET = 620;     // lerretene blir ikke smalere enn dette i spalter, selv om de da er høyere enn vinduet
+  function oppsett() {
     const IKON = {
       inn: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg>',
       ut: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4v5H4M20 9h-5V4M15 20v-5h5M4 15h5v5"/></svg>',
@@ -245,98 +258,177 @@ const Sim = (() => {
     const kanAPI = !!(rot.requestFullscreen || rot.webkitRequestFullscreen);
     const iFullskjerm = () => document.fullscreenElement || document.webkitFullscreenElement || null;
     const avsluttAPI = () => (document.exitFullscreen || document.webkitExitFullscreen).call(document);
+    const tittel = () => (document.querySelector("main h1") || {}).textContent || "";
+    const div = (klasse) => { const d = document.createElement("div"); d.className = klasse; return d; };
+    // Lerretene tegnes på nytt med riktig tekststørrelse når oppsettet er byttet
+    const tegnPaaNytt = () => window.dispatchEvent(new Event("tekstendring"));
 
-    for (const fig of document.querySelectorAll(".sim-side figure.sim")) {
-      if (!fig.querySelector("canvas")) continue;
+    // Knappen for fullskjerm, og det som er felles for alle: Esc, API-et og vindusvarianten
+    function fullskjermknapp(el, { inn, ut }) {
       const knapp = document.createElement("button");
       knapp.type = "button";
       knapp.className = "knapp lys fullskjerm-knapp";
-      const vis = (aktiv) => {
+      let aktiv = false, viaAPI = false;
+      const vis = () => {
         knapp.innerHTML = aktiv ? IKON.ut + "Avslutt fullskjerm" : IKON.inn + "Fullskjerm";
         knapp.setAttribute("aria-pressed", String(aktiv));
-        knapp.title = aktiv ? "Avslutt fullskjerm (Esc)" : "Vis simuleringen i fullskjerm, for eksempel på projektoren";
+        knapp.title = aktiv ? "Avslutt fullskjerm (Esc)" : "Vis i fullskjerm, for eksempel på projektoren";
       };
-      vis(false);
-      let rad = fig.querySelector(".sim-knapper");
-      if (!rad) {
-        rad = document.createElement("div");
-        rad.className = "sim-knapper";
-        (fig.querySelector(".sim-styring") || fig).append(rad);
-      }
-      rad.append(knapp);
-
-      let aktiv = false, viaAPI = false, barn = [], venstre = null, hoyre = null;
-      function inn() {
-        aktiv = true;
-        barn = [...fig.children];
-        // Størrelsen måles før flyttingen. Hver del til venstre består av lerret, som vokser med bredden, og
-        // eventuelt tekst og forklaringer med fast høyde. Den faste høyden trekkes fra skjermhøyden, og resten
-        // deles mellom lerretene. Alle delene skaleres med samme faktor, så de får plass i høyden sammen.
-        const visuelle = barn.filter((b) => b.matches("canvas") || b.querySelector("canvas"));
-        const maal = new Map(visuelle.map((b) => {
-          const r = b.getBoundingClientRect();
-          const lr = b.matches("canvas") ? [r] : [...b.querySelectorAll("canvas")].map((c) => c.getBoundingClientRect()).filter((c) => c.height);
-          const lerretH = lr.length ? Math.max(...lr.map((c) => c.bottom)) - Math.min(...lr.map((c) => c.top)) : r.height;
-          return [b, { b: r.width, lerretH, fast: Math.max(0, r.height - lerretH) }];
-        }));
-        const sumLerret = visuelle.reduce((s, b) => s + maal.get(b).lerretH, 0) || 1;
-        const sumFast = visuelle.reduce((s, b) => s + maal.get(b).fast, 0);
-        venstre = document.createElement("div"); venstre.className = "fs-lerret";
-        venstre.style.setProperty("--fs-fast", `calc(${(visuelle.length - 1)}rem + ${Math.ceil(sumFast)}px)`);
-        hoyre = document.createElement("div"); hoyre.className = "fs-panel";
-        for (const b of barn) {
-          const m = maal.get(b);
-          (m ? venstre : hoyre).append(b);
-          if (m && m.b) b.style.setProperty("--fs-skala", (m.b / sumLerret).toFixed(4));
-        }
-        // Linje øverst i panelet med navnet på simuleringen og en knapp for å avslutte
-        const topp = document.createElement("div");
-        topp.className = "fs-topp";
-        const navn = document.createElement("strong");
-        navn.textContent = (document.querySelector("main h1") || {}).textContent || "";
-        const lukk = document.createElement("button");
-        lukk.type = "button"; lukk.className = "knapp lys";
-        lukk.innerHTML = IKON.ut + "Avslutt";
-        lukk.title = "Avslutt fullskjerm (Esc)";
-        lukk.addEventListener("click", () => knapp.click());
-        topp.append(navn, lukk);
-        hoyre.prepend(topp);
-        fig.append(venstre, hoyre);
-        fig.classList.add("fullskjerm");
-        rot.classList.add("har-fullskjerm");
-        vis(true);
-      }
-      function ut() {
+      vis();
+      // Linje øverst i fullskjerm med navnet på siden og en knapp for å avslutte
+      const topp = div("fs-topp"), navn = document.createElement("strong"), lukk = document.createElement("button");
+      navn.textContent = tittel();
+      lukk.type = "button"; lukk.className = "knapp lys"; lukk.innerHTML = IKON.ut + "Avslutt"; lukk.title = "Avslutt fullskjerm (Esc)";
+      topp.append(navn, lukk);
+      function avslutt() {
         if (!aktiv) return;
         aktiv = false; viaAPI = false;
-        for (const b of barn) { b.style.removeProperty("--fs-skala"); fig.append(b); }
-        venstre.remove(); hoyre.remove();
-        fig.classList.remove("fullskjerm");
+        topp.remove();
+        el.classList.remove("fullskjerm");
         rot.classList.remove("har-fullskjerm");
-        vis(false);
-        fig.scrollIntoView({ block: "nearest" });
+        ut(); vis(); tegnPaaNytt();
+        el.scrollIntoView({ block: "nearest" });
         knapp.focus({ preventScroll: true });
       }
+      const lukkAlt = () => { if (iFullskjerm() === el) avsluttAPI(); else avslutt(); };
+      lukk.addEventListener("click", lukkAlt);
       knapp.addEventListener("click", () => {
-        if (aktiv) { if (iFullskjerm() === fig) avsluttAPI(); else ut(); return; }
-        inn();
+        if (aktiv) { lukkAlt(); return; }
+        aktiv = true;
+        el.classList.add("fullskjerm");
+        rot.classList.add("har-fullskjerm");
+        inn(topp); vis(); tegnPaaNytt();
         if (kanAPI) {
-          const be = fig.requestFullscreen || fig.webkitRequestFullscreen;
-          try { Promise.resolve(be.call(fig)).catch(() => {}); } catch (e) { /* bruker vindusvarianten */ }
+          const be = el.requestFullscreen || el.webkitRequestFullscreen;
+          try { Promise.resolve(be.call(el)).catch(() => {}); } catch (e) { /* bruker vindusvarianten */ }
         }
       });
-      const endret = () => {
-        if (iFullskjerm() === fig) viaAPI = true;
-        else if (aktiv && viaAPI) ut();
-      };
+      const endret = () => { if (iFullskjerm() === el) viaAPI = true; else if (aktiv && viaAPI) avslutt(); };
       document.addEventListener("fullscreenchange", endret);
       document.addEventListener("webkitfullscreenchange", endret);
       // Esc i vindusvarianten (i ekte fullskjerm håndterer nettleseren Esc selv)
-      document.addEventListener("keydown", (e) => { if (e.key === "Escape" && aktiv && !viaAPI) ut(); });
+      document.addEventListener("keydown", (e) => { if (e.key === "Escape" && aktiv && !viaAPI) avslutt(); });
+      return { knapp, lukkAlt, get aktiv() { return aktiv; } };
     }
+
+    function figur(fig) {
+      const spill = fig.classList.contains("treff-spill");
+      let rad = [...fig.querySelectorAll(".sim-knapper")].find((r) => !r.hidden);
+      if (spill) rad = fig.querySelector(".treff-topp");
+      else if (!rad) { rad = div("sim-knapper"); (fig.querySelector(".sim-styring") || fig).append(rad); }
+      const barn = [...fig.children];
+      // Raden med startknappen flyttes ut av .sim-styring i panelet, så den kan ligge fast nederst i hele panelet
+      const start = fig.querySelector(".sim-styring .sim-knapper .knapp:not(.lys)")?.closest(".sim-knapper"), startHjem = start && start.parentElement, startEtter = start && start.nextSibling;
+      if (start) start.classList.add("fs-start");
+      const harLerret = (b) => b.matches("canvas") || !!b.querySelector("canvas");
+      // Tidslinja trenger hele bredden og står alltid i flyt utenom fullskjerm
+      const kanSpalter = !fig.querySelector(".forhold-tidslinje");
+      let modus = "flyt", over = null, venstre = null, hoyre = null, under = null;
+      const ro = new ResizeObserver(() => fest());
+
+      function ordne(ny, topp) {
+        if (ny === modus && !topp) return;
+        // Tilbake til rekkefølgen i HTML-en
+        if (start) startHjem.insertBefore(start, startEtter);
+        for (const b of barn) fig.append(b);
+        for (const d of [over, venstre, hoyre, under]) d?.remove();
+        over = venstre = hoyre = under = null;
+        fig.classList.remove("spalter");
+        for (const p of ["--fs-b", "--fs-p", "width", "margin-left"]) fig.style.removeProperty(p);
+        modus = ny;
+        if (modus === "flyt") return;
+        venstre = div("fs-lerret"); hoyre = div("fs-panel");
+        if (modus === "spalter") { fig.classList.add("spalter"); over = div("fs-over"); under = div("fs-under"); }
+        if (topp) hoyre.append(topp);
+        let forst = true;
+        for (const b of barn) {
+          if (harLerret(b)) venstre.append(b);
+          else if (over && forst && b.matches("h2, .del-inngang")) { over.append(b); continue; }
+          else if (under && b.matches("figcaption")) under.append(b);
+          else hoyre.append(b);
+          forst = false;
+        }
+        if (start) barn.find((b) => b.contains(startHjem)).after(start);
+        fig.append(...[over, venstre, hoyre, under].filter((d) => d && (d.childElementCount || d === venstre || d === hoyre)));
+        fordel();
+        ro.disconnect(); ro.observe(hoyre);
+      }
+
+      const hoydeVenstre = () => {
+        const s = [...venstre.children].filter((x) => x.getClientRects().length);
+        return s.length ? s[s.length - 1].getBoundingClientRect().bottom - s[0].getBoundingClientRect().top : 0;
+      };
+      function fordel() {
+        if (modus === "flyt" || !fig.getClientRects().length) return;
+        const full = modus === "fullskjerm", rem = parseFloat(getComputedStyle(rot).fontSize);
+        const W = full ? innerWidth : Math.min(rot.clientWidth - 3 * rem, 1600), H = innerHeight - (full ? 2 : 1.5) * rem, luft = full ? 2 * rem : 0;
+        const staaende = full && innerWidth <= innerHeight;   // stående skjerm: panelet under
+        fig.classList.toggle("fs-stabel", staaende);
+        const maks = staaende ? W - luft : W - 19 * rem - luft, mal = staaende ? 0.58 * innerHeight : H;
+        const sett = (b) => { fig.style.setProperty("--fs-b", b + "px"); fig.style.setProperty("--fs-p", Math.min(W - b - luft, 36 * rem) + "px"); return hoydeVenstre(); };
+        // Tabeller som er for brede for panelet, flyttes under lerretene
+        for (const t of barn.filter((b) => b.matches(".tabell-ramme"))) if (t.parentElement === venstre) hoyre.append(t);
+        let b = maks;
+        const finn = () => {
+          b = maks;
+          if (sett(maks) <= mal) return;
+          let lo = full ? 200 : Math.min(maks, MIN_LERRET * (rot.classList.contains("tavlemodus") ? 1.2 : 1)), hi = maks;
+          for (let i = 0; i < 9; i++) { const m = (lo + hi) / 2; if (sett(m) <= mal) lo = m; else hi = m; }
+          b = Math.floor(lo);
+          // Lerreter med fast høyde blir ikke lavere av å bli smalere. Da beholder de hele bredden.
+          if (sett(b) > mal && sett(maks) < 1.1 * sett(b)) b = maks;
+          sett(b);
+        };
+        finn();
+        const brede = [...hoyre.querySelectorAll(":scope > .tabell-ramme")].filter((t) => t.scrollWidth > t.clientWidth + 1);
+        if (brede.length) { venstre.append(...brede); finn(); }
+        // Er panelet lengre enn vinduet, får det plass til to kolonner med kontroller, hvis lerretet fortsatt blir stort nok
+        if (!staaende && W - b - luft < 30 * rem) {
+          const styring = hoyre.querySelector(".sim-styring"), smal = Math.floor(W - 30 * rem - luft);
+          const lang = styring && styring.getBoundingClientRect().bottom - hoyre.getBoundingClientRect().top + hoyre.scrollTop > innerHeight;
+          if (lang && smal >= MIN_LERRET) { b = smal; sett(b); }
+        }
+        if (!full) {
+          const bredde = b + Math.min(W - b, 36 * rem), plass = fig.parentElement.getBoundingClientRect(), stil = getComputedStyle(fig.parentElement);
+          const pv = parseFloat(stil.paddingLeft), innhold = plass.width - pv - parseFloat(stil.paddingRight);
+          fig.style.width = bredde + "px";
+          fig.style.marginLeft = (innhold - bredde) / 2 + "px";
+          fest();
+        }
+      }
+      // Panelet følger med når siden rulles, hvis hele panelet får plass i vinduet
+      function fest() { if (hoyre && modus === "spalter") hoyre.classList.toggle("fast", hoyre.scrollHeight < innerHeight); }
+
+      const fs = fullskjermknapp(fig, { inn: (topp) => ordne("fullskjerm", topp), ut: () => { modus = "byttes"; velg(); } });
+      const velg = () => { if (!fs.aktiv) ordne(kanSpalter && rot.clientWidth >= SPALTER_FRA ? "spalter" : "flyt"); };
+      rad.append(fs.knapp);
+
+      velg();
+      const paaNytt = () => { velg(); if (fs.aktiv) tegnPaaNytt(); else fordel(); };   // i fullskjerm avhenger tekststørrelsen av høyden
+      window.addEventListener("resize", paaNytt);
+      window.addEventListener("load", fordel);
+      window.addEventListener("tekstendring", fordel);
+      // Figurer som var skjult (spillene), får bredden når de vises. Skjules figuren i fullskjerm, avsluttes fullskjermen.
+      new MutationObserver(() => { if (fig.hidden) { if (fs.aktiv) fs.lukkAlt(); } else fordel(); }).observe(fig, { attributes: true, attributeFilter: ["hidden"] });
+    }
+
+    // Sider uten lerret (figurgeneratoren, kretstegneren, enhetsøvingen og oppdragene): hele verktøyet fyller skjermen og kan rulles
+    function enkel(el) {
+      const fs = fullskjermknapp(el, { inn: (topp) => el.prepend(topp), ut: () => {} });
+      const rad = el.querySelector(".sim-knapper, .oppdrag-topp");
+      if (rad) rad.append(fs.knapp); else { const r = div("fs-rad"); r.append(fs.knapp); el.before(r); }
+      el.classList.add("fs-enkel");
+      new MutationObserver(() => { if (el.hidden && fs.aktiv) fs.lukkAlt(); }).observe(el, { attributes: true, attributeFilter: ["hidden"] });
+    }
+
+    for (const fig of document.querySelectorAll(".sim-side figure.sim, .treff-spill")) {
+      if (fig.querySelector("canvas")) figur(fig);
+      else if (document.querySelectorAll(".sim-side figure.sim").length === 1) enkel(fig);
+    }
+    for (const app of document.querySelectorAll(".sim-side .fg-app, .oppdrag-spill")) enkel(app);
   }
-  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", fullskjerm);
-  else fullskjerm();
+  // Skriptet står nederst på sidene, så figurene finnes allerede. Da er oppsettet klart før siden vises.
+  oppsett();
 
   // ---------- Innholdsliste på forsøkssidene ----------
   // <nav class="innholdsliste" hidden><p class="innholdsliste-tittel">Innhold</p><ol></ol></nav> i <aside class="forsok-info">

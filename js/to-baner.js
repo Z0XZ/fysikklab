@@ -119,7 +119,7 @@ function simulerFerdig(baneId, h, mu) {
   // Scene
   let skala, ox, oy;
   function tilpassScene() {
-    const r0 = scene.getBoundingClientRect(), z = Sim.tekstskala();
+    const r0 = scene.getBoundingClientRect(), z = Sim.tekstskala(scene);
     const r = { width: r0.width / z, height: r0.height / z };
     const dpr = window.devicePixelRatio || 1;
     scene.width = Math.round(r0.width * dpr); scene.height = Math.round(r0.height * dpr);
@@ -191,7 +191,7 @@ function simulerFerdig(baneId, h, mu) {
   let gb, gh;
   const gm = { v: 46, h: 12, o: 12, n: 34 };
   function tilpassGraf() {
-    const r0 = graf.getBoundingClientRect(), z = Sim.tekstskala();
+    const r0 = graf.getBoundingClientRect(), z = Sim.tekstskala(graf);
     const r = { width: r0.width / z, height: r0.height / z };
     const dpr = window.devicePixelRatio || 1;
     graf.width = Math.round(r0.width * dpr); graf.height = Math.round(r0.height * dpr);

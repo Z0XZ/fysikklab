@@ -26,6 +26,9 @@ DOMENE = "https://fysikklab.no/"
 DAGER_NY = 30   # brukes i js/tema.js (NY_DAGER) – endre begge steder
 
 NYTT = [
+    dict(dato="2026-12-22", type="Forbedret", fag="begge", tittel="Figur og kontroller side om side på PC, og bedre fullskjerm",
+         tekst="På PC står figuren til venstre og kontrollene til høyre i simuleringene og spillene, så elevene ser begge deler samtidig. I fullskjerm er teksten i figurene større, så den kan leses bakerst i rommet, og startknappen er alltid synlig. Spillene, oppdragene, enhetsøvingen, figurgeneratoren og kretstegneren har også fått fullskjerm.",
+         sider=[("simuleringer", "Simuleringer"), ("spill/", "Fysikkspill"), ("sim/figurgenerator", "Figurgeneratoren"), ("sim/kretstegner", "Kretstegneren")]),
     dict(dato="2026-12-22", type="Rettet", fag="begge", tittel="Simuleringer og spill er lettere å lese på mobil",
          tekst="I rundt 20 simuleringer og flere av spillene lå tekst oppå annen tekst, var kuttet i kanten eller var svært liten på mobil. Det er rettet, og figurene i Energibalanse, HR-diagram og Bohrs atommodell er høyere på små skjermer. Oppgavesidene kan ikke lenger rulles sidelengs. Kontrasten er bedre i mørk modus, kodefeltene på Python-sidene har navn for skjermlesere, og adresser som ikke finnes, viser en side med søk og lenker.",
          sider=[("sim/energibalanse", "Energibalanse"), ("sim/hr-diagram", "HR-diagram"), ("sim/kretsbygger", "Kretsbygger"), ("spill/spektrallampa", "Spektrallampa")]),

@@ -70,11 +70,11 @@
     c.beginPath(); c.moveTo(x1, y1); c.lineTo(x1 - ux * hode - uy * (b / 2 + 5), y1 - uy * hode + ux * (b / 2 + 5)); c.lineTo(x1 - ux * hode + uy * (b / 2 + 5), y1 - uy * hode - ux * (b / 2 + 5)); c.closePath(); c.fill();
     if (tekst) {
       c.fillStyle = f.blekk; c.font = "12px " + Sim.MONO; c.textAlign = side > 0 ? "left" : "right"; c.textBaseline = "middle";
-      c.fillText(tekst, (x0 + x1) / 2 + side * (b / 2 + 6), (y0 + y1) / 2);
+      Sim.hold(fig, tekst, (x0 + x1) / 2 + side * (b / 2 + 6), (y0 + y1) / 2);
     }
   }
   function tegnFigur() {
-    if (fig.b < 560) return tegnSmal();
+    if (fig.b < 800) return tegnSmal();
     const l = fig, c = l.ctx, F = l.f, b = l.b, h = l.h;
     l.tom();
     const s = strommer(), sk = Math.min(0.11, 0.32 * h / 340), w = (x) => x * sk;

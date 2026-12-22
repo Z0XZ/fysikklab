@@ -42,6 +42,7 @@ if (!rask && chrome) steg.push(
   ["Oppsettet av Udir-settene på skjerm og papir", () => kjor("Oppsettet av Udir-settene på skjerm og papir", "node", ["oppsett-nettleser.mjs"])],
   ["Søk, Vis for klassen og innstillinger i Chrome", () => kjor("Søk, Vis for klassen og innstillinger i Chrome", "node", ["verktoy-nettleser.mjs"])],
   ["Tekst i figurene og sidebredde på mobil i Chrome", () => kjor("Tekst i figurene og sidebredde på mobil i Chrome", "node", ["mobil-nettleser.mjs"])],
+  ["Figur, kontroller og fullskjerm på PC og projektor i Chrome", () => kjor("Figur, kontroller og fullskjerm på PC og projektor i Chrome", "node", ["klasserom-nettleser.mjs"])],
   ["Tekst i spillfigurene på mobil i Chrome", () => kjor("Tekst i spillfigurene på mobil i Chrome", "node", ["spillfigurer-nettleser.mjs"])],
   ["Forsøkssidene med måletabell i Chrome", () => kjor("Forsøkssidene med måletabell i Chrome", "node", ["forsok-nettleser.mjs"])],
 );

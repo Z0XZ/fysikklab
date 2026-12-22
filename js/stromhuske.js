@@ -74,7 +74,7 @@ function pendelSteg(s, Fx, m, dt) {
     c.beginPath(); c.moveTo(x0, y0); c.lineTo(x1 - ux * h * 0.7, y1 - uy * h * 0.7); c.stroke();
     c.beginPath(); c.moveTo(x1, y1); c.lineTo(x1 - ux * h - uy * h * 0.5, y1 - uy * h + ux * h * 0.5); c.lineTo(x1 - ux * h + uy * h * 0.5, y1 - uy * h - ux * h * 0.5); c.closePath(); c.fill();
     c.font = "600 12px " + Sim.SANS; c.textAlign = "center"; c.textBaseline = "middle";
-    c.fillText(navn, x1 + ux * 13 + (Math.abs(ux) < 0.3 ? 12 : 0), y1 + uy * 13);
+    c.fillText(navn, x1 + ux * 13 + (Math.abs(ux) < 0.3 ? 12 : 0), Math.min(l.h - 8, y1 + uy * 13));
   }
 
   function tegn() {

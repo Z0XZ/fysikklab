@@ -67,7 +67,7 @@ const gamma = (u) => 1 / Math.sqrt(1 - (u / C) ** 2);
   }
 
   function tilpass() {
-    const r0 = lerret.getBoundingClientRect(), z = Sim.tekstskala();
+    const r0 = lerret.getBoundingClientRect(), z = Sim.tekstskala(lerret);
     const r = { width: r0.width / z, height: r0.height / z };
     const dpr = window.devicePixelRatio || 1;
     lerret.width = Math.round(r0.width * dpr);
@@ -133,11 +133,12 @@ const gamma = (u) => 1 / Math.sqrt(1 - (u / C) ** 2);
     ctx.font = "600 14px system-ui, sans-serif";
     ctx.textAlign = "left"; ctx.textBaseline = "bottom";
     const tekst = "Klokke " + NAVN[i] + " " + STED[i];
-    ctx.fillText(tekst, venstre + 4, py(i, SPEIL_L + 0.18));
+    const yNavn = Math.max(18, py(i, SPEIL_L + 0.18));   // ikke over kanten når teksten er stor
+    ctx.fillText(tekst, venstre + 4, yNavn);
     ctx.font = "12px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace";
     ctx.fillStyle = farger.dempet;
     const fart = u[i] === 0 ? "i ro" : (u[i] > 0 ? "→ " : "← ") + komma(Math.abs(u[i]) / C, 2) + "c";
-    ctx.fillText(fart, venstre + 4 + ctx.measureText(tekst).width * 1.15 + 10, py(i, SPEIL_L + 0.18));
+    ctx.fillText(fart, venstre + 4 + ctx.measureText(tekst).width * 1.15 + 10, yNavn);
 
     if (visTrekant && u[i] !== 0) tegnTrekant(i);
   }
