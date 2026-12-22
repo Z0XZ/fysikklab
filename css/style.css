@@ -1334,8 +1334,11 @@ h2[data-tid]::after { content: attr(data-tid); display: inline-block; vertical-a
 .opg-lenkeknapp { font: inherit; font-size: .875rem; color: var(--dempet); background: none; border: 0; padding: 0; text-decoration: underline; text-underline-offset: 2px; cursor: pointer; }
 .opg-lenkeknapp:hover { color: var(--blekk); }
 .opg-hint, .opg-losning { margin: .5rem 0 .2rem; padding: .6rem .85rem; background: var(--papir); border-left: 3px solid var(--rute-sterk); border-radius: 0 4px 4px 0; font-size: .9375rem; }
+.opg-ingress > svg:only-of-type { display: block; }   /* figuren på egen linje under teksten */
+.opg-losning { overflow-x: auto; }   /* svært lange formler på mobil */
 .opg-losning ol { margin: 0 0 .4rem; padding-left: 1.3rem; }
 .opg-losning li + li { margin-top: .2rem; }
+.opg-losning li:has(mfrac) { margin-block: .4rem; }
 .opg-losning p { margin: 0; }
 .opg-alternativer { display: grid; gap: .4rem; max-width: 34rem; }
 .opg-alt { display: flex; gap: .7rem; align-items: center; text-align: left; font: inherit; color: var(--blekk); background: var(--papir); border: 1px solid var(--rute-sterk); border-radius: 6px; padding: .5rem .75rem; cursor: pointer; }

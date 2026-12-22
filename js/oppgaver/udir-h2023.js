@@ -180,7 +180,7 @@
 // Oppgave 2 og 3
 (function () {
   "use strict";
-  const U = OPPG_UDIR, { KAP, br, rot, kode, linje, svg, txt, pil, kule, stiplet, udir } = U;
+  const U = OPPG_UDIR, { KAP, kode, linje, svg, txt, pil, kule, stiplet, udir } = U;
   const it = 'font-style="italic"';
   const sub = (a, b) => `${a}<tspan baseline-shift="sub" font-size="10">${b}</tspan>`;
   // 2a) To ladde kuler i snorer
@@ -200,7 +200,7 @@
         losning: ["På hver kule virker tyngden G loddrett nedover, snorkraften S langs snora mot opphengingspunktet og den elektriske frastøtingskraften F<sub>e</sub> vannrett bort fra den andre kula.", kraftfig] },
       { nr: "a2", sp: "Bestem absoluttverdien til ladningen <i>Q</i> uttrykt ved størrelsene gitt i oppgaven og kjente konstanter.", forklar: true, poeng: 3, kap: KAP.el,
         punkter: [["Hver snor danner vinkelen θ/2 med loddlinja", 0.5], ["Likevekt loddrett: S cos(θ/2) = mg", 0.5], ["Likevekt vannrett: S sin(θ/2) = F<sub>e</sub> = k<sub>e</sub>Q²/r²", 1], [`Divisjon gir tan(θ/2) = k<sub>e</sub>Q²/(mgr²), så |Q| = r√(mg tan(θ/2)/k<sub>e</sub>)`, 1]],
-        losning: ["Kulene er i likevekt, og hver snor danner vinkelen θ/2 med loddlinja.", "Loddrett: S cos(θ/2) = mg.", "Vannrett: S sin(θ/2) = F<sub>e</sub> = k<sub>e</sub>Q²/r².", "Vi deler den vannrette likningen på den loddrette: tan(θ/2) = k<sub>e</sub>Q²/(mgr²).", `|<i>Q</i>| = <i>r</i> ${rot(br("<i>mg</i> tan(θ/2)", "<i>k</i><sub>e</sub>"))}`] },
+        losning: ["Kulene er i likevekt, og hver snor danner vinkelen θ/2 med loddlinja.", "Loddrett: S cos(θ/2) = mg.", "Vannrett: S sin(θ/2) = F<sub>e</sub> = k<sub>e</sub>Q²/r².", "Vi deler den vannrette likningen på den loddrette: tan(θ/2) = k<sub>e</sub>Q²/(mgr²).", "|Q| = r√(mg tan(θ/2)/k<sub>e</sub>)"] },
       { nr: "b1", figur: fig2b, ingress: "Et romskip har konstant fart i forhold til jorda slik at lorentzfaktoren γ = 2,0. Albert er om bord i romskipet og Bror står på jorda. En hendelse skjer på jorda. Albert måler at hendelsen tar 1,0 µs.",
         sp: "Bruk den spesielle relativitetsteorien til å bestemme hvor lang tid Bror måler at hendelsen tar.", symbol: "t<sub>0</sub>", svar: 0.5e-6, enhet: "s", sif: 2, poeng: 1.5, kap: KAP.rel,
         losning: ["Hendelsen skjer i ro i forhold til Bror, så Bror måler egentida t<sub>0</sub>. Albert beveger seg i forhold til hendelsen og måler den forlengede tida t = γt<sub>0</sub>.", "t<sub>0</sub> = t/γ = 1,0 µs / 2,0 = 0,50 µs."],
@@ -254,7 +254,7 @@
 // Oppgave 4 og 5
 (function () {
   "use strict";
-  const U = OPPG_UDIR, { KAP, br, rot, kode, tabell, linje, svg, txt, pil, kule, stiplet, udir } = U;
+  const U = OPPG_UDIR, { KAP, br, kode, tabell, linje, svg, txt, pil, kule, stiplet, udir } = U;
   const it = 'font-style="italic"';
   const sub = (a, b) => `${a}<tspan baseline-shift="sub" font-size="10">${b}</tspan>`;
   // 4) Vindturbin

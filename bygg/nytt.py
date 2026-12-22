@@ -26,6 +26,9 @@ DOMENE = "https://fysikklab.no/"
 DAGER_NY = 30   # brukes i js/tema.js (NY_DAGER) – endre begge steder
 
 NYTT = [
+    dict(dato="2026-12-22", type="Forbedret", fag="f2", tittel="Matteskrift i løsningsforslagene til eksamensoppgavene",
+         tekst="Formlene i løsningsforslagene, forklaringene og rettemanualene er satt med ordentlige brøker, rottegn og eksponenter, både på skjermen og på utskriften. Det gjelder de tidligere eksamenene og eksamensoppgavene i Lag prøve. To løsningsforslag hadde en enhet for mye, og det er rettet.",
+         sider=[("oppgaver/eksamen", "Tidligere eksamener"), ("oppgaver/prove", "Lag prøve")]),
     dict(dato="2026-12-22", type="Forbedret", fag="begge", tittel="Farger i figurene til oppgavene og eksamenene",
          tekst="Klosser, kuler, skråplan, planeter, magneter, ladninger, felt og grafer har fått faste farger, både på skjermen og på utskriften. Omriss, piler og tekst er fortsatt svarte, så figurene også kan skrives ut i svart-hvitt.",
          sider=[("oppgaver/eksamen", "Tidligere eksamener"), ("oppgaver/prove", "Lag prøve"), ("oppgaver/", "Oppgavegeneratoren")]),

@@ -317,7 +317,7 @@ def side_sett():
 """
 
 # Skriptene med eksamensoppgavene: banken og de tidligere eksamenene fra Udir (nyeste først)
-EKSAMEN_SKRIPT = ",".join("oppgaver/" + f for f in ["eksamen-f2.js", "eksamen-udir.js", "udir-v2026.js", "udir-h2025.js", "udir-v2025.js", "udir-h2024.js", "udir-v2024.js", "udir-h2023.js", "udir-v2023.js"])
+EKSAMEN_SKRIPT = ",".join("oppgaver/" + f for f in ["matte.js", "eksamen-f2.js", "eksamen-udir.js", "udir-v2026.js", "udir-h2025.js", "udir-v2025.js", "udir-h2024.js", "udir-v2024.js", "udir-h2023.js", "udir-v2023.js"])
 
 def side_prove():
     skript = SKRIPT.replace("oppgaver/side.js", EKSAMEN_SKRIPT + ",oppgaver/side.js") + ",oppgaver/begrep.js,oppgaver/prove.js"

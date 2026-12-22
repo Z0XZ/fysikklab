@@ -261,11 +261,12 @@
     .svar { margin-top: 1mm; }
     .losning ol { margin: 0.5mm 0 1mm 5mm; padding-left: 4mm; }
     .losning li { margin: 0; }
+    .losning li:has(mfrac) { margin: 1mm 0; }
     table { border-collapse: collapse; font-family: system-ui, sans-serif; font-size: 8.5pt; width: 100%; }
     th, td { border: 1px solid #999; padding: 1mm 1.5mm; text-align: left; vertical-align: top; }
     table.opg-data { width: auto; margin: 1mm 0 2mm; } table.opg-data td { text-align: right; }
     pre { font: 8pt/1.35 ui-monospace, Menlo, Consolas, monospace; white-space: pre-wrap; margin: 1mm 0; padding: 1.5mm 2mm; border: 1px solid #bbb; }
-    .opg-ingress { margin: 1mm 0; } .opg-delfigur { float: none; width: auto; margin: 1mm 0; } .opg-delfigur svg { width: auto; max-width: 100mm; max-height: 60mm; }
+    .opg-ingress { margin: 1mm 0; } .opg-ingress > svg:only-of-type { display: block; } .opg-delfigur { float: none; width: auto; margin: 1mm 0; } .opg-delfigur svg { width: auto; max-width: 100mm; max-height: 60mm; }
     math { font-family: "STIX Two Math", "Cambria Math", "Latin Modern Math", math; font-size: 1.1em; } .kn { color: #777; margin-right: 2mm; } blockquote { margin: 1mm 0 1mm 4mm; padding-left: 2mm; border-left: 2px solid #999; }
     .alt svg { width: 22mm; height: auto; vertical-align: middle; }
     .altliste { margin: 1mm 0 0; break-inside: avoid; } .opg-ingress.blokk { clear: both; } .opg-fig { overflow: visible; } .ved ~ .opg-ingress blockquote { display: flow-root; } .altliste .alt { display: flex; gap: 3mm; align-items: baseline; margin: 0.6mm 0 0 6mm; }

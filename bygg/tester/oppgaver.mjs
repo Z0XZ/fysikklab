@@ -122,6 +122,42 @@ for (const [html, tekst] of [[U.rot(`√(${U.br("1", "2")})`), "12"], [U.fm(`<i>
   feil(html.replace(/<[^>]*>/g, "") === tekst, `formel: «${html.replace(/<[^>]*>/g, "")}», ventet «${tekst}»`);
 }
 
+// Matteskrift i løsningsforslagene (js/oppgaver/matte.js): skråstreker leses riktig, ord og enheter blir stående, og ingen tegn blir borte
+const enkel = (x) => {   // brøker blir {teller|nevner} og røtter √[…]
+  const stabel = [{ navn: "", barn: [] }];
+  for (const [, tagg, navn, tom, tekst] of x.matchAll(/<(\/?)(\w+)[^>]*?(\/?)>|([^<]+)/g)) {
+    const topp = stabel[stabel.length - 1];
+    if (tekst) topp.barn.push(tekst);
+    else if (tagg) { const b = stabel.pop().barn; stabel[stabel.length - 1].barn.push(navn === "mfrac" ? `{${b.join("|")}}` : navn === "msqrt" ? `√[${b.join("")}]` : b.join("")); }
+    else if (!tom) stabel.push({ navn, barn: [] });
+  }
+  return stabel[0].barn.join("").replace(/\u00a0/g, " ");
+};
+for (const [inn, ut] of [
+  ["N − mg = mv²/r, så N øker.", "N−mg={mv2|r}, så N øker."],
+  ["v = 5,0 m/s og 3 kg/m³", "v=5,0m/s og 3 kg/m³"],
+  ["a = 2 · 0,040 m / (5,0 s)² = 1 m/s²", "a={2·0,040m|(5,0s)2} =1m/s²"],
+  ["v = √(2 · 3 / 1,20 · 10⁷) m/s", "v=√[{2·3|1,20·107}]m/s"],
+  ["Opp og/eller ned, v-t-graf og 2,0 m", "Opp og/eller ned, v-t-graf og 2,0 m"],
+  ["t = 2 · 3 / 6,0 s = 1,0 s", "t={2·3|6,0}s =1,0s"],
+]) { const x = ctx.OPPG_MATTE.sett(inn), y = enkel(x); feil(y === ut, `matte: «${inn}» ble «${y}», ventet «${ut}»`); }
+const TEGN = { "½": "12", "⅓": "13", "¼": "14", "¾": "34", "µ": "μ" };
+const nakent = (x) => x.replace(/<(svg|pre|table)[\s\S]*?<\/\1>/g, "").replace(/<\/?[a-z][^>]*>/g, "").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&nbsp;/g, "").normalize("NFKD").replace(/[½⅓¼¾µ]/g, (c) => TEGN[c]).replace(/[\s/()√\u2044]/g, "");
+function matte(d, hvor) {
+  for (const t of [d.forklaring, ...(d.losning || []), ...(d.punkter || []).map((p) => (Array.isArray(p) ? p[0] : p))]) {
+    if (!t) continue;
+    const x = ctx.OPPG_MATTE.sett(t);
+    feil(nakent(x) === nakent(t), `${hvor}: matteskriften endrer teksten «${t.slice(0, 80)}»`);
+    for (const [f] of x.matchAll(/<math[\s\S]*?<\/math>/g)) feil(!formelfeil(f), `${hvor}: ${formelfeil(f)} i ${f}`);
+  }
+}
+{ // Teksten slik den er skrevet i fila, uten matteskrift
+  const { oppgave: o0, del: d0 } = ctx.OPPG_MATTE;
+  ctx.OPPG_MATTE.oppgave = (o) => o; ctx.OPPG_MATTE.del = (d) => d;
+  for (const m of O.eksamensoppgaver()) for (let fro = 1; fro <= (m.eksamen.kilde ? 1 : 10); fro++) O.lag(m.id, fro).deler.forEach((d, j) => matte(d, `${m.id}#${fro} del ${j + 1}`));
+  ctx.OPPG_MATTE.oppgave = o0; ctx.OPPG_MATTE.del = d0;
+}
+
 const sum = {};
 for (const m of udir) {
   for (const t of m.eksamen.temaer) feil(temaIder.has(t), `${m.id}: ukjent tema ${t}`);

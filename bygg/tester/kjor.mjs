@@ -27,6 +27,7 @@ const steg = [
   ["Bygging (to ganger, andre gang 0 endret)", () => kjor("Bygging 1", "python3", [path.join(ROT, "bygg/bygg.py")]) && kjor("Bygging 2: 0 endret", "python3", [path.join(ROT, "bygg/bygg.py")], (ut) => / 0 endret/.test(ut))],
   ["Lenker og sitemap", () => kjor("Lenker og sitemap", "python3", ["lenker.py"])],
   ["Konkurransen: spill.sql mot brettene", () => kjor("Konkurransen: spill.sql mot brettene", "node", ["spill-sql.mjs"])],
+  ["Spørringen som sjekker SQL-filene", () => kjor("Spørringen som sjekker SQL-filene", "node", ["sql-sjekk.mjs"])],
   ["Vanlige feil gir ikke poeng", () => kjor("Vanlige feil gir ikke poeng", "node", ["feilmetoder.mjs"])],
   ["Oppgavegeneratoren, banken og Udir-settene", () => kjor("Oppgavegeneratoren, banken og Udir-settene", "node", ["oppgaver.mjs"])],
 ];

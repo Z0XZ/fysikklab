@@ -11,7 +11,9 @@
 // IKKE endre id-en til en oppgave som er i bruk. Lenker til eksamenssett inneholder id-ene.
 (function () {
   "use strict";
-  const { mal, tall: T, medEnhet: ME } = OPPG;
+  const { tall: T, medEnhet: ME } = OPPG;
+  // Formlene i løsningsforslagene settes i matteskrift (js/oppgaver/matte.js)
+  const mal = (m) => OPPG.mal({ ...m, lag: (r, K) => OPPG_MATTE.oppgave(m.lag(r, K)) });
   const FIG = OPPG_FIGUR, { svg, tekst: txt, pil, kule, r1, fyll } = FIG.deler;
   const RAD = Math.PI / 180, sin = (v) => Math.sin(v * RAD), cos = (v) => Math.cos(v * RAD), grader = (x) => x / RAD;
   const JORDA = { M: 5.97e24, R: 6.37e6 };
@@ -348,7 +350,7 @@
           losning: [`For en ideell transformator er U<sub>s</sub>/U<sub>p</sub> = N<sub>s</sub>/N<sub>p</sub>, så N<sub>s</sub>/N<sub>p</sub> = ${Uo} kV / ${Ug} kV = ${T(Uo / Ug, 2)}`],
           feil: [[Ug / Uo, "Sekundærsiden har høyest spenning og flest vindinger."]] },
         { sp: "Hvor stor effekt går tapt som varme i ledningen?", symbol: "P<sub>tap</sub>", svar: Ptap, enhet: "W", sif: 2, poeng: 2,
-          losning: [`Strømmen i ledningen: I = P/U = ${P} · 10⁶ W / (${Uo} · 10³ V) = ${T(Ihoy, 3)} A`, `P<sub>tap</sub> = RI² = ${R.t} Ω · (${T(Ihoy, 3)} A)² = ${ME(Ptap, 2, "W")}`],
+          losning: [`Strømmen i ledningen: I = P/U = ${P.t} · 10⁶ W / (${Uo} · 10³ V) = ${T(Ihoy, 3)} A`, `P<sub>tap</sub> = RI² = ${R.t} Ω · (${T(Ihoy, 3)} A)² = ${ME(Ptap, 2, "W")}`],
           feil: [[(Uo * 1e3) ** 2 / R, `${Uo} kV er ikke spenningen over ledningen. Finn strømmen med I = P/U og bruk P = RI².`], [Ilav ** 2 * R, "Bruk spenningen etter transformatoren."]] },
         { sp: "Forklar hvorfor kraften blir overført med høy spenning, og hvorfor transformatoren bare virker med vekselspenning.", forklar: true,
           punkter: ["Samme effekt med høyere spenning gir mindre strøm, og tapet RI² blir mye mindre (tapet avtar med kvadratet av spenningen)", `Transformatoren virker ved induksjon: vekselstrømmen i primærspolen gir en fluks som endrer seg hele tiden i jernkjernen og induserer spenning i sekundærspolen. Likestrøm gir konstant fluks og ingen indusert spenning`],
@@ -624,7 +626,7 @@
           punkter: [["Bare tyngden G og normalkraften N, som står vinkelrett på vegbanen. Summen peker vannrett inn mot sentrum", 0.5], ["Loddrett: N cos θ = mg. Vannrett: N sin θ = mv²/r. Vi deler likningene: tan θ = v²/(gr), så v₀ = √(gr·tan θ)", 1]],
           losning: ["Uten friksjon virker bare tyngden G = mg rett nedover og normalkraften N vinkelrett på vegbanen. Bilen går i en vannrett sirkel, så kraftsummen peker vannrett inn mot sentrum.", "Loddrett er det ingen akselerasjon: N cos θ = mg. Vannrett er kraftsummen sentripetalkraften: N sin θ = mv²/r.", "Vi deler den andre likningen på den første: tan θ = v²/(gr), og v₀ = √(gr·tan θ)."] },
         { sp: "Hvor stor er denne farten?", symbol: "v₀", svar: v0, enhet: "m/s", sif: 2, poeng: 1,
-          losning: [`v₀ = √(9,81 m/s² · ${R} m · tan ${th}) = ${ME(v0, 2, "m/s")}`],
+          losning: [`v₀ = √(9,81 m/s² · ${R} · tan ${th}) = ${ME(v0, 2, "m/s")}`],
           feil: [[Math.sqrt(g * R * s), "Det skal være tan θ, ikke sin θ."], [Math.sqrt(g * R), "Ta med doseringen: v₀ = √(gr·tan θ)."]] },
         { sp: `Friksjonstallet mellom dekkene og vegen er ${mu.t}. Hva er den største farten bilen kan ha gjennom svingen uten å skli?`, symbol: "v<sub>maks</sub>", svar: vmax, enhet: "m/s", sif: 2, poeng: 2,
           losning: ["Ved den største farten vil bilen skli utover og oppover, så friksjonen R = μN peker nedover langs vegbanen.", "Loddrett: N cos θ − μN sin θ = mg. Vannrett: N sin θ + μN cos θ = mv²/r.", `Vi deler likningene: v² = gr·(sin θ + μ cos θ)/(cos θ − μ sin θ), så v<sub>maks</sub> = ${ME(vmax, 2, "m/s")}`],

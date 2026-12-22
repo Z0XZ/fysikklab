@@ -102,7 +102,7 @@
   // Tidligere eksamensoppgave: sett, oppgavenummer, del, kapitler, typer og temaer i oppgavegeneratoren
   function udir(sett, nr, eks, def) {
     mal({ id: `${sett}-${nr}`, tittel: `${SETT[sett]}, oppgave ${nr}${def.tittel ? ": " + def.tittel : ""}`,
-      eksamen: { ...eks, kilde: sett, kildenavn: SETT[sett], nr }, lag: () => { const o = def.lag(); return { ...o, deler: o.deler.map(formelValg) }; } });
+      eksamen: { ...eks, kilde: sett, kildenavn: SETT[sett], nr }, lag: () => { const o = def.lag(); return { ...o, deler: o.deler.map((d) => OPPG_MATTE.del(formelValg(d))) }; } });
   }
   window.OPPG_UDIR = { KAP, SETT, br, rot, fm, kode, sitat, tabell, linje, kryss, ladning, kraftrute, udir, svg, txt, pil, kule, stiplet, fyll, strek };
 })();
