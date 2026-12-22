@@ -189,7 +189,7 @@
       const o = O.lag(tilfeldig(malerI(tid, n)).id, O.nyttFro(), "regne");
       return `<details class="hdi-eksempel"${(st.sett || {})[tid + n] ? "" : " open"}>
         <summary>Løst eksempel på nivå ${n}</summary>
-        <div class="opg">${S.tekstHtml(o)}<ol class="opg-deler">${o.deler.map((d) => `<li class="opg-del">${S.ingressHtml(d)}<p class="opg-sp">${d.sp}</p>
+        <div class="opg">${S.tekstHtml(o)}<ol class="opg-deler">${o.deler.map((d) => `<li class="opg-del">${S.delHtml(d, `<p class="opg-sp">${d.sp}</p>`)}
           <div class="opg-losning">${d.alternativer ? `<p><strong>Svar:</strong> ${(d.alternativer.find((a) => a.riktig) || {}).tekst || ""}</p><p>${d.forklaring || ""}</p>` : `<ol>${(d.losning || []).map((x) => `<li>${x}</li>`).join("")}</ol><p><strong>Svar:</strong> ${O.fasitTekst(d)}</p>`}</div></li>`).join("")}</ol></div>
       </details>`;
     }

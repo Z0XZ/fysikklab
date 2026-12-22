@@ -38,6 +38,7 @@
 
   // Viser oppgaven o i et element. valg: { nr, losning (vis knappen), lagret: { delnr: tilstand }, endret(delnr, tilstand) }
   function visOppgave(o, valg = {}) {
+    o = udirFigur(o);
     const el = document.createElement("article");
     el.className = "opg";
     const t = tema(o.mal.tema);
@@ -56,8 +57,8 @@
       li.className = "opg-del";
       const flervalg = !!d.alternativer;
       if (d.forklar) { li.innerHTML = forklarHtml(d, id, eks); liste.append(li); forklarDel(li, d, j, valg); return; }
-      li.innerHTML = `${ingressHtml(d)}<p class="opg-sp">${d.bokstav ? `<strong>${d.bokstav})</strong> ` : ""}${d.sp}${eks ? ` <span class="hd-delpoeng">(${poengTekst(delPoeng(d))} p)</span>` : ""}</p>
-        ${flervalg ? `<div class="opg-alternativer" role="group" aria-label="Svaralternativer">${d.alternativer.map((a, i) => `<button type="button" class="opg-alt" data-i="${i}"><span class="opg-alt-b">${BOKSTAV[i]}</span> <span class="opg-alt-t">${a.tekst}</span></button>`).join("")}</div>`
+      li.innerHTML = `${delHtml(d, `<p class="opg-sp">${d.bokstav ? `<strong>${d.bokstav})</strong> ` : ""}${d.sp}${eks ? ` <span class="hd-delpoeng">(${poengTekst(delPoeng(d))} p)</span>` : ""}</p>`)}
+        ${flervalg ? `<div class="opg-alternativer${altKlasse(d)}" role="group" aria-label="Svaralternativer">${altHode(d)}${d.alternativer.map((a, i) => `<button type="button" class="opg-alt" data-i="${i}"><span class="opg-alt-b">${BOKSTAV[i]}</span> <span class="opg-alt-t">${altTekst(d, a)}</span></button>`).join("")}</div>`
         : `<form class="opg-svar" novalidate>
             <label for="${id}" class="opg-sym">${d.symbol} =</label>
             <input id="${id}" class="opg-tall" inputmode="decimal" autocomplete="off" spellcheck="false" aria-describedby="${id}-m">
@@ -120,6 +121,41 @@
   const tekstHtml = (o) => (o.tekst || o.figur || o.data ? `<div class="opg-tekst">${o.figur ? `<figure class="opg-figur">${o.figur}</figure>` : ""}${o.tekst ? `<p>${o.tekst}</p>` : ""}${o.data || ""}</div>` : "");
   // Ingressen kan inneholde blokker (kode, sitat), så den står i en div. d.figur er en figur til deloppgaven.
   const ingressHtml = (d) => (d.ingress ? `<div class="opg-ingress">${d.ingress}</div>` : "") + (d.figur ? `<figure class="opg-figur opg-delfigur">${d.figur}</figure>` : "");
+  // Flervalg settes opp som på Udirs eksamener: spørsmålsteksten, så figur og programkode, og til slutt alternativene.
+  // Tekst og sitater i ingressen blir stående foran spørsmålet, for spørsmålet kan vise til dem («se utklippet over»).
+  const blokkEtter = (d) => !!(d.alternativer && d.ingress && /^\s*<(svg|figure|pre|div|table)/.test(d.ingress));
+  // Alternativer som alle er figurer, står i et rutenett på 2 × 2 med store figurer (klassen legges til opg-alternativer)
+  const rutenett = (d) => (d.alternativer && d.alternativer.length && d.alternativer.every((a) => /<svg/.test(a.tekst)) ? " rutenett" : "");
+  // Svar i to deler (d.kolonner er overskriftene, delene er skilt med « · ») står i en tabell som hos Udir
+  const kolonneDeler = (d, a) => {
+    if (!d.kolonner) return null;
+    const x = a.tekst.split(" · ");
+    return x.length === d.kolonner.length ? x : null;
+  };
+  const harKolonner = (d) => !!(d.alternativer && d.kolonner && d.alternativer.every((a) => kolonneDeler(d, a)));
+  const altKlasse = (d) => rutenett(d) || (harKolonner(d) ? " kolonner" : "");
+  const altTekst = (d, a) => (harKolonner(d) ? kolonneDeler(d, a).map((x, k) => `<span class="opg-kol"><span class="hopp">${d.kolonner[k]}: </span>${x}</span>`).join("") : a.tekst);
+  const altHode = (d) => (harKolonner(d) ? `<div class="opg-kolhode" aria-hidden="true"><span class="opg-alt-b">A</span> <span class="opg-alt-t">${d.kolonner.map((h) => `<span class="opg-kol">${h}</span>`).join("")}</span></div>` : "");
+  // En liten figur står til høyre for spørsmålet og alternativene, som hos Udir. Store figurer står mellom dem.
+  const vedSiden = (d) => {
+    if (!d.alternativer || !d.figur || rutenett(d)) return false;
+    const b = d.figur.match(/^\s*<svg[^>]*\bwidth="(\d+(?:\.\d+)?)"/);
+    return !!b && +b[1] <= 260;
+  };
+  // En oppgave med bare ett flervalgsspørsmål: figuren til oppgaven flyttes ned mellom spørsmålet og alternativene,
+  // som på Udirs eksamener. Har oppgaven flere deloppgaver, hører figuren til alle og blir stående øverst.
+  function udirFigur(o) {
+    const d = o.deler.length === 1 && o.deler[0];
+    if (!o.figur || !d || !d.alternativer || d.figur) return o;
+    return { ...o, figur: "", deler: [{ ...d, figur: o.figur }] };
+  }
+  function delHtml(d, sp) {
+    if (!d.alternativer) return ingressHtml(d) + sp;
+    const ingress = d.ingress ? `<div class="opg-ingress">${d.ingress}</div>` : "";
+    if (vedSiden(d)) return `<figure class="opg-figur opg-delfigur ved">${d.figur}</figure>` + (blokkEtter(d) ? sp + ingress : ingress + sp);
+    const figur = d.figur ? `<figure class="opg-figur opg-delfigur">${d.figur}</figure>` : "";
+    return blokkEtter(d) ? sp + figur + ingress : ingress + sp + figur;
+  }
 
   // ---------- Forklar, vis at og programmering: egenvurdering ----------
   // Eleven skriver svaret, åpner løsningsforslaget og krysser av for punktene i rettemanualen som svaret har med.
@@ -134,7 +170,7 @@
       `<label><input type="checkbox" name="${navn}" value="${i}"${(kryss || []).includes(i) ? " checked" : ""}> <span>${tekst} <small>(${poengTekst(p)} p)</small></span></label>`).join("")}</fieldset>`;
   }
   function forklarHtml(d, id, eks) {
-    return `${ingressHtml(d)}<p class="opg-sp">${d.bokstav ? `<strong>${d.bokstav})</strong> ` : ""}${d.sp}${eks ? ` <span class="hd-delpoeng">(${poengTekst(delPoeng(d))} p)</span>` : ""}</p>
+    return `${delHtml(d, `<p class="opg-sp">${d.bokstav ? `<strong>${d.bokstav})</strong> ` : ""}${d.sp}${eks ? ` <span class="hd-delpoeng">(${poengTekst(delPoeng(d))} p)</span>` : ""}</p>`)}
       <label class="hopp" for="${id}">Svaret ditt</label>
       <textarea id="${id}" class="opg-tekstsvar" rows="4" placeholder="Skriv svaret ditt her. Det lagres bare i nettleseren." spellcheck="false"></textarea>
       <p class="opg-hjelp"><button type="button" class="knapp liten lys" data-g="vurder">Se løsningsforslaget og vurder svaret</button></p>
@@ -210,14 +246,14 @@
     .topp { display: flex; justify-content: space-between; gap: 8mm; align-items: baseline; border-bottom: 1px solid #000; padding-bottom: 2mm; margin-bottom: 4mm; }
     .topp span { font-family: system-ui, sans-serif; font-size: 9pt; }
     .info { font-family: system-ui, sans-serif; font-size: 9pt; color: #333; margin: 0 0 4mm; }
-    .opg { break-inside: avoid; margin: 0 0 5mm; overflow: hidden; }
+    .opg { break-inside: avoid; margin: 0 0 5mm; display: flow-root; }
     .opg h3 { font-size: 11pt; margin: 0 0 1mm; font-family: system-ui, sans-serif; }
     .opg h3 span { font-weight: normal; color: #444; font-size: 9pt; }
     .opg p { margin: 0 0 1.5mm; }
     figure { float: right; width: 62mm; margin: 0 0 2mm 5mm; }
     figure svg { width: 100%; height: auto; color: #000; }
     ol.deler { margin: 1mm 0 0; padding: 0; list-style: none; }
-    ol.deler > li { margin: 0 0 2mm; }
+    ol.deler > li { margin: 0 0 2mm; } ol.deler > li:has(> .altliste, > .alttabell) { margin-bottom: 10mm; }
     .alt { display: block; margin: 0.6mm 0 0 6mm; }
     .plass { height: 18mm; }
     .poeng { font-family: system-ui, sans-serif; font-size: 8.5pt; color: #444; white-space: nowrap; }
@@ -228,11 +264,21 @@
     th, td { border: 1px solid #999; padding: 1mm 1.5mm; text-align: left; vertical-align: top; }
     table.opg-data { width: auto; margin: 1mm 0 2mm; } table.opg-data td { text-align: right; }
     pre { font: 8pt/1.35 ui-monospace, Menlo, Consolas, monospace; white-space: pre-wrap; margin: 1mm 0; padding: 1.5mm 2mm; border: 1px solid #bbb; }
-    .opg-ingress { margin: 1mm 0; } .opg-delfigur { float: none; width: auto; margin: 1mm 0; } .opg-delfigur svg { width: auto; max-width: 70mm; max-height: 45mm; }
-    .brok { display: inline-flex; flex-direction: column; vertical-align: middle; text-align: center; font-size: .9em; } .brok > span + span { border-top: 1px solid #000; }
-    .rot > span { border-top: 1px solid #000; } .kn { color: #777; margin-right: 2mm; } blockquote { margin: 1mm 0 1mm 4mm; padding-left: 2mm; border-left: 2px solid #999; }
-    .alt svg { width: 22mm; height: auto; vertical-align: middle; } ul.punkter { margin: 0.5mm 0 1mm 5mm; padding-left: 4mm; }
-    .opg.eks { break-inside: auto; } .opg h3, h2, .opg-ingress { break-after: avoid; } ol.deler > li > p { break-after: avoid; }
+    .opg-ingress { margin: 1mm 0; } .opg-delfigur { float: none; width: auto; margin: 1mm 0; } .opg-delfigur svg { width: auto; max-width: 80mm; max-height: 55mm; }
+    math { font-family: "STIX Two Math", "Cambria Math", "Latin Modern Math", math; font-size: 1.1em; } .kn { color: #777; margin-right: 2mm; } blockquote { margin: 1mm 0 1mm 4mm; padding-left: 2mm; border-left: 2px solid #999; }
+    .alt svg { width: 22mm; height: auto; vertical-align: middle; }
+    .altliste { margin: 1mm 0 0; break-inside: avoid; } .altliste .alt { display: block; margin: 0.6mm 0 0 6mm; }
+    .altliste.rutenett { display: grid; grid-template-columns: 1fr 1fr; gap: 4mm 8mm; margin: 2mm 0 0 6mm; }
+    .altliste.rutenett .alt { display: flex; align-items: flex-start; gap: 2.5mm; margin: 0; }
+    .altliste.rutenett .alt-b { font-weight: 700; } .altliste.rutenett .alt svg { width: 100%; max-width: 72mm; max-height: 46mm; height: auto; vertical-align: top; }
+    ol.deler > li { display: flow-root; } .opg-delfigur.ved { float: right; margin: 0 0 2mm 6mm; } .opg-delfigur.ved svg { max-width: 62mm; max-height: 52mm; }
+    .altliste .alt:has(math) { margin-top: 1.6mm; }
+    table.alttabell { width: auto; margin: 1.5mm 0 0 6mm; font: inherit; break-inside: avoid; }
+    .alttabell th, .alttabell td { border: 0; border-bottom: 0.6pt solid #888; padding: 1mm 7mm 1mm 0; text-align: left; vertical-align: middle; }
+    .alttabell th { font-weight: normal; vertical-align: bottom; max-width: 62mm; } .alttabell td.alt-b { padding-right: 4mm; }
+    .opg-merknad { display: block; font-size: 9pt; font-style: italic; color: #333; margin-top: 1mm; } ul.punkter { margin: 0.5mm 0 1mm 5mm; padding-left: 4mm; }
+    .opg.eks { break-inside: auto; } .opg h3, h2, .opg-ingress { break-after: avoid; } ol.deler > li > p:not(:last-child) { break-after: avoid; }
+    ol.deler > li { break-inside: avoid; } .opg-intro { display: flow-root; break-inside: avoid; break-after: avoid; } .opg-delfigur { break-inside: avoid; break-after: avoid; }
     .ny-side { break-before: page; }
     .nuk { white-space: nowrap; } .nuk > span { display: inline-flex; flex-direction: column; align-items: flex-end; vertical-align: 0.42em; font-size: 0.68em; line-height: 1.05; margin-right: 0.08em; }
     .bunn { font-family: system-ui, sans-serif; font-size: 8pt; color: #555; margin-top: 4mm; }`;
@@ -562,7 +608,7 @@
   }
 
   // Til prøvene (js/oppgaver/prove.js) og tidligere eksamener, som bruker samme utskrift og løsningsforslag
-  window.OPPG_SIDE = { tekstHtml, ingressHtml, delPoeng, kryssAndel, punktListe, poengTekst, esc, tema, visOppgave, utskrift, skriv, svarTekst, konstanter, settLenke, ENHET_VALG, PREFIKS_VALG, BOKSTAV };
+  window.OPPG_SIDE = { tekstHtml, ingressHtml, delHtml, rutenett, altKlasse, altTekst, altHode, harKolonner, udirFigur, delPoeng, kryssAndel, punktListe, poengTekst, esc, tema, visOppgave, utskrift, skriv, svarTekst, konstanter, settLenke, ENHET_VALG, PREFIKS_VALG, BOKSTAV };
 
   if (app.dataset.modus === "ov") ov();
   else if (app.dataset.modus === "laerer") laerer();

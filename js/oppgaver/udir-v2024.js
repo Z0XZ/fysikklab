@@ -76,6 +76,7 @@
     valg: iAlt, riktig: 0, kap: KAP.el,
     forklaring: "Bidragene fra to motsatte hjørner med samme fortegn opphever hverandre, mens to motsatte hjørner med ulikt fortegn gir dobbelt bidrag. I A gir begge diagonalene bidrag som peker mot høyre, og summen blir størst. I B og C blir feltet null. I D opphever én diagonal seg, og bare den andre gir et bidrag." });
   P.push({ figur: figJ, sp: "To lange, rette ledere og et punkt P ligger i samme plan. Den ene lederen fører en strøm på 1 A med strømretningen som vist i figuren. Punktet P er i en avstand <i>d</i> fra den ene lederen og 2<i>d</i> fra den andre. Det samlede magnetfeltet er null i punktet P.<br>Hva er retningen og størrelsen på strømmen i den andre lederen?",
+    kolonner: ["Retning", "Størrelse"],
     valg: ["mot venstre · 2 A", "mot høyre · 4 A", "mot venstre · 4 A", "mot høyre · 2 A"], riktig: 3, kap: KAP.mag,
     forklaring: "B = kI/r. Feltet fra den skrå lederen i P er k · 1 A/d og peker inn i papirplanet (høyrehåndsregelen). Den vannrette lederen må gi like stort felt ut av papirplanet: kI/(2d) = k · 1 A/d gir I = 2 A. P ligger over lederen, så strømmen må gå mot høyre for at feltet i P skal peke ut av papirplanet." });
   U.v2024_1 = P;
@@ -153,13 +154,15 @@
     usk(55, 51, "Alternativ C: både Δx og Δp er omtrent halvparten så lange som før."),
     usk(55, 106, "Alternativ D: Δx er omtrent halvparten så lang som før, og Δp er uendret."),
   ];
-  P.push({ figur: figK, sp: "To partikler med ladning <i>q</i><sub>1</sub> og <i>q</i><sub>2</sub> har samme masse og sendes med samme fart inn mot hvert sitt hjørne i et kvadrat. I de to halvdelene av kvadratet har magnetfeltet motsatte retninger som vist i figuren. Partikkelen <i>q</i><sub>1</sub> følger den heltrukne banen, og <i>q</i><sub>2</sub> følger den stiplede banen.<br>Hvilket fortegn har ladningene? (<i>q</i><sub>1</sub> · <i>q</i><sub>2</sub>)",
+  P.push({ figur: figK, sp: "To partikler med ladning <i>q</i><sub>1</sub> og <i>q</i><sub>2</sub> har samme masse og sendes med samme fart inn mot hvert sitt hjørne i et kvadrat. I de to halvdelene av kvadratet har magnetfeltet motsatte retninger som vist i figuren. Partikkelen <i>q</i><sub>1</sub> følger den heltrukne banen, og <i>q</i><sub>2</sub> følger den stiplede banen.<br>Hvilket fortegn har ladningene?",
+    kolonner: ["<i>q</i><sub>1</sub>", "<i>q</i><sub>2</sub>"],
     valg: ["+ · +", "− · −", "− · +", "+ · −"], riktig: 1, kap: KAP.mag,
     forklaring: "q₁ har farten mot høyre i feltet inn i papiret og bøyer nedover. For en positiv ladning gir F = qv × B kraft oppover der, så q₁ er negativ. q₂ har farten mot høyre i feltet ut av papiret og bøyer oppover. En positiv ladning ville fått kraft nedover der, så q₂ er også negativ." });
   P.push({ figur: figL, sp: "Et ion med ladning <i>Q</i> akselereres fra ro av en spenning <i>U</i> og beveger seg deretter inn i et magnetfelt som står vinkelrett på fartsretningen. Ionet følger en del av en sirkelbane med radius <i>R</i>. Et nytt ion akselereres av den samme spenningen, men nå er den magnetiske flukstettheten (feltstyrken) dobbelt så stor. Det nye ionet har samme masse og ladning som det første ionet. Farten til ionene er hele tiden mindre enn 0,1<i>c</i>.<br>Hvor stor er radien i sirkelbanen til det nye ionet?",
     valg: [br("<i>R</i>", rot("2")), br("<i>R</i>", "2"), `<i>R</i>${rot("2")}`, "2<i>R</i>"], riktig: 1, kap: KAP.mag,
     forklaring: "Samme spenning, masse og ladning gir samme fart: QU = ½mv². Radien er r = mv/(QB), så dobbel B gir halv radius, R/2." });
-  P.push({ figur: figM, sp: "En positivt ladd partikkel sendes inn i et område med et homogent magnetisk felt og et homogent elektrisk felt. Partikkelen beveger seg rettlinjet mot høyre gjennom området.<br>Hva er de riktige retningene for de to feltene? (Magnetisk felt · elektrisk felt)",
+  P.push({ figur: figM, sp: "En positivt ladd partikkel sendes inn i et område med et homogent magnetisk felt og et homogent elektrisk felt. Partikkelen beveger seg rettlinjet mot høyre gjennom området.<br>Hva er de riktige retningene for de to feltene?",
+    kolonner: ["Magnetisk felt", "Elektrisk felt"],
     valg: ["ut av papirplanet · oppover", "inn i papirplanet · oppover", "oppover · nedover", "nedover · nedover"], riktig: 0, kap: KAP.mag,
     forklaring: "Den elektriske og den magnetiske kraften må være like store og motsatt rettet. Med E oppover peker den elektriske kraften oppover. Med B ut av papirplanet og farten mot høyre peker den magnetiske kraften qv × B nedover. I C og D er B parallell med E, og kreftene kan ikke oppheve hverandre." });
   P.push({ sp: "I en transformator er det koblet til en spenning på 240 V over primærspolen. Over sekundærspolen er det en spenning på 60 V.<br>Hva er forholdet <i>N</i><sub>p</sub>/<i>N</i><sub>s</sub> mellom antall vindinger på primær- og sekundærspolen?",

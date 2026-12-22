@@ -65,7 +65,7 @@
     if (!o) return null;
     const t = S.tema(o.mal.tema), eks = o.mal.eksamen;
     const kap = eks ? eks.kap[0] : t ? t.kapittel : "";
-    return { type: "oppg", eks: !!eks, kap, kapAlle: eks ? eks.kap : [kap], tema: eks ? o.mal.tittel : t ? t.navn : "", x, o, tekst: o.tekst, figur: o.figur, data: o.data, deler: o.deler };
+    return { type: "oppg", eks: !!eks, kap, kapAlle: eks ? eks.kap : [kap], tema: eks ? o.mal.tittel : t ? t.navn : "", x, o, tekst: o.tekst, figur: S.udirFigur(o).figur, data: o.data, deler: S.udirFigur(o).deler };
   }
   // ---------- Deler av tidligere eksamensoppgaver ----------
   // Flervalgsoppgavene (oppgave 1) og oppgave 2 deles opp etter bokstaven: 1c, 2a (med a1 og a2) osv. En deloppgave som
@@ -439,10 +439,16 @@
 
   // ---------- Utskrift ----------
   const kapTekst = (p) => p.kap.join(", ");
+  // Alternativer som er figurer, står i et rutenett på 2 × 2 i full størrelse, ellers ett alternativ per linje
+  function altHtml(d) {
+    const bilder = !!S.rutenett(d);
+    if (S.harKolonner(d)) return `<table class="alttabell"><thead><tr><th></th>${d.kolonner.map((h) => `<th>${h}</th>`).join("")}</tr></thead><tbody>${d.alternativer.map((a, i) => `<tr><td class="alt-b">${BOKSTAV[i]}</td>${a.tekst.split(" · ").map((x) => `<td>${x}</td>`).join("")}</tr>`).join("")}</tbody></table>`;
+    return `<div class="altliste${bilder ? " rutenett" : ""}">${d.alternativer.map((a, i) => `<div class="alt"><span class="alt-b">${BOKSTAV[i]}</span>${bilder ? "" : "&nbsp;&nbsp;"}${a.tekst}</div>`).join("")}</div>`;
+  }
   function oppgaveHtml(p, nr, medPlass, visPoeng) {
-    return `<section class="opg${p.eks && (p.o.mal.eksamen.del === 2 || p.o.mal.eksamen.kilde) ? " eks" : ""}"><h3>Oppgave ${nr}${p.eks ? ` <span>${poengTekst(p.deler.reduce((a, d) => a + vekt(d), 0))} poeng</span>` : ""}</h3>
-      ${kildeHtml(p)}${p.figur ? `<figure>${p.figur}</figure>` : ""}${p.tekst ? `<p>${p.tekst}</p>` : ""}${p.data || ""}
-      <ol class="deler">${p.deler.map((d) => `<li>${S.ingressHtml(d)}<p>${d.bokstav ? `<strong>${d.bokstav})</strong> ` : ""}${d.sp}${visPoeng ? ` <span class="poeng">${pTekst(d)}</span>` : ""}</p>${d.alternativer ? d.alternativer.map((a, i) => `<span class="alt">${BOKSTAV[i]}&nbsp;&nbsp;${a.tekst}</span>`).join("") : medPlass ? `<div class="plass" style="height:${10 + 8 * vekt(d)}mm"></div>` : ""}</li>`).join("")}</ol></section>`;
+    return `<section class="opg${p.eks && (p.o.mal.eksamen.del === 2 || p.o.mal.eksamen.kilde) ? " eks" : ""}"><div class="opg-intro"><h3>Oppgave ${nr}${p.eks ? ` <span>${poengTekst(p.deler.reduce((a, d) => a + vekt(d), 0))} poeng</span>` : ""}</h3>
+      ${kildeHtml(p)}${p.figur ? `<figure>${p.figur}</figure>` : ""}${p.tekst ? `<p>${p.tekst}</p>` : ""}${p.data || ""}</div>
+      <ol class="deler">${p.deler.map((d) => `<li>${S.delHtml(d, `<p>${d.bokstav ? `<strong>${d.bokstav})</strong> ` : ""}${d.sp}${visPoeng ? ` <span class="poeng">${pTekst(d)}</span>` : ""}</p>`)}${d.alternativer ? altHtml(d) : medPlass ? `<div class="plass" style="height:${10 + 8 * vekt(d)}mm"></div>` : ""}</li>`).join("")}</ol></section>`;
   }
   function oppgaveark(prove, d1, d2) {
     const t = prove.tittel || "Øvingsprøve";
@@ -457,9 +463,9 @@
       <p class="bunn">Laget med fysikklab.no/oppgaver/${SIDE}</p>`);
   }
   function losningHtml(p, nr) {
-    return `<section class="opg${p.eks && (p.o.mal.eksamen.del === 2 || p.o.mal.eksamen.kilde) ? " eks" : ""}"><h3>Oppgave ${nr} <span>${esc(kapNavn(p))}${p.tema ? " · " + esc(p.tema) : ""}</span></h3>
-      ${kildeHtml(p)}${p.figur ? `<figure>${p.figur}</figure>` : ""}${p.tekst ? `<p>${p.tekst}</p>` : ""}${p.data || ""}
-      <ol class="deler">${p.deler.map((d) => `<li class="losning">${S.ingressHtml(d)}<p>${d.bokstav ? `<strong>${d.bokstav})</strong> ` : ""}${d.sp}</p>${p.type === "begrep" ? begrepSvar(d) : S.svarTekst(d, true)}</li>`).join("")}</ol></section>`;
+    return `<section class="opg${p.eks && (p.o.mal.eksamen.del === 2 || p.o.mal.eksamen.kilde) ? " eks" : ""}"><div class="opg-intro"><h3>Oppgave ${nr} <span>${esc(kapNavn(p))}${p.tema ? " · " + esc(p.tema) : ""}</span></h3>
+      ${kildeHtml(p)}${p.figur ? `<figure>${p.figur}</figure>` : ""}${p.tekst ? `<p>${p.tekst}</p>` : ""}${p.data || ""}</div>
+      <ol class="deler">${p.deler.map((d) => `<li class="losning">${S.delHtml(d, `<p>${d.bokstav ? `<strong>${d.bokstav})</strong> ` : ""}${d.sp}</p>`)}${p.type === "begrep" ? begrepSvar(d) : S.svarTekst(d, true)}</li>`).join("")}</ol></section>`;
   }
   // Begrepsspørsmål: alternativet slutter med punktum, så det står ikke i parentes som i svarTekst
   function begrepSvar(d) {
@@ -742,10 +748,10 @@
           const li = document.createElement("li");
           li.className = "opg-del";
           const id = `hd-${del}-${i}-${j}`;
-          li.innerHTML = `${S.ingressHtml(d)}<p class="opg-sp">${d.bokstav ? `<strong>${d.bokstav})</strong> ` : ""}${d.sp} <span class="hd-delpoeng">${pTekst(d)}</span></p>` + (d.forklar
+          li.innerHTML = `${S.delHtml(d, `<p class="opg-sp">${d.bokstav ? `<strong>${d.bokstav})</strong> ` : ""}${d.sp} <span class="hd-delpoeng">${pTekst(d)}</span></p>`)}` + (d.forklar
             ? `<label class="hopp" for="${id}">Svaret ditt</label><textarea id="${id}" class="opg-tekstsvar" rows="${/program/i.test(d.sp) ? 8 : 4}" placeholder="Skriv svaret ditt her, eller på papir." spellcheck="false"></textarea>`
             : d.alternativer
-            ? `<div class="opg-alternativer" role="radiogroup" aria-label="Svaralternativer">${d.alternativer.map((a, n) => `<button type="button" class="opg-alt" role="radio" aria-checked="${lagret === n}" data-i="${n}"><span class="opg-alt-b">${BOKSTAV[n]}</span> <span class="opg-alt-t">${a.tekst}</span></button>`).join("")}</div>`
+            ? `<div class="opg-alternativer${S.altKlasse(d)}" role="radiogroup" aria-label="Svaralternativer">${S.altHode(d)}${d.alternativer.map((a, n) => `<button type="button" class="opg-alt" role="radio" aria-checked="${lagret === n}" data-i="${n}"><span class="opg-alt-b">${BOKSTAV[n]}</span> <span class="opg-alt-t">${S.altTekst(d, a)}</span></button>`).join("")}</div>`
             : `<div class="opg-svar"><label for="${id}" class="opg-sym">${d.symbol} =</label>
                 <input id="${id}" class="opg-tall" inputmode="decimal" autocomplete="off" spellcheck="false">
                 <select class="opg-prefiks" aria-label="Prefiks" title="Prefiks">${S.PREFIKS_VALG}</select>
@@ -811,7 +817,7 @@
           ${kildeHtml(pk)}${S.tekstHtml(pk)}
           <ol class="opg-deler">${pk.deler.map((d, j) => {
             const s = v[j], svar = t.svar[nokkelDel(nr, i, j)];
-            const sp = `${S.ingressHtml(d)}<p class="opg-sp">${d.bokstav ? `<strong>${d.bokstav})</strong> ` : ""}${d.sp} <span class="hd-delpoeng">${poengTekst(s.poeng)} av ${poengTekst(vekt(d))} p</span></p>`;
+            const sp = `${S.delHtml(d, `<p class="opg-sp">${d.bokstav ? `<strong>${d.bokstav})</strong> ` : ""}${d.sp} <span class="hd-delpoeng">${poengTekst(s.poeng)} av ${poengTekst(vekt(d))} p</span></p>`)}`;
             if (d.forklar) {
               const nk = nokkelDel(nr, i, j), tekst = svar && String(svar.tekst || "").trim();
               return `<li class="opg-del ${s.status === "tom" ? "feil" : s.status}">${sp}
@@ -820,7 +826,7 @@
                 <div class="hd-vurder" data-vurder="${nk}">${S.punktListe(d, svar && svar.kryss, "v-" + nk)}</div>
                 <p class="opg-melding">${s.melding}</p></li>`;
             }
-            const alt = d.alternativer ? `<div class="opg-alternativer">${d.alternativer.map((a, n) => `<div class="opg-alt${a.riktig ? " riktig" : n === svar ? " feil" : ""}"><span class="opg-alt-b">${BOKSTAV[n]}</span> <span class="opg-alt-t">${a.tekst}</span>${n === svar ? ' <span class="hd-ditt">ditt svar</span>' : ""}</div>`).join("")}</div>`
+            const alt = d.alternativer ? `<div class="opg-alternativer${S.altKlasse(d)}">${S.altHode(d)}${d.alternativer.map((a, n) => `<div class="opg-alt${a.riktig ? " riktig" : n === svar ? " feil" : ""}"><span class="opg-alt-b">${BOKSTAV[n]}</span> <span class="opg-alt-t">${S.altTekst(d, a)}</span>${n === svar ? ' <span class="hd-ditt">ditt svar</span>' : ""}</div>`).join("")}</div>`
               : `<p class="hd-svar">Ditt svar: ${svar && String(svar.tekst || "").trim() ? `<strong>${esc(svar.tekst)} ${esc((svar.prefiks || "") + (svar.enhet && svar.enhet !== "ingen enhet" ? svar.enhet : ""))}</strong>` : "<em>ikke besvart</em>"} · Fasit: <strong>${O.fasitTekst(d)}</strong></p>`;
             const forklaring = d.alternativer ? (d.forklaring ? `<p>${d.forklaring}</p>` : d.losning ? `<ol>${d.losning.map((x) => `<li>${x}</li>`).join("")}</ol>` : "")
               : `<ol>${(d.losning || []).map((x) => `<li>${x}</li>`).join("")}</ol>`;

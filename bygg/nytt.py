@@ -26,6 +26,12 @@ DOMENE = "https://fysikklab.no/"
 DAGER_NY = 30   # brukes i js/tema.js (NY_DAGER) – endre begge steder
 
 NYTT = [
+    dict(dato="2026-12-21", type="Forbedret", fag="begge", tittel="Tidligere eksamener ser mer ut som Udirs oppgaveark",
+         tekst="Formlene er satt med ekte brøker og rottegn (som i LaTeX), så rottegnet strekker seg over hele brøken. Små figurer står til høyre for spørsmålet og alternativene, og svar i to deler (for eksempel retning og størrelse) står i en tabell med overskrifter som i eksamenssettet. Det gjelder både på skjermen og på utskriften. På utskriften er det også mer luft mellom flervalgsoppgavene, som i eksamenssettet. Det gjelder også prøvene i Fysikk 1 fra «Lag prøve».",
+         sider=[("oppgaver/eksamen", "Tidligere eksamener"), ("oppgaver/prove", "Lag prøve")]),
+    dict(dato="2026-12-21", type="Forbedret", fag="begge", tittel="Flervalg med figur: oppsett som hos Udir, på skjerm og papir",
+         tekst="I flervalgsoppgavene står figuren nå etter spørsmålet og før svaralternativene, både i tidligere eksamener og i oppgavene fra generatoren i Fysikk 1 og 2. Alternativer som er figurer, står i et rutenett på 2 × 2 og er mye større. På utskriften deles ikke en deloppgave lenger over to sider, verken i oppgavene eller i løsningsforslaget.",
+         sider=[("oppgaver/eksamen", "Tidligere eksamener"), ("oppgaver/prove", "Lag prøve")]),
     dict(dato="2026-12-17", type="Rettet", fag="", tittel="Google søker ikke lenger i innmaten til Python-notatbøkene",
          tekst="Søkemotorene hopper nå over JupyterLite, som ga feilmeldinger i Google Search Console. Notatbøkene virker som før.",
          sider=[("programmering", "Programmering")]),
