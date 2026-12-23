@@ -71,4 +71,12 @@ await Promise.all(ID.map(async (id, nr) => {
 }));
 // Spillet sier hvordan fallskjermen åpnes mens skipet faller
 await p.keyboard.press("m"); await p.locator('#rs-baner button[data-i="' + ID.indexOf("storm1") + '"]').click(); await p.keyboard.press("ArrowUp"); await p.waitForTimeout(600); sjekk(/åpne fallskjermen/.test(await p.textContent("#rs-beskjed")), "storm1: spillet sier ikke hvordan fallskjermen åpnes");
+// Oppløsningen: Er farten låst til 30 bilder i sekundet (batterisparing), skal den ikke synke. Er maskinen treg på grunn av antall punkter, skal den det.
+for (const [navn, ms, ok] of [["låst fart", () => 33, (k) => k === 1], ["treg maskin", (k) => 60 * k * k, (k) => k < 0.75], ["rask maskin", () => 16, (k) => k === 1]]) {
+  const c2 = await b.newContext({ viewport: { width: 1000, height: 600 } }); await rute(c2); await c2.route("https://**", (r) => r.abort()); await c2.addInitScript(FLAGG);
+  await c2.addInitScript(`{ let naa = 1000, n = 0; const ms = ${ms}; window.BILDER = () => n; window.requestAnimationFrame = (f) => setTimeout(() => { n++; naa += ms(window.DRAAPE_SPILL ? DRAAPE_SPILL.kvalitet : 1); const s = window.DRAAPE_SPILL?.s; if (s) { s.y = 90; s.x = s.vx = s.vy = 0; } f(naa); }, 0); }`);
+  const q = await c2.newPage(); q.setDefaultTimeout(20000); await q.goto(`${ADR}/spill/siste-draape?aapne=alt`); await q.waitForFunction(() => window.DRAAPE_SPILL); await q.locator('#rs-baner button[data-i="0"]').click(); await q.keyboard.press("ArrowUp");
+  const start = await q.evaluate(() => BILDER()); await q.waitForFunction((n) => BILDER() > n + 640, start); const k = await q.evaluate(() => DRAAPE_SPILL.kvalitet), m = await q.evaluate(() => DRAAPE_SPILL.modus);
+  sjekk(m === "kjorer" && ok(k), `${navn}: oppløsningen ble ${k} (${m})`); await c2.close();
+}
 await b.close(); slutt("draape-nettleser");

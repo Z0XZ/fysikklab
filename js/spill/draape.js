@@ -68,7 +68,7 @@
   const bredde = () => (T.b > 700 && PANEL[modus] ? $(PANEL[modus]).offsetWidth : 0);   // plassen panelet tar
   const beskjed = (t) => { $("rs-beskjed").textContent = t; };
   function nullstill() { s = D.ny(bane); spor = []; logg = null; akk = 0; T.partikler = []; T.ringer = []; T.rist = 0; $("rs-graf").innerHTML = ""; }
-  function velg(b) { if (b !== bane) krasjer = 0; bane = b; T.settBane(b); $("rs-program").innerHTML = b.typer.map((x) => `<option value="${x}">${PROGRAM[x]}</option>`).join(""); $("rs-program").value = b.program; $("rs-verdi").value = $("rs-phi").value = ""; lesVerdi(); LA.avbryt(); omstart(); const [x0, x1, y0, y1] = b.felt; T.kam = { x: (x0 + x1) / 2, y: (y0 + y1) / 2, h: (y1 - y0) * 1.15 };
+  function velg(b) { if (b !== bane) { krasjer = 0; fart.tider = []; fart.for_ = 0; if (T.kvalitet < 1) { T.kvalitet = Math.min(1, T.kvalitet / 0.8); T.tilpass(); } } bane = b; T.settBane(b); $("rs-program").innerHTML = b.typer.map((x) => `<option value="${x}">${PROGRAM[x]}</option>`).join(""); $("rs-program").value = b.program; $("rs-verdi").value = $("rs-phi").value = ""; lesVerdi(); LA.avbryt(); omstart(); const [x0, x1, y0, y1] = b.felt; T.kam = { x: (x0 + x1) / 2, y: (y0 + y1) / 2, h: (y1 - y0) * 1.15 };
     if (b === BANER[0] && !beste[b.id] && !aapnet.length && LA.trengs()) LA.begynn();
     else if (NYTT[b.program] && !b.prove) { const sett_ = hent("fl-draape-sett", {}) || {}, n = b.uke ? "uke" : b.id; if (!sett_[n] && !beste[b.id]) { sett_[n] = 1; lagre("fl-draape-sett", sett_); nytt = true; pause(); } }   // første gang åpnes panelet av seg selv
   }
@@ -134,13 +134,20 @@
     const t = s.t - logg.t0; if (type === "ladning" && bane.sone.B) return [s.x, s.y + D.TYNGDEPUNKT];
     return [t, type === "side" ? s.x : type === "skjerm" ? (s.status === "landet" ? s.nedslag.vy : -s.vy) : type === "fart" ? s.vx : type === "banefart" ? radius() : D.hoyde(s)];
   }
-  let forrige = 0, trege = 0, bilder = 0;
+  let forrige = 0;
+  // Klarer ikke maskinen rundt 40 bilder i sekundet, prøves litt lavere oppløsning. Hjelper det ikke, er farten begrenset av noe annet (nettlesere går ofte
+  // ned til 30 bilder i sekundet på batteri). Da går oppløsningen opp igjen og blir der. Ellers går den opp ett trinn på hvert nye brett.
+  const fart = { tider: [], for_: 0, laast: false };
+  function passFarten(ekte) {
+    fart.tider.push(ekte); if (fart.tider.length < 90) return; const midt = fart.tider.sort((a, c) => a - c)[45]; fart.tider = [];
+    if (fart.for_) { if (midt > fart.for_ * 0.9) { fart.laast = true; T.kvalitet = Math.min(1, T.kvalitet / 0.8); T.tilpass(); } fart.for_ = 0; }
+    else if (!fart.laast && midt > 0.026 && T.kvalitet > 0.55) { fart.for_ = midt; T.kvalitet *= 0.8; T.tilpass(); }
+  }
   function bilde(naa) {
     requestAnimationFrame(bilde);
     const ekte = forrige ? (naa - forrige) / 1000 : 0, dt = Math.min(ekte, 0.05); forrige = naa;
     if (document.hidden || !T.b) return;
-    // Klarer ikke maskinen rundt 40 bilder i sekundet, tegnes det med litt lavere oppløsning
-    if (modus === "kjorer" && ekte < 0.3) { bilder++; if (ekte > 0.026) trege++; if (bilder >= 90) { if (trege > 45 && T.kvalitet > 0.5) { T.kvalitet *= 0.8; T.tilpass(); } bilder = trege = 0; } }
+    if (modus === "kjorer" && ekte < 0.3) passFarten(ekte);
     if (modus === "kjorer") {
       if (s.program && (trykk.venstre || trykk.hoyre || trykk.gass)) { s.program = null; if (logg) logg.avbrutt = true; }
       if (logg && ["ladning", "banefart", "fart"].includes(logg.type) && (trykk.venstre || trykk.hoyre || trykk.gass)) logg.avbrutt = true;
@@ -358,7 +365,7 @@
   for (const n of ["pointerup", "pointercancel"]) el.addEventListener(n, () => { drar = false; });
 
   new ResizeObserver(() => { T.tilpass(); T.forskyv = bredde(); tegnet = false; }).observe(el);
-  window.DRAAPE_SPILL = { LA, get bane() { return bane; }, get s() { return s; }, get modus() { return modus; }, get T() { return T; }, regn, H, I, K, KR };   // brukes av testen
+  window.DRAAPE_SPILL = { get kvalitet() { return T.kvalitet; }, LA, get bane() { return bane; }, get s() { return s; }, get modus() { return modus; }, get T() { return T; }, regn, H, I, K, KR };   // brukes av testen
   T.settBane(bane); T.tilpass(); if (hent("fl-draape-intro", 0) || R.stjerner() || aapnet.length) meny(); else intro();
   requestAnimationFrame(bilde);
 })();
