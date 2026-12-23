@@ -1,0 +1,77 @@
+// Siste dråpe: introen som spilles første gang noen åpner spillet, og tegningen av moderskipet Nordlys.
+// Fire scener på én tidslinje: reisen, treffet, Dråpen kobler fra, og månen. Den siste scenen er det første brettet, så spillet begynner der introen slutter.
+// En ny scene er en ny linje i SCENER og en gren i tegn().
+(function () {
+  "use strict";
+  const TAU = Math.PI * 2;
+  const SCENER = [
+    { fra: 0, tekst: "Nordlys er på vei hjem etter tre år i rommet." },
+    { fra: 6, tekst: "En meteoritt slår hull i skroget. Nesten alt drivstoffet lekker ut." },
+    { fra: 13, tekst: "Bare det lille landingsfartøyet Dråpen kan fly. Du er piloten." },
+    { fra: 20, tekst: "På månen under dere ligger et gammelt lager. Tanken din er nesten tom, så hver dråpe teller." },
+  ];
+  const mykt = (a, b, t) => { const u = Math.max(0, Math.min(1, (t - a) / (b - a))); return u * u * (3 - 2 * u); };
+
+  // Nordlys sett fra siden, 100 m langt med nesa mot høyre og sentrum i (0, 0). Tegnes i meter med y oppover.
+  // o: { tid, motor (0–1), lys (0–1), hull (sann når skroget er skadet), luke (0–1) }
+  function nordlys({ c, flekk }, x, y, vinkel, o) {
+    c.save(); c.translate(x, y); c.rotate(vinkel); c.lineJoin = "round"; const boks = (a, b, l, h, r) => { c.beginPath(); c.roundRect(a, b, l, h, r); };
+    if (o.motor > 0) { c.globalCompositeOperation = "lighter"; for (const m of [-6.5, 6.5]) { const L = (30 + 3 * Math.sin(o.tid * 31 + m)) * o.motor, g = c.createLinearGradient(-51, 0, -51 - L, 0); g.addColorStop(0, "rgb(190 235 255 / .95)"); g.addColorStop(0.3, "rgb(80 160 255 / .6)"); g.addColorStop(1, "rgb(60 100 255 / 0)"); c.fillStyle = g; c.beginPath(); c.moveTo(-51, m + 2.8); c.quadraticCurveTo(-60, m + 3.4, -51 - L, m); c.quadraticCurveTo(-60, m - 3.4, -51, m - 2.8); c.fill(); c.globalAlpha = 0.7 * o.motor; c.drawImage(flekk("90 160 255"), -66, m - 14, 28, 28); c.globalAlpha = 1; } c.globalCompositeOperation = "source-over"; }
+    const metall = (a, b) => { const g = c.createLinearGradient(0, b, 0, a); g.addColorStop(0, "#f4f7ff"); g.addColorStop(0.4, "#a9b4d2"); g.addColorStop(1, "#3c4566"); return g; };
+    c.strokeStyle = "#0b1024"; c.lineWidth = 0.6;
+    for (const m of [-6.5, 6.5]) { c.fillStyle = "#3a4262"; c.beginPath(); c.moveTo(-44, m + 2); c.lineTo(-51, m + 3.4); c.lineTo(-51, m - 3.4); c.lineTo(-44, m - 2); c.fill(); c.stroke(); }
+    c.fillStyle = "#2c5fb8"; for (const m of [-1, 1]) { c.beginPath(); c.moveTo(-40, m * 9); c.lineTo(-47, m * 21); c.lineTo(-33, m * 21); c.lineTo(-20, m * 10); c.fill(); c.stroke(); }   // finnene
+    c.fillStyle = metall(-11.5, 11.5); c.beginPath(); c.moveTo(-45, 10); c.lineTo(18, 11.5); c.quadraticCurveTo(42, 10, 51, 0); c.quadraticCurveTo(42, -10, 18, -11.5); c.lineTo(-45, -10); c.quadraticCurveTo(-48, 0, -45, 10); c.closePath(); c.fill(); c.stroke();
+    c.save(); c.clip(); const n = c.createLinearGradient(-45, 0, 40, 0); for (const [i, f] of ["#1fd39a", "#36e0ff", "#5a7bff", "#b45aff"].entries()) n.addColorStop(i / 3, f); c.fillStyle = n; c.fillRect(-50, -5.6, 105, 1.8); c.fillStyle = "rgb(10 15 35 / .22)"; for (const a of [-30, -12, 8, 26]) c.fillRect(a, -13, 0.35, 26); c.restore();
+    c.fillStyle = "#6e7a9c"; boks(-16, 11, 24, 4.5, 2); c.fill(); c.stroke();   // broa
+    for (let i = 0; i < 6; i++) { c.fillStyle = `rgb(255 225 150 / ${0.12 + 0.88 * o.lys})`; c.fillRect(-13.5 + i * 3.4, 12.4, 2.2, 1.6); }
+    for (let i = 0; i < 15; i++) { c.fillStyle = `rgb(255 225 150 / ${0.12 + 0.88 * o.lys * (i % 4 === 3 ? 0.3 : 1)})`; c.beginPath(); c.arc(-39 + i * 4.6, 3.4, 0.95, 0, TAU); c.fill(); }
+    c.fillStyle = "#123064"; c.beginPath(); c.moveTo(36, 5.8); c.quadraticCurveTo(43, 4, 46.5, 0.6); c.lineTo(35, 1); c.closePath(); c.fill(); c.stroke();
+    c.save(); c.scale(1, -1); c.fillStyle = "#1b2550"; c.font = "800 italic 5.2px system-ui, sans-serif"; c.textAlign = "center"; c.textBaseline = "middle"; c.fillText("NORDLYS", 8, 0.6); c.restore();
+    c.fillStyle = "#080d1e"; boks(-15, -11.7, 20, 5, 0.8); c.fill(); c.stroke(); c.fillStyle = "#ffcd5a"; for (const m of [-15, 5 - 1]) c.fillRect(m, -11.7, 1, 1);   // luka til hangaren
+    c.fillStyle = "#525c7c"; const L = 10 * (1 - (o.luke || 0)); c.fillRect(-15, -11.6, L, 4.8); c.fillRect(5 - L, -11.6, L, 4.8);
+    if (o.hull) { c.fillStyle = "#070a16"; c.beginPath(); for (let i = 0; i < 11; i++) { const a = (i * TAU) / 11, r = i % 2 ? 1.9 : 3.3; c.lineTo(-24 + r * Math.cos(a), 6.4 + r * Math.sin(a)); } c.fill(); c.lineWidth = 0.4; c.strokeStyle = "#ff8a4a"; c.stroke(); }
+    c.restore();
+  }
+
+  // o: { T (tegningen), start(), ferdig() }. start() kalles fra siste scene, ferdig() når introen hoppes over.
+  function lag(o) {
+    const { T } = o, G = T.tegner, { c, flekk } = G, $ = (id) => document.getElementById(id); let t = 0, vist = -1, truffet = false, rolig = false;
+    const siste = SCENER.length - 1, scene = () => SCENER.reduce((n, s, i) => (t >= s.fra ? i : n), 0);
+    function vis() { const n = scene(); if (n === vist) return; vist = n; const e = $("rs-intro-tekst"); e.textContent = SCENER[n].tekst; e.style.animation = "none"; void e.offsetWidth; e.style.animation = ""; $("rs-intro-tittel").hidden = n < siste; $("rs-intro-videre").innerHTML = n < siste ? "Videre <kbd>mellomrom</kbd>" : "Start oppdraget <kbd>mellomrom</kbd>"; $("rs-intro-hopp").textContent = n < siste ? "Hopp over" : "Til menyen"; }
+    function begynn(r) { t = 0; vist = -1; truffet = false; rolig = r; T.partikler = []; T.ringer = []; T.rist = T.glimt = 0; T.forskyv = 0; vis(); $("rs-intro-videre").focus({ preventScroll: true }); }
+    const videre = () => { const n = scene(); if (n === siste) { o.start(); return; } t = SCENER[n + 1].fra; if (n + 1 !== 1) { T.partikler = []; T.ringer = []; } vis(); };
+    $("rs-intro-videre").onclick = videre; $("rs-intro-hopp").onclick = o.ferdig;
+
+    function tegn(dt, s) {
+      // Med redusert bevegelse står bildene stille, og eleven går videre selv
+      if (!rolig) t = Math.min(t + dt, 60); vis(); const n = scene(), q = rolig ? [3, 9, 17, 30][n] : t;
+      if (n === siste) {   // det første brettet, med kameraet på vei ned mot skipet
+        const u = mykt(20, 27, q); T.kam = { x: 0, y: 150 - 78 * u, h: 80 + 92 * u }; T.tegn({ s, rolig: true, gass: false }); svart(1 - mykt(20, 21.2, q)); return;
+      }
+      G.skjerm(); const g = c.createLinearGradient(0, 0, T.b, T.h); g.addColorStop(0, "#030612"); g.addColorStop(0.6, "#0a1433"); g.addColorStop(1, "#1a1846"); c.fillStyle = g; c.fillRect(0, 0, T.b, T.h);
+      c.globalCompositeOperation = "lighter"; for (const [x, y, r, f, a] of [[0.2, 0.2, 0.7, "40 200 150", 0.16], [0.42, 0.1, 0.6, "60 120 255", 0.2], [0.85, 0.75, 0.8, "150 70 220", 0.2]]) { const R = r * T.h; c.globalAlpha = a; c.drawImage(flekk(f), x * T.b - q * 3 - 1.6 * R, y * T.h - R, 3.2 * R, 2 * R); }
+      const fart = q < 7.4 ? q : 7.4 + (q - 7.4) * 0.15; for (let i = 0; i < 170; i++) { const z = 0.25 + 0.75 * G.tilf(i + 7), x = (((G.tilf(i) * T.b * 1.1 - fart * 34 * z) % (T.b * 1.1)) + T.b * 1.1) % (T.b * 1.1); c.globalAlpha = 0.35 + 0.6 * z; c.fillStyle = "#fff"; c.fillRect(x, G.tilf(i + 300) * T.h, (q < 7.4 ? 1 + 5 * z : 1.6) * z, 1.6 * z); } c.globalAlpha = 1; c.globalCompositeOperation = "source-over";
+      maane(T.b * 0.87, T.h * (1.02 - 0.09 * mykt(0, 20, q)), T.h * (0.34 + 0.12 * mykt(8, 20, q)));
+      // Kameraet: rolig ved siden av skipet, så nærmere når Dråpen kobler fra
+      const naer = mykt(13, 15, q); T.kam = { x: 6 - 7 * naer + (1 - mykt(0, 5, q)) * 26, y: 4 - 25 * naer, h: Math.max(105 - 43 * naer, (108 * T.h) / T.b) }; if (T.rist > 0 && !rolig) { T.kam.x += (Math.random() - 0.5) * 6 * T.rist ** 2; T.kam.y += (Math.random() - 0.5) * 6 * T.rist ** 2; }
+      G.iMeter(); const skadet = q >= 7.4, lys = !skadet ? 1 : q < 10 ? (Math.sin(q * 37) > 0 ? 0.7 : 0.1) : 0.25, helling = -0.05 * mykt(7.4, 13, q), dy = -2.5 * mykt(7.4, 13, q);
+      if (skadet && n === 1 && !rolig && !truffet) { truffet = true; T.rist = 1; T.glimt = 1; T.ringer.push({ x: -24, y: 6, t: 0 }); for (let i = 0; i < 110; i++) { const a = Math.random() * TAU, v = 5 + 32 * Math.random() ** 2; T.partikkel({ x: -24, y: 7, vx: Math.cos(a) * v, vy: Math.abs(Math.sin(a)) * v, liv: 0.6 + 1.4 * Math.random(), r: 1 + 1.6 * Math.random(), brems: 0.8, type: i % 5 ? "ild" : "vrak", vinkel: a, spinn: 8 }); } }
+      if (skadet && !rolig) for (let i = 0; i < Math.round(dt * 95 * (1 - 0.75 * mykt(9, 18, q)) + Math.random()); i++) T.partikkel({ x: -24, y: 7 + dy, vx: -3 + 5 * (Math.random() - 0.5), vy: 11 + 9 * Math.random(), liv: 1.6 + 1.8 * Math.random(), r: 0.6 + 0.9 * Math.random(), brems: 0.35, type: "gull" });   // drivstoffet
+      const D = q >= 14, ned = D ? mykt(14.3, 16.6, q) : 0, bort = mykt(16.4, 20, q);
+      if (D && ned < 1) G.skip(-5 + 0.2 * ned, -13 + dy - 13 * ned, 0, false);
+      G.iMeter(); nordlys(G, 0, dy, helling, { tid: q, motor: skadet ? 0 : 1, lys, hull: skadet, luke: mykt(13, 14.3, q) });
+      if (D && ned >= 1) G.skip(-5 + 38 * bort ** 2, -26 + dy - 9 * Math.sin(bort * 2.2) - 12 * bort ** 2, 60 * mykt(16.6, 17.6, q), "vis");
+      if (q < 7.4 && q > 6.2) { const u = (q - 6.2) / 1.2, x = 62 - 86 * u, y = 70 - 63 * u; G.iMeter(); c.globalCompositeOperation = "lighter"; for (let i = 0; i < 16; i++) { c.globalAlpha = 0.6 * (1 - i / 16); const r = 6 - 0.3 * i; c.drawImage(flekk(i < 5 ? "255 220 150" : "255 120 50"), x + i * 2 - r, y + i * 1.46 - r, 2 * r, 2 * r); } c.globalAlpha = 1; c.globalCompositeOperation = "source-over"; c.fillStyle = "#6b5a55"; c.beginPath(); for (let i = 0; i < 9; i++) { const a = (i * TAU) / 9 + u * 5, r = 1.7 + 0.8 * G.tilf(i + 3); c.lineTo(x + r * Math.cos(a), y + r * Math.sin(a)); } c.fill(); }
+      G.partikler(); G.skjerm(); if (T.glimt > 0) { c.fillStyle = `rgb(255 236 200 / ${0.6 * T.glimt})`; c.fillRect(0, 0, T.b, T.h); }
+      svart(Math.max(1 - mykt(0, 1.2, q), mykt(19.2, 20, q)));
+    }
+    const svart = (a) => { if (a > 0.003 && !rolig) { G.skjerm(); c.fillStyle = `rgb(2 4 12 / ${a})`; c.fillRect(0, 0, T.b, T.h); } };
+    function maane(x, y, r) {
+      c.save(); c.beginPath(); c.arc(x, y, r, 0, TAU); c.clip(); const g = c.createRadialGradient(x - r * 0.45, y - r * 0.5, r * 0.1, x, y, r * 1.15); g.addColorStop(0, "#e2e6fa"); g.addColorStop(0.5, "#8d94bd"); g.addColorStop(1, "#1f2447"); c.fillStyle = g; c.fillRect(x - r, y - r, 2 * r, 2 * r);
+      for (let i = 0; i < 22; i++) { const a = G.tilf(i + 11) * TAU, d = Math.sqrt(G.tilf(i + 50)) * 0.92, q = (0.03 + 0.1 * G.tilf(i + 90) ** 2) * r, kx = x + Math.cos(a) * d * r, ky = y + Math.sin(a) * d * r; c.fillStyle = "rgb(30 35 75 / .28)"; c.beginPath(); c.ellipse(kx, ky, q, q * 0.8, 0, 0, TAU); c.fill(); c.strokeStyle = "rgb(255 255 255 / .16)"; c.lineWidth = Math.max(1, q * 0.13); c.beginPath(); c.ellipse(kx, ky, q, q * 0.8, 0, 0.3, 2.7); c.stroke(); } c.restore();
+    }
+    return { begynn, videre, tegn, get scene() { return scene(); } };
+  }
+  window.DRAAPE_INTRO = { lag, nordlys, SCENER };
+})();

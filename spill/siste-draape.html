@@ -50,6 +50,12 @@
             <button type="button" data-tast="gass">Gass</button>
           </div>
 
+          <section id="rs-intro" class="rs-intro" aria-label="Introen" hidden>
+            <p id="rs-intro-tittel" class="rs-intro-tittel" hidden>Siste <span>dråpe</span></p>
+            <p id="rs-intro-tekst" class="rs-intro-tekst" aria-live="polite"></p>
+            <div class="rs-rad"><button type="button" class="rs-knapp" id="rs-intro-videre"></button><button type="button" class="rs-lenke" id="rs-intro-hopp"></button></div>
+          </section>
+
           <section id="rs-meny" class="rs-meny" aria-labelledby="rs-navn">
             <h1 id="rs-navn">Siste <span>dråpe</span></h1>
             <p class="rs-slagord">Lite drivstoff. Seks verdener. Fysikken gjelder overalt.</p>
@@ -77,7 +83,7 @@
             <div class="rs-rad rs-hode"><h2 id="rs-hangar-tittel" tabindex="-1">Hangaren</h2><span id="rs-saldo"></span><button type="button" class="rs-lenke" id="rs-hangar-meny">Til menyen</button></div>
             <div id="rs-varer"></div>
             <div id="rs-kjop" class="rs-kjop" aria-live="polite"></div>
-            <details><summary>Loggboka</summary><div id="rs-logg" class="rs-logg"></div></details>
+            <details><summary>Loggboka</summary><div id="rs-logg" class="rs-logg"></div><button type="button" class="rs-lenke" id="rs-se-intro">Se introen igjen</button></details>
             <details><summary>Fortsett på en annen maskin</summary>
               <p class="rs-dempet">Koden inneholder stjernene, krystallene og utseendet, men ikke navnet ditt.</p>
               <textarea id="rs-kode" rows="3" readonly aria-label="Lagringskoden din"></textarea>
@@ -150,6 +156,7 @@
   <script src="../js/spill/draape-lager.js"></script>
   <script src="../js/spill/draape-tegning.js"></script>
   <script src="../js/spill/draape-hangar.js"></script>
+  <script src="../js/spill/draape-intro.js"></script>
   <script src="../js/spill/draape.js"></script>
 </body>
 </html>

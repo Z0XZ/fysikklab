@@ -357,6 +357,7 @@
       const y = 9.5 + 0.12 * Math.sin(t.tid * 1.3); c.strokeStyle = "#0b1024"; c.lineWidth = 0.35; for (const m of [-1, 1]) { c.beginPath(); c.moveTo(m * 1.9, y + 5); c.lineTo(m * 0.7, 21.6); c.stroke(); } c.fillStyle = "#525c7c"; c.fillRect(-1.4, 21.3, 2.8, 1.1); c.fillRect(-0.25, 22, 0.5, 4);
       skip(0, y, 0, brenn ? "vis" : false); skjerm(); g = c.createRadialGradient(t.b / 2, t.h / 2, t.h * 0.4, t.b / 2, t.h / 2, Math.hypot(t.b, t.h) * 0.6); g.addColorStop(0, "rgb(2 4 14 / 0)"); g.addColorStop(1, "rgb(2 4 14 / .7)"); c.fillStyle = g; c.fillRect(0, 0, t.b, t.h);
     };
+    t.tegner = { c, flekk, skip, iMeter, skjerm, partikler, tilf };   // til scener i andre filer (draape-intro.js)
     t.blend = blend;
     return t;
   }

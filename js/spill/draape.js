@@ -7,12 +7,12 @@
   let beste = hent(LAGER, {});   // { baneid: { st: [bool, bool, bool], t, brukt, kry, spor: [t, x, y, vinkel, …] } }
   if (!beste || typeof beste !== "object") beste = {};
   for (const b of BANER) { const g = beste[b.id]; if (g) g.st = DRAAPE_LAGER.stjerner(b, g); }   // kravene kan ha endret seg siden sist
-  let bane = BANER[0], s = D.ny(bane), modus = "meny";   // meny, hangar, skole, klar, kjorer, pause, slutt
+  let bane = BANER[0], s = D.ny(bane), modus = "meny";   // intro, meny, hangar, skole, klar, kjorer, pause, slutt
   let spor = [], logg = null, linjal = null, akk = 0, slutttid = 0, krasjer = 0, tegnet = false;
   const trykk = { venstre: false, hoyre: false, gass: false }, slipp = () => { for (const k in trykk) trykk[k] = false; };
   // Lenken fra læreren: ?aapne=alt, eller id-ene til verdener og brett med komma mellom. Gjelder bare til siden lukkes.
   const aapnet = (new URLSearchParams(location.search).get("aapne") || "").toLowerCase().split(",").filter((x) => x === "alt" || DRAAPE_LAGER.VERDEN[x]?.okter || BANER.some((b) => b.id === x));
-  const H = DRAAPE_HANGAR.lag({ T, BANER, beste, aapnet, lagreBeste: () => lagre(LAGER, beste), sett: (m) => sett(m), meny: () => meny() }), R = H.regler;
+  const H = DRAAPE_HANGAR.lag({ T, BANER, beste, aapnet, lagreBeste: () => lagre(LAGER, beste), sett: (m) => sett(m), meny: () => meny(), intro: () => intro() }), R = H.regler;
   const radius = () => Math.hypot(s.x, s.y + D.TYNGDEPUNKT);   // avstanden til sentrum av planeten
   const antall = (st) => (st || []).filter(Boolean).length;
   const stj = (st) => `<span class="rs-st" role="img" aria-label="${antall(st)} av 3 stjerner">${[0, 1, 2].map((i) => (st && st[i] ? "★" : "<i>★</i>")).join("")}</span>`;
@@ -45,7 +45,7 @@
   const fokus = () => el.focus({ preventScroll: true });
   function sett(m) {
     modus = m; app.dataset.modus = m;
-    $("rs-meny").hidden = m !== "meny"; $("rs-hangar").hidden = m !== "hangar"; $("rs-skole").hidden = m !== "skole"; $("rs-regn").hidden = m !== "pause"; if (m !== "slutt") $("rs-slutt").hidden = true;
+    $("rs-intro").hidden = m !== "intro"; $("rs-meny").hidden = m !== "meny"; $("rs-hangar").hidden = m !== "hangar"; $("rs-skole").hidden = m !== "skole"; $("rs-regn").hidden = m !== "pause"; if (m !== "slutt") $("rs-slutt").hidden = true;
     T.forskyv = bredde();
     if (m !== "kjorer") { slipp(); medLyd((x) => x.motor(false)); }
     if (m !== "pause") linjal = null;
@@ -54,6 +54,9 @@
   }
   // Slik bruker man det som bare finnes i fysikkpausen
   const TIPS = { skjerm: "Fallskjerm: Trykk mellomrom mens du faller, og skriv inn hvor stor den skal være.", ladning: "Endre ladningen: Trykk mellomrom, og skriv inn hvor stor den skal være.", fart: "Få nøyaktig fart: Trykk mellomrom, og skriv inn farten.", banefart: "Få nøyaktig banefart: Trykk mellomrom, og skriv inn farten.", skra: "Nøyaktig flyging: Trykk mellomrom, og skriv inn helling og tid for hvert steg.", landing: "Nøyaktig bremsing: Trykk mellomrom, og skriv inn når motoren skal starte.", tid: "Nøyaktig løft: Trykk mellomrom, og skriv inn hvor lenge motoren skal gå." };
+  // Introen: første gang spillet åpnes, og fra loggboka i hangaren
+  const I = DRAAPE_INTRO.lag({ T, start: () => (R.stjerner() ? meny() : velg(BANER[0])), ferdig: () => meny() });
+  function intro() { bane = BANER[0]; T.settBane(bane); nullstill(); lagre("fl-draape-intro", 1); sett("intro"); I.begynn(rolig); }
   const bredde = () => (T.b > 700 && (modus === "pause" || modus === "hangar") ? $(modus === "pause" ? "rs-regn" : "rs-hangar").offsetWidth : 0);   // plassen panelet tar
   const beskjed = (t) => { $("rs-beskjed").textContent = t; };
   function meny() { nullstill(); visBaner(); sett("meny"); }
@@ -131,6 +134,7 @@
     const gaatt = (naa - slutttid) / 1000;
     if (modus === "slutt" && $("rs-slutt").hidden && gaatt > (s.status === "krasj" ? 1.1 : 0.7)) $("rs-slutt").hidden = false;
     if (modus !== "pause") T.oppdater(modus === "slutt" && s.status === "krasj" && gaatt < 0.7 && !rolig ? dt * 0.35 : dt);   // sakte film rett etter krasjet
+    if (modus === "intro") { I.tegn(dt, s); return; }
     if (modus === "hangar") { T.forskyv = bredde(); T.hangar(H.brenner()); return; }
     const ro = kamera(dt);
     if (modus === "pause" && ro && tegnet) return;   // tida står stille, og ingenting har endret seg
@@ -280,7 +284,8 @@
   document.addEventListener("keydown", (e) => {
     if (e.ctrlKey || e.metaKey || e.altKey) return;
     const k = navn(e), t = TAST[k], felt = e.target.closest?.("input:not([type=checkbox]), select"), paaKnapp = e.target.closest?.("button, a, summary, input");
-    if (k === "Escape") { if (modus === "kjorer") pause(); else if (modus === "pause") veksle(); else if (modus === "hangar" || modus === "skole") meny(); return; }
+    if (k === "Escape") { if (modus === "kjorer") pause(); else if (modus === "pause") veksle(); else if (["intro", "hangar", "skole"].includes(modus)) meny(); return; }
+    if (modus === "intro") { if ((k === " " || k === "Enter" || k === "ArrowRight") && !e.repeat && !(paaKnapp && k !== "ArrowRight")) { e.preventDefault(); I.videre(); } return; }
     if (felt || ["meny", "hangar", "skole"].includes(modus)) return;
     if (t) { e.preventDefault(); if (!e.repeat) bruk(t, true); }
     else if (k === " ") { if (paaKnapp && modus !== "kjorer") return; e.preventDefault(); if (!e.repeat) veksle(); }
@@ -309,6 +314,7 @@
   for (const n of ["pointerup", "pointercancel"]) el.addEventListener(n, () => { drar = false; });
 
   new ResizeObserver(() => { T.tilpass(); T.forskyv = bredde(); tegnet = false; }).observe(el);
-  window.DRAAPE_SPILL = { get s() { return s; }, get modus() { return modus; }, get T() { return T; }, regn, H };   // brukes av testen
-  T.settBane(bane); T.tilpass(); visBaner(); sett("meny"); requestAnimationFrame(bilde);
+  window.DRAAPE_SPILL = { get s() { return s; }, get modus() { return modus; }, get T() { return T; }, regn, H, I };   // brukes av testen
+  T.settBane(bane); T.tilpass(); visBaner(); if (hent("fl-draape-intro", 0) || R.stjerner() || aapnet.length) sett("meny"); else intro();
+  requestAnimationFrame(bilde);
 })();

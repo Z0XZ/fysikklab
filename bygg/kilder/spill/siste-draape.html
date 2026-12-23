@@ -3,7 +3,7 @@ beskrivelse: Fly et romskip med lite drivstoff på månen, i storm, i magnetfelt
 fagside: spill/index.html
 fag: Fysikkspill
 tema: Siste dråpe
-script: oppgaver/motor.js,oppgaver/figurer.js,oppgaver/temaer.js,oppgaver/f1-bevegelse.js,oppgaver/f1-krefter.js,oppgaver/f1-energi.js,oppgaver/f1-bevegelsesmengde.js,oppgaver/f2-gravitasjon.js,oppgaver/f2-elektromagnetisme.js,oppgaver/side.js,spill/draape-fysikk.js,spill/draape-lager.js,spill/draape-tegning.js,spill/draape-hangar.js,spill/draape.js
+script: oppgaver/motor.js,oppgaver/figurer.js,oppgaver/temaer.js,oppgaver/f1-bevegelse.js,oppgaver/f1-krefter.js,oppgaver/f1-energi.js,oppgaver/f1-bevegelsesmengde.js,oppgaver/f2-gravitasjon.js,oppgaver/f2-elektromagnetisme.js,oppgaver/side.js,spill/draape-fysikk.js,spill/draape-lager.js,spill/draape-tegning.js,spill/draape-hangar.js,spill/draape-intro.js,spill/draape.js
 meny: -
 robots: noindex
 ---
@@ -23,6 +23,12 @@ robots: noindex
     <button type="button" data-tast="pause">Pause</button>
     <button type="button" data-tast="gass">Gass</button>
   </div>
+
+  <section id="rs-intro" class="rs-intro" aria-label="Introen" hidden>
+    <p id="rs-intro-tittel" class="rs-intro-tittel" hidden>Siste <span>dråpe</span></p>
+    <p id="rs-intro-tekst" class="rs-intro-tekst" aria-live="polite"></p>
+    <div class="rs-rad"><button type="button" class="rs-knapp" id="rs-intro-videre"></button><button type="button" class="rs-lenke" id="rs-intro-hopp"></button></div>
+  </section>
 
   <section id="rs-meny" class="rs-meny" aria-labelledby="rs-navn">
     <h1 id="rs-navn">Siste <span>dråpe</span></h1>
@@ -51,7 +57,7 @@ robots: noindex
     <div class="rs-rad rs-hode"><h2 id="rs-hangar-tittel" tabindex="-1">Hangaren</h2><span id="rs-saldo"></span><button type="button" class="rs-lenke" id="rs-hangar-meny">Til menyen</button></div>
     <div id="rs-varer"></div>
     <div id="rs-kjop" class="rs-kjop" aria-live="polite"></div>
-    <details><summary>Loggboka</summary><div id="rs-logg" class="rs-logg"></div></details>
+    <details><summary>Loggboka</summary><div id="rs-logg" class="rs-logg"></div><button type="button" class="rs-lenke" id="rs-se-intro">Se introen igjen</button></details>
     <details><summary>Fortsett på en annen maskin</summary>
       <p class="rs-dempet">Koden inneholder stjernene, krystallene og utseendet, men ikke navnet ditt.</p>
       <textarea id="rs-kode" rows="3" readonly aria-label="Lagringskoden din"></textarea>

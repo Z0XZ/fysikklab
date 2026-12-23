@@ -1,8 +1,8 @@
 // Siste dråpe i Chrome: en ny elev løser økter og åpner en verden, handler i hangaren og flytter framgangen til en annen maskin.
 import { nettleser, rute, ADR, sjekk, slutt } from "./felles.mjs";
 const b = await nettleser(), S = process.env.S, SIDE = `${ADR}/spill/siste-draape`;
-async function maskin(lager = {}, sok = "", viewport = { width: 1366, height: 768 }) {
-  const ctx = await b.newContext({ viewport }); await rute(ctx); await ctx.route("https://**", (r) => r.abort());
+async function maskin(inn = {}, sok = "", viewport = { width: 1366, height: 768 }) {
+  const lager = { "fl-draape-intro": 1, ...inn }, ctx = await b.newContext({ viewport }); await rute(ctx); await ctx.route("https://**", (r) => r.abort());
   const p = await ctx.newPage(); p.setDefaultTimeout(8000); p.on("pageerror", (e) => sjekk(false, "JavaScript-feil: " + e.message));
   await p.goto(SIDE + sok); await p.evaluate((l) => { for (const k in l) localStorage.setItem(k, JSON.stringify(l[k])); }, lager); await p.reload(); await p.waitForFunction(() => window.DRAAPE_SPILL); return p;
 }
@@ -18,6 +18,13 @@ async function los(p) {
   }
 }
 await Promise.all([
+  (async () => {   // introen: vises første gang, leder inn i det første brettet, og kan ses igjen
+    const p = await maskin({ "fl-draape-intro": 0 }), tekst = () => p.textContent("#rs-intro-tekst"), scener = new Set(); sjekk(await modus(p) === "intro", "introen vises ikke første gang");
+    for (let i = 0; i < 4; i++) { scener.add(await tekst()); await p.waitForTimeout(300); await p.keyboard.press("Space"); } sjekk(scener.size === 4, `introen viste ${scener.size} av 4 scener`);
+    sjekk(await modus(p) === "klar" && (await p.evaluate(() => DRAAPE_SPILL.s.y)) === 120, "introen går ikke over i det første brettet"); await p.reload(); await p.waitForFunction(() => window.DRAAPE_SPILL); sjekk(await modus(p) === "meny", "introen vises to ganger");
+    await p.locator("#rs-til-hangar").click(); await p.locator("#rs-hangar summary").first().click(); await p.locator("#rs-se-intro").click(); sjekk(await modus(p) === "intro", "introen kan ikke ses igjen"); await p.waitForTimeout(6500); sjekk(/meteoritt/.test(await tekst()), "introen går ikke av seg selv"); await p.locator("#rs-intro-hopp").click(); sjekk(await modus(p) === "meny", "introen kan ikke hoppes over");
+    const q = await maskin({ "fl-draape-intro": 0 }, "?aapne=rom1"); sjekk(await modus(q) === "meny", "lærerlenken skal gå rett til menyen");
+  })(),
   (async () => {   // en helt ny elev
     const p = await maskin(); sjekk(await apne(p) === 1, "en ny elev skal ha ett åpent brett"); sjekk(await p.locator(".rs-laas").count() === 5, "fem verdener skal være stengt"); await bilde(p, "ny");
     await p.locator('[data-verden="gruva"]').click(); sjekk(await modus(p) === "skole" && /Du trenger 4 stjerner/.test(await p.textContent("#rs-skole-om")), "det står ikke hva som mangler"); await bilde(p, "mangler"); await p.keyboard.press("Escape"); sjekk(await modus(p) === "meny", "Escape går ikke til menyen");

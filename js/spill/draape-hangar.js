@@ -3,7 +3,7 @@
 (function () {
   "use strict";
   const L = window.DRAAPE_LAGER, LAGER = "fl-draape-hangar";
-  // o: { T (tegningen), BANER, beste, aapnet, lagreBeste, sett(modus), meny() }
+  // o: { T (tegningen), BANER, beste, aapnet, lagreBeste, sett(modus), meny(), intro() }
   function lag(o) {
     const { $, hent, lagre } = Sim, h = L.rens(hent(LAGER, null)), R = L.lag(o.BANER, o.beste, h, o.aapnet), lagreH = () => lagre(LAGER, h);
     const krystall = (n) => `<span class="rs-kr">◆ ${n}</span>`;
@@ -86,6 +86,7 @@
       $("rs-skole-om").textContent = `Du fikk ${L.LONN} krystaller.${apnet ? ` Første brett er «${forst.navn}».` : v ? ` ${n} av ${L.OKTER} økter er gjort. Du kan ta neste i morgen. Fly mens du venter: Kan du få flere stjerner?` : " I morgen kan du ta en ny."}`;
       $("opg-app").innerHTML = ""; knapper(["Til menyen", o.meny], ["Til hangaren", hangar, true]); $("rs-skole-tittel").focus();
     }
+    $("rs-se-intro").onclick = () => { prov = null; kle(); o.intro(); };
     $("rs-skole-meny").onclick = o.meny;
     return { regler: R, h, laas, visStatus, hangar, skole, brenner: () => prov?.gruppe === "flamme" || Math.sin(o.T.tid * 0.9) > 0.1 };
   }
