@@ -2,3 +2,4 @@
 .jupyterlite.doit.db
 __pycache__/
 bygg/tester/node_modules/
+bygg/tester/draape-fasit.json

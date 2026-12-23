@@ -1,0 +1,74 @@
+tittel: Siste dråpe (prototype) – fysikkspill – fysikklab.no
+beskrivelse: Fly et romskip med lite drivstoff på månen, i storm, i magnetfelt og i bane rundt en planet. Spill på følelsen, eller stopp tida og regn ut hva skipet må gjøre.
+fagside: spill/index.html
+fag: Fysikkspill
+tema: Siste dråpe
+script: spill/draape-fysikk.js,spill/draape-tegning.js,spill/draape.js
+meny: -
+robots: noindex
+---
+<div id="rs" class="rs" data-modus="meny">
+  <canvas id="rs-lerret" class="rs-lerret" tabindex="0" role="application" aria-label="Romskipet i spillet. Pil opp gir gass, pil venstre og høyre roterer, mellomrom stopper tida, R starter på nytt."></canvas>
+
+  <div class="rs-hud" aria-hidden="true">
+    <div class="rs-boks rs-bane"><b id="rs-hud-bane"></b><span id="rs-t"></span><span id="rs-kry"></span></div>
+    <div class="rs-boks rs-tank"><span>Drivstoff</span><span class="rs-stolpe"><i id="rs-stolpe"></i><b id="rs-grense"></b></span><b id="rs-d"></b></div>
+    <div class="rs-boks rs-maal"><span><i id="rs-retning">Ned</i> <b id="rs-vy"></b></span><span><i id="rs-side">Sidelengs</i> <b id="rs-vx"></b></span><span><i id="rs-hoyde">Høyde</i> <b id="rs-h"></b></span></div>
+  </div>
+  <p id="rs-beskjed" class="rs-beskjed" aria-live="polite"></p>
+
+  <div class="rs-taster">
+    <button type="button" data-tast="venstre" aria-label="Roter mot venstre">⟲</button>
+    <button type="button" data-tast="hoyre" aria-label="Roter mot høyre">⟳</button>
+    <button type="button" data-tast="pause">Pause</button>
+    <button type="button" data-tast="gass">Gass</button>
+  </div>
+
+  <section id="rs-meny" class="rs-meny" aria-labelledby="rs-navn">
+    <h1 id="rs-navn">Siste <span>dråpe</span></h1>
+    <p class="rs-slagord">Lite drivstoff. Seks verdener. Fysikken gjelder overalt.</p>
+    <div class="rs-baner" id="rs-baner" role="group" aria-label="Velg bane"></div>
+    <p class="rs-hjelp"><span><kbd>↑</kbd> gass</span><span><kbd>←</kbd><kbd>→</kbd> roter</span><span><kbd>mellomrom</kbd> stopp tida</span><span><kbd>R</kbd> på nytt</span><span><kbd>M</kbd> meny</span></p>
+    <div class="rs-rad">
+      <label><input type="checkbox" id="rs-lyd"> Lyd</label>
+      <label><input type="checkbox" id="rs-spok" checked> Fly mot ditt beste forsøk</label>
+      <button type="button" class="rs-lenke" id="rs-full">Fullskjerm</button>
+      <a class="rs-lenke" href="./">Tilbake til fysikklab.no</a>
+    </div>
+    <details class="rs-om"><summary>Slik virker det</summary>
+      <p>Land mellom de gule lysene. Farten nedover kan være høyst 3 m/s, farten sidelengs høyst 2 m/s, og skipet kan helle høyst 12°. Du får én stjerne for å lande, én for å bruke lite drivstoff og én for kort tid. De to siste er så strenge at du nesten må regne for å få dem. Krystallene er ekstra, og du kan ta dem i en egen runde.</p>
+      <p>Mellomrom stopper tida. Da ser du kreftene, kan måle avstander med musa og kan regne ut når motoren må gå. Et brennprogram kjører svaret ditt nøyaktig, så du ser om fysikken stemmer.</p>
+      <p>Hver verden har sin egen fysikk: last i tau, luft og vind, støt mellom romskip, elektriske og magnetiske felt, og gravitasjon fra en planet. I de verdenene kan målet være noe annet enn å lande. Det står nederst på skjermen når banen starter.</p>
+      <p>Skipet følger de samme lovene som i virkeligheten, men noen tall er funnet på: Ladningene, feltene og den lille, tunge planeten er mye større eller tettere enn i naturen, så det skjer noe på skjermen. Massen til skipet regnes som konstant. En ekte rakett blir lettere når den bruker drivstoff.</p>
+    </details>
+  </section>
+
+  <section id="rs-slutt" class="rs-kort" aria-live="polite" hidden>
+    <div id="rs-slutt-innhold"></div>
+    <div class="rs-rad">
+      <button type="button" class="rs-knapp" id="rs-neste">Neste bane <kbd>Enter</kbd></button>
+      <button type="button" class="rs-knapp lys" id="rs-igjen">Prøv igjen <kbd>R</kbd></button>
+      <button type="button" class="rs-lenke" id="rs-til-meny">Meny</button>
+    </div>
+    <div id="rs-graf-slutt"></div>
+  </section>
+
+  <aside id="rs-regn" class="rs-regn" aria-labelledby="rs-regn-tittel" hidden>
+    <h2 id="rs-regn-tittel">Tida står stille</h2>
+    <p id="rs-sporsmal"></p>
+    <table class="rs-verdier"><tbody id="rs-verdier"></tbody></table>
+    <form id="rs-skjema" autocomplete="off">
+      <label for="rs-program">Hva skal skipet gjøre?</label>
+      <select id="rs-program"></select>
+      <span class="rs-felt" id="rs-phi-felt"><input id="rs-phi" inputmode="text" spellcheck="false" aria-label="Hellingen i grader, positiv mot høyre" placeholder="helling"> <span>°</span></span>
+      <span class="rs-felt"><input id="rs-verdi" inputmode="text" spellcheck="false" aria-label="Verdien, eller et regnestykke" aria-describedby="rs-leses rs-om-program" placeholder="tall eller regnestykke"> <span id="rs-enhet">m</span></span>
+      <label class="rs-auto"><input type="checkbox" id="rs-auto" checked> Stopp tida igjen etterpå</label>
+      <p id="rs-leses" class="rs-leses" aria-live="polite"></p>
+      <button type="submit" class="rs-knapp" id="rs-kjor">Kjør programmet</button>
+    </form>
+    <p id="rs-om-program" class="rs-dempet"></p>
+    <details><summary>Hint</summary><div id="rs-hint"></div></details>
+    <div id="rs-graf"></div>
+    <div class="rs-rad"><button type="button" class="rs-knapp lys" id="rs-fortsett">Fly videre <kbd>mellomrom</kbd></button> <button type="button" class="rs-lenke" id="rs-pause-meny">Meny</button></div>
+  </aside>
+</div>

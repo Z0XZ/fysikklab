@@ -1,0 +1,73 @@
+// Siste dråpe i Chrome: menyen, tastene, pausen, brennprogrammet, landing med tre stjerner, krasj, spøkelse og lagring.
+import fs from "fs";
+import { nettleser, rute, ADR, sjekk, slutt } from "./felles.mjs";
+const FASIT = new URL("draape-fasit.json", import.meta.url), fasit = fs.existsSync(FASIT) ? JSON.parse(fs.readFileSync(FASIT, "utf8")) : null;   // finnes bare lokalt
+const b = await nettleser(), ctx = await b.newContext({ viewport: { width: 1366, height: 768 } });
+await rute(ctx); await ctx.route("https://**", (r) => r.abort());
+const p = await ctx.newPage(); p.setDefaultTimeout(8000); p.on("pageerror", (e) => sjekk(false, "JavaScript-feil: " + e.message));
+await p.goto(`${ADR}/spill/siste-draape`); await p.waitForFunction(() => window.DRAAPE_SPILL);
+const modus = () => p.evaluate(() => DRAAPE_SPILL.modus), s = () => p.evaluate(() => ({ ...DRAAPE_SPILL.s }));
+const er = async (m, hva) => { const x = await modus(); sjekk(x === m, `${hva}: ${x}, ventet ${m}`); };
+const venter = (m, tid = 30000) => p.waitForFunction((m) => DRAAPE_SPILL.modus === m, m, { timeout: tid });
+
+// Regnestykkene i feltet
+for (const [t, v] of [["900/72", 12.5], ["12,5", 12.5], ["acos(0,5)", 60], ["√(2·9,81·5)", 9.905], ["(2·3+0,5·4·5²)/7", 8], ["-2^2", -4], ["2(3+1)", 8], ["cos^-1(0,5)", 60]]) {
+  const x = await p.evaluate((t) => DRAAPE_SPILL.regn(t), t); sjekk(Math.abs(x - v) < 0.01, `regnestykket ${t} ble ${x}, ventet ${v}`);
+}
+for (const t of ["", "abc", "2+", "alert(1)", "(3", "1/0"]) sjekk(Number.isNaN(await p.evaluate((t) => DRAAPE_SPILL.regn(t), t)), `«${t}» skal ikke kunne leses`);
+
+// Pausen stopper tida
+await er("meny", "ved start"); await p.locator("#rs-baner button").first().click(); await er("klar", "etter valg av bane");
+await p.keyboard.down("ArrowUp"); await p.waitForTimeout(500); await er("kjorer", "etter gass"); await p.keyboard.up("ArrowUp"); await p.waitForTimeout(100);
+await p.keyboard.press("Space"); await er("pause", "etter mellomrom"); const a = await s(); await p.waitForTimeout(400); const c = await s();
+sjekk(a.t === c.t && a.y === c.y && a.brukt > 0.2, "tida går i pausen, eller gassen virket ikke");
+// Linjalen
+await p.mouse.move(300, 300); await p.mouse.down(); await p.mouse.move(500, 400); await p.mouse.up();
+await p.keyboard.press("Space"); await er("kjorer", "etter mellomrom igjen");
+
+// Regn ut, kjør programmet og land med tre stjerner
+await p.keyboard.press("r"); await er("klar", "etter R"); await p.keyboard.press("Space"); await er("pause", "regn først");
+await p.fill("#rs-verdi", "tull"); await p.locator("#rs-skjema button").click(); await er("pause", "ugyldig verdi skal ikke starte");
+const [[, ned]] = fasit?.ned || [[0, 0]];
+if (ned) {
+  await p.fill("#rs-verdi", `${ned * 2}/2`); sjekk(/= \d/.test(await p.textContent("#rs-leses")), "svaret på regnestykket vises ikke");
+  await p.locator("#rs-skjema button").click(); await er("kjorer", "etter Kjør programmet"); await venter("slutt");
+  sjekk((await s()).status === "landet", "programmet landet ikke skipet"); await p.waitForSelector("#rs-slutt:not([hidden])");
+  sjekk(await p.locator("#rs-slutt .paa").count() === 3, "utregningen ga ikke tre stjerner"); sjekk(/Formelen gir/.test(await p.textContent("#rs-graf-slutt")), "grafen mangler etter landing");
+  sjekk((await p.evaluate(() => JSON.parse(localStorage.getItem("fl-draape")).ned.spor.length)) > 100, "beste forsøk ble ikke lagret");
+  await p.keyboard.press("Enter"); await er("klar", "neste bane"); await p.waitForTimeout(150); sjekk((await p.textContent("#rs-hud-bane")) === "Over fjellet", "Enter ga ikke neste bane");
+}
+
+// Krasj uten å gjøre noe på bane 1 (med spøkelset fra beste forsøk)
+await p.keyboard.press("m"); await er("meny", "etter M"); await p.locator("#rs-baner button").first().click();
+await p.keyboard.press("ArrowUp"); await venter("slutt"); sjekk((await s()).status === "krasj", "fritt fall skal krasje");
+if (process.env.S) { await p.waitForTimeout(450); await p.screenshot({ path: process.env.S + "/d-krasj.png" }); }
+await p.waitForSelector("#rs-slutt:not([hidden])"); sjekk(/Krasj/.test(await p.textContent("#rs-slutt")), "krasjkortet mangler");
+await p.keyboard.press("r"); await er("klar", "R etter krasj");
+// Hele panelet får plass på en vanlig PC-skjerm, og siden ruller ikke
+await p.keyboard.press("Space"); const hoyde = await p.evaluate(() => { const e = document.getElementById("rs-regn"); return e.scrollHeight - e.clientHeight; });
+sjekk(hoyde <= 0, `panelet er ${hoyde} px for høyt på 1366 × 768`);
+// Alle banene, samtidig i hvert sitt vindu: hele planen fra den lokale fasiten kjøres steg for steg gjennom pausepanelet. Uten fasit testes bare pausen og gassen.
+const ID = await p.evaluate(() => DRAAPE.BANER.map((b) => b.id));
+await Promise.all(ID.map(async (id, nr) => {
+  const x = await b.newContext({ viewport: { width: 1366, height: 768 } }); await rute(x); await x.route("https://**", (r) => r.abort());
+  const q = await x.newPage(), S = process.env.S, modus = () => q.evaluate(() => DRAAPE_SPILL.modus); q.setDefaultTimeout(60000); q.on("pageerror", (e) => sjekk(false, `${id}: JavaScript-feil: ${e.message}`)); await q.goto(`${ADR}/spill/siste-draape`); await q.waitForFunction(() => window.DRAAPE_SPILL);
+  await q.locator(`#rs-baner button[data-i="${nr}"]`).click(); await q.waitForTimeout(150); sjekk((await q.textContent("#rs-beskjed")).length > 20, `${id}: oppdraget vises ikke`);
+  await q.keyboard.press("Space"); await q.waitForTimeout(250);
+  const ren = async (hvor) => { const t = await q.evaluate(() => document.getElementById("rs-regn").textContent + document.getElementById("rs-slutt").textContent); sjekk(!/NaN|undefined|Infinity/.test(t), `${id} ${hvor}: ${t.match(/.{0,30}(NaN|undefined|Infinity).{0,20}/)?.[0]}`); sjekk(!/Vis utregningen/.test(t), `${id}: utregningen vises til elevene`); };
+  await ren("i pausen");
+  if (!fasit) { await q.keyboard.press("Space"); await q.keyboard.down("ArrowUp"); await q.waitForTimeout(1200); await q.keyboard.up("ArrowUp"); sjekk((await q.evaluate(() => DRAAPE_SPILL.s.brukt)) > 0.5, `${id}: gassen virker ikke`); await x.close(); return; }
+  for (const [i, [type, v, phi]] of fasit[id].entries()) {
+    if ((await modus()) !== "pause") { sjekk(false, `${id}: tida sto ikke stille før steg ${i + 1} (${await modus()})`); break; }
+    await q.selectOption("#rs-program", type); if (type === "skra") await q.fill("#rs-phi", String(phi).replace(".", ",")); await q.fill("#rs-verdi", String(v).replace(".", ","));
+    if (S && i === 0) await q.screenshot({ path: `${S}/g-${id}-1.png` });
+    await q.locator("#rs-skjema button").click(); const feil = await q.textContent("#rs-leses"); if (type === "ladning") { sjekk(/Ladningen er/.test(feil), `${id}: ladningen ble ikke satt: ${feil}`); continue; }
+    sjekk((await modus()) === "kjorer", `${id}: steg ${i + 1} startet ikke: ${feil}`); await q.waitForFunction(() => ["pause", "slutt"].includes(DRAAPE_SPILL.modus)); await ren(`etter steg ${i + 1}`);
+  }
+  if ((await modus()) === "pause") await q.keyboard.press("Space");
+  await q.waitForFunction(() => DRAAPE_SPILL.modus === "slutt"); await q.waitForSelector("#rs-slutt:not([hidden])"); if (S) { await q.waitForTimeout(1200); await q.screenshot({ path: `${S}/g-${id}-2.png` }); }
+  const n = await q.locator("#rs-slutt .paa").count(); sjekk(n === 3, `${id}: planen ga ${n} stjerner i spillet: ${(await q.textContent("#rs-slutt-innhold")).slice(0, 160)}`); await ren("til slutt"); await x.close();
+}));
+// Spillet sier hvordan fallskjermen åpnes mens skipet faller
+await p.keyboard.press("m"); await p.locator('#rs-baner button[data-i="' + ID.indexOf("storm1") + '"]').click(); await p.keyboard.press("ArrowUp"); await p.waitForTimeout(600); sjekk(/åpne fallskjermen/.test(await p.textContent("#rs-beskjed")), "storm1: spillet sier ikke hvordan fallskjermen åpnes");
+await b.close(); slutt("draape-nettleser");
