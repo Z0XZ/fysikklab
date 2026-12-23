@@ -136,6 +136,26 @@
       terreng: [], plasser: [],
       intro: "Du går i bane 75 m fra sentrum. Stasjonen går i bane 115 m fra sentrum. Møt den med nesten samme fart.",
       sporsmal: "Hvilken fart må skipet få for at banen skal nå akkurat ut til stasjonen, 115 m fra sentrum? Når må du gi gass for å møte den der?" },
+
+    // ---------- Bonusbrettene: åpnes med krystaller (js/spill/draape-lager.js). Nye brett må stå sist, for fjellene bruker en felles tallrekke ----------
+    { id: "ekstra1", verden: "ekstra", navn: "Månehoppet", g: 1.62, start: { x: 0, y: 0, vx: 0, vy: 0 }, tank: 15, krav: { drivstoff: 12.3, tid: 22.7 },
+      felt: [-35, 265, -14, 128], program: "skra", typer: ["skra", "vent", "side", "landing"], krystaller: [[52, 48], [115, 74], [180, 50]],
+      terreng: [[[-400, -60], [-400, 60], [-70, 44], [-44, 24], [-20, 0], [20, 0], [34, 6], [50, 16], [66, 30], [80, 46], [90, 40], [104, 24], [116, 20], [130, 32], [144, 50], [154, 42], [168, 24], [184, 12], [200, 6], [212, 0], [248, 0], [262, 14], [284, 34], [400, 60], [400, -60]]],
+      plasser: [{ x0: -14, x1: 14, y: 0, start: true }, { x0: 216, x1: 244, y: 0, mal: true }],
+      intro: "Det er 230 m til den neste plassen, og tanken er liten. Hopp over begge toppene.",
+      sporsmal: "Hvilken fart og retning gir en kastebane som når helt fram? Hvor lenge må motoren gå for å gi skipet den farten?" },
+    { id: "ekstra2", verden: "ekstra", navn: "Uten motor", g: 1.62, start: { x: 0, y: 130, vx: 0, vy: 0 }, q: 0, maksQ: 12, tank: 8, krav: { drivstoff: 0.2, tid: 16 },
+      felt: [-105, 105, -14, 146], program: "ladning", typer: ["ladning", "vent", "skra"], sone: { x0: -200, x1: 200, E: 400 }, krystaller: [[6, 100], [-6, 66], [6, 32]],
+      terreng: [[[-400, -60], [-400, 80], [-150, 66], [-110, 50], [-90, 28], [-68, 22], [-48, 9], [-32, 7], [-14, 0], [14, 0], [32, 5], [48, 8], [66, 24], [88, 28], [108, 46], [142, 60], [400, 78], [400, -60]]],
+      plasser: [{ x0: -14, x1: 14, y: 0, mal: true }],
+      intro: "Tanken er nesten tom, men feltet virker rett oppover, og batteriet kan gi skipet en ladning på opptil 12 C.",
+      sporsmal: "Hvor høyt over plassen må du gi skipet 12 C for at den elektriske kraften skal stoppe det akkurat ved bakken? Hvor lenge faller skipet før det?",
+      hint: "<p>Når skipet starter i ro og stopper ved bakken, er arbeidet fra den elektriske kraften like stort som tapet av potensiell energi: qE · s = mgh.</p>" },
+    { id: "ekstra3", verden: "ekstra", navn: "Innover", g: 0, planet: { M: 3e14, R: 45 }, start: { x: 0, y: 111, vx: Math.sqrt((GAMMA * 3e14) / 115), vy: 0, vinkel: 90 }, tank: 24, krav: { drivstoff: 0.4, tid: 19.9 },
+      felt: [-145, 145, -132, 132], program: "banefart", typer: ["banefart", "vent"], maal: "ring", hele: true, stasjon: { r: 75, fra: -94 }, krystaller: [[100, 27], [69, -58], [19, -82]],
+      terreng: [], plasser: [],
+      intro: "Nå er det du som er ytterst, 115 m fra sentrum. Stasjonen går fortere enn deg, i bane 75 m fra sentrum. Møt den der.",
+      sporsmal: "Hvilken fart må skipet ha for at banen skal gå akkurat inn til 75 m fra sentrum? Hvor langt bak deg må stasjonen være når du endrer farten?" },
   ];
   // Planetene er mangekanter med ujevn overflate
   for (const b of BANER) if (b.planet) b.terreng = [Array.from({ length: 90 }, (_, i) => { const v = (i * 4 * Math.PI) / 180, r = b.planet.R + 0.9 * Math.sin(5 * v) + 0.6 * Math.sin(13 * v + 1); return [r * Math.cos(v), r * Math.sin(v)]; })];
@@ -175,7 +195,7 @@
     const l = bane.last, m = bane.modul;
     if (l) s.last = l.festet ? { x: s.x, y: s.y + TYNGDEPUNKT - TAU_LENGDE, vx: s.vx, vy: s.vy, m: l.m, festet: true } : { x: l.x, y: l.y, vx: 0, vy: 0, m: l.m, festet: false };
     if (m) s.modul = { x: m.x, vx: m.vx, m: m.m, festet: false };
-    if (bane.q) s.q = bane.q;
+    if (bane.q !== undefined) s.q = bane.q;
     if (bane.planet) s.runde = 0;   // grader rundt planeten, med klokka
     return s;
   }
@@ -392,6 +412,11 @@
       if (s.program) ferdig(s);
       return;
     }
+    // Et ladd skip stopper like over bakken og ville steget igjen. Landingsbeina når de siste desimeterne.
+    if (bane.maksQ && !s.gass && Math.abs(s.vy) < 0.4 && Math.abs(s.vx) <= SKIP.maksSide && Math.abs(s.vinkel) <= SKIP.maksVinkel) {
+      const p = bane.plasser.find((q) => q.mal && v[0] >= q.x0 && h[0] <= q.x1 && s.y >= q.y && s.y < q.y + 0.6);
+      if (p) { s.nedslag = { vy: Math.max(0, -s.vy), vx: Math.abs(s.vx), vinkel: Math.abs(s.vinkel) }; Object.assign(s, { y: p.y, vx: 0, vy: 0, vinkel: 0, status: "landet" }); if (s.program) ferdig(s); return; }
+    }
     if (k.some(([x, y]) => bane.terreng.some((t) => inni(t, x, y)))) { s.nedslag = { vy: -s.vy, vx: Math.abs(s.vx) }; return krasj(s, "fjell"); }
     const [x0, x1, , y1] = bane.felt;
     if (s.x < x0 - 130 || s.x > x1 + 130 || s.y > y1 + 160 || (!bane.g && (s.y < bane.felt[2] - 130))) krasj(s, "borte");
@@ -434,6 +459,11 @@
       const v = Math.hypot(s.vx, s.vy), r = (m * v) / (verdi * bane.sone.B), y0 = s.y + TYNGDEPUNKT, tid = s.x < bane.sone.x0 ? (bane.sone.x0 - s.x) / s.vx : 0, x = s.x + s.vx * tid, y = y0 + s.vy * tid, b0 = Math.atan2(s.vy, s.vx), sted = (t) => { if (t <= tid) return [s.x + s.vx * t, y0 + s.vy * t]; const b = b0 + ((t - tid) * v) / r; return [x + r * (Math.sin(b) - Math.sin(b0)), y - r * (Math.cos(b) - Math.cos(b0))]; };
       let slutt = tid + (Math.PI * r) / v; for (let t = tid + 0.05; t < slutt; t += 0.02) if (sted(t)[0] < bane.sone.x0) { slutt = t; break; }
       return { slutt, r, sted };
+    }
+    if (type === "ladning" && Math.abs(s.vx) < 0.5) {   // rett ned eller opp i feltet: til skipet snur eller treffer bakken
+      const ay = (verdi * bane.sone.E) / m - g, rot = s.vy * s.vy - 2 * ay * h0, treffer = rot >= 0 && (ay <= 0 || s.vy < 0);
+      del(treffer ? (Math.abs(ay) < 1e-9 ? h0 / -s.vy : (-s.vy - Math.sqrt(rot)) / ay) : Math.abs(s.vy / ay), 0, ay);
+      return { deler, slutt: t, loddrett: true, fart: treffer ? Math.sqrt(rot) : 0, hoyde: treffer ? 0 : n.y };
     }
     if (type === "ladning") { del(Math.max(0, (bane.sone.x1 - s.x) / s.vx), 0, (verdi * bane.sone.E) / m - g); return { deler, slutt: t, hoyde: n.y }; }
     del(verdi, 0, a - g); del(Math.max(0, n.vy) / g, 0, -g);

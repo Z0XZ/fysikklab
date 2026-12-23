@@ -29,12 +29,14 @@ const steg = [
   ["Konkurransen: spill.sql mot brettene", () => kjor("Konkurransen: spill.sql mot brettene", "node", ["spill-sql.mjs"])],
   ["Spørringen som sjekker SQL-filene", () => kjor("Spørringen som sjekker SQL-filene", "node", ["sql-sjekk.mjs"])],
   ["Siste dråpe: formlene mot spillet", () => kjor("Siste dråpe: formlene mot spillet", "node", ["draape.mjs"])],
+  ["Siste dråpe: opplåsing, krystaller og lagringskode", () => kjor("Siste dråpe: opplåsing, krystaller og lagringskode", "node", ["draape-lager.mjs"])],
   ["Vanlige feil gir ikke poeng", () => kjor("Vanlige feil gir ikke poeng", "node", ["feilmetoder.mjs"])],
   ["Oppgavegeneratoren, banken og Udir-settene", () => kjor("Oppgavegeneratoren, banken og Udir-settene", "node", ["oppgaver.mjs"])],
 ];
 if (!rask && chrome) steg.push(
   ["Spillsidene i Chrome", () => kjor("Spillsidene i Chrome", "node", ["spill-nettleser.mjs"])],
   ["Siste dråpe i Chrome", () => kjor("Siste dråpe i Chrome", "node", ["draape-nettleser.mjs"])],
+  ["Siste dråpe: hangaren og øktene i Chrome", () => kjor("Siste dråpe: hangaren og øktene i Chrome", "node", ["draape-hangar-nettleser.mjs"])],
   ["Oppdrag i Chrome", () => kjor("Oppdrag i Chrome", "node", ["oppdrag-nettleser.mjs"])],
   ["Fagfilteret i Chrome", () => kjor("Fagfilteret i Chrome", "node", ["filter-nettleser.mjs"])],
   ["Årsplanen i Chrome", () => kjor("Årsplanen i Chrome", "node", ["arsplan-nettleser.mjs"])],

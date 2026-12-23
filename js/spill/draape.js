@@ -1,15 +1,18 @@
 // Siste dråpe (fysikklab.no/spill/siste-draape): spilløkka, menyen, styringen og fysikkpausen.
-// Fysikken og banene er i draape-fysikk.js, og tegningen i draape-tegning.js. Beste forsøk lagres bare i nettleseren.
+// Fysikken og banene er i draape-fysikk.js, tegningen i draape-tegning.js, reglene for opplåsing og krystaller i draape-lager.js, og hangaren og
+// oppgaveøktene i draape-hangar.js. Beste forsøk lagres bare i nettleseren, men kan flyttes med lagringskoden.
 (() => {
   const D = DRAAPE, { SKIP, BANER } = D, { $, komma, hent, lagre } = Sim;
   const app = $("rs"), el = $("rs-lerret"), T = DRAAPE_TEGNING.lag(el), LAGER = "fl-draape", rolig = matchMedia("(prefers-reduced-motion: reduce)").matches;
   let beste = hent(LAGER, {});   // { baneid: { st: [bool, bool, bool], t, brukt, kry, spor: [t, x, y, vinkel, …] } }
   if (!beste || typeof beste !== "object") beste = {};
-  for (const b of BANER) { const g = beste[b.id]; if (g) g.st = [true, g.brukt <= b.krav.drivstoff, g.t <= b.krav.tid]; }   // kravene kan ha endret seg siden sist
-  let bane = BANER[0], s = D.ny(bane), modus = "meny";   // meny, klar, kjorer, pause, slutt
+  for (const b of BANER) { const g = beste[b.id]; if (g) g.st = DRAAPE_LAGER.stjerner(b, g); }   // kravene kan ha endret seg siden sist
+  let bane = BANER[0], s = D.ny(bane), modus = "meny";   // meny, hangar, skole, klar, kjorer, pause, slutt
   let spor = [], logg = null, linjal = null, akk = 0, slutttid = 0, krasjer = 0, tegnet = false;
   const trykk = { venstre: false, hoyre: false, gass: false }, slipp = () => { for (const k in trykk) trykk[k] = false; };
-  const VERDEN = [["maanen", "Månen", "Newtons 2. lov og energi"], ["gruva", "Gruva", "Snordrag"], ["stormen", "Stormplaneten", "Luftmotstand"], ["rommet", "Romstasjonen", "Bevegelsesmengde"], ["magnet", "Magnethula", "Elektriske og magnetiske felt"], ["planet", "Rundt planeten", "Gravitasjon"]];
+  // Lenken fra læreren: ?aapne=alt, eller id-ene til verdener og brett med komma mellom. Gjelder bare til siden lukkes.
+  const aapnet = (new URLSearchParams(location.search).get("aapne") || "").toLowerCase().split(",").filter((x) => x === "alt" || DRAAPE_LAGER.VERDEN[x]?.okter || BANER.some((b) => b.id === x));
+  const H = DRAAPE_HANGAR.lag({ T, BANER, beste, aapnet, lagreBeste: () => lagre(LAGER, beste), sett: (m) => sett(m), meny: () => meny() }), R = H.regler;
   const radius = () => Math.hypot(s.x, s.y + D.TYNGDEPUNKT);   // avstanden til sentrum av planeten
   const antall = (st) => (st || []).filter(Boolean).length;
   const stj = (st) => `<span class="rs-st" role="img" aria-label="${antall(st)} av 3 stjerner">${[0, 1, 2].map((i) => (st && st[i] ? "★" : "<i>★</i>")).join("")}</span>`;
@@ -42,8 +45,8 @@
   const fokus = () => el.focus({ preventScroll: true });
   function sett(m) {
     modus = m; app.dataset.modus = m;
-    $("rs-meny").hidden = m !== "meny"; $("rs-regn").hidden = m !== "pause"; if (m !== "slutt") $("rs-slutt").hidden = true;
-    T.forskyv = m === "pause" && T.b > 700 ? $("rs-regn").offsetWidth : 0;
+    $("rs-meny").hidden = m !== "meny"; $("rs-hangar").hidden = m !== "hangar"; $("rs-skole").hidden = m !== "skole"; $("rs-regn").hidden = m !== "pause"; if (m !== "slutt") $("rs-slutt").hidden = true;
+    T.forskyv = bredde();
     if (m !== "kjorer") { slipp(); medLyd((x) => x.motor(false)); }
     if (m !== "pause") linjal = null;
     beskjed(m === "klar" ? (bane.verden !== "maanen" ? `${bane.intro}\n${TIPS[bane.program]}` : matchMedia("(pointer: coarse)").matches ? "Trykk på skjermen for å starte" : krasjer >= 2 ? "↑ gass   ·   Vanskelig? Trykk mellomrom og regn ut når motoren må starte" : "↑ gass   ·   ← → roter   ·   mellomrom stopper tida") : "");
@@ -51,6 +54,7 @@
   }
   // Slik bruker man det som bare finnes i fysikkpausen
   const TIPS = { skjerm: "Fallskjerm: Trykk mellomrom mens du faller, og skriv inn hvor stor den skal være.", ladning: "Endre ladningen: Trykk mellomrom, og skriv inn hvor stor den skal være.", fart: "Få nøyaktig fart: Trykk mellomrom, og skriv inn farten.", banefart: "Få nøyaktig banefart: Trykk mellomrom, og skriv inn farten.", skra: "Nøyaktig flyging: Trykk mellomrom, og skriv inn helling og tid for hvert steg.", landing: "Nøyaktig bremsing: Trykk mellomrom, og skriv inn når motoren skal starte.", tid: "Nøyaktig løft: Trykk mellomrom, og skriv inn hvor lenge motoren skal gå." };
+  const bredde = () => (T.b > 700 && (modus === "pause" || modus === "hangar") ? $(modus === "pause" ? "rs-regn" : "rs-hangar").offsetWidth : 0);   // plassen panelet tar
   const beskjed = (t) => { $("rs-beskjed").textContent = t; };
   function meny() { nullstill(); visBaner(); sett("meny"); }
   function nullstill() { s = D.ny(bane); spor = []; logg = null; akk = 0; T.partikler = []; T.ringer = []; T.rist = 0; $("rs-graf").innerHTML = ""; }
@@ -61,8 +65,12 @@
   function veksle() { if (modus === "kjorer" || modus === "klar") pause(); else if (modus === "pause") { if (s.t === 0 && !s.program) sett("klar"); else kjor(); fokus(); } }
 
   function visBaner() {
-    const knapp = (b, i) => { const g = beste[b.id]; return `<button type="button" data-i="${i}"><span class="rs-nr">${i + 1}</span><strong>${b.navn}</strong>${stj(g?.st)}<small>${g ? `${komma(g.t, 1)} s · ${g.kry || 0}/3 krystaller` : "Ikke klart ennå"}</small></button>`; };
-    $("rs-baner").innerHTML = VERDEN.map(([id, navn, om]) => `<div class="rs-verden" role="group" aria-label="${navn}"><h2>${navn} <small>${om}</small></h2><div>${BANER.map((b, i) => (b.verden === id ? knapp(b, i) : "")).join("")}</div></div>`).join("");
+    const knapp = (b) => { const g = beste[b.id], i = BANER.indexOf(b), st = R.stengt(b); return `<button type="button" data-i="${i}"${st ? " disabled" : ""}><span class="rs-nr">${i + 1}</span><strong>${b.navn}</strong>${st ? "" : stj(g?.st)}<small>${st || (g ? `${komma(g.t, 1)} s · ${g.kry || 0}/3 krystaller` : "Ikke klart ennå")}</small></button>`; };
+    $("rs-baner").innerHTML = DRAAPE_LAGER.VERDENER.map((v) => {
+      const brett = BANER.filter((b) => b.verden === v.id), apen = R.verdenApen(v.id), vis = apen ? brett : brett.filter((b) => !R.stengt(b));
+      return `<div class="rs-verden" role="group" aria-label="${v.navn}"><h2>${v.navn} <small>${v.om}${v.fag === "f2" ? " · Fysikk 2" : ""}</small></h2><div>${vis.map(knapp).join("")}${apen ? "" : H.laas(v)}</div></div>`;
+    }).join("");
+    H.visStatus();
   }
   const GRUNN = {
     fart: (n) => `Du traff bakken i <b>${komma(n.vy, 1)} m/s</b>. Grensen er ${SKIP.maksFart} m/s.`, side: (n) => `Du gled <b>${komma(n.vx, 1)} m/s</b> sidelengs. Grensen er ${SKIP.maksSide} m/s.`,
@@ -72,7 +80,7 @@
     modul: () => "Du traff utenfor koblingen. Treff den midt på, med nesa først.", modulborte: () => "Modulen drev forbi deg.", korridor: () => `Du forlot området mellom ${bane.korridor[0]} m og ${bane.korridor[1]} m fra sentrum.`, borte: () => "Du forsvant ut i rommet.",
   };
   function slutt() {
-    const landet = s.status === "landet", st = D.stjerner(bane, s), kry = s.krystaller.filter(Boolean).length, g = beste[bane.id]; let topp = "";
+    const sider = R.logg().map((l) => l.id), landet = s.status === "landet", st = D.stjerner(bane, s), kry = s.krystaller.filter(Boolean).length, g = beste[bane.id]; let topp = "";
     spor.push(+s.t.toFixed(3), +s.x.toFixed(2), +s.y.toFixed(2), +s.vinkel.toFixed(1));
     if (landet) {
       krasjer = 0; T.jubel(s); medLyd((x) => x.landet(antall(st)));
@@ -80,10 +88,10 @@
       if (ny) beste[bane.id] = { st, t: s.t, brukt: s.brukt, kry: Math.max(kry, g?.kry || 0), spor }; else g.kry = Math.max(kry, g.kry || 0);
       lagre(LAGER, beste); const ok = (x) => (x ? "✓" : "–");
       topp = `<div class="rs-stjerner" role="img" aria-label="${antall(st)} av 3 stjerner">${st.map((x, i) => `<span class="${x ? "paa" : ""}" style="animation-delay:${0.15 + 0.22 * i}s">★</span>`).join("")}</div><h2>${ny && g ? "Ny rekord!" : antall(st) === 3 ? (bane.maal === "land" ? "Perfekt landing!" : "Perfekt!") : { land: "Landet!", lever: "Levert!", koble: "Koblet på!", ring: "Framme!", runde: "Én runde!" }[bane.maal]}</h2>`
-        + `<div class="rs-krav"><span>Drivstoff</span><b>${komma(s.brukt, 1)} s</b><span>${ok(st[1])} høyst ${komma(bane.krav.drivstoff, 1)} s</span><span>Tid</span><b>${komma(s.t, 1)} s</b><span>${ok(st[2])} høyst ${komma(bane.krav.tid, 1)} s</span><span>Krystaller</span><b>${kry} av 3</b><span></span></div>`;
+        + `<div class="rs-krav"><span>Drivstoff</span><b>${komma(s.brukt, 1)} s</b><span>${ok(st[1])} høyst ${komma(bane.krav.drivstoff, 1)} s</span><span>Tid</span><b>${komma(s.t, 1)} s</b><span>${ok(st[2])} høyst ${komma(bane.krav.tid, 1)} s</span><span>Krystaller</span><b>${kry} av 3</b><span></span></div>` + R.logg().filter((l) => !sider.includes(l.id)).map((l) => `<div class="rs-ny-logg"><h3>Ny side i loggboka: ${l.tittel}</h3><p>${l.tekst}</p></div>`).join("");
     } else { krasjer++; T.smell(s); medLyd((x) => x.smell()); topp = `<h2>Krasj!</h2><p>${GRUNN[s.grunn](s.nedslag || {})}</p>`; }
     $("rs-slutt-innhold").innerHTML = topp; $("rs-graf-slutt").innerHTML = graf();
-    const siste = bane === BANER[BANER.length - 1]; $("rs-neste").hidden = !landet || siste; $("rs-igjen").classList.toggle("lys", landet && !siste);
+    const n = etter(); $("rs-neste").hidden = !landet || !n; $("rs-igjen").classList.toggle("lys", landet && !!n);
     slutttid = performance.now(); sett("slutt");
   }
 
@@ -120,16 +128,17 @@
       s.krystaller.forEach((x, i) => { if (x && !for_[i]) { T.plukk(...bane.krystaller[i]); medLyd((q) => q.plukk()); } });
       if (modus === "kjorer") { medLyd((x) => x.motor(s.gass)); if (s.gass) T.motor(s, dt); }
     }
-    const etter = (naa - slutttid) / 1000;
-    if (modus === "slutt" && $("rs-slutt").hidden && etter > (s.status === "krasj" ? 1.1 : 0.7)) $("rs-slutt").hidden = false;
-    if (modus !== "pause") T.oppdater(modus === "slutt" && s.status === "krasj" && etter < 0.7 && !rolig ? dt * 0.35 : dt);   // sakte film rett etter krasjet
+    const gaatt = (naa - slutttid) / 1000;
+    if (modus === "slutt" && $("rs-slutt").hidden && gaatt > (s.status === "krasj" ? 1.1 : 0.7)) $("rs-slutt").hidden = false;
+    if (modus !== "pause") T.oppdater(modus === "slutt" && s.status === "krasj" && gaatt < 0.7 && !rolig ? dt * 0.35 : dt);   // sakte film rett etter krasjet
+    if (modus === "hangar") { T.forskyv = bredde(); T.hangar(H.brenner()); return; }
     const ro = kamera(dt);
     if (modus === "pause" && ro && tegnet) return;   // tida står stille, og ingenting har endret seg
     tegn(); hud(); tegnet = ro;
   }
   function kamera(dt) {
     const [x0, x1, y0, y1] = bane.felt, forhold = (T.b - T.forskyv) / T.h, hele = Math.max((y1 - y0) * 1.12, (x1 - x0) / forhold); let m;
-    if (modus === "meny") m = { x: (x0 + x1) / 2 - (x1 - x0) * 0.22 + 8 * Math.sin(T.tid * 0.13), y: (y0 + y1) / 2 - 8, h: (y1 - y0) * 0.95 };
+    if (modus === "meny" || modus === "skole") m = { x: (x0 + x1) / 2 - (x1 - x0) * 0.22 + 8 * Math.sin(T.tid * 0.13), y: (y0 + y1) / 2 - 8, h: (y1 - y0) * 0.95 };
     else if (modus === "klar" || modus === "pause" || (bane.hele && modus !== "slutt")) m = { x: (x0 + x1) / 2, y: (y0 + y1) / 2 + (hele - (y1 - y0)) * 0.12, h: hele };
     else { const h = Math.max(58, Math.min(Math.min(hele, 118), 54 + 0.62 * Math.max(0, s.y))) * (bane.hele ? 1.3 : 1) * (modus === "slutt" ? 0.82 : 1); m = { x: s.x + s.vx * 0.55, y: Math.max(y0 + h / 2, s.y + 4 + s.vy * 0.35), h }; }
     const f = rolig ? 1 : 1 - Math.exp(-dt * (modus === "kjorer" ? 2.6 : 4.5)); let av = 0;
@@ -145,7 +154,7 @@
     const pa = modus === "pause", type = $("rs-program").value, v = regn($("rs-verdi").value), merker = [];
     if (s.program?.type === "landing") merker.push([s.program.verdi, `Motoren starter i ${komma(s.program.verdi, 1)} m`]); else if (pa && type === "landing" && v > 0 && v < 400) merker.push([v, `Motoren starter i ${komma(v, 1)} m`]);
     const fy = s.last?.festet ? s.last.vy : s.vy, lav = modus === "kjorer" && ["land", "lever"].includes(bane.maal) && D.hoyde(s) < 45 && fy < -0.5 && !merker.length;
-    T.tegn({ s: modus === "meny" ? null : s, pause: pa, rolig, linjal, merker, gass: pa && (s.gass || s.program?.fase === "brenn"), spok: modus === "kjorer" && $("rs-spok").checked && beste[bane.id] ? vedSpor(beste[bane.id].spor, s.t) : null,
+    T.tegn({ s: modus === "meny" || modus === "skole" ? null : s, pause: pa, rolig, linjal, merker, gass: pa && (s.gass || s.program?.fase === "brenn"), spok: modus === "kjorer" && $("rs-spok").checked && beste[bane.id] ? vedSpor(beste[bane.id].spor, s.t) : null,
       lapp: lav ? [`${komma(-fy, 1)} m/s`, -fy <= SKIP.maksFart ? "#7dffb2" : "#ff9b8a"] : null });
   }
   function hud() {
@@ -184,8 +193,8 @@
   const HINT = { landing: "<p>Motoren må ta bort all den mekaniske energien skipet har nå. Arbeidet F · s er lik mgh + ½mv².</p>", side: "<p>Skal farten loddrett være konstant, må kreftene loddrett være like store. Den loddrette delen av skyvekraften er F cos φ, og den vannrette er F sin φ.</p>",
     skra: "<p>Del kreftene i to retninger: ma<sub>x</sub> = F sin φ og ma<sub>y</sub> = F cos φ − mg. Bruk så bevegelseslikningene i hver retning.</p>", vent: "<p>Uten motor virker bare de andre kreftene. Med bare tyngde følger skipet en kastebane.</p>", tid: "<p>Først er kraftsummen F − mg, og skipet får farten v = at. Så virker bare tyngden, og skipet stiger v²/(2g) til.</p>",
     skjerm: "<p>Når farten er konstant, er luftmotstanden like stor som tyngden: ½ρCAv² = mg.</p>", fart: "<p>Bevegelsesmengden er bevart når skipet kobler seg på modulen: m₁v₁ + m₂v₂ = (m₁ + m₂)v. Fart mot venstre er negativ.</p>", banefart: "<p>I en sirkelbane er gravitasjonskraften den eneste kraften: γMm/r² = mv²/r.</p>" };
-  const hint = (type) => (type === "ladning" ? (bane.sone.E ? "<p>Skipet flyr rett fram når den elektriske kraften qE er like stor som tyngden mg.</p>" : "<p>Den magnetiske kraften qvB står vinkelrett på farten og gir sirkelbevegelse: qvB = mv²/r.</p>") : type === "banefart" && motStasjon() ? "<p>Energien er bevart, og vr er like stor nærmest og lengst unna planeten. Sett opp begge likningene for r₁ = der du er, og r₂ = 115 m.</p>" : HINT[type]) + (s.last?.festet && type === "landing" ? "<p>Husk at motoren skyver på både skipet og lasta.</p>" : "");
-  const motStasjon = () => !!bane.stasjon && radius() < 85;
+  const hint = (type) => (bane.hint && type === bane.program ? bane.hint : type === "ladning" ? (bane.sone.E ? "<p>Skipet flyr rett fram når den elektriske kraften qE er like stor som tyngden mg.</p>" : "<p>Den magnetiske kraften qvB står vinkelrett på farten og gir sirkelbevegelse: qvB = mv²/r.</p>") : type === "banefart" && motStasjon() ? `<p>Energien er bevart, og vr er like stor nærmest og lengst unna planeten. Sett opp begge likningene for r₁ = der du er, og r₂ = ${bane.stasjon.r} m.</p>` : HINT[type]) + (s.last?.festet && type === "landing" ? "<p>Husk at motoren skyver på både skipet og lasta.</p>" : "");
+  const motStasjon = () => !!bane.stasjon && Math.abs(radius() - bane.stasjon.r) > 30;
   function hindring(type) {
     if (type !== "tid" && type !== "skra" && s.status === "staar") return "Skipet står på bakken. Ta av først.";
     if (type !== "vent" && s.modul?.festet) return "Skipet er koblet til modulen.";
@@ -218,9 +227,10 @@
     $("rs-kjor").textContent = { skjerm: "Åpne fallskjermen", ladning: "Sett ladningen" }[type] || "Kjør programmet"; $("rs-phi-felt").hidden = type !== "skra"; $("rs-auto").parentElement.hidden = !AUTO.includes(type); $("rs-enhet").textContent = ENHET[type]; $("rs-om-program").textContent = OM[type]; $("rs-hint").innerHTML = hint(type); tegnet = false;
   }
   const MAKS = { landing: 1000, tid: 60, skra: 60, vent: 60, skjerm: 3000, fart: 60, ladning: 60, banefart: 60 };
+  const maks = (type) => (type === "ladning" && bane.maksQ) || MAKS[type];
   function lesVerdi() {
     const tekst = $("rs-verdi").value.trim(), v = regn(tekst), type = $("rs-program").value; let t = "", ok = false;
-    if (!tekst) t = ""; else if (isNaN(v)) t = "Skriv et tall eller et regnestykke, for eksempel 12,5 eller 900/72."; else if (type === "side" && !(v > 0 && v <= 90)) t = "Hellingen må være mellom 0° og 90°."; else if (type === "skra" && !(Math.abs(regn($("rs-phi").value)) <= 180)) t = "Skriv også inn hellingen, fra −180° til 180°."; else if (!(v > 0)) t = "Verdien må være større enn 0."; else if (v > MAKS[type]) t = `Så stor verdi går ikke. Prøv under ${MAKS[type]} ${ENHET[type]}.`;
+    if (!tekst) t = ""; else if (isNaN(v)) t = "Skriv et tall eller et regnestykke, for eksempel 12,5 eller 900/72."; else if (type === "side" && !(v > 0 && v <= 90)) t = "Hellingen må være mellom 0° og 90°."; else if (type === "skra" && !(Math.abs(regn($("rs-phi").value)) <= 180)) t = "Skriv også inn hellingen, fra −180° til 180°."; else if (!(v > 0)) t = "Verdien må være større enn 0."; else if (v > maks(type)) t = type === "ladning" && bane.maksQ ? `Batteriet gir høyst ${bane.maksQ} C.` : `Så stor verdi går ikke. Prøv under ${MAKS[type]} ${ENHET[type]}.`;
     else { ok = true; if (!/^[\d.,]+$/.test(tekst)) t = `= ${Sim.tall(v, 4)} ${ENHET[type]}`; }
     $("rs-leses").textContent = t; tegnet = false; return ok;
   }
@@ -234,7 +244,7 @@
     if (!(type === "vent" && logg?.type === "ladning" && !logg.ferdig)) logg = { type, verdi, t0: s.t, siste: s.t, b: D.beregn(bane, s, type, verdi, phi), x0: s.x };
     if (!logg.punkter) logg.punkter = [maal(type)];
     $("rs-graf").innerHTML = ""; D.sett(s, type, verdi, bane, phi);
-    if (type === "ladning") { visPanel(); $("rs-verdi").value = ""; $("rs-leses").textContent = `Ladningen er ${Sim.tall(verdi, 3)} C. Fly videre, eller velg neste steg.`; return; }   // tida står fortsatt stille
+    if (type === "ladning") { visPanel(); $("rs-verdi").value = ""; $("rs-leses").textContent = `Ladningen er ${Sim.tall(verdi, 3)} C. Fly videre, eller velg neste steg.`; $("rs-fortsett").focus(); return; }   // tida står fortsatt stille
     kjor();
   });
   // Beregnet og faktisk bevegelse i samme graf
@@ -254,6 +264,7 @@
     if (type === "fart") return kort(svg, `Formelen gir at skipet og modulen får farten ${komma(b.felles, 2)} m/s. ${e.stot ? `Etter støtet hadde de ${komma(e.stot.felles, 2)} m/s.` : "Skipet koblet seg ikke på modulen."}`);
     if (type === "banefart") return kort(svg, Math.abs(b.andre - b.r) < 1 ? `Formelen gir en sirkelbane med radius ${komma(b.r, 0)} m.` : isFinite(b.andre) ? `Formelen gir en bane mellom ${komma(Math.min(b.r, b.andre), 0)} m og ${komma(Math.max(b.r, b.andre), 0)} m fra sentrum.` : "Med denne farten slipper skipet unna planeten.");
     if (sirkel) return kort(svg, `Formelen gir en sirkelbue med radius ${komma(b.r, 1)} m.`);
+    if (b.loddrett) return kort(svg, b.fart ? `Formelen gir ${komma(b.fart, 1)} m/s i bakken.${e.nedslag ? ` Skipet hadde ${komma(e.nedslag.vy, 1)} m/s.` : ""}` : `Formelen gir at skipet snur ${komma(b.hoyde, 1)} m over plassen.`);
     if (type === "ladning") return kort(svg, `Formelen gir at skipet er ${komma(b.hoyde, 1)} m over plassen når det forlater feltet. ${s.status === "krasj" && siste[0] < 0.94 * b.slutt ? "Skipet krasjet før det." : `Skipet var ${komma(siste[1], 1)} m over.`}`);
     const tekst = type === "landing" ? (b.fart > 0 ? `Formelen gir ${komma(b.fart, 1)} m/s i bakken.${e.nedslag ? ` ${e.last?.festet ? "Lasta" : "Skipet"} hadde ${komma(e.nedslag.vy, 1)} m/s.` : ""}` : `Formelen gir at skipet stopper ${komma(b.hoyde, 1)} m over plassen. Det stoppet ${komma(Math.max(0, D.hoyde(e)), 1)} m over.`)
       : side ? `Formelen gir en bremsestrekning på ${komma(b.strekning, 1)} m. Skipet brukte ${komma(Math.abs(e.x - logg.x0), 1)} m.` : `Formelen gir at skipet snur ${komma(b.hoyde, 1)} m over plassen.${e.status === "krasj" ? "" : ` Det snudde ${komma(D.hoyde(e), 1)} m over.`}`;
@@ -264,12 +275,13 @@
   // ---------- Styring ----------
   const TAST = { ArrowLeft: "venstre", a: "venstre", ArrowRight: "hoyre", d: "hoyre", ArrowUp: "gass", w: "gass" }, navn = (e) => (e.key.length === 1 ? e.key.toLowerCase() : e.key);
   function bruk(t, ned) { if (ned && (modus === "klar" || modus === "pause")) kjor(); trykk[t] = ned && modus === "kjorer"; }
-  const neste = () => velg(BANER[Math.min(BANER.length - 1, BANER.indexOf(bane) + 1)]);
+  function etter() { const b = BANER[BANER.indexOf(bane) + 1]; return b && !R.stengt(b) ? b : null; }   // det neste brettet, hvis det er åpent
+  const neste = () => { const b = etter(); if (b) velg(b); };
   document.addEventListener("keydown", (e) => {
     if (e.ctrlKey || e.metaKey || e.altKey) return;
     const k = navn(e), t = TAST[k], felt = e.target.closest?.("input:not([type=checkbox]), select"), paaKnapp = e.target.closest?.("button, a, summary, input");
-    if (k === "Escape") { if (modus === "kjorer") pause(); else if (modus === "pause") { veksle(); } return; }
-    if (felt || modus === "meny") return;
+    if (k === "Escape") { if (modus === "kjorer") pause(); else if (modus === "pause") veksle(); else if (modus === "hangar" || modus === "skole") meny(); return; }
+    if (felt || ["meny", "hangar", "skole"].includes(modus)) return;
     if (t) { e.preventDefault(); if (!e.repeat) bruk(t, true); }
     else if (k === " ") { if (paaKnapp && modus !== "kjorer") return; e.preventDefault(); if (!e.repeat) veksle(); }
     else if (e.repeat) return;
@@ -281,7 +293,7 @@
   document.addEventListener("keyup", (e) => { const t = TAST[navn(e)]; if (t) trykk[t] = false; });
   document.addEventListener("visibilitychange", () => { if (document.hidden) pause(); });
   window.addEventListener("blur", () => { if (modus === "kjorer") pause(); });
-  $("rs-baner").addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) { full(); velg(BANER[+b.dataset.i]); } });
+  $("rs-baner").addEventListener("click", (e) => { const b = e.target.closest("button"); if (b?.dataset.verden) H.skole(b.dataset.verden); else if (b) { full(); velg(BANER[+b.dataset.i]); } });
   $("rs-neste").addEventListener("click", neste); $("rs-igjen").addEventListener("click", omstart); $("rs-fortsett").addEventListener("click", veksle);
   for (const i of ["rs-til-meny", "rs-pause-meny"]) $(i).addEventListener("click", meny);
   for (const b of document.querySelectorAll(".rs-taster button")) {
@@ -296,7 +308,7 @@
   el.addEventListener("pointermove", (e) => { if (drar && linjal) { linjal[1] = punkt(e); tegnet = false; } });
   for (const n of ["pointerup", "pointercancel"]) el.addEventListener(n, () => { drar = false; });
 
-  new ResizeObserver(() => { T.tilpass(); T.forskyv = modus === "pause" && T.b > 700 ? $("rs-regn").offsetWidth : 0; tegnet = false; }).observe(el);
-  window.DRAAPE_SPILL = { get s() { return s; }, get modus() { return modus; }, get T() { return T; }, regn };   // brukes av testen
+  new ResizeObserver(() => { T.tilpass(); T.forskyv = bredde(); tegnet = false; }).observe(el);
+  window.DRAAPE_SPILL = { get s() { return s; }, get modus() { return modus; }, get T() { return T; }, regn, H };   // brukes av testen
   T.settBane(bane); T.tilpass(); visBaner(); sett("meny"); requestAnimationFrame(bilde);
 })();

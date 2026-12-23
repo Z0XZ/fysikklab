@@ -14,6 +14,9 @@
     stormen: { topp: "#1a1a10", midt: "#5c5a2a", bunn: "#c9a24a", taake: "#ffe08a", fjell: ["#6d5a34", "#241c10"], kant: "#ffe6a0", lag: ["#93803f", "#6f6031", "#4c4122"], sky: "#c8b048", storm: true },
     rommet: { topp: "#02040c", midt: "#081226", bunn: "#10233f", taake: "#3f6fb0", fjell: ["#6a6f7e", "#2b2f3b"], kant: "#dfe6f5", lag: [], sky: "#2f5fc0", rom: true },
     magnet: { topp: "#02100c", midt: "#07281f", bunn: "#0e4a3a", taake: "#4ff0b0", fjell: ["#2a5a4c", "#0a1f1a"], kant: "#9dffd8", lag: ["#114236", "#0d352b", "#092720"], sky: "#1fae80", vegg: ["#0c3a2f", "#051a15"] },
+    ekstra1: { topp: "#04101c", midt: "#123a5a", bunn: "#e08a5a", taake: "#ffc08a", fjell: ["#4c5a7c", "#151d38"], kant: "#ffe0bd", lag: ["#3d5478", "#2c3f63", "#1e2c4a"], sky: "#4a90d0" },
+    ekstra2: { topp: "#04120e", midt: "#0e3d38", bunn: "#4f8f6a", taake: "#8ff0c0", fjell: ["#3a6a60", "#0e2622"], kant: "#b8ffe0", lag: ["#2a6a5c", "#1d5048", "#123a34"], sky: "#2fae8a" },
+    ekstra3: { topp: "#030612", midt: "#0a1636", bunn: "#142a50", taake: "#60a0e0", fjell: ["#4a8ac0", "#1a2f66"], kant: "#c0e6ff", lag: [], sky: "#3f70d0", rom: true, hav: "110 180 255" },
     planet: { topp: "#08030f", midt: "#170a2a", bunn: "#2a1038", taake: "#b060d0", fjell: ["#c9754a", "#5c2440"], kant: "#ffd0a8", lag: [], sky: "#a03fb0", rom: true },
   };
   const tilf = (n) => { const x = Math.sin(n * 127.1 + 3.7) * 43758.5453; return x - Math.floor(x); };
@@ -31,6 +34,10 @@
   function lag(el) {
     const c = el.getContext("2d", { alpha: false });
     const t = { b: 0, h: 0, px: 1, kam: { x: 0, y: 60, h: 150 }, forskyv: 0, partikler: [], rist: 0, glimt: 0, ringer: [], kvalitet: 1, tid: 0 };
+    t.utseende = Object.fromEntries(DRAAPE_LAGER.VARER.map((g) => [g.id, g.valg[0]]));   // det som er valgt i hangaren
+    // Fargene i flammen: glød, ytterst, midten og kjernen. Regnbueflammen skifter farge med tida.
+    const HJUL = ["255 80 80", "255 160 50", "250 230 80", "90 230 120", "80 160 255", "180 110 255"];
+    const flamme = () => { const f = t.utseende.flamme.f; if (f) return f; const i = Math.floor(t.tid * 5); return [HJUL[i % 6], HJUL[i % 6], HJUL[(i + 1) % 6], "255 255 245"]; };
     let bane = null, P = null, stier = null, bakvegg = null, lagstier = [], pynt = [], vignett = null, himmel = null;
     const STJ = Array.from({ length: 190 }, (_, i) => [tilf(i), tilf(i + 500), 0.4 + 1.5 * tilf(i + 900) ** 3, tilf(i + 1300) * TAU]);
 
@@ -68,10 +75,10 @@
       return best;
     }
     t.motor = (s, dt) => {
-      const n = Math.sin(s.vinkel * RAD), q = Math.cos(s.vinkel * RAD), x = s.x - 3.6 * n, y = s.y + 4 - 3.6 * q, g = bakke(x, y), d = y - g;
+      const n = Math.sin(s.vinkel * RAD), q = Math.cos(s.vinkel * RAD), x = s.x - 3.6 * n, y = s.y + 4 - 3.6 * q, g = bakke(x, y), d = y - g, w = flamme(), f = t.utseende.flamme.id === "oransje" ? undefined : [w[3], w[2], w[1]];
       for (let i = 0; i < Math.max(1, Math.round(dt * 190)); i++) {
         const v = 30 + 22 * Math.random(), sp = (Math.random() - 0.5) * 9;
-        t.partikkel({ x: x - n * Math.random() * 2, y: y - q * Math.random() * 2, vx: s.vx - v * n + sp * q, vy: s.vy - v * q - sp * n, liv: 0.22 + 0.32 * Math.random(), r: 1.5 + Math.random(), type: "ild", gulv: g });
+        t.partikkel({ x: x - n * Math.random() * 2, y: y - q * Math.random() * 2, vx: s.vx - v * n + sp * q, vy: s.vy - v * q - sp * n, liv: 0.22 + 0.32 * Math.random(), r: 1.5 + Math.random(), type: "ild", f, gulv: g });
       }
       if (Math.random() < dt * 45) t.partikkel({ x, y, vx: s.vx - 14 * n + (Math.random() - 0.5) * 3, vy: s.vy - 14 * q, liv: 1.3 + Math.random(), r: 1.3, type: "royk", brems: 1.2, gulv: g });
       if (d < 26 && q > 0.5) for (let i = 0; i < Math.round((dt * 190 * (26 - d)) / 26 + Math.random()); i++) { const side = Math.random() < 0.5 ? -1 : 1; t.partikkel({ x: x + side * Math.random() * 3, y: g + 0.4, vx: side * (9 + 26 * Math.random()) * (1 - d / 40), vy: 1 + 6 * Math.random(), liv: 0.7 + 0.9 * Math.random(), r: 0.8 + 1.4 * Math.random(), g: 1.62, brems: 0.8, type: "stov" }); }
@@ -101,7 +108,7 @@
       c.globalAlpha = 0.3; for (const [x, y, r] of [[0.22, 0.25, 0.75], [0.72, 0.12, 0.6], [0.95, 0.5, 0.55]]) { const R = r * t.h, sx = x * t.b - t.kam.x * 0.4; c.drawImage(flekk(skyfarge), sx - R, y * t.h - R * 0.7, 2 * R, 1.4 * R); }
       if (!P.storm) for (const [x, y, r, f] of STJ) { c.globalAlpha = 0.45 + 0.4 * Math.sin(t.tid * 1.6 + f); c.fillStyle = "#fff"; const sx = (((x * t.b * 1.2 - t.kam.x * 0.5) % t.b) + t.b) % t.b, sy = y * t.h * (P.rom ? 1 : 0.85) + t.kam.y * 0.25; c.beginPath(); c.arc(sx, sy, r, 0, TAU); c.fill(); }
       c.globalCompositeOperation = "source-over"; c.globalAlpha = 1;
-      if (P.storm) skyer(); else if (bane.verden !== "planet") jorda(t.b * 0.76 - t.kam.x * 0.7, t.h * 0.27 + t.kam.y * 0.35, t.h * 0.105);
+      if (P.storm) skyer(); else if (!bane.planet) jorda(t.b * 0.76 - t.kam.x * 0.7, t.h * 0.27 + t.kam.y * 0.35, t.h * 0.105);
       // Fjellrekkene, lengst bak først
       lagstier.forEach((p, n) => {
         const f = 0.12 + 0.17 * n, s = (t.h / 150) * (1 + ((t.kam.h > 0 ? 150 / t.kam.h : 1) - 1) * f * 0.6) * t.px;
@@ -144,7 +151,7 @@
       if (s && s.status !== "krasj") {
         c.save(); c.globalCompositeOperation = "lighter"; const samlet = new Path2D(); for (const p of stier) samlet.addPath(p); if (bakvegg) samlet.addPath(bakvegg); c.clip(samlet);
         const n = Math.sin(s.vinkel * RAD), q = Math.cos(s.vinkel * RAD), R = s.gass ? 44 + 5 * Math.random() : 25; c.globalAlpha = s.gass ? 0.6 : 0.26;
-        c.drawImage(flekk(s.gass ? "255 140 60" : "150 190 255"), s.x - (s.gass ? 9 * n : 0) - R, s.y + 4 - (s.gass ? 9 * q : 0) - R, 2 * R, 2 * R); c.restore();
+        c.drawImage(flekk(s.gass ? flamme()[0] : "150 190 255"), s.x - (s.gass ? 9 * n : 0) - R, s.y + 4 - (s.gass ? 9 * q : 0) - R, 2 * R, 2 * R); c.restore();
       }
       for (const p of stier) { c.lineWidth = 0.55; c.strokeStyle = P.kant; c.globalAlpha = 0.85; c.stroke(p); } c.globalAlpha = 1;
       for (const q of pynt) {
@@ -191,7 +198,7 @@
       }
     }
     function lufthav() {
-      const R = bane.planet.R; c.globalCompositeOperation = "lighter"; c.globalAlpha = 0.5; c.drawImage(flekk("255 130 90"), -R * 1.75, -R * 1.75, R * 3.5, R * 3.5); c.globalAlpha = 1; c.globalCompositeOperation = "source-over";
+      const R = bane.planet.R; c.globalCompositeOperation = "lighter"; c.globalAlpha = 0.5; c.drawImage(flekk(P.hav || "255 130 90"), -R * 1.75, -R * 1.75, R * 3.5, R * 3.5); c.globalAlpha = 1; c.globalCompositeOperation = "source-over";
       if (bane.korridor) { c.strokeStyle = "rgb(127 231 255 / .4)"; c.lineWidth = 0.4; c.setLineDash([2, 3]); for (const q of bane.korridor) { c.beginPath(); c.arc(0, 0, q, 0, TAU); c.stroke(); } c.setLineDash([]); }
       if (bane.stasjon) { c.strokeStyle = "rgb(255 205 90 / .35)"; c.lineWidth = 0.4; c.setLineDash([2, 3]); c.beginPath(); c.arc(0, 0, bane.stasjon.r, 0, TAU); c.stroke(); c.setLineDash([]); }
     }
@@ -231,7 +238,7 @@
     }
 
     // ---------- Partikler og skipet ----------
-    const PF = { gull: "255 210 100", is: "120 230 255" };
+    const ILD = ["255 235 170", "255 150 60", "230 70 40"], PF = { gull: "255 210 100", is: "120 230 255" };
     function partikler() {
       iMeter();
       for (const lys of [false, true]) {
@@ -239,7 +246,7 @@
         for (const p of t.partikler) {
           const u = p.t / p.liv, ild = p.type === "ild"; if ((p.type === "royk" || p.type === "stov" || p.type === "vrak") === lys) continue;
           if (p.type === "vrak") { c.save(); c.globalAlpha = 1 - u ** 3; c.translate(p.x, p.y); c.rotate(p.vinkel); c.fillStyle = "#cbd3e6"; c.fillRect(-p.r, -p.r * 0.4, 2 * p.r, 0.8 * p.r); c.restore(); continue; }
-          const f = ild ? (u < 0.25 ? "255 235 170" : u < 0.6 ? "255 150 60" : "230 70 40") : p.type === "royk" ? "150 155 185" : p.type === "stov" ? "200 200 220" : PF[p.type];
+          const f = ild ? (p.f || ILD)[u < 0.25 ? 0 : u < 0.6 ? 1 : 2] : p.type === "royk" ? "150 155 185" : p.type === "stov" ? "200 200 220" : PF[p.type];
           const r = p.r * (p.type === "royk" ? 1 + 3 * u : p.type === "stov" ? 1 + 1.4 * u : ild ? 1.3 * (1 - 0.4 * u) : 1.3); c.globalAlpha = (1 - u) * (p.type === "royk" ? 0.22 : p.type === "stov" ? 0.4 : ild ? 0.5 : 0.85); c.drawImage(flekk(f), p.x - r, p.y - r, 2 * r, 2 * r);
         }
       }
@@ -251,18 +258,37 @@
       if (spok) { c.globalAlpha = 0.38; c.fillStyle = "#7fe7ff"; kropp(); c.fill(); c.restore(); return; }
       c.translate(0, -D.TYNGDEPUNKT);
       if (gass) {
-        const f = Math.min(0.85 + 0.3 * Math.random(), Math.max(0.15, (y + 1 - bakke(x, y + 2)) / 11)); c.globalCompositeOperation = "lighter"; c.drawImage(flekk("255 130 50"), -9, -11, 18, 18);
-        for (const [b, h, a, e] of [[1.5, 11, "255 100 30", 0.55], [1.05, 7.5, "255 180 80", 0.8], [0.6, 4.6, "255 250 225", 1]]) { const g = c.createLinearGradient(0, 1, 0, 1 - h * f); g.addColorStop(0, `rgb(${a} / ${e})`); g.addColorStop(1, `rgb(${a} / 0)`); c.fillStyle = g; c.beginPath(); c.moveTo(-b, 1); c.quadraticCurveTo(-b * 1.3, 1 - h * f * 0.4, 0, 1 - h * f); c.quadraticCurveTo(b * 1.3, 1 - h * f * 0.4, b, 1); c.fill(); }
+        const w = flamme(), f = Math.min(0.85 + 0.3 * Math.random(), gass === "vis" ? 9 : Math.max(0.15, (y + 1 - bakke(x, y + 2)) / 11)); c.globalCompositeOperation = "lighter"; c.drawImage(flekk(w[0]), -9, -11, 18, 18);
+        for (const [b, h, a, e] of [[1.5, 11, w[1], 0.55], [1.05, 7.5, w[2], 0.8], [0.6, 4.6, w[3], 1]]) { const g = c.createLinearGradient(0, 1, 0, 1 - h * f); g.addColorStop(0, `rgb(${a} / ${e})`); g.addColorStop(1, `rgb(${a} / 0)`); c.fillStyle = g; c.beginPath(); c.moveTo(-b, 1); c.quadraticCurveTo(-b * 1.3, 1 - h * f * 0.4, 0, 1 - h * f); c.quadraticCurveTo(b * 1.3, 1 - h * f * 0.4, b, 1); c.fill(); }
         c.globalCompositeOperation = "source-over";
       }
       c.lineCap = c.lineJoin = "round";
       for (const [f, b] of [["#131a33", 0.75], ["#c3cce4", 0.38]]) { c.strokeStyle = f; c.lineWidth = b; for (const m of [-1, 1]) { c.beginPath(); c.moveTo(m * 1.7, 3.6); c.lineTo(m * 2.95, 0.35); c.moveTo(m * 1.3, 2.1); c.lineTo(m * 2.45, 1.7); c.moveTo(m * 2.2, 0.25); c.lineTo(m * 3.5, 0.25); c.stroke(); } }
       let g = c.createLinearGradient(-1.3, 0, 1.3, 0); g.addColorStop(0, "#8d97b5"); g.addColorStop(0.4, "#525c7c"); g.addColorStop(1, "#262d48"); c.fillStyle = g; c.beginPath(); c.moveTo(-0.7, 2.3); c.lineTo(-1.25, 0.9); c.lineTo(1.25, 0.9); c.lineTo(0.7, 2.3); c.fill();
-      c.translate(0, D.TYNGDEPUNKT); g = c.createLinearGradient(-2.4, 1, 2.4, -1); g.addColorStop(0, "#ffffff"); g.addColorStop(0.45, "#d5dcef"); g.addColorStop(1, "#66718f"); c.fillStyle = g; kropp(); c.fill(); c.lineWidth = 0.18; c.strokeStyle = "#0b1024"; c.stroke();
-      c.save(); kropp(); c.clip(); c.fillStyle = "#ff7a3d"; c.fillRect(-3, -1.45, 6, 0.75); c.fillStyle = "rgb(10 15 35 / .25)"; c.fillRect(-3, 0.15, 6, 0.12); c.restore();
-      g = c.createLinearGradient(-0.9, 2.4, 0.9, 0.7); g.addColorStop(0, "#c9f6ff"); g.addColorStop(0.5, "#39a9e8"); g.addColorStop(1, "#0b3a77"); c.fillStyle = "#1a2242"; c.beginPath(); c.arc(0, 1.5, 1.28, 0, TAU); c.fill(); c.fillStyle = g; c.beginPath(); c.arc(0, 1.5, 1, 0, TAU); c.fill();
+      c.translate(0, D.TYNGDEPUNKT); g = c.createLinearGradient(-2.4, 1, 2.4, -1); const U = t.utseende; U.skrog.f.forEach((q, i) => g.addColorStop([0, 0.45, 1][i], q)); c.fillStyle = g; if (U.pynt.id === "krone") krone(); c.fillStyle = g; kropp(); c.fill(); c.lineWidth = 0.18; c.strokeStyle = "#0b1024"; c.stroke();
+      c.save(); kropp(); c.clip(); [].concat(U.stripe.f).forEach((q, i, a) => { c.fillStyle = q; c.fillRect(-3, -0.7 - (0.75 * (i + 1)) / a.length, 6, 0.75 / a.length + 0.01); }); pynt2(U.pynt.id); c.fillStyle = "rgb(10 15 35 / .25)"; c.fillRect(-3, 0.15, 6, 0.12); c.restore();
+      g = c.createLinearGradient(-0.9, 2.4, 0.9, 0.7); g.addColorStop(0, "#c9f6ff"); g.addColorStop(0.5, "#39a9e8"); g.addColorStop(1, "#0b3a77"); c.fillStyle = "#1a2242"; c.beginPath(); c.arc(0, 1.5, 1.28, 0, TAU); c.fill(); c.fillStyle = g; c.beginPath(); c.arc(0, 1.5, 1, 0, TAU); c.fill(); if (U.pilot.id !== "ingen") pilot(U.pilot.id);
       c.globalCompositeOperation = "lighter"; const bl = Math.sin(t.tid * 6) > 0.4 ? 1 : 0.15; for (const [m, f] of [[-1, "255 70 70"], [1, "80 255 140"]]) { c.globalAlpha = bl; c.drawImage(flekk(f), m * 2.3 - 1.1, -1.1 - 0.3, 2.2, 2.2); }
       c.restore(); c.globalAlpha = 1; c.globalCompositeOperation = "source-over";
+    }
+    // Pynten på skroget og piloten i vinduet. Skroget går fra y = −1,9 til 4, og vinduet har sentrum i (0, 1,5) og radius 1.
+    const mangekant = (f, ...p) => { c.fillStyle = f; c.beginPath(); p.forEach(([x, y], i) => (i ? c.lineTo(x, y) : c.moveTo(x, y))); c.closePath(); c.fill(); };
+    const rund = (f, x, y, a, b = a) => { c.fillStyle = f; c.beginPath(); c.ellipse(x, y, a, b, 0, 0, TAU); c.fill(); };
+    function krone() { mangekant("#ffcf3f", [-1, 3.3], [-1.35, 5], [-0.6, 4.3], [0, 5.4], [0.6, 4.3], [1.35, 5], [1, 3.3]); for (const [x, y, f] of [[-1.35, 5, "#ff5a7a"], [0, 5.4, "#7fe7ff"], [1.35, 5, "#ff5a7a"]]) rund(f, x, y, 0.2); }
+    function pynt2(id) {
+      if (id === "flagg") { const x = -0.95, y = -0.62, b = 1.9, h = 0.72; for (const [f, d] of [["#ba0c2f", 0], ["#ffffff", 0.24], ["#00205b", 0.12]]) { c.fillStyle = f; if (!d) c.fillRect(x, y, b, h); else { c.fillRect(x, y + h / 2 - d / 2, b, d); c.fillRect(x + 0.7 - d / 2, y, d, h); } } }
+      else if (id === "stjerne") for (const m of [-1.45, 0, 1.45]) { const r = m ? 0.3 : 0.42; mangekant("#ffd23f", ...Array.from({ length: 10 }, (_, i) => { const a = Math.PI / 2 + (i * Math.PI) / 5, q = i % 2 ? r * 0.42 : r; return [m + q * Math.cos(a), -0.26 + q * Math.sin(a)]; })); }
+      else if (id === "lyn") for (const m of [-1, 1]) mangekant("#ffe03a", [m * 1.75, 2], [m * 1.2, 0.35], [m * 1.6, 0.4], [m * 1.25, -0.65], [m * 2.15, 0.75], [m * 1.75, 0.7], [m * 2.05, 1.9]);
+      else if (id === "tenner") { mangekant("#7a1022", [-1.9, -0.55], [1.9, -0.55], [1.5, -1.8], [-1.5, -1.8]); for (let i = 0; i < 6; i++) { const x = -1.8 + i * 0.6; mangekant("#ffffff", [x, -0.55], [x + 0.6, -0.55], [x + 0.3, -1.1]); mangekant("#ffffff", [x * 0.82, -1.8], [(x + 0.6) * 0.82, -1.8], [(x + 0.3) * 0.82, -1.3]); } }
+    }
+    function pilot(id) {
+      c.save(); c.beginPath(); c.arc(0, 1.5, 1, 0, TAU); c.clip();
+      if (id === "astronaut") { rund("#c9d1e6", 0, 0.35, 0.95, 0.5); rund("#ffffff", 0, 1.35, 0.74); rund("#1b2550", 0, 1.33, 0.54, 0.44); rund("#ffc95a", -0.14, 1.45, 0.24, 0.13); }
+      else if (id === "katt") { for (const m of [-1, 1]) mangekant("#e8913f", [m * 0.62, 1.4], [m * 0.6, 2.3], [m * 0.12, 1.85]); rund("#e8913f", 0, 0.4, 0.75, 0.5); rund("#f2a552", 0, 1.3, 0.68, 0.6); for (const m of [-1, 1]) { rund("#1d2a1a", m * 0.27, 1.42, 0.11, 0.16); rund("#ffffff", m * 0.27 + 0.03, 1.48, 0.04); } rund("#fff3e0", 0, 1.1, 0.27, 0.17); rund("#d0506a", 0, 1.19, 0.08, 0.06); }
+      else if (id === "and") { rund("#ffd62e", 0, 0.45, 0.9, 0.5); rund("#ffe04f", 0, 1.4, 0.58); rund("#ff8a2a", 0, 1.22, 0.33, 0.13); for (const m of [-1, 1]) rund("#1a1a1a", m * 0.24, 1.57, 0.09); }
+      else if (id === "vesen") { rund("#58c95a", 0, 0.35, 0.5, 0.5); rund("#7be06a", 0, 1.45, 0.62, 0.68); for (const m of [-1, 1]) { c.save(); c.translate(m * 0.26, 1.48); c.rotate(m * 0.5); rund("#101820", 0, 0, 0.17, 0.27); rund("#ffffff", 0.03, 0.1, 0.05); c.restore(); } c.fillStyle = "#2b6b2f"; c.fillRect(-0.15, 1, 0.3, 0.05); }
+      else if (id === "robot") { c.fillStyle = "#7d88a6"; c.fillRect(-0.6, 0.2, 1.2, 0.45); c.fillStyle = "#c3cce4"; c.fillRect(-0.62, 0.75, 1.24, 1.05); c.fillStyle = "#7d88a6"; c.fillRect(-0.04, 1.8, 0.08, 0.35); rund("#ff5a5a", 0, 2.18, 0.12); for (const m of [-1, 1]) rund("#36e0ff", m * 0.28, 1.42, 0.15); c.fillStyle = "#39415c"; c.fillRect(-0.32, 0.95, 0.64, 0.14); }
+      c.fillStyle = "rgb(255 255 255 / .28)"; c.beginPath(); c.ellipse(-0.42, 2.02, 0.32, 0.14, 0.7, 0, TAU); c.fill(); c.restore();
     }
     function kropp() { c.beginPath(); c.moveTo(-2, -1.9); c.lineTo(2, -1.9); c.quadraticCurveTo(2.7, -0.3, 2.2, 1.2); c.quadraticCurveTo(1.5, 3.5, 0, 4); c.quadraticCurveTo(-1.5, 3.5, -2.2, 1.2); c.quadraticCurveTo(-2.7, -0.3, -2, -1.9); c.closePath(); }
 
@@ -319,6 +345,17 @@
       if (o.lapp) skriv(o.lapp[0], X(s.x) + 7 * k(), Y(s.y + 7), o.lapp[1], "left");
       if (t.glimt > 0 && !o.rolig) { c.fillStyle = `rgb(255 236 200 / ${0.5 * t.glimt})`; c.fillRect(0, 0, t.b, t.h); }
       t.kam = kam;
+    };
+    // Hangaren: Dråpen henger i krana foran en vegg med lamper. Flammen brenner svakt når flamme er sann.
+    t.hangar = (brenn) => {
+      if (!t.b) return; t.kam = { x: 0, y: 11.5, h: 25 }; skjerm(); let g = c.createLinearGradient(0, 0, 0, t.h); g.addColorStop(0, "#0a1024"); g.addColorStop(1, "#222c52"); c.fillStyle = g; c.fillRect(0, 0, t.b, t.h);
+      iMeter(); const b = (t.b / t.h) * 25;
+      for (let x = -Math.ceil(b / 7) * 7; x < b; x += 7) { c.fillStyle = "rgb(140 165 220 / .06)"; c.fillRect(x + 0.2, 3, 6.6, 9.5); c.fillRect(x + 0.2, 13, 6.6, 12); c.fillStyle = "rgb(140 165 220 / .1)"; c.fillRect(x - 0.12, 2, 0.24, 24); }
+      g = c.createLinearGradient(0, 2, 0, -2); g.addColorStop(0, "#46527c"); g.addColorStop(1, "#141b36"); c.fillStyle = g; c.fillRect(-b, -3, 2 * b, 5); c.fillStyle = "#ffcd5a"; for (let x = -b; x < b; x += 2.4) mangekant("#ffcd5a", [x, 2], [x + 1.2, 2], [x + 0.8, 1.6], [x - 0.4, 1.6]);
+      c.globalCompositeOperation = "lighter"; for (const x of [-9, 9]) { g = c.createLinearGradient(x, 24, 0, 2); g.addColorStop(0, "rgb(190 215 255 / .3)"); g.addColorStop(1, "rgb(190 215 255 / .03)"); c.fillStyle = g; c.beginPath(); c.moveTo(x - 0.7, 24); c.lineTo(x + 0.7, 24); c.lineTo(x > 0 ? 2 : 6, 2); c.lineTo(x > 0 ? -6 : -2, 2); c.fill(); }
+      c.globalAlpha = 0.5; c.drawImage(flekk("120 160 255"), -11, 1, 22, 22); if (brenn) c.drawImage(flekk(flamme()[0]), -9, -3, 18, 11); c.globalAlpha = 1; c.globalCompositeOperation = "source-over";
+      const y = 9.5 + 0.12 * Math.sin(t.tid * 1.3); c.strokeStyle = "#0b1024"; c.lineWidth = 0.35; for (const m of [-1, 1]) { c.beginPath(); c.moveTo(m * 1.9, y + 5); c.lineTo(m * 0.7, 21.6); c.stroke(); } c.fillStyle = "#525c7c"; c.fillRect(-1.4, 21.3, 2.8, 1.1); c.fillRect(-0.25, 22, 0.5, 4);
+      skip(0, y, 0, brenn ? "vis" : false); skjerm(); g = c.createRadialGradient(t.b / 2, t.h / 2, t.h * 0.4, t.b / 2, t.h / 2, Math.hypot(t.b, t.h) * 0.6); g.addColorStop(0, "rgb(2 4 14 / 0)"); g.addColorStop(1, "rgb(2 4 14 / .7)"); c.fillStyle = g; c.fillRect(0, 0, t.b, t.h);
     };
     t.blend = blend;
     return t;

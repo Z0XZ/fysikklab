@@ -3,7 +3,7 @@ beskrivelse: Fly et romskip med lite drivstoff på månen, i storm, i magnetfelt
 fagside: spill/index.html
 fag: Fysikkspill
 tema: Siste dråpe
-script: spill/draape-fysikk.js,spill/draape-tegning.js,spill/draape.js
+script: oppgaver/motor.js,oppgaver/figurer.js,oppgaver/temaer.js,oppgaver/f1-bevegelse.js,oppgaver/f1-krefter.js,oppgaver/f1-energi.js,oppgaver/f1-bevegelsesmengde.js,oppgaver/f2-gravitasjon.js,oppgaver/f2-elektromagnetisme.js,oppgaver/side.js,spill/draape-fysikk.js,spill/draape-lager.js,spill/draape-tegning.js,spill/draape-hangar.js,spill/draape.js
 meny: -
 robots: noindex
 ---
@@ -27,6 +27,8 @@ robots: noindex
   <section id="rs-meny" class="rs-meny" aria-labelledby="rs-navn">
     <h1 id="rs-navn">Siste <span>dråpe</span></h1>
     <p class="rs-slagord">Lite drivstoff. Seks verdener. Fysikken gjelder overalt.</p>
+    <p id="rs-historie" class="rs-historie" hidden></p>
+    <div class="rs-status" id="rs-status"></div>
     <div class="rs-baner" id="rs-baner" role="group" aria-label="Velg bane"></div>
     <p class="rs-hjelp"><span><kbd>↑</kbd> gass</span><span><kbd>←</kbd><kbd>→</kbd> roter</span><span><kbd>mellomrom</kbd> stopp tida</span><span><kbd>R</kbd> på nytt</span><span><kbd>M</kbd> meny</span></p>
     <div class="rs-rad">
@@ -37,10 +39,36 @@ robots: noindex
     </div>
     <details class="rs-om"><summary>Slik virker det</summary>
       <p>Land mellom de gule lysene. Farten nedover kan være høyst 3 m/s, farten sidelengs høyst 2 m/s, og skipet kan helle høyst 12°. Du får én stjerne for å lande, én for å bruke lite drivstoff og én for kort tid. De to siste er så strenge at du nesten må regne for å få dem. Krystallene er ekstra, og du kan ta dem i en egen runde.</p>
+      <p>Månen er åpen fra start. De andre verdenene åpner du i den rekkefølgen du vil. Du trenger stjerner og tre økter med oppgaver fra temaet, og du kan ta én økt per dag. Bonusbrettene åpnes når du har funnet nok krystaller på brettene. I hangaren bruker du krystallene på utseendet til skipet. Utseendet endrer ikke hvordan skipet flyr.</p>
+      <p>Alt lagres bare i denne nettleseren. Skal du fortsette på en annen maskin, finner du en lagringskode i hangaren.</p>
       <p>Mellomrom stopper tida. Da ser du kreftene, kan måle avstander med musa og kan regne ut når motoren må gå. Et brennprogram kjører svaret ditt nøyaktig, så du ser om fysikken stemmer.</p>
       <p>Hver verden har sin egen fysikk: last i tau, luft og vind, støt mellom romskip, elektriske og magnetiske felt, og gravitasjon fra en planet. I de verdenene kan målet være noe annet enn å lande. Det står nederst på skjermen når banen starter.</p>
       <p>Skipet følger de samme lovene som i virkeligheten, men noen tall er funnet på: Ladningene, feltene og den lille, tunge planeten er mye større eller tettere enn i naturen, så det skjer noe på skjermen. Massen til skipet regnes som konstant. En ekte rakett blir lettere når den bruker drivstoff.</p>
     </details>
+  </section>
+
+  <aside id="rs-hangar" class="rs-regn rs-hangar" aria-labelledby="rs-hangar-tittel" hidden>
+    <div class="rs-rad rs-hode"><h2 id="rs-hangar-tittel" tabindex="-1">Hangaren</h2><span id="rs-saldo"></span><button type="button" class="rs-lenke" id="rs-hangar-meny">Til menyen</button></div>
+    <div id="rs-varer"></div>
+    <div id="rs-kjop" class="rs-kjop" aria-live="polite"></div>
+    <details><summary>Loggboka</summary><div id="rs-logg" class="rs-logg"></div></details>
+    <details><summary>Fortsett på en annen maskin</summary>
+      <p class="rs-dempet">Koden inneholder stjernene, krystallene og utseendet, men ikke navnet ditt.</p>
+      <textarea id="rs-kode" rows="3" readonly aria-label="Lagringskoden din"></textarea>
+      <button type="button" class="rs-knapp lys" id="rs-kopier">Kopier koden</button>
+      <form id="rs-kode-skjema"><label for="rs-kode-inn">Har du en kode fra en annen maskin?</label><textarea id="rs-kode-inn" rows="3" spellcheck="false" placeholder="SD1. …"></textarea><button type="submit" class="rs-knapp lys">Hent inn framgangen</button></form>
+      <p id="rs-kode-svar" class="rs-leses" role="status"></p>
+    </details>
+  </aside>
+
+  <section id="rs-skole" class="rs-skole" aria-labelledby="rs-skole-tittel" hidden>
+    <div class="rs-skole-inn">
+      <div class="rs-rad rs-hode"><h2 id="rs-skole-tittel" tabindex="-1"></h2><button type="button" class="rs-lenke" id="rs-skole-meny">Til menyen</button></div>
+      <p id="rs-skole-om" class="rs-dempet"></p>
+      <div id="rs-steg" class="rs-prikker rs-steg"></div>
+      <div id="opg-app" class="opg-app" data-modus="spill"></div>
+      <div id="rs-skole-knapper" class="rs-rad"></div>
+    </div>
   </section>
 
   <section id="rs-slutt" class="rs-kort" aria-live="polite" hidden>

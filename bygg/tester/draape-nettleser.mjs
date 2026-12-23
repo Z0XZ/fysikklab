@@ -5,7 +5,7 @@ const FASIT = new URL("draape-fasit.json", import.meta.url), fasit = fs.existsSy
 const b = await nettleser(), ctx = await b.newContext({ viewport: { width: 1366, height: 768 } });
 await rute(ctx); await ctx.route("https://**", (r) => r.abort());
 const p = await ctx.newPage(); p.setDefaultTimeout(8000); p.on("pageerror", (e) => sjekk(false, "JavaScript-feil: " + e.message));
-await p.goto(`${ADR}/spill/siste-draape`); await p.waitForFunction(() => window.DRAAPE_SPILL);
+await p.goto(`${ADR}/spill/siste-draape?aapne=alt`); await p.waitForFunction(() => window.DRAAPE_SPILL);
 const modus = () => p.evaluate(() => DRAAPE_SPILL.modus), s = () => p.evaluate(() => ({ ...DRAAPE_SPILL.s }));
 const er = async (m, hva) => { const x = await modus(); sjekk(x === m, `${hva}: ${x}, ventet ${m}`); };
 const venter = (m, tid = 30000) => p.waitForFunction((m) => DRAAPE_SPILL.modus === m, m, { timeout: tid });
@@ -51,7 +51,7 @@ sjekk(hoyde <= 0, `panelet er ${hoyde} px for høyt på 1366 × 768`);
 const ID = await p.evaluate(() => DRAAPE.BANER.map((b) => b.id));
 await Promise.all(ID.map(async (id, nr) => {
   const x = await b.newContext({ viewport: { width: 1366, height: 768 } }); await rute(x); await x.route("https://**", (r) => r.abort());
-  const q = await x.newPage(), S = process.env.S, modus = () => q.evaluate(() => DRAAPE_SPILL.modus); q.setDefaultTimeout(60000); q.on("pageerror", (e) => sjekk(false, `${id}: JavaScript-feil: ${e.message}`)); await q.goto(`${ADR}/spill/siste-draape`); await q.waitForFunction(() => window.DRAAPE_SPILL);
+  const q = await x.newPage(), S = process.env.S, modus = () => q.evaluate(() => DRAAPE_SPILL.modus); q.setDefaultTimeout(40000); q.on("pageerror", (e) => sjekk(false, `${id}: JavaScript-feil: ${e.message}`)); await q.goto(`${ADR}/spill/siste-draape?aapne=alt`); await q.waitForFunction(() => window.DRAAPE_SPILL);
   await q.locator(`#rs-baner button[data-i="${nr}"]`).click(); await q.waitForTimeout(150); sjekk((await q.textContent("#rs-beskjed")).length > 20, `${id}: oppdraget vises ikke`);
   await q.keyboard.press("Space"); await q.waitForTimeout(250);
   const ren = async (hvor) => { const t = await q.evaluate(() => document.getElementById("rs-regn").textContent + document.getElementById("rs-slutt").textContent); sjekk(!/NaN|undefined|Infinity/.test(t), `${id} ${hvor}: ${t.match(/.{0,30}(NaN|undefined|Infinity).{0,20}/)?.[0]}`); sjekk(!/Vis utregningen/.test(t), `${id}: utregningen vises til elevene`); };

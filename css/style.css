@@ -1785,6 +1785,44 @@ body:has(.rs) :is(.topp, .bunn, .hopp) { display: none; }
 .rs .rs-taster { display: none; position: absolute; inset: auto 1em 1em; gap: .7em; align-items: end; }
 .rs-taster button { min-width: 4em; min-height: 4em; font: 700 1em var(--sans); color: var(--rs-tekst); background: rgb(30 42 82 / .7); border: 1px solid rgb(140 165 220 / .5); border-radius: 1em; touch-action: none; }
 .rs-taster [data-tast="pause"] { min-height: 3em; margin-inline: auto; } .rs-taster [data-tast="gass"] { min-width: 6.5em; background: rgb(170 74 28 / .85); }
+/* Hangaren, øktene med oppgaver og stengte verdener */
+.rs:is([data-modus="hangar"], [data-modus="skole"]) .rs-hud { opacity: 0; }
+.rs-historie { max-width: 40em; margin: 0; color: var(--rs-tekst); } .rs-status { display: flex; flex-wrap: wrap; align-items: center; gap: .6em 1em; } .rs-tall b { color: var(--rs-gul); font-size: 1.15em; } .rs-aapnet { color: var(--rs-gr); }
+.rs-status .rs-knapp { padding: .45em 1em; } .rs-knapp .rs-kr { margin-left: .3em; } .rs-kr { font-weight: 700; color: var(--rs-is); white-space: nowrap; } .rs-knapp:not(.lys) .rs-kr { color: #0b4a63; }
+.rs :is(.rs-baner button, .rs-knapp):disabled { opacity: .6; cursor: default; transform: none; } .rs-baner button:disabled:hover { border-color: rgb(140 165 220 / .4); }
+.rs-baner .rs-laas { grid-template-columns: 1fr; width: 14.5em; border-style: dashed; } .rs-baner .rs-laas small { grid-column: 1; }
+.rs-prikker { display: flex; align-items: center; gap: .35em; } .rs-prikker i { width: .75em; height: .75em; border-radius: 50%; border: 1.5px solid var(--rs-gul); } .rs-prikker i.paa { background: var(--rs-gul); } .rs-prikker i.naa { box-shadow: 0 0 0 .2em rgb(255 209 102 / .35); }
+.rs-hode { justify-content: space-between; } .rs :is(h2, h3)[tabindex="-1"]:focus { outline: none; }
+.rs-hangar { width: min(27em, 100vw); } .rs-hangar h3, .rs-ny-logg h3 { margin: .7em 0 .3em; font: 700 1em var(--sans); color: var(--rs-tekst); }
+.rs-valg { display: flex; flex-wrap: wrap; gap: .35em; }
+.rs-valg button { display: inline-flex; align-items: center; gap: .35em; padding: .28em .5em; font: inherit; font-size: .95em; color: var(--rs-tekst); background: rgb(30 42 82 / .7); border: 1px solid rgb(140 165 220 / .4); border-radius: .6em; cursor: pointer; }
+.rs-valg button:hover { border-color: var(--rs-gul); } .rs-valg button[aria-pressed="true"] { border-color: var(--rs-gul); box-shadow: inset 0 0 0 1px var(--rs-gul); }
+.rs-prove { width: 1.1em; height: 1.1em; border-radius: 50%; border: 1px solid rgb(255 255 255 / .35); }
+.rs-kjop { min-height: 3.2em; margin-top: .8em; } .rs-kjop p { margin: 0; color: var(--rs-gul); }
+.rs-logg p { margin: 0 0 .8em; color: var(--rs-svak); } .rs-ny-logg { margin-top: .8em; padding-top: .3em; border-top: 1px solid rgb(140 165 220 / .3); text-align: left; }
+.rs-hangar textarea { width: 100%; box-sizing: border-box; padding: .5em .6em; font: .85em var(--mono); color: var(--rs-tekst); background: #16203f; border: 1px solid rgb(140 165 220 / .5); border-radius: .5em; resize: vertical; } .rs-hangar form { margin-top: .9em; }
+.rs-skole {
+  --papir: #10151f;
+  --flate: #171e2b;
+  --blekk: #ece9e0;
+  --dempet: #a3acbd;
+  --rute: #232c3b;
+  --rute-sterk: #364154;
+  --f1: #ff9259;
+  --f2: #54d2c3;
+  --knapp-tekst: #10151f;
+  --merke: #6b5a12;
+  --merke-tekst: #fff6cf;
+  --t-forsok: #8fb4ff;
+  --t-okt: #cfa0f0;
+  --t-rep: #dcc76a;
+  --t-begrep: #f29abd;
+  --fig-kloss: #a85a24; --fig-kule: #a07a12; --fig-hode: #8a6a50; --fig-vogn: #2f5f92; --fig-vogn2: #24496f; --fig-bakke: #3d4f2c; --fig-bord: #6b5230;
+  --fig-planet: #2c6e58; --fig-maane: #525b69; --fig-vann: #23577a; --fig-metall: #5d6a7b; --fig-metall2: #333e4f; --fig-pluss: #a3423a; --fig-minus: #2f63a0;
+  --fig-nord: #b0443b; --fig-syd: #2f63a0; --fig-felt: #1f3450; --fig-felt2: #1a2738; --fig-areal: #2b4f7c; --fig-kurve: #7db4ff; --fig-motstand: #6b5a1c;
+  position: absolute; inset: 0; overflow: auto; background: rgb(5 8 20 / .82); }
+.rs-skole-inn { max-width: 54rem; margin: 0 auto; padding: 2.2rem 1.4rem 3rem; } .rs-skole h2 { margin: 0; font: 800 italic 2em/1.1 var(--sans); color: var(--rs-tekst); }
+.rs-skole .opg-app { margin-top: 1rem; } .rs-skole .rs-steg { gap: .5em; } .rs-steg span { margin-left: .4em; color: var(--rs-svak); }
 @media (pointer: coarse) { .rs[data-modus="kjorer"] .rs-taster { display: flex; } }
 @media (max-width: 700px) { .rs-hud { inset: .5em .5em auto; gap: .35em; } .rs-boks { padding: .35em .7em; gap: .6em; font-size: .82em; } .rs-baner button { width: calc(50% - .4em); } .rs-beskjed { bottom: 22%; width: 80%; } .rs-hjelp { display: none; } }
 @media (prefers-reduced-motion: reduce) { .rs * { animation: none !important; transition: none !important; } }

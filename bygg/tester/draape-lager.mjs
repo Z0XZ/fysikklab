@@ -1,0 +1,66 @@
+// Siste dråpe (js/spill/draape-lager.js): opplåsingen, krystallene, historien og lagringskoden.
+import fs from "fs";
+import path from "path";
+import { createRequire } from "module";
+import { ROT, sjekk, slutt } from "./felles.mjs";
+const R = createRequire(import.meta.url), L = R(path.join(ROT, "js/spill/draape-lager.js")), { BANER } = R(path.join(ROT, "js/spill/draape-fysikk.js"));
+const klar = (id, kry = 0, st = [true, false, false]) => ({ [id]: { st, t: 50, brukt: 50, kry } }), nr = (id) => BANER.find((b) => b.id === id);
+const maaned = { ...klar("ned"), ...klar("fjell"), ...klar("sjakt"), ...klar("grotte") };
+
+// Alle brettene hører til en verden, og malene i øktene finnes og er regneoppgaver
+for (const b of BANER) sjekk(L.VERDEN[b.verden], `${b.id}: ukjent verden ${b.verden}`);
+const maler = fs.readdirSync(path.join(ROT, "js/oppgaver")).filter((f) => /^f[12]-/.test(f)).map((f) => [f.replace(".js", ""), fs.readFileSync(path.join(ROT, "js/oppgaver", f), "utf8")]);
+const side = fs.readFileSync(path.join(ROT, "spill/siste-draape.html"), "utf8");
+for (const v of L.VERDENER) if (v.okter) {
+  sjekk(v.okter.length === L.OKTER && v.okter.every((o) => o.length === L.PER_OKT && new Set(o).size === o.length), `${v.id}: feil antall økter eller oppgaver`);
+  for (const id of v.okter.flat()) { const fil = maler.find(([, t]) => new RegExp(`id: ?"${id}"`).test(t)); sjekk(fil && side.includes(`oppgaver/${fil[0]}.js`), `${v.id}: malen ${id} finnes ikke, eller filen lastes ikke på siden`); }
+}
+for (const id of Object.keys(L.BONUSKRAV)) sjekk(nr(id)?.verden === "ekstra", `bonuskravet ${id} hører ikke til et bonusbrett`);
+for (const b of BANER) if (b.verden === "ekstra") sjekk(L.BONUSKRAV[b.id], `${b.id} mangler krav`);
+
+// En ny elev: bare det første brettet er åpent. Brettene på Månen åpnes ett for ett.
+let h = L.tom(), r = L.lag(BANER, {}, h);
+sjekk(BANER.filter((b) => !r.stengt(b)).map((b) => b.id).join() === "ned", "en ny elev skal bare ha det første brettet");
+r = L.lag(BANER, klar("ned"), h); sjekk(!r.stengt(nr("fjell")) && r.stengt(nr("sjakt")), "«Over fjellet» skal åpnes etter «Rett ned»");
+sjekk(/stjerner/.test(r.oktHindring("gruva")), "med én stjerne skal ikke økta kunne startes");
+// En stjerne på hvert brett på Månen er nok til å begynne på den første verdenen, og én økt teller per dag
+r = L.lag(BANER, maaned, h); sjekk(r.stjerner() === 4 && !r.oktHindring("stormen"), "fire stjerner skal være nok til den første verdenen");
+for (let i = 0; i < L.OKTER; i++) { sjekk(!r.verdenApen("stormen") && !r.oktHindring("stormen"), `økt ${i + 1} går ikke an`); r.fullfor("stormen"); sjekk(/i morgen/.test(r.oktHindring("gruva")) && /i morgen/.test(r.oktHindring("")), "to økter samme dag"); h.dag = "2026-01-01"; }
+sjekk(r.verdenApen("stormen") && !r.stengt(nr("storm1")) && r.stengt(nr("storm2")) && !r.verdenApen("gruva"), "tre økter skal åpne akkurat én verden");
+sjekk(r.stjernekrav() === L.STJERNEKRAV[1] && r.oktHindring("gruva"), "den neste verdenen skal kreve flere stjerner");
+sjekk(r.saldo() === 6, `tre økter ga ${r.saldo()} krystaller`);
+// Kravet går alltid an å nå: med to stjerner på hvert brett i de åpne verdenene er det nok til den neste
+for (let n = 0; n < L.STJERNEKRAV.length; n++) sjekk(L.STJERNEKRAV[n] <= 2 * (4 + 2 * n), `stjernekravet ${L.STJERNEKRAV[n]} er for høyt`);
+// Bonusbrettene kan åpnes uten Fysikk 2-verdenene: Månen, tre verdener i Fysikk 1 og de første bonusbrettene
+sjekk(L.BONUSKRAV.ekstra1 <= 12 && L.BONUSKRAV.ekstra2 <= 27 && L.BONUSKRAV.ekstra3 <= 36, "bonuskravene er for høye");
+// Treningen bruker bare oppgaver fra åpne verdener
+for (let i = 0; i < 50; i++) { const o = r.neste(""); sjekk(o.length === 3 && new Set(o).size === 3 && o.every((id) => L.VERDEN.stormen.okter.flat().includes(id)), `treningen ga ${o}`); }
+
+// Lenken fra læreren åpner bare det den sier, og flytter ikke stjernekravet
+r = L.lag(BANER, {}, L.tom(), ["rom1", "gruva"]); sjekk(!r.stengt(nr("rom1")) && r.stengt(nr("rom2")) && !r.stengt(nr("gruve2")) && r.stengt(nr("storm1")) && r.stjernekrav() === 4, "lærerlenken åpner feil brett");
+r = L.lag(BANER, {}, L.tom(), ["alt"]); sjekk(BANER.every((b) => !r.stengt(b)), "?aapne=alt åpner ikke alt");
+// Et brett som er klart, er alltid åpent, men åpner ikke resten av verdenen
+r = L.lag(BANER, klar("rom1"), L.tom()); sjekk(!r.stengt(nr("rom1")) && r.stengt(nr("rom2")), "et klart brett skal være åpent, men ikke det neste");
+
+// Butikken: ingenting koster mer enn eleven har, og bonusbrettene stenges ikke når krystallene brukes
+h = L.tom(); const rike = { ...klar("ned", 3), ...klar("fjell", 3), ...klar("sjakt", 3) }; r = L.lag(BANER, rike, h);
+sjekk(r.saldo() === 9 && !r.stengt(nr("ekstra1")) && r.stengt(nr("ekstra2")), "ni krystaller skal åpne det første bonusbrettet");
+sjekk(!r.kjop("skrog", "gull") && r.kjop("skrog", "sort") && r.kjop("skrog", "sort") && r.saldo() === 3 && !r.stengt(nr("ekstra1")), "kjøpet er feil");
+const pris = L.VARER.flatMap((g) => g.valg).reduce((a, v) => a + v.pris, 0), tak = 3 * BANER.length + L.LONN * L.OKTER * 5; console.log(`draape-lager: alt i hangaren koster ${pris} krystaller. Brettene og øktene gir ${tak}.`);
+sjekk(pris > tak && pris < 2 * tak, "prisene passer ikke til det eleven kan tjene");
+for (const g of L.VARER) sjekk(!g.valg[0].pris && new Set(g.valg.map((v) => v.id)).size === g.valg.length, `${g.id}: første valg skal være gratis, og id-ene unike`);
+
+// Lagringskoden: fram og tilbake, og sammen med en annen maskin
+h.valgt.skrog = "sort"; h.okter.gruva = 2; h.trening = 4; h.dag = "2026-12-23"; const best = { ...rike, ned: { st: [true, true, true], t: 9.4875, brukt: 7.6917, kry: 2, spor: [1, 2, 3, 4] } };
+const k = L.kode(best, h), inn = L.lesKode(` ${k.slice(0, 20)}\n${k.slice(20)} `, BANER);
+sjekk(inn.ok && inn.beste.ned.t === 9.4875 && inn.beste.ned.st.every(Boolean) && inn.beste.ned.kry === 2 && JSON.stringify(inn.h) === JSON.stringify(L.rens(h)), "koden gir ikke samme framgang tilbake");
+for (const x of ["", "hei", "HDI1.abc.def", k.slice(0, -1), k.replace("SD1.", "SD1.A"), k.slice(0, 30) + k.slice(31)]) sjekk(!L.lesKode(x, BANER).ok, `koden «${x.slice(0, 20)}» skulle vært avvist`);
+const b2 = { ned: { st: [true, false, false], t: 12, brukt: 9, kry: 3 }, storm1: { st: [true, true, true], t: 11, brukt: 0, kry: 1 } }, h2 = L.tom(); h2.okter = { gruva: 1, stormen: 3 }; h2.kjopt = ["pynt.lyn"]; L.slaaSammen(b2, h2, inn);
+sjekk(b2.ned.t === 9.4875 && b2.ned.kry === 3 && b2.storm1.kry === 1 && h2.okter.gruva === 2 && h2.okter.stormen === 3 && h2.kjopt.length === 2, "sammenslåingen mistet noe"); const for_ = JSON.stringify([b2, h2]); L.slaaSammen(b2, h2, inn); sjekk(JSON.stringify([b2, h2]) === for_, "å hente inn koden to ganger endrer noe");
+// Ødelagt lagring gir ikke feil
+for (const x of [null, 3, "x", [], { okter: 4, kjopt: "a", valgt: null }, { okter: { gruva: 99, tull: 3 }, kjopt: ["skrog.finnesikke", 5, "x"], valgt: { skrog: "gull" }, okt: { oppg: [null] } }]) { const y = L.rens(x); sjekk((y.okter.gruva || 0) <= 3 && !y.kjopt.length && !y.valgt.skrog && !y.okt, "rens godtok " + JSON.stringify(x)); }
+
+// Historien: første side fra start, én for hver verden, og slutten til sist
+sjekk(L.lag(BANER, {}, L.tom()).logg().map((l) => l.id).join() === "start", "historien skal begynne med én side"); sjekk(L.lag(BANER, maaned, L.tom()).logg().length === 2, "Månen skal gi en ny side");
+const alle = Object.assign({}, ...BANER.filter((b) => b.verden !== "ekstra").map((b) => klar(b.id))); sjekk(L.lag(BANER, alle, L.tom()).logg().length === L.LOGG.length, "slutten av historien kommer ikke");
+slutt("draape-lager");
