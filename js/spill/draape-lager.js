@@ -19,7 +19,7 @@
     { id: "rommet", navn: "Romstasjonen", om: "Bevegelsesmengde", fag: "f1", okter: [["im1", "st1", "im2"], ["st2", "st3", "im4"], ["st4", "st5", "st2"]] },
     { id: "magnet", navn: "Magnethula", om: "Elektriske og magnetiske felt", fag: "f2", okter: [["hom1", "hom2", "mk1"], ["hom4", "mk3", "mk5"], ["hom3", "mk4", "mk3"]] },
     { id: "planet", navn: "Rundt planeten", om: "Gravitasjon", fag: "f2", okter: [["gl1", "gl2", "sa1"], ["sa2", "sa3", "ge2"], ["ge3", "ge4", "sa3"]] },
-    { id: "ekstra", navn: "Bonus", om: "Åpnes med krystaller du har funnet" },
+    { id: "ekstra", navn: "Ukjent område", om: "Finn krystaller på brettene" },
   ];
   const VERDEN = Object.fromEntries(VERDENER.map((v) => [v.id, v]));
 
@@ -56,6 +56,9 @@
     { id: "planet", tittel: "Rundt planeten", tekst: "Stasjonen i den ytre banen hadde drivstoff nok til å fylle tanken. Den så Sørlys for siste gang i samme bane, på vei utover. Banen er enkel å regne ut for den som kan det." },
     { id: "slutt", tittel: "Hjem", tekst: "Hullet er tettet, tanken er full, og motoren går. Nordlys kan reise hjem. Men radioen fanget nettopp opp noe nytt, svakt og langt ute: tre korte pip og ordet «Sørlys». Mannskapet ser på deg." },
   ];
+
+  // Det Nordlys trenger. Hver del er funnet når alle brettene i verdenen er klart.
+  const DELER = [["gruva", "Titanplate til hullet i skroget"], ["stormen", "Pumpe til drivstoffet"], ["rommet", "Ny tank"], ["magnet", "Spole til motoren"], ["planet", "Drivstoff til turen hjem"]];
 
   const tom = () => ({ okter: {}, trening: 0, dag: "", kjopt: [], valgt: {}, okt: null });
   const heltall = (x, maks) => (Number.isInteger(x) && x >= 0 ? Math.min(x, maks) : 0);
@@ -107,6 +110,7 @@
     R.eier = (g, id) => !vare(g, id).pris || h.kjopt.includes(`${g}.${id}`);
     R.kjop = (g, id) => { if (R.eier(g, id)) return true; if (vare(g, id).pris > R.saldo()) return false; h.kjopt.push(`${g}.${id}`); return true; };
     R.utseende = () => Object.fromEntries(VARER.map((g) => [g.id, vare(g.id, h.valgt[g.id]) || g.valg[0]]));
+    R.deler = () => DELER.map(([v, navn]) => ({ verden: v, navn, funnet: R.verdenKlar(v) }));
     R.logg = () => LOGG.filter((l) => l.id === "start" || (l.id === "slutt" ? VERDENER.every((v) => v.id === "ekstra" || R.verdenKlar(v.id)) : R.verdenKlar(l.id)));
     return R;
   }
@@ -142,6 +146,6 @@
     h.kjopt = [...new Set([...h.kjopt, ...inn.h.kjopt])]; Object.assign(h.valgt, inn.h.valgt);
   }
 
-  const API = { OKTER, PER_OKT, LONN, STJERNEKRAV, BONUSKRAV, VERDENER, VERDEN, VARER, LOGG, vare, tom, rens, idag, lag, kode, lesKode, stjerner, bedre, slaaSammen };
+  const API = { OKTER, PER_OKT, LONN, STJERNEKRAV, BONUSKRAV, VERDENER, VERDEN, VARER, LOGG, DELER, vare, tom, rens, idag, lag, kode, lesKode, stjerner, bedre, slaaSammen };
   if (typeof module !== "undefined" && module.exports) module.exports = API; else window.DRAAPE_LAGER = API;
 })();

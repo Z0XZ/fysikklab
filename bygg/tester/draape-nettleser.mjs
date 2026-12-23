@@ -17,7 +17,7 @@ for (const [t, v] of [["900/72", 12.5], ["12,5", 12.5], ["acos(0,5)", 60], ["√
 for (const t of ["", "abc", "2+", "alert(1)", "(3", "1/0"]) sjekk(Number.isNaN(await p.evaluate((t) => DRAAPE_SPILL.regn(t), t)), `«${t}» skal ikke kunne leses`);
 
 // Pausen stopper tida
-await er("meny", "ved start"); await p.locator("#rs-baner button").first().click(); await er("klar", "etter valg av bane");
+await er("meny", "ved start"); await p.locator('#rs-baner button[data-i="0"]').click(); await er("klar", "etter valg av bane");
 await p.keyboard.down("ArrowUp"); await p.waitForTimeout(500); await er("kjorer", "etter gass"); await p.keyboard.up("ArrowUp"); await p.waitForTimeout(100);
 await p.keyboard.press("Space"); await er("pause", "etter mellomrom"); const a = await s(); await p.waitForTimeout(400); const c = await s();
 sjekk(a.t === c.t && a.y === c.y && a.brukt > 0.2, "tida går i pausen, eller gassen virket ikke");
@@ -39,7 +39,7 @@ if (ned) {
 }
 
 // Krasj uten å gjøre noe på bane 1 (med spøkelset fra beste forsøk)
-await p.keyboard.press("m"); await er("meny", "etter M"); await p.locator("#rs-baner button").first().click();
+await p.keyboard.press("m"); await er("meny", "etter M"); await p.locator('#rs-baner button[data-i="0"]').click();
 await p.keyboard.press("ArrowUp"); await venter("slutt"); sjekk((await s()).status === "krasj", "fritt fall skal krasje");
 if (process.env.S) { await p.waitForTimeout(450); await p.screenshot({ path: process.env.S + "/d-krasj.png" }); }
 await p.waitForSelector("#rs-slutt:not([hidden])"); sjekk(/Krasj/.test(await p.textContent("#rs-slutt")), "krasjkortet mangler");

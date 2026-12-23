@@ -1,21 +1,20 @@
 // Siste dråpe (fysikklab.no/spill/siste-draape): spilløkka, menyen, styringen og fysikkpausen.
-// Fysikken og banene er i draape-fysikk.js, tegningen i draape-tegning.js, reglene for opplåsing og krystaller i draape-lager.js, og hangaren og
-// oppgaveøktene i draape-hangar.js. Beste forsøk lagres bare i nettleseren, men kan flyttes med lagringskoden.
+// Fysikken og banene er i draape-fysikk.js, tegningen i draape-tegning.js, reglene for opplåsing og krystaller i draape-lager.js, kartet og
+// rommene i draape-kart.js, og hangaren, loggboka og oppgaveøktene i draape-hangar.js. Beste forsøk lagres bare i nettleseren, men kan flyttes med lagringskoden.
 (() => {
   const D = DRAAPE, { SKIP, BANER } = D, { $, komma, hent, lagre } = Sim;
   const app = $("rs"), el = $("rs-lerret"), T = DRAAPE_TEGNING.lag(el), LAGER = "fl-draape", rolig = matchMedia("(prefers-reduced-motion: reduce)").matches;
   let beste = hent(LAGER, {});   // { baneid: { st: [bool, bool, bool], t, brukt, kry, spor: [t, x, y, vinkel, …] } }
   if (!beste || typeof beste !== "object") beste = {};
   for (const b of BANER) { const g = beste[b.id]; if (g) g.st = DRAAPE_LAGER.stjerner(b, g); }   // kravene kan ha endret seg siden sist
-  let bane = BANER[0], s = D.ny(bane), modus = "meny";   // intro, meny, hangar, skole, klar, kjorer, pause, slutt
+  let bane = BANER[0], s = D.ny(bane), modus = "meny";   // intro, meny (stjernekartet), skip (rommene i Nordlys), hangar, logg, skole, klar, kjorer, pause, slutt
   let spor = [], logg = null, linjal = null, akk = 0, slutttid = 0, krasjer = 0, tegnet = false;
   const trykk = { venstre: false, hoyre: false, gass: false }, slipp = () => { for (const k in trykk) trykk[k] = false; };
   // Lenken fra læreren: ?aapne=alt, eller id-ene til verdener og brett med komma mellom. Gjelder bare til siden lukkes.
   const aapnet = (new URLSearchParams(location.search).get("aapne") || "").toLowerCase().split(",").filter((x) => x === "alt" || DRAAPE_LAGER.VERDEN[x]?.okter || BANER.some((b) => b.id === x));
-  const H = DRAAPE_HANGAR.lag({ T, BANER, beste, aapnet, lagreBeste: () => lagre(LAGER, beste), sett: (m) => sett(m), meny: () => meny(), intro: () => intro() }), R = H.regler;
+  const H = DRAAPE_HANGAR.lag({ T, BANER, beste, aapnet, lagreBeste: () => lagre(LAGER, beste), sett: (m) => sett(m), meny: () => meny(), skip: () => gaa("skip"), intro: () => intro() }), R = H.regler;
   const radius = () => Math.hypot(s.x, s.y + D.TYNGDEPUNKT);   // avstanden til sentrum av planeten
   const antall = (st) => (st || []).filter(Boolean).length;
-  const stj = (st) => `<span class="rs-st" role="img" aria-label="${antall(st)} av 3 stjerner">${[0, 1, 2].map((i) => (st && st[i] ? "★" : "<i>★</i>")).join("")}</span>`;
 
   // ---------- Lyd (av til den slås på) ----------
   let lyd = null;
@@ -45,7 +44,7 @@
   const fokus = () => el.focus({ preventScroll: true });
   function sett(m) {
     modus = m; app.dataset.modus = m;
-    $("rs-intro").hidden = m !== "intro"; $("rs-meny").hidden = m !== "meny"; $("rs-hangar").hidden = m !== "hangar"; $("rs-skole").hidden = m !== "skole"; $("rs-regn").hidden = m !== "pause"; if (m !== "slutt") $("rs-slutt").hidden = true;
+    $("rs-intro").hidden = m !== "intro"; $("rs-meny").hidden = m !== "meny"; $("rs-skip").hidden = m !== "skip"; $("rs-topp").hidden = m !== "meny" && m !== "skip"; $("rs-logg").hidden = m !== "logg"; $("rs-hangar").hidden = m !== "hangar"; $("rs-skole").hidden = m !== "skole"; $("rs-regn").hidden = m !== "pause"; if (m !== "slutt") $("rs-slutt").hidden = true;
     T.forskyv = bredde();
     if (m !== "kjorer") { slipp(); medLyd((x) => x.motor(false)); }
     if (m !== "pause") linjal = null;
@@ -57,9 +56,12 @@
   // Introen: første gang spillet åpnes, og fra loggboka i hangaren
   const I = DRAAPE_INTRO.lag({ T, start: () => (R.stjerner() ? meny() : velg(BANER[0])), ferdig: () => meny() });
   function intro() { bane = BANER[0]; T.settBane(bane); nullstill(); lagre("fl-draape-intro", 1); sett("intro"); I.begynn(rolig); }
+  const K = DRAAPE_KART.lag({ T, BANER, beste, aapnet, H, bane: () => bane, gaa: (m) => gaa(m), velg: (b) => { full(); velg(b); } }), KART = ["meny", "skip", "logg", "skole"];
+  // Til stjernekartet eller rommene i Nordlys
+  function gaa(m) { nullstill(); if (m === "skip") K.visSkip(); else K.visKart(); sett(m); if (m === "meny") K.finnFram(); (m === "skip" ? $("rs-rom").querySelector("[data-rom=hangar]") : $("rs-baner").querySelector(".neste button, [data-i]")).focus({ preventScroll: true, focusVisible: false }); }
+  const meny = () => gaa("meny");
   const bredde = () => (T.b > 700 && (modus === "pause" || modus === "hangar") ? $(modus === "pause" ? "rs-regn" : "rs-hangar").offsetWidth : 0);   // plassen panelet tar
   const beskjed = (t) => { $("rs-beskjed").textContent = t; };
-  function meny() { nullstill(); visBaner(); sett("meny"); }
   function nullstill() { s = D.ny(bane); spor = []; logg = null; akk = 0; T.partikler = []; T.ringer = []; T.rist = 0; $("rs-graf").innerHTML = ""; }
   function velg(b) { if (b !== bane) krasjer = 0; bane = b; T.settBane(b); $("rs-program").innerHTML = b.typer.map((x) => `<option value="${x}">${PROGRAM[x]}</option>`).join(""); $("rs-program").value = b.program; $("rs-verdi").value = $("rs-phi").value = ""; lesVerdi(); omstart(); const [x0, x1, y0, y1] = b.felt; T.kam = { x: (x0 + x1) / 2, y: (y0 + y1) / 2, h: (y1 - y0) * 1.15 }; }
   function omstart() { nullstill(); for (const d of $("rs-regn").querySelectorAll("details")) d.open = false; sett("klar"); fokus(); }
@@ -67,14 +69,6 @@
   function pause() { if (modus === "kjorer" || modus === "klar") { if (modus === "klar" && document.hidden) return; sett("pause"); visPanel(); } }
   function veksle() { if (modus === "kjorer" || modus === "klar") pause(); else if (modus === "pause") { if (s.t === 0 && !s.program) sett("klar"); else kjor(); fokus(); } }
 
-  function visBaner() {
-    const knapp = (b) => { const g = beste[b.id], i = BANER.indexOf(b), st = R.stengt(b); return `<button type="button" data-i="${i}"${st ? " disabled" : ""}><span class="rs-nr">${i + 1}</span><strong>${b.navn}</strong>${st ? "" : stj(g?.st)}<small>${st || (g ? `${komma(g.t, 1)} s · ${g.kry || 0}/3 krystaller` : "Ikke klart ennå")}</small></button>`; };
-    $("rs-baner").innerHTML = DRAAPE_LAGER.VERDENER.map((v) => {
-      const brett = BANER.filter((b) => b.verden === v.id), apen = R.verdenApen(v.id), vis = apen ? brett : brett.filter((b) => !R.stengt(b));
-      return `<div class="rs-verden" role="group" aria-label="${v.navn}"><h2>${v.navn} <small>${v.om}${v.fag === "f2" ? " · Fysikk 2" : ""}</small></h2><div>${vis.map(knapp).join("")}${apen ? "" : H.laas(v)}</div></div>`;
-    }).join("");
-    H.visStatus();
-  }
   const GRUNN = {
     fart: (n) => `Du traff bakken i <b>${komma(n.vy, 1)} m/s</b>. Grensen er ${SKIP.maksFart} m/s.`, side: (n) => `Du gled <b>${komma(n.vx, 1)} m/s</b> sidelengs. Grensen er ${SKIP.maksSide} m/s.`,
     vinkel: (n) => `Skipet hellet <b>${komma(n.vinkel, 0)}°</b>. Grensen er ${SKIP.maksVinkel}°.`, fjell: () => (bane.planet ? "Du traff planeten." : bane.verden === "rommet" ? "Du traff en asteroide." : "Du traff fjellet."),
@@ -135,6 +129,7 @@
     if (modus === "slutt" && $("rs-slutt").hidden && gaatt > (s.status === "krasj" ? 1.1 : 0.7)) $("rs-slutt").hidden = false;
     if (modus !== "pause") T.oppdater(modus === "slutt" && s.status === "krasj" && gaatt < 0.7 && !rolig ? dt * 0.35 : dt);   // sakte film rett etter krasjet
     if (modus === "intro") { I.tegn(dt, s); return; }
+    if (KART.includes(modus)) { K.tegn(dt, modus, rolig); return; }
     if (modus === "hangar") { T.forskyv = bredde(); T.hangar(H.brenner()); return; }
     const ro = kamera(dt);
     if (modus === "pause" && ro && tegnet) return;   // tida står stille, og ingenting har endret seg
@@ -142,8 +137,7 @@
   }
   function kamera(dt) {
     const [x0, x1, y0, y1] = bane.felt, forhold = (T.b - T.forskyv) / T.h, hele = Math.max((y1 - y0) * 1.12, (x1 - x0) / forhold); let m;
-    if (modus === "meny" || modus === "skole") m = { x: (x0 + x1) / 2 - (x1 - x0) * 0.22 + 8 * Math.sin(T.tid * 0.13), y: (y0 + y1) / 2 - 8, h: (y1 - y0) * 0.95 };
-    else if (modus === "klar" || modus === "pause" || (bane.hele && modus !== "slutt")) m = { x: (x0 + x1) / 2, y: (y0 + y1) / 2 + (hele - (y1 - y0)) * 0.12, h: hele };
+    if (modus === "klar" || modus === "pause" || (bane.hele && modus !== "slutt")) m = { x: (x0 + x1) / 2, y: (y0 + y1) / 2 + (hele - (y1 - y0)) * 0.12, h: hele };
     else { const h = Math.max(58, Math.min(Math.min(hele, 118), 54 + 0.62 * Math.max(0, s.y))) * (bane.hele ? 1.3 : 1) * (modus === "slutt" ? 0.82 : 1); m = { x: s.x + s.vx * 0.55, y: Math.max(y0 + h / 2, s.y + 4 + s.vy * 0.35), h }; }
     const f = rolig ? 1 : 1 - Math.exp(-dt * (modus === "kjorer" ? 2.6 : 4.5)); let av = 0;
     for (const q of ["x", "y", "h"]) { T.kam[q] += (m[q] - T.kam[q]) * f; av = Math.max(av, Math.abs(m[q] - T.kam[q])); }
@@ -158,7 +152,7 @@
     const pa = modus === "pause", type = $("rs-program").value, v = regn($("rs-verdi").value), merker = [];
     if (s.program?.type === "landing") merker.push([s.program.verdi, `Motoren starter i ${komma(s.program.verdi, 1)} m`]); else if (pa && type === "landing" && v > 0 && v < 400) merker.push([v, `Motoren starter i ${komma(v, 1)} m`]);
     const fy = s.last?.festet ? s.last.vy : s.vy, lav = modus === "kjorer" && ["land", "lever"].includes(bane.maal) && D.hoyde(s) < 45 && fy < -0.5 && !merker.length;
-    T.tegn({ s: modus === "meny" || modus === "skole" ? null : s, pause: pa, rolig, linjal, merker, gass: pa && (s.gass || s.program?.fase === "brenn"), spok: modus === "kjorer" && $("rs-spok").checked && beste[bane.id] ? vedSpor(beste[bane.id].spor, s.t) : null,
+    T.tegn({ s, pause: pa, rolig, linjal, merker, gass: pa && (s.gass || s.program?.fase === "brenn"), spok: modus === "kjorer" && $("rs-spok").checked && beste[bane.id] ? vedSpor(beste[bane.id].spor, s.t) : null,
       lapp: lav ? [`${komma(-fy, 1)} m/s`, -fy <= SKIP.maksFart ? "#7dffb2" : "#ff9b8a"] : null });
   }
   function hud() {
@@ -284,9 +278,9 @@
   document.addEventListener("keydown", (e) => {
     if (e.ctrlKey || e.metaKey || e.altKey) return;
     const k = navn(e), t = TAST[k], felt = e.target.closest?.("input:not([type=checkbox]), select"), paaKnapp = e.target.closest?.("button, a, summary, input");
-    if (k === "Escape") { if (modus === "kjorer") pause(); else if (modus === "pause") veksle(); else if (["intro", "hangar", "skole"].includes(modus)) meny(); return; }
+    if (k === "Escape") { if (modus === "kjorer") pause(); else if (modus === "pause") veksle(); else if (modus === "hangar" || modus === "logg") H.ut(); else if (["intro", "skip", "skole"].includes(modus)) meny(); return; }
     if (modus === "intro") { if ((k === " " || k === "Enter" || k === "ArrowRight") && !e.repeat && !(paaKnapp && k !== "ArrowRight")) { e.preventDefault(); I.videre(); } return; }
-    if (felt || ["meny", "hangar", "skole"].includes(modus)) return;
+    if (felt || modus === "hangar" || KART.includes(modus)) return;
     if (t) { e.preventDefault(); if (!e.repeat) bruk(t, true); }
     else if (k === " ") { if (paaKnapp && modus !== "kjorer") return; e.preventDefault(); if (!e.repeat) veksle(); }
     else if (e.repeat) return;
@@ -298,7 +292,6 @@
   document.addEventListener("keyup", (e) => { const t = TAST[navn(e)]; if (t) trykk[t] = false; });
   document.addEventListener("visibilitychange", () => { if (document.hidden) pause(); });
   window.addEventListener("blur", () => { if (modus === "kjorer") pause(); });
-  $("rs-baner").addEventListener("click", (e) => { const b = e.target.closest("button"); if (b?.dataset.verden) H.skole(b.dataset.verden); else if (b) { full(); velg(BANER[+b.dataset.i]); } });
   $("rs-neste").addEventListener("click", neste); $("rs-igjen").addEventListener("click", omstart); $("rs-fortsett").addEventListener("click", veksle);
   for (const i of ["rs-til-meny", "rs-pause-meny"]) $(i).addEventListener("click", meny);
   for (const b of document.querySelectorAll(".rs-taster button")) {
@@ -314,7 +307,7 @@
   for (const n of ["pointerup", "pointercancel"]) el.addEventListener(n, () => { drar = false; });
 
   new ResizeObserver(() => { T.tilpass(); T.forskyv = bredde(); tegnet = false; }).observe(el);
-  window.DRAAPE_SPILL = { get s() { return s; }, get modus() { return modus; }, get T() { return T; }, regn, H, I };   // brukes av testen
-  T.settBane(bane); T.tilpass(); visBaner(); if (hent("fl-draape-intro", 0) || R.stjerner() || aapnet.length) sett("meny"); else intro();
+  window.DRAAPE_SPILL = { get s() { return s; }, get modus() { return modus; }, get T() { return T; }, regn, H, I, K };   // brukes av testen
+  T.settBane(bane); T.tilpass(); if (hent("fl-draape-intro", 0) || R.stjerner() || aapnet.length) meny(); else intro();
   requestAnimationFrame(bilde);
 })();

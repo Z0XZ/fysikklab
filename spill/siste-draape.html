@@ -56,34 +56,38 @@
             <div class="rs-rad"><button type="button" class="rs-knapp" id="rs-intro-videre"></button><button type="button" class="rs-lenke" id="rs-intro-hopp"></button></div>
           </section>
 
-          <section id="rs-meny" class="rs-meny" aria-labelledby="rs-navn">
+          <section id="rs-meny" class="rs-flate" aria-label="Stjernekartet"><div class="rs-baner" id="rs-baner" role="group" aria-label="Velg brett"></div></section>
+          <section id="rs-skip" class="rs-flate" aria-label="Rommene i Nordlys" hidden><div class="rs-baner" id="rs-rom" role="group" aria-label="Velg rom"></div></section>
+          <header id="rs-topp" class="rs-topp">
             <h1 id="rs-navn">Siste <span>dråpe</span></h1>
-            <p class="rs-slagord">Lite drivstoff. Seks verdener. Fysikken gjelder overalt.</p>
-            <p id="rs-historie" class="rs-historie" hidden></p>
             <div class="rs-status" id="rs-status"></div>
-            <div class="rs-baner" id="rs-baner" role="group" aria-label="Velg bane"></div>
-            <p class="rs-hjelp"><span><kbd>↑</kbd> gass</span><span><kbd>←</kbd><kbd>→</kbd> roter</span><span><kbd>mellomrom</kbd> stopp tida</span><span><kbd>R</kbd> på nytt</span><span><kbd>M</kbd> meny</span></p>
-            <div class="rs-rad">
+            <div class="rs-bunn">
               <label><input type="checkbox" id="rs-lyd"> Lyd</label>
               <label><input type="checkbox" id="rs-spok" checked> Fly mot ditt beste forsøk</label>
               <button type="button" class="rs-lenke" id="rs-full">Fullskjerm</button>
               <a class="rs-lenke" href="./">Tilbake til fysikklab.no</a>
-            </div>
-            <details class="rs-om"><summary>Slik virker det</summary>
+            <details class="rs-om"><summary>Slik virker det</summary><div>
+              <p class="rs-hjelp"><span><kbd>↑</kbd> gass</span><span><kbd>←</kbd><kbd>→</kbd> roter</span><span><kbd>mellomrom</kbd> stopp tida</span><span><kbd>R</kbd> på nytt</span><span><kbd>M</kbd> kartet</span></p>
               <p>Land mellom de gule lysene. Farten nedover kan være høyst 3 m/s, farten sidelengs høyst 2 m/s, og skipet kan helle høyst 12°. Du får én stjerne for å lande, én for å bruke lite drivstoff og én for kort tid. De to siste er så strenge at du nesten må regne for å få dem. Krystallene er ekstra, og du kan ta dem i en egen runde.</p>
-              <p>Månen er åpen fra start. De andre verdenene åpner du i den rekkefølgen du vil. Du trenger stjerner og tre økter med oppgaver fra temaet, og du kan ta én økt per dag. Bonusbrettene åpnes når du har funnet nok krystaller på brettene. I hangaren bruker du krystallene på utseendet til skipet. Utseendet endrer ikke hvordan skipet flyr.</p>
-              <p>Alt lagres bare i denne nettleseren. Skal du fortsette på en annen maskin, finner du en lagringskode i hangaren.</p>
+              <p>Månen er åpen fra start. De andre verdenene åpner du i den rekkefølgen du vil. Du trenger stjerner og tre økter med oppgaver fra temaet, og du kan ta én økt per dag. Brettene i det ukjente området åpnes når du har funnet nok krystaller på brettene. I hangaren bruker du krystallene på utseendet til skipet. Utseendet endrer ikke hvordan skipet flyr.</p>
+              <p>Alt lagres bare i denne nettleseren. Skal du fortsette på en annen maskin, finner du en lagringskode i loggboka om bord i Nordlys.</p>
               <p>Mellomrom stopper tida. Da ser du kreftene, kan måle avstander med musa og kan regne ut når motoren må gå. Et brennprogram kjører svaret ditt nøyaktig, så du ser om fysikken stemmer.</p>
               <p>Hver verden har sin egen fysikk: last i tau, luft og vind, støt mellom romskip, elektriske og magnetiske felt, og gravitasjon fra en planet. I de verdenene kan målet være noe annet enn å lande. Det står nederst på skjermen når banen starter.</p>
               <p>Skipet følger de samme lovene som i virkeligheten, men noen tall er funnet på: Ladningene, feltene og den lille, tunge planeten er mye større eller tettere enn i naturen, så det skjer noe på skjermen. Massen til skipet regnes som konstant. En ekte rakett blir lettere når den bruker drivstoff.</p>
-            </details>
-          </section>
+              </div></details>
+            </div>
+          </header>
 
           <aside id="rs-hangar" class="rs-regn rs-hangar" aria-labelledby="rs-hangar-tittel" hidden>
-            <div class="rs-rad rs-hode"><h2 id="rs-hangar-tittel" tabindex="-1">Hangaren</h2><span id="rs-saldo"></span><button type="button" class="rs-lenke" id="rs-hangar-meny">Til menyen</button></div>
+            <div class="rs-rad rs-hode"><h2 id="rs-hangar-tittel" tabindex="-1">Hangaren</h2><span id="rs-saldo"></span><button type="button" class="rs-lenke" id="rs-hangar-meny">Ut av hangaren</button></div>
             <div id="rs-varer"></div>
             <div id="rs-kjop" class="rs-kjop" aria-live="polite"></div>
-            <details><summary>Loggboka</summary><div id="rs-logg" class="rs-logg"></div><button type="button" class="rs-lenke" id="rs-se-intro">Se introen igjen</button></details>
+          </aside>
+
+          <section id="rs-logg" class="rs-skole" aria-labelledby="rs-logg-tittel" hidden><div class="rs-skole-inn rs-logg">
+            <div class="rs-rad rs-hode"><h2 id="rs-logg-tittel" tabindex="-1">Loggboka</h2><button type="button" class="rs-lenke" id="rs-se-intro">Se introen igjen</button><button type="button" class="rs-lenke" id="rs-logg-meny">Lukk loggboka</button></div>
+            <div id="rs-sider"></div>
+            <h3 id="rs-deler-tittel" tabindex="-1">Deler til Nordlys</h3><ul id="rs-deler" class="rs-deler"></ul>
             <details><summary>Fortsett på en annen maskin</summary>
               <p class="rs-dempet">Koden inneholder stjernene, krystallene og utseendet, men ikke navnet ditt.</p>
               <textarea id="rs-kode" rows="3" readonly aria-label="Lagringskoden din"></textarea>
@@ -91,11 +95,11 @@
               <form id="rs-kode-skjema"><label for="rs-kode-inn">Har du en kode fra en annen maskin?</label><textarea id="rs-kode-inn" rows="3" spellcheck="false" placeholder="SD1. …"></textarea><button type="submit" class="rs-knapp lys">Hent inn framgangen</button></form>
               <p id="rs-kode-svar" class="rs-leses" role="status"></p>
             </details>
-          </aside>
+          </div></section>
 
           <section id="rs-skole" class="rs-skole" aria-labelledby="rs-skole-tittel" hidden>
             <div class="rs-skole-inn">
-              <div class="rs-rad rs-hode"><h2 id="rs-skole-tittel" tabindex="-1"></h2><button type="button" class="rs-lenke" id="rs-skole-meny">Til menyen</button></div>
+              <div class="rs-rad rs-hode"><h2 id="rs-skole-tittel" tabindex="-1"></h2><button type="button" class="rs-lenke" id="rs-skole-meny">Til kartet</button></div>
               <p id="rs-skole-om" class="rs-dempet"></p>
               <div id="rs-steg" class="rs-prikker rs-steg"></div>
               <div id="opg-app" class="opg-app" data-modus="spill"></div>
@@ -108,7 +112,7 @@
             <div class="rs-rad">
               <button type="button" class="rs-knapp" id="rs-neste">Neste bane <kbd>Enter</kbd></button>
               <button type="button" class="rs-knapp lys" id="rs-igjen">Prøv igjen <kbd>R</kbd></button>
-              <button type="button" class="rs-lenke" id="rs-til-meny">Meny</button>
+              <button type="button" class="rs-lenke" id="rs-til-meny">Kartet</button>
             </div>
             <div id="rs-graf-slutt"></div>
           </section>
@@ -129,7 +133,7 @@
             <p id="rs-om-program" class="rs-dempet"></p>
             <details><summary>Hint</summary><div id="rs-hint"></div></details>
             <div id="rs-graf"></div>
-            <div class="rs-rad"><button type="button" class="rs-knapp lys" id="rs-fortsett">Fly videre <kbd>mellomrom</kbd></button> <button type="button" class="rs-lenke" id="rs-pause-meny">Meny</button></div>
+            <div class="rs-rad"><button type="button" class="rs-knapp lys" id="rs-fortsett">Fly videre <kbd>mellomrom</kbd></button> <button type="button" class="rs-lenke" id="rs-pause-meny">Kartet</button></div>
           </aside>
         </div>
       </div>
@@ -157,6 +161,7 @@
   <script src="../js/spill/draape-tegning.js"></script>
   <script src="../js/spill/draape-hangar.js"></script>
   <script src="../js/spill/draape-intro.js"></script>
+  <script src="../js/spill/draape-kart.js"></script>
   <script src="../js/spill/draape.js"></script>
 </body>
 </html>
