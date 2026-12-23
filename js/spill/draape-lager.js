@@ -8,7 +8,8 @@
 // krystallene som er funnet på brettene, og de blir ikke stengt når krystallene brukes opp.
 // Krana: ett løft for hver verden, som åpnes når alle brettene i verdenen er klart. Stjernene fra krana gir ett krystall hver, men teller ikke når
 // verdener og bonusbrett åpnes.
-// Læreren kan åpne alt eller noe med en lenke: ?aapne=alt, ?aapne=rommet, ?aapne=krana eller ?aapne=rom1,gruva. Det gjelder til siden lukkes.
+// Ukens oppdrag (draape-uke.js): åpnes når det første brettet er klart. Én stjerne gir ett krystall. Resultatet for uke 52 i 2026 har id-en u26-52.
+// Læreren kan åpne alt eller noe med en lenke: ?aapne=alt, ?aapne=rommet, ?aapne=krana, ?aapne=uke eller ?aapne=rom1,gruva. Det gjelder til siden lukkes.
 (function () {
   "use strict";
   const TESTFASE = true;
@@ -73,6 +74,9 @@
     { id: "kran4", verden: "rommet", navn: "Rivningskula" }, { id: "kran5", verden: "magnet", navn: "Feltsjakta" }, { id: "kran6", verden: "planet", navn: "Over avgrunnen" },
   ].map((k) => ({ ...k, krav: { drivstoff: 1, tid: 0.5 } }));
 
+  // Ukene: kry er antall stjerner den uka, for kravene regnes ikke ut på nytt senere. Resultatet er gass + tid, og lavest er best.
+  const erUke = (id) => /^u\d\d-\d\d$/.test(id), sumUke = (g) => (Math.round(100 * g.t) + Math.round(100 * g.brukt)) / 100;
+
   const tom = () => ({ okter: {}, trening: 0, dag: "", kjopt: [], valgt: {}, okt: null });
   const heltall = (x, maks) => (Number.isInteger(x) && x >= 0 ? Math.min(x, maks) : 0);
   // Retter opp det som er lagret, så resten av spillet kan stole på det
@@ -95,7 +99,10 @@
     R.antallOkter = () => Object.values(h.okter).reduce((a, n) => a + n, 0) + h.trening;
     R.brukt = () => h.kjopt.reduce((a, k) => a + (vare(...k.split("."))?.pris || 0), 0);
     R.kranstjerner = () => KRAN.reduce((a, k) => a + (beste[k.id]?.st || []).filter(Boolean).length, 0);
-    R.saldo = () => Math.max(0, R.funnet() + R.kranstjerner() + LONN * R.antallOkter() - R.brukt());
+    R.uker = () => Object.keys(beste).filter(erUke).sort().reverse();
+    R.ukestjerner = () => R.uker().reduce((a, id) => a + (beste[id].kry || 0), 0);
+    R.ukeStengt = () => (alt || aapnet.includes("uke") || beste.ned ? "" : "Klar «Rett ned» først");
+    R.saldo = () => Math.max(0, R.funnet() + R.kranstjerner() + R.ukestjerner() + LONN * R.antallOkter() - R.brukt());
     const egen = (v) => v === "maanen" || v === "ekstra" || (h.okter[v] || 0) >= OKTER;   // åpnet av eleven selv
     R.verdenApen = (v) => alt || aapnet.includes(v) || egen(v);
     R.verdenKlar = (v) => i(v).every((b) => beste[b.id]);
@@ -149,22 +156,22 @@
     if (sum(s) !== sjekk) return { ok: false, grunn: "Koden er ikke fullstendig. Kopier hele koden på nytt." };
     const [b, o, trening, dag, kjopt, valgt] = s.split("~"), par = (x) => Object.fromEntries((x || "").split(",").filter(Boolean).map((q) => q.split("."))), beste = {};
     for (const x of b.split(",").filter(Boolean)) {
-      const [id, t, brukt, kry] = x.split("."), bane = [...BANER, ...KRAN].find((q) => q.id === id), g = { t: t / 1e4, brukt: brukt / 1e4, kry: Math.min(3, heltall(+kry, 3)) };
-      if (bane && g.t > 0 && g.brukt >= 0) beste[id] = { ...g, st: stjerner(bane, g) };
+      const [id, t, brukt, kry] = x.split("."), uke = erUke(id), bane = [...BANER, ...KRAN].find((q) => q.id === id), g = { t: t / 1e4, brukt: brukt / 1e4, kry: Math.min(3, heltall(+kry, 3)) };
+      if ((bane || (uke && g.kry)) && g.t > 0 && g.brukt >= 0) beste[id] = { ...g, st: uke ? [true, g.kry > 1, g.kry > 2] : stjerner(bane, g) };
     }
     const okter = par(o); for (const k in okter) okter[k] = +okter[k];
     return { ok: true, beste, h: rens({ okter, trening: +trening, dag, kjopt: kjopt.split(",").filter(Boolean), valgt: par(valgt) }) };
   }
   const stjerner = (bane, g) => [true, g.brukt <= bane.krav.drivstoff + 1e-4, g.t <= bane.krav.tid + 1e-4];
-  const bedre = (a, b) => { const n = (x) => x.st.filter(Boolean).length; return !b || n(a) > n(b) || (n(a) === n(b) && a.t < b.t - 1e-4); };
+  const bedre = (a, b, uke) => { const n = (x) => x.st.filter(Boolean).length; return !b || n(a) > n(b) || (n(a) === n(b) && (uke ? sumUke(a) < sumUke(b) : a.t < b.t - 1e-4)); };
   // Legger framgangen i koden sammen med den som er her. Det beste fra begge beholdes, så ingenting går tapt.
   function slaaSammen(beste, h, inn) {
-    for (const [id, g] of Object.entries(inn.beste)) { const e = beste[id], kry = Math.max(g.kry, e?.kry || 0); if (bedre(g, e)) beste[id] = { ...g, kry }; else e.kry = kry; }
+    for (const [id, g] of Object.entries(inn.beste)) { const e = beste[id], kry = Math.max(g.kry, e?.kry || 0); if (bedre(g, e, erUke(id))) beste[id] = { ...g, kry }; else e.kry = kry; }
     for (const [v, n] of Object.entries(inn.h.okter)) h.okter[v] = Math.max(n, h.okter[v] || 0);
     h.trening = Math.max(h.trening, inn.h.trening); if (inn.h.dag > h.dag) h.dag = inn.h.dag;
     h.kjopt = [...new Set([...h.kjopt, ...inn.h.kjopt])]; Object.assign(h.valgt, inn.h.valgt);
   }
 
-  const API = { testfase: TESTFASE, OKTER, PER_OKT, LONN, STJERNEKRAV, BONUSKRAV, VERDENER, VERDEN, VARER, LOGG, DELER, KRAN, vare, tom, rens, idag, lag, kode, lesKode, stjerner, bedre, slaaSammen };
+  const API = { testfase: TESTFASE, OKTER, PER_OKT, LONN, STJERNEKRAV, BONUSKRAV, VERDENER, VERDEN, VARER, LOGG, DELER, KRAN, erUke, sumUke, vare, tom, rens, idag, lag, kode, lesKode, stjerner, bedre, slaaSammen };
   if (typeof module !== "undefined" && module.exports) module.exports = API; else window.DRAAPE_LAGER = API;
 })();

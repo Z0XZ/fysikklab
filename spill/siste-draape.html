@@ -71,6 +71,7 @@
               <p>Land mellom de gule lysene. Farten nedover kan være høyst 3 m/s, farten sidelengs høyst 2 m/s, og skipet kan helle høyst 12°. Du får én stjerne for å lande, én for å bruke lite drivstoff og én for kort tid. De to siste er så strenge at du nesten må regne for å få dem. Krystallene er ekstra, og du kan ta dem i en egen runde.</p>
               <p>Månen er åpen fra start. De andre verdenene åpner du i den rekkefølgen du vil. Du trenger stjerner og tre økter med oppgaver fra temaet, og du kan ta <span id="rs-takt">én økt per dag</span>. Brettene i det ukjente området åpnes når du har funnet nok krystaller på brettene. I hangaren bruker du krystallene på utseendet til skipet. Utseendet endrer ikke hvordan skipet flyr.</p>
               <p>Når du har klart alle brettene i en verden, kan du løfte delen om bord med krana. Der får lasta nye tall hver gang.</p>
+              <p>Hver mandag kommer det et nytt oppdrag på kometen. Alle får de samme tallene, så dere kan sammenlikne. Resultatet er sekunder med gass pluss tida, og lavest er best. Hver stjerne gir ett krystall, men åpner ikke nye verdener. Når uka er over, kommer oppdraget ikke tilbake.</p>
               <p>Alt lagres bare i denne nettleseren. Skal du fortsette på en annen maskin, finner du en lagringskode i loggboka om bord i Nordlys.</p>
               <p>Mellomrom stopper tida. Da ser du kreftene, kan måle avstander med musa og kan regne ut når motoren må gå. Et brennprogram kjører svaret ditt nøyaktig, så du ser om fysikken stemmer.</p>
               <p>Hver verden har sin egen fysikk: last i tau, luft og vind, støt mellom romskip, elektriske og magnetiske felt, og gravitasjon fra en planet. I de verdenene kan målet være noe annet enn å lande. Det står nederst på skjermen når banen starter.</p>
@@ -108,6 +109,7 @@
             <div class="rs-rad rs-hode"><h2 id="rs-logg-tittel" tabindex="-1">Loggboka</h2><button type="button" class="rs-lenke" id="rs-se-intro">Se introen igjen</button><button type="button" class="rs-lenke" id="rs-se-hjem" hidden>Se Nordlys fly igjen</button><button type="button" class="rs-lenke" id="rs-logg-meny">Lukk loggboka</button></div>
             <div id="rs-sider"></div>
             <h3 id="rs-deler-tittel" tabindex="-1">Deler til Nordlys</h3><p class="rs-dempet">Dette må til for å fly igjen:</p><ul id="rs-deler" class="rs-deler"></ul><p class="rs-dempet">Dette må til for å lete lenger ute (Fysikk 2):</p><ul id="rs-deler2" class="rs-deler"></ul>
+            <div id="rs-uker" class="rs-uker"></div>
             <details><summary>Fortsett på en annen maskin</summary>
               <p class="rs-dempet">Koden inneholder stjernene, krystallene og utseendet, men ikke navnet ditt.</p>
               <textarea id="rs-kode" rows="3" readonly aria-label="Lagringskoden din"></textarea>
@@ -177,6 +179,7 @@
   <script src="../js/oppgaver/f2-elektromagnetisme.js"></script>
   <script src="../js/oppgaver/side.js"></script>
   <script src="../js/spill/draape-fysikk.js"></script>
+  <script src="../js/spill/draape-uke.js"></script>
   <script src="../js/spill/draape-lager.js"></script>
   <script src="../js/spill/draape-tegning.js"></script>
   <script src="../js/spill/draape-hangar.js"></script>

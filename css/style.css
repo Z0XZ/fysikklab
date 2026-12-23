@@ -1739,7 +1739,7 @@ body:has(.rs) :is(.topp, .bunn, .hopp) { display: none; }
 .rs-baner button { font: inherit; color: var(--rs-tekst); cursor: pointer; } .rs-baner button:disabled { cursor: default; }
 .rs-klode, .rs-nordlys, .rs-node, .rs-navn.fri { position: absolute; left: calc(var(--x) * var(--k) * 1px); top: calc(var(--y) * var(--k) * 1px); transform: translate(-50%, -50%); }
 .rs-klode { width: calc(var(--r) * 2px * var(--k)); height: calc(var(--r) * 2px * var(--k)); padding: 0; background: none; border: 0; border-radius: 50%; }
-.rs-laas:hover { box-shadow: 0 0 0 2px var(--rs-gul); }
+.rs-laas:hover, .rs-uke:not(:disabled):hover { box-shadow: 0 0 0 2px var(--rs-gul); }
 .rs-nordlys { width: calc(200px * var(--k)); height: calc(76px * var(--k)); padding: 0; background: none; border: 0; border-radius: 2em; } .rs-nordlys:hover { box-shadow: 0 0 0 2px var(--rs-is); }
 .rs-navn { position: absolute; left: 50%; top: calc(100% + 2.9em); transform: translateX(-50%); display: grid; justify-items: center; gap: .1em; width: max-content; line-height: 1.25; text-align: center; text-shadow: 0 0 .3em #050816, 0 0 .3em #050816, 0 0 .5em #050816; }
 .rs-navn.tett, .rs-nordlys .rs-navn { top: calc(100% + .45em); } .rs-navn.fri { top: calc(var(--y) * var(--k) * 1px); }
@@ -1820,6 +1820,7 @@ body:has(.rs) :is(.topp, .bunn, .hopp) { display: none; }
 .rs-loft button small { display: block; font-size: .72em; letter-spacing: 0; color: var(--rs-gul); } .rs-loft small i { font-style: normal; color: #6f7ba3; } .rs-loft button:hover { border-color: var(--rs-gul); } .rs-loft button[aria-pressed="true"] { border-color: var(--rs-gul); box-shadow: inset 0 0 0 1px var(--rs-gul); } .rs-loft .stengt { color: #8b98c4; background: rgb(20 28 58 / .5); }
 .rs-krana h3 { margin: 0 0 .2em; font: 700 1.2em var(--sans); color: var(--rs-gul); } .rs-krana form[hidden], .rs-krana .rs-knapp[hidden] { display: none; } .rs-hold { touch-action: none; } .rs-hold.nede { background: rgb(255 122 61 / .55); border-color: var(--rs-ild); }
 .rs-krana .rs-svar { margin: .8em 0; padding: .6em .9em; border-left: .25em solid var(--rs-ild); background: rgb(140 165 220 / .12); border-radius: 0 .6em .6em 0; } .rs-krana .rs-svar.ok { border-color: var(--rs-gul); } .rs-krana .rs-svar.presis { border-color: var(--rs-gr); } .rs-svar b { font-size: 1.15em; } .rs-svar p { margin: .2em 0 0; }
+.rs-uker ul { display: flex; flex-wrap: wrap; gap: .3em 1.6em; margin: .3em 0 1.2em; padding: 0; list-style: none; font-variant-numeric: tabular-nums; } .rs-uker li b { color: var(--rs-gul); }
 .rs-logg p { margin: 0 0 .8em; line-height: 1.55; } .rs-ny-logg { margin-top: .8em; padding-top: .3em; border-top: 1px solid rgb(140 165 220 / .3); text-align: left; }
 .rs-logg textarea { width: 100%; box-sizing: border-box; padding: .5em .6em; font: .85em var(--mono); color: var(--rs-tekst); background: #16203f; border: 1px solid rgb(140 165 220 / .5); border-radius: .5em; resize: vertical; } .rs-logg form { margin-top: .9em; }
 .rs-skole {

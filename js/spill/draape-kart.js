@@ -14,6 +14,7 @@
   const STEDER = {
     maanen: { x: 225, y: 535, r: 74, type: "maane" }, gruva: { x: 250, y: 215, r: 58, type: "gruve" }, rommet: { x: 655, y: 145, r: 54, type: "stasjon" },
     stormen: { x: 905, y: 285, r: 64, type: "storm" }, magnet: { x: 680, y: 572, r: 50, type: "magnet" }, planet: { x: 965, y: 556, r: 60, type: "planet" },
+    uke: { x: 440, y: 92, r: 34, type: "komet" },   // ukens oppdrag er ikke en verden, men har sin plass på kartet
     ekstra: { x: 1220, y: 300, r: 40, punkter: { ekstra1: [1195, 205, 40, "maane"], ekstra2: [1262, 420, 46, "magnet"], ekstra3: [1185, 600, 38, "is"] } },
   };
   // Fargene til klodene: lys side, midten, skyggesiden og gløden
@@ -54,6 +55,10 @@
       c.strokeStyle = m; c.lineWidth = r * 0.17; c.beginPath(); c.arc(0, 0, r * 0.75, 0, TAU); c.stroke(); boks(-r * 0.8, -r * 0.07, r * 1.6, r * 0.14, 2, "#aab4cf"); boks(-r * 0.07, -r * 0.8, r * 0.14, r * 1.6, 2, "#aab4cf"); c.fillStyle = m; c.beginPath(); c.arc(0, 0, r * 0.28, 0, TAU); c.fill();
       c.fillStyle = "#ffe9a8"; for (let i = 0; i < 12; i++) { c.beginPath(); c.arc(Math.cos((i * TAU) / 12) * r * 0.75, Math.sin((i * TAU) / 12) * r * 0.75, r * 0.04, 0, TAU); c.fill(); } c.restore();
     }
+    function komet(x, y, r, dim) {
+      c.save(); if (dim) c.globalAlpha = 0.45; c.globalCompositeOperation = "lighter"; for (const [b, l, f] of [[1, 4.6, "90 190 255"], [0.6, 3.6, "190 235 255"]]) { const g = c.createLinearGradient(x, y, x + l * r, y - l * r * 0.32); g.addColorStop(0, `rgb(${f} / .6)`); g.addColorStop(1, `rgb(${f} / 0)`); c.fillStyle = g; c.beginPath(); c.moveTo(x - 0.2 * r, y - b * r * 0.7); c.lineTo(x + l * r, y - l * r * 0.32); c.lineTo(x + 0.2 * r, y + b * r * 0.7); c.fill(); }
+      c.restore(); klode(x, y, r * 0.72, "is", dim);
+    }
     const sted = (p, dim) => (p.type === "stasjon" ? stasjon(p.x, p.y, p.r, dim) : klode(p.x, p.y, p.r, p.type, dim));
     const kurve = (p) => [(NORDLYS.x + p.x) / 2 + (p.y - NORDLYS.y) * 0.25, (NORDLYS.y + p.y) / 2 - (p.x - NORDLYS.x) * 0.15];
     function rute(p, farge, l, forskyv = 0) { c.strokeStyle = farge; c.lineWidth = l; c.setLineDash([3, 9]); c.lineDashOffset = forskyv; c.lineCap = "round"; c.beginPath(); c.moveTo(NORDLYS.x, NORDLYS.y); c.quadraticCurveTo(...kurve(p), p.x, p.y); c.stroke(); c.setLineDash([]); c.lineDashOffset = 0; c.lineCap = "butt"; }
@@ -68,6 +73,7 @@
       c.strokeStyle = "rgb(127 231 255 / .07)"; c.lineWidth = 1; for (let r = 170; r < FLATE.kart.b * 0.65; r += 130) { c.beginPath(); c.ellipse(NORDLYS.x, NORDLYS.y, r, r * 0.6, 0, 0, TAU); c.stroke(); }
       for (const v of L.VERDENER) { const p = STEDER[v.id]; if (!p.punkter) rute(p, R.verdenApen(v.id) ? "rgb(255 209 102 / .9)" : "rgb(150 170 220 / .4)", 2.5); }
       lys(NORDLYS.x, NORDLYS.y, 200, "90 160 255", 0.45); c.save(); c.translate(NORDLYS.x, NORDLYS.y); c.scale(1.75, -1.75); window.DRAAPE_INTRO.nordlys({ c, flekk }, 0, 0, 0.08, { tid: 1, motor: R.flyr() ? 1 : 0, lys: 0.9, hull: !R.verdenKlar("gruva"), luke: 1 }); c.restore();
+      { const p = STEDER.uke; komet(p.x, p.y, p.r, !!R.ukeStengt()); }
       for (const v of L.VERDENER) {
         const p = STEDER[v.id]; if (!p.punkter) { const apen = R.verdenApen(v.id); sted(p, !apen); if (!apen && !brett(v.id).some((b) => !R.stengt(b))) laas(p.x, p.y, 20); continue; }
         for (const b of brett(v.id)) { const [x, y, r, type] = p.punkter[b.id]; if (!R.stengt(b)) { klode(x, y, r, type); continue; } c.setLineDash([5, 7]); c.strokeStyle = "rgb(150 170 220 / .55)"; c.lineWidth = 2; c.fillStyle = "rgb(20 28 60 / .6)"; c.beginPath(); c.arc(x, y, r, 0, TAU); c.fill(); c.stroke(); c.setLineDash([]); }
@@ -115,10 +121,10 @@
     }
     function tegn(dt, modus, rolig) {
       const kart = modus === "meny" || modus === "skole"; tid += dt; if (modus === "meny" || modus === "skip") maal(kart ? "kart" : "skip", kart ? "rs-baner" : "rs-rom");
-      const n = [kart, k, ox, oy, T.b, T.h, T.px, BANER.map((b) => (R.stengt(b) ? 0 : beste[b.id] ? 2 : 1)).join(""), R.deler().map((d) => +d.funnet).join("")].join();
+      const n = [kart, k, ox, oy, T.b, T.h, T.px, BANER.map((b) => (R.stengt(b) ? 0 : beste[b.id] ? 2 : 1)).join(""), R.deler().map((d) => +d.funnet).join(""), R.ukeStengt()].join();
       if (n !== nokkel) { nokkel = n; lerret.width = T.lerret.width; lerret.height = T.lerret.height; c = lerret.getContext("2d"); (kart ? tegnKart : tegnSkip)(); c = G.c; }
       c.setTransform(1, 0, 0, 1, 0, 0); c.globalAlpha = 1; c.globalCompositeOperation = "source-over"; c.drawImage(lerret, 0, 0); enhet();
-      if (kart) { flytt(dt, rolig); const p = STEDER[mot]; if (p && !p.punkter && !rolig) rute(p, "rgb(255 236 170 / .9)", 3, -tid * 30); draapen(skip.x, skip.y + (rolig ? 0 : 3 * Math.sin(tid * 1.7)), 4.6, skip.v, skip.fart > 45); }
+      if (kart) { flytt(dt, rolig); const p = STEDER[mot]; if (p && !p.punkter && mot !== "uke" && !rolig) rute(p, "rgb(255 236 170 / .9)", 3, -tid * 30); draapen(skip.x, skip.y + (rolig ? 0 : 3 * Math.sin(tid * 1.7)), 4.6, skip.v, skip.fart > 45); }
       else for (const r of ROM) r.etter?.();
       const v = c.createRadialGradient(FLATE.kart.b / 2, 384, 420, FLATE.kart.b / 2, 384, 900); v.addColorStop(0, "rgb(2 4 14 / 0)"); v.addColorStop(1, "rgb(2 4 14 / .6)"); c.setTransform(T.px * k, 0, 0, T.px * k, ox * T.px, oy * T.px); c.fillStyle = v; c.fillRect(-ox / k, -oy / k, T.b / k, T.h / k);
     }
@@ -131,6 +137,8 @@
     }
     function visKart() {
       let ut = `<button type="button" class="rs-nordlys" id="rs-ombord" ${pos(NORDLYS.x, NORDLYS.y)}><span class="rs-navn"><b>Nordlys</b><small>Gå om bord</small></span></button>`;
+      { const u = DRAAPE_UKE.uke(), p = STEDER.uke, g = beste[u.id], las = R.ukeStengt(), under = las || (g ? `${[0, 1, 2].map((i) => (g.st[i] ? "★" : "☆")).join("")} ${Sim.komma(L.sumUke(g), 2)} s` : "Nytt: ◆ +3");
+        ut += `<div data-sted="uke"><button type="button" class="rs-klode rs-uke" data-uke="1" ${pos(p.x, p.y, p.r)}${las ? " disabled" : ""}><span class="rs-navn tett"><b>Ukens oppdrag</b><small>Uke ${u.nr}: ${DRAAPE_UKE.navn(u)}</small><small class="gul">${under}</small></span></button></div>`; }
       for (const v of L.VERDENER) {
         const p = STEDER[v.id], alle = brett(v.id), apen = R.verdenApen(v.id), synlige = apen ? alle : alle.filter((b) => !R.stengt(b)), neste = alle.find((b) => !R.stengt(b) && !beste[b.id]);
         if (p.punkter) { ut += `<div role="group" aria-label="${v.navn}" data-sted="${v.id}"><div class="rs-navn fri" ${pos(1262, 305)}><b>${v.navn}</b><small>${v.om}</small></div>${alle.map((b) => node(b, p.punkter[b.id][0], p.punkter[b.id][1], b === neste)).join("")}</div>`; continue; }
@@ -139,7 +147,7 @@
         ut += `<div role="group" aria-label="${v.navn}" data-sted="${v.id}">${apen ? `<div class="rs-klode" ${pos(p.x, p.y, p.r)}><span class="rs-navn">${navn}</span></div>` : `<button type="button" class="rs-klode rs-laas" data-verden="${v.id}" ${pos(p.x, p.y, p.r)}><span class="rs-navn${synlige.length ? "" : " tett"}">${navn}</span></button>`}${nr}</div>`;
       }
       $("rs-baner").innerHTML = ut; $("rs-ombord").onclick = () => o.gaa("skip"); H.visStatus();
-      mot = beste[o.bane().id] || o.bane() !== BANER[0] ? o.bane().verden : null;
+      mot = beste[o.bane().id] || o.bane() !== BANER[0] ? (o.bane().uke ? "uke" : o.bane().verden) : null;
     }
     function visSkip() {
       $("rs-rom").innerHTML = ROM.map((r) => `<button type="button" class="rs-ett-rom${r.form ? " broa" : ""}" data-rom="${r.id}" style="--x:${r.x};--y:${r.y};--b:${r.b};--h:${r.h}"${r.inn ? "" : " disabled"}><b>${r.navn}</b><small>${r.under()}</small></button>`).join(""); H.visStatus();
@@ -148,7 +156,7 @@
     function finnFram() { maal("kart", "rs-baner"); const m = $("rs-meny"), p = STEDER[mot] || NORDLYS; m.scrollLeft = p.x * k - m.clientWidth / 2; m.scrollTop = p.y * k - m.clientHeight / 2; }
     const hvor = (e) => { const v = e.target.closest?.("[data-sted]")?.dataset.sted; if (v) mot = v; };
     $("rs-baner").addEventListener("pointerover", hvor); $("rs-baner").addEventListener("focusin", hvor);
-    $("rs-baner").addEventListener("click", (e) => { const b = e.target.closest("button"); if (b?.dataset.verden) H.skole(b.dataset.verden); else if (b?.dataset.i) o.velg(BANER[+b.dataset.i]); });
+    $("rs-baner").addEventListener("click", (e) => { const b = e.target.closest("button"); if (b?.dataset.uke) o.velg(DRAAPE_UKE.bane()); else if (b?.dataset.verden) H.skole(b.dataset.verden); else if (b?.dataset.i) o.velg(BANER[+b.dataset.i]); });
     $("rs-rom").addEventListener("click", (e) => { const r = ROM.find((q) => q.id === e.target.closest("button")?.dataset.rom); r?.inn?.(); });
     return { tegn, visKart, visSkip, finnFram, ROM };
   }

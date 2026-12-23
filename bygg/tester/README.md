@@ -35,6 +35,8 @@ Chrome ligger på standardplassen på Mac. På en annen maskin setter du stien m
 | `draape.mjs` | Siste dråpe: formlene i grafen følger skipet, energien er bevart, og alle krystallene kan tas (`draape-flyginger.json`). Med den lokale fila `draape-fasit.json` sjekkes også at riktig regning gir tre stjerner. Den ligger i .gitignore, fordi repoet er offentlig. |
 | `draape-krana.mjs` | Krana i Siste dråpe: riktig regning gir presis levering med alle tall som kan trekkes, og vanlige feil gjør det ikke. Formlene ligger i den lokale fila `draape-krana-fasit.mjs` (.gitignore). Uten den sjekkes bare åpning, stjerner og lagringskode. |
 | `draape-krana-nettleser.mjs` | Krana i Chrome: stengte løft, å styre for hånd, regnestykker, stjerner, krystaller og plass på skjermen. |
+| `draape-uke.mjs` | Ukens oppdrag i Siste dråpe: riktig ukenummer, samme tall for alle, og at hver uke de neste to årene kan løses med tre stjerner (et halvt minutt). |
+| `draape-uke-nettleser.mjs` | Ukens oppdrag i Chrome: kometen på kartet, de fem typene, resultatet, krystallene og loggboka. |
 | `draape-lager.mjs` | Siste dråpe: hva som åpner verdenene og bonusbrettene, krystallene, prisene, historien og lagringskoden. Oppgavene i øktene finnes i oppgavegeneratoren. |
 | `draape-hangar-nettleser.mjs` | Siste dråpe i Chrome: en ny elev løser økter og åpner en verden, går mellom stjernekartet og rommene i Nordlys, handler i hangaren og flytter framgangen til en annen maskin. |
 | `draape-nettleser.mjs` | Siste dråpe i Chrome: taster, pause, regnestykker, brennprogram, landing, krasj, lagring og alle verdenene. |

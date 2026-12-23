@@ -55,7 +55,7 @@
     const sti = (poly) => { const p = new Path2D(); poly.forEach(([x, y], i) => (i ? p.lineTo(x, y) : p.moveTo(x, y))); p.closePath(); return p; };
 
     t.settBane = (b) => {
-      bane = b; P = PALETT[b.id] || PALETT[b.verden]; stier = b.terreng.map(sti); bakvegg = b.bakvegg ? sti(b.bakvegg) : null; t.partikler = []; t.ringer = []; himmel = null;
+      bane = b; P = PALETT[b.palett] || PALETT[b.id] || PALETT[b.verden]; stier = b.terreng.map(sti); bakvegg = b.bakvegg ? sti(b.bakvegg) : null; t.partikler = []; t.ringer = []; himmel = null;
       // Fjellrekker i bakgrunnen
       lagstier = P.lag.map((_, n) => { const p = new Path2D(); p.moveTo(-700, -300); for (let x = -700; x <= 900; x += 9) { const q = x / (70 - 14 * n) + n * 11; p.lineTo(x, 44 - 15 * n + 17 * Math.sin(q) + 9 * Math.sin(q * 2.7 + 1) + 5 * Math.sin(q * 6.1) + 4 * (tilf(x + n * 77) - 0.5)); } p.lineTo(900, -300); p.closePath(); return p; });
       // Små krystaller og steiner langs fjellkantene
