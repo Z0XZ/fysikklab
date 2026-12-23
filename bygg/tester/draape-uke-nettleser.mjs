@@ -3,7 +3,7 @@ import { nettleser, rute, ADR, sjekk, slutt } from "./felles.mjs";
 const b = await nettleser(), S = process.env.S, g = { st: [true, false, false], t: 60, brukt: 60, kry: 0 };
 async function maskin(dato, inn = {}, sok = "") {
   const ctx = await b.newContext({ viewport: { width: 1366, height: 768 }, timezoneId: "Europe/Oslo", permissions: ["clipboard-read", "clipboard-write"] }); await rute(ctx); await ctx.route("https://**", (r) => r.abort()); const p = await ctx.newPage(); p.setDefaultTimeout(8000); p.on("pageerror", (e) => sjekk(false, "JavaScript-feil: " + e.message));
-  await p.clock.setFixedTime(new Date(dato)); await p.goto(ADR + "/spill/siste-draape" + sok); await p.evaluate((l) => { for (const k in l) localStorage.setItem(k, JSON.stringify(l[k])); }, { "fl-draape-intro": 1, ...inn }); await p.reload(); await p.waitForFunction(() => window.DRAAPE_SPILL); return p;
+  await p.clock.setFixedTime(new Date(dato)); await p.goto(ADR + "/spill/siste-draape" + sok); await p.evaluate((l) => { for (const k in l) localStorage.setItem(k, JSON.stringify(l[k])); }, { "fl-draape-intro": 1, "fl-draape-laer": 1, "fl-draape-sett": Object.fromEntries("storm1 storm2 magnet1 magnet2 ekstra2 uke".split(" ").map((x) => [x, 1])), ...inn }); await p.reload(); await p.waitForFunction(() => window.DRAAPE_SPILL); return p;
 }
 const bilde = (p, n) => S && p.screenshot({ path: `${S}/u-${n}.png` }), modus = (p) => p.evaluate(() => DRAAPE_SPILL.modus), K = "[data-uke]";
 await Promise.all([

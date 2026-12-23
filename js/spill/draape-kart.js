@@ -132,8 +132,8 @@
     // ---------- Knappene og navnene ----------
     const antall = (st) => (st || []).filter(Boolean).length, pos = (x, y, r) => `style="--x:${Math.round(x)};--y:${Math.round(y)}${r ? `;--r:${r}` : ""}"`, tall = (x) => Sim.komma(x, 1);
     function node(b, x, y, neste) {
-      const g = beste[b.id], st = R.stengt(b), i = BANER.indexOf(b), n = antall(g?.st), om = st || (g ? `${tall(g.t)} s · ${tall(g.brukt)} s gass · ${g.kry || 0}/3 krystaller` : "Ikke klart ennå");
-      return `<div class="rs-node${neste ? " neste" : ""}" ${pos(x, y)}><button type="button" data-i="${i}" aria-label="${i + 1}. ${b.navn}. ${g ? `${n} av 3 stjerner. ` : ""}${om}"${st ? " disabled" : ""}>${st && b.verden === "ekstra" ? "?" : i + 1}</button>${st ? "" : `<span class="rs-st" aria-hidden="true">${[0, 1, 2].map((q) => (g?.st[q] ? "★" : "<i>★</i>")).join("")}</span>`}<span class="rs-lapp" aria-hidden="true"><b>${b.navn}</b>${neste && !R.stjerner() && !o.aapnet.length && !i ? "Begynn her" : om}</span></div>`;
+      const g = beste[b.id], st = R.stengt(b), i = BANER.indexOf(b), n = antall(g?.st), om = st || (g ? `${tall(g.t)} s · ${tall(g.brukt)} s gass · ${g.kry || 0}/3 krystaller${R.gull(b.id) ? " · Gullring!" : R.prove(b.id) ? " · regneprøven er bestått" : " · regneprøven gjenstår"}` : "Ikke klart ennå"), okt = st.startsWith("Ta økt") && !R.oktIdag(b.verden);
+      return `<div class="rs-node${neste || okt ? " neste" : ""}${R.gull(b.id) ? " gull" : R.solv(b.id) ? " solv" : ""}" ${pos(x, y)}><button type="button" ${okt ? `data-okt="${b.verden}"` : `data-i="${i}"`} aria-label="${i + 1}. ${b.navn}. ${g ? `${n} av 3 stjerner. ` : ""}${om}"${st && !okt ? " disabled" : ""}>${st && b.verden === "ekstra" ? "?" : i + 1}</button>${st ? "" : `<span class="rs-st" aria-hidden="true">${[0, 1, 2].map((q) => (g?.st[q] ? "★" : "<i>★</i>")).join("")}</span>${g ? `<span class="rs-kb${g.kry === 3 ? " alle" : ""}" aria-hidden="true">◆${g.kry || 0}</span>` : ""}`}<span class="rs-lapp" aria-hidden="true"><b>${b.navn}</b>${neste && !R.stjerner() && !o.aapnet.length && !i ? "Begynn her" : om}</span></div>`;
     }
     function visKart() {
       let ut = `<button type="button" class="rs-nordlys" id="rs-ombord" ${pos(NORDLYS.x, NORDLYS.y)}><span class="rs-navn"><b>Nordlys</b><small>Gå om bord</small></span></button>`;
@@ -142,9 +142,9 @@
       for (const v of L.VERDENER) {
         const p = STEDER[v.id], alle = brett(v.id), apen = R.verdenApen(v.id), synlige = apen ? alle : alle.filter((b) => !R.stengt(b)), neste = alle.find((b) => !R.stengt(b) && !beste[b.id]);
         if (p.punkter) { ut += `<div role="group" aria-label="${v.navn}" data-sted="${v.id}"><div class="rs-navn fri" ${pos(1262, 305)}><b>${v.navn}</b><small>${v.om}</small></div>${alle.map((b) => node(b, p.punkter[b.id][0], p.punkter[b.id][1], b === neste)).join("")}</div>`; continue; }
-        const navn = `<b>${v.navn}</b><small>${v.om}${v.fag === "f2" ? " · Fysikk 2" : ""}</small>${apen ? `<small class="gul">★ ${alle.reduce((a, b) => a + antall(beste[b.id]?.st), 0)}/${3 * alle.length}</small>` : H.laas(v)}`;
+        const navn = `<b>${v.navn}</b><small>${v.om}${v.fag === "f2" ? " · Fysikk 2" : ""}</small>${apen ? `<small class="gul">★ ${alle.reduce((a, b) => a + antall(beste[b.id]?.st), 0)}/${3 * alle.length} <span class="rs-kr">◆ ${alle.reduce((a, b) => a + (beste[b.id]?.kry || 0), 0)}/${3 * alle.length}</span></small>` : H.laas(v)}`;
         const nr = synlige.map((b, i) => { const a = Math.PI * (0.5 - 0.29 * (i - (synlige.length - 1) / 2)); return node(b, p.x + Math.cos(a) * p.r * 1.12, p.y + Math.sin(a) * p.r * 1.12, b === neste); }).join("");
-        ut += `<div role="group" aria-label="${v.navn}" data-sted="${v.id}">${apen ? `<div class="rs-klode" ${pos(p.x, p.y, p.r)}><span class="rs-navn">${navn}</span></div>` : `<button type="button" class="rs-klode rs-laas" data-verden="${v.id}" ${pos(p.x, p.y, p.r)}><span class="rs-navn${synlige.length ? "" : " tett"}">${navn}</span></button>`}${nr}</div>`;
+        ut += `<div role="group" aria-label="${v.navn}" data-sted="${v.id}">${apen ? (H.nesteOkt(v) && !R.oktIdag(v.id) ? `<button type="button" class="rs-klode rs-laas" data-okt="${v.id}" ${pos(p.x, p.y, p.r)}><span class="rs-navn">${navn}<small class="gul">${H.nesteOkt(v)}</small></span></button>` : `<div class="rs-klode" ${pos(p.x, p.y, p.r)}><span class="rs-navn">${navn}${H.nesteOkt(v) ? `<small>${H.nesteOkt(v)}</small>` : ""}</span></div>`) : `<button type="button" class="rs-klode rs-laas" data-verden="${v.id}" ${pos(p.x, p.y, p.r)}><span class="rs-navn${synlige.length ? "" : " tett"}">${navn}</span></button>`}${nr}</div>`;
       }
       $("rs-baner").innerHTML = ut; $("rs-ombord").onclick = () => o.gaa("skip"); H.visStatus();
       mot = beste[o.bane().id] || o.bane() !== BANER[0] ? (o.bane().uke ? "uke" : o.bane().verden) : null;
@@ -156,7 +156,7 @@
     function finnFram() { maal("kart", "rs-baner"); const m = $("rs-meny"), p = STEDER[mot] || NORDLYS; m.scrollLeft = p.x * k - m.clientWidth / 2; m.scrollTop = p.y * k - m.clientHeight / 2; }
     const hvor = (e) => { const v = e.target.closest?.("[data-sted]")?.dataset.sted; if (v) mot = v; };
     $("rs-baner").addEventListener("pointerover", hvor); $("rs-baner").addEventListener("focusin", hvor);
-    $("rs-baner").addEventListener("click", (e) => { const b = e.target.closest("button"); if (b?.dataset.uke) o.velg(DRAAPE_UKE.bane()); else if (b?.dataset.verden) H.skole(b.dataset.verden); else if (b?.dataset.i) o.velg(BANER[+b.dataset.i]); });
+    $("rs-baner").addEventListener("click", (e) => { const b = e.target.closest("button"); if (b?.dataset.uke) o.velg(DRAAPE_UKE.bane()); else if (b?.dataset.verden || b?.dataset.okt) H.skole(b.dataset.verden || b.dataset.okt); else if (b?.dataset.i) o.velg(BANER[+b.dataset.i]); });
     $("rs-rom").addEventListener("click", (e) => { const r = ROM.find((q) => q.id === e.target.closest("button")?.dataset.rom); r?.inn?.(); });
     return { tegn, visKart, visSkip, finnFram, ROM };
   }

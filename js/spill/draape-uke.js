@@ -61,6 +61,6 @@
     }
     throw new Error("Fant ingen tall til uke " + u.id);
   }
-  const API = { TYPER, uke, navn, bane, fly };
+  const API = { TYPER, uke, navn, bane, fly, grense, start };
   if (typeof module !== "undefined" && module.exports) module.exports = API; else window.DRAAPE_UKE = API;
 })();

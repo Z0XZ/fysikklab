@@ -37,8 +37,10 @@ Chrome ligger på standardplassen på Mac. På en annen maskin setter du stien m
 | `draape-krana-nettleser.mjs` | Krana i Chrome: stengte løft, å styre for hånd, regnestykker, stjerner, krystaller og plass på skjermen. |
 | `draape-uke.mjs` | Ukens oppdrag i Siste dråpe: riktig ukenummer, samme tall for alle, og at hver uke de neste to årene kan løses med tre stjerner (et halvt minutt). |
 | `draape-uke-nettleser.mjs` | Ukens oppdrag i Chrome: kometen på kartet, de fem typene, resultatet, krystallene og loggboka. |
-| `draape-lager.mjs` | Siste dråpe: hva som åpner verdenene og bonusbrettene, krystallene, prisene, historien og lagringskoden. Oppgavene i øktene finnes i oppgavegeneratoren. |
-| `draape-hangar-nettleser.mjs` | Siste dråpe i Chrome: en ny elev løser økter og åpner en verden, går mellom stjernekartet og rommene i Nordlys, handler i hangaren og flytter framgangen til en annen maskin. |
+| `draape-prove.mjs` | Regneprøvene i Siste dråpe: alle brettene har en, riktig svar med tre siffer består med alle tallene som trekkes, og 15 % feil gjør det ikke. `node draape-prove.mjs ned fjell` prøver bare de brettene. |
+| `draape-prove-nettleser.mjs` | Regneprøvene i Chrome: alle fløyet gjennom regnepanelet, nye tall i hvert forsøk, tastene av, gullringen og draktene. |
+| `draape-lager.mjs` | Siste dråpe: hva som åpner verdenene, brettene, krana og bonusbrettene, krystallene, utstyret, gullringene, prisene, historien og lagringskoden. Oppgavene i øktene finnes i oppgavegeneratoren. |
+| `draape-hangar-nettleser.mjs` | Siste dråpe i Chrome: opplæringen, en ny elev som løser økter og flyr mellom dem, regnepanelet som åpner seg selv, utstyret, gullringen, kartet og rommene i Nordlys, hangaren og flytting av framgangen til en annen maskin. |
 | `draape-nettleser.mjs` | Siste dråpe i Chrome: taster, pause, regnestykker, brennprogram, landing, krasj, lagring og alle verdenene. |
 | `feilmetoder.mjs` | Vanlige feil gir minst 5 % avvik (0 poeng), og godkjente alternative metoder gir full pott. Nye brett bør få sine typiske feil i tabellen her. |
 | `oppgaver.mjs` | Alle malene i oppgavegeneratoren med mange frø, eksamensbanken og Udir-settene: ingen NaN/undefined, fasiten godtas, kjente feil gir «feil» (aldri «riktig»), flervalg har ett riktig og ulike alternativer, poengsummene i Udir-settene stemmer med originalene, og begrepsspørsmålene har gyldig fasit. En kjent feil som aldri får vist meldingen sin (skygges av en annen med samme tall), gir feil, bortsett fra unntakene i `KJENT`. |

@@ -2,13 +2,15 @@
 import { nettleser, rute, ADR, sjekk, slutt } from "./felles.mjs";
 const b = await nettleser(), S = process.env.S, SIDE = `${ADR}/spill/siste-draape`;
 async function maskin(inn = {}, sok = "", viewport = { width: 1366, height: 768 }) {
-  const lager = { "fl-draape-intro": 1, "fl-draape-hjem": 1, ...inn }, ctx = await b.newContext({ viewport }); await rute(ctx); await ctx.route("https://**", (r) => r.abort());
+  const lager = { "fl-draape-intro": 1, "fl-draape-laer": 1, "fl-draape-sett": Object.fromEntries("storm1 storm2 magnet1 magnet2 ekstra2 uke".split(" ").map((x) => [x, 1])), "fl-draape-hjem": 1, ...inn }, ctx = await b.newContext({ viewport }); await rute(ctx); await ctx.route("https://**", (r) => r.abort());
   const p = await ctx.newPage(); p.setDefaultTimeout(8000); p.on("pageerror", (e) => sjekk(false, "JavaScript-feil: " + e.message));
   await p.addInitScript(() => addEventListener("DOMContentLoaded", () => { if (window.DRAAPE_LAGER ) DRAAPE_LAGER.testfase = false; })); await p.goto(SIDE + sok); await p.evaluate((l) => { for (const k in l) localStorage.setItem(k, JSON.stringify(l[k])); }, lager); await p.reload(); await p.waitForFunction(() => window.DRAAPE_SPILL); return p;
 }
 const bilde = (p, n) => S && p.screenshot({ path: `${S}/h-${n}.png` }), modus = (p) => p.evaluate(() => DRAAPE_SPILL.modus);
 const apne = (p) => p.locator("#rs-baner button[data-i]:not(:disabled)").count();
 const g = (kry, t = 60) => ({ st: [true, false, false], t, brukt: 60, kry }), MAANEN = { ned: g(3), fjell: g(3), sjakt: g(2), grotte: g(3) };
+const merk = (p, id) => p.evaluate(([id, g]) => { const b = JSON.parse(localStorage.getItem("fl-draape")); b[id] = g; localStorage.setItem("fl-draape", JSON.stringify(b)); }, [id, g(0)]);
+const start = (p, v) => p.locator(`.rs-klode[data-verden="${v}"], .rs-klode[data-okt="${v}"]`).click();   // neste økt i verdenen
 // Løser oppgaven på skjermen med fasiten fra motoren
 async function los(p) {
   const deler = await p.evaluate(() => { const q = DRAAPE_SPILL.H.h.okt.oppg.find((x) => !x.ok); return OPPG.lag(q.id, q.fro).deler.map((d) => ({ sif: d.sif, svar: d.svar, enhet: d.enhet, alt: d.alternativer?.findIndex((a) => a.riktig) })); });
@@ -29,10 +31,10 @@ await Promise.all([
     const p = await maskin(); sjekk(await apne(p) === 1, "en ny elev skal ha ett åpent brett"); sjekk(await p.locator(".rs-laas").count() === 5, "fem verdener skal være stengt"); await bilde(p, "ny");
     await p.locator('[data-verden="gruva"]').click(); sjekk(await modus(p) === "skole" && /Du trenger 4 stjerner/.test(await p.textContent("#rs-skole-om")), "det står ikke hva som mangler"); await bilde(p, "mangler"); await p.keyboard.press("Escape"); sjekk(await modus(p) === "meny", "Escape går ikke til menyen");
   })(),
-  (async () => {   // tre økter åpner Romstasjonen
+  (async () => {   // økt, brett, økt, brett, økt, kran i Romstasjonen
     const p = await maskin({ "fl-draape": MAANEN });
     for (let n = 1; n <= 3; n++) {
-      await p.locator('[data-verden="rommet"]').click(); sjekk((await p.textContent("#rs-skole-tittel")).includes(`økt ${n} av 3`), `økt ${n}: feil tittel`); if (n === 1) await bilde(p, "okt");
+      await start(p, "rommet"); sjekk((await p.textContent("#rs-skole-tittel")).includes(`økt ${n} av 3`), `økt ${n}: feil tittel`); if (n === 1) await bilde(p, "okt");
       if (n === 1) {   // løsningsforslaget gir nye tall, og oppgaven teller ikke
         await p.locator('[data-g="losning"]').first().click(); sjekk(/nye tall/.test(await p.textContent("#rs-skole-knapper")), "løsningsforslaget får ingen følger"); await bilde(p, "losning"); await los(p);
         sjekk(await p.evaluate(() => !DRAAPE_SPILL.H.h.okt.oppg[0].ok), "oppgaven teller selv om løsningen er vist"); const fro = await p.evaluate(() => DRAAPE_SPILL.H.h.okt.oppg[0].fro);
@@ -40,15 +42,18 @@ await Promise.all([
       }
       for (let i = 0; i < 3; i++) {
         await los(p); const t = await p.textContent("#rs-skole-knapper"); sjekk(i < 2 ? /Neste oppgave/.test(t) : /Fullfør/.test(t), `økt ${n}, oppgave ${i + 1}: ${t}`);
-        if (n === 1 && i === 0) { await p.reload(); await p.waitForFunction(() => window.DRAAPE_SPILL); await p.locator('[data-verden="rommet"]').click(); sjekk(/1 av 3/.test(await p.textContent("#rs-steg")), "økta ble ikke husket"); continue; }
+        if (n === 1 && i === 0) { await p.reload(); await p.waitForFunction(() => window.DRAAPE_SPILL); await start(p, "rommet"); sjekk(/1 av 3/.test(await p.textContent("#rs-steg")), "økta ble ikke husket"); continue; }
         await p.locator("#rs-skole-knapper button").click();
       }
-      sjekk((n < 3 ? /ferdig/ : /er åpen/).test(await p.textContent("#rs-skole-tittel")), `økt ${n} ble ikke ferdig`); if (n === 3) await bilde(p, "aapnet");
+      sjekk((n < 2 ? /«Romstasjonen» er åpen/ : n < 3 ? /Kollisjonskurs.*er åpent/ : /krana er åpent/).test(await p.textContent("#rs-skole-tittel")), `økt ${n} ble ikke ferdig`); if (n === 3) await bilde(p, "aapnet");
       await p.locator("#rs-skole-knapper button").first().click(); sjekk(await p.locator("#rs-til-trening").isDisabled(), "det går an å ta en økt til samme dag");
       if (n < 3) { await p.locator('[data-verden="stormen"]').click(); sjekk(/i morgen/.test(await p.textContent("#rs-skole-om")), "en annen verden samme dag"); await p.locator("#rs-skole-meny").click(); }
       await p.evaluate(() => { const h = JSON.parse(localStorage.getItem("fl-draape-hangar")); h.dag = "2026-01-01"; localStorage.setItem("fl-draape-hangar", JSON.stringify(h)); }); await p.reload(); await p.waitForFunction(() => window.DRAAPE_SPILL);
+      if (n === 3) break; const id = `rom${n}`; sjekk(await p.evaluate((id) => !DRAAPE_SPILL.H.regler.stengt(DRAAPE.BANER.find((b) => b.id === id)), id) && await p.locator('.rs-klode[data-okt="rommet"]').count() === 0, `økt ${n} åpner ikke ${id}, eller neste økt venter ikke på brettet`);
+      await merk(p, id); await p.reload(); await p.waitForFunction(() => window.DRAAPE_SPILL); sjekk((await p.textContent('.rs-klode[data-okt="rommet"]')).includes(n < 2 ? "Økt 2 åpner «Kollisjonskurs»" : "Økt 3 åpner løftet i krana"), `kartet sier ikke hva økt ${n + 1} åpner`); if (n < 2) { sjekk(await p.locator('.rs-node [data-okt="rommet"]').count() === 1, "det stengte brettet leder ikke til økta"); await bilde(p, "okt2-kart"); }
     }
-    sjekk(await apne(p) === 6, `Månen, «Dyttet» og ett bonusbrett skal være åpne, ikke ${await apne(p)}`); await bilde(p, "meny-midt");
+    sjekk(await p.evaluate(() => !DRAAPE_SPILL.H.regler.kranStengt(DRAAPE_LAGER.KRAN[3])), "krana er stengt etter tre økter");
+    sjekk(await apne(p) === 7, `Månen, Romstasjonen og ett bonusbrett skal være åpne, ikke ${await apne(p)}`); await bilde(p, "meny-midt");
     await p.locator("#rs-til-trening").click(); sjekk(/Dagens trening/.test(await p.textContent("#rs-skole-tittel")) && await p.locator(".opg-del").count() > 0, "treningen virker ikke");
   })(),
   (async () => {   // hangaren og lagringskoden
@@ -66,6 +71,25 @@ await Promise.all([
     await q.fill("#rs-kode-inn", kode); await q.locator("#rs-kode-skjema button").click(); await q.reload(); await q.waitForFunction(() => window.DRAAPE_SPILL);
     const r = await q.evaluate(() => ({ b: JSON.parse(localStorage.getItem("fl-draape")), u: DRAAPE_SPILL.T.utseende })); sjekk(r.b.ned.t === 30 && r.b.ned.kry === 3 && r.b.grotte && r.u.pilot.id === "katt" && r.u.skrog.id === "blaa", "framgangen kom ikke med til den andre maskinen");
     await q.locator('#rs-baner button[data-i="0"]').click(); await q.keyboard.down("ArrowUp"); await q.waitForTimeout(500); await bilde(q, "fly"); await q.keyboard.up("ArrowUp"); sjekk(await modus(q) === "kjorer", "et brett uten spor fra forrige forsøk virker ikke");
+  })(),
+  (async () => {   // utstyret: kjøpes i hangaren, og panelet sier hva som mangler. Første gang åpnes panelet av seg selv.
+    const p = await maskin({ "fl-draape": { ...MAANEN, storm1: g(0) }, "fl-draape-hangar": { okter: { stormen: 1 }, trening: 0 }, "fl-draape-sett": {} }), b = () => p.locator('#rs-baner button[data-i="6"]').click();
+    await b(); sjekk(await modus(p) === "klar" && /ikke fallskjerm ennå/.test(await p.textContent("#rs-beskjed")), "spillet sier ikke at fallskjermen mangler"); await p.keyboard.press("f"); await p.fill("#rs-verdi", "100"); await p.locator("#rs-kjor").click(); sjekk(/ikke fallskjerm ennå/.test(await p.textContent("#rs-leses")) && await modus(p) === "pause", "fallskjermen virker uten å være kjøpt"); await p.waitForTimeout(200); await bilde(p, "uten-skjerm"); await p.keyboard.press("Escape"); await bilde(p, "uten-klar"); await p.keyboard.press("f");
+    await p.locator("#rs-kjop-utstyr").click(); await p.locator('[data-g="utstyr"][data-v="skjerm"]').click(); sjekk(/Stormplaneten/.test(await p.textContent("#rs-kjop")), "det står ikke hva fallskjermen er til"); await p.waitForTimeout(300); await bilde(p, "utstyr"); await p.locator("#rs-kjop-knapp").click(); sjekk(/✓/.test(await p.textContent('[data-v="skjerm"]')) && /◆ 5 /.test(await p.textContent("#rs-saldo")), "fallskjermen ble ikke kjøpt"); await bilde(p, "utstyr-kjopt");
+    await p.locator("#rs-hangar-meny").click(); await p.locator('[data-rom="broa"]').click(); await b(); await p.keyboard.press("f"); await p.fill("#rs-verdi", "100"); await p.locator("#rs-kjor").click(); sjekk(await p.evaluate(() => DRAAPE_SPILL.s.program?.type === "skjerm"), "den kjøpte fallskjermen virker ikke");
+    const q = await maskin({ "fl-draape-sett": {} }, "?aapne=alt"); for (const i of [6, 10, 15]) { await q.locator(`#rs-baner button[data-i="${i}"]`).click(); sjekk(await modus(q) === "pause" && /kommer hit igjen med F/.test(await q.textContent("#rs-nytt")), `brett ${i + 1}: panelet åpnes ikke første gang`); if (i !== 6) { await q.waitForTimeout(300); await bilde(q, "nytt" + i); } const o = await q.evaluate(() => { const e = document.getElementById("rs-regn"); return e.scrollHeight - e.clientHeight; }); sjekk(o <= 0, `brett ${i + 1}: panelet er ${o} px for høyt`); await q.locator("#rs-fortsett").click(); sjekk(await modus(q) === "klar", "panelet lukkes ikke til start"); await q.keyboard.press("m"); await q.locator(`#rs-baner button[data-i="${i}"]`).click(); sjekk(await modus(q) === "klar", "panelet åpnes av seg selv to ganger"); await q.keyboard.press("m"); }
+  })(),
+  (async () => {   // opplæringen på det første brettet: hvert steg må gjøres, og den vises bare til den er tatt
+    const p = await maskin({ "fl-draape-laer": 0 }), steg = () => p.evaluate(() => DRAAPE_SPILL.LA.steg), forst = () => p.locator('#rs-baner button[data-i="0"]').click(); await forst(); await p.waitForTimeout(900); sjekk(await steg() === "maal" && /stjerner.*krystaller/.test(await p.textContent("#rs-laer")), "målet vises ikke først"); await bilde(p, "laer1");
+    await p.keyboard.press("ArrowUp"); sjekk(await steg() === "maal" && await modus(p) === "laer", "målet kan hoppes over med pil opp"); await p.keyboard.press("Enter"); sjekk(await steg() === "gass" && await modus(p) === "klar", "Enter går ikke videre"); await p.waitForTimeout(300); await bilde(p, "laer2");
+    await p.keyboard.down("ArrowUp"); await p.waitForFunction(() => DRAAPE_SPILL.LA.steg === "fart"); await p.keyboard.up("ArrowUp"); const t = await p.evaluate(() => DRAAPE_SPILL.s.t); await p.waitForTimeout(500); await bilde(p, "laer3"); sjekk(await p.evaluate(() => DRAAPE_SPILL.s.t) === t && /høyst 3/.test(await p.textContent(".rs-maal")), "tida går mens eleven leser, eller grensen vises ikke");
+    await p.locator('#rs-laer [data-svar="2"]').click(); sjekk(await steg() === "fart" && /høyst/.test(await p.textContent("#rs-laer .rs-leses")), "feil svar går videre"); await p.locator('#rs-laer [data-svar="0"]').click(); sjekk(await steg() === "regn" && await p.evaluate(() => DRAAPE_SPILL.s.t) === 0, "riktig svar går ikke til regningen"); await p.keyboard.press("ArrowUp"); sjekk(await modus(p) === "klar", "regnepanelet kan hoppes over"); await p.waitForTimeout(600); await bilde(p, "laer4");
+    await p.locator("#rs-regn-knapp").click(); sjekk(await steg() === "tall" && await modus(p) === "pause", "knappen åpner ikke panelet"); await p.waitForTimeout(400); await bilde(p, "laer5"); sjekk(await p.evaluate(() => document.getElementById("rs-laer").getBoundingClientRect().right <= document.getElementById("rs-regn").getBoundingClientRect().left), "boksen ligger oppå panelet"); await p.keyboard.press("f"); sjekk(await steg() === "regn", "å lukke panelet hopper over regningen"); await p.keyboard.press("f"); await p.fill("#rs-verdi", "100"); await p.keyboard.press("Enter"); sjekk(await steg() === "" && await modus(p) === "kjorer", "opplæringen blir ikke ferdig");
+    await p.keyboard.press("m"); await forst(); sjekk(await modus(p) === "klar" && await steg() === "", "opplæringen vises to ganger"); await p.keyboard.press("m"); await p.locator(".rs-om summary").click(); await bilde(p, "slik"); await p.locator("#rs-laer-igjen").click(); sjekk(await steg() === "maal", "opplæringen kan ikke tas på nytt"); await p.locator("#rs-laer [data-hopp]").click(); sjekk(await modus(p) === "klar" && await steg() === "", "opplæringen kan ikke hoppes over");
+    for (const [w, h] of [[1024, 768], [390, 844]]) { await p.setViewportSize({ width: w, height: h }); await p.keyboard.press("m"); await p.evaluate(() => document.getElementById("rs-laer-igjen").click()); await p.keyboard.press("Enter"); await p.waitForTimeout(300); await bilde(p, "laer-" + w); }
+  })(),
+  (async () => {   // resultatkortet: beste antall krystaller, hva som mangler, og gullringen på kartet
+    const p = await maskin({ "fl-draape": { ned: { ...g(3), st: [true, true, false] }, fjell: { st: [true, true, true], t: 12, brukt: 11, kry: 3 }, "ny-fjell": g(0) } }); await p.waitForTimeout(300); sjekk(await p.locator(".rs-node.gull").count() === 1 && /◆ 6.*51/.test(await p.textContent("#rs-status")), "gullringen eller summen mangler på kartet"); await bilde(p, "gull-kart"); await p.locator('#rs-baner button[data-i="0"]').click(); await p.keyboard.press("f"); await p.fill("#rs-verdi", "88,5"); await p.locator("#rs-kjor").click(); await p.waitForSelector("#rs-slutt:not([hidden])", { timeout: 30000 }); const t = await p.textContent("#rs-slutt"); sjekk(/0 av 3.*best: 3/.test(t) && /Til gullringen mangler du|Gullring!/.test(t), "kortet viser ikke beste antall krystaller: " + t.slice(0, 200)); await p.waitForTimeout(900); await bilde(p, "kort");
   })(),
   (async () => {   // lenken fra læreren, og den største menyen på en vanlig PC-skjerm
     const p = await maskin({}, "?aapne=rom1"); sjekk(await apne(p) === 2 && /Læreren har åpnet Dyttet/.test(await p.textContent("#rs-status")), "lærerlenken til ett brett virker ikke");
@@ -97,7 +121,7 @@ await Promise.all([
     const q = await maskin({ "fl-draape": { ...f1, ned: g(0) }, "fl-draape-hjem": 0 }); sjekk(await modus(q) === "intro", "den som alt er ferdig, får ikke se avslutningen"); await q.keyboard.press("Escape"); sjekk(await modus(q) === "meny", "Escape går ikke ut av avslutningen");
   })(),
   (async () => {   // testfasen: flere økter samme dag
-    const p = await maskin({ "fl-draape": MAANEN }); await p.evaluate(() => { DRAAPE_LAGER.testfase = true; }); for (let n = 1; n <= 3; n++) { await p.locator('[data-verden="gruva"]').click(); for (let i = 0; i < 3; i++) { await los(p); await p.locator("#rs-skole-knapper button").click(); } await p.locator("#rs-skole-knapper button").first().click(); } sjekk(await p.evaluate(() => DRAAPE_SPILL.H.regler.verdenApen("gruva")), "tre økter samme dag åpner ikke Gruva i testfasen");
+    const p = await maskin({ "fl-draape": MAANEN }); await p.evaluate(() => { DRAAPE_LAGER.testfase = true; }); for (let n = 1; n <= 2; n++) { await start(p, "gruva"); for (let i = 0; i < 3; i++) { await los(p); await p.locator("#rs-skole-knapper button").click(); } if (n === 1) { sjekk(/Fly «Ned i gruva»/.test(await p.textContent("#rs-skole-knapper")), "økta leder ikke til brettet"); await merk(p, "gruve1"); await p.reload(); await p.waitForFunction(() => window.DRAAPE_SPILL); await p.evaluate(() => { DRAAPE_LAGER.testfase = true; DRAAPE_SPILL.K.visKart(); }); } else await p.locator("#rs-skole-knapper button").first().click(); } sjekk(await p.evaluate(() => DRAAPE_SPILL.H.regler.stengt(DRAAPE.BANER[5]) === ""), "to økter samme dag åpner ikke «Hent lasta» i testfasen");
     await p.locator("#rs-til-trening").click(); for (let i = 0; i < 3; i++) { await los(p); await p.locator("#rs-skole-knapper button").click(); } sjekk(/I morgen/.test(await p.textContent("#rs-skole-om")), "treningen sier ikke at den kan tas igjen i morgen"); await p.locator("#rs-skole-knapper button").first().click(); sjekk(await p.locator("#rs-til-trening").isDisabled() && /Dagens trening er gjort/.test(await p.textContent("#rs-til-trening")) && !/i morgen/.test(await p.textContent("#rs-baner")), "treningen kan tas to ganger, eller den stenger øktene");
   })(),
   (async () => {   // en ny side i loggboka når den siste landingen på Månen er gjort

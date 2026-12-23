@@ -32,6 +32,7 @@ const steg = [
   ["Siste dråpe: opplåsing, krystaller og lagringskode", () => kjor("Siste dråpe: opplåsing, krystaller og lagringskode", "node", ["draape-lager.mjs"])],
   ["Siste dråpe: krana", () => kjor("Siste dråpe: krana", "node", ["draape-krana.mjs"])],
   ["Siste dråpe: ukens oppdrag", () => kjor("Siste dråpe: ukens oppdrag", "node", ["draape-uke.mjs"])],
+  ["Siste dråpe: regneprøvene", () => kjor("Siste dråpe: regneprøvene", "node", ["draape-prove.mjs"])],
   ["Vanlige feil gir ikke poeng", () => kjor("Vanlige feil gir ikke poeng", "node", ["feilmetoder.mjs"])],
   ["Oppgavegeneratoren, banken og Udir-settene", () => kjor("Oppgavegeneratoren, banken og Udir-settene", "node", ["oppgaver.mjs"])],
 ];
@@ -41,6 +42,7 @@ if (!rask && chrome) steg.push(
   ["Siste dråpe: hangaren og øktene i Chrome", () => kjor("Siste dråpe: hangaren og øktene i Chrome", "node", ["draape-hangar-nettleser.mjs"])],
   ["Siste dråpe: krana i Chrome", () => kjor("Siste dråpe: krana i Chrome", "node", ["draape-krana-nettleser.mjs"])],
   ["Siste dråpe: ukens oppdrag i Chrome", () => kjor("Siste dråpe: ukens oppdrag i Chrome", "node", ["draape-uke-nettleser.mjs"])],
+  ["Siste dråpe: regneprøvene og draktene i Chrome", () => kjor("Siste dråpe: regneprøvene og draktene i Chrome", "node", ["draape-prove-nettleser.mjs"])],
   ["Oppdrag i Chrome", () => kjor("Oppdrag i Chrome", "node", ["oppdrag-nettleser.mjs"])],
   ["Fagfilteret i Chrome", () => kjor("Fagfilteret i Chrome", "node", ["filter-nettleser.mjs"])],
   ["Årsplanen i Chrome", () => kjor("Årsplanen i Chrome", "node", ["arsplan-nettleser.mjs"])],

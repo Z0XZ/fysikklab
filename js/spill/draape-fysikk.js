@@ -80,7 +80,7 @@
       felt: [-105, 105, -14, 165], program: "skjerm", typer: ["skjerm", "vent", "skra"], krystaller: [[7, 118], [12, 82], [7, 44]],
       terreng: [[[-400, -60], [-400, 90], [-150, 74], [-112, 52], [-92, 36], [-70, 24], [-50, 13], [-32, 9], [-14, 0], [14, 0], [32, 7], [50, 9], [66, 24], [86, 27], [106, 50], [140, 66], [400, 84], [400, -60]]],
       plasser: [{ x0: -14, x1: 14, y: 0, mal: true }],
-      intro: "Her er det luft! Skipet faller med omtrent konstant fart. Du har lite drivstoff, men du har en fallskjerm.",
+      intro: "Her er det luft! Skipet faller med omtrent konstant fart. Med fallskjerm trenger du nesten ikke drivstoff.",
       sporsmal: "Hvor stor må fallskjermen være for at skipet skal falle med konstant fart rett under 3 m/s? Hvor lenge kan du vente med å åpne den?" },
     { id: "storm2", verden: "stormen", navn: "Sidevind", g: 2.5, luft: 2, start: { x: 0, y: 0, vx: 0, vy: 0 }, tank: 34, krav: { drivstoff: 16, tid: 18.5 }, vind: [{ y: 42, vx: -11 }],
       felt: [-45, 200, -14, 130], program: "skjerm", typer: ["skjerm", "vent", "skra"], krystaller: [[26, 66], [92, 84], [150, 36]],
@@ -359,10 +359,10 @@
     if (s.modul && kontaktModul(bane, s)) return s;
     if (bane.ring || bane.stasjon) {
       const m = bane.ring ? { ...bane.ring, vx: 0, vy: 0 } : stasjon(bane, s.t), v = Math.hypot(s.vx - m.vx, s.vy - m.vy), d = Math.hypot(s.x - m.x, s.y + TYNGDEPUNKT - m.y);
-      if (d < 9 && v <= SKIP.maksFart) { Object.assign(s, { status: "landet", gass: false, nedslag: { vy: v, vx: 0, vinkel: 0 } }); return s; }
+      if (d < (bane.ring?.r || 9) && v <= (bane.ring?.fart || SKIP.maksFart)) { Object.assign(s, { status: "landet", gass: false, nedslag: { vy: v, vx: 0, vinkel: 0 } }); return s; }
     }
     if (bane.korridor) { const q = Math.hypot(s.x, s.y + TYNGDEPUNKT); if (q < bane.korridor[0] || q > bane.korridor[1]) { s.nedslag = {}; krasj(s, "korridor"); return s; } }
-    if (bane.maal === "runde" && s.runde >= 360) { Object.assign(s, { status: "landet", gass: false }); return s; }
+    if (bane.maal === "runde" && s.runde >= (bane.grader || 360)) { Object.assign(s, { status: "landet", gass: false }); return s; }
     kontakt(bane, s);
     return s;
   }

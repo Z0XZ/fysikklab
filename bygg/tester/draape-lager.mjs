@@ -19,20 +19,24 @@ for (const id of Object.keys(L.BONUSKRAV)) sjekk(nr(id)?.verden === "ekstra", `b
 for (const b of BANER) if (b.verden === "ekstra") sjekk(L.BONUSKRAV[b.id], `${b.id} mangler krav`);
 
 sjekk(typeof L.testfase === "boolean", "testfase mangler"); if (L.testfase) console.log("draape-lager: MERK: TESTFASE er på, så det er ingen grense på én økt per dag");
-L.testfase = true; { const t = L.tom(), q = L.lag(BANER, maaned, t); q.fullfor("gruva"); sjekk(!q.oktHindring("gruva") && !q.oktHindring(""), "i testfasen skal det gå an å ta flere økter samme dag"); q.fullfor(""); sjekk(/i morgen/.test(q.oktHindring("")) && !q.oktHindring("gruva"), "i testfasen skal treningen gå én gang per dag, uten å stenge øktene"); } L.testfase = false;   // resten prøver reglene som gjelder etter testfasen
+L.testfase = true; { const t = L.tom(), q = L.lag(BANER, maaned, t); q.fullfor("gruva"); sjekk(/Ned i gruva/.test(q.oktHindring("gruva")) && !q.oktHindring(""), "i testfasen skal det gå an å ta flere økter samme dag"); q.fullfor(""); sjekk(/i morgen/.test(q.oktHindring("")) && !/i morgen/.test(q.oktHindring("gruva")), "i testfasen skal treningen gå én gang per dag, uten å stenge øktene"); } L.testfase = false;   // resten prøver reglene som gjelder etter testfasen
 // En ny elev: bare det første brettet er åpent. Brettene på Månen åpnes ett for ett.
 let h = L.tom(), r = L.lag(BANER, {}, h);
 sjekk(BANER.filter((b) => !r.stengt(b)).map((b) => b.id).join() === "ned", "en ny elev skal bare ha det første brettet");
 r = L.lag(BANER, klar("ned"), h); sjekk(!r.stengt(nr("fjell")) && r.stengt(nr("sjakt")), "«Over fjellet» skal åpnes etter «Rett ned»");
 sjekk(/stjerner/.test(r.oktHindring("gruva")), "med én stjerne skal ikke økta kunne startes");
 // En stjerne på hvert brett på Månen er nok til å begynne på den første verdenen, og én økt teller per dag
-r = L.lag(BANER, maaned, h); sjekk(r.stjerner() === 4 && !r.oktHindring("stormen"), "fire stjerner skal være nok til den første verdenen");
-for (let i = 0; i < L.OKTER; i++) { sjekk(!r.verdenApen("stormen") && !r.oktHindring("stormen"), `økt ${i + 1} går ikke an`); r.fullfor("stormen"); sjekk(/i morgen/.test(r.oktHindring("gruva")) && /i morgen/.test(r.oktHindring("")), "to økter samme dag"); h.dag = "2026-01-01"; }
-sjekk(r.verdenApen("stormen") && !r.stengt(nr("storm1")) && r.stengt(nr("storm2")) && !r.verdenApen("gruva"), "tre økter skal åpne akkurat én verden");
+{ const b = { ...maaned }; r = L.lag(BANER, b, h); sjekk(r.stjerner() === 4 && !r.oktHindring("stormen"), "fire stjerner skal være nok til den første verdenen");
+const kran3 = L.KRAN.find((k) => k.verden === "stormen"), trinn = [["storm1"], ["storm2"], []];   // økt, brett, økt, brett, økt, kran
+for (let i = 0; i < L.OKTER; i++) {
+  sjekk(r.verdenApen("stormen") === i > 0 && !r.oktHindring("stormen") && r.kranStengt(kran3), `økt ${i + 1} går ikke an`); sjekk(trinn[i].every((id) => r.stengt(nr(id))), `økt ${i + 1}: brettet er åpent for tidlig`); r.fullfor("stormen"); sjekk(/i morgen/.test(r.oktHindring("gruva")) && /i morgen/.test(r.oktHindring("")), "to økter samme dag"); h.dag = "2026-01-01";
+  for (const id of trinn[i]) { sjekk(!r.stengt(nr(id)) && /først/.test(r.oktHindring("stormen")), `økt ${i + 1} skal åpne ${id}, og neste økt skal vente på brettet`); Object.assign(b, klar(id)); }
+}
+sjekk(!r.kranStengt(kran3) && !r.verdenApen("gruva") && !r.harOkt("stormen"), "tre økter og to brett skal åpne krana, og ikke en annen verden"); for (const id of ["storm1", "storm2"]) delete b[id]; }
 sjekk(r.stjernekrav() === L.STJERNEKRAV[1] && r.oktHindring("gruva"), "den neste verdenen skal kreve flere stjerner");
 sjekk(r.saldo() === 6, `tre økter ga ${r.saldo()} krystaller`);
-// Kravet går alltid an å nå: med to stjerner på hvert brett i de åpne verdenene er det nok til den neste
-for (let n = 0; n < L.STJERNEKRAV.length; n++) sjekk(L.STJERNEKRAV[n] <= 2 * (4 + 2 * n), `stjernekravet ${L.STJERNEKRAV[n]} er for høyt`);
+// Kravet går alltid an å nå: med to stjerner på hvert brett på Månen og på det første brettet i de åpne verdenene er det nok til den neste
+for (let n = 0; n < L.STJERNEKRAV.length; n++) sjekk(L.STJERNEKRAV[n] <= 2 * (4 + n), `stjernekravet ${L.STJERNEKRAV[n]} er for høyt`);
 // Bonusbrettene kan åpnes uten Fysikk 2-verdenene: Månen, tre verdener i Fysikk 1 og de første bonusbrettene
 sjekk(L.BONUSKRAV.ekstra1 <= 12 && L.BONUSKRAV.ekstra2 <= 27 && L.BONUSKRAV.ekstra3 <= 36, "bonuskravene er for høye");
 // Treningen bruker bare oppgaver fra åpne verdener
@@ -61,6 +65,17 @@ const b2 = { ned: { st: [true, false, false], t: 12, brukt: 9, kry: 3 }, storm1:
 sjekk(b2.ned.t === 9.4875 && b2.ned.kry === 3 && b2.storm1.kry === 1 && h2.okter.gruva === 2 && h2.okter.stormen === 3 && h2.kjopt.length === 2, "sammenslåingen mistet noe"); const for_ = JSON.stringify([b2, h2]); L.slaaSammen(b2, h2, inn); sjekk(JSON.stringify([b2, h2]) === for_, "å hente inn koden to ganger endrer noe");
 // Ødelagt lagring gir ikke feil
 for (const x of [null, 3, "x", [], { okter: 4, kjopt: "a", valgt: null }, { okter: { gruva: 99, tull: 3 }, kjopt: ["skrog.finnesikke", 5, "x"], valgt: { skrog: "gull" }, okt: { oppg: [null] } }]) { const y = L.rens(x); sjekk((y.okter.gruva || 0) <= 3 && !y.kjopt.length && !y.valgt.skrog && !y.okt, "rens godtok " + JSON.stringify(x)); }
+
+// Utstyret: må kjøpes, lånes ut med lærerlenken og i ukens oppdrag, og følger med i lagringskoden. Den som har brukt det før det kostet noe, beholder det.
+{ const b = { ...klar("ned", 3), ...klar("fjell", 3), ...klar("sjakt", 3) }, u = L.tom(), q = L.lag(BANER, b, u), s1 = nr("storm1"); sjekk(!q.har("skjerm", s1) && q.har("skjerm", { uke: 52, verden: "stormen" }) && L.lag(BANER, b, L.tom(), ["stormen"]).har("skjerm", s1) && !L.lag(BANER, b, L.tom(), ["gruva"]).har("skjerm", s1), "feil i hvem som har fallskjerm");
+  sjekk(!q.kjop("utstyr", "ladning") && q.kjop("utstyr", "skjerm") && q.har("skjerm", s1) && q.saldo() === 1 && L.lesKode(L.kode(b, u), BANER).h.kjopt.join() === "utstyr.skjerm", "fallskjermen kan ikke kjøpes, eller følger ikke med i koden");
+  sjekk(L.lag(BANER, klar("storm1", 0, [true, true, false]), L.tom()).har("skjerm", s1) && !L.lag(BANER, klar("storm1"), L.tom()).har("skjerm", s1), "drivstoffstjerna fra før skal gi fallskjermen");
+  for (const e of L.UTSTYR) sjekk(BANER.some((x) => x.program === e.id) && e.pris <= 12, `utstyret ${e.id} brukes ikke, eller koster mer enn Månen gir`); for (const x of BANER) if (["skjerm", "ladning"].includes(x.program)) sjekk(L.vare("utstyr", x.program), `${x.id}: utstyret mangler`); }
+// Sølvringen krever alle stjernene og alle krystallene, og gullringen også regneprøven. Draktene åpnes av gullringene, kan ikke kjøpes og følger med i koden.
+{ const f = [true, true, true], q = L.lag(BANER, { ...klar("ned", 3, f), ...klar("fjell", 2, f), ...klar("sjakt", 3) }, L.tom()); sjekk(q.solv("ned") && !q.solv("fjell") && !q.solv("sjakt") && !q.gull("ned") && q.gullringer() === 0, "sølvringen er feil");
+  const ny = { st: f, t: 1, brukt: 1, kry: 0 }, b = { ned: { st: f, t: 9, brukt: 7, kry: 3 }, "ny-ned": ny, "ny-fjell": ny }, u = L.tom(), v = L.lag(BANER, b, u); u.valgt.drakt = "tavla"; sjekk(v.gull("ned") && !v.gull("fjell") && v.gullringer() === 1 && v.stjerner() === 3 && v.utseende().drakt.id === "tavla" && !v.eier("drakt", "frost") && !v.kjop("drakt", "frost"), "gullringen eller drakten er feil"); u.valgt.drakt = "hull"; sjekk(v.utseende().drakt === null, "en drakt kan brukes før den er åpnet"); u.valgt.drakt = "tavla";
+  const inn = L.lesKode(L.kode(b, u), BANER); sjekk(inn.ok && inn.beste["ny-ned"].st.every(Boolean) && inn.h.valgt.drakt === "tavla" && L.lag(BANER, inn.beste, inn.h).gullringer() === 1, "regneprøven eller drakten følger ikke med i koden"); const e = { ...klar("ned", 3, f) }; L.slaaSammen(e, L.tom(), inn); sjekk(e["ny-ned"], "sammenslåingen mistet regneprøven");
+  const R17 = L.DRAKTER.map((d) => d.ringer); sjekk(R17[0] === 1 && R17.at(-1) === BANER.length && R17.every((n, i) => !i || n > R17[i - 1]), "draktene skal komme gradvis, og den siste når alle brettene har gull"); sjekk(R17.includes(11), "ingen drakt på det høyeste en elev med bare Fysikk 1 kan nå"); }
 
 // Historien: første side fra start, én for hver verden, og slutten til sist
 sjekk(L.lag(BANER, {}, L.tom()).logg().map((l) => l.id).join() === "start", "historien skal begynne med én side"); sjekk(L.lag(BANER, maaned, L.tom()).logg().length === 2, "Månen skal gi en ny side");

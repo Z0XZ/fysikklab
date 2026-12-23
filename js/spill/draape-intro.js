@@ -8,7 +8,7 @@
     { fra: 0, tekst: "Nordlys er på vei hjem etter tre år i rommet." },
     { fra: 6, tekst: "En meteoritt slår hull i skroget. Nesten alt drivstoffet lekker ut." },
     { fra: 13, tekst: "Bare det lille landingsfartøyet Dråpen kan fly. Du er piloten." },
-    { fra: 20, tekst: "På månen under dere ligger et gammelt lager. Tanken din er nesten tom, så hver dråpe teller." },
+    { fra: 20, tekst: "På månen under dere ligger et gammelt lager. Tanken din er nesten tom, så hver dråpe teller. Samle så mange stjerner og krystaller du kan." },
   ];
   const HJEM = [
     { fra: 0, tekst: "Plata tetter hullet. Pumpa og den nye tanken er på plass, og Dråpen er om bord." },

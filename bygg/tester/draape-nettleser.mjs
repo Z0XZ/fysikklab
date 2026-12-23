@@ -1,11 +1,12 @@
 // Siste dråpe i Chrome: menyen, tastene, pausen, brennprogrammet, landing med tre stjerner, krasj, spøkelse og lagring.
 import fs from "fs";
+const FLAGG = () => { localStorage.setItem("fl-draape-laer", "1"); localStorage.setItem("fl-draape-sett", JSON.stringify(Object.fromEntries("storm1 storm2 magnet1 magnet2 ekstra2 uke".split(" ").map((x) => [x, 1])))); };   // opplæringen og panelet som åpner seg selv, prøves i draape-hangar-nettleser.mjs
 import { nettleser, rute, ADR, sjekk, slutt } from "./felles.mjs";
 const FASIT = new URL("draape-fasit.json", import.meta.url), fasit = fs.existsSync(FASIT) ? JSON.parse(fs.readFileSync(FASIT, "utf8")) : null;   // finnes bare lokalt
 const b = await nettleser(), ctx = await b.newContext({ viewport: { width: 1366, height: 768 } });
 await rute(ctx); await ctx.route("https://**", (r) => r.abort());
 const p = await ctx.newPage(); p.setDefaultTimeout(8000); p.on("pageerror", (e) => sjekk(false, "JavaScript-feil: " + e.message));
-await p.goto(`${ADR}/spill/siste-draape?aapne=alt`); await p.waitForFunction(() => window.DRAAPE_SPILL);
+await ctx.addInitScript(FLAGG); await p.goto(`${ADR}/spill/siste-draape?aapne=alt`); await p.waitForFunction(() => window.DRAAPE_SPILL);
 const modus = () => p.evaluate(() => DRAAPE_SPILL.modus), s = () => p.evaluate(() => ({ ...DRAAPE_SPILL.s }));
 const er = async (m, hva) => { const x = await modus(); sjekk(x === m, `${hva}: ${x}, ventet ${m}`); };
 const venter = (m, tid = 30000) => p.waitForFunction((m) => DRAAPE_SPILL.modus === m, m, { timeout: tid });
@@ -23,7 +24,7 @@ await p.keyboard.press("Space"); await er("pause", "etter mellomrom"); const a =
 sjekk(a.t === c.t && a.y === c.y && a.brukt > 0.2, "tida går i pausen, eller gassen virket ikke");
 // Linjalen
 await p.mouse.move(300, 300); await p.mouse.down(); await p.mouse.move(500, 400); await p.mouse.up();
-await p.keyboard.press("Space"); await er("kjorer", "etter mellomrom igjen");
+await p.keyboard.press("f"); await er("kjorer", "F etter pausen"); await p.keyboard.press("f"); await er("pause", "etter F"); await p.keyboard.press("Space"); await er("kjorer", "etter mellomrom igjen"); await p.locator("#rs-regn-knapp").click(); await er("pause", "etter Regn ut"); await p.keyboard.press("Space");
 
 // Regn ut, kjør programmet og land med tre stjerner
 await p.keyboard.press("r"); await er("klar", "etter R"); await p.keyboard.press("Space"); await er("pause", "regn først");
@@ -50,7 +51,7 @@ sjekk(hoyde <= 0, `panelet er ${hoyde} px for høyt på 1366 × 768`);
 // Alle banene, samtidig i hvert sitt vindu: hele planen fra den lokale fasiten kjøres steg for steg gjennom pausepanelet. Uten fasit testes bare pausen og gassen.
 const ID = await p.evaluate(() => DRAAPE.BANER.map((b) => b.id));
 await Promise.all(ID.map(async (id, nr) => {
-  const x = await b.newContext({ viewport: { width: 1366, height: 768 } }); await rute(x); await x.route("https://**", (r) => r.abort());
+  const x = await b.newContext({ viewport: { width: 1366, height: 768 } }); await x.addInitScript(FLAGG); await rute(x); await x.route("https://**", (r) => r.abort());
   const q = await x.newPage(), S = process.env.S, modus = () => q.evaluate(() => DRAAPE_SPILL.modus); q.setDefaultTimeout(40000); q.on("pageerror", (e) => sjekk(false, `${id}: JavaScript-feil: ${e.message}`)); await q.goto(`${ADR}/spill/siste-draape?aapne=alt`); await q.waitForFunction(() => window.DRAAPE_SPILL);
   await q.locator(`#rs-baner button[data-i="${nr}"]`).click(); await q.waitForTimeout(150); sjekk((await q.textContent("#rs-beskjed")).length > 20, `${id}: oppdraget vises ikke`);
   await q.keyboard.press("Space"); await q.waitForTimeout(250);

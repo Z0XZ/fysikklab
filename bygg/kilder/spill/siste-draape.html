@@ -3,24 +3,27 @@ beskrivelse: Fly et romskip med lite drivstoff på månen, i storm, i magnetfelt
 fagside: spill/index.html
 fag: Fysikkspill
 tema: Siste dråpe
-script: oppgaver/motor.js,oppgaver/figurer.js,oppgaver/temaer.js,oppgaver/f1-bevegelse.js,oppgaver/f1-krefter.js,oppgaver/f1-energi.js,oppgaver/f1-bevegelsesmengde.js,oppgaver/f2-gravitasjon.js,oppgaver/f2-elektromagnetisme.js,oppgaver/side.js,spill/draape-fysikk.js,spill/draape-uke.js,spill/draape-lager.js,spill/draape-tegning.js,spill/draape-hangar.js,spill/draape-intro.js,spill/draape-kart.js,spill/draape-krana-fysikk.js,spill/draape-krana.js,spill/draape.js
+script: oppgaver/motor.js,oppgaver/figurer.js,oppgaver/temaer.js,oppgaver/f1-bevegelse.js,oppgaver/f1-krefter.js,oppgaver/f1-energi.js,oppgaver/f1-bevegelsesmengde.js,oppgaver/f2-gravitasjon.js,oppgaver/f2-elektromagnetisme.js,oppgaver/side.js,spill/draape-fysikk.js,spill/draape-uke.js,spill/draape-prove.js,spill/draape-lager.js,spill/draape-drakter.js,spill/draape-tegning.js,spill/draape-hangar.js,spill/draape-intro.js,spill/draape-kart.js,spill/draape-krana-fysikk.js,spill/draape-krana.js,spill/draape-laer.js,spill/draape.js
 meny: -
 robots: noindex
 ---
 <div id="rs" class="rs" data-modus="meny">
-  <canvas id="rs-lerret" class="rs-lerret" tabindex="0" role="application" aria-label="Romskipet i spillet. Pil opp gir gass, pil venstre og høyre roterer, mellomrom stopper tida, R starter på nytt."></canvas>
+  <canvas id="rs-lerret" class="rs-lerret" tabindex="0" role="application" aria-label="Romskipet i spillet. Pil opp gir gass, pil venstre og høyre roterer, F eller mellomrom stopper tida så du kan regne, R starter på nytt."></canvas>
 
   <div class="rs-hud" aria-hidden="true">
     <div class="rs-boks rs-bane"><b id="rs-hud-bane"></b><span id="rs-t"></span><span id="rs-kry"></span></div>
     <div class="rs-boks rs-tank"><span>Drivstoff</span><span class="rs-stolpe"><i id="rs-stolpe"></i><b id="rs-grense"></b></span><b id="rs-d"></b></div>
-    <div class="rs-boks rs-maal"><span><i id="rs-retning">Ned</i> <b id="rs-vy"></b></span><span><i id="rs-side">Sidelengs</i> <b id="rs-vx"></b></span><span><i id="rs-hoyde">Høyde</i> <b id="rs-h"></b></span></div>
+    <div class="rs-boks rs-maal"><span><i id="rs-retning">Ned</i> <b id="rs-vy"></b> <small id="rs-vy-maks"></small></span><span><i id="rs-side">Sidelengs</i> <b id="rs-vx"></b> <small id="rs-vx-maks"></small></span><span><i id="rs-hoyde">Høyde</i> <b id="rs-h"></b></span></div>
   </div>
+  <button type="button" class="rs-knapp rs-regn-knapp" id="rs-regn-knapp" hidden>Regn ut <kbd>F</kbd></button>
+  <button type="button" class="rs-knapp lys rs-prove-knapp" id="rs-prove-knapp" hidden>Regneprøve <kbd>N</kbd></button>
+  <section id="rs-laer" class="rs-laer" aria-label="Opplæringen" aria-live="polite" hidden></section>
   <p id="rs-beskjed" class="rs-beskjed" aria-live="polite"></p>
 
   <div class="rs-taster">
     <button type="button" data-tast="venstre" aria-label="Roter mot venstre">⟲</button>
     <button type="button" data-tast="hoyre" aria-label="Roter mot høyre">⟳</button>
-    <button type="button" data-tast="pause">Pause</button>
+    <button type="button" data-tast="pause">Regn ut</button>
     <button type="button" data-tast="gass">Gass</button>
   </div>
 
@@ -41,13 +44,15 @@ robots: noindex
       <button type="button" class="rs-lenke" id="rs-full">Fullskjerm</button>
       <a class="rs-lenke" href="./">Tilbake til fysikklab.no</a>
     <details class="rs-om"><summary>Slik virker det</summary><div>
-      <p class="rs-hjelp"><span><kbd>↑</kbd> gass</span><span><kbd>←</kbd><kbd>→</kbd> roter</span><span><kbd>mellomrom</kbd> stopp tida</span><span><kbd>R</kbd> på nytt</span><span><kbd>M</kbd> kartet</span></p>
-      <p>Land mellom de gule lysene. Farten nedover kan være høyst 3 m/s, farten sidelengs høyst 2 m/s, og skipet kan helle høyst 12°. Du får én stjerne for å lande, én for å bruke lite drivstoff og én for kort tid. De to siste er så strenge at du nesten må regne for å få dem. Krystallene er ekstra, og du kan ta dem i en egen runde.</p>
-      <p>Månen er åpen fra start. De andre verdenene åpner du i den rekkefølgen du vil. Du trenger stjerner og tre økter med oppgaver fra temaet, og du kan ta <span id="rs-takt">én økt per dag</span>. Brettene i det ukjente området åpnes når du har funnet nok krystaller på brettene. I hangaren bruker du krystallene på utseendet til skipet. Utseendet endrer ikke hvordan skipet flyr.</p>
-      <p>Når du har klart alle brettene i en verden, kan du løfte delen om bord med krana. Der får lasta nye tall hver gang.</p>
+      <p class="rs-hjelp"><span><kbd>↑</kbd> gass</span><span><kbd>←</kbd><kbd>→</kbd> roter</span><span><kbd>F</kbd> regn ut</span><span><kbd>mellomrom</kbd> stopp tida</span><span><kbd>N</kbd> regneprøve</span><span><kbd>R</kbd> på nytt</span><span><kbd>M</kbd> kartet</span><span><kbd>H</kbd> hel skjerm</span></p>
+      <p><b>Målet er å få alle stjernene og alle krystallene.</b> Har du begge deler på et brett, får det en sølvring på kartet. Består du regneprøven også, blir den til gull. <button type="button" class="rs-lenke" id="rs-laer-igjen">Ta opplæringen på nytt</button></p>
+      <p>Land mellom de gule lysene. Farten nedover kan være høyst 3 m/s, farten sidelengs høyst 2 m/s, og skipet kan helle høyst 12°. Du får én stjerne for å lande, én for å bruke lite drivstoff og én for kort tid. De to siste er så strenge at du nesten må regne for å få dem. Krystallene kan du ta i en egen runde.</p>
+      <p>Månen er åpen fra start. De andre verdenene åpner du i den rekkefølgen du vil. Når du har nok stjerner, løser du tre oppgaver fra temaet, og det første brettet åpnes. Så flyr du det, og tre nye oppgaver åpner det neste. Den siste økta åpner løftet i krana. Du kan ta <span id="rs-takt">én økt per dag</span>. Brettene i det ukjente området åpnes når du har funnet nok krystaller på brettene. I hangaren bruker du krystallene på utstyr og på utseendet til skipet. Uten fallskjerm og batteri kan du ikke få alle stjernene på noen av brettene. Utseendet endrer ikke hvordan skipet flyr.</p>
+      <p>Hvert brett du har klart, har en regneprøve. Den får nye tall i hvert forsøk, og tastene er av, så skipet gjør bare det du regner ut. Prøven er frivillig, men gullringene åpner nye drakter til Dråpen, og den siste får du når alle brettene har gull.</p>
+      <p>Når du har klart alle brettene i en verden og tatt den siste økta, kan du løfte delen om bord med krana. Der får lasta nye tall hver gang.</p>
       <p>Hver mandag kommer det et nytt oppdrag på kometen. Alle får de samme tallene, så dere kan sammenlikne. Resultatet er sekunder med gass pluss tida, og lavest er best. Hver stjerne gir ett krystall, men åpner ikke nye verdener. Når uka er over, kommer oppdraget ikke tilbake.</p>
       <p>Alt lagres bare i denne nettleseren. Skal du fortsette på en annen maskin, finner du en lagringskode i loggboka om bord i Nordlys.</p>
-      <p>Mellomrom stopper tida. Da ser du kreftene, kan måle avstander med musa og kan regne ut når motoren må gå. Et brennprogram kjører svaret ditt nøyaktig, så du ser om fysikken stemmer.</p>
+      <p>F eller mellomrom stopper tida. Da ser du kreftene, kan måle avstander med musa og kan regne ut når motoren må gå. Et brennprogram kjører svaret ditt nøyaktig, så du ser om fysikken stemmer.</p>
       <p>Hver verden har sin egen fysikk: last i tau, luft og vind, støt mellom romskip, elektriske og magnetiske felt, og gravitasjon fra en planet. I de verdenene kan målet være noe annet enn å lande. Det står nederst på skjermen når banen starter.</p>
       <p>Skipet følger de samme lovene som i virkeligheten, men noen tall er funnet på: Ladningene, feltene og den lille, tunge planeten er mye større eller tettere enn i naturen, så det skjer noe på skjermen. Massen til skipet regnes som konstant. En ekte rakett blir lettere når den bruker drivstoff.</p>
       </div></details>
@@ -56,6 +61,8 @@ robots: noindex
 
   <aside id="rs-hangar" class="rs-regn rs-hangar" aria-labelledby="rs-hangar-tittel" hidden>
     <div class="rs-rad rs-hode"><h2 id="rs-hangar-tittel" tabindex="-1">Hangaren</h2><span id="rs-saldo"></span><button type="button" class="rs-lenke" id="rs-hangar-meny">Ut av hangaren</button></div>
+    <div id="rs-utstyr"></div>
+    <div id="rs-drakter"></div>
     <div id="rs-varer"></div>
     <div id="rs-kjop" class="rs-kjop" aria-live="polite"></div>
   </aside>
@@ -115,6 +122,7 @@ robots: noindex
 
   <aside id="rs-regn" class="rs-regn" aria-labelledby="rs-regn-tittel" hidden>
     <h2 id="rs-regn-tittel">Tida står stille</h2>
+    <div id="rs-nytt" class="rs-nytt" hidden></div>
     <p id="rs-sporsmal"></p>
     <table class="rs-verdier"><tbody id="rs-verdier"></tbody></table>
     <form id="rs-skjema" autocomplete="off">
