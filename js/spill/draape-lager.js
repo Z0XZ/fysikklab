@@ -5,7 +5,9 @@
 // oppgaver fra oppgavegeneratoren. Bare én økt teller per dag, så spillet varer og øvingen blir spredt ut over tid.
 // Krystaller: 3 på hvert brett (høyeste antall i én landing teller) og 2 for hver økt. De brukes i hangaren. Bonusbrettene åpnes av
 // krystallene som er funnet på brettene, og de blir ikke stengt når krystallene brukes opp.
-// Læreren kan åpne alt eller noe med en lenke: ?aapne=alt, ?aapne=rommet eller ?aapne=rom1,gruva. Det gjelder til siden lukkes.
+// Krana: ett løft for hver verden, som åpnes når alle brettene i verdenen er klart. Stjernene fra krana gir ett krystall hver, men teller ikke når
+// verdener og bonusbrett åpnes.
+// Læreren kan åpne alt eller noe med en lenke: ?aapne=alt, ?aapne=rommet, ?aapne=krana eller ?aapne=rom1,gruva. Det gjelder til siden lukkes.
 (function () {
   "use strict";
   const OKTER = 3, PER_OKT = 3, LONN = 2;
@@ -60,6 +62,13 @@
   // Det Nordlys trenger. Hver del er funnet når alle brettene i verdenen er klart.
   const DELER = [["gruva", "Titanplate til hullet i skroget"], ["stormen", "Pumpe til drivstoffet"], ["rommet", "Ny tank"], ["magnet", "Spole til motoren"], ["planet", "Drivstoff til turen hjem"]];
 
+  // Løftene i krana. Resultatet ligger sammen med brettene i { id: { st, t, brukt, kry } }, så lagringskoden er den samme: brukt er avviket
+  // (1 er grensen for en presis levering), og t er 1 delt på det høyeste antallet presise leveringer på rad.
+  const KRAN = [
+    { id: "kran1", verden: "maanen", navn: "Tungt løft" }, { id: "kran2", verden: "gruva", navn: "Opp på hylla" }, { id: "kran3", verden: "stormen", navn: "Under taket" },
+    { id: "kran4", verden: "rommet", navn: "Rivningskula" }, { id: "kran5", verden: "magnet", navn: "Feltsjakta" }, { id: "kran6", verden: "planet", navn: "Over avgrunnen" },
+  ].map((k) => ({ ...k, krav: { drivstoff: 1, tid: 0.5 } }));
+
   const tom = () => ({ okter: {}, trening: 0, dag: "", kjopt: [], valgt: {}, okt: null });
   const heltall = (x, maks) => (Number.isInteger(x) && x >= 0 ? Math.min(x, maks) : 0);
   // Retter opp det som er lagret, så resten av spillet kan stole på det
@@ -81,7 +90,8 @@
     R.stjerner = () => BANER.reduce((a, b) => a + (beste[b.id]?.st || []).filter(Boolean).length, 0);
     R.antallOkter = () => Object.values(h.okter).reduce((a, n) => a + n, 0) + h.trening;
     R.brukt = () => h.kjopt.reduce((a, k) => a + (vare(...k.split("."))?.pris || 0), 0);
-    R.saldo = () => Math.max(0, R.funnet() + LONN * R.antallOkter() - R.brukt());
+    R.kranstjerner = () => KRAN.reduce((a, k) => a + (beste[k.id]?.st || []).filter(Boolean).length, 0);
+    R.saldo = () => Math.max(0, R.funnet() + R.kranstjerner() + LONN * R.antallOkter() - R.brukt());
     const egen = (v) => v === "maanen" || v === "ekstra" || (h.okter[v] || 0) >= OKTER;   // åpnet av eleven selv
     R.verdenApen = (v) => alt || aapnet.includes(v) || egen(v);
     R.verdenKlar = (v) => i(v).every((b) => beste[b.id]);
@@ -93,6 +103,9 @@
       if (!egen(b.verden)) return "Verdenen er stengt";
       const q = i(b.verden), n = q.indexOf(b); return n < 1 || beste[q[n - 1].id] ? "" : `Klar «${q[n - 1].navn}» først`;
     };
+    R.kranStengt = (k) => (alt || ["krana", k.id, k.verden].some((x) => aapnet.includes(x)) || beste[k.id] || R.verdenKlar(k.verden) ? "" : `Klar alle brettene først: ${VERDEN[k.verden].navn}`);
+    // Lasta kom fram. avvik ≤ 1 er en presis levering, og rekke er antall presise leveringer på rad med denne
+    R.levert = (id, avvik, rekke) => { const g = beste[id] || { t: 1, brukt: 99, kry: 0 }; g.brukt = Math.min(g.brukt, avvik); g.t = Math.min(g.t, 1 / Math.max(1, rekke)); g.st = stjerner(KRAN[0], g); beste[id] = g; };
     R.oktIdag = () => h.dag === idag();
     // Hvorfor en økt ikke kan startes nå, eller ""
     R.oktHindring = (v) => {
@@ -110,7 +123,7 @@
     R.eier = (g, id) => !vare(g, id).pris || h.kjopt.includes(`${g}.${id}`);
     R.kjop = (g, id) => { if (R.eier(g, id)) return true; if (vare(g, id).pris > R.saldo()) return false; h.kjopt.push(`${g}.${id}`); return true; };
     R.utseende = () => Object.fromEntries(VARER.map((g) => [g.id, vare(g.id, h.valgt[g.id]) || g.valg[0]]));
-    R.deler = () => DELER.map(([v, navn]) => ({ verden: v, navn, funnet: R.verdenKlar(v) }));
+    R.deler = () => DELER.map(([v, navn]) => ({ verden: v, navn, funnet: R.verdenKlar(v), ombord: !!beste[KRAN.find((k) => k.verden === v).id] }));
     R.logg = () => LOGG.filter((l) => l.id === "start" || (l.id === "slutt" ? VERDENER.every((v) => v.id === "ekstra" || R.verdenKlar(v.id)) : R.verdenKlar(l.id)));
     return R;
   }
@@ -130,7 +143,7 @@
     if (sum(s) !== sjekk) return { ok: false, grunn: "Koden er ikke fullstendig. Kopier hele koden på nytt." };
     const [b, o, trening, dag, kjopt, valgt] = s.split("~"), par = (x) => Object.fromEntries((x || "").split(",").filter(Boolean).map((q) => q.split("."))), beste = {};
     for (const x of b.split(",").filter(Boolean)) {
-      const [id, t, brukt, kry] = x.split("."), bane = BANER.find((q) => q.id === id), g = { t: t / 1e4, brukt: brukt / 1e4, kry: Math.min(3, heltall(+kry, 3)) };
+      const [id, t, brukt, kry] = x.split("."), bane = [...BANER, ...KRAN].find((q) => q.id === id), g = { t: t / 1e4, brukt: brukt / 1e4, kry: Math.min(3, heltall(+kry, 3)) };
       if (bane && g.t > 0 && g.brukt >= 0) beste[id] = { ...g, st: stjerner(bane, g) };
     }
     const okter = par(o); for (const k in okter) okter[k] = +okter[k];
@@ -146,6 +159,6 @@
     h.kjopt = [...new Set([...h.kjopt, ...inn.h.kjopt])]; Object.assign(h.valgt, inn.h.valgt);
   }
 
-  const API = { OKTER, PER_OKT, LONN, STJERNEKRAV, BONUSKRAV, VERDENER, VERDEN, VARER, LOGG, DELER, vare, tom, rens, idag, lag, kode, lesKode, stjerner, bedre, slaaSammen };
+  const API = { OKTER, PER_OKT, LONN, STJERNEKRAV, BONUSKRAV, VERDENER, VERDEN, VARER, LOGG, DELER, KRAN, vare, tom, rens, idag, lag, kode, lesKode, stjerner, bedre, slaaSammen };
   if (typeof module !== "undefined" && module.exports) module.exports = API; else window.DRAAPE_LAGER = API;
 })();

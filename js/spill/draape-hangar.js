@@ -17,7 +17,7 @@
       return har < krav && !n ? `<small class="gul">Krever ${krav} stjerner</small>` : `<span class="rs-prikker" role="img" aria-label="${n} av ${L.OKTER} økter er gjort">${Array.from({ length: L.OKTER }, (_, i) => `<i${i < n ? ' class="paa"' : ""}></i>`).join("")}</span><small class="gul">${har < krav ? `Krever ${krav} stjerner` : R.oktIdag() ? "Ny økt i morgen" : `Ta økt ${n + 1} av ${L.OKTER}`}</small>`;
     }
     function visStatus() {
-      const navn = o.aapnet.includes("alt") ? "alle brettene" : o.aapnet.map((x) => L.VERDEN[x]?.navn || o.BANER.find((b) => b.id === x).navn).join(", ");
+      const navn = o.aapnet.includes("alt") ? "alle brettene" : o.aapnet.map((x) => (x === "krana" ? "krana" : L.VERDEN[x]?.navn || L.KRAN.find((k) => k.id === x)?.navn) || o.BANER.find((b) => b.id === x).navn).join(", ");
       $("rs-status").innerHTML = `<span class="rs-tall"><b>★ ${R.stjerner()}</b> stjerner</span><button type="button" class="rs-knapp" id="rs-til-hangar">Hangaren ${krystall(R.saldo())}</button>`
         + `<button type="button" class="rs-knapp lys" id="rs-til-trening"${R.oktIdag() ? " disabled" : ""}>${R.oktIdag() ? "Dagens økt er gjort" : `Dagens trening ${krystall("+" + L.LONN)}`}</button>${navn ? `<span class="rs-aapnet">Læreren har åpnet ${navn}. Det gjelder til du lukker siden.</span>` : ""}`;
       $("rs-til-hangar").onclick = hangar; $("rs-til-trening").onclick = () => skole("");
@@ -40,7 +40,7 @@
     // Loggboka. hvor = "deler" går rett til lista over delene.
     function visLogg() {
       $("rs-sider").innerHTML = R.logg().map((l) => `<h3>${l.tittel}</h3><p>${l.tekst}</p>`).join("");
-      $("rs-deler").innerHTML = R.deler().map((d) => `<li class="${d.funnet ? "paa" : ""}"><b>${d.navn}</b> <small>${d.funnet ? "Funnet" : `Klar alle brettene: ${L.VERDEN[d.verden].navn}`}</small></li>`).join("");
+      $("rs-deler").innerHTML = R.deler().map((d) => `<li class="${d.funnet ? "paa" : ""}"><b>${d.navn}</b> <small>${d.ombord ? "Løftet om bord med krana" : d.funnet ? "Funnet. Løft den om bord med krana." : `Klar alle brettene: ${L.VERDEN[d.verden].navn}`}</small></li>`).join("");
       $("rs-kode").value = L.kode(o.beste, h); $("rs-kode-svar").textContent = "";
     }
     function logg(hvor) { visLogg(); o.sett("logg"); $("rs-logg").scrollTop = 0; (hvor === "deler" ? $("rs-deler-tittel") : $("rs-logg-tittel")).focus({ preventScroll: hvor !== "deler" }); }

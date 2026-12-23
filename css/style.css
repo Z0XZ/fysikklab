@@ -1804,7 +1804,7 @@ body:has(.rs) :is(.topp, .bunn, .hopp) { display: none; }
 .rs-intro-tittel { margin: 0 0 6vh; font: 800 italic clamp(3rem, 15vh, 9rem)/.9 var(--sans); letter-spacing: -.035em; animation: rs-intro 1.6s both; } .rs-intro-tittel span { color: var(--rs-gul); text-shadow: 0 0 .5em rgb(255 150 60 / .55); }
 @keyframes rs-intro { from { opacity: 0; transform: translateY(.5em); } }
 /* Hangaren, øktene med oppgaver og stengte verdener */
-.rs:is([data-modus="intro"], [data-modus="meny"], [data-modus="skip"], [data-modus="logg"], [data-modus="hangar"], [data-modus="skole"]) .rs-hud { opacity: 0; }
+.rs:is([data-modus="intro"], [data-modus="meny"], [data-modus="skip"], [data-modus="logg"], [data-modus="krana"], [data-modus="hangar"], [data-modus="skole"]) .rs-hud { opacity: 0; }
 .rs-status { display: flex; flex-wrap: wrap; align-items: center; gap: .6em 1em; } .rs-tall b { color: var(--rs-gul); font-size: 1.15em; } .rs-aapnet { color: var(--rs-gr); }
 .rs-status .rs-knapp { padding: .45em 1em; } .rs-knapp .rs-kr { margin-left: .3em; } .rs-kr { font-weight: 700; color: var(--rs-is); white-space: nowrap; } .rs-knapp:not(.lys) .rs-kr { color: #0b4a63; }
 .rs .rs-knapp:disabled { opacity: .6; cursor: default; }
@@ -1816,6 +1816,10 @@ body:has(.rs) :is(.topp, .bunn, .hopp) { display: none; }
 .rs-valg button:hover { border-color: var(--rs-gul); } .rs-valg button[aria-pressed="true"] { border-color: var(--rs-gul); box-shadow: inset 0 0 0 1px var(--rs-gul); }
 .rs-prove { width: 1.1em; height: 1.1em; border-radius: 50%; border: 1px solid rgb(255 255 255 / .35); }
 .rs-kjop { min-height: 3.2em; margin-top: .8em; } .rs-kjop p { margin: 0; color: var(--rs-gul); }
+.rs-loft { display: flex; gap: .35em; margin: .7em 0; } .rs-loft button { flex: 1; min-width: 0; padding: .3em 0; font: 700 1.05em var(--sans); line-height: 1.2; color: var(--rs-tekst); background: rgb(30 42 82 / .7); border: 1px solid rgb(140 165 220 / .4); border-radius: .6em; cursor: pointer; }
+.rs-loft button small { display: block; font-size: .72em; letter-spacing: 0; color: var(--rs-gul); } .rs-loft small i { font-style: normal; color: #6f7ba3; } .rs-loft button:hover { border-color: var(--rs-gul); } .rs-loft button[aria-pressed="true"] { border-color: var(--rs-gul); box-shadow: inset 0 0 0 1px var(--rs-gul); } .rs-loft .stengt { color: #8b98c4; background: rgb(20 28 58 / .5); }
+.rs-krana h3 { margin: 0 0 .2em; font: 700 1.2em var(--sans); color: var(--rs-gul); } .rs-krana form[hidden], .rs-krana .rs-knapp[hidden] { display: none; } .rs-hold { touch-action: none; } .rs-hold.nede { background: rgb(255 122 61 / .55); border-color: var(--rs-ild); }
+.rs-krana .rs-svar { margin: .8em 0; padding: .6em .9em; border-left: .25em solid var(--rs-ild); background: rgb(140 165 220 / .12); border-radius: 0 .6em .6em 0; } .rs-krana .rs-svar.ok { border-color: var(--rs-gul); } .rs-krana .rs-svar.presis { border-color: var(--rs-gr); } .rs-svar b { font-size: 1.15em; } .rs-svar p { margin: .2em 0 0; }
 .rs-logg p { margin: 0 0 .8em; line-height: 1.55; } .rs-ny-logg { margin-top: .8em; padding-top: .3em; border-top: 1px solid rgb(140 165 220 / .3); text-align: left; }
 .rs-logg textarea { width: 100%; box-sizing: border-box; padding: .5em .6em; font: .85em var(--mono); color: var(--rs-tekst); background: #16203f; border: 1px solid rgb(140 165 220 / .5); border-radius: .5em; resize: vertical; } .rs-logg form { margin-top: .9em; }
 .rs-skole {
@@ -1841,5 +1845,5 @@ body:has(.rs) :is(.topp, .bunn, .hopp) { display: none; }
 .rs-skole-inn { max-width: 54rem; margin: 0 auto; padding: 2.2rem 1.4rem 3rem; } .rs-skole h2 { margin: 0; font: 800 italic 2em/1.1 var(--sans); color: var(--rs-tekst); }
 .rs-skole .opg-app { margin-top: 1rem; } .rs-skole .rs-steg { gap: .5em; } .rs-steg span { margin-left: .4em; color: var(--rs-svak); }
 @media (pointer: coarse) { .rs[data-modus="kjorer"] .rs-taster { display: flex; } }
-@media (max-width: 700px) { .rs-hud { inset: .5em .5em auto; gap: .35em; } .rs-boks { padding: .35em .7em; gap: .6em; font-size: .82em; } .rs-beskjed { bottom: 22%; width: 80%; } .rs-topp h1 { left: .8rem; top: .7rem; } .rs-topp .rs-status { left: .8rem; right: .8rem; top: 3rem; max-width: none; justify-content: flex-start; gap: .4em .7em; font-size: .85em; } .rs-bunn { padding-inline: .8rem; } .rs-bunn .rs-om > div { left: .8rem; } }
+@media (max-width: 700px) { .rs-krana { inset: 45% 0 0; width: auto; border: 0; border-top: 1px solid rgb(140 165 220 / .35); } .rs-hud { inset: .5em .5em auto; gap: .35em; } .rs-boks { padding: .35em .7em; gap: .6em; font-size: .82em; } .rs-beskjed { bottom: 22%; width: 80%; } .rs-topp h1 { left: .8rem; top: .7rem; } .rs-topp .rs-status { left: .8rem; right: .8rem; top: 3rem; max-width: none; justify-content: flex-start; gap: .4em .7em; font-size: .85em; } .rs-bunn { padding-inline: .8rem; } .rs-bunn .rs-om > div { left: .8rem; } }
 @media (prefers-reduced-motion: reduce) { .rs * { animation: none !important; transition: none !important; } }
