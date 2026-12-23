@@ -3,6 +3,7 @@
 //
 // Verdener: Månen er åpen fra start. De andre åpnes i valgfri rekkefølge. Hver av dem krever et visst antall stjerner og tre økter med
 // oppgaver fra oppgavegeneratoren. Bare én økt teller per dag, så spillet varer og øvingen blir spredt ut over tid.
+// I testfasen kan eleven ta så mange økter hen vil for å åpne verdener, men treningen går fortsatt bare én gang per dag. Sett TESTFASE til false når spillet publiseres.
 // Krystaller: 3 på hvert brett (høyeste antall i én landing teller) og 2 for hver økt. De brukes i hangaren. Bonusbrettene åpnes av
 // krystallene som er funnet på brettene, og de blir ikke stengt når krystallene brukes opp.
 // Krana: ett løft for hver verden, som åpnes når alle brettene i verdenen er klart. Stjernene fra krana gir ett krystall hver, men teller ikke når
@@ -10,6 +11,7 @@
 // Læreren kan åpne alt eller noe med en lenke: ?aapne=alt, ?aapne=rommet, ?aapne=krana eller ?aapne=rom1,gruva. Det gjelder til siden lukkes.
 (function () {
   "use strict";
+  const TESTFASE = true;
   const OKTER = 3, PER_OKT = 3, LONN = 2;
   const STJERNEKRAV = [4, 7, 10, 13, 16];   // stjerner for å åpne den første, andre, tredje … verdenen
   const BONUSKRAV = { ekstra1: 9, ekstra2: 18, ekstra3: 27 };   // krystaller funnet på brettene
@@ -50,17 +52,19 @@
   // ---------- Historien: én side i loggboka for hver verden der alle brettene er klart ----------
   const LOGG = [
     { id: "start", tittel: "Dag 1", tekst: "En meteoritt slo hull i Nordlys, og nesten alt drivstoffet lakk ut i rommet. Mannskapet er trygt, men skipet kommer ingen vei. Det eneste som kan fly, er det lille landingsfartøyet Dråpen. Det er du som er pilot. På månen under oss ligger et gammelt lager." },
-    { id: "maanen", tittel: "Månen", tekst: "Lageret var nesten tomt. Innerst sto en radio som fortsatt virket, og den fanget opp signaler fra fem steder. Hvert av dem har noe vi trenger for å reparere Nordlys. Vi velger selv hvor vi begynner." },
+    { id: "maanen", tittel: "Månen", tekst: "Lageret var nesten tomt. Innerst sto en radio som fortsatt virket, og den fanget opp signaler fra fem steder. I Gruva, på Stormplaneten og på Romstasjonen finnes det vi trenger for å få Nordlys til å fly. De to andre signalene er svakere og kommer lenger utefra." },
     { id: "gruva", tittel: "Gruva", tekst: "Plata du hentet, er av titan. Den dekker hullet i Nordlys med god margin. På baksiden har noen risset inn en pil og ordet «hjem». Ingen her om bord har gjort det." },
     { id: "stormen", tittel: "Stormplaneten", tekst: "I dalen, der det er vindstille, sto en værstasjon med en pumpe som passer til tanken vår. Loggen i stasjonen var ført hver dag i elleve år. Siste linje: «Fikk napp på radioen. Drar nå.»" },
     { id: "rommet", tittel: "Romstasjonen", tekst: "Modulene er på plass, og stasjonen har strøm igjen. Som takk fikk vi en ny tank. Den er tom, men den er tett. Stasjonen kjente igjen pila fra plata: Den er merket til et skip som het Sørlys." },
+    { id: "hjem", tittel: "Nordlys flyr", tekst: "Plata er sveiset fast, pumpa går, og tanken er på plass. Vi tømte det gamle lageret på månen for det siste drivstoffet, og det holder akkurat til å komme hjem. Nordlys er reddet, og det er din fortjeneste. Men i natt fanget radioen opp noe nytt, svakt og langt ute: tre korte pip og ordet «Sørlys». Skal vi lete etter dem, må motoren tåle mer, og tanken må være full." },
     { id: "magnet", tittel: "Magnethula", tekst: "Dypt i hula lå en spole som holder flammen i motoren på plass uten at noe smelter. Ved siden av sto spor etter et landingsfartøy. Det er like stort som Dråpen." },
     { id: "planet", tittel: "Rundt planeten", tekst: "Stasjonen i den ytre banen hadde drivstoff nok til å fylle tanken. Den så Sørlys for siste gang i samme bane, på vei utover. Banen er enkel å regne ut for den som kan det." },
-    { id: "slutt", tittel: "Hjem", tekst: "Hullet er tettet, tanken er full, og motoren går. Nordlys kan reise hjem. Men radioen fanget nettopp opp noe nytt, svakt og langt ute: tre korte pip og ordet «Sørlys». Mannskapet ser på deg." },
+    { id: "slutt", tittel: "På sporet av Sørlys", tekst: "Motoren tåler å gå for fullt, tanken er full, og vi vet hvilken bane Sørlys fulgte. Vi stemte over det ved frokosten, og alle rakte opp hånda. I kveld svarte radioen for første gang på anropet vårt: «Hører dere. Vi venter.» Mannskapet ser på deg." },
   ];
 
-  // Det Nordlys trenger. Hver del er funnet når alle brettene i verdenen er klart.
-  const DELER = [["gruva", "Titanplate til hullet i skroget"], ["stormen", "Pumpe til drivstoffet"], ["rommet", "Ny tank"], ["magnet", "Spole til motoren"], ["planet", "Drivstoff til turen hjem"]];
+  // Det Nordlys trenger. Verdenene i Fysikk 1 gir det som må til for å fly (første del av historien), og de i Fysikk 2 det som må til for å lete etter
+  // Sørlys (andre del). En elev som bare har Fysikk 1, får altså en hel historie. Hver del er funnet når alle brettene i verdenen er klart.
+  const DELER = [["gruva", "Titanplate til hullet i skroget"], ["stormen", "Pumpe til drivstoffet"], ["rommet", "Ny tank"], ["magnet", "Spole til motoren"], ["planet", "Full tank med drivstoff"]];
 
   // Løftene i krana. Resultatet ligger sammen med brettene i { id: { st, t, brukt, kry } }, så lagringskoden er den samme: brukt er avviket
   // (1 er grensen for en presis levering), og t er 1 delt på det høyeste antallet presise leveringer på rad.
@@ -106,10 +110,11 @@
     R.kranStengt = (k) => (alt || ["krana", k.id, k.verden].some((x) => aapnet.includes(x)) || beste[k.id] || R.verdenKlar(k.verden) ? "" : `Klar alle brettene først: ${VERDEN[k.verden].navn}`);
     // Lasta kom fram. avvik ≤ 1 er en presis levering, og rekke er antall presise leveringer på rad med denne
     R.levert = (id, avvik, rekke) => { const g = beste[id] || { t: 1, brukt: 99, kry: 0 }; g.brukt = Math.min(g.brukt, avvik); g.t = Math.min(g.t, 1 / Math.max(1, rekke)); g.st = stjerner(KRAN[0], g); beste[id] = g; };
-    R.oktIdag = () => h.dag === idag();
+    R.oktIdag = (v) => h.dag === idag() && !(v && API.testfase);   // v er verdenen økta gjelder, tom for dagens trening
+    R.gjort = () => (API.testfase ? "Dagens trening er gjort" : "Dagens økt er gjort");
     // Hvorfor en økt ikke kan startes nå, eller ""
     R.oktHindring = (v) => {
-      if (R.oktIdag()) return "Dagens økt er gjort. Du kan ta en ny i morgen.";
+      if (R.oktIdag(v)) return `${R.gjort()}. Du kan ta en ny i morgen.`;
       if (!v) return "";
       return R.stjerner() < R.stjernekrav() ? `Du trenger ${R.stjernekrav()} stjerner og har ${R.stjerner()}.` : "";
     };
@@ -119,12 +124,13 @@
       const kilde = VERDENER.filter((q) => q.okter && egen(q.id)), alle = [...new Set((kilde.length ? kilde : [VERDEN.gruva]).flatMap((q) => q.okter.flat()))], ut = [];
       while (ut.length < PER_OKT) ut.push(...alle.splice(Math.floor(tilf() * alle.length), 1)); return ut;
     };
-    R.fullfor = (v) => { if (v) h.okter[v] = Math.min(OKTER, (h.okter[v] || 0) + 1); else h.trening++; h.dag = idag(); h.okt = null; };
+    R.fullfor = (v) => { if (v) h.okter[v] = Math.min(OKTER, (h.okter[v] || 0) + 1); else h.trening++; if (!v || !API.testfase) h.dag = idag(); h.okt = null; };
     R.eier = (g, id) => !vare(g, id).pris || h.kjopt.includes(`${g}.${id}`);
     R.kjop = (g, id) => { if (R.eier(g, id)) return true; if (vare(g, id).pris > R.saldo()) return false; h.kjopt.push(`${g}.${id}`); return true; };
     R.utseende = () => Object.fromEntries(VARER.map((g) => [g.id, vare(g.id, h.valgt[g.id]) || g.valg[0]]));
-    R.deler = () => DELER.map(([v, navn]) => ({ verden: v, navn, funnet: R.verdenKlar(v), ombord: !!beste[KRAN.find((k) => k.verden === v).id] }));
-    R.logg = () => LOGG.filter((l) => l.id === "start" || (l.id === "slutt" ? VERDENER.every((v) => v.id === "ekstra" || R.verdenKlar(v.id)) : R.verdenKlar(l.id)));
+    R.flyr = () => VERDENER.every((v) => v.fag !== "f1" || R.verdenKlar(v.id));   // Nordlys er reparert
+    R.deler = () => DELER.map(([v, navn]) => ({ verden: v, navn, kapittel: VERDEN[v].fag === "f1" ? 1 : 2, funnet: R.verdenKlar(v), ombord: !!beste[KRAN.find((k) => k.verden === v).id] }));
+    R.logg = () => LOGG.filter((l) => l.id === "start" || (l.id === "hjem" ? R.flyr() : l.id === "slutt" ? VERDENER.every((v) => v.id === "ekstra" || R.verdenKlar(v.id)) : R.verdenKlar(l.id)));
     return R;
   }
 
@@ -159,6 +165,6 @@
     h.kjopt = [...new Set([...h.kjopt, ...inn.h.kjopt])]; Object.assign(h.valgt, inn.h.valgt);
   }
 
-  const API = { OKTER, PER_OKT, LONN, STJERNEKRAV, BONUSKRAV, VERDENER, VERDEN, VARER, LOGG, DELER, KRAN, vare, tom, rens, idag, lag, kode, lesKode, stjerner, bedre, slaaSammen };
+  const API = { testfase: TESTFASE, OKTER, PER_OKT, LONN, STJERNEKRAV, BONUSKRAV, VERDENER, VERDEN, VARER, LOGG, DELER, KRAN, vare, tom, rens, idag, lag, kode, lesKode, stjerner, bedre, slaaSammen };
   if (typeof module !== "undefined" && module.exports) module.exports = API; else window.DRAAPE_LAGER = API;
 })();

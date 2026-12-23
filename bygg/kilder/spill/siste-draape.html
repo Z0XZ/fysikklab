@@ -43,7 +43,7 @@ robots: noindex
     <details class="rs-om"><summary>Slik virker det</summary><div>
       <p class="rs-hjelp"><span><kbd>↑</kbd> gass</span><span><kbd>←</kbd><kbd>→</kbd> roter</span><span><kbd>mellomrom</kbd> stopp tida</span><span><kbd>R</kbd> på nytt</span><span><kbd>M</kbd> kartet</span></p>
       <p>Land mellom de gule lysene. Farten nedover kan være høyst 3 m/s, farten sidelengs høyst 2 m/s, og skipet kan helle høyst 12°. Du får én stjerne for å lande, én for å bruke lite drivstoff og én for kort tid. De to siste er så strenge at du nesten må regne for å få dem. Krystallene er ekstra, og du kan ta dem i en egen runde.</p>
-      <p>Månen er åpen fra start. De andre verdenene åpner du i den rekkefølgen du vil. Du trenger stjerner og tre økter med oppgaver fra temaet, og du kan ta én økt per dag. Brettene i det ukjente området åpnes når du har funnet nok krystaller på brettene. I hangaren bruker du krystallene på utseendet til skipet. Utseendet endrer ikke hvordan skipet flyr.</p>
+      <p>Månen er åpen fra start. De andre verdenene åpner du i den rekkefølgen du vil. Du trenger stjerner og tre økter med oppgaver fra temaet, og du kan ta <span id="rs-takt">én økt per dag</span>. Brettene i det ukjente området åpnes når du har funnet nok krystaller på brettene. I hangaren bruker du krystallene på utseendet til skipet. Utseendet endrer ikke hvordan skipet flyr.</p>
       <p>Når du har klart alle brettene i en verden, kan du løfte delen om bord med krana. Der får lasta nye tall hver gang.</p>
       <p>Alt lagres bare i denne nettleseren. Skal du fortsette på en annen maskin, finner du en lagringskode i loggboka om bord i Nordlys.</p>
       <p>Mellomrom stopper tida. Da ser du kreftene, kan måle avstander med musa og kan regne ut når motoren må gå. Et brennprogram kjører svaret ditt nøyaktig, så du ser om fysikken stemmer.</p>
@@ -79,9 +79,9 @@ robots: noindex
   </aside>
 
   <section id="rs-logg" class="rs-skole" aria-labelledby="rs-logg-tittel" hidden><div class="rs-skole-inn rs-logg">
-    <div class="rs-rad rs-hode"><h2 id="rs-logg-tittel" tabindex="-1">Loggboka</h2><button type="button" class="rs-lenke" id="rs-se-intro">Se introen igjen</button><button type="button" class="rs-lenke" id="rs-logg-meny">Lukk loggboka</button></div>
+    <div class="rs-rad rs-hode"><h2 id="rs-logg-tittel" tabindex="-1">Loggboka</h2><button type="button" class="rs-lenke" id="rs-se-intro">Se introen igjen</button><button type="button" class="rs-lenke" id="rs-se-hjem" hidden>Se Nordlys fly igjen</button><button type="button" class="rs-lenke" id="rs-logg-meny">Lukk loggboka</button></div>
     <div id="rs-sider"></div>
-    <h3 id="rs-deler-tittel" tabindex="-1">Deler til Nordlys</h3><ul id="rs-deler" class="rs-deler"></ul>
+    <h3 id="rs-deler-tittel" tabindex="-1">Deler til Nordlys</h3><p class="rs-dempet">Dette må til for å fly igjen:</p><ul id="rs-deler" class="rs-deler"></ul><p class="rs-dempet">Dette må til for å lete lenger ute (Fysikk 2):</p><ul id="rs-deler2" class="rs-deler"></ul>
     <details><summary>Fortsett på en annen maskin</summary>
       <p class="rs-dempet">Koden inneholder stjernene, krystallene og utseendet, men ikke navnet ditt.</p>
       <textarea id="rs-kode" rows="3" readonly aria-label="Lagringskoden din"></textarea>

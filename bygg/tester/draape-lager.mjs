@@ -18,6 +18,8 @@ for (const v of L.VERDENER) if (v.okter) {
 for (const id of Object.keys(L.BONUSKRAV)) sjekk(nr(id)?.verden === "ekstra", `bonuskravet ${id} hører ikke til et bonusbrett`);
 for (const b of BANER) if (b.verden === "ekstra") sjekk(L.BONUSKRAV[b.id], `${b.id} mangler krav`);
 
+sjekk(typeof L.testfase === "boolean", "testfase mangler"); if (L.testfase) console.log("draape-lager: MERK: TESTFASE er på, så det er ingen grense på én økt per dag");
+L.testfase = true; { const t = L.tom(), q = L.lag(BANER, maaned, t); q.fullfor("gruva"); sjekk(!q.oktHindring("gruva") && !q.oktHindring(""), "i testfasen skal det gå an å ta flere økter samme dag"); q.fullfor(""); sjekk(/i morgen/.test(q.oktHindring("")) && !q.oktHindring("gruva"), "i testfasen skal treningen gå én gang per dag, uten å stenge øktene"); } L.testfase = false;   // resten prøver reglene som gjelder etter testfasen
 // En ny elev: bare det første brettet er åpent. Brettene på Månen åpnes ett for ett.
 let h = L.tom(), r = L.lag(BANER, {}, h);
 sjekk(BANER.filter((b) => !r.stengt(b)).map((b) => b.id).join() === "ned", "en ny elev skal bare ha det første brettet");
@@ -62,5 +64,6 @@ for (const x of [null, 3, "x", [], { okter: 4, kjopt: "a", valgt: null }, { okte
 
 // Historien: første side fra start, én for hver verden, og slutten til sist
 sjekk(L.lag(BANER, {}, L.tom()).logg().map((l) => l.id).join() === "start", "historien skal begynne med én side"); sjekk(L.lag(BANER, maaned, L.tom()).logg().length === 2, "Månen skal gi en ny side");
+const f1 = Object.assign({}, ...BANER.filter((b) => L.VERDEN[b.verden].fag === "f1").map((b) => klar(b.id))), rf = L.lag(BANER, f1, L.tom()); sjekk(rf.flyr() && rf.logg().at(-1).id === "hjem" && !rf.logg().some((l) => l.id === "slutt"), "Fysikk 1 alene skal gi sin egen slutt"); sjekk(!L.lag(BANER, { ...f1, storm2: undefined }, L.tom()).flyr(), "Nordlys flyr før alt i Fysikk 1 er klart");
 const alle = Object.assign({}, ...BANER.filter((b) => b.verden !== "ekstra").map((b) => klar(b.id))); sjekk(L.lag(BANER, alle, L.tom()).logg().length === L.LOGG.length, "slutten av historien kommer ikke");
 slutt("draape-lager");

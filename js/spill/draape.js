@@ -12,7 +12,7 @@
   const trykk = { venstre: false, hoyre: false, gass: false }, slipp = () => { for (const k in trykk) trykk[k] = false; };
   // Lenken fra læreren: ?aapne=alt, eller id-ene til verdener og brett med komma mellom. Gjelder bare til siden lukkes.
   const aapnet = (new URLSearchParams(location.search).get("aapne") || "").toLowerCase().split(",").filter((x) => x === "alt" || x === "krana" || DRAAPE_LAGER.KRAN.some((k) => k.id === x) || DRAAPE_LAGER.VERDEN[x]?.okter || BANER.some((b) => b.id === x));
-  const H = DRAAPE_HANGAR.lag({ T, BANER, beste, aapnet, lagreBeste: () => lagre(LAGER, beste), sett: (m) => sett(m), meny: () => meny(), skip: () => gaa("skip"), intro: () => intro() }), R = H.regler;
+  const H = DRAAPE_HANGAR.lag({ T, BANER, beste, aapnet, lagreBeste: () => lagre(LAGER, beste), sett: (m) => sett(m), meny: () => meny(), skip: () => gaa("skip"), intro: () => intro(), hjem: () => hjem() }), R = H.regler;
   const radius = () => Math.hypot(s.x, s.y + D.TYNGDEPUNKT);   // avstanden til sentrum av planeten
   const antall = (st) => (st || []).filter(Boolean).length;
 
@@ -54,14 +54,16 @@
   // Slik bruker man det som bare finnes i fysikkpausen
   const TIPS = { skjerm: "Fallskjerm: Trykk mellomrom mens du faller, og skriv inn hvor stor den skal være.", ladning: "Endre ladningen: Trykk mellomrom, og skriv inn hvor stor den skal være.", fart: "Få nøyaktig fart: Trykk mellomrom, og skriv inn farten.", banefart: "Få nøyaktig banefart: Trykk mellomrom, og skriv inn farten.", skra: "Nøyaktig flyging: Trykk mellomrom, og skriv inn helling og tid for hvert steg.", landing: "Nøyaktig bremsing: Trykk mellomrom, og skriv inn når motoren skal starte.", tid: "Nøyaktig løft: Trykk mellomrom, og skriv inn hvor lenge motoren skal gå." };
   // Introen: første gang spillet åpnes, og fra loggboka i hangaren
-  const I = DRAAPE_INTRO.lag({ T, start: () => (R.stjerner() ? meny() : velg(BANER[0])), ferdig: () => meny() });
+  const I = DRAAPE_INTRO.lag({ T, start: () => (R.stjerner() ? meny() : velg(BANER[0])), ferdig: () => gaa("meny") });
   function intro() { bane = BANER[0]; T.settBane(bane); nullstill(); lagre("fl-draape-intro", 1); sett("intro"); I.begynn(rolig); }
+  // Avslutningen på første del, når Nordlys er reparert. Vises av seg selv neste gang eleven kommer til kartet, og fra loggboka.
+  function hjem() { nullstill(); lagre("fl-draape-hjem", 1); sett("intro"); I.begynn(rolig, "hjem"); }
   const K = DRAAPE_KART.lag({ T, BANER, beste, aapnet, H, bane: () => bane, gaa: (m) => gaa(m), krana: () => { nullstill(); KR.apne(); }, velg: (b) => { full(); velg(b); } }), KART = ["meny", "skip", "logg", "skole"];
   const KR = DRAAPE_KRANA.lag({ T, R, beste, regn, rolig, lagreBeste: () => lagre(LAGER, beste), sett: (m) => sett(m), ut: () => gaa("skip"), medLyd });
   // Til stjernekartet eller rommene i Nordlys
   function gaa(m) { nullstill(); if (m === "skip") K.visSkip(); else K.visKart(); sett(m); if (m === "meny") K.finnFram(); (m === "skip" ? $("rs-rom").querySelector("[data-rom=hangar]") : $("rs-baner").querySelector(".neste button, [data-i]")).focus({ preventScroll: true, focusVisible: false }); }
   const PANEL = { pause: "rs-regn", hangar: "rs-hangar", krana: "rs-krana" };
-  const meny = () => gaa("meny");
+  const meny = () => (R.flyr() && !hent("fl-draape-hjem", 0) ? hjem() : gaa("meny"));
   const bredde = () => (T.b > 700 && PANEL[modus] ? $(PANEL[modus]).offsetWidth : 0);   // plassen panelet tar
   const beskjed = (t) => { $("rs-beskjed").textContent = t; };
   function nullstill() { s = D.ny(bane); spor = []; logg = null; akk = 0; T.partikler = []; T.ringer = []; T.rist = 0; $("rs-graf").innerHTML = ""; }
@@ -87,9 +89,9 @@
       if (ny) beste[bane.id] = { st, t: s.t, brukt: s.brukt, kry: Math.max(kry, g?.kry || 0), spor }; else g.kry = Math.max(kry, g.kry || 0);
       lagre(LAGER, beste); const ok = (x) => (x ? "✓" : "–");
       topp = `<div class="rs-stjerner" role="img" aria-label="${antall(st)} av 3 stjerner">${st.map((x, i) => `<span class="${x ? "paa" : ""}" style="animation-delay:${0.15 + 0.22 * i}s">★</span>`).join("")}</div><h2>${ny && g ? "Ny rekord!" : antall(st) === 3 ? (bane.maal === "land" ? "Perfekt landing!" : "Perfekt!") : { land: "Landet!", lever: "Levert!", koble: "Koblet på!", ring: "Framme!", runde: "Én runde!" }[bane.maal]}</h2>`
-        + `<div class="rs-krav"><span>Drivstoff</span><b>${komma(s.brukt, 1)} s</b><span>${ok(st[1])} høyst ${komma(bane.krav.drivstoff, 1)} s</span><span>Tid</span><b>${komma(s.t, 1)} s</b><span>${ok(st[2])} høyst ${komma(bane.krav.tid, 1)} s</span><span>Krystaller</span><b>${kry} av 3</b><span></span></div>` + R.logg().filter((l) => !sider.includes(l.id)).map((l) => `<div class="rs-ny-logg"><h3>Ny side i loggboka: ${l.tittel}</h3><p>${l.tekst}</p></div>`).join("");
+        + `<div class="rs-krav"><span>Drivstoff</span><b>${komma(s.brukt, 1)} s</b><span>${ok(st[1])} høyst ${komma(bane.krav.drivstoff, 1)} s</span><span>Tid</span><b>${komma(s.t, 1)} s</b><span>${ok(st[2])} høyst ${komma(bane.krav.tid, 1)} s</span><span>Krystaller</span><b>${kry} av 3</b><span></span></div>` + R.logg().filter((l) => !sider.includes(l.id)).map((l) => `<div class="rs-ny-logg"><h3>Ny side i loggboka: ${l.tittel}</h3><p>${l.tekst}</p>${l.id === "hjem" ? `<button type="button" class="rs-knapp" id="rs-se-slutt">Se Nordlys fly</button>` : ""}</div>`).join("");
     } else { krasjer++; T.smell(s); medLyd((x) => x.smell()); topp = `<h2>Krasj!</h2><p>${GRUNN[s.grunn](s.nedslag || {})}</p>`; }
-    $("rs-slutt-innhold").innerHTML = topp; $("rs-graf-slutt").innerHTML = graf();
+    $("rs-slutt-innhold").innerHTML = topp; if ($("rs-se-slutt")) $("rs-se-slutt").onclick = hjem; $("rs-graf-slutt").innerHTML = graf();
     const n = etter(); $("rs-neste").hidden = !landet || !n; $("rs-igjen").classList.toggle("lys", landet && !!n);
     slutttid = performance.now(); sett("slutt");
   }

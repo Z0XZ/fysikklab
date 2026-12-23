@@ -1,4 +1,4 @@
-// Siste dråpe: introen som spilles første gang noen åpner spillet, og tegningen av moderskipet Nordlys.
+// Siste dråpe: introen som spilles første gang noen åpner spillet, avslutningen når Nordlys er reparert (HJEM), og tegningen av moderskipet Nordlys.
 // Fire scener på én tidslinje: reisen, treffet, Dråpen kobler fra, og månen. Den siste scenen er det første brettet, så spillet begynner der introen slutter.
 // En ny scene er en ny linje i SCENER og en gren i tegn().
 (function () {
@@ -9,6 +9,11 @@
     { fra: 6, tekst: "En meteoritt slår hull i skroget. Nesten alt drivstoffet lekker ut." },
     { fra: 13, tekst: "Bare det lille landingsfartøyet Dråpen kan fly. Du er piloten." },
     { fra: 20, tekst: "På månen under dere ligger et gammelt lager. Tanken din er nesten tom, så hver dråpe teller." },
+  ];
+  const HJEM = [
+    { fra: 0, tekst: "Plata tetter hullet. Pumpa og den nye tanken er på plass, og Dråpen er om bord." },
+    { fra: 6.5, tekst: "Motoren starter. Nordlys kan fly igjen, takket være deg." },
+    { fra: 13.5, tekst: "På vei hjem fanger radioen opp tre korte pip og ett ord: «Sørlys»." },
   ];
   const mykt = (a, b, t) => { const u = Math.max(0, Math.min(1, (t - a) / (b - a))); return u * u * (3 - 2 * u); };
 
@@ -36,17 +41,18 @@
 
   // o: { T (tegningen), start(), ferdig() }. start() kalles fra siste scene, ferdig() når introen hoppes over.
   function lag(o) {
-    const { T } = o, G = T.tegner, { c, flekk } = G, $ = (id) => document.getElementById(id); let t = 0, vist = -1, truffet = false, rolig = false;
-    const siste = SCENER.length - 1, scene = () => SCENER.reduce((n, s, i) => (t >= s.fra ? i : n), 0);
-    function vis() { const n = scene(); if (n === vist) return; vist = n; const e = $("rs-intro-tekst"); e.textContent = SCENER[n].tekst; e.style.animation = "none"; void e.offsetWidth; e.style.animation = ""; $("rs-intro-tittel").hidden = n < siste; $("rs-intro-videre").innerHTML = n < siste ? "Videre <kbd>mellomrom</kbd>" : "Start oppdraget <kbd>mellomrom</kbd>"; $("rs-intro-hopp").textContent = n < siste ? "Hopp over" : "Til menyen"; }
-    function begynn(r) { t = 0; vist = -1; truffet = false; rolig = r; T.partikler = []; T.ringer = []; T.rist = T.glimt = 0; T.forskyv = 0; vis(); $("rs-intro-videre").focus({ preventScroll: true }); }
-    const videre = () => { const n = scene(); if (n === siste) { o.start(); return; } t = SCENER[n + 1].fra; if (n + 1 !== 1) { T.partikler = []; T.ringer = []; } vis(); };
+    const { T } = o, G = T.tegner, { c, flekk } = G, $ = (id) => document.getElementById(id); let t = 0, vist = -1, truffet = false, rolig = false, film = SCENER;
+    const scene = () => film.reduce((n, s, i) => (t >= s.fra ? i : n), 0);
+    function vis() { const n = scene(), siste = film.length - 1, slutt = film === HJEM; if (n === vist) return; vist = n; const e = $("rs-intro-tekst"); e.textContent = film[n].tekst; e.style.animation = "none"; void e.offsetWidth; e.style.animation = ""; $("rs-intro-tittel").hidden = n < siste; $("rs-intro-tittel").innerHTML = slutt ? "Nordlys <span>flyr!</span>" : "Siste <span>dråpe</span>"; $("rs-intro-videre").innerHTML = n < siste ? "Videre <kbd>mellomrom</kbd>" : `${slutt ? "Til stjernekartet" : "Start oppdraget"} <kbd>mellomrom</kbd>`; $("rs-intro-hopp").hidden = slutt && n === siste; $("rs-intro-hopp").textContent = n < siste ? "Hopp over" : "Til menyen"; }
+    function begynn(r, navn) { film = navn === "hjem" ? HJEM : SCENER; t = 0; vist = -1; truffet = false; rolig = r; T.partikler = []; T.ringer = []; T.rist = T.glimt = 0; T.forskyv = 0; vis(); $("rs-intro-videre").focus({ preventScroll: true }); }
+    const videre = () => { const n = scene(); if (n === film.length - 1) { (film === HJEM ? o.ferdig : o.start)(); return; } t = film[n + 1].fra; if (n + 1 !== 1) { T.partikler = []; T.ringer = []; } vis(); };
     $("rs-intro-videre").onclick = videre; $("rs-intro-hopp").onclick = o.ferdig;
 
     function tegn(dt, s) {
+      if (film === HJEM) { tegnHjem(dt); return; }
       // Med redusert bevegelse står bildene stille, og eleven går videre selv
       if (!rolig) t = Math.min(t + dt, 60); vis(); const n = scene(), q = rolig ? [3, 9, 17, 30][n] : t;
-      if (n === siste) {   // det første brettet, med kameraet på vei ned mot skipet
+      if (n === SCENER.length - 1) {   // det første brettet, med kameraet på vei ned mot skipet
         const u = mykt(20, 27, q); T.kam = { x: 0, y: 150 - 78 * u, h: 80 + 92 * u }; T.tegn({ s, rolig: true, gass: false }); svart(1 - mykt(20, 21.2, q)); return;
       }
       G.skjerm(); const g = c.createLinearGradient(0, 0, T.b, T.h); g.addColorStop(0, "#030612"); g.addColorStop(0.6, "#0a1433"); g.addColorStop(1, "#1a1846"); c.fillStyle = g; c.fillRect(0, 0, T.b, T.h);
@@ -66,6 +72,20 @@
       G.partikler(); G.skjerm(); if (T.glimt > 0) { c.fillStyle = `rgb(255 236 200 / ${0.6 * T.glimt})`; c.fillRect(0, 0, T.b, T.h); }
       svart(Math.max(1 - mykt(0, 1.2, q), mykt(19.2, 20, q)));
     }
+    // Dråpen legger til, motoren starter, og Nordlys drar. Til slutt kommer signalet fra Sørlys.
+    function tegnHjem(dt) {
+      if (!rolig) t = Math.min(t + dt, 60); vis(); const n = scene(), q = rolig ? [5, 10, 18][n] : t, paa = mykt(6.5, 8, q), inn = mykt(0.5, 4.5, q), vei = q < 7 ? 0 : (q - 7) ** 2 * 0.9 - Math.max(0, q - 14) ** 2 * 0.9;
+      G.skjerm(); const g = c.createLinearGradient(0, 0, T.b, T.h); g.addColorStop(0, "#040818"); g.addColorStop(0.6, "#0d1c44"); g.addColorStop(1, "#2a1c50"); c.fillStyle = g; c.fillRect(0, 0, T.b, T.h);
+      c.globalCompositeOperation = "lighter"; for (const [x, y, r, f, a] of [[0.25, 0.2, 0.8, "40 220 160", 0.22], [0.55, 0.1, 0.7, "60 140 255", 0.24], [0.85, 0.7, 0.8, "190 90 220", 0.2]]) { const R = r * T.h; c.globalAlpha = a; c.drawImage(flekk(f), x * T.b - 1.6 * R, y * T.h - R, 3.2 * R, 2 * R); }
+      const fart = mykt(7, 13, q); for (let i = 0; i < 170; i++) { const z = 0.25 + 0.75 * G.tilf(i + 7), B = T.b * 1.1, x = (((G.tilf(i) * B - (q * 6 + vei * 9) * z) % B) + B) % B; c.globalAlpha = 0.35 + 0.6 * z; c.fillStyle = "#fff"; c.fillRect(x, G.tilf(i + 300) * T.h, (1.6 + 26 * fart * z) * z, 1.6 * z); } c.globalAlpha = 1; c.globalCompositeOperation = "source-over";
+      maane(T.b * 0.16 - vei * 5, T.h * 0.92, T.h * 0.36);
+      const h = Math.max(62 + 50 * mykt(5, 8, q), ((62 + 58 * mykt(5, 8, q)) * T.h) / T.b); T.kam = { x: 4 - 10 * (1 - mykt(4, 7, q)) - 16 * mykt(8, 13, q), y: -14 + 6 * mykt(4, 8, q) - 9 * mykt(13.5, 15.5, q), h }; if (paa > 0 && q < 8.5 && !rolig) T.kam.y += 0.5 * Math.sin(q * 60) * (1 - mykt(7, 8.5, q));
+      G.iMeter(); if (inn < 1) G.skip(-5, -45 + 32 * inn, 0, inn < 0.85 ? "vis" : false);
+      G.iMeter(); nordlys(G, 0, 0, 0.05 * mykt(8, 12, q), { tid: q, motor: paa, lys: 0.25 + 0.75 * mykt(4.5, 6.5, q), hull: false, luke: 1 - mykt(4.7, 6, q) });
+      c.save(); c.rotate(0.05 * mykt(8, 12, q)); c.fillStyle = "#e6ecfb"; c.strokeStyle = "#0b1024"; c.lineWidth = 0.4; c.beginPath(); c.roundRect(-28.5, 3.8, 9, 5.4, 0.7); c.fill(); c.stroke(); c.fillStyle = "#59648a"; for (const a of [-27.4, -20.6]) for (const b of [4.9, 8.1]) c.fillRect(a - 0.35, b - 0.35, 0.7, 0.7); c.restore();   // titanplata
+      if (n === 2) { G.skjerm(); const x = T.b * 0.86, y = T.h * 0.2; c.globalCompositeOperation = "lighter"; for (let i = 0; i < 3; i++) { const u = rolig ? 0.25 + i * 0.25 : ((q - 13.5) * 0.45 - i * 0.16) % 1; if (u <= 0) continue; c.globalAlpha = (1 - u) * 0.8; c.strokeStyle = "#ffd166"; c.lineWidth = 2.5; c.beginPath(); c.arc(x, y, T.h * 0.13 * u, 0, TAU); c.stroke(); } c.globalAlpha = 1; c.drawImage(flekk("255 215 130"), x - 14, y - 14, 28, 28); c.globalCompositeOperation = "source-over"; }
+      svart(1 - mykt(0, 1.2, q));
+    }
     const svart = (a) => { if (a > 0.003 && !rolig) { G.skjerm(); c.fillStyle = `rgb(2 4 12 / ${a})`; c.fillRect(0, 0, T.b, T.h); } };
     function maane(x, y, r) {
       c.save(); c.beginPath(); c.arc(x, y, r, 0, TAU); c.clip(); const g = c.createRadialGradient(x - r * 0.45, y - r * 0.5, r * 0.1, x, y, r * 1.15); g.addColorStop(0, "#e2e6fa"); g.addColorStop(0.5, "#8d94bd"); g.addColorStop(1, "#1f2447"); c.fillStyle = g; c.fillRect(x - r, y - r, 2 * r, 2 * r);
@@ -73,5 +93,5 @@
     }
     return { begynn, videre, tegn, get scene() { return scene(); } };
   }
-  window.DRAAPE_INTRO = { lag, nordlys, SCENER };
+  window.DRAAPE_INTRO = { lag, nordlys, SCENER, HJEM };
 })();

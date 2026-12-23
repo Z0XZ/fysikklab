@@ -14,12 +14,12 @@
     // ---------- Kartet: det som står under en stengt verden, og linja øverst ----------
     function laas(v) {
       const n = h.okter[v.id] || 0, krav = R.stjernekrav(), har = R.stjerner();
-      return har < krav && !n ? `<small class="gul">Krever ${krav} stjerner</small>` : `<span class="rs-prikker" role="img" aria-label="${n} av ${L.OKTER} økter er gjort">${Array.from({ length: L.OKTER }, (_, i) => `<i${i < n ? ' class="paa"' : ""}></i>`).join("")}</span><small class="gul">${har < krav ? `Krever ${krav} stjerner` : R.oktIdag() ? "Ny økt i morgen" : `Ta økt ${n + 1} av ${L.OKTER}`}</small>`;
+      return har < krav && !n ? `<small class="gul">Krever ${krav} stjerner</small>` : `<span class="rs-prikker" role="img" aria-label="${n} av ${L.OKTER} økter er gjort">${Array.from({ length: L.OKTER }, (_, i) => `<i${i < n ? ' class="paa"' : ""}></i>`).join("")}</span><small class="gul">${har < krav ? `Krever ${krav} stjerner` : R.oktIdag(v.id) ? "Ny økt i morgen" : `Ta økt ${n + 1} av ${L.OKTER}`}</small>`;
     }
     function visStatus() {
       const navn = o.aapnet.includes("alt") ? "alle brettene" : o.aapnet.map((x) => (x === "krana" ? "krana" : L.VERDEN[x]?.navn || L.KRAN.find((k) => k.id === x)?.navn) || o.BANER.find((b) => b.id === x).navn).join(", ");
       $("rs-status").innerHTML = `<span class="rs-tall"><b>★ ${R.stjerner()}</b> stjerner</span><button type="button" class="rs-knapp" id="rs-til-hangar">Hangaren ${krystall(R.saldo())}</button>`
-        + `<button type="button" class="rs-knapp lys" id="rs-til-trening"${R.oktIdag() ? " disabled" : ""}>${R.oktIdag() ? "Dagens økt er gjort" : `Dagens trening ${krystall("+" + L.LONN)}`}</button>${navn ? `<span class="rs-aapnet">Læreren har åpnet ${navn}. Det gjelder til du lukker siden.</span>` : ""}`;
+        + `<button type="button" class="rs-knapp lys" id="rs-til-trening"${R.oktIdag() ? " disabled" : ""}>${R.oktIdag() ? R.gjort() : `Dagens trening ${krystall("+" + L.LONN)}`}</button>${navn ? `<span class="rs-aapnet">Læreren har åpnet ${navn}. Det gjelder til du lukker siden.</span>` : ""}`;
       $("rs-til-hangar").onclick = hangar; $("rs-til-trening").onclick = () => skole("");
     }
 
@@ -40,7 +40,8 @@
     // Loggboka. hvor = "deler" går rett til lista over delene.
     function visLogg() {
       $("rs-sider").innerHTML = R.logg().map((l) => `<h3>${l.tittel}</h3><p>${l.tekst}</p>`).join("");
-      $("rs-deler").innerHTML = R.deler().map((d) => `<li class="${d.funnet ? "paa" : ""}"><b>${d.navn}</b> <small>${d.ombord ? "Løftet om bord med krana" : d.funnet ? "Funnet. Løft den om bord med krana." : `Klar alle brettene: ${L.VERDEN[d.verden].navn}`}</small></li>`).join("");
+      const punkt = (d) => `<li class="${d.funnet ? "paa" : ""}"><b>${d.navn}</b> <small>${d.ombord ? "Løftet om bord med krana" : d.funnet ? "Funnet. Løft den om bord med krana." : `Klar alle brettene: ${L.VERDEN[d.verden].navn}`}</small></li>`, del = (n) => R.deler().filter((d) => d.kapittel === n).map(punkt).join("");
+      $("rs-deler").innerHTML = del(1); $("rs-deler2").innerHTML = del(2); $("rs-se-hjem").hidden = !R.flyr();
       $("rs-kode").value = L.kode(o.beste, h); $("rs-kode-svar").textContent = "";
     }
     function logg(hvor) { visLogg(); o.sett("logg"); $("rs-logg").scrollTop = 0; (hvor === "deler" ? $("rs-deler-tittel") : $("rs-logg-tittel")).focus({ preventScroll: hvor !== "deler" }); }
@@ -65,8 +66,8 @@
       if (v && R.verdenApen(v) && (h.okter[v] || 0) >= L.OKTER) return;
       verden = v; $("rs-skole-tittel").textContent = v ? `Åpne «${L.VERDEN[v].navn}»: økt ${Math.min(L.OKTER, (h.okter[v] || 0) + 1)} av ${L.OKTER}` : "Dagens trening";
       const hinder = R.oktHindring(v); o.sett("skole"); $("rs-skole").scrollTop = 0; $("rs-skole-tittel").focus({ preventScroll: true });
-      if (hinder) { $("rs-skole-om").textContent = `${hinder}${R.oktIdag() ? "" : " Fly flere brett, eller slå dine egne tider."}`; $("rs-steg").innerHTML = $("opg-app").innerHTML = $("rs-skole-knapper").innerHTML = ""; return; }
-      $("rs-skole-om").textContent = `Løs ${L.PER_OKT} oppgaver. Du får ${L.LONN} krystaller når økta er ferdig. Se gjerne på hint. Ser du på løsningsforslaget, får du samme oppgave med nye tall.${v ? "" : " Treningen teller som dagens økt. Vil du heller åpne en ny verden, velger du den på kartet."}`;
+      if (hinder) { $("rs-skole-om").textContent = `${hinder}${R.oktIdag(v) ? "" : " Fly flere brett, eller slå dine egne tider."}`; $("rs-steg").innerHTML = $("opg-app").innerHTML = $("rs-skole-knapper").innerHTML = ""; return; }
+      $("rs-skole-om").textContent = `Løs ${L.PER_OKT} oppgaver. Du får ${L.LONN} krystaller når økta er ferdig. Se gjerne på hint. Ser du på løsningsforslaget, får du samme oppgave med nye tall.${v || L.testfase ? "" : " Treningen teller som dagens økt. Vil du heller åpne en ny verden, velger du den på kartet."}`;
       if (!h.okt || h.okt.verden !== v || h.okt.oppg.some((q) => !OPPG.hentMal(q.id)) || nr() < 0) { h.okt = { verden: v, oppg: R.neste(v).map((id) => ({ id, fro: OPPG.nyttFro(), ok: false })) }; lagreH(); }
       oppgave();
     }
@@ -88,10 +89,10 @@
     function ferdig() {
       const v = verden; R.fullfor(v); lagreH(); const n = v && h.okter[v], apnet = v && n >= L.OKTER, forst = apnet && o.BANER.find((b) => b.verden === v);
       $("rs-skole-tittel").textContent = apnet ? `«${L.VERDEN[v].navn}» er åpen!` : "Økta er ferdig!"; $("rs-steg").innerHTML = "";
-      $("rs-skole-om").textContent = `Du fikk ${L.LONN} krystaller.${apnet ? ` Første brett er «${forst.navn}».` : v ? ` ${n} av ${L.OKTER} økter er gjort. Du kan ta neste i morgen. Fly mens du venter: Kan du få flere stjerner?` : " I morgen kan du ta en ny."}`;
+      $("rs-skole-om").textContent = `Du fikk ${L.LONN} krystaller.${apnet ? ` Første brett er «${forst.navn}».` : v ? ` ${n} av ${L.OKTER} økter er gjort. ${L.testfase ? "Du kan ta neste med en gang." : "Du kan ta neste i morgen. Fly mens du venter: Kan du få flere stjerner?"}` : " I morgen kan du ta en ny."}`;
       $("opg-app").innerHTML = ""; knapper(["Til kartet", o.meny], ["Til hangaren", hangar, true]); $("rs-skole-tittel").focus();
     }
-    $("rs-se-intro").onclick = o.intro;
+    $("rs-se-intro").onclick = o.intro; $("rs-se-hjem").onclick = o.hjem; if (L.testfase) $("rs-takt").textContent = "så mange økter du vil mens spillet testes";
     $("rs-skole-meny").onclick = o.meny;
     return { regler: R, h, laas, visStatus, hangar, logg, skole, ut, brenner: () => prov?.gruppe === "flamme" || Math.sin(o.T.tid * 0.9) > 0.1 };
   }
