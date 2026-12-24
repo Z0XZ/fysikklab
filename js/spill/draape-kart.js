@@ -13,19 +13,21 @@
   // type er tegningen (se KLODE og stasjon). I verdener med krav til hvert brett (bonus) står brettene på hver sin klode i punkter.
   const STEDER = {
     maanen: { x: 225, y: 535, r: 74, type: "maane" }, gruva: { x: 250, y: 215, r: 58, type: "gruve" }, rommet: { x: 655, y: 145, r: 54, type: "stasjon" },
-    stormen: { x: 905, y: 285, r: 64, type: "storm" }, magnet: { x: 680, y: 572, r: 50, type: "magnet" }, planet: { x: 965, y: 556, r: 60, type: "planet" },
+    stormen: { x: 905, y: 285, r: 64, type: "storm" }, magnet: { x: 680, y: 572, r: 50, type: "magnet" }, planet: { x: 965, y: 556, r: 60, type: "rust" },
     uke: { x: 440, y: 92, r: 34, type: "komet" },   // ukens oppdrag er ikke en verden, men har sin plass på kartet
-    ekstra: { x: 1220, y: 300, r: 40, punkter: { ekstra1: [1195, 205, 40, "maane"], ekstra2: [1262, 420, 46, "magnet"], ekstra3: [1185, 600, 38, "is"] } },
+    ekstra: { x: 1220, y: 300, r: 40, punkter: { ekstra1: [1195, 205, 40, "maane"], ekstra2: [1262, 420, 46, "nordlys"], ekstra3: [1185, 600, 38, "is"] } },
   };
-  // Fargene til klodene: lys side, midten, skyggesiden og gløden
+  // Fargene til klodene: lys side, midten, skyggesiden og gløden. Overflata males av klode() i draape-landskap.js, og fargene her vises til den er klar.
   const KLODE = {
     maane: ["#e6eafc", "#8d94bd", "#1f2447", "150 170 230"], gruve: ["#e8b074", "#8a5428", "#26120a", "255 160 80"], storm: ["#ffeaa8", "#c39a3e", "#3d2c10", "255 220 110"],
-    magnet: ["#b8ffe2", "#279a74", "#06281e", "80 255 180"], planet: ["#ffc79a", "#c0603f", "#3a1530", "255 130 110"], is: ["#dff4ff", "#4a8ac0", "#122250", "110 180 255"],
+    magnet: ["#b8ffe2", "#279a74", "#06281e", "80 255 180"], rust: ["#ffc79a", "#c0603f", "#3a1530", "255 130 110"], is: ["#dff4ff", "#4a8ac0", "#122250", "110 180 255"],
+    nordlys: ["#d6ffe8", "#5c9c84", "#12302a", "110 255 190"],
   };
 
   function lag(o) {   // o: { T, BANER, beste, aapnet, H (hangaren), krana(), velg(bane), gaa(modus), bane() }
     const { T, BANER, beste, H } = o, R = H.regler, G = T.tegner, { flekk, tilf } = G, $ = (id) => document.getElementById(id), brett = (v) => BANER.filter((b) => b.verden === v);
-    const lerret = document.createElement("canvas"); let c = G.c, k = 1, ox = 0, oy = 0, nokkel = "", mot = null, tid = 0;
+    const lerret = document.createElement("canvas"); let c = G.c, k = 1, ox = 0, oy = 0, nokkel = "", mot = null, tid = 0, himmel = null;
+    const LA = window.DRAAPE_LANDSKAP, malte = {}, venter = [];   // malte: bildene av klodene. venter: de som skal males, én i hvert bilde, så kartet vises med en gang
     const skip = { x: NORDLYS.x - 60, y: NORDLYS.y + 112, v: 0, fart: 0 };
 
     // ---------- Tegnehjelp (i enheter på flaten, y nedover) ----------
@@ -38,22 +40,25 @@
 
     function klode(x, y, r, type, dim) {
       const P = KLODE[type]; lys(x, y, r * 1.9, P[3], dim ? 0.18 : 0.5); c.save(); c.beginPath(); c.arc(x, y, r, 0, TAU); c.clip(); const g = c.createRadialGradient(x - r * 0.45, y - r * 0.5, r * 0.1, x, y, r * 1.15); g.addColorStop(0, P[0]); g.addColorStop(0.5, P[1]); g.addColorStop(1, P[2]); c.fillStyle = g; c.fillRect(x - r, y - r, 2 * r, 2 * r);
-      if (type === "maane") for (let i = 0; i < 16; i++) { const a = tilf(i + 11) * TAU, d = Math.sqrt(tilf(i + 50)) * 0.9 * r; c.fillStyle = "rgb(30 35 75 / .3)"; c.beginPath(); c.arc(x + Math.cos(a) * d, y + Math.sin(a) * d, (0.05 + 0.13 * tilf(i + 90) ** 2) * r, 0, TAU); c.fill(); }
-      else if (type === "gruve") {
-        for (let i = 0; i < 7; i++) { const a = (i * TAU) / 7 + tilf(i), u = x + Math.cos(a) * r * 0.34, v = y + Math.sin(a) * r * 0.3; c.strokeStyle = "rgb(255 190 90 / .8)"; c.lineWidth = r * 0.03; c.beginPath(); c.moveTo(u, v); for (let j = 1; j < 5; j++) c.lineTo(u + Math.cos(a + 0.7 * (tilf(i * 5 + j) - 0.5)) * r * 0.14 * j, v + Math.sin(a + 0.7 * (tilf(i * 7 + j) - 0.5)) * r * 0.14 * j); c.stroke(); }
-        c.fillStyle = "#140903"; c.beginPath(); c.ellipse(x, y, r * 0.3, r * 0.23, 0, 0, TAU); c.fill(); lys(x, y + r * 0.05, r * 0.36, "255 170 70", 0.7);
-      } else if (type === "storm") { for (let i = 0; i < 9; i++) { c.strokeStyle = `rgb(255 250 220 / ${0.12 + 0.3 * tilf(i)})`; c.lineWidth = r * (0.06 + 0.1 * tilf(i + 5)); c.beginPath(); for (let j = -10; j <= 10; j++) c.lineTo(x + (j / 10) * r, y - r + (i + 0.6) * r * 0.23 + r * 0.05 * Math.sin(j * 0.6 + i * 2)); c.stroke(); } c.fillStyle = "#7a5518"; c.beginPath(); c.ellipse(x + r * 0.3, y + r * 0.3, r * 0.28, r * 0.15, 0, 0, TAU); c.fill(); }
-      else if (type === "magnet") for (let i = 0; i < 9; i++) { const a = tilf(i + 60) * TAU, d = tilf(i + 70) * 0.8 * r, u = x + Math.cos(a) * d, v = y + Math.sin(a) * d; c.fillStyle = "rgb(190 255 230 / .65)"; c.beginPath(); c.moveTo(u, v - r * 0.13); c.lineTo(u + r * 0.05, v); c.lineTo(u, v + r * 0.06); c.lineTo(u - r * 0.05, v); c.fill(); }
-      else for (let i = 0; i < 8; i++) { c.fillStyle = type === "is" ? "rgb(235 250 255 / .4)" : "rgb(90 30 60 / .3)"; c.beginPath(); c.ellipse(x + (tilf(i + 3) - 0.5) * 1.7 * r, y + (tilf(i + 13) - 0.5) * 1.7 * r, r * (0.12 + 0.25 * tilf(i + 23)), r * 0.09, 0.2, 0, TAU); c.fill(); }
+      const N = r > 100 ? 640 : 320, id = type + N; if (malte[id]) { c.imageSmoothingQuality = "high"; c.drawImage(malte[id], x - r, y - r, 2 * r, 2 * r); } else if (!venter.some((q) => q.id === id)) venter.push({ id, type, N });
       if (dim) { c.fillStyle = "rgb(8 12 30 / .52)"; c.fillRect(x - r, y - r, 2 * r, 2 * r); } c.restore();
       if (type === "magnet") { c.strokeStyle = `rgb(120 255 200 / ${dim ? 0.3 : 0.5})`; c.lineWidth = 1.5; for (const q of [1.35, 1.75]) for (const m of [-1, 1]) { c.beginPath(); c.ellipse(x + m * r * q * 0.52, y, r * q * 0.52, r * q * 0.8, 0, 0, TAU); c.stroke(); } }
-      if (type === "planet") { c.strokeStyle = `rgb(255 205 150 / ${dim ? 0.35 : 0.7})`; c.lineWidth = r * 0.09; c.beginPath(); c.ellipse(x, y, r * 1.6, r * 0.42, -0.3, -0.35, Math.PI + 0.35); c.stroke(); }
+if (type === "rust") bane(x, y, r, dim);
     }
+    // Den lille stasjonen går i bane rundt planeten. Halve banen er skjult bak den.
+    function bane(x, y, r, dim) {
+      c.save(); c.translate(x, y); c.rotate(-0.35); c.strokeStyle = `rgb(255 205 150 / ${dim ? 0.35 : 0.75})`; c.lineWidth = 1.6; c.setLineDash([5, 5]); c.beginPath(); c.ellipse(0, 0, r * 1.55, r * 0.42, 0, -0.42, Math.PI + 0.42); c.stroke(); c.setLineDash([]);
+      const q = LA.banestasjon(), m = 0.055 * r, a = 0.62; c.translate(r * 1.55 * Math.cos(a), r * 0.42 * Math.sin(a)); c.rotate(0.6); if (dim) c.globalAlpha = 0.6; c.drawImage(q.k, q.u[0] * m, -q.u[3] * m, (q.u[1] - q.u[0]) * m, (q.u[3] - q.u[2]) * m); c.restore();
+    }
+    // Romstasjonen fra brettene, med en port på hver side og solceller på lange armer
     function stasjon(x, y, r, dim) {
-      lys(x, y, r * 1.8, "110 160 255", 0.45); c.save(); c.translate(x, y); c.rotate(-0.25); if (dim) c.globalAlpha = 0.6; const m = c.createLinearGradient(0, -r, 0, r); m.addColorStop(0, "#f4f7ff"); m.addColorStop(1, "#59648a");
-      for (const q of [-1, 1]) { const a = q > 0 ? r * 0.75 : -r * 1.65; boks(a, -r * 0.3, r * 0.9, r * 0.6, 3, "#2c5fb8", "#0b1024", 2); c.strokeStyle = "rgb(255 255 255 / .35)"; c.lineWidth = 1; for (let i = 1; i < 4; i++) { c.beginPath(); c.moveTo(a + i * r * 0.225, -r * 0.3); c.lineTo(a + i * r * 0.225, r * 0.3); c.stroke(); } }
-      c.strokeStyle = m; c.lineWidth = r * 0.17; c.beginPath(); c.arc(0, 0, r * 0.75, 0, TAU); c.stroke(); boks(-r * 0.8, -r * 0.07, r * 1.6, r * 0.14, 2, "#aab4cf"); boks(-r * 0.07, -r * 0.8, r * 0.14, r * 1.6, 2, "#aab4cf"); c.fillStyle = m; c.beginPath(); c.arc(0, 0, r * 0.28, 0, TAU); c.fill();
-      c.fillStyle = "#ffe9a8"; for (let i = 0; i < 12; i++) { c.beginPath(); c.arc(Math.cos((i * TAU) / 12) * r * 0.75, Math.sin((i * TAU) / 12) * r * 0.75, r * 0.04, 0, TAU); c.fill(); } c.restore();
+      const q = LA.romstasjon(), m = r / 74; lys(x, y, r * 1.8, "110 160 255", 0.45); c.save(); c.translate(x, y); c.rotate(-0.14); c.scale(m, m); c.imageSmoothingQuality = "high";
+      for (const s of [-1, 1]) for (const v of [-30, 30]) {
+        boks(s > 0 ? 40 : -128, v - 1.6, 88, 3.2, 1, "#8c97b8"); const a = s > 0 ? 66 : -126, g = c.createLinearGradient(a, v - 15, a + 60, v + 15); g.addColorStop(0, "#5a92ee"); g.addColorStop(0.5, "#234a9c"); g.addColorStop(1, "#101f4c"); boks(a, v - 15, 60, 30, 2, g, "#0b1024", 2);
+        c.strokeStyle = "rgb(190 215 255 / .5)"; c.lineWidth = 1; c.beginPath(); for (let i = 1; i < 6; i++) { c.moveTo(a + i * 10, v - 15); c.lineTo(a + i * 10, v + 15); } c.moveTo(a, v); c.lineTo(a + 60, v); c.stroke();
+      }
+      for (const s of [1, -1]) { c.save(); c.scale(s, 1); c.beginPath(); c.rect(-61, -60, 61.5, 120); c.clip(); c.drawImage(q.k, -56 + q.u[0], -q.u[3], q.u[1] - q.u[0], q.u[3] - q.u[2]); c.restore(); }
+      const g = c.createLinearGradient(-50, -48, 50, 48); g.addColorStop(0.3, "rgb(6 10 32 / 0)"); g.addColorStop(1, "rgb(6 10 32 / .6)"); boks(-56, -48, 112, 96, 6, g); if (dim) for (const [a, d, e, h] of [[-56, -48, 112, 96], [-126, -45, 60, 30], [-126, 15, 60, 30], [66, -45, 60, 30], [66, 15, 60, 30]]) boks(a, d, e, h, 4, "rgb(8 12 30 / .45)"); c.restore();
     }
     function komet(x, y, r, dim) {
       c.save(); if (dim) c.globalAlpha = 0.45; c.globalCompositeOperation = "lighter"; for (const [b, l, f] of [[1, 4.6, "90 190 255"], [0.6, 3.6, "190 235 255"]]) { const g = c.createLinearGradient(x, y, x + l * r, y - l * r * 0.32); g.addColorStop(0, `rgb(${f} / .6)`); g.addColorStop(1, `rgb(${f} / 0)`); c.fillStyle = g; c.beginPath(); c.moveTo(x - 0.2 * r, y - b * r * 0.7); c.lineTo(x + l * r, y - l * r * 0.32); c.lineTo(x + 0.2 * r, y + b * r * 0.7); c.fill(); }
@@ -68,8 +73,12 @@
     }
 
     // ---------- Stjernekartet ----------
+    function stjernehimmel() {   // samme himmel som på Romstasjonen
+      if (himmel?.b !== T.b || himmel.h !== T.h) himmel = { b: T.b, h: T.h, k: LA.himmel({ rom: true, topp: "#050a1c", midt: "#0b1738", bunn: "#1a1440", sky: "#3f62d0", taake: "#8a5ad0" }, T.b, T.h, flekk) };
+      c.setTransform(T.px, 0, 0, T.px, 0, 0); c.drawImage(himmel.k, -T.b * 0.125, 0, T.b * 1.25, T.h); c.fillStyle = "#fff"; for (let i = 0; i < 90; i++) { c.globalAlpha = 0.4 + 0.6 * tilf(i + 4); c.beginPath(); c.arc(tilf(i) * T.b, tilf(i + 500) * T.h, 0.5 + 1.1 * tilf(i + 900) ** 3, 0, TAU); c.fill(); } c.globalAlpha = 1; enhet();
+    }
     function tegnKart() {
-      rommet_("#050a1c", "#0c1a40", "#1c1440"); lys(340, 270, 430, "40 190 160", 0.16); lys(850, 190, 480, "70 110 255", 0.2); lys(1090, 610, 420, "170 70 220", 0.2);
+      stjernehimmel(); lys(340, 270, 430, "40 190 160", 0.16); lys(850, 190, 480, "70 110 255", 0.2); lys(1090, 610, 420, "170 70 220", 0.2);
       c.strokeStyle = "rgb(127 231 255 / .07)"; c.lineWidth = 1; for (let r = 170; r < FLATE.kart.b * 0.65; r += 130) { c.beginPath(); c.ellipse(NORDLYS.x, NORDLYS.y, r, r * 0.6, 0, 0, TAU); c.stroke(); }
       for (const v of L.VERDENER) { const p = STEDER[v.id]; if (!p.punkter) rute(p, R.verdenApen(v.id) ? "rgb(255 209 102 / .9)" : "rgb(150 170 220 / .4)", 2.5); }
       lys(NORDLYS.x, NORDLYS.y, 200, "90 160 255", 0.45); c.save(); c.translate(NORDLYS.x, NORDLYS.y); c.scale(1.75, -1.75); window.DRAAPE_INTRO.nordlys({ c, flekk }, 0, 0, 0.08, { tid: 1, motor: R.flyr() ? 1 : 0, lys: 0.9, hull: !R.verdenKlar("gruva"), luke: 1 }); c.restore();
@@ -121,6 +130,7 @@
     }
     function tegn(dt, modus, rolig) {
       const kart = modus === "meny" || modus === "skole"; tid += dt; if (modus === "meny" || modus === "skip") maal(kart ? "kart" : "skip", kart ? "rs-baner" : "rs-rom");
+      const ny = venter.shift(); if (ny) { malte[ny.id] = LA.klode(ny.type, KLODE[ny.type][3].split(" ").map(Number), ny.N); nokkel = ""; }
       const n = [kart, k, ox, oy, T.b, T.h, T.px, BANER.map((b) => (R.stengt(b) ? 0 : beste[b.id] ? 2 : 1)).join(""), R.deler().map((d) => +d.funnet).join(""), R.ukeStengt()].join();
       if (n !== nokkel) { nokkel = n; lerret.width = T.lerret.width; lerret.height = T.lerret.height; c = lerret.getContext("2d"); (kart ? tegnKart : tegnSkip)(); c = G.c; }
       c.setTransform(1, 0, 0, 1, 0, 0); c.globalAlpha = 1; c.globalCompositeOperation = "source-over"; c.drawImage(lerret, 0, 0); enhet();

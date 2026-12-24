@@ -147,25 +147,39 @@
   const tall3 = (f) => f.split(" ").map(Number), kloder = {};
   // Støy på ei kule: tre flate bilder som blandes etter hvilken vei flata peker, så ingen poler blir klemt sammen
   const kule = (x, y, z, f, n, d = 0) => z * z * fler(x * f + 50 + d, y * f + 50, n) + x * x * fler(y * f + 90, z * f + 20 + d, n) + y * y * fler(z * f + 10 + d, x * f + 130, n);
-  function klode(type, luft) {   // "rust": ørken og basalt med glødende sprekker på nattsida. "is": is med mørke sprekker.
-    if (kloder[type]) return kloder[type];
-    const N = 540, k = lerret(N, N), c = k.getContext("2d"), bilde = c.createImageData(N, N), p = bilde.data, H = new Float32Array(N * N), F = new Float32Array(N * N), rust = type === "rust", glatt = (a, b, x) => { const u = Math.max(0, Math.min(1, (x - a) / (b - a))); return u * u * (3 - 2 * u); };
-    const kr = Array.from({ length: rust ? 34 : 12 }, (_, i) => { const a = tilf(i + 11) * TAU, q = Math.sqrt(tilf(i + 51)) * 0.93, z = Math.sqrt(1 - q * q); return [q * Math.cos(a), q * Math.sin(a), z, 0.035 + 0.13 * tilf(i + 91) ** 3]; });
+  // Klodene. farger: høyde og farge fra lavest til høyest, f: hvor fine formene er, kr: antall kratere, dyp: hvor dype de er, rel: hvor sterkt lyset følger
+  // formene. sprekk gir 0–1 der det er sprekker, og glo er fargen de lyser med (alltid: også på dagsida). form endrer høyden, og lys gir ekstra lys.
+  const glatt = (a, b, x) => { const u = Math.max(0, Math.min(1, (x - a) / (b - a))); return u * u * (3 - 2 * u); };
+  const aas = (x, y, z, f, n, d, m) => 1 - Math.abs(kule(x, y, z, f, n, d) - m) * 2, grop = (x, y) => { const a = Math.atan2(y + 0.04, x + 0.06); return Math.hypot(x + 0.06, (y + 0.04) * 1.2) / (0.4 + 0.035 * Math.sin(3 * a + 1) + 0.03 * Math.sin(5 * a)); };   // dagbruddet er litt ujevnt
+  const KLODER = {
+    rust: { farger: [[0.3, 58, 26, 34], [0.44, 122, 52, 38], [0.54, 190, 96, 56], [0.68, 236, 178, 122]], f: 3.1, kr: 34, dyp: 0.55, rel: 7, sprekk: (x, y, z, v) => glatt(0.962, 0.995, aas(x + v * 0.25, y, z, 4.2, 4, 77, 0.47)), spdyp: 0.05, spfarge: [40, 14, 18, 0.7], glo: [255, 96, 24], hvit: [246, 226, 214] },
+    is: { farger: [[0.3, 70, 124, 178], [0.46, 134, 186, 222], [0.58, 206, 230, 244], [0.72, 244, 250, 255]], f: 2.3, kr: 12, dyp: 0.3, rel: 5, sprekk: (x, y, z, v) => Math.max(glatt(0.955, 0.99, aas(x + v * 0.25, y, z, 3.4, 3, 77, 0.47)), 0.6 * glatt(0.97, 0.995, aas(x, y + v * 0.3, z, 6.5, 2, 133, 0.38))), spdyp: 0.025, spfarge: [44, 74, 128, 0.72] },
+    maane: { farger: [[0.32, 74, 78, 116], [0.45, 116, 121, 160], [0.55, 172, 177, 208], [0.7, 226, 230, 248]], f: 1.7, kr: 95, dyp: 1.5, rel: 5 },
+    gruve: { farger: [[0.1, 26, 13, 7], [0.36, 78, 45, 24], [0.5, 142, 88, 46], [0.7, 224, 168, 104]], f: 3.4, kr: 22, dyp: 0.5, rel: 7, sprekk: (x, y, z, v) => glatt(0.965, 0.995, aas(x + v * 0.3, y, z, 3.8, 3, 41, 0.47)) * glatt(0.95, 1.25, grop(x, y)), spdyp: 0.02, spfarge: [255, 196, 96, 0.75], glo: [235, 150, 50], alltid: 0.3,
+      form: (h, x, y) => { const q = grop(x, y); return q < 1 ? Math.min(h, 0.5) * 0.5 + 0.22 - 0.34 * (Math.ceil((1 - q) * 5) / 5) : h + 0.08 * Math.max(0, 1 - (q - 1) * 6); }, lys: (x, y) => [255, 160, 62, 0.62 * (1 - glatt(0, 0.62, grop(x, y)))] },   // dagbruddet, med avsatser og lys i bunnen
+    storm: { farger: [[0.2, 92, 60, 26], [0.4, 158, 112, 52], [0.55, 214, 166, 86], [0.75, 255, 236, 186]], f: 2, kr: 0, dyp: 0, rel: 2.2,
+      form: (h, x, y, z, v) => { const a = (x - 0.3) / 0.3, b = (y + 0.3) / 0.16, q = Math.hypot(a, b), m = 0.48 + 0.15 * Math.sin(y * 13 + v * 5) + 0.75 * (fler(x * 1.7 + v * 1.4 + 30, y * 8 + v * 3 + 40, 5) - 0.48); return q < 1.25 ? m + (0.34 + 0.13 * Math.sin(q * 9 - 2 * Math.atan2(b, a)) - m) * (1 - glatt(0.75, 1.25, q)) : m; } },
+    magnet: { farger: [[0.32, 8, 40, 32], [0.45, 22, 92, 70], [0.56, 56, 158, 120], [0.7, 176, 244, 212]], f: 3.2, kr: 16, dyp: 0.45, rel: 7, sprekk: (x, y, z, v) => glatt(0.95, 0.99, aas(x + v * 0.3, y, z, 3.6, 3, 21, 0.47)), spdyp: 0.03, spfarge: [150, 255, 215, 0.6], glo: [70, 235, 170], alltid: 0.35 },
+    nordlys: { farger: [[0.32, 26, 66, 58], [0.45, 52, 112, 94], [0.56, 104, 168, 142], [0.7, 190, 236, 214]], f: 1.9, kr: 60, dyp: 1.3, rel: 5, lys: (x, y, z, v) => { const p = 0.86 * y + 0.51 * z + v * 0.16; return [90, 255, 170, 0.8 * glatt(0.74, 0.83, p) * (1 - glatt(0.84, 0.93, p)) * (0.45 + 0.9 * stoy(Math.atan2(x, z) * 9 + 60, 3.5, 255))]; } },
+  };
+  function klode(type, luft, N = 540) {
+    const id = type + N; if (kloder[id]) return kloder[id];
+    const o = KLODER[type], k = lerret(N, N), c = k.getContext("2d"), bilde = c.createImageData(N, N), p = bilde.data, H = new Float32Array(N * N), F = new Float32Array(N * N), V = new Float32Array(N * N), K = o.farger, tett = N / 540;
+    const kr = Array.from({ length: o.kr }, (_, i) => { const a = tilf(i + 11) * TAU, q = Math.sqrt(tilf(i + 51)) * 0.93, z = Math.sqrt(1 - q * q); return [q * Math.cos(a), q * Math.sin(a), z, 0.035 + 0.13 * tilf(i + 91) ** 3]; });
     const sted = (i, j) => { let u = (2 * i + 1) / N - 1, v = 1 - (2 * j + 1) / N; const d = Math.hypot(u, v); if (d > 0.9999) { u /= d * 1.0001; v /= d * 1.0001; } return [u, v, Math.sqrt(Math.max(0, 1 - u * u - v * v)), d]; };
     for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) {
-      const [x, y, z, d] = sted(i, j), w = i + j * N; if (d > 1.02) continue; const vri = kule(x, y, z, 2.2, 3, 200) - 0.5; let h = kule(x + vri * 0.5, y + vri * 0.4, z, rust ? 3.1 : 2.3, 6);
-      const ri = 1 - Math.abs(kule(x + vri * 0.25, y, z, rust ? 4.2 : 3.4, rust ? 4 : 3, 77) - 0.47) * 2, ri2 = 1 - Math.abs(kule(x, y + vri * 0.3, z, 6.5, 2, 133) - 0.38) * 2; F[w] = rust ? glatt(0.962, 0.995, ri) : Math.max(glatt(0.955, 0.99, ri), 0.6 * glatt(0.97, 0.995, ri2)); h -= F[w] * (rust ? 0.05 : 0.025);
-      for (const [a, b, e, s] of kr) { const q = Math.hypot(x - a, y - b, z - e) / s; if (q < 1.5) h += s * (q < 1 ? q * q - 0.8 : 0.2 * (3 - 2 * q)) * (rust ? 0.55 : 0.3); } H[w] = h;
+      const [x, y, z, d] = sted(i, j), w = i + j * N; if (d > 1.02) continue; const vri = (V[w] = kule(x, y, z, 2.2, 3, 200) - 0.5); let h = kule(x + vri * 0.5, y + vri * 0.4, z, o.f, 6);
+      if (o.sprekk) { F[w] = o.sprekk(x, y, z, vri); h -= F[w] * o.spdyp; }
+      for (const [a, b, e, s] of kr) { const m = x - a; if (m > 1.5 * s || m < -1.5 * s) continue; const q = Math.hypot(m, y - b, z - e) / s; if (q < 1.5) h += s * (q < 1 ? q * q - 0.8 : 0.2 * (3 - 2 * q)) * o.dyp; } H[w] = o.form ? o.form(h, x, y, z, vri) : h;
     }
-    const RUST = [[0.3, 58, 26, 34], [0.44, 122, 52, 38], [0.54, 190, 96, 56], [0.68, 236, 178, 122]], IS = [[0.3, 70, 124, 178], [0.46, 134, 186, 222], [0.58, 206, 230, 244], [0.72, 244, 250, 255]], K = rust ? RUST : IS;
     const farge = (h) => { let n = 1; while (n < K.length - 1 && h > K[n][0]) n++; const u = Math.max(0, Math.min(1, (h - K[n - 1][0]) / (K[n][0] - K[n - 1][0]))); return [1, 2, 3].map((q) => K[n - 1][q] + (K[n][q] - K[n - 1][q]) * u); };
     for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) {
-      const [x, y, z, d] = sted(i, j), w = i + j * N; if (d > 1.02) continue; const h = H[w], rel = i < N - 2 && j < N - 2 && d < 0.985 ? (H[w + 2] - h) * 0.6 + (H[w + 2 * N] - h) * 0.8 : 0;
-      let f = farge(h); if (rust && y > 0.8) { const is = glatt(0.86, 0.93, y + (h - 0.5) * 0.35); f = f.map((q, n) => q + ([246, 226, 214][n] - q) * is); } if (!rust) f = f.map((q, n) => q + ([44, 74, 128][n] - q) * F[w] * 0.72); else f = f.map((q, n) => q + ([40, 14, 18][n] - q) * F[w] * 0.7);
-      const l = -0.55 * x + 0.55 * y + 0.63 * z + rel * (rust ? 7 : 5), dag = 0.07 + 0.98 * glatt(-0.12, 0.92, l), natt = 1 - glatt(-0.12, 0.32, l), rand = (1 - z) ** 2.6 * glatt(-0.25, 0.7, l) * 0.85, glo = rust ? F[w] * natt * (0.35 + 0.9 * kule(x, y, z, 5, 2, 300)) : 0;
-      const o = w * 4; p[o] = f[0] * dag + luft[0] * rand + 255 * glo; p[o + 1] = f[1] * dag + luft[1] * rand + 96 * glo; p[o + 2] = f[2] * dag + luft[2] * rand + 24 * glo + 8; p[o + 3] = 255;
+      const [x, y, z, d] = sted(i, j), w = i + j * N; if (d > 1.02) continue; const h = H[w], rel = i < N - 2 && j < N - 2 && d < 0.985 ? ((H[w + 2] - h) * 0.6 + (H[w + 2 * N] - h) * 0.8) * tett : 0;
+      let f = farge(h); if (o.hvit && y > 0.8) { const is = glatt(0.86, 0.93, y + (h - 0.5) * 0.35); f = f.map((q, n) => q + (o.hvit[n] - q) * is); } if (o.sprekk) f = f.map((q, n) => q + (o.spfarge[n] - q) * F[w] * o.spfarge[3]);
+      const l = -0.55 * x + 0.55 * y + 0.63 * z + rel * o.rel, dag = 0.07 + 0.98 * glatt(-0.12, 0.92, l), natt = 1 - glatt(-0.12, 0.32, l), rand = (1 - z) ** 2.6 * glatt(-0.25, 0.7, l) * 0.85, glo = o.glo ? F[w] * Math.max(natt, o.alltid || 0) * (0.35 + 0.9 * kule(x, y, z, 5, 2, 300)) : 0, e = o.lys?.(x, y, z, V[w]), q = w * 4;
+      for (let n = 0; n < 3; n++) p[q + n] = f[n] * dag + luft[n] * rand + (glo ? o.glo[n] * glo : 0) + (e ? e[n] * e[3] : 0) + (n === 2 ? 8 : 0); p[q + 3] = 255;
     }
-    c.putImageData(bilde, 0, 0); return (kloder[type] = k);
+    c.putImageData(bilde, 0, 0); return (kloder[id] = k);
   }
   // Rester av gruvedrift på veggen i sjakta: stige, bjelker og skinner for heisen
   function stillas(c) {
@@ -384,5 +398,5 @@
   const TING = { ekstra2: [[-98, mast], [-58, mast], [58, mast], [100, mast]],  ned: [[-43, flagg], [75, kjoretoy], [38, kasser]], fjell: [[-14, flagg], [150, kjoretoy]], sjakt: [[148, kjoretoy]], ekstra1: [[-46, flagg], [116, kjoretoy]], storm1: [[-42, vaerstasjon], [41, pose(0)]], storm2: [[-58, pose(-11)], [175, pose(0)]] };
   const paaBakken = (b) => (TING[grunnbrett(b)] || []).map(([x, tegn]) => ({ x, y: Y(b.terreng, x), v: [vaerstasjon].includes(tegn) || tegn.length > 1 && tegn !== kjoretoy ? 0 : Math.atan2(Y(b.terreng, x + 2) - Y(b.terreng, x - 2), 4), tegn }));
 
-  window.DRAAPE_LANDSKAP = { rekker, brett, himmel, jord, paaBakken, stein, skyer, lyn, regn, romstasjon, modul, banestasjon };
+  window.DRAAPE_LANDSKAP = { rekker, brett, himmel, jord, paaBakken, stein, skyer, lyn, regn, romstasjon, modul, banestasjon, klode };
 })();
