@@ -356,15 +356,12 @@
       if (t.glimt > 0 && !o.rolig) { c.fillStyle = `rgb(255 236 200 / ${0.5 * t.glimt})`; c.fillRect(0, 0, t.b, t.h); }
       t.kam = kam;
     };
-    // Hangaren: Dråpen henger i krana foran en vegg med lamper. Flammen brenner svakt når flamme er sann.
+    // Hangaren: Dråpen henger i krana foran porten ut mot rommet (bakgrunnen er i draape-interior.js). Flammen brenner svakt når flamme er sann.
     t.hangar = (brenn) => {
-      if (!t.b) return; t.kam = { x: 0, y: 11.5, h: 25 }; skjerm(); let g = c.createLinearGradient(0, 0, 0, t.h); g.addColorStop(0, "#0a1024"); g.addColorStop(1, "#222c52"); c.fillStyle = g; c.fillRect(0, 0, t.b, t.h);
-      iMeter(); const b = (t.b / t.h) * 25;
-      for (let x = -Math.ceil(b / 7) * 7; x < b; x += 7) { c.fillStyle = "rgb(140 165 220 / .06)"; c.fillRect(x + 0.2, 3, 6.6, 9.5); c.fillRect(x + 0.2, 13, 6.6, 12); c.fillStyle = "rgb(140 165 220 / .1)"; c.fillRect(x - 0.12, 2, 0.24, 24); }
-      g = c.createLinearGradient(0, 2, 0, -2); g.addColorStop(0, "#46527c"); g.addColorStop(1, "#141b36"); c.fillStyle = g; c.fillRect(-b, -3, 2 * b, 5); c.fillStyle = "#ffcd5a"; for (let x = -b; x < b; x += 2.4) mangekant("#ffcd5a", [x, 2], [x + 1.2, 2], [x + 0.8, 1.6], [x - 0.4, 1.6]);
-      c.globalCompositeOperation = "lighter"; for (const x of [-9, 9]) { g = c.createLinearGradient(x, 24, 0, 2); g.addColorStop(0, "rgb(190 215 255 / .3)"); g.addColorStop(1, "rgb(190 215 255 / .03)"); c.fillStyle = g; c.beginPath(); c.moveTo(x - 0.7, 24); c.lineTo(x + 0.7, 24); c.lineTo(x > 0 ? 2 : 6, 2); c.lineTo(x > 0 ? -6 : -2, 2); c.fill(); }
-      c.globalAlpha = 0.5; c.drawImage(flekk("120 160 255"), -11, 1, 22, 22); if (brenn) c.drawImage(flekk(flamme()[0]), -9, -3, 18, 11); c.globalAlpha = 1; c.globalCompositeOperation = "source-over";
-      const y = 9.5 + 0.12 * Math.sin(t.tid * 1.3); c.strokeStyle = "#0b1024"; c.lineWidth = 0.35; for (const m of [-1, 1]) { c.beginPath(); c.moveTo(m * 1.9, y + 5); c.lineTo(m * 0.7, 21.6); c.stroke(); } c.fillStyle = "#525c7c"; c.fillRect(-1.4, 21.3, 2.8, 1.1); c.fillRect(-0.25, 22, 0.5, 4);
+      if (!t.b) return; const I = window.DRAAPE_INTERIOR; t.kam = { x: 0, y: 11.5, h: 25 }; let g; iMeter();
+      (t.hangarbilde ||= I.fast())(c, "hangar" + t.forskyv, (d) => I.hangar(d, flekk, Math.max(X(0), t.b - X(0)) / k() + 1));
+      c.globalCompositeOperation = "lighter"; c.globalAlpha = 0.28; c.drawImage(flekk("120 160 255"), -9, 2, 18, 18); if (brenn) { c.globalAlpha = 0.5; c.drawImage(flekk(flamme()[0]), -9, -3, 18, 11); } c.globalAlpha = 1; c.globalCompositeOperation = "source-over";
+      const y = 9.5 + 0.12 * Math.sin(t.tid * 1.3); c.strokeStyle = "#0b1024"; c.lineWidth = 0.35; for (const m of [-1, 1]) { c.beginPath(); c.moveTo(m * 1.9, y + 5); c.lineTo(m * 0.7, 21.6); c.stroke(); } c.strokeStyle = "#8c9ac6"; c.lineWidth = 0.15; for (const m of [-1, 1]) { c.beginPath(); c.moveTo(m * 1.9, y + 5); c.lineTo(m * 0.7, 21.6); c.stroke(); } c.fillStyle = "#0b1024"; c.fillRect(-0.36, 21, 0.72, 5); c.fillStyle = "#6d7ba9"; c.fillRect(-0.24, 21, 0.48, 5); I.vogn(c, 0, 21.6);
       skip(0, y, 0, brenn ? "vis" : false); skjerm(); g = c.createRadialGradient(t.b / 2, t.h / 2, t.h * 0.4, t.b / 2, t.h / 2, Math.hypot(t.b, t.h) * 0.6); g.addColorStop(0, "rgb(2 4 14 / 0)"); g.addColorStop(1, "rgb(2 4 14 / .7)"); c.fillStyle = g; c.fillRect(0, 0, t.b, t.h);
     };
     t.lerret = el;

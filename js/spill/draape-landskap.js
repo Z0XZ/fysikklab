@@ -398,5 +398,5 @@
   const TING = { ekstra2: [[-98, mast], [-58, mast], [58, mast], [100, mast]],  ned: [[-43, flagg], [75, kjoretoy], [38, kasser]], fjell: [[-14, flagg], [150, kjoretoy]], sjakt: [[148, kjoretoy]], ekstra1: [[-46, flagg], [116, kjoretoy]], storm1: [[-42, vaerstasjon], [41, pose(0)]], storm2: [[-58, pose(-11)], [175, pose(0)]] };
   const paaBakken = (b) => (TING[grunnbrett(b)] || []).map(([x, tegn]) => ({ x, y: Y(b.terreng, x), v: [vaerstasjon].includes(tegn) || tegn.length > 1 && tegn !== kjoretoy ? 0 : Math.atan2(Y(b.terreng, x + 2) - Y(b.terreng, x - 2), 4), tegn }));
 
-  window.DRAAPE_LANDSKAP = { rekker, brett, himmel, jord, paaBakken, stein, skyer, lyn, regn, romstasjon, modul, banestasjon, klode };
+  window.DRAAPE_LANDSKAP = { flis, rekker, brett, himmel, jord, paaBakken, stein, skyer, lyn, regn, romstasjon, modul, banestasjon, klode };
 })();
