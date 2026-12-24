@@ -12,12 +12,12 @@
     // De andre verdenene har én palett hver
     gruva: { maalt: true, malm: true, topp: "#0c0703", midt: "#2c1a0c", bunn: "#6b3f1a", taake: "#e09a4a", fjell: ["#6b4a30", "#21130b"], kant: "#ffcf95", lag: ["#4a2f1a", "#3a2412", "#28180c"], sky: "#a8662a", vegg: ["#3a2414", "#1a0f08"] },
     stormen: { maalt: true, lagdelt: true, topp: "#1c140e", midt: "#6b4f26", bunn: "#dda24c", taake: "#ffe08a", fjell: ["#74562f", "#26190e"], kant: "#ffe2a0", lag: ["#a07c40", "#7a5b30", "#543c21"], sky: "#c89a48", storm: true },
-    rommet: { topp: "#02040c", midt: "#081226", bunn: "#10233f", taake: "#3f6fb0", fjell: ["#6a6f7e", "#2b2f3b"], kant: "#dfe6f5", lag: [], sky: "#2f5fc0", rom: true },
-    magnet: { topp: "#02100c", midt: "#07281f", bunn: "#0e4a3a", taake: "#4ff0b0", fjell: ["#2a5a4c", "#0a1f1a"], kant: "#9dffd8", lag: ["#114236", "#0d352b", "#092720"], sky: "#1fae80", vegg: ["#0c3a2f", "#051a15"] },
+    rommet: { maalt: true, belte: true, topp: "#02040c", midt: "#081226", bunn: "#10233f", taake: "#3f6fb0", fjell: ["#81796f", "#2b2a33"], kant: "#f3e9da", lag: [], sky: "#2f5fc0", rom: true },
+    magnet: { maalt: true, malm: [["#0f4a3c", "#46d8a4", "#dcfff0"], ["#4a1c56", "#d070e8", "#ffe0ff"]], topp: "#02100c", midt: "#07281f", bunn: "#0e4a3a", taake: "#4ff0b0", fjell: ["#2a5a4c", "#0a1f1a"], kant: "#9dffd8", lag: ["#114236", "#0d352b", "#092720"], sky: "#1fae80", vegg: ["#0c3a2f", "#051a15"] },
     ekstra1: { maalt: true, topp: "#04101c", midt: "#123a5a", bunn: "#e08a5a", taake: "#ffc08a", fjell: ["#4c5a7c", "#151d38"], kant: "#ffe0bd", lag: ["#3d5478", "#2c3f63", "#1e2c4a"], sky: "#4a90d0" },
-    ekstra2: { topp: "#04120e", midt: "#0e3d38", bunn: "#4f8f6a", taake: "#8ff0c0", fjell: ["#3a6a60", "#0e2622"], kant: "#b8ffe0", lag: ["#2a6a5c", "#1d5048", "#123a34"], sky: "#2fae8a" },
-    ekstra3: { topp: "#030612", midt: "#0a1636", bunn: "#142a50", taake: "#60a0e0", fjell: ["#4a8ac0", "#1a2f66"], kant: "#c0e6ff", lag: [], sky: "#3f70d0", rom: true, hav: "110 180 255" },
-    planet: { topp: "#08030f", midt: "#170a2a", bunn: "#2a1038", taake: "#b060d0", fjell: ["#c9754a", "#5c2440"], kant: "#ffd0a8", lag: [], sky: "#a03fb0", rom: true },
+    ekstra2: { maalt: true, nordlys: true, topp: "#04120e", midt: "#0e3d38", bunn: "#4f8f6a", taake: "#8ff0c0", fjell: ["#3a6a60", "#0e2622"], kant: "#b8ffe0", lag: ["#2a6a5c", "#1d5048", "#123a34"], sky: "#2fae8a" },
+    ekstra3: { maalt: true, klode: "is", sol: "190 215 255", topp: "#030612", midt: "#0a1636", bunn: "#142a50", taake: "#60a0e0", fjell: ["#4a8ac0", "#1a2f66"], kant: "#c0e6ff", lag: [], sky: "#3f70d0", rom: true, hav: "110 180 255" },
+    planet: { maalt: true, klode: "rust", sol: "255 190 120", hav: "255 150 100", topp: "#08030f", midt: "#170a2a", bunn: "#2a1038", taake: "#b060d0", fjell: ["#c9754a", "#5c2440"], kant: "#ffd0a8", lag: [], sky: "#a03fb0", rom: true },
   };
   const tilf = (n) => { const x = Math.sin(n * 127.1 + 3.7) * 43758.5453; return x - Math.floor(x); };
   const blend = (a, b, u) => a + (b - a) * u;
@@ -107,8 +107,8 @@
       if (bane.bakvegg && bane.bakvegg[0][0] <= -200) { c.fillStyle = P.topp; c.fillRect(0, 0, t.b, t.h); return; }   // inne i ei grotte synes ikke himmelen
       const rom = t.b * 0.125; c.drawImage(himmel, Math.max(-2 * rom, Math.min(0, -rom - (t.kam.x - (bane.felt[0] + bane.felt[1]) / 2) * 0.4)), 0, t.b * 1.25, t.h);
       if (P.storm) { L.skyer(c, t.b, t.h, t.tid, t.kam.x, t.kam.y); if (lynet) L.lyn(c, t.b, t.h, t.tid, flekk); }
-      else { c.fillStyle = "#fff"; for (const [x, y, r, f] of STJ) { if (r < 0.6) continue; c.globalAlpha = 0.5 + 0.4 * Math.sin(t.tid * 1.6 + f); const sx = (((x * t.b * 1.2 - t.kam.x * 0.4) % t.b) + t.b) % t.b, sy = y * t.h * 0.7 + t.kam.y * 0.2; c.beginPath(); c.arc(sx, sy, r * 0.85, 0, TAU); c.fill(); } }
-      if (!P.storm) jorda(t.b * 0.76 - t.kam.x * 0.7, t.h * 0.27 + t.kam.y * 0.35, t.h * 0.105);
+      else { c.fillStyle = "#fff"; for (const [x, y, r, f] of STJ) { if (r < 0.6) continue; c.globalAlpha = 0.5 + 0.4 * Math.sin(t.tid * 1.6 + f); const sx = (((x * t.b * 1.2 - t.kam.x * 0.4) % t.b) + t.b) % t.b, sy = y * t.h * 0.7 + t.kam.y * 0.2; c.beginPath(); c.arc(sx, sy, r * 0.85, 0, TAU); c.fill(); } c.globalAlpha = 1; }
+      if (!P.storm && !bane.planet) jorda(t.b * 0.76 - t.kam.x * 0.7, t.h * 0.27 + t.kam.y * 0.35, t.h * 0.105);
       L.rekker(P).forEach((q, n) => { rekke(n); bilde(q.k, q.utsnitt); }); skjerm();
     }
     function bakgrunn() {
@@ -143,10 +143,10 @@
       }
       felt(); if (bane.planet) lufthav();
       const pl = bane.planet, g = pl ? c.createRadialGradient(-pl.R * 0.4, pl.R * 0.5, 2, 0, 0, pl.R * 1.1) : c.createLinearGradient(0, Math.min(y1, 85), 0, y0); g.addColorStop(0, P.fjell[0]); g.addColorStop(1, P.fjell[1]);
-      const helt = malt && X(malt.utsnitt[0]) <= 0 && X(malt.utsnitt[1]) >= t.b && Y(malt.utsnitt[3]) <= 0 && Y(malt.utsnitt[2]) >= t.h;   // på svært brede skjermer rekker ikke bildet helt ut
+      const helt = malt && (P.rom || X(malt.utsnitt[0]) <= 0 && X(malt.utsnitt[1]) >= t.b && Y(malt.utsnitt[3]) <= 0 && Y(malt.utsnitt[2]) >= t.h);   // på svært brede skjermer rekker ikke bildet helt ut
       if (malt) {   // steinene og tingene tegnes først, så fjellet dekker foten av dem
         for (const q of malt.ting) { c.save(); c.translate(q.x, q.y); c.rotate(q.v); q.tegn(c, t.tid); c.restore(); }
-        if (!bakvegg) for (const q of pynt) { c.save(); c.translate(q.x, q.y); c.rotate(q.v - Math.PI / 2); L.stein(c, P, q.s * 0.85, q.x); c.restore(); }
+        if (!bakvegg && !P.rom) for (const q of pynt) { c.save(); c.translate(q.x, q.y); c.rotate(q.v - Math.PI / 2); L.stein(c, P, q.s * 0.85, q.x); c.restore(); }
         if (!helt) { c.fillStyle = g; for (const p of stier) c.fill(p); }
         bilde(malt.fjell, malt.utsnitt);
       }
@@ -161,7 +161,7 @@
         const n = Math.sin(s.vinkel * RAD), q = Math.cos(s.vinkel * RAD), R = s.gass ? 44 + 5 * Math.random() : 25; c.globalAlpha = s.gass ? 0.6 : 0.26;
         c.drawImage(flekk(s.gass ? flamme()[0] : "150 190 255"), s.x - (s.gass ? 9 * n : 0) - R, s.y + 4 - (s.gass ? 9 * q : 0) - R, 2 * R, 2 * R); c.restore();
       }
-      for (const p of stier) { c.lineWidth = malt ? 0.4 : 0.55; c.strokeStyle = P.kant; c.globalAlpha = 0.85; c.stroke(p); } c.globalAlpha = 1;
+      for (const p of stier) { c.lineWidth = malt ? 0.4 : 0.55; c.strokeStyle = P.kant; c.globalAlpha = bane.planet ? 0.3 : P.rom ? 0.55 : 0.85; c.stroke(p); } c.globalAlpha = 1;
       for (const q of malt && !bakvegg ? [] : pynt) {
         c.save(); c.translate(q.x, q.y); c.rotate(q.v - Math.PI / 2);
         if (bakvegg) { const f = q.f ? "255 120 220" : "110 230 255"; c.globalCompositeOperation = "lighter"; c.globalAlpha = 0.33 + 0.1 * Math.sin(t.tid * 2 + q.x); const R = 7 * q.s; c.drawImage(flekk(f), -R, -R, 2 * R, 2 * R); c.globalCompositeOperation = "source-over"; c.globalAlpha = 0.95; for (const [a, h, b] of [[-0.45, 2.1, 0.5], [0.35, 2.8, 0.55], [0, 3.6, 0.6]]) { c.fillStyle = `rgb(${f} / ${b === 0.6 ? 0.95 : 0.65})`; c.beginPath(); c.moveTo(-b * q.s, -0.4); c.lineTo(a * 2.2 * q.s, h * q.s); c.lineTo(b * q.s, -0.4); c.fill(); if (malt) { c.fillStyle = "rgb(255 255 255 / .38)"; c.beginPath(); c.moveTo(-b * q.s, -0.4); c.lineTo(a * 2.2 * q.s, h * q.s); c.lineTo(-b * 0.1 * q.s, -0.4); c.fill(); } } }
@@ -209,12 +209,12 @@
       }
     }
     function lufthav() {
-      const R = bane.planet.R; c.globalCompositeOperation = "lighter"; c.globalAlpha = 0.5; c.drawImage(flekk(P.hav || "255 130 90"), -R * 1.75, -R * 1.75, R * 3.5, R * 3.5); c.globalAlpha = 1; c.globalCompositeOperation = "source-over";
+      const R = bane.planet.R; if (!malt) { c.globalCompositeOperation = "lighter"; c.globalAlpha = 0.5; c.drawImage(flekk(P.hav || "255 130 90"), -R * 1.75, -R * 1.75, R * 3.5, R * 3.5); c.globalAlpha = 1; c.globalCompositeOperation = "source-over"; }
       if (bane.korridor) { c.strokeStyle = "rgb(127 231 255 / .4)"; c.lineWidth = 0.4; c.setLineDash([2, 3]); for (const q of bane.korridor) { c.beginPath(); c.arc(0, 0, q, 0, TAU); c.stroke(); } c.setLineDash([]); }
       if (bane.stasjon) { c.strokeStyle = "rgb(255 205 90 / .35)"; c.lineWidth = 0.4; c.setLineDash([2, 3]); c.beginPath(); c.arc(0, 0, bane.stasjon.r, 0, TAU); c.stroke(); c.setLineDash([]); }
     }
     const boks = (x, y, b, h, r) => { c.beginPath(); c.roundRect(x, y, b, h, r); };
-    const metall = (y, h) => { const g = c.createLinearGradient(0, y + h, 0, y); g.addColorStop(0, "#f2f5ff"); g.addColorStop(0.45, "#aab4cf"); g.addColorStop(1, "#4d5673"); return g; };
+    const pynte = (q) => { c.imageSmoothingQuality = "high"; bilde(q.k, q.u); };
     function lysring(x, y, r) {
       const p = 0.6 + 0.4 * Math.sin(t.tid * 3.5); c.globalCompositeOperation = "lighter"; c.globalAlpha = 0.45 * p; c.drawImage(flekk("255 205 90"), x - 2 * r, y - 2 * r, 4 * r, 4 * r); c.globalAlpha = 1; c.globalCompositeOperation = "source-over";
       c.strokeStyle = "#ffcd5a"; c.lineWidth = 0.9; c.setLineDash([4, 2.2]); c.lineDashOffset = -t.tid * 4; c.beginPath(); c.arc(x, y, r, 0, TAU); c.stroke(); c.setLineDash([]); c.lineDashOffset = 0;
@@ -224,17 +224,14 @@
       if (bane.ring) lysring(bane.ring.x, bane.ring.y, bane.ring.r || 9);
       if (bane.stasjon) {
         const q = D.stasjon(bane, s ? s.t : t.tid); lysring(q.x, q.y, 9); c.save(); c.translate(q.x, q.y); c.rotate(-Math.atan2(q.x, q.y));
-        c.strokeStyle = "#131a33"; c.lineWidth = 0.2; c.fillStyle = "#2c5fb8"; for (const m of [-1, 1]) { boks(m > 0 ? 2.6 : -7.6, -1.2, 5, 2.4, 0.2); c.fill(); c.stroke(); } c.fillStyle = metall(-1.8, 3.6); boks(-2.4, -1.8, 4.8, 3.6, 0.9); c.fill(); c.stroke(); c.restore();
+        pynte(L.banestasjon()); c.restore();
       }
       if (bane.modul) {
-        const m = s ? s.modul : { x: bane.modul.x }, p = bane.port, L = D.MODUL; c.strokeStyle = "rgb(255 205 90 / .4)"; c.lineWidth = 0.35;
+        const m = s ? s.modul : { x: bane.modul.x }, p = bane.port; c.strokeStyle = "rgb(255 205 90 / .4)"; c.lineWidth = 0.35;
         for (const y of [-4.9, 4.9]) { c.setLineDash([2.5, 2]); c.beginPath(); c.moveTo(-20, y); c.lineTo(p, y); c.stroke(); } c.setLineDash([]);
-        c.lineWidth = 0.35; c.strokeStyle = "#131a33"; c.fillStyle = metall(-48, 96); boks(p, -48, 60, 96, 6); c.fill(); c.stroke();
-        c.fillStyle = "rgb(20 30 60 / .55)"; for (const y of [-36, -24, 20, 32]) { boks(p + 5, y, 46, 5, 1); c.fill(); } c.fillStyle = "#ffe9a8"; for (let i = 0; i < 9; i++) for (const y of [-34.2, -22.2, 21.8, 33.8]) if (tilf(i + y) > 0.35) c.fillRect(p + 7.5 + i * 4.7, y, 1.8, 1.5);
-        c.fillStyle = "#0a1024"; boks(p - 0.6, -5.2, 13, 10.4, 1); c.fill(); c.fillStyle = "#ffcd5a"; c.fillRect(p - 0.8, 5.2, 9, 0.8); c.fillRect(p - 0.8, -6, 9, 0.8);
+        c.save(); c.translate(p, 0); pynte(L.romstasjon()); c.restore();
         c.globalCompositeOperation = "lighter"; c.globalAlpha = 0.55 + 0.45 * Math.sin(t.tid * 4); for (const y of [6, -6]) c.drawImage(flekk("255 205 90"), p - 5, y - 5, 10, 10); c.globalAlpha = 1; c.globalCompositeOperation = "source-over";
-        c.save(); c.translate(m.x, 0); c.fillStyle = metall(-4.2, 8.4); boks(-L + 1, -4.2, 2 * L - 2, 8.4, 1.6); c.fill(); c.stroke(); c.fillStyle = "#ff7a3d"; c.fillRect(-6, -4.1, 1.5, 8.2); c.fillRect(4.5, -4.1, 1.5, 8.2); c.fillStyle = "#39a9e8"; for (const x of [-2.4, 0, 2.4]) { c.beginPath(); c.arc(x, 1, 0.8, 0, TAU); c.fill(); }
-        c.fillStyle = "#525c7c"; boks(-L, -2.4, 1.6, 4.8, 0.4); c.fill(); c.stroke(); boks(L - 1.6, -2.4, 1.6, 4.8, 0.4); c.fill(); c.stroke(); c.restore();
+        c.save(); c.translate(m.x, 0); pynte(L.modul()); c.restore();
       }
       const l = s ? s.last : bane.last && !bane.last.festet ? bane.last : null;
       if (l && s?.status !== "krasj") {

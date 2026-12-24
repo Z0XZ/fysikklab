@@ -2,7 +2,8 @@
 // Alt her er pynt: Ingenting leses av fysikken, og fjellkanten som skipet kan treffe, tegnes fortsatt av draape-tegning.js.
 //
 // En palett får landskapet ved å ha maalt: true. storm: true gir skyer i stedet for stjerner, lagdelt: true gir lag i berget, og malm: true gir malmårer.
-// lagdelt og malm har ingen kratere. Ting som står på bakken, ligger i TING nederst (x i meter, høyden finnes av seg selv), og det som henger på
+// rom: true er brett uten bakke: sola, asteroider og planeter (klode velger overflata, sol og belte gir ei sol og fjerne steiner på himmelen). nordlys: true gir nordlys.
+// malm kan også være to fargesett [mørk, farge, lys]. lagdelt og malm har ingen kratere. Ting som står på bakken, ligger i TING nederst (x i meter, høyden finnes av seg selv), og det som henger på
 // bergveggen bak, ligger i VEGG. Begge gjelder også når ukens oppdrag eller en regneprøve bruker det samme terrenget.
 // Sola står oppe til venstre på alle bildene.
 (function () {
@@ -52,7 +53,7 @@
       const h = 2.5 + 8 * tilf(i + 17), f = (x) => y + 5 * (stoy(x / 60, y / 90 + 3, 255) - 0.5) + 2.2 * (stoy(x / 13, i * 3.7, 255) - 0.5) + x * 0.03; c.beginPath(); for (let x = x0; x <= x1; x += 3) c.lineTo(x, f(x)); for (let x = x1; x >= x0; x -= 3) c.lineTo(x, f(x) + h * 0.55);
       c.fillStyle = i % 2 ? `rgb(0 0 0 / ${o.malm ? 0.12 : 0.17})` : o.lys + (o.malm ? "10" : "17"); c.fill(); c.lineWidth = 0.22; c.strokeStyle = "rgb(0 0 0 / .22)"; c.beginPath(); for (let x = x0; x <= x1; x += 3) c.lineTo(x, f(x)); c.stroke(); y += h;
     }
-    if (o.malm) for (const [x, y, s] of o.malm) aare(c, x, y, s);
+    if (o.malm) for (const [x, y, s] of o.malm) aare(c, x, y, s, o.aarer);
     // Skyggen av alt som er utenfor flata, faller innover fra kanten. Med sollys som «skyggefarge» blir det lys på sida mot sola.
     const ute = new Path2D(); ute.rect(x0 - 50, y0 - 50, x1 - x0 + 100, y1 - y0 + 100); for (const p of omriss) ute.addPath(p);
     c.fillStyle = "#000";
@@ -69,8 +70,9 @@
   }
 
   // En åre av gull og blå krystaller inne i berget
-  function aare(c, x, y, s) {
-    const v = tilf(x) * TAU, blaa = tilf(y + 3) < 0.3, f = blaa ? ["#1c5a78", "#58c4ea", "#d4f6ff"] : ["#7a4a12", "#e0a030", "#fff0b0"], g = c.createRadialGradient(x, y, 0, x, y, s * 1.9); g.addColorStop(0, f[1] + "40"); g.addColorStop(1, f[1] + "00"); c.fillStyle = g; c.fillRect(x - 2 * s, y - 2 * s, 4 * s, 4 * s);
+  const AARER = [["#7a4a12", "#e0a030", "#fff0b0"], ["#1c5a78", "#58c4ea", "#d4f6ff"]];
+  function aare(c, x, y, s, farger = AARER) {
+    const v = tilf(x) * TAU, f = farger[tilf(y + 3) < 0.3 ? 1 : 0], g = c.createRadialGradient(x, y, 0, x, y, s * 1.9); g.addColorStop(0, f[1] + "40"); g.addColorStop(1, f[1] + "00"); c.fillStyle = g; c.fillRect(x - 2 * s, y - 2 * s, 4 * s, 4 * s);
     for (let i = 0; i < 9; i++) {
       const u = (i / 8 - 0.5) * 2.4 * s, w = (tilf(x + i * 3) - 0.5) * s * 0.7, a = x + u * Math.cos(v) - w * Math.sin(v), q = y + u * Math.sin(v) + w * Math.cos(v), r = s * (0.09 + 0.13 * tilf(y + i * 7)), h = Array.from({ length: 5 }, (_, j) => { const m = (j / 5) * TAU + i, k = r * (0.7 + 0.6 * tilf(i * 5 + j + x)); return [a + k * Math.cos(m), q + k * Math.sin(m)]; });
       c.fillStyle = f[0]; c.beginPath(); h.forEach((p) => c.lineTo(p[0] + r * 0.2, p[1] - r * 0.25)); c.fill(); c.fillStyle = f[1]; c.beginPath(); h.forEach((p) => c.lineTo(...p)); c.fill(); c.fillStyle = f[2]; c.beginPath(); c.moveTo(...h[1]); c.lineTo(...h[2]); c.lineTo(a, q); c.fill();
@@ -104,13 +106,14 @@
   const grunnbrett = (b) => D.BANER.find((q) => q.terreng === b.terreng)?.id;
   const Y = (terreng, x) => { let best = -Infinity; const p = terreng[0]; for (let i = 0, j = p.length - 1; i < p.length; j = i++) { const [a, b] = p[i], [e, f] = p[j]; if (a > x !== e > x) best = Math.max(best, b + ((f - b) * (x - a)) / (e - a)); } return best; };
   function brett(b, P, stier, bakvegg) {
+    if (b.planet) return planetbrett(b, P, stier); if (P.rom) return steinbrett(b, P, stier);
     const f = b.felt, u = [f[0] - 115, f[1] + 115, f[2] - 26, f[3] + 45], B = u[1] - u[0], H = u[3] - u[2], r = Math.min(8, Math.sqrt(4.6e6 / (B * H))), k = lerret(B * r, H * r), hule = !!b.bakvegg, kr = [];
     for (let i = 0; i < 90 && kr.length < 26; i++) {   // kratere et stykke inne i fjellet
       const x = u[0] + B * tilf(i + 31), y = u[2] + H * tilf(i + 77), s = 2 + 6 * tilf(i + 5) ** 2, inni = (a, c) => b.terreng.some((p) => D.inni(p, a, c));
       if ([[0, 0], [-1.5, 0], [1.5, 0], [0, 1.2], [0, -1.2]].every(([a, c]) => inni(x + a * s, y + c * s)) && kr.every(([a, c, q]) => Math.hypot(a - x, c - y) > 1.6 * (q + s))) kr.push([x, y, s]);
     }
     const topp = Math.min(f[3], hule ? 110 : 75);
-    mal(k, stier, u, r, { topp, bunn: u[2], farger: [[0, bland(P.fjell[0], P.kant, 0.08)], [0.55, bland(P.fjell[0], P.fjell[1], 0.55)], [1, P.fjell[1]]], fliser: [[88, 0.55, 30], [27, 0.32, 210]], kratere: P.lagdelt || P.malm ? [] : kr, malm: P.malm && kr, lag: P.lagdelt || P.malm, lys: P.kant,
+    mal(k, stier, u, r, { topp, bunn: u[2], farger: [[0, bland(P.fjell[0], P.kant, 0.08)], [0.55, bland(P.fjell[0], P.fjell[1], 0.55)], [1, P.fjell[1]]], fliser: [[88, 0.55, 30], [27, 0.32, 210]], kratere: P.lagdelt || P.malm ? [] : kr, malm: P.malm && kr, aarer: Array.isArray(P.malm) ? P.malm : undefined, lag: P.lagdelt || P.malm, lys: P.kant,
       kant: [["rgb(0 0 0 / .55)", -7, 5, 14], [P.kant + "70", 4, 4.5, 11], [P.kant + "90", 1.2, 1.4, 2.4], [P.kant + "55", 0, 0, 1.6]] });
     let vegg = null;
     if (bakvegg) {   // bergveggen bak hulrommet, med skygge fra fjellet foran
@@ -119,6 +122,50 @@
       c.shadowColor = "rgb(0 0 0 / .85)"; c.shadowBlur = 13 * q; c.shadowOffsetX = 5 * q; c.shadowOffsetY = 6 * q; c.fillStyle = "#000"; for (const p of stier) c.fill(p); vegg = v;
     }
     return { fjell: k, vegg, utsnitt: u };
+  }
+  // Asteroidene på Romstasjonen: runde av lyset, med kratere
+  function steinbrett(b, P, stier) {
+    const f = b.felt, u = [f[0] - 8, f[1] + 8, f[2] - 14, f[3] + 14], r = Math.min(9, Math.sqrt(4e6 / ((u[1] - u[0]) * (u[3] - u[2])))), k = lerret((u[1] - u[0]) * r, (u[3] - u[2]) * r), kr = [];
+    const flater = b.terreng.map((p) => { const x = p.map((q) => q[0]), y = p.map((q) => q[1]), a = [Math.min(...x), Math.max(...x), Math.min(...y), Math.max(...y)]; return { p, a, x: (a[0] + a[1]) / 2, y: (a[2] + a[3]) / 2, R: Math.max(a[1] - a[0], a[3] - a[2]) / 2 }; });
+    flater.forEach((q, n) => { let ant = 0; for (let i = 0; i < 120 && ant < 9; i++) {
+      const x = q.a[0] + (q.a[1] - q.a[0]) * tilf(i + 31 + n * 200), y = q.a[2] + (q.a[3] - q.a[2]) * tilf(i + 77 + n * 200), s = 0.7 + 2.7 * tilf(i + 5 + n * 50) ** 1.6;
+      if ([[0, 0], [-1.4, 0], [1.4, 0], [0, 0.8], [0, -0.8]].every(([e, g]) => D.inni(q.p, x + e * s, y + g * s)) && kr.every(([e, g, h]) => Math.hypot(e - x, g - y) > 1.15 * (h + s))) { kr.push([x, y, s]); ant++; }
+    } });
+    const c = mal(k, stier, u, r, { topp: u[3], bunn: u[2], farger: [[0, P.fjell[0]], [1, P.fjell[0]]], fliser: [[64, 0.6, 30], [21, 0.4, 210]], kratere: kr, lys: P.kant, kant: [["rgb(0 0 0 / .55)", -3.5, 3, 7], [P.kant + "66", 1.6, 1.6, 4], [P.kant + "90", 0.5, 0.6, 1]] });
+    c.globalCompositeOperation = "source-atop";
+    flater.forEach((q, n) => { const g = c.createRadialGradient(q.x - q.R * 0.5, q.y + q.R * 0.5, q.R * 0.2, q.x - q.R * 0.2, q.y + q.R * 0.2, q.R * 1.45); g.addColorStop(0, P.kant + "38"); g.addColorStop(0.35, P.kant + "00"); g.addColorStop(0.5, "rgb(2 5 16 / .3)"); g.addColorStop(0.8, "rgb(2 5 16 / .8)"); g.addColorStop(1, "rgb(2 5 16 / .92)"); c.fillStyle = g; c.fill(stier[n]); });
+    return { fjell: k, vegg: null, utsnitt: u };
+  }
+  // Planeten: overflata og lufta rundt den, lysest mot sola
+  function planetbrett(b, P, stier) {
+    const R = b.planet.R, u = [-R - 18, R + 18, -R - 18, R + 18], r = 11, k = lerret(2 * (R + 18) * r, 2 * (R + 18) * r), c = k.getContext("2d"), [h1, h2, h3] = P.hav.split(" "), hav = (a) => `rgb(${h1} ${h2} ${h3} / ${a})`; c.setTransform(r, 0, 0, -r, (R + 18) * r, (R + 18) * r);
+    let g = c.createRadialGradient(0, 0, R - 2, 0, 0, R + 17); g.addColorStop(0, hav(0.95)); g.addColorStop(0.16, hav(0.5)); g.addColorStop(0.45, hav(0.15)); g.addColorStop(1, hav(0)); c.fillStyle = g; c.fillRect(-R - 18, -R - 18, 2 * R + 36, 2 * R + 36);
+    c.globalCompositeOperation = "destination-out"; g = c.createLinearGradient(-R * 0.4, R * 0.4, R * 0.75, -R * 0.75); g.addColorStop(0, "rgb(0 0 0 / 0)"); g.addColorStop(1, "rgb(0 0 0 / .88)"); c.fillStyle = g; c.fillRect(-R - 18, -R - 18, 2 * R + 36, 2 * R + 36);
+    c.globalCompositeOperation = "source-over"; c.save(); for (const p of stier) c.clip(p); c.scale(1, -1); const q = R * 1.04; c.drawImage(klode(P.klode, tall3(P.hav)), -q, -q, 2 * q, 2 * q); c.restore();
+    return { fjell: k, vegg: null, utsnitt: u };
+  }
+  const tall3 = (f) => f.split(" ").map(Number), kloder = {};
+  // Støy på ei kule: tre flate bilder som blandes etter hvilken vei flata peker, så ingen poler blir klemt sammen
+  const kule = (x, y, z, f, n, d = 0) => z * z * fler(x * f + 50 + d, y * f + 50, n) + x * x * fler(y * f + 90, z * f + 20 + d, n) + y * y * fler(z * f + 10 + d, x * f + 130, n);
+  function klode(type, luft) {   // "rust": ørken og basalt med glødende sprekker på nattsida. "is": is med mørke sprekker.
+    if (kloder[type]) return kloder[type];
+    const N = 540, k = lerret(N, N), c = k.getContext("2d"), bilde = c.createImageData(N, N), p = bilde.data, H = new Float32Array(N * N), F = new Float32Array(N * N), rust = type === "rust", glatt = (a, b, x) => { const u = Math.max(0, Math.min(1, (x - a) / (b - a))); return u * u * (3 - 2 * u); };
+    const kr = Array.from({ length: rust ? 34 : 12 }, (_, i) => { const a = tilf(i + 11) * TAU, q = Math.sqrt(tilf(i + 51)) * 0.93, z = Math.sqrt(1 - q * q); return [q * Math.cos(a), q * Math.sin(a), z, 0.035 + 0.13 * tilf(i + 91) ** 3]; });
+    const sted = (i, j) => { let u = (2 * i + 1) / N - 1, v = 1 - (2 * j + 1) / N; const d = Math.hypot(u, v); if (d > 0.9999) { u /= d * 1.0001; v /= d * 1.0001; } return [u, v, Math.sqrt(Math.max(0, 1 - u * u - v * v)), d]; };
+    for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) {
+      const [x, y, z, d] = sted(i, j), w = i + j * N; if (d > 1.02) continue; const vri = kule(x, y, z, 2.2, 3, 200) - 0.5; let h = kule(x + vri * 0.5, y + vri * 0.4, z, rust ? 3.1 : 2.3, 6);
+      const ri = 1 - Math.abs(kule(x + vri * 0.25, y, z, rust ? 4.2 : 3.4, rust ? 4 : 3, 77) - 0.47) * 2, ri2 = 1 - Math.abs(kule(x, y + vri * 0.3, z, 6.5, 2, 133) - 0.38) * 2; F[w] = rust ? glatt(0.962, 0.995, ri) : Math.max(glatt(0.955, 0.99, ri), 0.6 * glatt(0.97, 0.995, ri2)); h -= F[w] * (rust ? 0.05 : 0.025);
+      for (const [a, b, e, s] of kr) { const q = Math.hypot(x - a, y - b, z - e) / s; if (q < 1.5) h += s * (q < 1 ? q * q - 0.8 : 0.2 * (3 - 2 * q)) * (rust ? 0.55 : 0.3); } H[w] = h;
+    }
+    const RUST = [[0.3, 58, 26, 34], [0.44, 122, 52, 38], [0.54, 190, 96, 56], [0.68, 236, 178, 122]], IS = [[0.3, 70, 124, 178], [0.46, 134, 186, 222], [0.58, 206, 230, 244], [0.72, 244, 250, 255]], K = rust ? RUST : IS;
+    const farge = (h) => { let n = 1; while (n < K.length - 1 && h > K[n][0]) n++; const u = Math.max(0, Math.min(1, (h - K[n - 1][0]) / (K[n][0] - K[n - 1][0]))); return [1, 2, 3].map((q) => K[n - 1][q] + (K[n][q] - K[n - 1][q]) * u); };
+    for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) {
+      const [x, y, z, d] = sted(i, j), w = i + j * N; if (d > 1.02) continue; const h = H[w], rel = i < N - 2 && j < N - 2 && d < 0.985 ? (H[w + 2] - h) * 0.6 + (H[w + 2 * N] - h) * 0.8 : 0;
+      let f = farge(h); if (rust && y > 0.8) { const is = glatt(0.86, 0.93, y + (h - 0.5) * 0.35); f = f.map((q, n) => q + ([246, 226, 214][n] - q) * is); } if (!rust) f = f.map((q, n) => q + ([44, 74, 128][n] - q) * F[w] * 0.72); else f = f.map((q, n) => q + ([40, 14, 18][n] - q) * F[w] * 0.7);
+      const l = -0.55 * x + 0.55 * y + 0.63 * z + rel * (rust ? 7 : 5), dag = 0.07 + 0.98 * glatt(-0.12, 0.92, l), natt = 1 - glatt(-0.12, 0.32, l), rand = (1 - z) ** 2.6 * glatt(-0.25, 0.7, l) * 0.85, glo = rust ? F[w] * natt * (0.35 + 0.9 * kule(x, y, z, 5, 2, 300)) : 0;
+      const o = w * 4; p[o] = f[0] * dag + luft[0] * rand + 255 * glo; p[o + 1] = f[1] * dag + luft[1] * rand + 96 * glo; p[o + 2] = f[2] * dag + luft[2] * rand + 24 * glo + 8; p[o + 3] = 255;
+    }
+    c.putImageData(bilde, 0, 0); return (kloder[type] = k);
   }
   // Rester av gruvedrift på veggen i sjakta: stige, bjelker og skinner for heisen
   function stillas(c) {
@@ -149,7 +196,24 @@
     c.fillStyle = "rgb(26 15 8 / .42)"; c.fillRect(-300, -100, 800, 400);   // brua skal ikke se ut som noe skipet kan treffe
     const snor = (x) => 84 - 5 * Math.abs(Math.sin((x / 38) * Math.PI)); c.strokeStyle = "rgb(20 12 6 / .9)"; c.lineWidth = 0.35; c.beginPath(); for (let x = -60; x <= 240; x += 2) c.lineTo(x, snor(x)); c.stroke(); for (let x = -57; x <= 240; x += 19) lykt(c, x, snor(x) - 1.4, 17);
   }
-  const VEGG = { sjakt: stillas, gruve1: sjaktvegg, gruve2: hallvegg };
+  // Magnethula: to ladde plater på veggen bak det elektriske feltet (pluss nederst, så feltet går oppover), og en stor spole bak magnetfeltet
+  function platevegg(c) {
+    for (let x = -10; x <= 130; x += 28) { c.fillStyle = "#0c1f1c"; c.fillRect(x - 1.3, 14, 2.6, 66); c.fillStyle = "rgb(190 255 230 / .16)"; c.fillRect(x - 1.3, 14, 0.5, 66); for (const y of [27, 29, 66, 68]) { c.fillStyle = "#6e4a3a"; c.fillRect(x - 2.2, y, 4.4, 1.1); } }
+    for (const [y, f, tegn] of [[33, "255 140 110", "+"], [61, "120 190 255", "−"]]) {
+      const g = c.createLinearGradient(0, y + 7, 0, y - 7); g.addColorStop(0, `rgb(${f} / 0)`); g.addColorStop(0.5, `rgb(${f} / .34)`); g.addColorStop(1, `rgb(${f} / 0)`); c.fillStyle = g; c.fillRect(-16, y - 7, 150, 14); c.fillStyle = "#33443f"; c.fillRect(-16, y - 0.9, 150, 1.8); c.fillStyle = `rgb(${f} / .75)`; c.fillRect(-16, y + (tegn === "+" ? 0.6 : -0.9), 150, 0.3);
+      c.fillStyle = `rgb(${f} / .9)`; for (let x = -10; x < 132; x += 7) { c.fillRect(x - 0.7, y - 0.15, 1.4, 0.3); if (tegn === "+") c.fillRect(x - 0.15, y - 0.7, 0.3, 1.4); }
+    }
+    c.strokeStyle = "#06110f"; c.lineWidth = 0.9; for (const [y, d] of [[33, 9], [61, 14]]) { c.beginPath(); c.moveTo(134, y); c.bezierCurveTo(150, y - d, 160, y + 8, 184, 58); c.stroke(); } c.fillStyle = "#1c2f2b"; c.fillRect(178, 44, 22, 22); c.fillStyle = "rgb(190 255 230 / .2)"; c.fillRect(178, 65.3, 22, 0.7); c.fillStyle = "#7dffc8"; for (let i = 0; i < 5; i++) c.fillRect(181 + i * 3.6, 60, 1.8, 1.2); c.strokeStyle = "rgb(150 255 215 / .3)"; c.lineWidth = 0.5; for (let y = 47; y < 58; y += 2.2) { c.beginPath(); c.moveTo(181, y); c.lineTo(197, y); c.stroke(); }
+    c.fillStyle = "rgb(4 20 16 / .4)"; c.fillRect(-300, -100, 800, 400); for (const [x, y] of [[158, 62], [218, 52], [190, 84]]) lykt(c, x, y, 17);
+  }
+  function spolevegg(c) {
+    const x = 96, y = 30, g = c.createRadialGradient(x, y, 8, x, y, 44); g.addColorStop(0, "rgb(110 150 255 / .24)"); g.addColorStop(1, "rgb(110 150 255 / 0)"); c.fillStyle = g; c.fillRect(x - 46, y - 46, 92, 92);
+    for (let i = 0; i < 8; i++) { const a = (i / 8) * TAU + 0.39; c.save(); c.translate(x, y); c.rotate(a); c.fillStyle = "#0d211d"; c.fillRect(36, -3.4, 26, 6.8); c.fillStyle = "rgb(190 255 230 / .16)"; c.fillRect(36, 2.7, 26, 0.7); c.restore(); }
+    c.lineWidth = 9; c.strokeStyle = "#160c08"; c.beginPath(); c.arc(x, y, 40, 0, TAU); c.stroke(); for (let i = 0; i < 7; i++) { const l = c.createLinearGradient(x - 30, y + 30, x + 30, y - 30); l.addColorStop(0, "#ffbe8a"); l.addColorStop(0.4, "#b3653a"); l.addColorStop(1, "#4e2616"); c.strokeStyle = l; c.lineWidth = 0.75; c.beginPath(); c.arc(x, y, 36.6 + i * 1.13, 0, TAU); c.stroke(); }
+    c.fillStyle = "#20342f"; for (let i = 0; i < 8; i++) { c.save(); c.translate(x, y); c.rotate((i / 8) * TAU + 0.39); c.fillRect(35, -1.8, 10, 3.6); c.fillStyle = "rgb(190 255 230 / .25)"; c.fillRect(35, 1.2, 10, 0.5); c.fillStyle = "#20342f"; c.restore(); }
+    c.fillStyle = "rgb(4 20 16 / .46)"; c.fillRect(-300, -200, 800, 500); for (const [a, b] of [[-14, 12], [22, 10], [-22, 72], [30, 70]]) lykt(c, a, b, 15);
+  }
+  const VEGG = { sjakt: stillas, gruve1: sjaktvegg, gruve2: hallvegg, magnet1: platevegg, magnet2: spolevegg };
 
   // ---------- Himmelen ----------
   // Skylaget på Stormplaneten: en flis som passer sammen med seg selv sidelengs, og som blir gjennomsiktig øverst og nederst
@@ -188,14 +252,30 @@
     g.addColorStop(0, P.topp); g.addColorStop(0.55, P.midt); g.addColorStop(1, P.bunn); c.fillStyle = g; c.fillRect(0, 0, B, h); c.globalCompositeOperation = "lighter";
     const klatt = (f, x, y, a, q, s) => { c.globalAlpha = s; c.drawImage(flekk(f), x - a, y - q, 2 * a, 2 * q); };
     for (const [x, y, r] of [[0.22, 0.25, 0.75], [0.72, 0.12, 0.6], [0.95, 0.5, 0.55]]) klatt(sky, x * B, y * h, r * h, r * h * 0.7, 0.24);
+    if (P.rom) for (let i = 0; i < 26; i++) { const x = tilf(i + 1500), y = 0.86 - 0.7 * x + 0.34 * (tilf(i + 1530) - 0.5), a = h * (0.12 + 0.24 * tilf(i + 1560)); klatt(i % 2 ? sky : tall(P.taake).join(" "), x * B, y * h, a, a * 0.6, 0.085); }
+    if (P.nordlys) nordlys(c, B, h);
     if (P.storm) { c.globalAlpha = 1; c.globalCompositeOperation = "source-over"; return k; }
     // Melkeveien på skrå over himmelen
     const bane = (u) => [u * B, h * (0.74 - 0.66 * u + 0.06 * Math.sin(u * 7))], tett = (i) => (tilf(i) + tilf(i + 0.37) + tilf(i + 0.71) - 1.5) / 1.5;
     for (let i = 0; i < 90; i++) { const [x, y] = bane(tilf(i + 1)), s = tett(i + 40) * h * 0.13, a = h * (0.05 + 0.12 * tilf(i + 9)); klatt(i % 3 ? sky : "205 200 235", x + s * 0.5, y + s, a, a * 0.7, 0.05); }
-    c.fillStyle = "#fff"; for (let i = 0; i < 1500; i++) { const i2 = i % 3, [x, y] = i2 ? bane(tilf(i + 3000)) : [tilf(i + 100) * B, tilf(i + 2000) * h], s = i2 ? tett(i + 5000) * h * 0.17 : 0, d = 0.5 + 0.9 * tilf(i + 7000) ** 5; c.globalAlpha = (0.15 + 0.6 * tilf(i + 900) ** 2) * Math.max(0, 1 - (y + s) / (h * 0.85)); c.fillRect(x + s * 0.4, y + s, d, d); }
+    c.fillStyle = "#fff"; for (let i = 0; i < 1500; i++) { const i2 = i % 3, [x, y] = i2 ? bane(tilf(i + 3000)) : [tilf(i + 100) * B, tilf(i + 2000) * h], s = i2 ? tett(i + 5000) * h * 0.17 : 0, d = 0.5 + 0.9 * tilf(i + 7000) ** 5; c.globalAlpha = (0.15 + 0.6 * tilf(i + 900) ** 2) * (P.rom ? 0.9 : Math.max(0, 1 - (y + s) / (h * 0.85))); c.fillRect(x + s * 0.4, y + s, d, d); }
     c.globalCompositeOperation = "source-over";
     c.fillStyle = "#04060f"; for (let i = 0; i < 34; i++) { const [x, y] = bane(tilf(i + 610)), s = tett(i + 640) * h * 0.04, a = h * (0.03 + 0.07 * tilf(i + 670)); c.globalAlpha = 0.09; c.drawImage(flekk("4 6 15"), x - a * 1.5, y + s - a * 0.5, 3 * a, a); }
-    c.globalAlpha = 1; return k;
+    c.globalAlpha = 1; if (P.belte) belte(c, B, h, P); if (P.sol) { c.globalCompositeOperation = "lighter"; const x = 0.2 * B, y = 0.27 * h; for (const [f, r, a] of [[P.sol, 0.7, 0.16], [P.sol, 0.36, 0.2], [P.sol, 0.17, 0.32], [P.sol, 0.085, 0.6], ["255 250 235", 0.05, 0.9], ["255 255 255", 0.034, 1], ["255 255 255", 0.022, 1]]) klatt(f, x, y, r * h, r * h, a); klatt(P.sol, x, y, 0.34 * h, 0.005 * h, 0.5); klatt(P.sol, x, y, 0.005 * h, 0.2 * h, 0.35); c.globalAlpha = 1; c.globalCompositeOperation = "source-over"; }
+    return k;
+  }
+  // Asteroidebeltet langt borte: små, mørke steiner, så ingen tror de kan treffe dem
+  function belte(c, B, h, P) {
+    for (let i = 0; i < 150; i++) {
+      const u = tilf(i + 4100), x = u * B, y = h * (0.92 - 0.42 * u + 0.22 * (tilf(i + 4200) + tilf(i + 4300) - 1)), s = h * (0.0012 + 0.0085 * tilf(i + 4400) ** 5), n = 8, g = c.createLinearGradient(x - s, y - s, x + s, y + s); g.addColorStop(0, bland(P.fjell[0], P.kant, 0.25)); g.addColorStop(0.55, P.fjell[1]); g.addColorStop(1, "#05070f");
+      c.globalAlpha = 0.6; c.fillStyle = g; c.beginPath(); for (let j = 0; j < n; j++) { const a = (j / n) * TAU, r = s * (0.75 + 0.45 * tilf(i * 9 + j)); c.lineTo(x + 1.25 * r * Math.cos(a), y + 0.9 * r * Math.sin(a)); } c.fill();
+    } c.globalAlpha = 1;
+  }
+  // Nordlys: grønne og fiolette gardiner, malt som smale striper
+  function nordlys(c, B, h) {
+    const s = lerret(1, 128), d = s.getContext("2d"), g = d.createLinearGradient(0, 0, 0, 128); g.addColorStop(0, "rgb(150 90 255 / 0)"); g.addColorStop(0.45, "rgb(120 130 255 / .3)"); g.addColorStop(0.82, "rgb(90 255 170 / .95)"); g.addColorStop(0.93, "rgb(170 255 210 / .8)"); g.addColorStop(1, "rgb(90 255 170 / 0)"); d.fillStyle = g; d.fillRect(0, 0, 1, 128);
+    for (const [y, H, a, n] of [[0.3, 0.3, 0.2, 0], [0.42, 0.36, 0.34, 40], [0.56, 0.3, 0.2, 80]]) for (let x = 0; x < B; x += 2) { const q = x / h, b = y + 0.07 * Math.sin(q * 2.6 + n) + 0.035 * Math.sin(q * 6.7 + n * 2), l = (0.25 + 0.75 * stoy(q * 3 + n, 1.5, 255)) * (0.55 + 0.45 * stoy(q * 34 + n, 7.5, 255)), e = H * (0.6 + 0.6 * stoy(q * 8 + n, 3.5, 255)); c.globalAlpha = a * l; c.drawImage(s, x, (b - e) * h, 2, e * h); }
+    c.globalAlpha = 1;
   }
 
   // ---------- Jorda ----------
@@ -224,6 +304,47 @@
     }
     c.putImageData(bilde, 0, 0); return (kloden = k);
   }
+
+  // ---------- Romstasjonen, modulen og stasjonen i bane ----------
+  // Bildene er i meter. Porten ligger i x = 0, og omrisset er det samme som skipet kan treffe (48 m opp og ned).
+  const ting = {}, tegnet = (id, u, r, tegn) => { if (ting[id]) return ting[id]; const k = lerret((u[1] - u[0]) * r, (u[3] - u[2]) * r), c = k.getContext("2d"); c.setTransform(r, 0, 0, -r, -u[0] * r, u[3] * r); c.lineJoin = "round"; tegn(c); return (ting[id] = { k, u }); };
+  const rute = (c, f, x, y, b, h, r = 0) => { c.fillStyle = f; c.beginPath(); c.roundRect(x, y, b, h, r); c.fill(); };
+  function sylinder(c, x, y, b, h, r, mork = "#39425f") { const g = c.createLinearGradient(0, y + h, 0, y); g.addColorStop(0, "#c3cce2"); g.addColorStop(0.2, "#eef2fd"); g.addColorStop(0.5, "#9aa5c3"); g.addColorStop(1, mork); rute(c, g, x, y, b, h, r); }
+  function celler(c, x, y, b, h, nx, ny) {   // solceller
+    const g = c.createLinearGradient(x, y + h, x + b, y); g.addColorStop(0, "#4f86e0"); g.addColorStop(0.45, "#234a9c"); g.addColorStop(1, "#101f4c"); rute(c, g, x, y, b, h, 0.15); c.strokeStyle = "rgb(190 215 255 / .45)"; c.lineWidth = 0.09; c.beginPath(); for (let i = 0; i <= nx; i++) { c.moveTo(x + (b * i) / nx, y); c.lineTo(x + (b * i) / nx, y + h); } for (let i = 0; i <= ny; i++) { c.moveTo(x, y + (h * i) / ny); c.lineTo(x + b, y + (h * i) / ny); } c.stroke();
+  }
+  const romstasjon = () => tegnet("romstasjon", [-3, 62, -50, 50], 9, (c) => {
+    c.save(); c.beginPath(); c.roundRect(0, -48, 60, 96, 6); c.clip(); c.fillStyle = "#6b7594"; c.fillRect(0, -50, 62, 100);
+    const DEKK = [[33, 15], [16, 16.4], [-16.5, 32], [-33.4, 16.4], [-48, 14.1]];
+    for (const [y, h] of DEKK) { sylinder(c, -2, y, 66, h, 0.6);
+      for (let x = -1, i = 0; x < 62; i++) { const b = 4 + 6 * tilf(i + y), u = tilf(i * 3 + y * 2); c.fillStyle = u < 0.4 ? "rgb(20 28 60 / .09)" : u > 0.8 ? "rgb(255 255 255 / .1)" : "rgb(0 0 0 / 0)"; c.fillRect(x, y + (u < 0.6 ? 0 : h / 2), b, u < 0.25 ? h : h / 2); c.fillStyle = "rgb(16 22 48 / .32)"; c.fillRect(x, y, 0.16, h); c.fillRect(x, y + h * 0.5, b, 0.13); x += b; }
+      c.fillStyle = "#1b2340"; c.fillRect(0, y - 0.7, 62, 0.8); c.fillStyle = "rgb(255 255 255 / .5)"; c.fillRect(0, y + h - 0.35, 62, 0.25);
+    }
+    for (const [y, n] of [[39.4, 1], [22.6, 2], [-26.8, 3], [-41.8, 4]]) {   // vindusrekker
+      rute(c, "#10172e", 6, y - 1.6, 50, 4.2, 1.2); rute(c, "rgb(255 255 255 / .25)", 6.6, y - 1.9, 49, 0.3);
+      for (let i = 0; i < 11; i++) { const x = 8 + i * 4.3, paa = tilf(i * 7 + n * 13) > 0.3; if (paa) { const g = c.createRadialGradient(x + 1.2, y + 0.5, 0, x + 1.2, y + 0.5, 4); g.addColorStop(0, "rgb(255 205 120 / .5)"); g.addColorStop(1, "rgb(255 190 90 / 0)"); c.fillStyle = g; c.fillRect(x - 3, y - 3.5, 8.4, 8); } rute(c, paa ? "#ffe3a0" : "#2a3556", x, y - 0.7, 2.4, 2.3, 0.4); if (paa && tilf(i + n * 31) > 0.6) { c.fillStyle = "#6b4a22"; c.beginPath(); c.arc(x + 1.2, y + 0.4, 0.42, 0, TAU); c.fill(); c.fillRect(x + 0.7, y - 0.7, 1, 0.8); } }
+    }
+    for (const x of [33, 45]) { rute(c, "#d7deee", x, -13.4, 10, 5.6, 0.4); c.fillStyle = "rgb(50 60 95 / .5)"; for (let i = 0; i < 9; i++) c.fillRect(x + 0.7 + i, -13, 0.4, 4.8); }   // radiatorer
+    celler(c, 20, 7.6, 34, 5.4, 12, 2); rute(c, "#c98a2e", 18, -12.6, 10, 4.2, 0.4); c.fillStyle = "rgb(255 240 180 / .5)"; for (let i = 0; i < 6; i++) c.fillRect(18.4 + i * 1.6, -12.2 + 2.6 * tilf(i), 1.2, 0.5);
+    c.fillStyle = "#ff7a3d"; c.fillRect(0, 31.2, 62, 0.9); c.fillRect(0, -32.6, 62, 0.9);
+    // Porten: et mørkt rom med lysende rammer innover, i ei stripete ramme
+    rute(c, "#2a3354", -1, -8.4, 17, 16.8, 1.4); c.save(); c.beginPath(); c.roundRect(-1, -7.6, 16, 15.2, 1); c.clip(); c.fillStyle = "#ffcd5a"; c.fillRect(-1, -8, 17, 16); c.fillStyle = "#171c30"; for (let i = -8; i < 14; i += 2) { c.beginPath(); c.moveTo(i, -8); c.lineTo(i + 1, -8); c.lineTo(i + 9, 8); c.lineTo(i + 8, 8); c.fill(); } c.restore();
+    const g = c.createLinearGradient(0, 0, 13, 0); g.addColorStop(0, "#060a18"); g.addColorStop(1, "#22305a"); rute(c, g, -1, -5.2, 14, 10.4, 0.8); c.strokeStyle = "rgb(120 200 255 / .55)"; for (const [x, w] of [[3.4, 0.35], [6.8, 0.28], [10, 0.2]]) { c.lineWidth = w; c.beginPath(); c.moveTo(x, -5.1); c.lineTo(x, 5.1); c.stroke(); } rute(c, "#7fd4ff", 12.2, -3.2, 0.5, 6.4, 0.2);
+    // Lys fra sola øverst til venstre og skygge nederst til høyre
+    const l = c.createLinearGradient(0, 48, 50, -48); l.addColorStop(0, "rgb(255 255 255 / .16)"); l.addColorStop(0.35, "rgb(10 16 44 / .1)"); l.addColorStop(1, "rgb(6 10 32 / .66)"); c.fillStyle = l; c.fillRect(0, -50, 62, 100); c.restore();
+    c.strokeStyle = "#0d1430"; c.lineWidth = 0.4; c.beginPath(); c.roundRect(0, -48, 60, 96, 6); c.stroke(); c.strokeStyle = "rgb(240 246 255 / .75)"; c.lineWidth = 0.35; c.beginPath(); c.moveTo(0.4, -40); c.lineTo(0.4, -8.6); c.moveTo(0.4, 8.6); c.lineTo(0.4, 42); c.quadraticCurveTo(0.4, 47.6, 6, 47.6); c.lineTo(62, 47.6); c.stroke();
+  });
+  const modul = () => tegnet("modul", [-10.5, 10.5, -5, 5], 14, (c) => {
+    const L = D.MODUL; for (const x of [-L, L - 1.6]) { sylinder(c, x, -2.4, 1.6, 4.8, 0.3, "#20283f"); rute(c, "#0d1430", x + (x < 0 ? 0 : 1.3), -1.7, 0.3, 3.4); }
+    sylinder(c, -L + 1, -4.2, 2 * L - 2, 8.4, 1.6); c.save(); c.beginPath(); c.roundRect(-L + 1, -4.2, 2 * L - 2, 8.4, 1.6); c.clip(); c.fillStyle = "rgb(16 22 48 / .3)"; for (const x of [-7.4, -3.6, 3.6, 7.4]) c.fillRect(x, -4.2, 0.14, 8.4); c.fillRect(-9, -1.7, 18, 0.12);
+    for (const x of [-6.4, 5]) { const g = c.createLinearGradient(0, 4.2, 0, -4.2); g.addColorStop(0, "#ffb27a"); g.addColorStop(0.3, "#ff7a3d"); g.addColorStop(1, "#6e2a12"); c.fillStyle = g; c.fillRect(x, -4.2, 1.4, 8.4); } celler(c, -3.2, -3.9, 6.4, 2, 8, 2); c.restore();
+    for (const x of [-2.4, 0, 2.4]) { c.fillStyle = "#1a2342"; c.beginPath(); c.arc(x, 1, 1, 0, TAU); c.fill(); const g = c.createRadialGradient(x - 0.3, 1.3, 0, x, 1, 0.75); g.addColorStop(0, "#d6f4ff"); g.addColorStop(1, "#2f8fd0"); c.fillStyle = g; c.beginPath(); c.arc(x, 1, 0.75, 0, TAU); c.fill(); }
+    strek(c, "#dfe6fa", 0.14, [-4, 4.2], [-4, 4.7], [4, 4.7], [4, 4.2]); c.strokeStyle = "#0d1430"; c.lineWidth = 0.22; c.beginPath(); c.roundRect(-L + 1, -4.2, 2 * L - 2, 8.4, 1.6); c.stroke();
+  });
+  const banestasjon = () => tegnet("banestasjon", [-9, 9, -3.4, 4], 16, (c) => {
+    rute(c, "#8c97b8", -8.4, -0.18, 16.8, 0.36); for (const x of [-8.3, 2.9]) { celler(c, x, 0.25, 5.4, 1.55, 6, 2); celler(c, x, -1.8, 5.4, 1.55, 6, 2); }
+    sylinder(c, -2.4, -1.8, 4.8, 3.6, 0.9); rute(c, "#c98a2e", -2.1, -1.4, 0.8, 2.8, 0.1); c.fillStyle = "#ffe3a0"; for (const x of [-0.8, 0.3, 1.4]) c.fillRect(x, 0.1, 0.6, 0.6); rute(c, "#525c7c", -0.8, -2.7, 1.6, 1, 0.2); strek(c, "#dfe6fa", 0.16, [0.6, 1.8], [0.6, 2.7]); c.fillStyle = "#eef2ff"; c.beginPath(); c.moveTo(-0.7, 3.4); c.quadraticCurveTo(0.5, 1.9, 1.9, 3.1); c.closePath(); c.fill(); c.strokeStyle = "#0d1430"; c.lineWidth = 0.16; c.beginPath(); c.roundRect(-2.4, -1.8, 4.8, 3.6, 0.9); c.stroke();
+  });
 
   // ---------- Ting på bakken ----------
   // Alt er lavere enn 6 m og står langt fra landingsplassen. c har origo på bakken, i meter og med y oppover.
@@ -256,8 +377,12 @@
     for (let i = 0; i < 3; i++) { const x = 1.1 * Math.cos(tid * 1.4 + (i * TAU) / 3); strek(c, "#d9dfef", 0.1, [0, 5.2], [x, 5.2]); c.fillStyle = "#ff7a3d"; c.beginPath(); c.arc(x, 5.2, 0.28, 0, TAU); c.fill(); }
     c.fillStyle = "#23407e"; c.beginPath(); c.moveTo(0.8, 3.3); c.lineTo(2.6, 3.9); c.lineTo(2.6, 3.65); c.lineTo(0.8, 3.05); c.fill();
   }
-  const TING = { ned: [[-43, flagg], [75, kjoretoy], [38, kasser]], fjell: [[-14, flagg], [150, kjoretoy]], sjakt: [[148, kjoretoy]], ekstra1: [[-46, flagg], [116, kjoretoy]], storm1: [[-42, vaerstasjon], [41, pose(0)]], storm2: [[-58, pose(-11)], [175, pose(0)]] };
+  function mast(c, tid) {   // feltmast med isolatorer og ei lysende kule
+    rute(c, "#22413a", -1.4, -0.6, 2.8, 1.5, 0.2); rute(c, "#6f8a84", -0.28, 0.6, 0.56, 3.6); c.fillStyle = "#c07a52"; for (const y of [1.3, 2.1, 2.9]) c.fillRect(-0.8, y, 1.6, 0.36);
+    const g = c.createRadialGradient(0, 4.7, 0, 0, 4.7, 3.4), a = 0.45 + 0.12 * Math.sin(tid * 2.2); g.addColorStop(0, `rgb(140 255 205 / ${a})`); g.addColorStop(1, "rgb(140 255 205 / 0)"); c.fillStyle = g; c.fillRect(-3.4, 1.3, 6.8, 6.8); c.fillStyle = "#dffff0"; c.beginPath(); c.arc(0, 4.7, 0.75, 0, TAU); c.fill();
+  }
+  const TING = { ekstra2: [[-98, mast], [-58, mast], [58, mast], [100, mast]],  ned: [[-43, flagg], [75, kjoretoy], [38, kasser]], fjell: [[-14, flagg], [150, kjoretoy]], sjakt: [[148, kjoretoy]], ekstra1: [[-46, flagg], [116, kjoretoy]], storm1: [[-42, vaerstasjon], [41, pose(0)]], storm2: [[-58, pose(-11)], [175, pose(0)]] };
   const paaBakken = (b) => (TING[grunnbrett(b)] || []).map(([x, tegn]) => ({ x, y: Y(b.terreng, x), v: [vaerstasjon].includes(tegn) || tegn.length > 1 && tegn !== kjoretoy ? 0 : Math.atan2(Y(b.terreng, x + 2) - Y(b.terreng, x - 2), 4), tegn }));
 
-  window.DRAAPE_LANDSKAP = { rekker, brett, himmel, jord, paaBakken, stein, skyer, lyn, regn };
+  window.DRAAPE_LANDSKAP = { rekker, brett, himmel, jord, paaBakken, stein, skyer, lyn, regn, romstasjon, modul, banestasjon };
 })();
