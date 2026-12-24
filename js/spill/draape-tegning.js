@@ -162,6 +162,9 @@
         c.drawImage(flekk(s.gass ? flamme()[0] : "150 190 255"), s.x - (s.gass ? 9 * n : 0) - R, s.y + 4 - (s.gass ? 9 * q : 0) - R, 2 * R, 2 * R); c.restore();
       }
       for (const p of stier) { c.lineWidth = malt ? 0.4 : 0.55; c.strokeStyle = P.kant; c.globalAlpha = bane.planet ? 0.3 : P.rom ? 0.55 : 0.85; c.stroke(p); } c.globalAlpha = 1;
+      if (malt && !helt) {   // høye og smale skjermer ser under fjellet (og over taket i ei grotte): der fortsetter berget
+        const y = bane.terreng.flat().map((q) => q[1]), ned = Math.min(...y) + 1, opp = Math.max(...y) - 1; c.fillStyle = P.fjell[1]; c.fillRect(-1500, ned - 1500, 3000, 1500); if (bakvegg && bane.bakvegg[0][0] <= -200) { c.fillStyle = P.fjell[0]; c.fillRect(-1500, opp, 3000, 1500); }
+      }
       for (const q of malt && !bakvegg ? [] : pynt) {
         c.save(); c.translate(q.x, q.y); c.rotate(q.v - Math.PI / 2);
         if (bakvegg) { const f = q.f ? "255 120 220" : "110 230 255"; c.globalCompositeOperation = "lighter"; c.globalAlpha = 0.33 + 0.1 * Math.sin(t.tid * 2 + q.x); const R = 7 * q.s; c.drawImage(flekk(f), -R, -R, 2 * R, 2 * R); c.globalCompositeOperation = "source-over"; c.globalAlpha = 0.95; for (const [a, h, b] of [[-0.45, 2.1, 0.5], [0.35, 2.8, 0.55], [0, 3.6, 0.6]]) { c.fillStyle = `rgb(${f} / ${b === 0.6 ? 0.95 : 0.65})`; c.beginPath(); c.moveTo(-b * q.s, -0.4); c.lineTo(a * 2.2 * q.s, h * q.s); c.lineTo(b * q.s, -0.4); c.fill(); if (malt) { c.fillStyle = "rgb(255 255 255 / .38)"; c.beginPath(); c.moveTo(-b * q.s, -0.4); c.lineTo(a * 2.2 * q.s, h * q.s); c.lineTo(-b * 0.1 * q.s, -0.4); c.fill(); } } }

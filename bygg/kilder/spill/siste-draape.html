@@ -8,7 +8,7 @@ meny: -
 robots: noindex
 ---
 <div id="rs" class="rs" data-modus="meny">
-  <canvas id="rs-lerret" class="rs-lerret" tabindex="0" role="application" aria-label="Romskipet i spillet. Pil opp gir gass, pil venstre og høyre roterer, F eller mellomrom stopper tida så du kan regne, R starter på nytt."></canvas>
+  <canvas id="rs-lerret" class="rs-lerret" tabindex="0" role="application" aria-label="Romskipet i spillet. Pil opp gir gass, pil venstre og høyre roterer, F eller mellomrom stopper tida så du kan regne, R starter på nytt, M åpner kartet."></canvas>
 
   <div class="rs-hud" aria-hidden="true">
     <div class="rs-boks rs-bane"><b id="rs-hud-bane"></b><span id="rs-t"></span><span id="rs-kry"></span></div>
@@ -16,6 +16,7 @@ robots: noindex
     <div class="rs-boks rs-maal"><span><i id="rs-retning">Ned</i> <b id="rs-vy"></b> <small id="rs-vy-maks"></small></span><span><i id="rs-side">Sidelengs</i> <b id="rs-vx"></b> <small id="rs-vx-maks"></small></span><span><i id="rs-hoyde">Høyde</i> <b id="rs-h"></b></span></div>
   </div>
   <button type="button" class="rs-knapp rs-regn-knapp" id="rs-regn-knapp" hidden>Regn ut <kbd>F</kbd></button>
+  <div class="rs-snarvei"><button type="button" id="rs-kart-knapp" hidden>Kartet <kbd>M</kbd></button><button type="button" id="rs-nytt-knapp" hidden>På nytt <kbd>R</kbd></button></div>
   <button type="button" class="rs-knapp lys rs-prove-knapp" id="rs-prove-knapp" hidden>Regneprøve <kbd>N</kbd></button>
   <section id="rs-laer" class="rs-laer" aria-label="Opplæringen" aria-live="polite" hidden></section>
   <p id="rs-beskjed" class="rs-beskjed" aria-live="polite"></p>
@@ -115,7 +116,7 @@ robots: noindex
     <div class="rs-rad">
       <button type="button" class="rs-knapp" id="rs-neste">Neste bane <kbd>Enter</kbd></button>
       <button type="button" class="rs-knapp lys" id="rs-igjen">Prøv igjen <kbd>R</kbd></button>
-      <button type="button" class="rs-lenke" id="rs-til-meny">Kartet</button>
+      <button type="button" class="rs-lenke" id="rs-til-meny">Kartet <kbd>M</kbd></button>
     </div>
     <div id="rs-graf-slutt"></div>
   </section>

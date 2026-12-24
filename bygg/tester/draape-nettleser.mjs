@@ -26,6 +26,13 @@ sjekk(a.t === c.t && a.y === c.y && a.brukt > 0.2, "tida går i pausen, eller ga
 await p.mouse.move(300, 300); await p.mouse.down(); await p.mouse.move(500, 400); await p.mouse.up();
 await p.keyboard.press("f"); await er("kjorer", "F etter pausen"); await p.keyboard.press("f"); await er("pause", "etter F"); await p.keyboard.press("Space"); await er("kjorer", "etter mellomrom igjen"); await p.locator("#rs-regn-knapp").click(); await er("pause", "etter Regn ut"); await p.keyboard.press("Space");
 
+// Veien til kartet synes både før start og mens skipet flyr, og knappen og M gjør det samme
+for (const m of ["klar", "kjorer"]) for (const hvordan of ["knappen", "M"]) {
+  await p.keyboard.press("r"); if (m === "kjorer") { await p.keyboard.down("ArrowUp"); await p.waitForTimeout(150); await p.keyboard.up("ArrowUp"); } await er(m, "før kartet"); sjekk(await p.locator("#rs-kart-knapp").isVisible(), `kartknappen synes ikke i ${m}`);
+  if (hvordan === "M") await p.keyboard.press("m"); else await p.locator("#rs-kart-knapp").click(); await er("meny", `${hvordan} i ${m}`); sjekk(await p.locator("#rs-kart-knapp").isHidden(), "kartknappen synes på kartet"); await p.locator('#rs-baner button[data-i="0"]').click();
+}
+sjekk(await p.locator("#rs-nytt-knapp").isHidden(), "På nytt synes før start"); await p.keyboard.down("ArrowUp"); await p.waitForTimeout(150); await p.keyboard.up("ArrowUp"); await p.locator("#rs-nytt-knapp").click(); await er("klar", "På nytt-knappen"); sjekk((await s()).t === 0 && await p.evaluate(() => document.activeElement.id === "rs-lerret"), "På nytt nullstiller ikke, eller lerretet mister fokus");
+
 // Regn ut, kjør programmet og land med tre stjerner
 await p.keyboard.press("r"); await er("klar", "etter R"); await p.keyboard.press("Space"); await er("pause", "regn først");
 await p.fill("#rs-verdi", "tull"); await p.locator("#rs-skjema button").click(); await er("pause", "ugyldig verdi skal ikke starte");
