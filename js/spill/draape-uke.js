@@ -21,6 +21,9 @@
   // Laveste høyde motoren kan starte i når skipet skal stoppe før bakken
   const start = (bane, for_ = []) => { const h = grense(0, bane.start.y, (v) => { const s = fly(bane, [...for_, ["landing", v]], (q) => !q.program); return s.status === "flyr" || (s.status === "landet" && s.nedslag.vy < 0.25); }); return [...for_, ["landing", h]]; };
 
+  // Full gass på tvers av loddlinja til farten sidelengs er borte
+  const brems = (b) => ["skra", (Math.abs(b.start.vx) * D.SKIP.m) / D.SKIP.F, b.start.vx > 0 ? -90 : 90];
+
   const TYPER = [
     { navn: "Ny måne", verden: "maanen", fra: "ned", palett: ["ned", "sjakt", "ekstra2", "fjell"],
       lag(r) { const g = r(1.2, 3.2, 0.1), h = r(80, 140, 5), v = r(8, 26, 1); return { g, start: { x: 0, y: h, vx: 0, vy: -v }, program: "landing", intro: `En ny måne, der tyngdeakselerasjonen er ${k(g, 1)} m/s². Du faller med ${v} m/s og er ${h} m over plassen.`, sporsmal: "Hvor høyt over landingsplassen må motoren starte for at skipet akkurat skal stoppe ved bakken?" }; },
@@ -37,8 +40,8 @@
       lag(r) { const m = r(800, 3000, 200), v = r(-2, 1, 0.5); return { modul: { x: r(88, 104, 2), m, vx: v }, program: "fart", intro: `En ny modul på ${m} kg ${v ? `driver ${v < 0 ? "mot deg" : "bort fra deg"} i ${k(Math.abs(v), 1)} m/s` : "står stille"}. Koble deg på bakfra og dytt den inn i stasjonen.`, sporsmal: "Hvor fort må skipet gå for at skipet og modulen sammen skal få farten 3 m/s mot stasjonen?" }; },
       fly(b) { const v = grense(3.2, 16, (u) => { const s = fly(b, [["fart", u]]); return s.status === "krasj" && ["port", "kobling"].includes(s.grunn); }), svar = Math.round(v * 10) / 10; return Math.abs(v - svar) < 0.001 ? [["fart", svar]] : null; } },
     { navn: "Med god fart", verden: "maanen", fra: "ned", palett: ["fjell", "ekstra1", "ned"],
-      lag(r) { const g = r(1.2, 2.4, 0.1), v = r(18, 28, 1), h = r(80, 125, 5), l = r(60, 125, 1); return { g, start: { x: -l, y: h, vx: v, vy: 0 }, felt: [-l - 25, 70, -14, h + 18], program: "vent", intro: `Du kommer inn i ${v} m/s, ${h} m over bakken og ${l} m fra plassen. Tyngdeakselerasjonen er ${k(g, 1)} m/s².`, sporsmal: "Med 90° helling går all skyvekraften til å bremse sidelengs. Hvor lang er bremsestrekningen, og hvor lenge kan du vente før du bremser?" }; },
-      fly(b) { const x = (t) => fly(b, [["vent", t], ["side", 90]], (q) => !q.program).x, t = grense(0, 8, (u) => x(u) >= 0); if (t < 0.6 || t > 4 || Math.abs(x(t)) > 1) return null; return start(b, [["vent", t], ["side", 90]]); } },
+      lag(r) { const g = r(1.2, 2.4, 0.1), v = r(18, 28, 1), h = r(80, 125, 5), l = r(60, 125, 1); return { g, start: { x: -l, y: h, vx: v, vy: 0 }, felt: [-l - 25, 70, -14, h + 18], program: "vent", intro: `Du kommer inn i ${v} m/s, ${h} m over bakken og ${l} m fra plassen. Tyngdeakselerasjonen er ${k(g, 1)} m/s².`, sporsmal: "Med 90° helling går all skyvekraften til å bremse sidelengs. Hvor lang tid tar bremsingen, hvor lang er bremsestrekningen, og hvor lenge kan du vente før du bremser?" }; },
+      fly(b) { const x = (t) => fly(b, [["vent", t], brems(b)], (q) => !q.program).x, t = grense(0, 8, (u) => x(u) >= 0); if (t < 0.6 || t > 4 || Math.abs(x(t)) > 1) return null; return start(b, [["vent", t], brems(b)]); } },
   ];
 
   // ---------- Uka og trekningen ----------
@@ -61,6 +64,6 @@
     }
     throw new Error("Fant ingen tall til uke " + u.id);
   }
-  const API = { TYPER, uke, navn, bane, fly, grense, start };
+  const API = { TYPER, uke, navn, bane, fly, grense, start, brems };
   if (typeof module !== "undefined" && module.exports) module.exports = API; else window.DRAAPE_UKE = API;
 })();

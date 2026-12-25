@@ -1815,6 +1815,17 @@ body:has(.rs) :is(.topp, .bunn, .hopp) { display: none; }
 .rs-felt { display: flex; align-items: center; gap: .6em; }
 .rs-leses { min-height: 1.3em; margin: 0 !important; color: var(--rs-gul); font-variant-numeric: tabular-nums; }
 .rs-dempet { color: var(--rs-svak); font-size: .92em; }
+.rs-kjor-rad { display: flex; gap: .5em; } .rs-kjor-rad #rs-kjor { flex: 1; } .rs-kjor-rad .lys { padding-inline: .8em; } .rs-kjor-rad [hidden] { display: none; }
+.rs-verktoy { display: flex; flex-wrap: wrap; gap: 0 1.6em; } .rs-verktoy details[open] { flex: 1 0 100%; }
+.rs-plan-boks[hidden] { display: none; } .rs-plan-boks h3 { margin: 0; font: 700 1em var(--sans); } .rs-plan { margin: .4em 0 0; padding: 0; list-style: none; display: grid; gap: .25em; }
+.rs-plan li { display: flex; gap: .25em; } .rs-plan button { font: inherit; font-size: .95em; color: var(--rs-tekst); background: rgb(30 42 82 / .7); border: 1px solid rgb(140 165 220 / .3); border-radius: .5em; cursor: pointer; }
+.rs-plan [data-steg] { flex: 1; padding: .32em .6em; text-align: left; font-variant-numeric: tabular-nums; } .rs-plan [data-steg] > span { display: inline-block; min-width: 1.3em; color: var(--rs-svak); } .rs-plan [data-steg][aria-pressed="true"] { border-color: var(--rs-gul); box-shadow: inset 0 0 0 1px var(--rs-gul); }
+.rs-plan .gjort [data-steg] > span { color: var(--rs-gr); } .rs-plan button:hover { border-color: var(--rs-gul); } .rs-plan [data-fjern] { width: 2.1em; color: var(--rs-svak); }
+.rs-kalk-felt { width: 100%; box-sizing: border-box; margin-top: .5em; padding: .5em .6em; font: inherit; font-variant-numeric: tabular-nums; color: var(--rs-tekst); background: #16203f; border: 1px solid rgb(140 165 220 / .5); border-radius: .5em; }
+.rs-kalk-svar { display: block; min-height: 1.5em; margin: .25em 0; text-align: right; font-weight: 700; color: var(--rs-gul); font-variant-numeric: tabular-nums; }
+.rs-kalk-taster { display: grid; grid-template-columns: repeat(6, 1fr); gap: .3em; margin-bottom: .5em; } .rs-kalk-taster button, .rs-kalk-siste button { padding: .45em 0; font: inherit; font-size: .95em; color: var(--rs-tekst); background: rgb(30 42 82 / .8); border: 1px solid rgb(140 165 220 / .35); border-radius: .45em; cursor: pointer; }
+.rs-kalk-taster button:hover, .rs-kalk-siste button:hover { border-color: var(--rs-gul); } .rs-kalk-taster .er { grid-column: span 2; color: #1a1205; background: var(--rs-gul); font-weight: 700; } .rs-kalk [data-sett] { width: 100%; } .rs-kalk [data-sett]:disabled { opacity: .5; cursor: default; }
+.rs-kalk-siste { display: grid; gap: .25em; margin-top: .5em; } .rs-kalk-siste button { padding: .3em .6em; text-align: left; overflow-wrap: anywhere; } .rs-skole .rs-kalk { max-width: 24em; margin-top: 1.2em; } .rs-skole .rs-kalk summary { cursor: pointer; font-weight: 600; }
 .rs-graf { margin-top: .9em; padding-top: .8em; border-top: 1px solid rgb(140 165 220 / .3); text-align: left; } .rs-graf h3 { margin: 0 0 .3em; font: 700 1.05em var(--sans); color: var(--rs-tekst); }
 .rs-graf svg { display: block; width: 100%; height: auto; } .rs-graf text { font: 12px var(--sans); fill: var(--rs-svak); }
 .rs .rs-taster { display: none; position: absolute; inset: auto 1em 1em; gap: .7em; align-items: end; }

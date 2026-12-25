@@ -26,6 +26,9 @@ DOMENE = "https://fysikklab.no/"
 DAGER_NY = 30   # brukes i js/tema.js (NY_DAGER) – endre begge steder
 
 NYTT = [
+    dict(dato="2026-12-25", type="Forbedret", fag="begge", tittel="Oppgavegeneratoren: prefiks på N s og bedre melding om kg m/s",
+         tekst="Elevene kan nå svare med prefiks på N s, for eksempel kN s. Velger de prefiks foran kg m/s, forklarer meldingen at k i kg allerede er et prefiks. Det teller fortsatt ikke som et feil forsøk.",
+         sider=[("oppgaver/", "Oppgavegeneratoren")]),
     dict(dato="2026-12-25", type="Nytt", fag="begge", tittel="Tre nye filmer: magnetisk kraft, stjernas liv og svarte hull",
          tekst="Tre animasjoner i 3D på litt over to minutter hver. Se hvorfor et magnetfelt ikke kan gi et proton større fart, hvorfor de største stjernene dør først, og hvordan lyset bøyes rundt et svart hull. Velg mellom norsk og engelsk tale og tekst, og hopp rett til den delen du vil vise.",
          sider=[("sim/magnetfelt-bane", "Ladd partikkel i magnetfelt"), ("sim/hr-diagram", "Stjernenes liv og HR-diagrammet"), ("sim/lysavboyning", "Lys som bøyes av tyngdekraften")]),

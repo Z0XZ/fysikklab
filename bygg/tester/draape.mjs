@@ -74,8 +74,8 @@ else for (const b of BANER) {
 }
 
 // Formlene i grafen og spillet gir samme bevegelse, også med feil svar og fra andre tilstander
-for (const [b, type, verdier] of [[ned, "landing", [70, 85, 100]], [fjell, "side", [55, 65, 80]], [sjakt, "tid", [3, 4]], [fjell, "vent", [2]], [sjakt, "skra", [3]]]) for (const v of verdier) {
-  const s = D.ny(b), g = D.beregn(b, s, type, v, type === "skra" ? 5 : 0); let verst = 0; D.sett(s, type, v, b, type === "skra" ? 5 : 0);
+for (const [b, type, verdier, phi = 5] of [[ned, "landing", [70, 85, 100]], [{ ...ned, start: { x: 0, y: 60, vx: 0, vy: 9 } }, "landing", [30, 59]], [fjell, "skra", [2, 5], -80], [sjakt, "tid", [3, 4]], [fjell, "vent", [2]], [sjakt, "skra", [3]]]) for (const v of verdier) {
+  const s = D.ny(b), g = D.beregn(b, s, type, v, type === "skra" ? phi : 0); let verst = 0; D.sett(s, type, v, b, type === "skra" ? phi : 0);
   while (s.t < g.slutt - DT && s.status === "flyr" || s.t === 0) { D.steg(b, s, ro); const q = D.ved(g, s.t); if (s.status !== "krasj" && s.status !== "landet") verst = Math.max(verst, Math.abs(q.x - s.x), Math.abs(q.y - s.y)); }
   naer(verst, 0, 1e-6, `${b.id} med ${v}: største avvik mellom formel og spill (m)`);
 }

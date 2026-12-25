@@ -109,7 +109,7 @@
     ["Pa", "trykk", 1, true], ["m³", "volum", 1], ["kg/m³", "massetetthet", 1], ["kg/m", "luftmotstandsfaktor (L = kv²)", 1], ["L", "volum", 1e-3, true],
     ["K", "temperatur", 1], ["°C", "temperatur", 1],
     ["J/(kg K)", "varmekapasitet", 1, true], ["J/kg", "spesifikk varme", 1, true],
-    ["N/m", "fjærstivhet", 1, true], ["kg m/s", "bevegelsesmengde", 1], ["N s", "bevegelsesmengde", 1], ["°", "vinkel", 1],
+    ["N/m", "fjærstivhet", 1, true], ["kg m/s", "bevegelsesmengde", 1], ["N s", "bevegelsesmengde", 1, true], ["°", "vinkel", 1],
     ["C", "ladning", 1, true], ["A", "strøm", 1, true], ["V", "spenning", 1, true], ["Ω", "resistans", 1, true],
     ["Ω m", "resistivitet", 1], ["eV", "energi", 1.60e-19, true], ["kr", "pris", 1],
     ["Hz", "frekvens", 1, true], ["W/m²", "strålingstetthet", 1, true],
@@ -299,7 +299,7 @@
     const e = ENHET[inn.enhet];
     if (!e) return { status: "ugyldig", melding: "Velg enhet." };
     const pf = inn.prefiks || "";
-    if (pf && !e.p) return { status: "ugyldig", melding: `${e.navn} brukes ikke med prefiks her. Velg «–» som prefiks.` };
+    if (pf && !e.p) return { status: "ugyldig", melding: e.navn.startsWith("kg") ? `k i kg er allerede et prefiks (kilo), så ${e.navn} kan ikke få et til. Velg «–» og bruk tierpotens hvis tallet er stort, for eksempel 2,5 · 10^4.` : `${e.navn} brukes ikke med prefiks her. Velg «–» som prefiks.` };
     const forv = ENHET[d.enhet];
     if (e.dim !== forv.dim) return { status: "feil", melding: "Enheten passer ikke til størrelsen du skal finne. Tenk over hva du regner ut." };
     const xs = omregnet(lest.v * PREFIKS[pf], e, forv, d.temp);

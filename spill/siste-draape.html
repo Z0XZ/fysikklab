@@ -84,7 +84,7 @@
               <p>Når du har klart alle brettene i en verden og tatt den siste økta, kan du løfte delen om bord med krana. Der får lasta nye tall hver gang.</p>
               <p>Hver mandag kommer det et nytt oppdrag på kometen. Alle får de samme tallene, så dere kan sammenlikne. Resultatet er sekunder med gass pluss tida, og lavest er best. Hver stjerne gir ett krystall, men åpner ikke nye verdener. Når uka er over, kommer oppdraget ikke tilbake.</p>
               <p>Alt lagres bare i denne nettleseren. Skal du fortsette på en annen maskin, finner du en lagringskode i loggboka om bord i Nordlys.</p>
-              <p>F eller mellomrom stopper tida. Da ser du kreftene, kan måle avstander med musa og kan regne ut når motoren må gå. Et brennprogram kjører svaret ditt nøyaktig, så du ser om fysikken stemmer.</p>
+              <p>F eller mellomrom stopper tida. Da ser du kreftene, kan måle avstander med musa og kan regne ut når motoren må gå. Et brennprogram kjører svaret ditt nøyaktig, så du ser om fysikken stemmer. Du kan legge flere steg etter hverandre i en flyplan. Planen blir liggende når du krasjer, så du kan endre ett tall og prøve igjen. Kalkulatoren ligger i samme panel.</p>
               <p>Hver verden har sin egen fysikk: last i tau, luft og vind, støt mellom romskip, elektriske og magnetiske felt, og gravitasjon fra en planet. I de verdenene kan målet være noe annet enn å lande. Det står nederst på skjermen når banen starter.</p>
               <p>Skipet følger de samme lovene som i virkeligheten, men noen tall er funnet på: Ladningene, feltene og den lille, tunge planeten er mye større eller tettere enn i naturen, så det skjer noe på skjermen. Massen til skipet regnes som konstant. En ekte rakett blir lettere når den bruker drivstoff.</p>
               </div></details>
@@ -114,7 +114,7 @@
             </form>
             <div id="rs-krana-svar" aria-live="polite"></div>
             <button type="button" class="rs-knapp" id="rs-krana-ny">Ny last <kbd>Enter</kbd></button>
-            <details><summary>Hint</summary><div id="rs-krana-hint"></div></details>
+            <div class="rs-verktoy"><details><summary>Hint</summary><div id="rs-krana-hint"></div></details><details id="rs-krana-kalk"></details></div>
             <details><summary>Slik får du stjerner</summary><p class="rs-dempet">Du får én stjerne når lasta kommer fram, to når leveringen er presis, og tre når to leveringer på rad er presise. Hver last har nye tall, også tyngden, for den kunstige tyngden i lasterommet er ustabil. Hver stjerne gir ett krystall. Stjernene fra krana åpner ikke nye verdener.</p></details>
           </aside>
 
@@ -139,6 +139,7 @@
               <div id="rs-steg" class="rs-prikker rs-steg"></div>
               <div id="opg-app" class="opg-app" data-modus="spill"></div>
               <div id="rs-skole-knapper" class="rs-rad"></div>
+              <details id="rs-skole-kalk"></details>
             </div>
           </section>
 
@@ -158,16 +159,21 @@
             <p id="rs-sporsmal"></p>
             <table class="rs-verdier"><tbody id="rs-verdier"></tbody></table>
             <form id="rs-skjema" autocomplete="off">
-              <label for="rs-program">Hva skal skipet gjøre?</label>
+              <div id="rs-plan-boks" class="rs-plan-boks" hidden>
+                <div class="rs-rad rs-hode"><h3>Flyplanen</h3><button type="button" class="rs-lenke" id="rs-plan-tom">Tøm planen</button></div>
+                <ol id="rs-plan" class="rs-plan"></ol>
+                <p id="rs-plan-hull" class="rs-dempet" hidden></p>
+              </div>
+              <label for="rs-program" id="rs-hva">Hva skal skipet gjøre?</label>
               <select id="rs-program"></select>
               <span class="rs-felt" id="rs-phi-felt"><input id="rs-phi" inputmode="text" spellcheck="false" aria-label="Hellingen i grader, positiv mot høyre" placeholder="helling"> <span>°</span></span>
               <span class="rs-felt"><input id="rs-verdi" inputmode="text" spellcheck="false" aria-label="Verdien, eller et regnestykke" aria-describedby="rs-leses rs-om-program" placeholder="tall eller regnestykke"> <span id="rs-enhet">m</span></span>
               <label class="rs-auto"><input type="checkbox" id="rs-auto" checked> Stopp tida igjen etterpå</label>
               <p id="rs-leses" class="rs-leses" aria-live="polite"></p>
-              <button type="submit" class="rs-knapp" id="rs-kjor">Kjør programmet</button>
+              <div class="rs-kjor-rad"><button type="submit" class="rs-knapp" id="rs-kjor">Kjør programmet</button><button type="button" class="rs-knapp lys" id="rs-legg-til">+ Steg</button></div>
             </form>
             <p id="rs-om-program" class="rs-dempet"></p>
-            <details><summary>Hint</summary><div id="rs-hint"></div></details>
+            <div class="rs-verktoy"><details><summary>Hint</summary><div id="rs-hint"></div></details><details id="rs-kalk"></details></div>
             <div id="rs-graf"></div>
             <div class="rs-rad"><button type="button" class="rs-knapp lys" id="rs-fortsett">Fly videre <kbd>mellomrom</kbd></button> <button type="button" class="rs-lenke" id="rs-pause-meny">Kartet</button></div>
           </aside>
@@ -205,6 +211,7 @@
   <script src="../js/spill/draape-kart.js"></script>
   <script src="../js/spill/draape-krana-fysikk.js"></script>
   <script src="../js/spill/draape-krana.js"></script>
+  <script src="../js/spill/draape-kalk.js"></script>
   <script src="../js/spill/draape-laer.js"></script>
   <script src="../js/spill/draape.js"></script>
 </body>

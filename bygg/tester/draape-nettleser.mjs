@@ -35,11 +35,11 @@ sjekk(await p.locator("#rs-nytt-knapp").isHidden(), "På nytt synes før start")
 
 // Regn ut, kjør programmet og land med tre stjerner
 await p.keyboard.press("r"); await er("klar", "etter R"); await p.keyboard.press("Space"); await er("pause", "regn først");
-await p.fill("#rs-verdi", "tull"); await p.locator("#rs-skjema button").click(); await er("pause", "ugyldig verdi skal ikke starte");
+await p.fill("#rs-verdi", "tull"); await p.locator("#rs-kjor").click(); await er("pause", "ugyldig verdi skal ikke starte");
 const [[, ned]] = fasit?.ned || [[0, 0]];
 if (ned) {
   await p.fill("#rs-verdi", `${ned * 2}/2`); sjekk(/= \d/.test(await p.textContent("#rs-leses")), "svaret på regnestykket vises ikke");
-  await p.locator("#rs-skjema button").click(); await er("kjorer", "etter Kjør programmet"); await venter("slutt");
+  await p.locator("#rs-kjor").click(); await er("kjorer", "etter Kjør programmet"); await venter("slutt");
   sjekk((await s()).status === "landet", "programmet landet ikke skipet"); await p.waitForSelector("#rs-slutt:not([hidden])");
   sjekk(await p.locator("#rs-slutt .paa").count() === 3, "utregningen ga ikke tre stjerner"); sjekk(/Formelen gir/.test(await p.textContent("#rs-graf-slutt")), "grafen mangler etter landing");
   sjekk((await p.evaluate(() => JSON.parse(localStorage.getItem("fl-draape")).ned.spor.length)) > 100, "beste forsøk ble ikke lagret");
@@ -69,7 +69,7 @@ await Promise.all(ID.map(async (id, nr) => {
     if ((await modus()) !== "pause") { sjekk(false, `${id}: tida sto ikke stille før steg ${i + 1} (${await modus()})`); break; }
     await q.selectOption("#rs-program", type); if (type === "skra") await q.fill("#rs-phi", String(phi).replace(".", ",")); await q.fill("#rs-verdi", String(v).replace(".", ","));
     if (S && i === 0) await q.screenshot({ path: `${S}/g-${id}-1.png` });
-    await q.locator("#rs-skjema button").click(); const feil = await q.textContent("#rs-leses"); if (type === "ladning") { sjekk(/Ladningen er/.test(feil), `${id}: ladningen ble ikke satt: ${feil}`); continue; }
+    await q.locator("#rs-kjor").click(); const feil = await q.textContent("#rs-leses"); if (type === "ladning") { sjekk(/Ladningen er/.test(feil), `${id}: ladningen ble ikke satt: ${feil}`); continue; }
     sjekk((await modus()) === "kjorer", `${id}: steg ${i + 1} startet ikke: ${feil}`); await q.waitForFunction(() => ["pause", "slutt"].includes(DRAAPE_SPILL.modus)); await ren(`etter steg ${i + 1}`);
   }
   if ((await modus()) === "pause") await q.keyboard.press("Space");

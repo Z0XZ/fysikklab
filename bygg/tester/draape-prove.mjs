@@ -15,7 +15,7 @@ for (const org of D.BANER) {
     sjekk(b.typer.includes(b.program) && !/NaN|undefined/.test(b.intro + b.sporsmal) && b.verden === org.verden && b.id === "ny-" + org.id, `${hva}: teksten eller programmet`); ulike.add(JSON.stringify([b.g, b.start, b.luft, b.last, b.modul, b.sone, b.ring, b.stasjon]));
     sjekk(!D.punkter({ ...b.start, vinkel: b.start.vinkel || 0, y: b.start.y + 0.01 }).some(([x, y]) => b.terreng.some((t) => D.inni(t, x, y))), `${hva}: starter i fjellet`);
     // 15 % feil i én av verdiene (40 % for fallskjermen, der farten kan være fra 2,6 til 3,0 m/s), og svaret fra forrige forsøk
-    for (const j of plan.keys()) if (!["side"].includes(plan[j][0])) for (const f of plan[j][0] === "skjerm" ? [0.6, 1.4] : [0.85, 1.15]) { const q = plan.map((p) => [...p]); q[j][1] *= f; if (b.maksQ && q[j][0] === "ladning") continue; if (P.bestaar(b, P.fly({ ...b, terreng: [] }, q))) { feil++; if (VIS) console.log(b.intro, JSON.stringify(q)); } }
+    for (const j of plan.keys()) for (const f of plan[j][0] === "skjerm" ? [0.6, 1.4] : [0.85, 1.15]) { const q = plan.map((p) => [...p]); q[j][1] *= f; if (b.maksQ && q[j][0] === "ladning") continue; if (P.bestaar(b, P.fly({ ...b, terreng: [] }, q))) { feil++; if (VIS) console.log(b.intro, JSON.stringify(q)); } }
     if (for_ && P.bestaar(b, P.fly({ ...b, terreng: [] }, for_))) gjettet++; for_ = plan;
   }
   sjekk(ulike.size > N * 0.4, `${org.id}: bare ${ulike.size} ulike av ${N}`); sjekk(feil === 0, `${org.id}: 15 % feil besto ${feil} ganger`); sjekk(gjettet <= N * 0.3, `${org.id}: forrige svar besto ${gjettet} av ${N} ganger`); sjekk(tregest < 600, `${org.id}: tok ${tregest.toFixed(0)} ms å lage`);

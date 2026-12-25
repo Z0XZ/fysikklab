@@ -30,11 +30,12 @@
       intro: "Du faller mot månen med 20 m/s. Brems, men ikke for tidlig: Hvert sekund med gass koster drivstoff.",
       sporsmal: "Hvor høyt over landingsplassen må motoren starte for at skipet akkurat skal stoppe ved bakken?" },
     { id: "fjell", navn: "Over fjellet", g: 1.62, start: { x: 0, y: 80, vx: 30, vy: 0 }, tank: 22, krav: { drivstoff: 11.3, tid: 12.9 },
-      felt: [-45, 180, -14, 128], program: "side", krystaller: [[58, 90.5], [113.5, 60], [100.5, 32]],
+      felt: [-45, 180, -14, 128], program: "skra", krystaller: [[58, 90.5], [113.5, 60], [100.5, 32]],
       terreng: [[[-400, -60], [-400, 40], [-60, 38], [-30, 30], [-8, 34], [14, 31], [30, 46], [44, 51], [55, 58], [64, 47], [74, 40], [82, 14], [93, 0], [121, 0], [130, 7], [146, 9], [160, 20], [190, 27], [400, 60], [400, -60]]],
       plasser: [{ x0: 93, x1: 121, y: 0, mal: true }],
       intro: "Du kommer inn i 30 m/s. Landingsplassen ligger 107 m foran deg, rett bak fjellet. Du må bremse uten å miste høyde.",
-      sporsmal: "Skipet må miste 30 m/s sidelengs. Hvilken helling gir kortest bremsetid, og hvor mye synker skipet imens?" },
+      sporsmal: "Skipet må miste 30 m/s sidelengs. Hvilken helling gir kortest bremsetid, hvor lenge må motoren gå, og hvor mye synker skipet imens?",
+      hint: "<p>Den vannrette delen av skyvekraften, F sin φ, bremser skipet. Den loddrette delen, F cos φ, holder igjen mot tyngden. Finn akselerasjonen vannrett først, og så tida det tar å miste farten.</p><p>Når farten er mot høyre, må skipet helle mot venstre. Da er hellingen negativ.</p>" },
     { id: "sjakt", navn: "Opp av sjakta", g: 1.62, start: { x: 0, y: 0, vx: 0, vy: 0 }, tank: 26, krav: { drivstoff: 11.2, tid: 21.5 },
       felt: [-35, 170, -14, 124], program: "skra", krystaller: [[0, 40], [36, 76], [84, 42]],
       bakvegg: [[-60, -10], [-60, 150], [48, 150], [52, 96], [47, 57], [30, -10]],
@@ -65,7 +66,7 @@
       intro: "Du har 400 kg last i et tau. Sett den forsiktig ned på plata. Lasta svinger når du svinger.",
       sporsmal: "Hvor høyt over plata må lasta være når motoren starter, for at den skal stoppe akkurat ved plata?" },
     { id: "gruve2", verden: "gruva", navn: "Hent lasta", g: 1.62, start: { x: 0, y: 0, vx: 0, vy: 0 }, tank: 40, krav: { drivstoff: 13.7, tid: 28 },
-      felt: [-35, 205, -14, 112], program: "skra", typer: ["skra", "vent", "side", "landing"], maal: "lever", last: { m: 400, x: 74, y: 17.5 }, krystaller: [[38, 58], [113, 76], [153, 48]],
+      felt: [-35, 205, -14, 112], program: "skra", typer: ["skra", "vent", "landing"], maal: "lever", last: { m: 400, x: 74, y: 17.5 }, krystaller: [[38, 58], [113, 76], [153, 48]],
       bakvegg: [[-200, -40], [-200, 200], [400, 200], [400, -40]],
       terreng: [
         [[-400, -60], [-400, 90], [-60, 80], [-34, 50], [-24, 20], [-20, 0], [20, 0], [30, 8], [44, 13], [58, 16], [90, 16], [99, 28], [109, 40], [119, 40], [129, 22], [137, 0], [171, 0], [182, 14], [200, 40], [230, 90], [400, 100], [400, -60]],
@@ -105,7 +106,7 @@
 
     // ---------- Magnethula: elektriske og magnetiske felt ----------
     { id: "magnet1", verden: "magnet", navn: "Svevefeltet", g: 1.62, start: { x: 0, y: 40, vx: 15, vy: 0 }, q: 2, tank: 16, krav: { drivstoff: 6.3, tid: 19 },
-      felt: [-30, 225, -14, 104], program: "ladning", typer: ["ladning", "vent", "skra", "side", "landing"], sone: { x0: -20, x1: 138, E: 400 }, krystaller: [[42, 52], [82, 36], [122, 54]],
+      felt: [-30, 225, -14, 104], program: "ladning", typer: ["ladning", "vent", "skra", "landing"], sone: { x0: -20, x1: 138, E: 400 }, krystaller: [[42, 52], [82, 36], [122, 54]],
       bakvegg: [[-200, -40], [-200, 200], [400, 200], [400, -40]],
       terreng: [
         [[-400, -60], [-400, 30], [-60, 26], [0, 24], [36, 29], [70, 21], [100, 28], [138, 22], [150, 10], [158, 0], [206, 0], [216, 14], [240, 40], [400, 60], [400, -60]],
@@ -139,7 +140,7 @@
 
     // ---------- Bonusbrettene: åpnes med krystaller (js/spill/draape-lager.js). Nye brett må stå sist, for fjellene bruker en felles tallrekke ----------
     { id: "ekstra1", verden: "ekstra", navn: "Månehoppet", g: 1.62, start: { x: 0, y: 0, vx: 0, vy: 0 }, tank: 15, krav: { drivstoff: 12.3, tid: 22.7 },
-      felt: [-35, 265, -14, 128], program: "skra", typer: ["skra", "vent", "side", "landing"], krystaller: [[52, 48], [115, 74], [180, 50]],
+      felt: [-35, 265, -14, 128], program: "skra", typer: ["skra", "vent", "landing"], krystaller: [[52, 48], [115, 74], [180, 50]],
       terreng: [[[-400, -60], [-400, 60], [-70, 44], [-44, 24], [-20, 0], [20, 0], [34, 6], [50, 16], [66, 30], [80, 46], [90, 40], [104, 24], [116, 20], [130, 32], [144, 50], [154, 42], [168, 24], [184, 12], [200, 6], [212, 0], [248, 0], [262, 14], [284, 34], [400, 60], [400, -60]]],
       plasser: [{ x0: -14, x1: 14, y: 0, start: true }, { x0: 216, x1: 244, y: 0, mal: true }],
       intro: "Det er 230 m til den neste plassen, og tanken er liten. Hopp over begge toppene.",
@@ -164,7 +165,7 @@
   // Tegningen og kollisjonene bruker de samme punktene.
   let fro = 7;
   const tilf = () => { fro = (fro * 16807) % 2147483647; return fro / 2147483647 - 0.5; };
-  for (const b of BANER) if (!b.verden) Object.assign(b, { verden: "maanen", typer: ["landing", "side", "tid", "skra", "vent"] });
+  for (const b of BANER) if (!b.verden) Object.assign(b, { verden: "maanen", typer: ["landing", "tid", "skra", "vent"] });
   for (const b of BANER) if (!b.maal) b.maal = "land";
   for (const b of BANER) b.terreng = b.terreng.map((poly) => poly.flatMap((p, i) => {
     const q = poly[(i + 1) % poly.length], L = Math.hypot(q[0] - p[0], q[1] - p[1]), n = Math.min(24, Math.floor(L / 4));
@@ -294,7 +295,7 @@
     return ut;
   }
 
-  // Starter et brennprogram: { type: "landing", verdi: høyde }, { type: "side", verdi: vinkel } eller { type: "tid", verdi: sekunder }.
+  // Starter et brennprogram: { type: "landing", verdi: høyde } eller { type: "tid", verdi: sekunder }.
   // Vinkelen stilles mens tida står stille.
   // "skjerm" (areal) faller med fallskjerm til skipet lander eller noen styrer, "ladning" (C) setter bare ladningen, og "fart" og "banefart" (m/s) gir skipet den farten.
   // "skra" gir full gass med hellingen phi i verdi sekunder, og "vent" lar skipet fly uten motor i verdi sekunder.
@@ -305,7 +306,7 @@
     if (type === "skjerm") { s.program = { type, verdi, fase: "skjerm" }; s.vinkel = 0; return; }
     if (type === "fart" || type === "banefart") { const b = finnBrenning(bane, s, type, verdi); s.program = { type, verdi, fase: "brenn", igjen: b.tid }; s.vinkel = b.vinkel; return; }
     s.program = { type, verdi, fase: type === "landing" ? "vent" : "brenn", igjen: verdi };
-    s.vinkel = type === "side" ? (s.vx >= 0 ? -1 : 1) * verdi : 0;
+    s.vinkel = 0;
   }
   const ferdig = (s) => { if (s.program.type === "fart") s.vinkel = 90;   // nesa peker framover igjen
     s.program.fase = "ferdig"; s.sisteProgram = s.program; s.program = null; };
@@ -336,10 +337,6 @@
           if (tau < rest || !full) { flytt(bane, s, Math.min(tau, rest), full); rest -= Math.min(tau, rest); if (s.program) ferdig(s); }
           else gass = true;
         }
-      } else if (p.type === "side") {
-        const a = (SKIP.F / SKIP.m) * Math.sin(Math.abs(s.vinkel) * RAD), tau = a > 0 ? Math.abs(s.vx) / a : Infinity;
-        if (tau < rest || !full) { flytt(bane, s, Math.min(tau, rest), full); rest -= Math.min(tau, rest); if (tau < DT) s.vx = 0; ferdig(s); s.rett = true; }
-        else gass = true;
       } else if (p.type === "vent") {
         if (p.igjen <= rest) { flytt(bane, s, p.igjen, false); rest -= p.igjen; ferdig(s); } else p.igjen -= rest;
       } else if (p.type === "skra" || p.type === "tid" || p.type === "fart" || p.type === "banefart") {
@@ -348,9 +345,7 @@
       }
     } else {
       const d = s.modul?.festet ? 0 : (styring.hoyre ? 1 : 0) - (styring.venstre ? 1 : 0);
-      if (d || gass) s.rett = false;
       s.vinkel += d * SKIP.rot * DT;
-      if (s.rett) { s.vinkel -= Math.sign(s.vinkel) * Math.min(Math.abs(s.vinkel), SKIP.rot * DT); if (!s.vinkel) s.rett = false; }   // retter seg opp etter sidebremsen
       if (s.vinkel > 180) s.vinkel -= 360; else if (s.vinkel < -180) s.vinkel += 360;
     }
     flytt(bane, s, rest, gass);
@@ -442,11 +437,6 @@
       const v = Math.max(0, -n.vy), ay = a - g, rest = v * v - 2 * ay * n.y;
       del(rest > 0 ? (v - Math.sqrt(rest)) / ay : v / ay, 0, ay);
       return { deler, slutt: t, fart: rest > 0 ? Math.sqrt(rest) : 0, hoyde: rest > 0 ? 0 : n.y };
-    }
-    if (type === "side") {
-      const ax = a * Math.sin(verdi * RAD), ay = a * Math.cos(verdi * RAD) - g;
-      del(ax > 0 ? Math.abs(s.vx) / ax : 0, -Math.sign(s.vx) * ax, ay);
-      return { deler, slutt: t, strekning: Math.abs(n.x - s.x), hoyde: n.y, x: n.x };
     }
     if (type === "skra" || type === "vent") { if (FASTE(bane)) del(verdi, type === "vent" ? 0 : a * Math.sin(phi * RAD), type === "vent" ? -g : a * Math.cos(phi * RAD) - g); return { deler, slutt: verdi, hoyde: n.y, x: n.x }; }
     if (type === "skjerm") { const fart = Math.sqrt((2 * m * g) / (bane.luft * LUFT.skjerm * verdi)); return { slutt: Math.min(60, s.y / fart + 2), fart }; }

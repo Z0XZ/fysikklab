@@ -8,6 +8,13 @@
     <language>nb</language>
     <lastBuildDate>Fri, 25 Dec 2026 12:00:00 +0100</lastBuildDate>
     <item>
+      <title>Forbedret: Oppgavegeneratoren: prefiks på N s og bedre melding om kg m/s</title>
+      <link>https://fysikklab.no/oppgaver/</link>
+      <guid isPermaLink="false">fysikklab-nytt-2026-12-25-oppgavegeneratoren-prefiks-pa-n-s-og-bedre-melding</guid>
+      <pubDate>Fri, 25 Dec 2026 12:00:00 +0100</pubDate>
+      <description>&lt;p&gt;Elevene kan nå svare med prefiks på N s, for eksempel kN s. Velger de prefiks foran kg m/s, forklarer meldingen at k i kg allerede er et prefiks. Det teller fortsatt ikke som et feil forsøk.&lt;/p&gt;&lt;ul&gt;&lt;li&gt;&lt;a href=&quot;https://fysikklab.no/oppgaver/&quot;&gt;Oppgavegeneratoren&lt;/a&gt;&lt;/li&gt;&lt;/ul&gt;</description>
+    </item>
+    <item>
       <title>Tre nye filmer: magnetisk kraft, stjernas liv og svarte hull</title>
       <link>https://fysikklab.no/sim/magnetfelt-bane</link>
       <guid isPermaLink="false">fysikklab-nytt-2026-12-25-tre-nye-filmer-magnetisk-kraft-stjernas-liv-og-sva</guid>
@@ -209,13 +216,6 @@
       <guid isPermaLink="false">fysikklab-nytt-2026-12-07-avstemning-i-klassen</guid>
       <pubDate>Mon, 07 Dec 2026 12:00:00 +0100</pubDate>
       <description>&lt;p&gt;Vis et spørsmål på tavla, og la elevene svare anonymt på mobilen med QR-kode. Du ser fordelingen og kan stemme på nytt etter diskusjon.&lt;/p&gt;&lt;ul&gt;&lt;li&gt;&lt;a href=&quot;https://fysikklab.no/avstemning/laerer&quot;&gt;Start en avstemning&lt;/a&gt;&lt;/li&gt;&lt;/ul&gt;</description>
-    </item>
-    <item>
-      <title>Forbedret: Kretstegneren regner ut strøm og spenning</title>
-      <link>https://fysikklab.no/sim/kretstegner</link>
-      <guid isPermaLink="false">fysikklab-nytt-2026-11-30-kretstegneren-regner-ut-strom-og-spenning</guid>
-      <pubDate>Mon, 30 Nov 2026 12:00:00 +0100</pubDate>
-      <description>&lt;p&gt;Komponentene kan få navn og verdi, og tegneren regner ut strøm og spenning. Du velger hvilke verdier som vises på figuren.&lt;/p&gt;&lt;ul&gt;&lt;li&gt;&lt;a href=&quot;https://fysikklab.no/sim/kretstegner&quot;&gt;Kretstegneren&lt;/a&gt;&lt;/li&gt;&lt;/ul&gt;</description>
     </item>
   </channel>
 </rss>
