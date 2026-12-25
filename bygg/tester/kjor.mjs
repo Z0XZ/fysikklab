@@ -55,6 +55,7 @@ if (!rask && chrome) steg.push(
   ["Tekst i figurene og sidebredde på mobil i Chrome", () => kjor("Tekst i figurene og sidebredde på mobil i Chrome", "node", ["mobil-nettleser.mjs"])],
   ["Figur, kontroller og fullskjerm på PC og projektor i Chrome", () => kjor("Figur, kontroller og fullskjerm på PC og projektor i Chrome", "node", ["klasserom-nettleser.mjs"])],
   ["Tekst i spillfigurene på mobil i Chrome", () => kjor("Tekst i spillfigurene på mobil i Chrome", "node", ["spillfigurer-nettleser.mjs"])],
+  ["Tallene i simuleringene mot løsningsforslagene i Chrome", () => kjor("Tallene i simuleringene mot løsningsforslagene i Chrome", "node", ["simfasit-nettleser.mjs"])],
   ["Forsøkssidene med måletabell i Chrome", () => kjor("Forsøkssidene med måletabell i Chrome", "node", ["forsok-nettleser.mjs"])],
 );
 const feilet = steg.filter(([, f]) => !f()).map(([n]) => n);

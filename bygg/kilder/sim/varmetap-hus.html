@@ -1,0 +1,63 @@
+tittel: Hvorfor blir huset kaldt? – fysikklab.no
+beskrivelse: Simulering med oppgaver i Fysikk 1: Varmetapet fra et hus gjennom vegger, tak, gulv, vinduer og luft. Endre isolasjonen, bytt vinduer, skru av ovnen, og se huset med varmekamera.
+fagside: simuleringer.html
+fag: Simuleringer
+tema: <a href="../simuleringer?tema=termofysikk">Fysikk 1 · Termofysikk</a>
+script: tegnhjelp.js,varmetap.js
+meny: simuleringer.html
+---
+<h1>Hvorfor blir huset kaldt?</h1>
+<p class="ingress">Det er ti kuldegrader ute, og strømmen går. Hvor fort blir huset kaldt, og hvor forsvinner varmen? Skru på isolasjonen, bytt vinduene og tett trekken. Hva hjelper mest?</p>
+
+<figure class="sim sim-bred">
+  <canvas id="vt-scene" class="forhold-kule" role="img" aria-label="Snitt gjennom et hus. Piler viser varmen som går ut gjennom vegger, tak, gulv og vinduer og med lufta. Bredden på pilene viser effekten."></canvas>
+  <canvas id="vt-graf" class="statisk forhold-lav" role="img" aria-label="Innetemperaturen mot tiden i tre døgn, med likevektstemperaturen som stiplet linje."></canvas>
+  <ul class="forklaring graf-forklaring"><li><span class="linje f1"></span><span>Innetemperatur</span></li><li><span class="linje varme stiplet"></span><span>Temperaturen huset ender på</span></li></ul>
+  <dl class="sim-tall tre">
+    <div><dt>samlet varmetap nå</dt><dd id="vt-tap"></dd></div>
+    <div><dt>varmetap per grad</dt><dd id="vt-g"></dd></div>
+    <div><dt>U-verdi for vegg og tak</dt><dd id="vt-u"></dd></div>
+    <div><dt>innetemperatur</dt><dd id="vt-t"></dd></div>
+    <div><dt>huset ender på</dt><dd id="vt-slutt"></dd></div>
+    <div><dt>tid</dt><dd id="vt-tid"></dd></div>
+  </dl>
+  <div class="sim-styring mange">
+    <label for="vt-d">Isolasjon i vegg, tak og gulv <output id="vt-d-ut" for="vt-d"></output><input id="vt-d" type="range" min="0" max="40" step="5" value="15"></label>
+    <label for="vt-vindu">Vinduer <select id="vt-vindu"><option value="en">ett lag glass (U = 5,0)</option><option value="to" selected>to lag glass (U = 2,7)</option><option value="tre">tre lag med belegg (U = 0,8)</option></select></label>
+    <label for="vt-av">Vindusareal <output id="vt-av-ut" for="vt-av"></output><input id="vt-av" type="range" min="5" max="40" step="5" value="20"></label>
+    <label for="vt-n">Luft skiftes ut <output id="vt-n-ut" for="vt-n"></output><input id="vt-n" type="range" min="0" max="2" step="0.1" value="0.5"></label>
+    <label for="vt-tu">Utetemperatur <output id="vt-tu-ut" for="vt-tu"></output><input id="vt-tu" type="range" min="-25" max="15" step="1" value="-10"></label>
+    <label for="vt-p">Effekt fra ovnen <output id="vt-p-ut" for="vt-p"></output><input id="vt-p" type="range" min="0" max="10" step="0.1" value="0"></label>
+    <label class="avkrysning" for="vt-gjenv"><input id="vt-gjenv" type="checkbox"> Varmegjenvinner i ventilasjonen</label>
+    <label class="avkrysning" for="vt-kamera"><input id="vt-kamera" type="checkbox"> Se huset med varmekamera</label>
+    <div class="sim-knapper"><button id="vt-start" class="knapp" type="button">Start</button><button id="vt-nullstill" class="knapp lys" type="button">Nullstill</button></div>
+  </div>
+  <figcaption class="sim-hint">Oransje piler er varmeledning gjennom isolerte flater, grønne er varm luft som strømmer ut, og blå er vinduene, der ledning, strømming og stråling virker sammen. Varmetapet gjennom en flate er P = U · A · ΔT. Huset er 80 m² med veggareal 90 m² (medregnet vinduene) og 200 m³ luft. Bakken under gulvet holder 5 °C, og sol, mennesker og apparater er ikke tatt med. Fire timer går på ett sekund.</figcaption>
+</figure>
+
+<section class="oppgaver" aria-labelledby="oppgaver-tittel">
+  <h2 id="oppgaver-tittel">Oppgaver</h2>
+  <ol class="oppgaveliste">
+  <li><span class="fase tipp">Gjett</span><div><p>Strømmen går mens det er −10 °C ute og 21 °C inne. Hvor kaldt er huset etter ett døgn? Synker temperaturen like fort hele tiden?</p></div></li>
+  <li><span class="fase test">Test</span><div><p>Trykk Start og les av temperaturen etter 24 timer. Beskriv formen på grafen, og forklar den.</p></div></li>
+  <li><span class="fase forklar">Forklar</span><div><p>Varme kan flytte seg ved ledning, strømming og stråling. Finn eksempler på alle tre i huset. Hvorfor er mineralull og dun gode isolatorer?</p></div></li>
+  <li><span class="fase test">Undersøk</span><div><p>Nullstill, og øk isolasjonen fra 0 til 15 cm og så fra 15 til 30 cm. Hvor mye synker det samlede varmetapet hver gang? Hvorfor hjelper de første centimeterne mest?</p></div></li>
+  <li><span class="fase test">Regn</span><div><p>Huset har 20 m² vinduer med to lag glass (U = 2,7 W/(m²K)). Hvor stor effekt går ut gjennom vinduene når det er 21 °C inne og −10 °C ute? Hvor mange kilowattimer sparer du på et slikt døgn ved å bytte til tre lag (U = 0,8 W/(m²K))?</p></div></li>
+  <li><span class="fase test">Undersøk</span><div><p>Slå på varmekameraet og sammenlign ett og tre lag glass. Hvorfor lyser de dårlige vinduene mest opp? Finn effekten ovnen må ha for at det skal holde seg 21 °C inne.</p></div></li>
+  <li><span class="fase utfordring">Utfordring</span><div><p>Du har råd til to tiltak: 15 cm ekstra isolasjon, vinduer med tre lag eller varmegjenvinner. Hvilke to sparer mest energi i dette huset? Noen sier at det ikke lønner seg å senke temperaturen om natta, fordi huset må varmes opp igjen. Har de rett?</p></div></li>
+  </ol>
+
+  <details class="fasit">
+    <summary>Løsningsforslag og tips til læreren</summary>
+    <ol>
+      <li>Med startverdiene er det omtrent 7 °C etter et døgn. Temperaturen synker raskest i starten.</li>
+      <li>Etter 24 timer er det 6,9 °C. Grafen blir slakere, fordi varmetapet er proporsjonalt med temperaturforskjellen. Når huset blir kaldere, blir tapet mindre. Temperaturen nærmer seg −8,1 °C og ikke −10 °C, fordi bakken under gulvet er varmere enn lufta.</li>
+      <li>Ledning: gjennom vegger, tak og glass. Strømming: varm luft som siver ut, og luft som sirkulerer mellom glassene. Stråling: fra den varme til den kalde glassflaten, og fra huset til omgivelsene. Mineralull og dun holder på stillestående luft. Luft leder varme dårlig, og når den ikke kan strømme, blir det lite varmetransport.</li>
+      <li>Ved 21 °C inne og −10 °C ute synker tapet fra 14,6 kW til 4,0 kW og så til 3,4 kW. Uten isolasjon går nesten alt gjennom vegger, tak og gulv. Med 15 cm er vinduene og lufta størst, og mer isolasjon hjelper bare på den delen som er igjen.</li>
+      <li>P = UAΔT = 2,7 · 20 · 31 W = 1674 W ≈ 1,7 kW. Med tre lag er det 0,8 · 20 · 31 W = 496 W. Forskjellen er 1,18 kW, og på 24 timer blir det 28 kWh.</li>
+      <li>Et dårlig vindu slipper mye varme ut, så den ytre flaten blir varmere enn veggen og stråler mer (Stefan–Boltzmanns lov). Ovnen må ha samme effekt som varmetapet ved 21 °C: 4,0 kW med startverdiene.</li>
+      <li>Ved −10 °C ute sparer nye vinduer 1,18 kW, varmegjenvinneren 0,82 kW og 15 cm ekstra isolasjon 0,61 kW. Vinduene og varmegjenvinneren sparer altså mest. De har ikke rett om natta: Når temperaturen er lavere, er varmetapet mindre hele tiden. Energien som trengs for å varme opp igjen, er mindre enn det huset ellers ville tapt.</li>
+    </ol>
+    <p><strong>Bruk i timen:</strong> 30–45 minutter. La elevene undersøke hjemme: Når er huset bygd, og hvor mange lag glass har vinduene? U-verdiene er typiske verdier, og resultatene er omtrentlige. Se også <a href="varmepumpe">Varmepumpe og energikvalitet</a> og <a href="svart-legeme">Stråling fra et svart legeme</a>.</p>
+  </details>
+</section>

@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="nb">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hvilket grunnstoff er det? – fysikklab.no</title>
+  <meta name="description" content="Simulering med oppgaver i Fysikk 1: Finn ut hvilke grunnstoffer som er i lamper, flammer og stjerner ved å sammenligne linjespektrene. Se hvor Bohrs modell stemmer, og hvor den svikter.">
+  <script src="../js/tema.js"></script>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="icon" href="../favicon.ico" sizes="32x32">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png">
+  <link rel="canonical" href="https://fysikklab.no/sim/spektre">
+</head>
+<body>
+  <a class="hopp" href="#innhold">Hopp til innholdet</a>
+  <header class="topp">
+    <div class="ramme">
+      <a class="logo" href="../">fysikklab<span>.no</span></a>
+      <nav aria-label="Hovedmeny"><ul class="meny">
+        <li><a href="../simuleringer" aria-current="page">Simuleringer</a></li>
+        <li><a href="../undervisningsopplegg">Undervisningsopplegg</a></li>
+        <li><a href="../programmering">Programmering</a></li>
+        <li><a href="../laerer/">Til læreren</a></li>
+      </ul></nav>
+      <button id="tema-knapp" class="tema-knapp" type="button" aria-label="Bytt mellom lys og mørk modus">
+        <svg class="ikon-sol" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9L7 7M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg>
+        <svg class="ikon-mane" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg>
+      </button>
+    </div>
+  </header>
+  <main id="innhold">
+    <section class="side sim-side">
+      <div class="ramme">
+        <p class="brodsmuler"><a href="../simuleringer">Simuleringer</a> / <a href="../simuleringer?tema=atommodeller">Fysikk 1 · Atommodeller</a></p>
+        <h1>Hvilket grunnstoff er det?</h1>
+        <p class="ingress">Hvert grunnstoff sender ut lys med sine egne bølgelengder. Linjene er som et fingeravtrykk, og med dem kan vi finne ut hva en lampe, en flamme eller en stjerne består av, uten å ta på den. Du har tolv prøver. Klarer du å finne ut hva som er i dem?</p>
+
+        <figure class="sim sim-bred">
+          <canvas id="sp-scene" class="forhold-efelt" role="img" aria-label="Spekteret til prøven øverst og spekteret til grunnstoffene du har valgt under, med bølgelengdeskala fra 380 til 720 nanometer og en målelinje som kan dras."></canvas>
+          <dl class="sim-tall tre">
+            <div><dt>bølgelengde ved målelinja</dt><dd id="sp-lam"></dd></div>
+            <div><dt>fotonenergi E = hc/λ</dt><dd id="sp-e"></dd></div>
+            <div><dt>type spekter</dt><dd id="sp-type"></dd></div>
+          </dl>
+          <div class="sim-styring mange">
+            <label for="sp-nr">Prøve nummer <output id="sp-nr-ut" for="sp-nr"></output><input id="sp-nr" type="range" min="1" max="12" step="1" value="1"></label>
+            <label for="sp-mal">Målelinje <output id="sp-mal-ut" for="sp-mal"></output><input id="sp-mal" type="range" min="380" max="720" step="0.1" value="550"></label>
+            <label class="avkrysning" for="sp-H"><input id="sp-H" type="checkbox"> hydrogen H</label>
+            <label class="avkrysning" for="sp-He"><input id="sp-He" type="checkbox"> helium He</label>
+            <label class="avkrysning" for="sp-Li"><input id="sp-Li" type="checkbox"> litium Li</label>
+            <label class="avkrysning" for="sp-Ne"><input id="sp-Ne" type="checkbox"> neon Ne</label>
+            <label class="avkrysning" for="sp-Na"><input id="sp-Na" type="checkbox"> natrium Na</label>
+            <label class="avkrysning" for="sp-Mg"><input id="sp-Mg" type="checkbox"> magnesium Mg</label>
+            <label class="avkrysning" for="sp-Ca"><input id="sp-Ca" type="checkbox"> kalsium Ca</label>
+            <label class="avkrysning" for="sp-Sr"><input id="sp-Sr" type="checkbox"> strontium Sr</label>
+            <label class="avkrysning" for="sp-Hg"><input id="sp-Hg" type="checkbox"> kvikksølv Hg</label>
+            <label class="avkrysning" for="sp-bohr"><input id="sp-bohr" type="checkbox"> Vis det Bohrs formel gir</label>
+            <p class="sim-hint uten-marg" id="sp-melding" role="status"></p>
+            <div class="sim-knapper"><button id="sp-sjekk" class="knapp" type="button">Sjekk svaret</button></div>
+          </div>
+          <figcaption class="sim-hint">Dra målelinja i figuren, eller bruk glidebryteren. Bølgelengdene er målte verdier fra NIST, men bare de sterkeste linjene er med, og lysstyrkene er omtrentlige. Ekte stjernespektre har mange flere linjer, særlig fra jern. Prøvene er laget av oss og er ikke målinger av bestemte lamper eller stjerner.</figcaption>
+        </figure>
+
+        <section class="oppgaver" aria-labelledby="oppgaver-tittel">
+          <h2 id="oppgaver-tittel">Oppgaver</h2>
+          <ol class="oppgaveliste">
+          <li><span class="fase tipp">Gjett</span><div><p>Se på prøve 1. Hvorfor er spekteret noen få linjer, og ikke en hel regnbue som fra en glødelampe?</p></div></li>
+          <li><span class="fase test">Finn</span><div><p>Finn grunnstoffet i prøve 1 til 5. Hva kjennetegner hvert av spektrene?</p></div></li>
+          <li><span class="fase test">Finn</span><div><p>Prøve 6, 7 og 8 inneholder to grunnstoffer hver. Hvilke er det? Beskriv hvordan du gikk fram.</p></div></li>
+          <li><span class="fase forklar">Forklar</span><div><p>Prøve 9 er en stjerne. Hvorfor er linjene mørke her, når de er lyse fra lampen i prøve 1? Hvorfor ligger de på de samme bølgelengdene?</p></div></li>
+          <li><span class="fase test">Regn</span><div><p>Mål bølgelengdene til den røde og den blågrønne linja i hydrogen, og regn ut fotonenergiene. Hvilke sprang i Bohrs modell passer de med? Bruk E<sub>n</sub> = −13,6 eV/n².</p></div></li>
+          <li><span class="fase test">Undersøk</span><div><p>Kryss av for «Vis det Bohrs formel gir». Velg bare hydrogen, og så bare helium. Hvor godt stemmer Bohrs formel? Hvorfor svikter den for helium?</p></div></li>
+          <li><span class="fase utfordring">Utfordring</span><div><p>Finn grunnstoffene i prøve 10, 11 og 12. Helium ble oppdaget i sollyset i 1868, nesten 30 år før det ble funnet på jorda. Hvordan var det mulig?</p></div></li>
+          </ol>
+
+          <details class="fasit">
+            <summary>Løsningsforslag og tips til læreren</summary>
+            <ol>
+              <li>Atomene i en gass kan bare ha bestemte energier. Fotonene får energi lik forskjellen mellom to nivåer, og derfor er det bare noen bølgelengder. I en glødetråd sitter atomene tett, og den sender ut varmestråling med alle bølgelengder.</li>
+              <li>1: hydrogen (én rød, én blågrønn og flere fiolette). 2: natrium (to tette gule linjer ved 589 nm). 3: kvikksølv (fiolett, blå, grønn og to gule). 4: helium (sterk gul ved 588 nm, ikke det samme som natrium). 5: neon (mange røde og oransje).</li>
+              <li>6: litium og natrium. 7: helium og neon. 8: strontium og magnesium. En god metode er å finne ett grunnstoff som forklarer de sterkeste linjene, og så se på linjene som er igjen.</li>
+              <li>Den varme overflaten til stjerna sender ut alle bølgelengder. I den kjøligere gassen utenfor tar atomene opp fotoner med akkurat de energiene som løfter elektronene til høyere nivåer, og da mangler disse bølgelengdene i lyset vi ser. Energinivåene er de samme om fotonet tas opp eller sendes ut. Derfor ligger linjene på samme sted.</li>
+              <li>Rød: 656,3 nm gir 1,89 eV, som er spranget fra n = 3 til n = 2 (13,6 · (1/4 − 1/9) eV = 1,89 eV). Blågrønn: 486,1 nm gir 2,55 eV, som er spranget fra n = 4 til n = 2.</li>
+              <li>For hydrogen stemmer formelen svært godt. For helium gir den linjer på helt andre steder enn dem vi måler. Bohrs modell gjelder bare for ett elektron. Et heliumatom har to, og de påvirker hverandre. (Linjene formelen gir for Z = 2, finnes i lyset fra He⁺, som har ett elektron.)</li>
+              <li>10: hydrogen og helium. 11: hydrogen, natrium, magnesium og kalsium. 12: natrium, magnesium og kalsium. I sollyset fant astronomene en gul linje som ikke passet med noe kjent grunnstoff. De sluttet seg til at det måtte være et nytt stoff, og kalte det opp etter helios, det greske ordet for sola. Det ble funnet på jorda i 1895.</li>
+            </ol>
+            <p><strong>Bruk i timen:</strong> 30–45 minutter. Kan brukes som konkurranse mellom grupper: Alle får samme prøvenummer. Passer sammen med forsøket <a href="../opplegg/hydrogenspekteret">Hydrogenspekteret</a>, <a href="bohr-spekter">Bohrs atommodell og spektrallinjer</a> og spillet <a href="../spill/spektrallampa">Spektrallampa</a>.</p>
+          </details>
+        </section>
+      </div>
+    </section>
+  </main>
+  <footer class="bunn">
+    <div class="ramme">
+      <span>© 2026 fysikklab.no · <a href="../om-meg">Om fysikklab.no</a></span>
+      <span>Ingen innlogging, informasjonskapsler eller sporing.</span>
+    </div>
+  </footer>
+  <script src="../js/felles.js"></script>
+  <script src="../js/tegnhjelp.js"></script>
+  <script src="../js/spektre.js"></script>
+</body>
+</html>

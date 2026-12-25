@@ -26,6 +26,12 @@ DOMENE = "https://fysikklab.no/"
 DAGER_NY = 30   # brukes i js/tema.js (NY_DAGER) – endre begge steder
 
 NYTT = [
+    dict(dato="2026-12-25", type="Nytt", fag="f1", tittel="Fem nye simuleringer i Fysikk 1: varme, klima, spektre og grunnstoffer",
+         tekst="Sammenlign varmepumpe og panelovn når det blir kaldt ute, og finn ut hvor varmen i et hus forsvinner. Følg infrarøde fotoner gjennom CO₂ og vanndamp. Finn grunnstoffene i lamper og stjerner fra linjespekteret, og bygg gull og uran på et nuklidekart. Alle har oppgaver og løsningsforslag.",
+         sider=[("sim/varmepumpe", "Varmepumpe og energikvalitet"), ("sim/varmetap-hus", "Hvorfor blir huset kaldt?"), ("sim/drivhuseffekten", "Drivhuseffekten foton for foton"), ("sim/spektre", "Hvilket grunnstoff er det?"), ("sim/grunnstoffene", "Hvor kommer grunnstoffene fra?")]),
+    dict(dato="2026-12-25", type="Nytt", fag="f2", tittel="Fire nye simuleringer i Fysikk 2: induksjon og kvantefysikk",
+         tekst="En stav på skinner viser spenning, strøm, kraft og energi i samme figur. Send effekt gjennom en kraftlinje og bygg transformatoren selv. Mål posisjonen til et elektron i en boks, og send elektroner gjennom en barriere. Mål comptonspredning og finn Plancks konstant. Alle har oppgaver og løsningsforslag.",
+         sider=[("sim/stav-paa-skinner", "Stav på skinner"), ("sim/kraftlinje", "Transformator og kraftlinje"), ("sim/partikkel-i-boks", "Partikkel i boks og tunnelering"), ("sim/comptonspredning", "Comptonspredning")]),
     dict(dato="2026-12-22", type="Forbedret", fag="f2", tittel="Matteskrift i løsningsforslagene til eksamensoppgavene",
          tekst="Formlene i løsningsforslagene, forklaringene og rettemanualene er satt med ordentlige brøker, rottegn og eksponenter, både på skjermen og på utskriften. Det gjelder de tidligere eksamenene og eksamensoppgavene i Lag prøve. To løsningsforslag hadde en enhet for mye, og det er rettet.",
          sider=[("oppgaver/eksamen", "Tidligere eksamener"), ("oppgaver/prove", "Lag prøve")]),

@@ -1,0 +1,65 @@
+tittel: Hvor kommer grunnstoffene fra? – fysikklab.no
+beskrivelse: Simulering med oppgaver i Fysikk 1: Bygg grunnstoffer på et nuklidekart. Fusjon i stjerner stopper ved jern, og resten lages med langsom eller rask nøytroninnfanging. Klarer du å lage gull og uran?
+fagside: simuleringer.html
+fag: Simuleringer
+tema: <a href="../simuleringer?tema=kjerner-og-stjerner">Fysikk 1 · Kjerner og stjerner</a>
+script: nukliddata.js,grunnstoffene.js
+meny: simuleringer.html
+---
+<h1>Hvor kommer grunnstoffene fra?</h1>
+<p class="ingress">Like etter Big Bang fantes det nesten bare hydrogen og helium. Karbonet i kroppen din, jernet i blodet og gullet i en ring er laget senere: inne i stjerner, når stjerner dør, og når nøytronstjerner kolliderer. Følg en kjerne på nuklidekartet, og se hvordan tyngre grunnstoffer blir til.</p>
+
+<figure class="sim sim-bred">
+  <canvas id="gd-kart" class="forhold-graf" role="img" aria-label="Nuklidekart med antall nøytroner bortover og antall protoner oppover. Kjernen er en prikk, og veien den har gått, er en linje."></canvas>
+  <canvas id="gd-naer" class="statisk forhold-lav" role="img" aria-label="Utsnitt av nuklidekartet rundt kjernen, med navn og halveringstid for hver nuklide."></canvas>
+  <ul class="forklaring graf-forklaring">
+    <li><span class="linje"></span><span>Stabil</span></li>
+    <li><span class="linje" style="--farge:#3f7fd0"></span><span>Beta-minus</span></li>
+    <li><span class="linje" style="--farge:#c8508c"></span><span>Beta-pluss</span></li>
+    <li><span class="linje" style="--farge:#c79212"></span><span>Alfa</span></li>
+    <li><span class="linje" style="--farge:#7a8087"></span><span>Annet</span></li>
+  </ul>
+  <dl class="sim-tall">
+    <div><dt>kjernen nå</dt><dd id="gd-kjerne"></dd></div>
+    <div><dt>halveringstid</dt><dd id="gd-hl"></dd></div>
+    <div><dt id="gd-ant-navn">nøytroner fanget</dt><dd id="gd-ant"></dd></div>
+    <div><dt id="gd-tid-navn">tid gått</dt><dd id="gd-tid"></dd></div>
+  </dl>
+  <div class="sim-styring mange">
+    <p class="sim-hint uten-marg" id="gd-hendelse" role="status"></p>
+    <label for="gd-modus">Prosess <select id="gd-modus"><option value="fusjon">Fusjon i stjerner</option><option value="noytron">Nøytroninnfanging</option></select></label>
+    <label for="gd-fart">Hastighet på animasjonen <select id="gd-fart"><option value="3">rolig</option><option value="10" selected>vanlig</option><option value="30">rask</option></select></label>
+    <label for="gd-tau" id="gd-rad-tau">Tid mellom hvert nøytron <output id="gd-tau-ut" for="gd-tau"></output><input id="gd-tau" type="range" min="-3" max="10" step="0.5" value="9"></label>
+    <label for="gd-n" id="gd-rad-n">Antall nøytroner <output id="gd-n-ut" for="gd-n"></output><input id="gd-n" type="range" min="1" max="250" step="1" value="160"></label>
+    <div class="sim-knapper"><button id="gd-start" class="knapp" type="button">Start</button><button id="gd-steg" class="knapp lys" type="button">Ett trinn</button><button id="gd-stopp" class="knapp lys" type="button">Stopp nøytronene</button><button id="gd-nullstill" class="knapp lys" type="button">Nullstill</button></div>
+    <p class="sim-hint uten-marg">Grunnstoffer laget så langt: <span id="gd-funnet"></span></p>
+  </div>
+  <figcaption class="sim-hint">Halveringstidene er målte verdier fra IAEA. Mørke ruter er stabile eller har halveringstid over 100 millioner år. Modellen er forenklet: Den følger én kjerne, alle kjerner fanger nøytroner like lett, og kjerner som ikke er målt ennå, er ikke med. Den virkelige raske prosessen går derfor enda lenger ut mot de nøytronrike kjernene.</figcaption>
+</figure>
+
+<section class="oppgaver" aria-labelledby="oppgaver-tittel">
+  <h2 id="oppgaver-tittel">Oppgaver</h2>
+  <ol class="oppgaveliste">
+  <li><span class="fase tipp">Gjett</span><div><p>Hvor er karbonet i kroppen din laget? Hvor er gullet i en ring laget?</p></div></li>
+  <li><span class="fase test">Test</span><div><p>Velg «Fusjon i stjerner» og gå ett trinn om gangen. Hvilket trinn gir mest energi per nukleon? Hvorfor varer hydrogenfusjonen mye lenger enn de andre?</p></div></li>
+  <li><span class="fase forklar">Forklar</span><div><p>Hvorfor stopper fusjonen i stjernene ved jern og nikkel? Bruk <a href="bindingsenergi">kurven for bindingsenergi per nukleon</a>. Hvorfor er det lettere for et nøytron enn for en heliumkjerne å komme inn til en tung kjerne?</p></div></li>
+  <li><span class="fase test">Undersøk</span><div><p>Velg «Nøytroninnfanging» med minst ett år mellom hvert nøytron. Slik er det i røde kjemper. Følg veien på kartet. Hvor stopper den, uansett hvor mange nøytroner du bruker?</p></div></li>
+  <li><span class="fase test">Undersøk</span><div><p>Sett tida mellom nøytronene til omtrent ett millisekund og bruk 182 nøytroner. Slik er det når nøytronstjerner kolliderer. Hva er annerledes med veien? Hva skjer når nøytronstrømmen stopper?</p></div></li>
+  <li><span class="fase test">Finn</span><div><p>Lag gull med den raske prosessen. Hvor mange nøytroner må jern-56 fange? Hvorfor er det nukleontallet som avgjør hva du ender med?</p></div></li>
+  <li><span class="fase utfordring">Utfordring</span><div><p>Uran og thorium kan ikke lages i den langsomme prosessen. Hvorfor ikke? Hva forteller det om grunnstoffene på jorda at vi finner uran her? Hva skjer hvis kjernen får enda flere nøytroner?</p></div></li>
+  </ol>
+
+  <details class="fasit">
+    <summary>Løsningsforslag og tips til læreren</summary>
+    <ol>
+      <li>Karbon lages ved fusjon av helium i røde kjemper. Mye av gullet kommer fra hendelser med svært mange nøytroner, blant annet kollisjoner mellom nøytronstjerner. I 2017 ble en slik kollisjon observert både med gravitasjonsbølger og lys.</li>
+      <li>Fusjonen av hydrogen til helium gir 26,7 MeV fordelt på 4 nukleoner, altså 6,7 MeV per nukleon. De neste trinnene gir under 1 MeV per nukleon. Stjerna har også mest hydrogen, og de siste trinnene må gå svært fort for å gi nok energi til å holde stjerna oppe.</li>
+      <li>Bindingsenergien per nukleon er størst rundt jern og nikkel. Å bygge om stoffet til tyngre kjerner frigjør ikke energi, men krever energi. En heliumkjerne er positivt ladet og frastøtes av den tunge kjernen, og jo flere protoner det er, desto sterkere er frastøtingen. Nøytronet har ingen ladning.</li>
+      <li>Veien følger de stabile kjernene, fordi ustabile kjerner rekker å henfalle før neste nøytron kommer. Den stopper ved bly og vismut. Vismut-209 fanger et nøytron, og etter et betahenfall får vi polonium-210, som sender ut en alfapartikkel og blir til bly-206. Så går det i ring.</li>
+      <li>Kjernen rekker å fange mange nøytroner før den henfaller, og veien går langt ut til høyre for de stabile kjernene. Når nøytronene tar slutt, kommer mange betahenfall på rad: Nøytroner blir til protoner, og kjernen beveger seg skrått opp mot de stabile. Med 182 nøytroner er nukleontallet 238, og kjernen ender som uran-238.</li>
+      <li>Gull har én stabil isotop, gull-197. Jern-56 må altså fange 197 − 56 = 141 nøytroner. Betahenfall endrer ikke nukleontallet, for et nøytron blir til et proton. Derfor bestemmer nukleontallet hvor kjernen ender. (Noen få ganger kan et alfahenfall på veien endre dette.)</li>
+      <li>Mellom vismut og thorium er alle kjernene så ustabile at de henfaller lenge før neste nøytron kommer i den langsomme prosessen. Uran må komme fra en rask prosess. Stoffet jorda er laget av, har altså vært med på slike hendelser før solsystemet ble til. Med enda flere nøytroner blir kjernen så tung at den deler seg (fisjon).</li>
+    </ol>
+    <p><strong>Bruk i timen:</strong> 45 minutter. Passer til kompetansemålet om hvordan grunnstoffer dannes når stjerner lever, kolliderer og dør. Fortsett gjerne med <a href="https://www.viten.no/kjerner-og-stjerner">Kjerner og stjerner på viten.no</a>. Se også <a href="hr-diagram">Stjernenes liv og HR-diagrammet</a>.</p>
+  </details>
+</section>

@@ -409,7 +409,7 @@ SETT["begrep-induksjon"] = dict(
     tema="Fysikk 2 · Elektromagnetisk induksjon",
     beskr="Begrepstest i Fysikk 2 med åtte flervalgsspørsmål om fluks, Faradays lov, Lenz' lov, generator og transformator. Tilbakemelding med en gang.",
     ingress="Åtte spørsmål om induksjon. Det viktigste er å skille mellom fluks og endring i fluks, og å bruke Lenz' lov riktig.",
-    lenker='<a href="../sim/magnet-og-spole.html">Magnet og spole</a> og <a href="../sim/generator.html">Generator</a>',
+    lenker='<a href="../sim/magnet-og-spole.html">Magnet og spole</a>, <a href="../sim/stav-paa-skinner.html">Stav på skinner</a>, <a href="../sim/generator.html">Generator</a> og <a href="../sim/kraftlinje.html">Transformator og kraftlinje</a>',
     sp=[
         ("En sterk magnet ligger i ro midt inne i en spole. Hva viser et voltmeter koblet til spolen?",
          [("En stor spenning, fordi feltet er sterkt.", "Det er endringen i fluks som gir spenning."),
@@ -467,7 +467,7 @@ SETT["begrep-kvantefysikk"] = dict(
     tema="Fysikk 2 · Kvantefysikk",
     beskr="Begrepstest i Fysikk 2 med åtte flervalgsspørsmål om fotoner, fotoelektrisk effekt, bølge-partikkel-dualitet og uskarphet. Tilbakemelding med en gang.",
     ingress="Åtte spørsmål om kvantefysikk. Mange av dem handler om det som skiller kvanteobjekter fra klassiske objekter.",
-    lenker='<a href="../sim/fotoelektrisk.html">Fotoelektrisk effekt</a> og <a href="../sim/dobbeltspalte.html">Dobbeltspalte med én partikkel om gangen</a>',
+    lenker='<a href="../sim/fotoelektrisk.html">Fotoelektrisk effekt</a>, <a href="../sim/comptonspredning.html">Comptonspredning</a>, <a href="../sim/dobbeltspalte.html">Dobbeltspalte med én partikkel om gangen</a> og <a href="../sim/partikkel-i-boks.html">Partikkel i boks og tunnelering</a>',
     sp=[
         ("Sink belyses med svært sterkt rødt lys, men det kommer ingen elektroner. Hva må endres for å få elektroner?",
          [("Enda sterkere rødt lys.", "Hvert foton har for lite energi, uansett hvor mange det er."),
@@ -696,7 +696,7 @@ SETT["begrep-termofysikk"] = dict(
     tema="Fysikk 1 · Termofysikk",
     beskr="Begrepstest i Fysikk 1 med åtte flervalgsspørsmål om temperatur, varme, indre energi, faseoverganger og varmekapasitet. Tilbakemelding med en gang.",
     ingress="Åtte spørsmål om temperatur og varme. I hverdagsspråket blandes ofte disse begrepene sammen. Svar, og les forklaringen.",
-    lenker='<a href="../sim/oppvarmingskurve.html">Oppvarmingskurve</a> og <a href="../sim/partikkelmodell.html">Partikkelmodellen</a>',
+    lenker='<a href="../sim/oppvarmingskurve.html">Oppvarmingskurve</a>, <a href="../sim/partikkelmodell.html">Partikkelmodellen</a>, <a href="../sim/varmetap-hus.html">Hvorfor blir huset kaldt?</a> og <a href="../sim/varmepumpe.html">Varmepumpe og energikvalitet</a>',
     sp=[
         ("Temperaturen til en gass er et mål for",
          [("den samlede energien til alle partiklene i gassen.", "Det er den indre energien, og den avhenger også av hvor mange partikler det er."),
@@ -753,7 +753,7 @@ SETT["begrep-straling-klima"] = dict(
     tema="Fysikk 1 · Stråling og klima",
     beskr="Begrepstest i Fysikk 1 med åtte flervalgsspørsmål om stråling fra legemer, Wiens forskyvningslov, Stefan–Boltzmanns lov, albedo og drivhuseffekten. Tilbakemelding med en gang.",
     ingress="Åtte spørsmål om stråling fra varme legemer og jordas strålingsbalanse. Svar, og les forklaringen.",
-    lenker='<a href="../sim/svart-legeme.html">Stråling fra et svart legeme</a>, <a href="../sim/energibalanse.html">Jordas energibalanse</a> og <a href="../sim/hr-diagram.html">HR-diagrammet</a>',
+    lenker='<a href="../sim/svart-legeme.html">Stråling fra et svart legeme</a>, <a href="../sim/energibalanse.html">Jordas energibalanse</a>, <a href="../sim/drivhuseffekten.html">Drivhuseffekten foton for foton</a> og <a href="../sim/hr-diagram.html">HR-diagrammet</a>',
     sp=[
         ("Hvilke gjenstander sender ut elektromagnetisk stråling på grunn av temperaturen sin?",
          [("Bare gjenstander som gløder.", "Kalde gjenstander stråler også, men mest i infrarødt, som vi ikke ser."),
@@ -810,7 +810,7 @@ SETT["begrep-atommodeller"] = dict(
     tema="Fysikk 1 · Atommodeller",
     beskr="Begrepstest i Fysikk 1 med åtte flervalgsspørsmål om Rutherfords forsøk, Bohrs atommodell, energinivåer og linjespektre. Tilbakemelding med en gang.",
     ingress="Åtte spørsmål om hvordan forsøk har ført til nye atommodeller, og om energinivåer og spektre. Svar, og les forklaringen.",
-    lenker='<a href="../sim/rutherford.html">Rutherfords spredningsforsøk</a>, <a href="../sim/bohr-spekter.html">Bohrs atommodell og spektre</a> og <a href="../sim/tidslinje.html">Tidslinja i fysikk</a>',
+    lenker='<a href="../sim/rutherford.html">Rutherfords spredningsforsøk</a>, <a href="../sim/bohr-spekter.html">Bohrs atommodell og spektre</a>, <a href="../sim/spektre.html">Hvilket grunnstoff er det?</a> og <a href="../sim/tidslinje.html">Tidslinja i fysikk</a>',
     sp=[
         ("I Rutherfords forsøk ble alfapartikler sendt mot en tynn gullfolie. Hva var det overraskende resultatet?",
          [("Alle alfapartiklene gikk rett gjennom folien.", "De fleste gjorde det, og det var ventet med Thomsons modell."),
@@ -867,7 +867,7 @@ SETT["begrep-kjerner-stjerner"] = dict(
     tema="Fysikk 1 · Kjerner og stjerner",
     beskr="Begrepstest i Fysikk 1 med åtte flervalgsspørsmål om radioaktivitet, halveringstid, bindingsenergi, fusjon og hvordan grunnstoffer dannes i stjerner. Tilbakemelding med en gang.",
     ingress="Åtte spørsmål om atomkjerner, radioaktivitet og energien i stjernene. Svar, og les forklaringen.",
-    lenker='<a href="../sim/radioaktivt-henfall.html">Radioaktivt henfall</a>, <a href="../sim/bindingsenergi.html">Bindingsenergi</a> og <a href="../sim/hr-diagram.html">HR-diagrammet</a>',
+    lenker='<a href="../sim/radioaktivt-henfall.html">Radioaktivt henfall</a>, <a href="../sim/bindingsenergi.html">Bindingsenergi</a>, <a href="../sim/grunnstoffene.html">Hvor kommer grunnstoffene fra?</a> og <a href="../sim/hr-diagram.html">HR-diagrammet</a>',
     sp=[
         ("Et radioaktivt stoff har halveringstid 8 døgn. Hvor mye av stoffet er igjen etter 16 døgn?",
          [("Ingenting.", "Hver halveringstid forsvinner halvparten av det som er igjen, ikke halvparten av det du startet med."),

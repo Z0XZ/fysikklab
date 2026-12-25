@@ -1,0 +1,61 @@
+tittel: Comptonspredning – fysikklab.no
+beskrivelse: Simulering med oppgaver i Fysikk 2: Skyt røntgenfotoner mot et elektron, mål den nye bølgelengden i ulike retninger, og finn comptonbølgelengden. Fotoner har bevegelsesmengde.
+fagside: simuleringer.html
+fag: Simuleringer
+tema: <a href="../simuleringer?tema=kvantefysikk">Fysikk 2 · Kvantefysikk</a>
+script: tegnhjelp.js,compton.js
+meny: simuleringer.html
+---
+<h1>Comptonspredning</h1>
+<p class="ingress">I 1923 sendte Arthur Compton røntgenstråling mot elektroner. Strålingen som ble spredt, hadde fått lengre bølgelengde. Det kan ikke bølgemodellen forklare, men det stemmer hvis lyset er partikler med bevegelsesmengde som støter mot elektronene. Gjør forsøket selv.</p>
+
+<figure class="sim sim-bred">
+  <canvas id="ct-scene" class="forhold-kule" role="img" aria-label="Et foton kommer inn fra venstre og treffer et elektron. Fotonet spres i vinkelen theta mot en detektor, og elektronet farer av gårde i vinkelen phi."></canvas>
+  <div class="sim-panel">
+    <div class="sim-panel-del"><canvas id="ct-vektor" class="statisk forhold-graf" role="img" aria-label="Vektortrekant: bevegelsesmengden til fotonet inn er summen av bevegelsesmengdene til fotonet ut og elektronet."></canvas></div>
+    <div class="sim-panel-del"><canvas id="ct-graf" class="statisk forhold-graf" role="img" aria-label="Endringen i bølgelengde mot 1 minus cosinus theta, med målepunkter og tilpasset linje."></canvas></div>
+  </div>
+  <dl class="sim-tall">
+    <div><dt>endring i bølgelengde Δλ</dt><dd id="ct-dl"></dd></div>
+    <div><dt>fotonenergi inn hc/λ</dt><dd id="ct-e"></dd></div>
+    <div><dt>fotonenergi ut hc/λ′</dt><dd id="ct-e2"></dd></div>
+    <div><dt>kinetisk energi, elektron</dt><dd id="ct-ek"></dd></div>
+    <div><dt>fart til elektronet</dt><dd id="ct-v"></dd></div>
+    <div><dt>retning φ til elektronet</dt><dd id="ct-phi"></dd></div>
+    <div><dt>antall målinger</dt><dd id="ct-ant"></dd></div>
+    <div><dt>stigningstall i grafen</dt><dd id="ct-a"></dd></div>
+  </dl>
+  <div class="sim-styring">
+    <label for="ct-lam">Bølgelengde inn λ <output id="ct-lam-ut" for="ct-lam"></output><input id="ct-lam" type="range" min="1" max="100" step="1" value="71"></label>
+    <label for="ct-th">Vinkel til detektoren θ <output id="ct-th-ut" for="ct-th"></output><input id="ct-th" type="range" min="0" max="180" step="5" value="60"></label>
+    <div class="sim-knapper"><button id="ct-start" class="knapp" type="button">Send et foton</button><button id="ct-lagre" class="knapp lys" type="button">Lagre måling</button><button id="ct-slett" class="knapp lys" type="button">Nullstill</button></div>
+  </div>
+  <figcaption class="sim-hint">Compton brukte 71 pm. Endringen i bølgelengde er forstørret i animasjonen, så den synes, og elektronet tegnes litt raskere enn i virkeligheten når farten er liten. Tallene er riktige. Målingene du lagrer, har en tilfeldig usikkerhet på omtrent 0,1 pm, som i et ekte forsøk.</figcaption>
+</figure>
+
+<section class="oppgaver" aria-labelledby="oppgaver-tittel">
+  <h2 id="oppgaver-tittel">Oppgaver</h2>
+  <ol class="oppgaveliste">
+  <li><span class="fase tipp">Gjett</span><div><p>Fotonet gir fra seg energi til elektronet. Blir bølgelengden lengre eller kortere? I hvilken retning er endringen størst?</p></div></li>
+  <li><span class="fase test">Test</span><div><p>Prøv θ = 0°, 90° og 180°. Hva er Δλ? Bytt bølgelengden inn til 20 pm. Endrer Δλ seg?</p></div></li>
+  <li><span class="fase forklar">Forklar</span><div><p>Farten til fotonet er c både før og etter støtet. Hvordan kan det da ha mistet energi? Bruk E = hf = hc/λ.</p></div></li>
+  <li><span class="fase test">Mål</span><div><p>Lagre målinger for minst sju ulike vinkler. Bruk stigningstallet i grafen til å finne h, når teorien sier at Δλ = h/(m<sub>e</sub>c) · (1 − cos θ).</p></div></li>
+  <li><span class="fase test">Regn</span><div><p>Et foton med bølgelengde 71 pm spres 90°. Regn ut den nye bølgelengden, energien til fotonet før og etter, og den kinetiske energien til elektronet.</p></div></li>
+  <li><span class="fase forklar">Forklar</span><div><p>Hvorfor legger vi ikke merke til comptonspredning med synlig lys (rundt 500 nm)?</p></div></li>
+  <li><span class="fase utfordring">Utfordring</span><div><p>Bruk vektortrekanten for θ = 90° og λ = 71 pm til å finne retningen φ og bevegelsesmengden til elektronet. Hva slags støt er dette: elastisk eller uelastisk?</p></div></li>
+  </ol>
+
+  <details class="fasit">
+    <summary>Løsningsforslag og tips til læreren</summary>
+    <ol>
+      <li>Bølgelengden blir lengre, fordi energien blir mindre. Endringen er størst når fotonet spres rett tilbake (180°).</li>
+      <li>0 pm, 2,43 pm og 4,85 pm. Δλ avhenger bare av vinkelen og ikke av bølgelengden inn.</li>
+      <li>Energien til et foton bestemmes av frekvensen og ikke av farten. Når energien blir mindre, blir frekvensen lavere og bølgelengden lengre, men farten er fortsatt c.</li>
+      <li>Stigningstallet er omtrent 2,43 pm. Da er h = 2,43 · 10⁻¹² · 9,11 · 10⁻³¹ · 3,00 · 10⁸ Js ≈ 6,6 · 10⁻³⁴ Js. Med få målinger kan svaret avvike noen prosent.</li>
+      <li>λ′ = 71 pm + 2,43 pm = 73,4 pm. Energien før er hc/λ = 17,5 keV, og etter er den 16,9 keV. Elektronet får differansen: 0,58 keV.</li>
+      <li>Δλ er høyst 4,85 pm = 0,00485 nm. For synlig lys er det en endring på omtrent 0,001 %. For røntgenstråling med 71 pm er det opptil 7 %.</li>
+      <li>p = h/λ gir 9,33 · 10⁻²⁴ kg m/s inn og 9,02 · 10⁻²⁴ kg m/s ut, og de står vinkelrett på hverandre. Elektronet får √(9,33² + 9,02²) · 10⁻²⁴ kg m/s = 1,30 · 10⁻²³ kg m/s i retningen tan φ = 9,02/9,33, altså φ = 44,0°. Støtet er elastisk: Den kinetiske energien til elektronet er det fotonet har mistet.</li>
+    </ol>
+    <p><strong>Bruk i timen:</strong> 30 minutter. Passer til del 2 av økta <a href="../opplegg/kvanteobjekter">Bølger og partikler på samme tid</a>. Se også <a href="fotoelektrisk">Fotoelektrisk effekt</a>, der fotonet gir fra seg all energien.</p>
+  </details>
+</section>

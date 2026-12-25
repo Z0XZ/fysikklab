@@ -1,0 +1,76 @@
+tittel: Partikkel i boks og tunnelering – fysikklab.no
+beskrivelse: Simulering med oppgaver i Fysikk 2: Et elektron i en boks har bare bestemte energier. Mål posisjonen mange ganger, og send elektroner mot en barriere de ikke har nok energi til å komme over.
+fagside: simuleringer.html
+fag: Simuleringer
+tema: <a href="../simuleringer?tema=kvantefysikk">Fysikk 2 · Kvantefysikk</a>
+script: tegnhjelp.js,kvantebronn.js
+meny: simuleringer.html
+---
+<h1>Partikkel i boks og tunnelering</h1>
+<p class="ingress">En ball i en brønn kan ligge helt stille på bunnen, og den kommer aldri ut av seg selv. Et elektron kan ingen av delene: Det har alltid noe energi, det kan bare ha bestemte energier, og av og til dukker det opp på andre siden av en vegg det ikke har energi til å komme over.</p>
+
+<figure class="sim sim-bred">
+  <h2>Del 1: Elektron i en boks</h2>
+  <canvas id="kb1-scene" class="statisk forhold-kule" role="img" aria-label="Til venstre energinivåene for et elektron i en boks. Til høyre bølgefunksjonen eller sannsynligheten i boksen, med søyler for de målte posisjonene."></canvas>
+  <dl class="sim-tall tre">
+    <div><dt>energi E<sub>n</sub></dt><dd id="kb1-e"></dd></div>
+    <div><dt>bølgelengde λ = 2L/n</dt><dd id="kb1-lam"></dd></div>
+    <div><dt>bevegelsesmengde h/λ</dt><dd id="kb1-p"></dd></div>
+    <div><dt>foton når n minker med 1</dt><dd id="kb1-foton"></dd></div>
+    <div><dt>antall målinger</dt><dd id="kb1-ant"></dd></div>
+  </dl>
+  <div class="sim-styring mange">
+    <label for="kb1-n">Kvantetall n <output id="kb1-n-ut" for="kb1-n"></output><input id="kb1-n" type="range" min="1" max="6" step="1" value="2"></label>
+    <label for="kb1-l">Bredden på boksen L <output id="kb1-l-ut" for="kb1-l"></output><input id="kb1-l" type="range" min="0.1" max="2" step="0.05" value="1"></label>
+    <label for="kb1-vis">Vis <select id="kb1-vis"><option value="psi">bølgefunksjonen ψ</option><option value="sann">sannsynligheten |ψ|²</option></select></label>
+    <div class="sim-knapper"><button id="kb1-maal" class="knapp" type="button">Mål posisjonen</button><button id="kb1-maal1000" class="knapp lys" type="button">Mål 1000 ganger</button><button id="kb1-nullstill" class="knapp lys" type="button">Nullstill</button></div>
+  </div>
+  <figcaption class="sim-hint">Veggene er uendelig høye. For hver måling lages et nytt elektron i samme tilstand, for en måling endrer tilstanden. Søylene viser hvor elektronene ble funnet.</figcaption>
+</figure>
+
+<figure class="sim sim-bred">
+  <h2>Del 2: Tunnelering</h2>
+  <canvas id="kb2-scene" class="forhold-kule" role="img" aria-label="En elektronbølge treffer en barriere. Bølgen avtar inne i barrieren og fortsetter med mindre amplitude på den andre siden."></canvas>
+  <canvas id="kb2-graf" class="statisk forhold-lav" role="img" aria-label="Sannsynligheten for å komme gjennom mot bredden på barrieren."></canvas>
+  <dl class="sim-tall">
+    <div><dt>sannsynlighet for å komme gjennom T</dt><dd id="kb2-t"></dd></div>
+    <div><dt>inntrengningsdybde 1/κ</dt><dd id="kb2-dybde"></dd></div>
+    <div><dt>bølgelengde utenfor</dt><dd id="kb2-lam"></dd></div>
+    <div><dt>elektroner gjennom</dt><dd id="kb2-ant"></dd></div>
+  </dl>
+  <div class="sim-styring mange">
+    <label for="kb2-e">Energien til elektronet E <output id="kb2-e-ut" for="kb2-e"></output><input id="kb2-e" type="range" min="0.5" max="10" step="0.1" value="3"></label>
+    <label for="kb2-v">Høyden på barrieren V <output id="kb2-v-ut" for="kb2-v"></output><input id="kb2-v" type="range" min="0" max="10" step="0.1" value="5"></label>
+    <label for="kb2-a">Bredden på barrieren a <output id="kb2-a-ut" for="kb2-a"></output><input id="kb2-a" type="range" min="0.05" max="1" step="0.05" value="0.2"></label>
+    <label for="kb2-vis">Vis <select id="kb2-vis"><option value="psi">bølgen</option><option value="sann">sannsynligheten |ψ|²</option></select></label>
+    <div class="sim-knapper"><button id="kb2-start" class="knapp" type="button">Start</button><button id="kb2-send" class="knapp lys" type="button">Send 1000 elektroner</button></div>
+  </div>
+  <figcaption class="sim-hint">Den stiplede linja er energien til elektronet, og bølgen er tegnet rundt den. κ = √(2m(V − E))/ħ, der ħ = h/(2π). Inne i barrieren avtar bølgen som e<sup>−κx</sup> når barrieren er bred. Bølgen går i ekstrem sakte film.</figcaption>
+</figure>
+
+<section class="oppgaver" aria-labelledby="oppgaver-tittel">
+  <h2 id="oppgaver-tittel">Oppgaver</h2>
+  <ol class="oppgaveliste">
+  <li><span class="fase tipp">Gjett</span><div><p>Et elektron er i tilstanden n = 2 i boksen. Hvor er det størst sjanse for å finne det? Hvor finner du det aldri?</p></div></li>
+  <li><span class="fase test">Test</span><div><p>Mål posisjonen én og én gang noen ganger, og så 1000 ganger. Kan du forutsi hvor neste elektron blir funnet? Kan du forutsi mønsteret?</p></div></li>
+  <li><span class="fase test">Utled</span><div><p>Bølgen må være null i begge veggene. Vis at λ = 2L/n, og at E<sub>n</sub> = n²h²/(8mL²). Hvorfor kan ikke elektronet ha energien null?</p></div></li>
+  <li><span class="fase test">Regn</span><div><p>Regn ut E₁ og E₂ for et elektron i en boks med L = 0,10 nm (omtrent et hydrogenatom) og med L = 1,0 nm. Hvilken bølgelengde har fotonet når elektronet går fra n = 2 til n = 1? Sjekk med simuleringen.</p></div></li>
+  <li><span class="fase test">Undersøk</span><div><p>Gå til del 2. Elektronet har energien 3,0 eV, og barrieren er 5,0 eV. Hva ville skjedd med en klinkekule? Hvor mange av 1000 elektroner kommer gjennom når bredden er 0,2 nm, 0,3 nm og 0,4 nm? Se etter et mønster.</p></div></li>
+  <li><span class="fase forklar">Forklar</span><div><p>Et sveipetunnelmikroskop måler strømmen av elektroner som tunnelerer mellom en spiss og en overflate. Hvorfor kan det merke høydeforskjeller som er mye mindre enn et atom?</p></div></li>
+  <li><span class="fase utfordring">Utfordring</span><div><p>Gi elektronet mer energi enn barrieren. Kommer det alltid gjennom? Hva ville skjedd klassisk? Bruk tunnelering til å forklare hvorfor sola kan skinne, selv om protonene i sentrum har for liten energi til å komme helt inntil hverandre.</p></div></li>
+  </ol>
+
+  <details class="fasit">
+    <summary>Løsningsforslag og tips til læreren</summary>
+    <ol>
+      <li>Sannsynligheten er størst en firedel og tre firedeler inn i boksen. Den er null i veggene og midt i boksen.</li>
+      <li>Hver enkelt måling er tilfeldig, men etter mange målinger følger søylene kurven |ψ|². Kvantefysikken forutsier sannsynligheter, ikke enkeltresultater.</li>
+      <li>Det må være et helt antall halve bølgelengder i boksen: L = nλ/2. Da er p = h/λ = nh/(2L) og E = p²/(2m) = n²h²/(8mL²). For n = 0 er bølgen null overalt, og da finnes det ikke noe elektron. Den laveste energien er derfor E₁. Det passer med uskarphetsrelasjonen: Er posisjonen avgrenset, kan ikke bevegelsesmengden være nøyaktig null.</li>
+      <li>L = 0,10 nm: E₁ = 37,6 eV og E₂ = 150 eV. Fotonet har energien 113 eV og bølgelengden 11,0 nm (UV mot røntgen). L = 1,0 nm: E₁ = 0,376 eV og E₂ = 1,50 eV. Fotonet har 1,13 eV og 1100 nm (infrarødt). Ti ganger så stor boks gir hundre ganger så liten energi.</li>
+      <li>En klinkekule ville alltid sprettet tilbake. For elektronet er sannsynligheten 19 %, 4,9 % og 1,2 %. For hver 0,1 nm ekstra blir den omtrent fire ganger mindre: Den avtar tilnærmet eksponentielt, som e<sup>−2κa</sup>.</li>
+      <li>Strømmen avtar eksponentielt med avstanden. For et metall med løsrivingsarbeid rundt 4–5 eV blir den omtrent ti ganger mindre når avstanden øker med 0,1 nm. Da gir selv en høydeforskjell på 0,01 nm en endring på rundt 20 %, og det er lett å måle.</li>
+      <li>Nei, også når E er større enn V, blir noen elektroner reflektert. Klassisk ville alle kommet over. For noen bredder er T = 100 %, fordi et helt antall halve bølgelengder får plass i barrieren. I sola frastøter protonene hverandre, og den elektriske barrieren er mye høyere enn den typiske kinetiske energien. En liten del tunnelerer likevel gjennom, og i sola er det nok protoner til at det holder.</li>
+    </ol>
+    <p><strong>Bruk i timen:</strong> 45 minutter for begge delene. Passer til økta <a href="../opplegg/kvantetilstander">Kvantetilstander</a>. Se også <a href="dobbeltspalte">Dobbeltspalte med én partikkel om gangen</a>.</p>
+  </details>
+</section>

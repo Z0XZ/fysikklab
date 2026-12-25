@@ -1,0 +1,83 @@
+tittel: Transformator og kraftlinje – fysikklab.no
+beskrivelse: Simulering med oppgaver i Fysikk 2: Send effekt fra kraftverket til byen og velg spenningen på linja. Hvor mye går tapt ved 230 V, 22 kV og 420 kV? Med transformator der du velger vindingstallene.
+fagside: simuleringer.html
+fag: Simuleringer
+tema: <a href="../simuleringer?tema=elektromagnetisk-induksjon">Fysikk 2 · Elektromagnetisk induksjon</a>
+script: tegnhjelp.js,kraftlinje.js
+meny: simuleringer.html
+---
+<h1>Transformator og kraftlinje</h1>
+<p class="ingress">Kraftverket ligger ofte langt fra dem som bruker strømmen, og ledningene har resistans. Hvorfor går ikke det meste av energien tapt på veien? Send effekten gjennom linja med ulik spenning, og se hva som kommer fram. Under kan du bygge transformatoren som gjør det mulig.</p>
+
+<figure class="sim sim-bred">
+  <h2>Del 1: Kraftlinja</h2>
+  <canvas id="kl-scene" class="statisk forhold-avboyning" role="img" aria-label="Et kraftverk, en transformator, en kraftlinje, en ny transformator og noen hus. Et bånd viser hvor mye av effekten som kommer fram, og piler viser varmen som går tapt fra linja."></canvas>
+  <canvas id="kl-graf" class="statisk forhold-lav" role="img" aria-label="Tapet i prosent mot spenningen på linja."></canvas>
+  <dl class="sim-tall tre">
+    <div><dt>resistans i linja R = ρ · 2ℓ/A</dt><dd id="kl-r"></dd></div>
+    <div><dt>strøm i linja I = P/U</dt><dd id="kl-i"></dd></div>
+    <div><dt>effekttap RI²</dt><dd id="kl-tap"></dd></div>
+    <div><dt>tap i prosent</dt><dd id="kl-andel"></dd></div>
+    <div><dt>effekt som kommer fram</dt><dd id="kl-fram"></dd></div>
+    <div><dt>omsetning N<sub>p</sub> : N<sub>s</sub> ved kraftverket</dt><dd id="kl-omsetning"></dd></div>
+  </dl>
+  <div class="sim-styring mange">
+    <label for="kl-hvem">Hvem skal få strøm? <select id="kl-hvem"><option value="hytte" data-navn="hytter">Noen hytter</option><option value="bygd" data-navn="bygda" selected>En bygd</option><option value="by" data-navn="byen">En by</option></select></label>
+    <label for="kl-u">Spenning på linja U <output id="kl-u-ut" for="kl-u"></output><input id="kl-u" type="range" min="0" max="7" step="1" value="3"></label>
+    <label for="kl-p">Effekt fra kraftverket P <output id="kl-p-ut" for="kl-p"></output><input id="kl-p" type="range" min="4" max="9" step="0.1" value="6.7"></label>
+    <label for="kl-l">Avstand ℓ <output id="kl-l-ut" for="kl-l"></output><input id="kl-l" type="range" min="0" max="2.5" step="0.1" value="1.5"></label>
+    <label for="kl-a">Tverrsnitt til ledningen A <output id="kl-a-ut" for="kl-a"></output><input id="kl-a" type="range" min="25" max="1000" step="25" value="100"></label>
+    <p class="sim-hint uten-marg" id="kl-melding" role="status"></p>
+  </div>
+  <figcaption class="sim-hint">Modellen er forenklet: Linja er to ledere av aluminium med ρ = 2,65 · 10⁻⁸ Ωm, én fram og én tilbake, og transformatorene er uten tap. Ekte kraftlinjer har tre faser, men sammenhengen mellom spenning og tap er den samme.</figcaption>
+</figure>
+
+<figure class="sim sim-bred">
+  <h2>Del 2: Transformatoren</h2>
+  <canvas id="tr-scene" class="forhold-avboyning" role="img" aria-label="En transformator med primærspole og sekundærspole på en felles jernkjerne. Fluksen i kjernen varierer, og en lampe er koblet til sekundærspolen."></canvas>
+  <canvas id="tr-graf" class="statisk forhold-lav" role="img" aria-label="Spenningen over primærspolen og sekundærspolen mot tiden."></canvas>
+  <ul class="forklaring graf-forklaring"><li><span class="linje"></span><span>Primærspenning</span></li><li><span class="linje f1"></span><span>Sekundærspenning</span></li></ul>
+  <dl class="sim-tall">
+    <div><dt>sekundærspenning U<sub>s</sub></dt><dd id="tr-us"></dd></div>
+    <div><dt>sekundærstrøm I<sub>s</sub></dt><dd id="tr-is"></dd></div>
+    <div><dt>primærstrøm I<sub>p</sub></dt><dd id="tr-ip"></dd></div>
+    <div><dt>effekt i lampa</dt><dd id="tr-p"></dd></div>
+  </dl>
+  <div class="sim-styring mange">
+    <label for="tr-type">Primærspenning <select id="tr-type"><option value="veksel">vekselspenning, 50 Hz</option><option value="like">likespenning</option></select></label>
+    <label for="tr-u">Primærspenning U<sub>p</sub> <output id="tr-u-ut" for="tr-u"></output><input id="tr-u" type="range" min="5" max="400" step="5" value="230"></label>
+    <label for="tr-np">Vindinger på primærspolen N<sub>p</sub> <output id="tr-np-ut" for="tr-np"></output><input id="tr-np" type="range" min="50" max="1000" step="10" value="920"></label>
+    <label for="tr-ns">Vindinger på sekundærspolen N<sub>s</sub> <output id="tr-ns-ut" for="tr-ns"></output><input id="tr-ns" type="range" min="10" max="1000" step="2" value="48"></label>
+    <label for="tr-r">Resistans i lampa <output id="tr-r-ut" for="tr-r"></output><input id="tr-r" type="range" min="1" max="100" step="1" value="6"></label>
+    <div class="sim-knapper"><button id="tr-start" class="knapp" type="button">Start</button></div>
+    <p class="sim-hint uten-marg" id="tr-melding" role="status"></p>
+  </div>
+  <figcaption class="sim-hint">Spenninger og strømmer er effektivverdier, og toppverdien i grafen er √2 ganger større. Transformatoren er ideell: all fluksen går gjennom begge spolene, og ingenting går tapt.</figcaption>
+</figure>
+
+<section class="oppgaver" aria-labelledby="oppgaver-tittel">
+  <h2 id="oppgaver-tittel">Oppgaver</h2>
+  <ol class="oppgaveliste">
+  <li><span class="fase tipp">Gjett</span><div><p>Et kraftverk skal sende en bestemt effekt gjennom en linje. Hva skjer med tapet når spenningen blir ti ganger så stor?</p></div></li>
+  <li><span class="fase test">Test</span><div><p>Velg «En bygd». Øk spenningen fra 22 kV til 66 kV. Hvor mange ganger mindre blir strømmen, og hvor mange ganger mindre blir tapet?</p></div></li>
+  <li><span class="fase forklar">Forklar</span><div><p>Vis at tapet er R(P/U)². En elev sier: «Tapet er U²/R, så høy spenning gir større tap.» Hva er feil?</p></div></li>
+  <li><span class="fase test">Undersøk</span><div><p>Velg «Noen hytter». Hvor stort er tapet ved 230 V? Hvor tykk må ledningen være for at tapet skal bli under 5 %? Hva er enklere: å gjøre ledningen tykkere eller å øke spenningen?</p></div></li>
+  <li><span class="fase test">Regn</span><div><p>En lader gjør 230 V om til 12 V med en transformator. Primærspolen har 920 vindinger. Hvor mange trengs på sekundærspolen? Hvor stor er primærstrømmen når laderen gir 24 W? Sjekk med del 2.</p></div></li>
+  <li><span class="fase forklar">Forklar</span><div><p>Velg likespenning i del 2. Hvorfor virker ikke transformatoren? Bruk Faradays lov.</p></div></li>
+  <li><span class="fase utfordring">Utfordring</span><div><p>Velg «En by». Hvor stort er tapet i kroner per år ved 300 kV og ved 420 kV, hvis strømmen koster 0,50 kr per kWh og linja er i full drift hele året? Hvorfor brukes ikke 420 kV helt fram til huset ditt?</p></div></li>
+  </ol>
+
+  <details class="fasit">
+    <summary>Løsningsforslag og tips til læreren</summary>
+    <ol>
+      <li>Strømmen blir ti ganger mindre, og tapet blir hundre ganger mindre.</li>
+      <li>Strømmen blir 3 ganger mindre (227 A og 75,8 A), og tapet blir 9 ganger mindre: fra 17,5 % til 1,95 %. Tallene gjelder startverdiene: 5,0 MW, 32 km og 100 mm².</li>
+      <li>I = P/U gir tapet RI² = R(P/U)². I U²/R må U være spenningen over selve linja, altså spenningsfallet RI, og ikke spenningen mellom lederne. Høy spenning mellom lederne gir liten strøm og lite spenningsfall.</li>
+      <li>10 kW over 1,0 km ved 230 V med 50 mm² gir R = 1,06 Ω, I = 43,5 A og et tap på 2,00 kW, som er 20 %. For å komme under 5 % må ledningen være litt over fire ganger så tykk, 225 mm². Med 1 kV er tapet 1,06 % med den tynne ledningen. Det er mye billigere å øke spenningen.</li>
+      <li>N<sub>s</sub> = 920 · 12/230 = 48. Effekten er bevart: I<sub>p</sub> = 24 W/230 V = 0,104 A. Med R = 6 Ω er sekundærstrømmen 2,0 A og effekten 24 W.</li>
+      <li>Likespenning gir en konstant strøm og en konstant fluks. Når fluksen ikke endrer seg, induseres det ingen spenning i sekundærspolen.</li>
+      <li>Med 500 MW, 160 km og 800 mm² er R = 10,6 Ω. Ved 300 kV er tapet 29,4 MW, og ved 420 kV er det 15,0 MW. På et år (8760 h) blir det 258 GWh og 132 GWh, altså omtrent 130 og 66 millioner kroner. Høy spenning krever stor avstand mellom ledere, master og folk, og store og dyre transformatorer. Derfor transformeres spenningen ned i flere trinn jo nærmere den kommer brukeren.</li>
+    </ol>
+    <p><strong>Bruk i timen:</strong> 30–45 minutter. Passer til økta <a href="../opplegg/generator-transformator">Generatoren, transformatoren og strømnettet</a> og forsøket <a href="../opplegg/transformator">Transformatoren</a>. Del 1 passer godt på tavla: La klassen gjette tapet før du endrer spenningen.</p>
+  </details>
+</section>

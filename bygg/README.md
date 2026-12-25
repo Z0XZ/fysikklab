@@ -27,6 +27,7 @@ Kjør `--sjekk` først. Hvis den viser endringer du ikke har gjort i kildene, er
 | `indeks.py` | Søkeindeksen `sok.json`, `sitemap.xml` og `robots.txt` for hele nettstedet, også de håndskrevne sidene. Kjøres til slutt i `bygg.py`, eller alene med `python3 bygg/indeks.py`. Sider med `robots: noindex` og videresendinger tas ikke med. |
 | `kompetansemaal.py` | Lærersiden `opplegg/kompetansemaal.html`. Bygges sist, fordi den henter titlene fra de andre sidene. Legg nye sider inn i listene `F1` og `F2`. |
 | `arsplan.py` | Lærersiden `laerer/arsplan.html`: veiledende årsplan for Fysikk 1 og 2 (rekkefølge og uker etter kapitlene i Kraft), med kompetansemål og ressurser per uke. Bygges sist, fordi den henter kortene fra simuleringer, undervisningsopplegg, programmering og spillblokka, og temaene fra `oppgaver.py`. Skriptet er `js/arsplan.js`. |
+| `lag_nukliddata.py` | Engangsskript som laget `js/nukliddata.js` (halveringstider fra IAEA) til simuleringen Hvor kommer grunnstoffene fra? |
 
 De andre sidene på fysikklab.no er ikke med her og redigeres direkte.
 

@@ -6,7 +6,21 @@
     <atom:link href="https://fysikklab.no/nytt.xml" rel="self" type="application/rss+xml"/>
     <description>Nye og forbedrede ressurser for fysikklærere på fysikklab.no</description>
     <language>nb</language>
-    <lastBuildDate>Tue, 22 Dec 2026 12:00:00 +0100</lastBuildDate>
+    <lastBuildDate>Fri, 25 Dec 2026 12:00:00 +0100</lastBuildDate>
+    <item>
+      <title>Fem nye simuleringer i Fysikk 1: varme, klima, spektre og grunnstoffer</title>
+      <link>https://fysikklab.no/sim/varmepumpe</link>
+      <guid isPermaLink="false">fysikklab-nytt-2026-12-25-fem-nye-simuleringer-i-fysikk-1-varme-klima-spektr</guid>
+      <pubDate>Fri, 25 Dec 2026 12:00:00 +0100</pubDate>
+      <description>&lt;p&gt;Sammenlign varmepumpe og panelovn når det blir kaldt ute, og finn ut hvor varmen i et hus forsvinner. Følg infrarøde fotoner gjennom CO₂ og vanndamp. Finn grunnstoffene i lamper og stjerner fra linjespekteret, og bygg gull og uran på et nuklidekart. Alle har oppgaver og løsningsforslag.&lt;/p&gt;&lt;ul&gt;&lt;li&gt;&lt;a href=&quot;https://fysikklab.no/sim/varmepumpe&quot;&gt;Varmepumpe og energikvalitet&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href=&quot;https://fysikklab.no/sim/varmetap-hus&quot;&gt;Hvorfor blir huset kaldt?&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href=&quot;https://fysikklab.no/sim/drivhuseffekten&quot;&gt;Drivhuseffekten foton for foton&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href=&quot;https://fysikklab.no/sim/spektre&quot;&gt;Hvilket grunnstoff er det?&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href=&quot;https://fysikklab.no/sim/grunnstoffene&quot;&gt;Hvor kommer grunnstoffene fra?&lt;/a&gt;&lt;/li&gt;&lt;/ul&gt;</description>
+    </item>
+    <item>
+      <title>Fire nye simuleringer i Fysikk 2: induksjon og kvantefysikk</title>
+      <link>https://fysikklab.no/sim/stav-paa-skinner</link>
+      <guid isPermaLink="false">fysikklab-nytt-2026-12-25-fire-nye-simuleringer-i-fysikk-2-induksjon-og-kvan</guid>
+      <pubDate>Fri, 25 Dec 2026 12:00:00 +0100</pubDate>
+      <description>&lt;p&gt;En stav på skinner viser spenning, strøm, kraft og energi i samme figur. Send effekt gjennom en kraftlinje og bygg transformatoren selv. Mål posisjonen til et elektron i en boks, og send elektroner gjennom en barriere. Mål comptonspredning og finn Plancks konstant. Alle har oppgaver og løsningsforslag.&lt;/p&gt;&lt;ul&gt;&lt;li&gt;&lt;a href=&quot;https://fysikklab.no/sim/stav-paa-skinner&quot;&gt;Stav på skinner&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href=&quot;https://fysikklab.no/sim/kraftlinje&quot;&gt;Transformator og kraftlinje&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href=&quot;https://fysikklab.no/sim/partikkel-i-boks&quot;&gt;Partikkel i boks og tunnelering&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href=&quot;https://fysikklab.no/sim/comptonspredning&quot;&gt;Comptonspredning&lt;/a&gt;&lt;/li&gt;&lt;/ul&gt;</description>
+    </item>
     <item>
       <title>Forbedret: Matteskrift i løsningsforslagene til eksamensoppgavene</title>
       <link>https://fysikklab.no/oppgaver/eksamen</link>

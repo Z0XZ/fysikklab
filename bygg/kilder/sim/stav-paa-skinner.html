@@ -1,0 +1,71 @@
+tittel: Stav på skinner – fysikklab.no
+beskrivelse: Simulering med oppgaver i Fysikk 2: En metallstav glir på to skinner i et magnetfelt. Se den induserte spenningen ε = BLv, strømmen, bremsekraften og energien. Hvorfor bremser staven av seg selv?
+fagside: simuleringer.html
+fag: Simuleringer
+tema: <a href="../simuleringer?tema=elektromagnetisk-induksjon">Fysikk 2 · Elektromagnetisk induksjon</a>
+script: tegnhjelp.js,stavskinner.js
+meny: simuleringer.html
+---
+<h1>Stav på skinner</h1>
+<p class="ingress">En metallstav glir uten friksjon på to skinner i et magnetfelt. Når staven beveger seg, blir det indusert en spenning, og det går strøm i kretsen. Men en leder med strøm i et magnetfelt får en kraft på seg. Hvilken vei virker den, og hva har det å si for farten?</p>
+
+<figure class="sim sim-bred">
+  <canvas id="sts-scene" class="forhold-avboyning" role="img" aria-label="To skinner sett ovenfra med en motstand i venstre ende og en metallstav som glir mot høyre i et magnetfelt. Piler viser trekkraften og magnetkraften, og prikker viser strømmen i kretsen."></canvas>
+  <canvas id="sts-graf" class="statisk forhold-lav" role="img" aria-label="Fart, strøm eller energi mot tiden."></canvas>
+  <ul class="forklaring graf-forklaring">
+    <li data-sts="fart strom"><span class="linje dempet"></span><span>Tynn linje: hele forløpet</span></li>
+    <li data-sts="fart"><span class="linje dempet stiplet"></span><span>Sluttfart</span></li>
+    <li data-sts="energi"><span class="linje varme stiplet"></span><span>Arbeid gjort av trekkraften</span></li>
+    <li data-sts="energi"><span class="linje f2"></span><span>Kinetisk energi</span></li>
+    <li data-sts="energi"><span class="linje f1"></span><span>Varme i motstanden</span></li>
+  </ul>
+  <dl class="sim-tall tre">
+    <div><dt>fart v</dt><dd id="sts-tall-v"></dd></div>
+    <div><dt>indusert spenning ε = BLv</dt><dd id="sts-tall-e"></dd></div>
+    <div><dt>strøm I = ε/R</dt><dd id="sts-tall-i"></dd></div>
+    <div><dt>magnetkraft F<sub>m</sub> = BIL</dt><dd id="sts-tall-fm"></dd></div>
+    <div><dt>effekt i motstanden RI²</dt><dd id="sts-tall-p"></dd></div>
+    <div><dt>varme i motstanden</dt><dd id="sts-tall-q"></dd></div>
+  </dl>
+  <div class="sim-styring mange">
+    <label for="sts-maate">Bevegelsen <select id="sts-maate"><option value="jevn">Trekk med jevn fart</option><option value="kraft">Trekk med konstant kraft</option><option value="slipp">Gi fart og slipp</option></select></label>
+    <label for="sts-type">Grafen viser <select id="sts-type"><option value="fart">fart</option><option value="strom">strøm</option><option value="energi">energi</option></select></label>
+    <label for="sts-v" id="sts-rad-v"><span id="sts-v-navn">Fart v</span> <output id="sts-v-ut" for="sts-v"></output><input id="sts-v" type="range" min="0.2" max="3" step="0.1" value="1"></label>
+    <label for="sts-f" id="sts-rad-f">Trekkraft F <output id="sts-f-ut" for="sts-f"></output><input id="sts-f" type="range" min="0.1" max="2" step="0.1" value="0.5"></label>
+    <label for="sts-b">Magnetfelt B <output id="sts-b-ut" for="sts-b"></output><input id="sts-b" type="range" min="0.2" max="1.5" step="0.1" value="0.8"></label>
+    <label for="sts-l">Avstand mellom skinnene L <output id="sts-l-ut" for="sts-l"></output><input id="sts-l" type="range" min="0.2" max="0.6" step="0.05" value="0.5"></label>
+    <label for="sts-r">Resistans R <output id="sts-r-ut" for="sts-r"></output><input id="sts-r" type="range" min="0.2" max="2" step="0.1" value="0.4"></label>
+    <label for="sts-m">Masse til staven <output id="sts-m-ut" for="sts-m"></output><input id="sts-m" type="range" min="0.05" max="0.5" step="0.05" value="0.2"></label>
+    <label class="avkrysning" for="sts-ut"><input id="sts-ut" type="checkbox"> Feltet peker ut av planet</label>
+    <label class="avkrysning" for="sts-aapen"><input id="sts-aapen" type="checkbox"> Åpen bryter</label>
+    <div class="sim-knapper"><button id="sts-start" class="knapp" type="button">Start</button><button id="sts-nullstill" class="knapp lys" type="button">Nullstill</button></div>
+  </div>
+  <figcaption class="sim-hint">Du ser skinnene ovenfra. Kryssene er feltlinjer inn i planet, og prikkene er feltlinjer ut av planet. De oransje prikkene i kretsen viser strømretningen. Staven glir uten friksjon, og all resistansen ligger i motstanden R. Skinnene er 2,0 m lange, og bevegelsen vises i halv fart.</figcaption>
+</figure>
+
+<section class="oppgaver" aria-labelledby="oppgaver-tittel">
+  <h2 id="oppgaver-tittel">Oppgaver</h2>
+  <ol class="oppgaveliste">
+  <li><span class="fase tipp">Gjett</span><div><p>Du gir staven en dytt og slipper den. Det er ingen friksjon. Hva skjer med farten? Hva skjer hvis bryteren er åpen?</p></div></li>
+  <li><span class="fase test">Test</span><div><p>Velg «Gi fart og slipp» og prøv med lukket og åpen bryter. Er det en indusert spenning når bryteren er åpen? Er det en strøm?</p></div></li>
+  <li><span class="fase forklar">Forklar</span><div><p>Bruk høyrehåndsregelen eller Lenz' lov til å forklare strømretningen. Hvorfor må magnetkraften være rettet mot bevegelsen? Kryss av for «Feltet peker ut av planet». Hva snur, og hva er likt?</p></div></li>
+  <li><span class="fase test">Utled</span><div><p>På tiden Δt flytter staven seg vΔt. Vis med Faradays lov at ε = BLv.</p></div></li>
+  <li><span class="fase test">Regn</span><div><p>Trekk staven med jevn fart 1,0 m/s når B = 0,8 T, L = 0,50 m og R = 0,4 Ω. Regn ut ε, I og trekkraften. Vis at effekten fra trekkraften, Fv, er lik effekten i motstanden, RI². Sjekk med simuleringen.</p></div></li>
+  <li><span class="fase test">Undersøk</span><div><p>Velg «Trekk med konstant kraft». Hvorfor øker ikke farten hele tiden? Vis at sluttfarten er v = FR/(B²L²), og test formelen med to ulike verdier av R.</p></div></li>
+  <li><span class="fase utfordring">Utfordring</span><div><p>Gi staven startfarten 2,0 m/s og slipp den, med verdiene fra oppgave 5 og massen 0,20 kg. Hvor mye varme utvikles i motstanden til sammen? Vis at staven glir strekningen s = mv₀R/(B²L²). Hvordan bruker tog og elbiler dette prinsippet?</p></div></li>
+  </ol>
+
+  <details class="fasit">
+    <summary>Løsningsforslag og tips til læreren</summary>
+    <ol>
+      <li>Med lukket bryter bremser staven og stopper. Med åpen bryter fortsetter den med konstant fart.</li>
+      <li>Spenningen ε = BLv er der også når bryteren er åpen, men da går det ingen strøm. Uten strøm er det ingen magnetkraft, og farten er konstant.</li>
+      <li>Når staven glir mot høyre, øker fluksen inn i planet gjennom kretsen. Den induserte strømmen lager et felt ut av planet inne i kretsen, og går derfor mot klokka: oppover i staven. Magnetkraften på staven peker da mot venstre. Hadde den pekt mot høyre, ville staven fått stadig større fart uten at noen gjorde arbeid. Når feltet snur, snur strømmen, men kraften er fortsatt mot bevegelsen, fordi både strømmen og feltet har snudd.</li>
+      <li>Arealet øker med ΔA = L · vΔt, så ΔΦ = BLvΔt. Da er ε = ΔΦ/Δt = BLv (uten fortegn).</li>
+      <li>ε = 0,8 · 0,50 · 1,0 V = 0,40 V. I = 0,40/0,4 A = 1,0 A. F = BIL = 0,8 · 1,0 · 0,50 N = 0,40 N. Fv = 0,40 W og RI² = 0,4 · 1,0² W = 0,40 W. Arbeidet du gjør, blir til varme i motstanden.</li>
+      <li>Magnetkraften øker med farten. Når den er like stor som trekkraften, er kraftsummen null. Da er F = BIL = B · (BLv/R) · L, som gir v = FR/(B²L²). Med startverdiene og F = 0,5 N er v = 0,5 · 0,4/(0,8² · 0,50²) m/s = 1,25 m/s. Dobbel R gir dobbel sluttfart, men da kan skinnene være for korte til at staven når den.</li>
+      <li>All den kinetiske energien blir varme: ½ · 0,20 · 2,0² J = 0,40 J. Fra m · dv/dt = −(B²L²/R) · v får vi m · Δv = −(B²L²/R) · Δx, og fra v₀ til 0 blir det s = mv₀R/(B²L²) = 0,20 · 2,0 · 0,4/0,16 m = 1,0 m. Tog og elbiler bruker motoren som generator når de bremser. Da går energien til batteriet eller strømnettet i stedet for til varme.</li>
+    </ol>
+    <p><strong>Bruk i timen:</strong> 30–45 minutter. Dette er en vanlig type eksamensoppgave, fordi den knytter sammen induksjon, kretser, krefter og energi. La elevene tegne kreftene og strømretningen før de starter simuleringen. Se også <a href="magnet-og-spole">Magnet og spole</a> og økta <a href="../opplegg/faraday-lenz">Faradays og Lenz' lov</a>.</p>
+  </details>
+</section>
