@@ -498,6 +498,17 @@ pre.kode code { background: none; padding: 0; font-size: inherit; }
 }
 .sim-styring .bred-felt { grid-column: 1 / -1; }
 .sim-styring.uten-topp { border-top: 0; padding-bottom: .5rem; }
+.film { margin-top: 1rem; }
+#film { margin: 2rem 0 .5rem; }
+.film video { display: block; width: 100%; height: auto; background: #10151f; }
+.film-kapitler { display: flex; flex-wrap: wrap; gap: .4rem; padding: .75rem 1rem; }
+.film-kapitler .knapp { padding: .3rem .7rem; font-size: .875rem; }
+.film-spraak { display: flex; align-items: center; gap: .4rem; padding: .6rem 1rem; font-size: .875rem; }
+.film-spraak .knapp { padding: .3rem .7rem; font-size: .875rem; }
+.film-tekst { margin: .8rem 0 1.6rem; }
+@media print { .film, .film-spraak { display: flex; align-items: center; gap: .4rem; padding: .6rem 1rem; font-size: .875rem; }
+.film-spraak .knapp { padding: .3rem .7rem; font-size: .875rem; }
+.film-tekst { display: none; } }
 .sim-hint.uten-marg { padding: 0; margin: 0; grid-column: 1 / -1; }
 .sim canvas.forhold-stabel { aspect-ratio: 16 / 9; }
 .sim canvas.forhold-rekyl { aspect-ratio: 16 / 6; }

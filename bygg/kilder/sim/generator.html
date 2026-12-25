@@ -46,6 +46,64 @@ meny: simuleringer.html
   <li><span class="fase utfordring">Utfordring</span><div><p>Når lyspæra er koblet til, går det strøm i spolen. Hvorfor blir det tyngre å dreie generatoren da? Hva betyr det for et vannkraftverk når mange slår på ovnen samtidig?</p></div></li>
   </ol>
 
+  <h2 id="film">Film: Hvorfor er spenningen størst når fluksen er null?</h2>
+  <p>Se filmen når du har gjettet og testet. Den varer i 2 minutter og 21 sekunder, finnes med norsk eller engelsk tale og tekst, og kan også ses uten lyd.</p>
+  <figure class="sim film">
+    <div class="film-spraak" role="group" aria-label="Språk i filmen"><span>Språk:</span><button class="knapp" type="button" data-film="no" aria-pressed="true">Norsk</button><button class="knapp lys" type="button" data-film="en" aria-pressed="false" lang="en">English</button></div>
+    <video id="gen-film" controls playsinline preload="none" width="1920" height="1080" poster="../film/spole.webp" aria-label="Animasjon av en spole som dreier mellom to magnetpoler, med graf over fluksen og spenningen.">
+      <source src="../film/spole.mp4" data-no="../film/spole.mp4" data-en="../film/spole-en.mp4" type="video/mp4">
+    </video>
+    <div class="film-kapitler" role="group" aria-label="Hopp til en del av filmen"><button class="knapp lys" type="button" data-tid="0.0">0:00 Spørsmålet</button><button class="knapp lys" type="button" data-tid="21.2">0:21 Fluksen</button><button class="knapp lys" type="button" data-tid="38.2">0:38 Sett fra nordpolen</button><button class="knapp lys" type="button" data-tid="63.6">1:03 Induksjonsloven</button><button class="knapp lys" type="button" data-tid="77.1">1:17 Grafen</button><button class="knapp lys" type="button" data-tid="100.2">1:40 Vekselspenning</button><button class="knapp lys" type="button" data-tid="128.5">2:08 Oppsummering</button></div>
+    <figcaption class="sim-hint">Filmen går i sakte film og stanser tiden noen steder. Spenningen som vises, gjelder en spole som dreier med jevn fart. Figuren viser fire vindinger, men en virkelig generator har mange flere. Animasjonen er laget i Blender, og stemmen er datagenerert (ElevenLabs på norsk, Kokoro på engelsk).</figcaption>
+  </figure>
+  <details class="film-tekst">
+    <summary>Les hele teksten i filmen</summary>
+    <div data-film-tekst="no">
+      <p>Når en spole dreier i et magnetfelt, blir det indusert en spenning i spolen. Slik virker en generator.</p>
+      <p>Men her er noe rart: Spenningen er størst akkurat når ingen feltlinjer går gjennom spolen. Hvorfor?</p>
+      <p>For å finne det ut begynner vi med den magnetiske fluksen.</p>
+      <p>Fluksen forteller hvor mye av feltet som går gjennom spolen. De gule feltlinjene går gjennom, og de blå går utenfor.</p>
+      <p>Den hvite pila er normalvektoren. Den står vinkelrett på spolen. Når den peker langs feltet, er fluksen størst.</p>
+      <p>Nå ser vi langs feltlinjene, fra nordpolen.</p>
+      <p>Vi dreier spolen 15 grader. Åpningen endrer seg nesten ikke. Bare rundt 3 % av fluksen er borte.</p>
+      <p>Vi dreier videre, og åpningen lukker seg raskere og raskere.</p>
+      <p>De siste 15 gradene tar bort rundt en firedel av den største fluksen. Like stor dreining, men mye større endring.</p>
+      <p>Det er dette som er nøkkelen. Spenningen avhenger ikke av hvor stor fluksen er, men av hvor raskt den endrer seg.</p>
+      <p>Vi går tilbake til start og tegner det som en graf.</p>
+      <p>I starten er fluksen størst. Men kurven er flat, og da er spenningen null.</p>
+      <p>Når spolen dreier, blir kurven brattere, og spenningen øker.</p>
+      <p>Her er fluksen null. Men kurven er på sitt bratteste, så spenningen er størst. De oransje pilene viser strømmen når kretsen er sluttet.</p>
+      <p>Etter 90 grader går feltet gjennom spolen fra den andre siden. Nå er fluksen negativ.</p>
+      <p>Etter en halv omdreining er kurven flat igjen, og spenningen er null.</p>
+      <p>Så skifter spenningen fortegn. Følg med på det hvite merket.</p>
+      <p>Før gikk strømmen opp på den merkede siden. Nå går den ned.</p>
+      <p>Dette er en vekselspenning. Én omdreining gir én periode.</p>
+      <p>Når fluksen er størst, er spenningen null. Når fluksen er null, er spenningen størst. Det som teller, er hvor raskt fluksen endrer seg.</p>
+    </div>
+    <div data-film-tekst="en" lang="en" hidden>
+      <p>When a coil turns in a magnetic field, a voltage is induced in the coil. This is the idea behind the generator.</p>
+      <p>But here is something strange. The voltage is greatest at the very moment when no field lines pass through the coil. Why?</p>
+      <p>To find out, we start with the magnetic flux.</p>
+      <p>The flux tells us how much of the field passes through the coil. The yellow lines go through. The blue lines miss it.</p>
+      <p>The white arrow is the normal vector. It points straight out from the coil. When it points along the field, the flux is at its maximum.</p>
+      <p>Now, let us look along the field lines, from the north pole.</p>
+      <p>Turn the coil fifteen degrees. The opening hardly changes. Only about three percent of the flux is gone.</p>
+      <p>Keep turning, and the opening closes faster and faster.</p>
+      <p>The last fifteen degrees remove about a quarter of the maximum flux. The same turn, but a much greater change.</p>
+      <p>And that is the key. The induced voltage does not depend on how much flux there is. It depends on how fast the flux is changing.</p>
+      <p>Let us go back to the start, and draw it as a graph.</p>
+      <p>At the start, the flux is at its maximum. But the curve is flat, so the voltage is zero.</p>
+      <p>As the coil turns, the curve gets steeper, and the voltage grows.</p>
+      <p>Here, the flux is zero. But the curve is at its steepest, so the voltage is at its maximum. The orange arrows show the current, if the circuit is closed.</p>
+      <p>Past ninety degrees, the field passes through the coil from the other side. The flux is now negative.</p>
+      <p>Halfway around, the curve is flat again, and the voltage is back to zero.</p>
+      <p>Then the voltage changes sign. Keep your eye on the white mark.</p>
+      <p>On the marked side, the current went up before. Now, it goes down.</p>
+      <p>This is an alternating voltage. One full turn gives one full period.</p>
+      <p>So remember. When the flux is greatest, the voltage is zero. When the flux is zero, the voltage is greatest. What counts is how fast the flux is changing.</p>
+    </div>
+  </details>
+
   <details class="fasit">
     <summary>Løsningsforslag og tips til læreren</summary>
     <ol>
@@ -57,6 +115,6 @@ meny: simuleringer.html
       <li>Kommutatoren snur tilkoblingen hver halve omdreining, så spenningen aldri skifter fortegn: Den blir pulserende likespenning. Dynamoer og kraftverk lager vekselspenning, og strømnettet bruker vekselstrøm, så de trenger ikke kommutator.</li>
       <li>Strømmen i spolen gir en kraft fra magnetfeltet som etter Lenz' lov motvirker rotasjonen. Jo mer strøm, desto større arbeid må turbinen gjøre. Når forbruket øker, må kraftverket slippe mer vann gjennom turbinene for å holde farten og frekvensen oppe.</li>
     </ol>
-    <p><strong>Bruk i timen:</strong> 20–30 minutter. Passer etter Faradays lov og som grunnlag for kompetansemålet om induksjon i bærekraftig energiproduksjon. Se også <a href="magnet-og-spole">Magnet og spole</a>.</p>
+    <p><strong>Bruk i timen:</strong> 20–30 minutter. Vis gjerne filmen etter oppgave 2, og stopp ved 0:17: La elevene diskutere spørsmålet før dere ser videre. Passer etter Faradays lov og som grunnlag for kompetansemålet om induksjon i bærekraftig energiproduksjon. Se også <a href="magnet-og-spole">Magnet og spole</a>.</p>
   </details>
 </section>

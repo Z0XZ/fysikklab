@@ -26,6 +26,9 @@ DOMENE = "https://fysikklab.no/"
 DAGER_NY = 30   # brukes i js/tema.js (NY_DAGER) – endre begge steder
 
 NYTT = [
+    dict(dato="2026-12-25", type="Nytt", fag="f2", tittel="Film om induksjon: Hvorfor er spenningen størst når fluksen er null?",
+         tekst="En animasjon i 3D på litt over to minutter viser en spole som dreier i et magnetfelt. Vi ser langs feltlinjene fra nordpolen, og grafene for fluks og spenning tegnes i takt med spolen. Velg mellom norsk og engelsk tale og tekst. Filmen kan også vises uten lyd.",
+         sider=[("sim/generator", "Generator")]),
     dict(dato="2026-12-25", type="Nytt", fag="f1", tittel="Fem nye simuleringer i Fysikk 1: varme, klima, spektre og grunnstoffer",
          tekst="Sammenlign varmepumpe og panelovn når det blir kaldt ute, og finn ut hvor varmen i et hus forsvinner. Følg infrarøde fotoner gjennom CO₂ og vanndamp. Finn grunnstoffene i lamper og stjerner fra linjespekteret, og bygg gull og uran på et nuklidekart. Alle har oppgaver og løsningsforslag.",
          sider=[("sim/varmepumpe", "Varmepumpe og energikvalitet"), ("sim/varmetap-hus", "Hvorfor blir huset kaldt?"), ("sim/drivhuseffekten", "Drivhuseffekten foton for foton"), ("sim/spektre", "Hvilket grunnstoff er det?"), ("sim/grunnstoffene", "Hvor kommer grunnstoffene fra?")]),

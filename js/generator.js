@@ -94,5 +94,24 @@
 
   for (const id of ["gen-f", "gen-n", "gen-b", "gen-a", "gen-komm"]) $(id).addEventListener("input", () => { les(); tegn(); });
   $("gen-nullstill").addEventListener("click", () => { avspiller.stopp(); t = 0; tegn(); });
+  // Filmen: knappene hopper til hver sin del
+  const film = $("gen-film");
+  document.querySelectorAll(".film-kapitler button").forEach((k) => k.addEventListener("click", () => {
+    const hopp = () => { film.currentTime = Number(k.dataset.tid); };
+    if (film.readyState > 0) hopp(); else film.addEventListener("loadedmetadata", hopp, { once: true });
+    const p = film.play(); if (p) p.catch(() => {});
+  }));
+  // Språket i filmen: bytter fil, og fortsetter på samme sted
+  const kilde = film.querySelector("source"), spraak = document.querySelectorAll("[data-film]");
+  spraak.forEach((k) => k.addEventListener("click", () => {
+    if (k.getAttribute("aria-pressed") === "true") return;
+    const v = k.dataset.film, tid = film.currentTime, spilte = !film.paused, startet = film.readyState > 0;
+    spraak.forEach((x) => { const pa = x === k; x.setAttribute("aria-pressed", pa); x.classList.toggle("lys", !pa); });
+    document.querySelectorAll("[data-film-tekst]").forEach((x) => { x.hidden = x.dataset.filmTekst !== v; });
+    kilde.src = kilde.dataset[v]; film.poster = kilde.dataset[v].replace(".mp4", ".webp"); film.load();
+    if (!startet) return;
+    film.addEventListener("loadedmetadata", () => { film.currentTime = tid; }, { once: true });
+    if (spilte) { const p = film.play(); if (p) p.catch(() => {}); } else film.preload = "metadata";
+  }));
   les(); tegn();
 })();

@@ -58,6 +58,19 @@ meny: undervisningsopplegg.html
 
 Test alltid sidene i nettleseren etterpå, og sjekk tall i nye fasiter med Python.
 
+## Filmene
+
+Filmen på `sim/generator` ligger i `film/` og lages i fire steg. Bildene og lydfilene skal ikke inn i repoet.
+
+1. `bygg/blender/spole_plan.py` er manuset: tale, norsk tekst, vinkler og kamera. Endre her.
+2. `spole_tale.py` leser inn talen med den frie stemmen Kokoro og skriver lengdene til `spole_tale.json`.
+3. `spole.py` rendrer 3D-bildene i Blender (rundt en time på en Mac med M3 Max).
+4. `spole_film.py` legger på tekst og graf og setter sammen filmen med ffmpeg.
+
+Norsk tale lages med ElevenLabs: `tale_elevenlabs.py` leser den norske teksten i manuset og legger den på den ferdige filmen, uten ny rendering. Filmen på nettsiden bruker denne talen. Kokoro (steg 2) leser den engelske utgaven, `film/spole-en.mp4`, og styrer hvor lenge hver scene varer. Den lages med `FILMSPRAAK=en` foran kommandoen i steg 4. API-nøkkelen ligger i nøkkelringen på Mac-en og skal aldri inn i repoet.
+
+Kommandoene står øverst i hver fil. Når tidene endres, må også tidene på knappene i `kilder/sim/generator.html` endres.
+
 ## Forsøkssidene
 
 Hvert forsøk har en faktaboks rett etter ingressen (`<aside class="forsok-info">`) med tidsbruk, arbeidsform, utstyr og simulering, og en tom `<nav class="innholdsliste">`. `felles.js` fyller innholdslisten med alle h2 på siden. Skriv `data-tid="15 min"` på en h2 for å vise tidsbruken til den delen, både i lista og ved overskriften. På undervisningsopplegg.html har hvert kort `data-type` (`forsok`, `okt`, `repetisjon` eller `begrepstest`) og et synlig typemerke, og filteret lager en egen rad for typene.

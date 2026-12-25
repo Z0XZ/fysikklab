@@ -6,7 +6,7 @@ Bruk (fra rotmappa, den med index.html):
 
 Live Server i VS Code og visning rett fra filene finner ikke sidene, fordi lenkene er skrevet uten .html.
 """
-import http.server, os, sys, webbrowser
+import http.server, io, os, re, sys, webbrowser
 
 ROT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
@@ -19,6 +19,22 @@ class Handler(http.server.SimpleHTTPRequestHandler):
         if not os.path.exists(sti) and os.path.isfile(sti + ".html"):
             return sti + ".html"
         return sti
+
+    def send_head(self):
+        """Sender en del av fila når nettleseren ber om det. Uten dette går det ikke an å hoppe i filmer."""
+        m = re.fullmatch(r"bytes=(\d+)-(\d*)", self.headers.get("Range", "")); sti = self.translate_path(self.path)
+        if not m or not os.path.isfile(sti):
+            return super().send_head()
+        n = os.path.getsize(sti); fra = int(m[1]); til = min(int(m[2] or n - 1), n - 1)
+        if fra > til:
+            self.send_error(416); return None
+        with open(sti, "rb") as f:
+            f.seek(fra); del_ = f.read(til - fra + 1)
+        self.send_response(206)
+        self.send_header("Content-Type", self.guess_type(sti)); self.send_header("Content-Length", str(len(del_)))
+        self.send_header("Content-Range", f"bytes {fra}-{til}/{n}"); self.send_header("Accept-Ranges", "bytes")
+        self.end_headers()
+        return io.BytesIO(del_)
 
     def end_headers(self):
         self.send_header("Cache-Control", "no-store")   # alltid nyeste versjon mens du jobber

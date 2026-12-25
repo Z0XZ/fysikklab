@@ -8,6 +8,13 @@
     <language>nb</language>
     <lastBuildDate>Fri, 25 Dec 2026 12:00:00 +0100</lastBuildDate>
     <item>
+      <title>Film om induksjon: Hvorfor er spenningen størst når fluksen er null?</title>
+      <link>https://fysikklab.no/sim/generator</link>
+      <guid isPermaLink="false">fysikklab-nytt-2026-12-25-film-om-induksjon-hvorfor-er-spenningen-storst-nar</guid>
+      <pubDate>Fri, 25 Dec 2026 12:00:00 +0100</pubDate>
+      <description>&lt;p&gt;En animasjon i 3D på litt over to minutter viser en spole som dreier i et magnetfelt. Vi ser langs feltlinjene fra nordpolen, og grafene for fluks og spenning tegnes i takt med spolen. Velg mellom norsk og engelsk tale og tekst. Filmen kan også vises uten lyd.&lt;/p&gt;&lt;ul&gt;&lt;li&gt;&lt;a href=&quot;https://fysikklab.no/sim/generator&quot;&gt;Generator&lt;/a&gt;&lt;/li&gt;&lt;/ul&gt;</description>
+    </item>
+    <item>
       <title>Fem nye simuleringer i Fysikk 1: varme, klima, spektre og grunnstoffer</title>
       <link>https://fysikklab.no/sim/varmepumpe</link>
       <guid isPermaLink="false">fysikklab-nytt-2026-12-25-fem-nye-simuleringer-i-fysikk-1-varme-klima-spektr</guid>
@@ -209,13 +216,6 @@
       <guid isPermaLink="false">fysikklab-nytt-2026-11-29-nye-simuleringer-i-fysikk-1</guid>
       <pubDate>Sun, 29 Nov 2026 12:00:00 +0100</pubDate>
       <description>&lt;p&gt;Simuleringer i elektrisitet, termofysikk, stråling og klima, atommodeller og kjerner og stjerner, blant annet kretsbygger, oppvarmingskurve, energibalanse, Bohrs modell og HR-diagram.&lt;/p&gt;&lt;ul&gt;&lt;li&gt;&lt;a href=&quot;https://fysikklab.no/sim/kretsbygger&quot;&gt;Kretsbygger&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href=&quot;https://fysikklab.no/sim/oppvarmingskurve&quot;&gt;Oppvarmingskurve&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href=&quot;https://fysikklab.no/sim/energibalanse&quot;&gt;Energibalanse&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href=&quot;https://fysikklab.no/sim/bohr-spekter&quot;&gt;Bohrs modell&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href=&quot;https://fysikklab.no/sim/hr-diagram&quot;&gt;HR-diagram&lt;/a&gt;&lt;/li&gt;&lt;/ul&gt;</description>
-    </item>
-    <item>
-      <title>Formelsamling for Fysikk 1 og 2</title>
-      <link>https://fysikklab.no/opplegg/formelsamling</link>
-      <guid isPermaLink="false">fysikklab-nytt-2026-11-28-formelsamling-for-fysikk-1-og-2</guid>
-      <pubDate>Sat, 28 Nov 2026 12:00:00 +0100</pubDate>
-      <description>&lt;p&gt;Formelsamling med filter, PDF-er for utskrift, nuklidetabell og interaktivt periodesystem.&lt;/p&gt;&lt;ul&gt;&lt;li&gt;&lt;a href=&quot;https://fysikklab.no/opplegg/formelsamling&quot;&gt;Formelsamlingen&lt;/a&gt;&lt;/li&gt;&lt;/ul&gt;</description>
     </item>
   </channel>
 </rss>
