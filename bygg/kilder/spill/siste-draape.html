@@ -28,6 +28,11 @@ robots: noindex
     <button type="button" data-tast="gass">Gass</button>
   </div>
 
+  <section id="rs-film" class="rs-film" aria-label="Introfilmen" hidden>
+    <video id="rs-film-video" playsinline preload="none" width="1920" height="1080" poster="../film/draape-intro.webp" aria-label="Animasjon: Romskipet Nordlys blir truffet av en meteoritt, og det lille landingsfartøyet Dråpen flyr mot månen. Teksten som leses, står i bildet."><source src="../film/draape-intro.mp4" type="video/mp4"></video>
+    <button type="button" class="rs-film-spill" id="rs-film-spill" aria-label="Spill av filmen"><span aria-hidden="true">Se filmen</span></button>
+    <div class="rs-film-valg"><button type="button" class="rs-knapp lys" id="rs-film-lyd">Lyd av</button><button type="button" class="rs-knapp lys" id="rs-film-hopp">Hopp over filmen <kbd>→</kbd></button></div>
+  </section>
   <section id="rs-intro" class="rs-intro" aria-label="Introen" hidden>
     <p id="rs-intro-tittel" class="rs-intro-tittel" hidden>Siste <span>dråpe</span></p>
     <p id="rs-intro-tekst" class="rs-intro-tekst" aria-live="polite"></p>

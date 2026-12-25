@@ -3,7 +3,7 @@ beskrivelse: Simulering med oppgaver i Fysikk 1: Plasser kjente stjerner i HR-di
 fagside: simuleringer.html
 fag: Simuleringer
 tema: <a href="../simuleringer?tema=kjerner-og-stjerner">Fysikk 1 · Kjerner og stjerner</a>
-script: hrdiagram.js
+script: hrdiagram.js,film.js
 meny: simuleringer.html
 ---
 <h1>Stjernenes liv og HR-diagrammet</h1>
@@ -40,6 +40,56 @@ meny: simuleringer.html
   <li><span class="fase forklar">Forklar</span><div><p>En stjerne med 20 solmasser har mye mer brensel enn sola, men lever bare omtrent ti millioner år. Hvorfor?</p></div></li>
   <li><span class="fase forklar">Vurder</span><div><p>Jern i blodet ditt og kalsium i skjelettet er laget i stjerner. Forklar hvordan grunnstoffene fra en stjerne kan havne i en ny stjerne med planeter.</p></div></li>
   </ol>
+
+  <!-- film -->
+  <h2 id="film">Film: Hvorfor dør de største stjernene først?</h2>
+  <p>Se filmen før du svarer på oppgavene om livet til stjernene, eller som oppsummering. Filmen varer i 2 minutter og 19 sekunder, finnes med norsk eller engelsk tale og tekst, og kan også ses uten lyd.</p>
+  <figure class="sim film">
+    <div class="film-spraak" role="group" aria-label="Språk i filmen"><span>Språk:</span><button class="knapp" type="button" data-film="no" aria-pressed="true">Norsk</button><button class="knapp lys" type="button" data-film="en" aria-pressed="false" lang="en">English</button></div>
+    <video controls playsinline preload="none" width="1920" height="1080" poster="../film/stjerne.webp" aria-label="Animasjon av livet til en stjerne, fra gassky til hvit dverg, nøytronstjerne eller svart hull.">
+      <source src="../film/stjerne.mp4" data-no="../film/stjerne.mp4" data-en="../film/stjerne-en.mp4" type="video/mp4">
+    </video>
+    <div class="film-kapitler" role="group" aria-label="Hopp til en del av filmen"><button class="knapp lys" type="button" data-tid="0.00">0:00 Spørsmålet</button><button class="knapp lys" type="button" data-tid="10.17">0:10 Stjerna blir født</button><button class="knapp lys" type="button" data-tid="34.80">0:34 Tautrekkingen</button><button class="knapp lys" type="button" data-tid="50.20">0:50 Store stjerner</button><button class="knapp lys" type="button" data-tid="60.63">1:00 Rød kjempe</button><button class="knapp lys" type="button" data-tid="80.03">1:20 Hvit dverg</button><button class="knapp lys" type="button" data-tid="90.03">1:30 Jern</button><button class="knapp lys" type="button" data-tid="99.93">1:39 Supernova</button><button class="knapp lys" type="button" data-tid="128.30">2:08 Oppsummering</button></div>
+    <figcaption class="sim-hint">Farger, lag og størrelser er forenklet, og milliarder av år er presset sammen til to minutter. Fusjonen skjer i flere steg enn filmen viser. Animasjonen er laget i Blender, og stemmen er datagenerert (ElevenLabs på norsk, Kokoro på engelsk).</figcaption>
+  </figure>
+  <details class="film-tekst">
+    <summary>Les hele teksten i filmen</summary>
+    <div data-film-tekst="no">
+      <p>Stjernene ser ut til å være evige. Men de blir født, de lever, og de dør. Og de største dør først. Hvorfor?</p>
+      <p>Alt begynner med en enorm, kald sky av gass, mest hydrogen. Tyngdekraften trekker gassen sammen.</p>
+      <p>Når gassen faller innover, blir den tettere og varmere.</p>
+      <p>Ved rundt ti millioner grader smelter hydrogenkjerner sammen til helium. Fusjonen frigjør energi. En stjerne er født.</p>
+      <p>Tyngdekraften trekker innover. Trykket fra den varme gassen skyver utover. Så lenge de er like store, er stjerna stabil.</p>
+      <p>Sola har holdt på i rundt 4,6 milliarder år, og er omtrent halvveis.</p>
+      <p>En stjerne med tjue ganger så stor masse har mer hydrogen, men bruker det enormt mye raskere. Den lever bare i rundt ti millioner år.</p>
+      <p>Når hydrogenet i kjernen er brukt opp, trekker kjernen seg sammen og blir varmere. De ytre lagene utvider seg og blir kaldere. Sola blir en rød kjempe.</p>
+      <p>I den varme kjernen smelter helium sammen til karbon og oksygen. Lenger kommer ikke sola.</p>
+      <p>De ytre lagene driver bort. Igjen ligger en hvit dverg, omtrent like stor som jorda, men med rundt halvparten av massen til sola.</p>
+      <p>En tung stjerne fortsetter, helt til den lager jern. Men å smelte sammen jern frigjør ikke energi. Det krever energi.</p>
+      <p>Da taper trykket tautrekkingen. Kjernen faller sammen på under ett sekund, og stjerna eksploderer i en supernova.</p>
+      <p>Igjen ligger en nøytronstjerne på størrelse med en by. Fra de aller tyngste stjernene kan det bli et svart hull.</p>
+      <p>Grunnstoffene blir kastet ut i rommet, og havner i nye stjerner og planeter. Oksygenet du puster inn, og jernet i blodet ditt, ble laget i stjerner.</p>
+      <p>Livet til en stjerne er en tautrekking mellom tyngdekraft og trykk. Massen avgjør hvor lenge den varer, og hvordan den slutter.</p>
+    </div>
+    <div data-film-tekst="en" lang="en" hidden>
+      <p>The stars seem to last forever. But they are born, they live, and they die. And the largest ones die first. Why?</p>
+      <p>It all begins with a huge, cold cloud of gas, mostly hydrogen. Gravity pulls the gas together.</p>
+      <p>As the gas falls inward, it becomes denser and hotter.</p>
+      <p>At around ten million degrees, hydrogen nuclei fuse into helium. The fusion releases energy. A star is born.</p>
+      <p>Gravity pulls inward. The pressure of the hot gas pushes outward. As long as they balance, the star is stable.</p>
+      <p>The Sun has been doing this for about 4.6 billion years, and is about halfway.</p>
+      <p>A star with twenty times the mass has more hydrogen, but burns it enormously faster. It lives for only about ten million years.</p>
+      <p>When the hydrogen in the core is used up, the core contracts and gets hotter. The outer layers expand and cool. The Sun becomes a red giant.</p>
+      <p>In the hot core, helium fuses into carbon and oxygen. The Sun gets no further than that.</p>
+      <p>The outer layers drift away. What remains is a white dwarf, about the size of the Earth, but with about half the mass of the Sun.</p>
+      <p>A massive star keeps going, until it makes iron. But fusing iron does not release energy. It takes energy.</p>
+      <p>Then pressure loses the tug of war. The core collapses in less than a second, and the star explodes as a supernova.</p>
+      <p>What remains is a neutron star the size of a city. The most massive stars can leave a black hole.</p>
+      <p>The elements are thrown out into space, and end up in new stars and planets. The oxygen you breathe, and the iron in your blood, were made in stars.</p>
+      <p>The life of a star is a tug of war between gravity and pressure. The mass decides how long it lasts, and how it ends.</p>
+    </div>
+  </details>
+  <!-- /film -->
 
   <details class="fasit">
     <summary>Løsningsforslag og tips til læreren</summary>

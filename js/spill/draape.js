@@ -45,6 +45,7 @@
   function sett(m) {
     modus = m; app.dataset.modus = m; if (m === "klar" || m === "meny") nytt = false;
     $("rs-intro").hidden = m !== "intro"; $("rs-meny").hidden = m !== "meny"; $("rs-skip").hidden = m !== "skip"; $("rs-topp").hidden = m !== "meny" && m !== "skip"; $("rs-logg").hidden = m !== "logg"; $("rs-hangar").hidden = m !== "hangar"; $("rs-krana").hidden = m !== "krana"; $("rs-skole").hidden = m !== "skole"; $("rs-regn").hidden = m !== "pause"; if (m !== "slutt") $("rs-slutt").hidden = true; $("rs-regn-knapp").hidden = $("rs-kart-knapp").hidden = m !== "klar" && m !== "kjorer"; $("rs-nytt-knapp").hidden = m !== "kjorer"; $("rs-prove-knapp").hidden = m !== "klar" || !kanProves(); if (!$("rs-prove-knapp").hidden) $("rs-prove-knapp").firstChild.textContent = R.prove(bane.id) ? "Regneprøve ✓ " : "Regneprøve ";
+    if (m !== "intro") I.stopp();
     T.forskyv = bredde();
     if (m !== "kjorer") { slipp(); medLyd((x) => x.motor(false)); }
     if (m !== "pause") linjal = null;
@@ -54,7 +55,7 @@
   // Slik bruker man det som bare finnes i fysikkpausen
   const TIPS = { skjerm: "Fallskjerm: Trykk F mens du faller, og skriv inn hvor stor den skal være.", ladning: "Endre ladningen: Trykk F, og skriv inn hvor stor den skal være.", fart: "Få nøyaktig fart: Trykk F, og skriv inn farten.", banefart: "Få nøyaktig banefart: Trykk F, og skriv inn farten.", skra: "Nøyaktig flyging: Trykk F, og skriv inn helling og tid for hvert steg.", landing: "Nøyaktig bremsing: Trykk F, og skriv inn når motoren skal starte.", tid: "Nøyaktig løft: Trykk F, og skriv inn hvor lenge motoren skal gå.", vent: "Nøyaktig flyging: Trykk F, og velg hvor lenge skipet skal fly uten motor før du bremser." };
   // Introen: første gang spillet åpnes, og fra loggboka i hangaren
-  const I = DRAAPE_INTRO.lag({ T, start: () => (R.stjerner() ? meny() : velg(BANER[0])), ferdig: () => gaa("meny") });
+  const I = DRAAPE_INTRO.lag({ T, start: () => (R.stjerner() ? meny() : velg(BANER[0])), ferdig: () => gaa("meny"), full: () => full() });
   const LA = DRAAPE_LAER.lag({ sett: (m) => sett(m), omstart: () => omstart() });   // opplæringen på det første brettet
   function intro() { bane = BANER[0]; T.settBane(bane); nullstill(); lagre("fl-draape-intro", 1); sett("intro"); I.begynn(rolig); }
   // Avslutningen på første del, når Nordlys er reparert. Vises av seg selv neste gang eleven kommer til kartet, og fra loggboka.
@@ -333,7 +334,7 @@
     if (e.ctrlKey || e.metaKey || e.altKey) return;
     const k = navn(e), t = TAST[k], felt = e.target.closest?.("input:not([type=checkbox]), select"), paaKnapp = e.target.closest?.("button, a, summary, input");
     if (k === "Escape") { if (modus === "kjorer") pause(); else if (modus === "pause") veksle(); else if (modus === "krana") KR.ut(); else if (modus === "hangar" || modus === "logg") H.ut(); else if (["intro", "skip", "skole"].includes(modus)) meny(); return; }
-    if (modus === "intro") { if ((k === " " || k === "Enter" || k === "ArrowRight") && !e.repeat && !(paaKnapp && k !== "ArrowRight")) { e.preventDefault(); I.videre(); } return; }
+    if (modus === "intro") { if ((k === " " || k === "Enter" || k === "ArrowRight") && !e.repeat && !(paaKnapp && k !== "ArrowRight")) { e.preventDefault(); I.videre(k); } return; }
     if (modus === "krana") { KR.tast(e, k, felt, paaKnapp); return; }
     if (felt || modus === "hangar" || KART.includes(modus)) return;
     if (t) { e.preventDefault(); if (!e.repeat) bruk(t, true); }
@@ -347,7 +348,7 @@
     else if (k === "Enter" && !paaKnapp && modus === "slutt" && !$("rs-slutt").hidden) { if ($("rs-neste").hidden) igjen(); else neste(); }
   });
   document.addEventListener("keyup", (e) => { if (modus === "krana") KR.tastOpp(navn(e)); const t = TAST[navn(e)]; if (t) trykk[t] = false; });
-  document.addEventListener("visibilitychange", () => { if (document.hidden) pause(); });
+  document.addEventListener("visibilitychange", () => { if (document.hidden) { pause(); if (I.iFilm) $("rs-film-video").pause(); } });
   window.addEventListener("blur", () => { if (modus === "kjorer") pause(); if (modus === "krana") KR.tastOpp(); });
   $("rs-neste").addEventListener("click", neste); $("rs-kart-knapp").addEventListener("click", () => meny()); $("rs-nytt-knapp").addEventListener("click", igjen); $("rs-igjen").addEventListener("click", igjen); $("rs-prove-knapp").addEventListener("click", () => prov(bane.id)); for (const i of ["rs-fortsett", "rs-regn-knapp"]) $(i).addEventListener("click", veksle);
   $("rs-laer-igjen").addEventListener("click", () => { velg(BANER[0]); LA.begynn(); });

@@ -506,9 +506,7 @@ pre.kode code { background: none; padding: 0; font-size: inherit; }
 .film-spraak { display: flex; align-items: center; gap: .4rem; padding: .6rem 1rem; font-size: .875rem; }
 .film-spraak .knapp { padding: .3rem .7rem; font-size: .875rem; }
 .film-tekst { margin: .8rem 0 1.6rem; }
-@media print { .film, .film-spraak { display: flex; align-items: center; gap: .4rem; padding: .6rem 1rem; font-size: .875rem; }
-.film-spraak .knapp { padding: .3rem .7rem; font-size: .875rem; }
-.film-tekst { display: none; } }
+@media print { #film, #film + p, .film, .film-tekst { display: none; } }
 .sim-hint.uten-marg { padding: 0; margin: 0; grid-column: 1 / -1; }
 .sim canvas.forhold-stabel { aspect-ratio: 16 / 9; }
 .sim canvas.forhold-rekyl { aspect-ratio: 16 / 6; }
@@ -1825,6 +1823,11 @@ body:has(.rs) :is(.topp, .bunn, .hopp) { display: none; }
 .rs-intro { position: absolute; inset: auto 0 0; display: flex; flex-direction: column; align-items: center; gap: 1em; padding: 5em 1.5em 2.2em; text-align: center; background: linear-gradient(transparent, rgb(3 6 18 / .85) 55%); }
 .rs-intro-tekst { max-width: 34em; min-height: 2.8em; margin: 0; font-size: clamp(1.15rem, 3.2vh, 1.9rem); line-height: 1.4; animation: rs-intro 1s both; }
 .rs-intro-tittel { margin: 0 0 6vh; font: 800 italic clamp(3rem, 15vh, 9rem)/.9 var(--sans); letter-spacing: -.035em; animation: rs-intro 1.6s both; } .rs-intro-tittel span { color: var(--rs-gul); text-shadow: 0 0 .5em rgb(255 150 60 / .55); }
+.rs-intro.bak-film { visibility: hidden; }
+.rs-film { position: absolute; inset: 0; background: #03050e; } .rs-film[hidden] { display: none; } .rs-film video { display: block; width: 100%; height: 100%; object-fit: contain; }
+.rs-film-spill { position: absolute; inset: 0; width: 100%; padding: 0; background: none; border: 0; cursor: pointer; } .rs-film-spill span { position: absolute; left: 50%; bottom: 14%; transform: translateX(-50%); padding: .7em 1.5em .7em 2.9em; font: 700 1.25em var(--sans); color: #2a1500; background: var(--rs-gul); border-radius: .6em; }
+.rs-film-spill span::before { content: ""; position: absolute; left: 1.4em; top: 50%; border: solid transparent; border-width: .5em 0 .5em .8em; border-left-color: currentColor; transform: translateY(-50%); } .rs-film-spill.spiller span { display: none; } .rs-film-spill:focus-visible { outline: 3px solid var(--rs-gul); outline-offset: -6px; }
+.rs-film-valg { position: absolute; top: 1em; right: 1em; display: flex; gap: .6em; } .rs-film-valg .rs-knapp { padding: .45em 1em; opacity: .75; } .rs-film-valg .rs-knapp:is(:hover, :focus-visible) { opacity: 1; }
 @keyframes rs-intro { from { opacity: 0; transform: translateY(.5em); } }
 /* Hangaren, øktene med oppgaver og stengte verdener */
 .rs:is([data-modus="intro"], [data-modus="meny"], [data-modus="skip"], [data-modus="logg"], [data-modus="krana"], [data-modus="hangar"], [data-modus="skole"]) .rs-hud { opacity: 0; }

@@ -9,13 +9,18 @@
   python3 bygg/blender/tale_elevenlabs.py film ID            legger talen på ~/Movies/fysikklab-tale/spole-bilde.mp4, og lagrer filmen i Nedlastinger
                                                              (--ut film/spole.mp4 legger den rett på nettsiden)
 
-ID er stemmens ID fra «stemmer». Manuset er den norske teksten i spole_plan.py, så tale og tekst alltid er like.
+Uten mer gjelder det spolefilmen (manus i spole_plan.py). De andre filmene står i manus.py og velges med --film partikkel, stjerne, hull eller intro:
+  python3 bygg/blender/tale_elevenlabs.py --film hull les ID          (--ja leser uten å spørre, --maks 2000 setter et tak på kredittene)
+Der legges talen på av film_sett.py, ikke av «film» her.
+
+ID er stemmens ID fra «stemmer». Talen er den norske teksten i manuset, så tale og tekst alltid er like.
 Setninger som er lest før, hentes fra disken og koster ingenting. Skriptet viser prisen og spør før det bruker kreditter.
 Lyden lagres i ~/Movies/fysikklab-tale, utenfor repoet. Nøkkelen skal aldri inn i repoet.
 """
 import argparse, getpass, hashlib, json, os, re, ssl, subprocess, sys, urllib.error, urllib.parse, urllib.request
 sys.dont_write_bytecode = True
 import spole_plan as P
+from manus import FILMER
 
 API = "https://api.elevenlabs.io"
 MODELL = "eleven_v4"          # støtter norsk. eleven_multilingual_v2 gjør det ikke
@@ -24,14 +29,18 @@ INNSTILLING = dict(stability=0.5, similarity_boost=0.75, style=0.0, use_speaker_
 UTTALE = {}
 HJEM = os.path.expanduser("~/Movies/fysikklab-tale"); TAKT = 48000
 PROVE = ["apning", "graf270", "graf360"]
-TALL = {"15": "femten", "75": "syttifem", "90": "nitti", "180": "hundre og åtti", "270": "to hundre og sytti", "3": "tre"}
+TALL = {"15": "femten", "75": "syttifem", "90": "nitti", "180": "hundre og åtti", "270": "to hundre og sytti", "3": "tre", "35": "trettifem", "4,6": "fire komma seks", "2019": "tjuenitten"}
 
 def lest(tekst):
     """Teksten slik den skal leses: tall og tegn med bokstaver, og egne uttaler."""
-    tekst = re.sub(r"\d+", lambda m: TALL.get(m[0], m[0]), tekst.replace("\u00a0", " ").replace(" %", " prosent"))
+    tekst = re.sub(r"\d+(?:,\d+)?", lambda m: TALL.get(m[0], m[0]), tekst.replace("\u00a0", " ").replace(" %", " prosent"))
     for ord_, uttale in UTTALE.items(): tekst = re.sub(rf"\b{re.escape(ord_)}\b", lambda m: uttale, tekst)
     return tekst
-TEKST = {s["navn"]: lest(s["tekst"]) for s in P.SCENER}; NAVN = list(TEKST)
+TEKST, NAVN, FILM = {}, [], ""
+def velg_film(film):
+    """Setter hvilket manus som gjelder. Spolefilmen har tomt navn, så filene som er lest før, fortsatt blir funnet."""
+    global FILM; FILM = film; TEKST.clear(); TEKST.update({s[0]: lest(s[3]) for s in FILMER[film]["scener"]} if film else {s["navn"]: lest(s["tekst"]) for s in P.SCENER}); NAVN[:] = list(TEKST)
+velg_film("")
 
 # ---------- API-et ----------
 def nokkel():
@@ -61,14 +70,14 @@ def forklar(e):
 def lydfil(stemme, navn, forsok=0):
     """Filnavnet avhenger av alt som påvirker lyden, så en endret tekst blir lest på nytt og en uendret ikke."""
     h = hashlib.sha256(json.dumps([stemme, MODELL, INNSTILLING, TEKST[navn], forsok], sort_keys=True).encode()).hexdigest()[:10]
-    return os.path.join(HJEM, re.sub(r"\W", "", stemme), f"{navn}-{h}.mp3")
-def valg_fil(stemme): return os.path.join(HJEM, re.sub(r"\W", "", stemme), "forsok.json")
+    return os.path.join(HJEM, re.sub(r"\W", "", stemme), f"{FILM + '-' if FILM else ''}{navn}-{h}.mp3")
+def valg_fil(stemme): return os.path.join(HJEM, re.sub(r"\W", "", stemme), f"forsok{'-' + FILM if FILM else ''}.json")
 def les_valg(stemme):
     try: return json.load(open(valg_fil(stemme)))
     except FileNotFoundError: return {}
 def fil_for(stemme, navn): return lydfil(stemme, navn, les_valg(stemme).get(navn, 0))
 
-def les(stemme, navn_liste, ja=False):
+def les(stemme, navn_liste, ja=False, maks=None):
     mangler = [n for n in navn_liste if not os.path.exists(fil_for(stemme, n))]; tegn = sum(len(TEKST[n]) for n in mangler)
     if not mangler: return print("Alt er lest fra før. Ingen kreditter brukt.")
     try: a = json.loads(kall("/v1/user/subscription")); igjen = a["character_limit"] - a["character_count"]; konto = f" Du har {igjen} igjen på planen «{a['tier']}»."
@@ -77,6 +86,7 @@ def les(stemme, navn_liste, ja=False):
         igjen, konto = None, " (Nøkkelen har ikke tilgang til å vise saldoen.)"
     print(f"{len(mangler)} scener, {tegn} tegn. Det koster omtrent {tegn} kreditter.{konto}")
     if igjen is not None and igjen < tegn: sys.exit("Du har for få kreditter igjen.")
+    if maks is not None and tegn > maks: sys.exit(f"Det er mer enn taket på {maks}. Ingen kreditter brukt.")
     if not ja and input("Lese inn nå? (j/n) ").strip().lower() not in ("j", "ja"): sys.exit("Avbrutt. Ingen kreditter brukt.")
     valg = les_valg(stemme)
     for n in mangler:
@@ -127,12 +137,13 @@ def stemmer(sok):
     print("\nCmd-klikk på en lydprøve for å høre den. Legg stemmen til i «My Voices» på elevenlabs.io før du bruker den her.")
 
 if __name__ == "__main__":
-    a = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter); u = a.add_subparsers(dest="hva", required=True)
+    a = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter); a.add_argument("--film", default="", choices=["", *FILMER]); u = a.add_subparsers(dest="hva", required=True)
     u.add_parser("nokkel"); q = u.add_parser("stemmer"); q.add_argument("sok", nargs="?")
     q = u.add_parser("prov"); q.add_argument("id", nargs="+"); q.add_argument("--stille", action="store_true", help="ikke spill av")
-    q = u.add_parser("les"); q.add_argument("id"); q.add_argument("--om", default="")
+    q = u.add_parser("les"); q.add_argument("id"); q.add_argument("--om", default=""); q.add_argument("--ja", action="store_true"); q.add_argument("--maks", type=int)
     q = u.add_parser("film"); q.add_argument("id"); q.add_argument("--inn", default=os.path.join(HJEM, "spole-bilde.mp4"), help="filmen talen skal legges på"); q.add_argument("--ut", default=os.path.expanduser("~/Downloads/spole-elevenlabs.mp4"))
-    v = a.parse_args()
+    v = a.parse_args(); velg_film(v.film)
+    if v.film and v.hva in ("prov", "film"): sys.exit("Dette gjelder bare spolefilmen. Bruk film_sett.py for de andre filmene.")
     try:
         if v.hva == "nokkel":
             n = getpass.getpass("Lim inn API-nøkkelen (den vises ikke) og trykk Enter: ").strip()
@@ -154,9 +165,9 @@ if __name__ == "__main__":
             if ukjent: sys.exit(f"Ukjent scene: {', '.join(ukjent)}. Scenene heter: {', '.join(NAVN)}")
             if om:   # et nytt forsøk får et nytt nummer; de gamle filene blir liggende
                 valg = les_valg(v.id); ny = {n: valg.get(n, 0) + 1 for n in om}; os.makedirs(os.path.dirname(valg_fil(v.id)), exist_ok=True); json.dump({**valg, **ny}, open(valg_fil(v.id), "w"))
-                try: les(v.id, om)
+                try: les(v.id, om, v.ja, v.maks)
                 except BaseException: json.dump({**valg, **{n: k for n, k in ny.items() if os.path.exists(lydfil(v.id, n, k))}}, open(valg_fil(v.id), "w")); raise
-            else: les(v.id, NAVN)
+            else: les(v.id, NAVN, v.ja, v.maks)
         else: film(v.id, v.inn, v.ut)
     except Feil as e: forklar(e)
     except urllib.error.URLError as e: sys.exit(f"Fikk ikke kontakt med ElevenLabs: {e.reason}")

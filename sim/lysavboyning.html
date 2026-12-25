@@ -69,6 +69,52 @@
           <li><span class="fase utfordring">Utfordring</span><div><p>Lys fra en fjern galakse går forbi en galaksehop på begge sider og kommer fram til oss. Hva ser vi? Søk opp «gravitasjonslinse» eller «Einsteinring».</p></div></li>
           </ol>
 
+          <!-- film -->
+          <h2 id="film">Film: Hvordan kan vi se noe som ikke sender ut lys?</h2>
+          <p>Simuleringen over gjelder svake felt. Filmen viser hva som skjer med lyset tett ved et svart hull. Filmen varer i 2 minutter og 11 sekunder, finnes med norsk eller engelsk tale og tekst, og kan også ses uten lyd.</p>
+          <figure class="sim film">
+            <div class="film-spraak" role="group" aria-label="Språk i filmen"><span>Språk:</span><button class="knapp" type="button" data-film="no" aria-pressed="true">Norsk</button><button class="knapp lys" type="button" data-film="en" aria-pressed="false" lang="en">English</button></div>
+            <video controls playsinline preload="none" width="1920" height="1080" poster="../film/hull.webp" aria-label="Animasjon av et svart hull med en glødende skive av gass. Lyset fra baksiden av skiva bøyes over og under hullet.">
+              <source src="../film/hull.mp4" data-no="../film/hull.mp4" data-en="../film/hull-en.mp4" type="video/mp4">
+            </video>
+            <div class="film-kapitler" role="group" aria-label="Hopp til en del av filmen"><button class="knapp lys" type="button" data-tid="0.00">0:00 Spørsmålet</button><button class="knapp lys" type="button" data-tid="7.43">0:07 Unnslipningsfarten</button><button class="knapp lys" type="button" data-tid="30.27">0:30 Støvsuger?</button><button class="knapp lys" type="button" data-tid="40.47">0:40 Lyset bøyes</button><button class="knapp lys" type="button" data-tid="60.47">1:00 Skiva</button><button class="knapp lys" type="button" data-tid="78.90">1:18 Tiden</button><button class="knapp lys" type="button" data-tid="96.63">1:36 Å falle inn</button><button class="knapp lys" type="button" data-tid="108.77">1:48 Det første bildet</button><button class="knapp lys" type="button" data-tid="119.60">1:59 Oppsummering</button></div>
+            <figcaption class="sim-hint">Strålebanene, klokkene og bildene av hullet og skiva er regnet ut med den generelle relativitetsteorien for et svart hull som ikke roterer. Fargene på skiva er valgt for å gjøre bildet tydelig. Animasjonen er laget i Blender, og stemmen er datagenerert (ElevenLabs på norsk, Kokoro på engelsk).</figcaption>
+          </figure>
+          <details class="film-tekst">
+            <summary>Les hele teksten i filmen</summary>
+            <div data-film-tekst="no">
+              <p>Dette er et svart hull. Ikke noe lys kan slippe ut av det. Hvordan kan vi da se det?</p>
+              <p>For å slippe unna jorda trenger du en fart på elleve kilometer i sekundet. Presser vi massen sammen, øker farten du trenger.</p>
+              <p>Til slutt trenger du lysfarten. For jorda skjer det når radien er ni millimeter. For sola er den tre kilometer. Dette er grensen vi kaller hendelseshorisonten.</p>
+              <p>Et svart hull er ingen støvsuger. Hvis sola ble byttet ut med et svart hull med samme masse, ville jorda fortsatt i den samme banen.</p>
+              <p>Men tett ved hullet er tidrommet kraftig krummet, og lyset følger krumningen. Stråler langt ute bøyes litt. Stråler som kommer for nær, forsvinner.</p>
+              <p>Ved halvannen ganger radien til horisonten kan lyset til og med gå i sirkel.</p>
+              <p>Rundt hullet går det en skive av glødende gass. Skiva er flat, men lyset fra baksiden bøyes over og under hullet. Derfor ser vi baksiden også.</p>
+              <p>Gassen går rundt i enorm fart. Den siden som kommer mot oss, ser mye lysere ut.</p>
+              <p>Også tiden blir påvirket. Mens en klokke langt unna går én time, går en klokke like utenfor hullet mye mindre.</p>
+              <p>En klokke som henger i ro ved halvannen ganger radien til horisonten, går bare 35 minutter i den timen.</p>
+              <p>Ser vi en sonde falle inn, går den saktere og saktere, og lyset fra den blir rødt og svakt. Vi ser den aldri krysse horisonten. Men sonden selv faller rett gjennom.</p>
+              <p>I 2019 kom det første bildet av et svart hull. Vi ser ikke selve hullet. Vi ser skyggen det lager i lyset rundt.</p>
+              <p>Et svart hull er masse som er presset så tett sammen at ikke engang lys slipper ut. Tett ved det bøyes lyset, og tiden går saktere.</p>
+            </div>
+            <div data-film-tekst="en" lang="en" hidden>
+              <p>This is a black hole. No light can escape from it. So how can we see it?</p>
+              <p>To escape from the Earth, you need a speed of eleven kilometers per second. If we squeeze the mass together, the speed you need goes up.</p>
+              <p>In the end, you need the speed of light. For the Earth, this happens when the radius is nine millimeters. For the Sun, it is three kilometers. This limit is called the event horizon.</p>
+              <p>A black hole is not a vacuum cleaner. If the Sun were replaced by a black hole with the same mass, the Earth would stay in the same orbit.</p>
+              <p>But close to the hole, spacetime is strongly curved, and light follows the curve. Rays far out bend a little. Rays that come too close disappear.</p>
+              <p>At one and a half times the radius of the horizon, light can even travel in a circle.</p>
+              <p>Around the hole, there is a disk of glowing gas. The disk is flat, but light from the far side bends over and under the hole. So we see the far side too.</p>
+              <p>The gas moves around at enormous speed. The side that comes toward us looks much brighter.</p>
+              <p>Time is affected too. While a clock far away ticks one hour, a clock just outside the hole ticks much less.</p>
+              <p>A clock hovering at one and a half times the radius of the horizon ticks only 35 minutes in that hour.</p>
+              <p>If we watch a probe fall in, it goes slower and slower, and its light turns red and faint. We never see it cross the horizon. But the probe itself falls straight through.</p>
+              <p>In 2019, the first image of a black hole was published. We do not see the hole itself. We see the shadow it makes in the light around it.</p>
+              <p>A black hole is mass squeezed so tightly that not even light can escape. Close to it, light bends, and time runs slower.</p>
+            </div>
+          </details>
+          <!-- /film -->
+
           <details class="fasit">
             <summary>Løsningsforslag og tips til læreren</summary>
             <ol>
@@ -93,5 +139,6 @@
   </footer>
   <script src="../js/felles.js"></script>
   <script src="../js/lysavboyning.js"></script>
+  <script src="../js/film.js"></script>
 </body>
 </html>

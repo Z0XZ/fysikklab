@@ -8,6 +8,13 @@
     <language>nb</language>
     <lastBuildDate>Fri, 25 Dec 2026 12:00:00 +0100</lastBuildDate>
     <item>
+      <title>Tre nye filmer: magnetisk kraft, stjernas liv og svarte hull</title>
+      <link>https://fysikklab.no/sim/magnetfelt-bane</link>
+      <guid isPermaLink="false">fysikklab-nytt-2026-12-25-tre-nye-filmer-magnetisk-kraft-stjernas-liv-og-sva</guid>
+      <pubDate>Fri, 25 Dec 2026 12:00:00 +0100</pubDate>
+      <description>&lt;p&gt;Tre animasjoner i 3D på litt over to minutter hver. Se hvorfor et magnetfelt ikke kan gi et proton større fart, hvorfor de største stjernene dør først, og hvordan lyset bøyes rundt et svart hull. Velg mellom norsk og engelsk tale og tekst, og hopp rett til den delen du vil vise.&lt;/p&gt;&lt;ul&gt;&lt;li&gt;&lt;a href=&quot;https://fysikklab.no/sim/magnetfelt-bane&quot;&gt;Ladd partikkel i magnetfelt&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href=&quot;https://fysikklab.no/sim/hr-diagram&quot;&gt;Stjernenes liv og HR-diagrammet&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href=&quot;https://fysikklab.no/sim/lysavboyning&quot;&gt;Lys som bøyes av tyngdekraften&lt;/a&gt;&lt;/li&gt;&lt;/ul&gt;</description>
+    </item>
+    <item>
       <title>Film om induksjon: Hvorfor er spenningen størst når fluksen er null?</title>
       <link>https://fysikklab.no/sim/generator</link>
       <guid isPermaLink="false">fysikklab-nytt-2026-12-25-film-om-induksjon-hvorfor-er-spenningen-storst-nar</guid>
@@ -209,13 +216,6 @@
       <guid isPermaLink="false">fysikklab-nytt-2026-11-30-kretstegneren-regner-ut-strom-og-spenning</guid>
       <pubDate>Mon, 30 Nov 2026 12:00:00 +0100</pubDate>
       <description>&lt;p&gt;Komponentene kan få navn og verdi, og tegneren regner ut strøm og spenning. Du velger hvilke verdier som vises på figuren.&lt;/p&gt;&lt;ul&gt;&lt;li&gt;&lt;a href=&quot;https://fysikklab.no/sim/kretstegner&quot;&gt;Kretstegneren&lt;/a&gt;&lt;/li&gt;&lt;/ul&gt;</description>
-    </item>
-    <item>
-      <title>Nye simuleringer i Fysikk 1</title>
-      <link>https://fysikklab.no/sim/kretsbygger</link>
-      <guid isPermaLink="false">fysikklab-nytt-2026-11-29-nye-simuleringer-i-fysikk-1</guid>
-      <pubDate>Sun, 29 Nov 2026 12:00:00 +0100</pubDate>
-      <description>&lt;p&gt;Simuleringer i elektrisitet, termofysikk, stråling og klima, atommodeller og kjerner og stjerner, blant annet kretsbygger, oppvarmingskurve, energibalanse, Bohrs modell og HR-diagram.&lt;/p&gt;&lt;ul&gt;&lt;li&gt;&lt;a href=&quot;https://fysikklab.no/sim/kretsbygger&quot;&gt;Kretsbygger&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href=&quot;https://fysikklab.no/sim/oppvarmingskurve&quot;&gt;Oppvarmingskurve&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href=&quot;https://fysikklab.no/sim/energibalanse&quot;&gt;Energibalanse&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href=&quot;https://fysikklab.no/sim/bohr-spekter&quot;&gt;Bohrs modell&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href=&quot;https://fysikklab.no/sim/hr-diagram&quot;&gt;HR-diagram&lt;/a&gt;&lt;/li&gt;&lt;/ul&gt;</description>
     </item>
   </channel>
 </rss>

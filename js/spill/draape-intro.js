@@ -1,6 +1,7 @@
 // Siste dråpe: introen som spilles første gang noen åpner spillet, avslutningen når Nordlys er reparert (HJEM), og tegningen av moderskipet Nordlys.
 // Fire scener på én tidslinje: reisen, treffet, Dråpen kobler fra, og månen. Den siste scenen er det første brettet, så spillet begynner der introen slutter.
 // En ny scene er en ny linje i SCENER og en gren i tegn().
+// Introfilmen (film/draape-intro.mp4, laget med bygg/blender/film_intro.py) vises i stedet for de tre første scenene. Kommer den ikke fram, eller vil eleven ha lite bevegelse, brukes scenene her.
 (function () {
   "use strict";
   const TAU = Math.PI * 2;
@@ -39,16 +40,28 @@
     c.restore();
   }
 
-  // o: { T (tegningen), start(), ferdig() }. start() kalles fra siste scene, ferdig() når introen hoppes over.
+  // o: { T (tegningen), start(), ferdig(), full() }. start() kalles fra siste scene, ferdig() når introen hoppes over.
   function lag(o) {
     const { T } = o, G = T.tegner, { c, flekk } = G, $ = (id) => document.getElementById(id); let t = 0, vist = -1, truffet = false, rolig = false, film = SCENER;
     const scene = () => film.reduce((n, s, i) => (t >= s.fra ? i : n), 0);
     function vis() { const n = scene(), siste = film.length - 1, slutt = film === HJEM; if (n === vist) return; vist = n; const e = $("rs-intro-tekst"); e.textContent = film[n].tekst; e.style.animation = "none"; void e.offsetWidth; e.style.animation = ""; $("rs-intro-tittel").hidden = n < siste; $("rs-intro-tittel").innerHTML = slutt ? "Nordlys <span>flyr!</span>" : "Siste <span>dråpe</span>"; $("rs-intro-videre").innerHTML = n < siste ? "Videre <kbd>mellomrom</kbd>" : `${slutt ? "Til stjernekartet" : "Start oppdraget"} <kbd>mellomrom</kbd>`; $("rs-intro-hopp").hidden = slutt && n === siste; $("rs-intro-hopp").textContent = n < siste ? "Hopp over" : "Til menyen"; }
-    function begynn(r, navn) { film = navn === "hjem" ? HJEM : SCENER; t = 0; vist = -1; truffet = false; rolig = r; T.partikler = []; T.ringer = []; T.rist = T.glimt = 0; T.forskyv = 0; vis(); $("rs-intro-videre").focus({ preventScroll: true }); }
-    const videre = () => { const n = scene(); if (n === film.length - 1) { (film === HJEM ? o.ferdig : o.start)(); return; } t = film[n + 1].fra; if (n + 1 !== 1) { T.partikler = []; T.ringer = []; } vis(); };
+    function begynn(r, navn) { film = navn === "hjem" ? HJEM : SCENER; t = 0; vist = -1; truffet = false; rolig = r; visFilm(!r && !virkerIkke && navn !== "hjem"); T.partikler = []; T.ringer = []; T.rist = T.glimt = 0; T.forskyv = 0; vis(); if (iFilm) { $("rs-film-spill").focus({ preventScroll: true }); spill(); } else $("rs-intro-videre").focus({ preventScroll: true }); }
+    // Filmen. Nettleseren lar den ofte ikke starte med lyd før eleven har trykket. Da står plakaten og venter på knappen.
+    const video = $("rs-film-video"); let iFilm = false, virkerIkke = false;
+    function visFilm(paa) { iFilm = paa; $("rs-film").hidden = !paa; $("rs-intro").classList.toggle("bak-film", paa); if (!paa) video.pause(); else if (video.readyState) video.currentTime = 0; }
+    const spill = () => { const p = video.play(); if (p) p.catch(() => {}); };
+    const veksle = () => { if (!iFilm) return; if (video.paused) { if (video.currentTime < 0.1) o.full(); spill(); } else video.pause(); };
+    function etterFilm() { if (!iFilm) return; visFilm(false); t = SCENER[SCENER.length - 1].fra; vis(); $("rs-intro-videre").focus({ preventScroll: true }); }
+    for (const n of ["play", "pause"]) video.addEventListener(n, () => { $("rs-film-spill").classList.toggle("spiller", !video.paused); $("rs-film-spill").setAttribute("aria-label", video.paused ? "Spill av filmen" : "Sett filmen på pause"); });
+    video.addEventListener("ended", etterFilm); $("rs-film-spill").onclick = veksle; $("rs-film-hopp").onclick = etterFilm;
+    video.querySelector("source").addEventListener("error", () => { virkerIkke = true; if (iFilm) { visFilm(false); t = 0; $("rs-intro-videre").focus({ preventScroll: true }); } });
+    $("rs-film-lyd").onclick = () => { video.muted = !video.muted; $("rs-film-lyd").textContent = video.muted ? "Lyd på" : "Lyd av"; };
+    const stopp = () => { if (iFilm) visFilm(false); };
+    const videre = (tast) => { if (iFilm) { if (tast === "ArrowRight") etterFilm(); else veksle(); return; } const n = scene(); if (n === film.length - 1) { (film === HJEM ? o.ferdig : o.start)(); return; } t = film[n + 1].fra; if (n + 1 !== 1) { T.partikler = []; T.ringer = []; } vis(); };
     $("rs-intro-videre").onclick = videre; $("rs-intro-hopp").onclick = o.ferdig;
 
     function tegn(dt, s) {
+      if (iFilm) return;
       if (film === HJEM) { tegnHjem(dt); return; }
       // Med redusert bevegelse står bildene stille, og eleven går videre selv
       if (!rolig) t = Math.min(t + dt, 60); vis(); const n = scene(), q = rolig ? [3, 9, 17, 30][n] : t;
@@ -91,7 +104,7 @@
       c.save(); c.beginPath(); c.arc(x, y, r, 0, TAU); c.clip(); const g = c.createRadialGradient(x - r * 0.45, y - r * 0.5, r * 0.1, x, y, r * 1.15); g.addColorStop(0, "#e2e6fa"); g.addColorStop(0.5, "#8d94bd"); g.addColorStop(1, "#1f2447"); c.fillStyle = g; c.fillRect(x - r, y - r, 2 * r, 2 * r);
       for (let i = 0; i < 22; i++) { const a = G.tilf(i + 11) * TAU, d = Math.sqrt(G.tilf(i + 50)) * 0.92, q = (0.03 + 0.1 * G.tilf(i + 90) ** 2) * r, kx = x + Math.cos(a) * d * r, ky = y + Math.sin(a) * d * r; c.fillStyle = "rgb(30 35 75 / .28)"; c.beginPath(); c.ellipse(kx, ky, q, q * 0.8, 0, 0, TAU); c.fill(); c.strokeStyle = "rgb(255 255 255 / .16)"; c.lineWidth = Math.max(1, q * 0.13); c.beginPath(); c.ellipse(kx, ky, q, q * 0.8, 0, 0.3, 2.7); c.stroke(); } c.restore();
     }
-    return { begynn, videre, tegn, get scene() { return scene(); } };
+    return { begynn, videre, tegn, stopp, get iFilm() { return iFilm; }, get scene() { return scene(); } };
   }
   window.DRAAPE_INTRO = { lag, nordlys, SCENER, HJEM };
 })();

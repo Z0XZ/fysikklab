@@ -60,7 +60,11 @@ Test alltid sidene i nettleseren etterpå, og sjekk tall i nye fasiter med Pytho
 
 ## Filmene
 
-Filmen på `sim/generator` ligger i `film/` og lages i fire steg. Bildene og lydfilene skal ikke inn i repoet.
+Filmene ligger i `film/`. Bildene fra Blender og lydfilene skal ikke inn i repoet. Knappene for språk og kapitler styres av `js/film.js`.
+
+### Spolefilmen (`sim/generator`)
+
+Den ble laget først og har sine egne skript:
 
 1. `bygg/blender/spole_plan.py` er manuset: tale, norsk tekst, vinkler og kamera. Endre her.
 2. `spole_tale.py` leser inn talen med den frie stemmen Kokoro og skriver lengdene til `spole_tale.json`.
@@ -70,6 +74,21 @@ Filmen på `sim/generator` ligger i `film/` og lages i fire steg. Bildene og lyd
 Norsk tale lages med ElevenLabs: `tale_elevenlabs.py` leser den norske teksten i manuset og legger den på den ferdige filmen, uten ny rendering. Filmen på nettsiden bruker denne talen. Kokoro (steg 2) leser den engelske utgaven, `film/spole-en.mp4`, og styrer hvor lenge hver scene varer. Den lages med `FILMSPRAAK=en` foran kommandoen i steg 4. API-nøkkelen ligger i nøkkelringen på Mac-en og skal aldri inn i repoet.
 
 Kommandoene står øverst i hver fil. Når tidene endres, må også tidene på knappene i `kilder/sim/generator.html` endres.
+
+### De andre filmene
+
+| Film | Side | Scenene |
+|---|---|---|
+| `partikkel` | `sim/magnetfelt-bane` | `film_partikkel.py` |
+| `stjerne` | `sim/hr-diagram` | `film_stjerne.py` |
+| `hull` | `sim/lysavboyning` | `film_hull.py` og `hull_straaler.py` (regner ut lysstrålene) |
+| `intro` | `spill/siste-draape` (bare på norsk, `film/draape-intro.mp4`) | `film_intro.py`, og lyden i `film_lyd.py` |
+
+1. `manus.py` er manuset for alle filmene, på norsk og engelsk. Endre her.
+2. `tale_elevenlabs.py --film FILM` leser den norske talen (koster tegn hos ElevenLabs, og bare setninger som er endret, leses på nytt). `film_tale.py` leser den engelske med Kokoro og skriver lengdene til `film_tale-FILM.json`. `film_plan.py` regner ut når hver scene starter.
+3. `film_motor.py` rendrer bildene i Blender. Bilder som finnes fra før, hoppes over. Jordkartet lages av `jordkart.py`, og stien settes i `JORDKART`.
+4. `film_sett.py` legger på tekst, figurer (`film_paneler.py`) og tale, og setter sammen filmen og plakaten.
+5. `film_side.py` skriver filmdelen på simuleringssidene. Bygg sidene etterpå.
 
 ## Forsøkssidene
 
