@@ -6,7 +6,21 @@
     <atom:link href="https://fysikklab.no/nytt.xml" rel="self" type="application/rss+xml"/>
     <description>Nye og forbedrede ressurser for fysikklærere på fysikklab.no</description>
     <language>nb</language>
-    <lastBuildDate>Fri, 25 Dec 2026 12:00:00 +0100</lastBuildDate>
+    <lastBuildDate>Sat, 26 Dec 2026 12:00:00 +0100</lastBuildDate>
+    <item>
+      <title>Sju nye filmer i Fysikk 1</title>
+      <link>https://fysikklab.no/sim/kretsbygger</link>
+      <guid isPermaLink="false">fysikklab-nytt-2026-12-26-sju-nye-filmer-i-fysikk-1</guid>
+      <pubDate>Sat, 26 Dec 2026 12:00:00 +0100</pubDate>
+      <description>&lt;p&gt;Animasjoner i 3D på rundt to minutter hver, om det elevene ofte misforstår: om strømmen brukes opp, om drivhusgassene er et lokk, og om kraft og motkraft opphever hverandre. Se også hvordan en varmepumpe henter varme fra kald luft, hvordan vi vet hva stjernene er laget av, hvor massen blir av i kjernereaksjoner, og hvordan tilfeldige henfall gir en jevn kurve. Alle finnes med norsk og engelsk tale og tekst.&lt;/p&gt;&lt;ul&gt;&lt;li&gt;&lt;a href=&quot;https://fysikklab.no/sim/kretsbygger&quot;&gt;Kretsbygger&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href=&quot;https://fysikklab.no/sim/drivhuseffekten&quot;&gt;Drivhuseffekten foton for foton&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href=&quot;https://fysikklab.no/sim/rekyl&quot;&gt;Rekyl&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href=&quot;https://fysikklab.no/sim/varmepumpe&quot;&gt;Varmepumpe og energikvalitet&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href=&quot;https://fysikklab.no/sim/spektre&quot;&gt;Hvilket grunnstoff er det?&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href=&quot;https://fysikklab.no/sim/bindingsenergi&quot;&gt;Bindingsenergi, fusjon og fisjon&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href=&quot;https://fysikklab.no/sim/radioaktivt-henfall&quot;&gt;Radioaktivt henfall&lt;/a&gt;&lt;/li&gt;&lt;/ul&gt;</description>
+    </item>
+    <item>
+      <title>To nye filmer i Fysikk 2: vektløshet og fotoelektrisk effekt</title>
+      <link>https://fysikklab.no/sim/satellittbaner</link>
+      <guid isPermaLink="false">fysikklab-nytt-2026-12-26-to-nye-filmer-i-fysikk-2-vektloshet-og-fotoelektri</guid>
+      <pubDate>Sat, 26 Dec 2026 12:00:00 +0100</pubDate>
+      <description>&lt;p&gt;Se hvorfor astronautene svever selv om tyngdekraften er nesten like stor på romstasjonen, med Newtons kanon og en heis i fritt fall. Den andre filmen viser hvorfor svakt blått lys slår løs elektroner når sterkt rødt lys ikke gjør det. Begge finnes med norsk og engelsk tale og tekst.&lt;/p&gt;&lt;ul&gt;&lt;li&gt;&lt;a href=&quot;https://fysikklab.no/sim/satellittbaner&quot;&gt;Satellittbaner&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href=&quot;https://fysikklab.no/sim/fotoelektrisk&quot;&gt;Fotoelektrisk effekt&lt;/a&gt;&lt;/li&gt;&lt;/ul&gt;</description>
+    </item>
     <item>
       <title>Forbedret: Oppgavegeneratoren: prefiks på N s og bedre melding om kg m/s</title>
       <link>https://fysikklab.no/oppgaver/</link>
@@ -202,20 +216,6 @@
       <guid isPermaLink="false">fysikklab-nytt-2026-12-08-begrepstester-for-alle-temaer-i-fysikk-1</guid>
       <pubDate>Tue, 08 Dec 2026 12:00:00 +0100</pubDate>
       <description>&lt;p&gt;Sju nye begrepstester om typiske misoppfatninger, fra målinger til kjerner og stjerner. De kan også brukes som avstemning i klassen.&lt;/p&gt;&lt;ul&gt;&lt;li&gt;&lt;a href=&quot;https://fysikklab.no/opplegg/begrep-maling&quot;&gt;Målinger&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href=&quot;https://fysikklab.no/opplegg/begrep-bevegelse&quot;&gt;Bevegelse&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href=&quot;https://fysikklab.no/opplegg/begrep-elektrisitet&quot;&gt;Elektrisitet&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href=&quot;https://fysikklab.no/opplegg/begrep-termofysikk&quot;&gt;Termofysikk&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href=&quot;https://fysikklab.no/opplegg/begrep-straling-klima&quot;&gt;Stråling og klima&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href=&quot;https://fysikklab.no/opplegg/begrep-atommodeller&quot;&gt;Atommodeller&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href=&quot;https://fysikklab.no/opplegg/begrep-kjerner-stjerner&quot;&gt;Kjerner og stjerner&lt;/a&gt;&lt;/li&gt;&lt;/ul&gt;</description>
-    </item>
-    <item>
-      <title>Oppgavegenerator for Fysikk 1 og 2</title>
-      <link>https://fysikklab.no/oppgaver/</link>
-      <guid isPermaLink="false">fysikklab-nytt-2026-12-08-oppgavegenerator-for-fysikk-1-og-2</guid>
-      <pubDate>Tue, 08 Dec 2026 12:00:00 +0100</pubDate>
-      <description>&lt;p&gt;Regneoppgaver med nye tall hver gang i alle temaer. Lag egne oppgavesett med utskrift og varianter, og del dem med en lenke. Regnespørsmål kan også brukes i avstemningen.&lt;/p&gt;&lt;ul&gt;&lt;li&gt;&lt;a href=&quot;https://fysikklab.no/oppgaver/&quot;&gt;Oppgaver&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href=&quot;https://fysikklab.no/oppgaver/laerer&quot;&gt;Lag oppgavesett&lt;/a&gt;&lt;/li&gt;&lt;/ul&gt;</description>
-    </item>
-    <item>
-      <title>Avstemning i klassen</title>
-      <link>https://fysikklab.no/avstemning/laerer</link>
-      <guid isPermaLink="false">fysikklab-nytt-2026-12-07-avstemning-i-klassen</guid>
-      <pubDate>Mon, 07 Dec 2026 12:00:00 +0100</pubDate>
-      <description>&lt;p&gt;Vis et spørsmål på tavla, og la elevene svare anonymt på mobilen med QR-kode. Du ser fordelingen og kan stemme på nytt etter diskusjon.&lt;/p&gt;&lt;ul&gt;&lt;li&gt;&lt;a href=&quot;https://fysikklab.no/avstemning/laerer&quot;&gt;Start en avstemning&lt;/a&gt;&lt;/li&gt;&lt;/ul&gt;</description>
     </item>
   </channel>
 </rss>

@@ -16,7 +16,43 @@ SIDER = dict(
  hull=dict(tittel="Film: Hvordan kan vi se noe som ikke sender ut lys?", naar="Simuleringen over gjelder svake felt. Filmen viser hva som skjer med lyset tett ved et svart hull.", script="lysavboyning.js",
   bilde="Animasjon av et svart hull med en glødende skive av gass. Lyset fra baksiden av skiva bøyes over og under hullet.",
   kap=dict(apning="Spørsmålet", flukt="Unnslipningsfarten", suger="Støvsuger?", boyning="Lyset bøyes", skive="Skiva", tid="Tiden", fall="Å falle inn", bilde="Det første bildet", husk="Oppsummering"),
-  om="Strålebanene, klokkene og bildene av hullet og skiva er regnet ut med den generelle relativitetsteorien for et svart hull som ikke roterer. Fargene på skiva er valgt for å gjøre bildet tydelig."))
+  om="Strålebanene, klokkene og bildene av hullet og skiva er regnet ut med den generelle relativitetsteorien for et svart hull som ikke roterer. Fargene på skiva er valgt for å gjøre bildet tydelig."),
+ strom=dict(tittel="Film: Hvorfor lyser lampa med en gang når elektronene nesten står stille?", naar="Se filmen før du svarer på hva som skjer med strømmen i en lampe, eller som oppsummering.", script="kretsbygger.js",
+  bilde="Animasjon av en krets med batteri, bryter og lampe, der elektronene i ledningen er synlige.",
+  kap=dict(apning="Spørsmålet", inni="Inne i kobberet", drift="Driften", tall="Hvor fort?", kjede="Alle samtidig", glo="Glødetråden", brukes="Brukes strømmen opp?", energi="Energien", retning="Retningen", husk="Oppsummering"),
+  om="Elektronene og atomene er tegnet mye større enn de er, og driften er vist mye raskere enn i virkeligheten."),
+ drivhus=dict(tittel="Film: Er drivhusgassene et lokk som speiler varmen tilbake?", naar="Se filmen når du har prøvd simuleringen.", script="drivhusfoton.js",
+  bilde="Animasjon av jorda med synlig lys inn og infrarød stråling ut gjennom lufta.",
+  kap=dict(apning="Spørsmålet", sol="Sollyset", infra="Bakken stråler", luft="Lufta", molekyl="Karbondioksid", alle="Ikke et speil", balanse="Balansen", hoyde="Høyt oppe", mer="Mer CO₂", ozon="Ozonlaget", husk="Oppsummering"),
+  om="Fotoner og molekyler er tegnet mye større enn de er, og lufta er tegnet som ett lag. I virkeligheten blir strålingen tatt opp og sendt ut mange ganger på veien ut."),
+ motkraft=dict(tittel="Film: Hvordan kan noe bevege seg når kraft og motkraft er like store?", naar="Se filmen når du har gjettet og testet.", script="rekyl.js",
+  bilde="Animasjon av en astronaut som dytter på en satellitt, med like lange kraftpiler hver sin vei.",
+  kap=dict(apning="Spørsmålet", dytt="To krefter", masse="Ulik masse", rakett="Raketten", bok="Boka på bordet", nei="En vanlig felle", par1="Motkraften på bordet", par2="Motkraften på jorda", bil="Bilen", husk="Oppsummering"),
+  om="Pila har samme farge som gjenstanden den virker på. Boka, bordet og jorda er ikke tegnet i samme målestokk."),
+ varmepumpe=dict(tittel="Film: Hvordan kan iskald luft varme opp et hus?", naar="Se filmen før du begynner å regne, eller som oppsummering.", script="varmepumpe.js",
+  bilde="Animasjon av kretsen i en varmepumpe, med fordamper, kompressor, kondensator og ventil.",
+  kap=dict(apning="Spørsmålet", kald="Kald luft", krets="Kretsen", fordamper="Fordamperen", kompressor="Kompressoren", kondensator="Kondensatoren", ventil="Ventilen", regnskap="Energiregnskapet", cop="Effektfaktoren", kulde="Kaldere ute", husk="Oppsummering"),
+  om="Kretsen er forenklet, og temperaturene og trykkene er typiske verdier. Effektfaktoren når det blir kaldere, er regnet ut med samme modell som i simuleringen."),
+ spekter=dict(tittel="Film: Hvordan kan vi vite hva stjernene er laget av?", naar="Se filmen når du har sett på spektrene i simuleringen.", script="spektre.js",
+  bilde="Animasjon av hvitt lys som går gjennom et prisme og blir til et spekter.",
+  kap=dict(apning="Spørsmålet", prisme="Alle fargene", gass="Linjespekteret", atom="Energinivåene", hopp="Hoppet", farger="Fargene", finger="Fingeravtrykket", opptak="Opptak", stjerne="Mørke linjer", helium="Helium", husk="Oppsummering"),
+  om="Atomet er tegnet med Bohrs modell, og avstandene er ikke i målestokk. Spredningen i prismet er tegnet større enn den er."),
+ masse=dict(tittel="Film: Hvor blir massen av når kjerner smelter sammen eller deles?", naar="Se filmen før du regner på massesvinn, eller som oppsummering.", script="bindingsenergi.js",
+  bilde="Animasjon av en urankjerne som deler seg i to mindre kjerner og nøytroner.",
+  kap=dict(apning="Spørsmålet", vekt="Vekta", svinn="Massesvinnet", emc="E = mc²", binding="Bindingsenergien", kurve="Kurven", fusjon="Fusjon", fisjon="Fisjon", kjede="Kjedereaksjonen", sammen="Sammenlikning", sola="Sola", husk="Oppsummering"),
+  om="Utslaget på skålvekta er sterkt overdrevet, for forskjellen er bare 0,75 prosent. Kurven bruker målte verdier for bindingsenergien."),
+ halvering=dict(tittel="Film: Hvordan kan rene tilfeldigheter gi en helt jevn kurve?", naar="Se filmen når du har prøvd simuleringen med både få og mange kjerner.", script="henfall.js",
+  bilde="Animasjon av terninger som kastes. De som viser seks, lyser oransje og blir tatt ut.",
+  kap=dict(apning="Spørsmålet", kjerne="Én kjerne", terning="Terningene", mange="Halveringstiden", igjen="Halvparten av resten", kurve="Kurven", faa="Få kjerner", ulike="Ulike stoffer", klokke="Karbon-14", husk="Oppsummering"),
+  om="Henfallene er trukket tilfeldig av en datamaskin, så tallene treffer ikke forventningen helt. Kjernene er tegnet mye større enn de er."),
+ vektlos=dict(tittel="Film: Hvorfor svever astronautene når tyngdekraften fortsatt virker?", naar="Se filmen før du regner på banefarten, eller som oppsummering.", script="satellitt.js",
+  bilde="Animasjon av en astronaut som svever ved siden av en romstasjon, med jorda under.",
+  kap=dict(apning="Spørsmålet", tyngde="Tyngdekraften", heis="Heisen", kanon="Newtons kanon", bane="I bane", stasjon="Romstasjonen", sammen="Alt faller sammen", kraft="Bare én kraft", uten="Uten tyngdekraft", husk="Oppsummering"),
+  om="Kulebanene er regnet ut med Newtons gravitasjonslov uten luftmotstand. Høyden til romstasjonen er i målestokk i scenen med de to pilene, men ikke i de andre. Fjellet er tegnet over 80 ganger så høyt som Mount Everest."),
+ foto=dict(tittel="Film: Hvorfor virker svakt blått lys når sterkt rødt lys ikke gjør det?", naar="Se filmen når du har gjettet og testet.", script="fotoelektrisk.js",
+  bilde="Animasjon av blått lys som treffer en metallplate og slår løs elektroner.",
+  kap=dict(apning="Spørsmålet", bolge="Mer lys", foton="Fotonene", grop="Gropa", rodt="Rødt foton", blaatt="Blått foton", flere="Sterkere lys", frekvens="Høyere frekvens", graf="Grafen", husk="Oppsummering"),
+  om="Metallet i filmen er cesium. Elektronene er tegnet med den største farten de kan få, men i virkeligheten mister mange av dem energi på vei ut av metallet."))
 def tid(t): return f"{int(t) // 60}:{int(t) % 60:02d}"
 def del_(f):
     m, sc, v = SIDER[f], plan(f), round(varighet(f)); inn = " " * 10
@@ -24,7 +60,7 @@ def del_(f):
     p = lambda k: "\n".join(f"              <p>{s[k]}</p>" for s in sc)
     return f"""{inn}<!-- film -->
           <h2 id="film">{m['tittel']}</h2>
-          <p>{m['naar']} Filmen varer i {v // 60} minutter og {v % 60} sekunder, finnes med norsk eller engelsk tale og tekst, og kan også ses uten lyd.</p>
+          <p>{m['naar']} Filmen varer i {v // 60} {'minutt' if v // 60 == 1 else 'minutter'} og {v % 60} sekunder, finnes med norsk eller engelsk tale og tekst, og kan også ses uten lyd.</p>
           <figure class="sim film">
             <div class="film-spraak" role="group" aria-label="Språk i filmen"><span>Språk:</span><button class="knapp" type="button" data-film="no" aria-pressed="true">Norsk</button><button class="knapp lys" type="button" data-film="en" aria-pressed="false" lang="en">English</button></div>
             <video controls playsinline preload="none" width="1920" height="1080" poster="../film/{f}.webp" aria-label="{m['bilde']}">
@@ -53,6 +89,6 @@ if __name__ == "__main__":
         else:
             foer = next(x for x in (inn + '<aside class="spill-tips"', inn + '<details class="fasit">') if x in h); i = h.index(foer); h = h[:i] + d + "\n" + h[i:]
         if "film.js" not in h:
-            s = f'script: {m["script"]}' if fra_kilde else f'  <script src="../js/{m["script"]}"></script>\n'; assert s in h, sti; h = h.replace(s, s + (",film.js" if fra_kilde else '  <script src="../js/film.js"></script>\n'), 1)
+            s = re.search(rf'^script: .*{re.escape(m["script"])}$', h, re.M)[0] if fra_kilde else f'  <script src="../js/{m["script"]}"></script>\n'; assert s in h, sti; h = h.replace(s, s + (",film.js" if fra_kilde else '  <script src="../js/film.js"></script>\n'), 1)
         if h != a: open(sti, "w", encoding="utf-8").write(h)
         print(os.path.relpath(sti, ROT), "endret" if h != a else "uendret")

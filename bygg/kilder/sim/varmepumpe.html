@@ -3,7 +3,7 @@ beskrivelse: Simulering med oppgaver i Fysikk 1: Varm opp et hus med varmepumpe 
 fagside: simuleringer.html
 fag: Simuleringer
 tema: <a href="../simuleringer?tema=termofysikk">Fysikk 1 · Termofysikk</a>
-script: tegnhjelp.js,varmepumpe.js
+script: tegnhjelp.js,varmepumpe.js,film.js
 meny: simuleringer.html
 ---
 <h1>Varmepumpe og energikvalitet</h1>
@@ -46,6 +46,50 @@ meny: simuleringer.html
   <li><span class="fase forklar">Forklar</span><div><p>Elektrisk energi har høy energikvalitet, og varme ved romtemperatur har lav. Hva betyr det? Hvorfor er det å bruke en panelovn å kaste bort energikvalitet, selv om virkningsgraden er 100 %?</p></div></li>
   <li><span class="fase utfordring">Utfordring</span><div><p>Et gasskraftverk gjør 50 % av energien i gassen om til elektrisk energi. Hva gir mest varme i huset: å brenne 100 kWh gass i en gassovn med virkningsgrad 95 %, eller å bruke gassen i kraftverket og la en varmepumpe med COP 3,5 bruke strømmen?</p></div></li>
   </ol>
+
+  <!-- film -->
+  <h2 id="film">Film: Hvordan kan iskald luft varme opp et hus?</h2>
+  <p>Se filmen før du begynner å regne, eller som oppsummering. Filmen varer i 2 minutter og 8 sekunder, finnes med norsk eller engelsk tale og tekst, og kan også ses uten lyd.</p>
+  <figure class="sim film">
+    <div class="film-spraak" role="group" aria-label="Språk i filmen"><span>Språk:</span><button class="knapp" type="button" data-film="no" aria-pressed="true">Norsk</button><button class="knapp lys" type="button" data-film="en" aria-pressed="false" lang="en">English</button></div>
+    <video controls playsinline preload="none" width="1920" height="1080" poster="../film/varmepumpe.webp" aria-label="Animasjon av kretsen i en varmepumpe, med fordamper, kompressor, kondensator og ventil.">
+      <source src="../film/varmepumpe.mp4" data-no="../film/varmepumpe.mp4" data-en="../film/varmepumpe-en.mp4" type="video/mp4">
+    </video>
+    <div class="film-kapitler" role="group" aria-label="Hopp til en del av filmen"><button class="knapp lys" type="button" data-tid="0.00">0:00 Spørsmålet</button><button class="knapp lys" type="button" data-tid="11.33">0:11 Kald luft</button><button class="knapp lys" type="button" data-tid="22.60">0:22 Kretsen</button><button class="knapp lys" type="button" data-tid="33.27">0:33 Fordamperen</button><button class="knapp lys" type="button" data-tid="44.23">0:44 Kompressoren</button><button class="knapp lys" type="button" data-tid="55.70">0:55 Kondensatoren</button><button class="knapp lys" type="button" data-tid="64.53">1:04 Ventilen</button><button class="knapp lys" type="button" data-tid="75.87">1:15 Energiregnskapet</button><button class="knapp lys" type="button" data-tid="87.27">1:27 Effektfaktoren</button><button class="knapp lys" type="button" data-tid="98.43">1:38 Kaldere ute</button><button class="knapp lys" type="button" data-tid="118.60">1:58 Oppsummering</button></div>
+    <figcaption class="sim-hint">Kretsen er forenklet, og temperaturene og trykkene er typiske verdier. Effektfaktoren når det blir kaldere, er regnet ut med samme modell som i simuleringen. Animasjonen er laget i Blender, og stemmen er datagenerert (ElevenLabs på norsk, Kokoro på engelsk).</figcaption>
+  </figure>
+  <details class="film-tekst">
+    <summary>Les hele teksten i filmen</summary>
+    <div data-film-tekst="no">
+      <p>Ute er det ti minusgrader. Likevel henter varmepumpa varme fra lufta der ute, og flytter den inn i huset. Hvordan er det mulig?</p>
+      <p>Molekylene i kald luft beveger seg også, så lufta har indre energi. Men varme går av seg selv bare fra noe varmt til noe kaldere.</p>
+      <p>Trikset er et kjølemedium som går rundt i en lukket krets. På veien blir det gass og væske igjen, om og om igjen.</p>
+      <p>I utedelen er kjølemediet enda kaldere enn lufta. Derfor går varmen fra lufta og inn i røret, og kjølemediet fordamper.</p>
+      <p>Så gjør kompressoren et arbeid på gassen og presser den sammen. Da øker både trykket og temperaturen. Det er dette vi bruker strøm til.</p>
+      <p>Inne er kjølemediet varmere enn lufta i rommet. Det gir fra seg varme, og blir til væske igjen.</p>
+      <p>Til slutt går væsken gjennom en trang ventil. Trykket faller, og temperaturen faller med det. Så er kjølemediet klart for en ny runde.</p>
+      <p>Her henter pumpa to kilojoule ute for hver kilojoule elektrisk energi den bruker. Huset får tre. Energien er bevart.</p>
+      <p>Varmen vi får inn, delt på det elektriske arbeidet, kaller vi effektfaktoren. Her er den tre. En panelovn har alltid én.</p>
+      <p>Jo kaldere det er ute, desto større er temperaturløftet. Da må kompressoren gjøre mer arbeid, og effektfaktoren synker.</p>
+      <p>Varmen går fortsatt aldri av seg selv fra kaldt til varmt. Vi må betale med elektrisk energi, som har høy energikvalitet.</p>
+      <p>Varmepumpa lager ikke varmen. Den flytter den, og bruker litt elektrisk energi på å gjøre det.</p>
+    </div>
+    <div data-film-tekst="en" lang="en" hidden>
+      <p>It is ten degrees below zero outside. Still, the heat pump takes heat from the air out there, and moves it into the house. How is that possible?</p>
+      <p>The molecules in cold air also move, so the air has internal energy. But by itself, heat only flows from something hot to something colder.</p>
+      <p>The trick is a refrigerant that flows around in a closed loop. On the way it turns into gas and back into liquid, over and over again.</p>
+      <p>In the outdoor unit, the refrigerant is even colder than the air. So heat flows from the air into the pipe, and the refrigerant evaporates.</p>
+      <p>Then the compressor does work on the gas and squeezes it together. Both the pressure and the temperature rise. This is what we use electricity for.</p>
+      <p>Indoors, the refrigerant is warmer than the air in the room. It gives off heat, and turns back into liquid.</p>
+      <p>Finally, the liquid passes through a narrow valve. The pressure drops, and the temperature drops with it. Then the refrigerant is ready for another round.</p>
+      <p>Here, the pump takes two kilojoules from outside for every kilojoule of electrical energy it uses. The house gets three. Energy is conserved.</p>
+      <p>The heat we get, divided by the electrical work, is called the coefficient of performance. Here it is three. An electric heater always has one.</p>
+      <p>The colder it is outside, the greater the temperature lift. Then the compressor must do more work, and the coefficient of performance drops.</p>
+      <p>Heat still never flows by itself from cold to hot. We have to pay with electrical energy, which is energy of high quality.</p>
+      <p>The heat pump does not make the heat. It moves the heat, and uses a little electrical energy to do so.</p>
+    </div>
+  </details>
+  <!-- /film -->
 
   <details class="fasit">
     <summary>Løsningsforslag og tips til læreren</summary>

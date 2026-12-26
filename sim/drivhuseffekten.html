@@ -70,6 +70,50 @@
           <li><span class="fase utfordring">Utfordring</span><div><p>Noen hevder: «CO₂ tar allerede opp all strålingen ved 15 µm, så mer CO₂ har ingen virkning.» Bruk spekteret ved 420 og 1600 ppm til å vurdere påstanden.</p></div></li>
           </ol>
 
+          <!-- film -->
+          <h2 id="film">Film: Er drivhusgassene et lokk som speiler varmen tilbake?</h2>
+          <p>Se filmen når du har prøvd simuleringen. Filmen varer i 2 minutter og 13 sekunder, finnes med norsk eller engelsk tale og tekst, og kan også ses uten lyd.</p>
+          <figure class="sim film">
+            <div class="film-spraak" role="group" aria-label="Språk i filmen"><span>Språk:</span><button class="knapp" type="button" data-film="no" aria-pressed="true">Norsk</button><button class="knapp lys" type="button" data-film="en" aria-pressed="false" lang="en">English</button></div>
+            <video controls playsinline preload="none" width="1920" height="1080" poster="../film/drivhus.webp" aria-label="Animasjon av jorda med synlig lys inn og infrarød stråling ut gjennom lufta.">
+              <source src="../film/drivhus.mp4" data-no="../film/drivhus.mp4" data-en="../film/drivhus-en.mp4" type="video/mp4">
+            </video>
+            <div class="film-kapitler" role="group" aria-label="Hopp til en del av filmen"><button class="knapp lys" type="button" data-tid="0.00">0:00 Spørsmålet</button><button class="knapp lys" type="button" data-tid="12.07">0:12 Sollyset</button><button class="knapp lys" type="button" data-tid="21.87">0:21 Bakken stråler</button><button class="knapp lys" type="button" data-tid="31.87">0:31 Lufta</button><button class="knapp lys" type="button" data-tid="40.70">0:40 Karbondioksid</button><button class="knapp lys" type="button" data-tid="50.57">0:50 Ikke et speil</button><button class="knapp lys" type="button" data-tid="72.70">1:12 Balansen</button><button class="knapp lys" type="button" data-tid="81.90">1:21 Høyt oppe</button><button class="knapp lys" type="button" data-tid="92.00">1:32 Mer CO₂</button><button class="knapp lys" type="button" data-tid="105.87">1:45 Ozonlaget</button><button class="knapp lys" type="button" data-tid="119.37">1:59 Oppsummering</button></div>
+            <figcaption class="sim-hint">Fotoner og molekyler er tegnet mye større enn de er, og lufta er tegnet som ett lag. I virkeligheten blir strålingen tatt opp og sendt ut mange ganger på veien ut. Animasjonen er laget i Blender, og stemmen er datagenerert (ElevenLabs på norsk, Kokoro på engelsk).</figcaption>
+          </figure>
+          <details class="film-tekst">
+            <summary>Les hele teksten i filmen</summary>
+            <div data-film-tekst="no">
+              <p>Uten drivhuseffekten ville gjennomsnittstemperaturen på jorda vært rundt minus atten grader. Men er drivhusgassene virkelig et lokk som speiler varmen tilbake?</p>
+              <p>Vi begynner med sollyset. Rundt tretti prosent blir kastet tilbake. Det meste av resten går gjennom lufta og varmer opp bakken.</p>
+              <p>Bakken sender også ut stråling. Den er mye kaldere enn sola, og derfor er strålingen infrarød. Den kan vi ikke se.</p>
+              <p>Lufta er mest nitrogen og oksygen. Disse molekylene slipper den infrarøde strålingen rett forbi.</p>
+              <p>Karbondioksid er annerledes. Molekylet kan bøye seg fram og tilbake, og da kan det ta opp et infrarødt foton.</p>
+              <p>Energien fordeler seg i lufta når molekylene støter sammen. Så sender gassen ut ny stråling, i alle retninger. Den er altså ikke et speil.</p>
+              <p>Noe av strålingen går ut i verdensrommet, og noe går ned igjen. Bakken får altså energi både fra sola og fra atmosfæren.</p>
+              <p>Over tid må jorda sende ut like mye energi som den tar imot. Bakken blir derfor varmere, helt til det er balanse.</p>
+              <p>Mye av strålingen som når verdensrommet, kommer fra luft høyt oppe. Der er det kaldt, og kald luft stråler mindre enn varm bakke.</p>
+              <p>Med mer karbondioksid slipper strålingen først ut enda høyere oppe, der det er kaldere. Da går det mindre energi ut enn inn, og jorda blir varmere til balansen er tilbake.</p>
+              <p>Dette er ikke det samme som hullet i ozonlaget. Ozonlaget stopper ultrafiolett stråling fra sola. Drivhuseffekten handler om infrarød stråling fra jorda.</p>
+              <p>Drivhusgassene er ikke et lokk. De tar opp infrarød stråling og sender ut ny stråling i alle retninger. Mer drivhusgass gir en varmere jord.</p>
+            </div>
+            <div data-film-tekst="en" lang="en" hidden>
+              <p>Without the greenhouse effect, the average temperature on Earth would be about minus eighteen degrees Celsius. But are greenhouse gases really a lid that reflects the heat?</p>
+              <p>We begin with sunlight. About thirty percent is reflected back. Most of the rest passes through the air and warms the ground.</p>
+              <p>The ground also gives off radiation. It is much colder than the Sun, so its radiation is infrared. We cannot see it.</p>
+              <p>Air is mostly nitrogen and oxygen. These molecules let the infrared radiation pass right by.</p>
+              <p>Carbon dioxide is different. The molecule can bend back and forth, and then it can absorb an infrared photon.</p>
+              <p>The energy spreads through the air as the molecules collide. Then the gas emits new radiation, in all directions. So it is not a mirror.</p>
+              <p>Some of the radiation goes out into space, and some goes back down. So the ground receives energy from both the Sun and the atmosphere.</p>
+              <p>Over time, the Earth must emit as much energy as it receives. So the ground gets warmer, until there is balance.</p>
+              <p>Much of the radiation that reaches space comes from air high up. It is cold there, and cold air radiates less than the warm ground.</p>
+              <p>With more carbon dioxide, the radiation escapes from even higher up, where it is colder. Then less energy goes out than comes in, and the Earth warms until the balance is restored.</p>
+              <p>This is not the same as the hole in the ozone layer. The ozone layer stops ultraviolet radiation from the Sun. The greenhouse effect is about infrared radiation from the Earth.</p>
+              <p>Greenhouse gases are not a lid. They absorb infrared radiation and emit new radiation in all directions. More greenhouse gas makes the Earth warmer.</p>
+            </div>
+          </details>
+          <!-- /film -->
+
           <details class="fasit">
             <summary>Løsningsforslag og tips til læreren</summary>
             <ol>
@@ -96,5 +140,6 @@
   <script src="../js/felles.js"></script>
   <script src="../js/tegnhjelp.js"></script>
   <script src="../js/drivhusfoton.js"></script>
+  <script src="../js/film.js"></script>
 </body>
 </html>

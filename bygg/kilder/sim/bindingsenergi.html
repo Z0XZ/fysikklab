@@ -3,7 +3,7 @@ beskrivelse: Simulering med oppgaver i Fysikk 1: Bindingsenergi per nukleon for 
 fagside: simuleringer.html
 fag: Simuleringer
 tema: <a href="../simuleringer?tema=kjerner-og-stjerner">Fysikk 1 · Kjerner og stjerner</a>
-script: bindingsdata.js,bindingsenergi.js
+script: bindingsdata.js,bindingsenergi.js,film.js
 meny: simuleringer.html
 ---
 <h1>Bindingsenergi, fusjon og fisjon</h1>
@@ -37,6 +37,50 @@ meny: simuleringer.html
   <li><span class="fase forklar">Forklar</span><div><p>Store stjerner lager stadig tyngre grunnstoffer ved fusjon: hydrogen til helium, helium til karbon og oksygen, og videre opp til jern. Hvorfor stopper det ved jern? Hvordan kan da grunnstoffer som gull og uran ha blitt dannet?</p></div></li>
   <li><span class="fase utfordring">Utfordring</span><div><p>Regn ut hvor mye energi som frigjøres per kilogram brensel ved fisjon av ²³⁵U og ved fusjon av ²H og ³H. Sammenlign med forbrenning av bensin, som gir omtrent 46 MJ/kg.</p></div></li>
   </ol>
+
+  <!-- film -->
+  <h2 id="film">Film: Hvor blir massen av når kjerner smelter sammen eller deles?</h2>
+  <p>Se filmen før du regner på massesvinn, eller som oppsummering. Filmen varer i 2 minutter og 7 sekunder, finnes med norsk eller engelsk tale og tekst, og kan også ses uten lyd.</p>
+  <figure class="sim film">
+    <div class="film-spraak" role="group" aria-label="Språk i filmen"><span>Språk:</span><button class="knapp" type="button" data-film="no" aria-pressed="true">Norsk</button><button class="knapp lys" type="button" data-film="en" aria-pressed="false" lang="en">English</button></div>
+    <video controls playsinline preload="none" width="1920" height="1080" poster="../film/masse.webp" aria-label="Animasjon av en urankjerne som deler seg i to mindre kjerner og nøytroner.">
+      <source src="../film/masse.mp4" data-no="../film/masse.mp4" data-en="../film/masse-en.mp4" type="video/mp4">
+    </video>
+    <div class="film-kapitler" role="group" aria-label="Hopp til en del av filmen"><button class="knapp lys" type="button" data-tid="0.00">0:00 Spørsmålet</button><button class="knapp lys" type="button" data-tid="7.67">0:07 Vekta</button><button class="knapp lys" type="button" data-tid="20.63">0:20 Massesvinnet</button><button class="knapp lys" type="button" data-tid="31.30">0:31 E = mc²</button><button class="knapp lys" type="button" data-tid="42.73">0:42 Bindingsenergien</button><button class="knapp lys" type="button" data-tid="51.00">0:51 Kurven</button><button class="knapp lys" type="button" data-tid="62.43">1:02 Fusjon</button><button class="knapp lys" type="button" data-tid="73.07">1:13 Fisjon</button><button class="knapp lys" type="button" data-tid="84.20">1:24 Kjedereaksjonen</button><button class="knapp lys" type="button" data-tid="95.93">1:35 Sammenlikning</button><button class="knapp lys" type="button" data-tid="106.03">1:46 Sola</button><button class="knapp lys" type="button" data-tid="115.90">1:55 Oppsummering</button></div>
+    <figcaption class="sim-hint">Utslaget på skålvekta er sterkt overdrevet, for forskjellen er bare 0,75 prosent. Kurven bruker målte verdier for bindingsenergien. Animasjonen er laget i Blender, og stemmen er datagenerert (ElevenLabs på norsk, Kokoro på engelsk).</figcaption>
+  </figure>
+  <details class="film-tekst">
+    <summary>Les hele teksten i filmen</summary>
+    <div data-film-tekst="no">
+      <p>Sola mister over fire millioner tonn masse hvert sekund. Hvor blir den massen av?</p>
+      <p>I den ene skåla ligger to protoner og to nøytroner. I den andre ligger en heliumkjerne, som har akkurat de samme delene. Likevel har kjernen minst masse.</p>
+      <p>Forskjellen er under én prosent. Vi kaller den massesvinnet. Da kjernen ble dannet, gikk det energi ut, og massen ble mindre.</p>
+      <p>Einstein fant sammenhengen. Lysfarten i andre er et enormt tall. Derfor svarer selv en ørliten masse til veldig mye energi.</p>
+      <p>Vil vi rive kjernen fra hverandre, må vi tilføre den samme energien. Den kalles bindingsenergien.</p>
+      <p>Her er bindingsenergien per kjernepartikkel for de forskjellige kjernene. Den er størst rundt jern. Energi frigjøres hver gang vi går oppover.</p>
+      <p>Når lette kjerner smelter sammen, går de et langt steg oppover. Det er fusjon. Massen blir mindre, og energi frigjøres.</p>
+      <p>Når en tung kjerne deles, går bitene også oppover. Det er fisjon. Også her er massen etterpå mindre enn før.</p>
+      <p>Fisjonen sender ut nye nøytroner, og de kan dele flere kjerner. I et kjernekraftverk styres dette, slik at reaksjonen går jevnt.</p>
+      <p>Per kilogram gir begge deler millioner av ganger mer energi enn kull. Aller mest gir fusjon av hydrogen til helium.</p>
+      <p>Det er dette som skjer i sola. Massen den mister, forlater den som energi, og litt av den energien treffer jorda som sollys.</p>
+      <p>Fusjon av lette kjerner og fisjon av tunge kjerner frigjør energi, fordi massen etterpå er mindre enn massen før.</p>
+    </div>
+    <div data-film-tekst="en" lang="en" hidden>
+      <p>The Sun loses more than four million tonnes of mass every second. Where does all that mass go?</p>
+      <p>One pan holds two protons and two neutrons. The other holds a helium nucleus, made of exactly the same parts. Still, the nucleus has less mass.</p>
+      <p>The difference is less than one percent. We call it the mass defect. When the nucleus formed, energy was released, and the mass became smaller.</p>
+      <p>Einstein found the connection. The speed of light squared is an enormous number. So even a tiny mass corresponds to a huge amount of energy.</p>
+      <p>To pull the nucleus apart again, we must supply the same energy. It is called the binding energy.</p>
+      <p>Here is the binding energy per nucleon for the different nuclei. It is greatest around iron. Energy is released every time we move upward.</p>
+      <p>When light nuclei fuse, they take a long step upward. This is fusion. The mass gets smaller, and energy is released.</p>
+      <p>When a heavy nucleus splits, the pieces also move upward. This is fission. Here too, the mass afterward is smaller than before.</p>
+      <p>Fission sends out new neutrons, and they can split more nuclei. In a nuclear power plant this is controlled, so that the reaction runs steadily.</p>
+      <p>Per kilogram, both give millions of times more energy than coal. The fusion of hydrogen into helium gives the most of all.</p>
+      <p>This is what happens in the Sun. The mass it loses leaves as energy, and a little of that energy reaches the Earth as sunlight.</p>
+      <p>The fusion of light nuclei and the fission of heavy nuclei release energy, because the mass afterward is smaller than the mass before.</p>
+    </div>
+  </details>
+  <!-- /film -->
 
   <details class="fasit">
     <summary>Løsningsforslag og tips til læreren</summary>

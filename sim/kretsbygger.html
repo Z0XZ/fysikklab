@@ -74,6 +74,50 @@
           <li><span class="fase utfordring">Utfordring</span><div><p>Bygg en krets med to batterier, slik at det ene lader det andre. Hva skjer med strømmen hvis du snur det ene batteriet?</p></div></li>
           </ol>
 
+          <!-- film -->
+          <h2 id="film">Film: Hvorfor lyser lampa med en gang når elektronene nesten står stille?</h2>
+          <p>Se filmen før du svarer på hva som skjer med strømmen i en lampe, eller som oppsummering. Filmen varer i 2 minutter og 8 sekunder, finnes med norsk eller engelsk tale og tekst, og kan også ses uten lyd.</p>
+          <figure class="sim film">
+            <div class="film-spraak" role="group" aria-label="Språk i filmen"><span>Språk:</span><button class="knapp" type="button" data-film="no" aria-pressed="true">Norsk</button><button class="knapp lys" type="button" data-film="en" aria-pressed="false" lang="en">English</button></div>
+            <video controls playsinline preload="none" width="1920" height="1080" poster="../film/strom.webp" aria-label="Animasjon av en krets med batteri, bryter og lampe, der elektronene i ledningen er synlige.">
+              <source src="../film/strom.mp4" data-no="../film/strom.mp4" data-en="../film/strom-en.mp4" type="video/mp4">
+            </video>
+            <div class="film-kapitler" role="group" aria-label="Hopp til en del av filmen"><button class="knapp lys" type="button" data-tid="0.00">0:00 Spørsmålet</button><button class="knapp lys" type="button" data-tid="10.43">0:10 Inne i kobberet</button><button class="knapp lys" type="button" data-tid="30.37">0:30 Driften</button><button class="knapp lys" type="button" data-tid="43.03">0:43 Hvor fort?</button><button class="knapp lys" type="button" data-tid="54.50">0:54 Alle samtidig</button><button class="knapp lys" type="button" data-tid="67.93">1:07 Glødetråden</button><button class="knapp lys" type="button" data-tid="78.57">1:18 Brukes strømmen opp?</button><button class="knapp lys" type="button" data-tid="88.37">1:28 Energien</button><button class="knapp lys" type="button" data-tid="107.77">1:47 Retningen</button><button class="knapp lys" type="button" data-tid="116.13">1:56 Oppsummering</button></div>
+            <figcaption class="sim-hint">Elektronene og atomene er tegnet mye større enn de er, og driften er vist mye raskere enn i virkeligheten. Animasjonen er laget i Blender, og stemmen er datagenerert (ElevenLabs på norsk, Kokoro på engelsk).</figcaption>
+          </figure>
+          <details class="film-tekst">
+            <summary>Les hele teksten i filmen</summary>
+            <div data-film-tekst="no">
+              <p>Du trykker på bryteren, og lampa lyser med en gang. Men elektronene i ledningen beveger seg saktere enn en snegl. Hvordan henger det sammen?</p>
+              <p>Vi går inn i ledningen. Kobberatomene sitter fast i et gitter. Men noen av elektronene hører ikke til noe bestemt atom, og kan bevege seg fritt.</p>
+              <p>Uten batteri farer elektronene rundt i alle retninger. Like mange går hver vei, så det går ingen strøm.</p>
+              <p>Kobler vi til et batteri, virker det en kraft på elektronene. De farer fortsatt rundt, men nå driver hele svermen sakte én vei. Denne driften er strømmen.</p>
+              <p>I en vanlig ledning er driften under en tidels millimeter i sekundet. På en hel time kommer elektronene omtrent så langt som lengden av foten din.</p>
+              <p>Men ledningen er full av elektroner fra før. Når bryteren lukkes, begynner de å drive nesten samtidig i hele kretsen. Derfor lyser lampa med en gang.</p>
+              <p>I glødetråden støter elektronene mot atomene og gir fra seg energi. Atomene vibrerer mer og mer, og tråden blir så varm at den lyser.</p>
+              <p>Elektronene blir ikke brukt opp i lampa. Like mange går ut som inn. Derfor er strømmen like stor før og etter lampa.</p>
+              <p>Det som blir overført, er energi. Batteriet løfter ladningene til høyere energi, og i lampa gir de den fra seg igjen.</p>
+              <p>Spenningen forteller hvor mye energi som overføres per ladning. Strømmen forteller hvor mye ladning som passerer hvert sekund.</p>
+              <p>Vi tegner strømmen fra pluss til minus utenfor batteriet. Elektronene har negativ ladning, og går motsatt vei.</p>
+              <p>Elektronene driver sakte, men alle starter nesten samtidig. Strømmen brukes ikke opp. Det er energien som overføres.</p>
+            </div>
+            <div data-film-tekst="en" lang="en" hidden>
+              <p>You flip the switch, and the lamp lights up at once. But the electrons in the wire move slower than a snail. How can that be?</p>
+              <p>We go inside the wire. The copper atoms are locked in a lattice. But some of the electrons do not belong to any one atom, and can move freely.</p>
+              <p>Without a battery, the electrons rush around in all directions. Just as many go each way, so there is no current.</p>
+              <p>When we connect a battery, a force acts on the electrons. They still rush around, but now the whole swarm drifts slowly one way. This drift is the current.</p>
+              <p>In an ordinary wire, the drift is less than a tenth of a millimeter per second. In a whole hour, the electrons get about as far as the length of your foot.</p>
+              <p>But the wire is already full of electrons. When the switch closes, they start drifting almost at the same time all around the circuit. That is why the lamp lights up at once.</p>
+              <p>In the filament, the electrons collide with the atoms and give up energy. The atoms vibrate more and more, and the filament gets so hot that it glows.</p>
+              <p>The electrons are not used up in the lamp. As many leave as enter. So the current is the same before and after the lamp.</p>
+              <p>What is transferred is energy. The battery lifts the charges to a higher energy, and in the lamp they give it up again.</p>
+              <p>The voltage tells us how much energy is transferred per charge. The current tells us how much charge passes every second.</p>
+              <p>We draw the current from plus to minus outside the battery. Electrons are negatively charged, and go the other way.</p>
+              <p>The electrons drift slowly, but they all start at almost the same time. The current is not used up. It is the energy that is transferred.</p>
+            </div>
+          </details>
+          <!-- /film -->
+
           <aside class="spill-tips" aria-label="Fysikkspill">
             <p class="spill-tips-tittel">Prøv deg i et spill</p>
             <p><a href="../spill/la-det-bli-lys">La det bli lys</a>: Regn ut motstanden, effekten eller lengden som får kretsen til å virke.</p>
@@ -104,5 +148,6 @@
   </footer>
   <script src="../js/felles.js"></script>
   <script src="../js/kretsbygger.js"></script>
+  <script src="../js/film.js"></script>
 </body>
 </html>

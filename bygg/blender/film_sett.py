@@ -35,6 +35,7 @@ def lag(film, mappe, b, en):
         L = FP.LAPP[film].get(k); syn *= inn
         if not L or syn < .03 or not (0 < x < 1 and 0 < y < 1): continue
         x, y = x * BR, max(26 if len(L[0]) > 3 else 66, y * SCENE); lag_ = im.crop((0, 0, BR * SS, SCENE * SS)) if syn < 1 else None; tekst, farge, vek = L
+        hb = d.textlength(o(tekst), font=font(26 if len(tekst) > 3 else 42)) / SS / 2 + 18; x, y = min(max(x, hb), BR - hb), min(y, SCENE - 28)   # lappen holder seg inne i bildet
         if tekst[-1] in "∥⊥": skriv(d, x, y + 14, [tekst[0], "_" + tekst[1]], farge, 42, " Bold", "m", stroke_width=4 * SS, stroke_fill=PAPIR)
         elif tekst.endswith("_s"): skriv(d, x, y + 10, [tekst[:-2], "_s"], farge, 32, " Bold", "m", stroke_width=4 * SS, stroke_fill=PAPIR)
         else: d.text(s(x, y), o(tekst), font=font(26 if len(tekst) > 3 else 42, "" if len(tekst) > 3 else " Bold Italic" if vek else " Bold"), fill=farge, anchor="mm", stroke_width=4 * SS, stroke_fill=PAPIR)

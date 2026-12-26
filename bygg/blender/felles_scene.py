@@ -13,6 +13,7 @@ class Scene:
             p = bpy.context.preferences.addons["cycles"].preferences; p.compute_device_type = "METAL"; p.get_devices(); c.device = "GPU"
             for d in p.devices: d.use = d.type == "METAL"
         except Exception as e: print("Bruker prosessoren:", e)
+        if os.environ.get("PROVE"): c.device = "CPU"; c.denoising_use_gpu = False; c.samples = max(6, punkter // 3); r.threads_mode = "FIXED"; r.threads = 8; r.resolution_percentage = 50   # prøvebilder på prosessoren, så skjermkortet bare får én jobb
         r.resolution_x, r.resolution_y = bredde, hoyde; r.image_settings.file_format = "PNG"; s.S.view_settings.view_transform = visning
         w = bpy.data.worlds.new("verden"); s.S.world = w; w.use_nodes = True; w.node_tree.nodes["Background"].inputs[0].default_value = (*himmel, 1); s.verden = w
         k = bpy.data.cameras.new("kamera"); k.clip_end = 1e5; s.kam = s.nytt("kamera", k); s.S.camera = s.kam
@@ -73,8 +74,9 @@ class Scene:
         o = s.flate(p, f, m); o.visible_shadow = False; o.visible_glossy = o.visible_diffuse = False; return o
     # ---- kamera og bilde ----
     def se(s, fra, mot, brennvidde=50): s.kam.location = fra; s.kam.rotation_euler = (Vector([float(q) for q in mot]) - Vector(fra)).to_track_quat("-Z", "Y").to_euler(); s.kam.data.lens = float(brennvidde)
-    def ta(s, fil):
-        s.S.render.filepath = fil + ".png"; bpy.ops.render.render(write_still=True); bpy.context.view_layer.update()
+    def ta(s, fil, bilde=True):
+        if bilde: s.S.render.filepath = fil + ".png"; bpy.ops.render.render(write_still=True)
+        bpy.context.view_layer.update()
         json.dump({k: [q.x, 1 - q.y, p[3] if len(p) > 3 else 1] for k, p in s.merker.items() for q in [world_to_camera_view(s.S, s.kam, Vector(p[:3]))]}, open(fil + ".json", "w"))   # et fjerde tall er hvor synlig merket er
 class Strek:
     """Et rør med fast antall punkter. sett(punkter, radier) flytter det."""

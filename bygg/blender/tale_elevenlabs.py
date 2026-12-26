@@ -29,7 +29,7 @@ INNSTILLING = dict(stability=0.5, similarity_boost=0.75, style=0.0, use_speaker_
 UTTALE = {}
 HJEM = os.path.expanduser("~/Movies/fysikklab-tale"); TAKT = 48000
 PROVE = ["apning", "graf270", "graf360"]
-TALL = {"15": "femten", "75": "syttifem", "90": "nitti", "180": "hundre og åtti", "270": "to hundre og sytti", "3": "tre", "35": "trettifem", "4,6": "fire komma seks", "2019": "tjuenitten"}
+TALL = {"14": "fjorten", "238": "to hundre og trettiåtte", "15": "femten", "75": "syttifem", "90": "nitti", "180": "hundre og åtti", "270": "to hundre og sytti", "3": "tre", "35": "trettifem", "4,6": "fire komma seks", "2019": "tjuenitten"}
 
 def lest(tekst):
     """Teksten slik den skal leses: tall og tegn med bokstaver, og egne uttaler."""

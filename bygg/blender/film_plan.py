@@ -13,7 +13,7 @@ START_INTRO = dict(hjem=1.6, stille=.9, treff=.5, lekkasje=.6, draapen=.8, pilot
 def plan(film):
     tale = json.load(open(os.path.join(HER, f"film_tale-{film}.json"))); ut, t = [], 0.0
     for navn, ser, overskrift, no, en in FILMER[film]["scener"]:
-        st = START_INTRO[navn] if film == "intro" else START; l = tale[navn]; d = round((st + (l["no"] if film == "intro" else max(l["no"], l["en"])) + PAUSE[film].get(navn, .7)) * FPS) / FPS
+        st = START_INTRO[navn] if film == "intro" else START; l = tale[navn]; d = round((st + (l["no"] if film == "intro" else max(l["no"], l["en"])) + FILMER[film].get("pause", PAUSE.get(film, {})).get(navn, .7)) * FPS) / FPS
         ut.append(dict(navn=navn, nr=len(ut), fra=round(t, 5), varighet=d, start=st, tale=l, overskrift=overskrift, no=no, en=en)); t += d
     return ut
 def varighet(film): s = plan(film)[-1]; return s["fra"] + s["varighet"]

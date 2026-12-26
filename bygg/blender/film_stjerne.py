@@ -31,7 +31,7 @@ class Glod:
     """Lysende kule uten kant: sterkest i midten, borte ytterst."""
     def __init__(g, s, farge, spiss=2.5):
         m, l = nytt_stoff("glod"); v = node(m, "ShaderNodeLayerWeight", Blend=.5); a = matte(m, "POWER", matte(m, "SUBTRACT", 1.0, v.outputs["Facing"]).outputs[0], spiss); g.m = matte(m, "MULTIPLY", a.outputs[0], 1.0); l.new(a.outputs[0], g.m.inputs[0]); e = node(m, "ShaderNodeEmission"); e.inputs[0].default_value = (*farge, 1); l.new(g.m.outputs[0], e.inputs[1]); q = node(m, "ShaderNodeAddShader"); tr = node(m, "ShaderNodeBsdfTransparent"); l.new(e.outputs[0], q.inputs[0]); l.new(tr.outputs[0], q.inputs[1]); ut = node(m, "ShaderNodeOutputMaterial"); l.new(q.outputs[0], ut.inputs[0]); g.o = s.kule(1, (0, 0, 0), m, 48); g.o.visible_shadow = False
-    def sett(g, sted, r, styrke): g.o.location = sted; g.o.scale = [max(r, 1e-3)] * 3; g.o.hide_render = styrke <= .002; g.m.inputs[1].default_value = styrke
+    def sett(g, sted, r, styrke): g.o.location = sted; g.o.scale = [max(r, 1e-3)] * 3; g.o.hide_render = bool(styrke <= .002); g.m.inputs[1].default_value = styrke
 SOL = ((1.0, .42, .05), (1.0, .86, .38), (.75, .30, .08)); ROD = ((.50, .035, .004), (1.0, .34, .05), (.50, .10, .03)); BLA = ((.30, .52, 1.0), (.78, .90, 1.0), (.22, .40, .95))
 def himmel(o):
     """Orion med riktige retninger (rektascensjon og deklinasjon), og så inn mot Betelgeuse."""

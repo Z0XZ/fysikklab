@@ -26,6 +26,12 @@ DOMENE = "https://fysikklab.no/"
 DAGER_NY = 30   # brukes i js/tema.js (NY_DAGER) – endre begge steder
 
 NYTT = [
+    dict(dato="2026-12-26", type="Nytt", fag="f1", tittel="Sju nye filmer i Fysikk 1",
+         tekst="Animasjoner i 3D på rundt to minutter hver, om det elevene ofte misforstår: om strømmen brukes opp, om drivhusgassene er et lokk, og om kraft og motkraft opphever hverandre. Se også hvordan en varmepumpe henter varme fra kald luft, hvordan vi vet hva stjernene er laget av, hvor massen blir av i kjernereaksjoner, og hvordan tilfeldige henfall gir en jevn kurve. Alle finnes med norsk og engelsk tale og tekst.",
+         sider=[("sim/kretsbygger", "Kretsbygger"), ("sim/drivhuseffekten", "Drivhuseffekten foton for foton"), ("sim/rekyl", "Rekyl"), ("sim/varmepumpe", "Varmepumpe og energikvalitet"), ("sim/spektre", "Hvilket grunnstoff er det?"), ("sim/bindingsenergi", "Bindingsenergi, fusjon og fisjon"), ("sim/radioaktivt-henfall", "Radioaktivt henfall")]),
+    dict(dato="2026-12-26", type="Nytt", fag="f2", tittel="To nye filmer i Fysikk 2: vektløshet og fotoelektrisk effekt",
+         tekst="Se hvorfor astronautene svever selv om tyngdekraften er nesten like stor på romstasjonen, med Newtons kanon og en heis i fritt fall. Den andre filmen viser hvorfor svakt blått lys slår løs elektroner når sterkt rødt lys ikke gjør det. Begge finnes med norsk og engelsk tale og tekst.",
+         sider=[("sim/satellittbaner", "Satellittbaner"), ("sim/fotoelektrisk", "Fotoelektrisk effekt")]),
     dict(dato="2026-12-25", type="Forbedret", fag="begge", tittel="Oppgavegeneratoren: prefiks på N s og bedre melding om kg m/s",
          tekst="Elevene kan nå svare med prefiks på N s, for eksempel kN s. Velger de prefiks foran kg m/s, forklarer meldingen at k i kg allerede er et prefiks. Det teller fortsatt ikke som et feil forsøk.",
          sider=[("oppgaver/", "Oppgavegeneratoren")]),
