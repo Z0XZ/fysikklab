@@ -26,6 +26,12 @@ DOMENE = "https://fysikklab.no/"
 DAGER_NY = 30   # brukes i js/tema.js (NY_DAGER) – endre begge steder
 
 NYTT = [
+    dict(dato="2026-12-27", type="Nytt", fag="f2", tittel="To nye filmer i Fysikk 2: samtidighet og ett elektron om gangen",
+         tekst="Se Einsteins tog med to lyn, først fra perrongen og så fra toget, og hvorfor begge har rett. Den andre filmen viser hvordan ett og ett elektron bygger opp et stripemønster, og hvorfor stripene forsvinner når vi måler veien. Begge finnes med norsk og engelsk tale og tekst.",
+         sider=[("sim/samtidighet", "Toget og lynene"), ("sim/dobbeltspalte", "Dobbeltspalte med én partikkel om gangen")]),
+    dict(dato="2026-12-27", type="Forbedret", fag="begge", tittel="Nye figurer i filmene om kraft og motkraft og om vektløshet",
+         tekst="Astronauten og personen i heisen er tegnet på nytt. Tale, tekst og fysikk er som før.",
+         sider=[("sim/rekyl", "Rekyl"), ("sim/satellittbaner", "Satellittbaner")]),
     dict(dato="2026-12-26", type="Nytt", fag="f1", tittel="Sju nye filmer i Fysikk 1",
          tekst="Animasjoner i 3D på rundt to minutter hver, om det elevene ofte misforstår: om strømmen brukes opp, om drivhusgassene er et lokk, og om kraft og motkraft opphever hverandre. Se også hvordan en varmepumpe henter varme fra kald luft, hvordan vi vet hva stjernene er laget av, hvor massen blir av i kjernereaksjoner, og hvordan tilfeldige henfall gir en jevn kurve. Alle finnes med norsk og engelsk tale og tekst.",
          sider=[("sim/kretsbygger", "Kretsbygger"), ("sim/drivhuseffekten", "Drivhuseffekten foton for foton"), ("sim/rekyl", "Rekyl"), ("sim/varmepumpe", "Varmepumpe og energikvalitet"), ("sim/spektre", "Hvilket grunnstoff er det?"), ("sim/bindingsenergi", "Bindingsenergi, fusjon og fisjon"), ("sim/radioaktivt-henfall", "Radioaktivt henfall")]),

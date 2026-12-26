@@ -78,8 +78,8 @@ FILMER = {
  ("maanen", "Dråpen faller mot månen. Jorda står opp over horisonten. Tittelen kommer fram.", "", "På månen under oss ligger et gammelt lager. Land forsiktig. Hver dråpe teller.", "On the moon below us, there is an old depot. Land gently. Every drop counts."),
  ]),
 }
-import manus_f1, manus_ekstra
-FILMER.update(manus_f1.FILMER); FILMER.update(manus_ekstra.FILMER)   # filmene fra Fysikk 1 står i en egen fil
+import manus_f1, manus_ekstra, manus_f2
+FILMER.update(manus_f1.FILMER); FILMER.update(manus_ekstra.FILMER); FILMER.update(manus_f2.FILMER)   # filmene fra Fysikk 1 står i en egen fil
 TEGN_PER_S = 16.3   # målt på den norske talen i spolefilmen
 def lengde(film): return sum(len(s[3]) / TEGN_PER_S + (1.1 if film != "intro" else 2.6) for s in FILMER[film]["scener"])
 if __name__ == "__main__":

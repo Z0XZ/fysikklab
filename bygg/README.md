@@ -91,12 +91,14 @@ Kommandoene står øverst i hver fil. Når tidene endres, må også tidene på k
 | `halvering` | `sim/radioaktivt-henfall` | `film_halvering.py` og `halvering_data.py` (trekker henfallene) |
 | `vektlos` | `sim/satellittbaner` | `film_vektlos.py` |
 | `foto` | `sim/fotoelektrisk` | `film_foto.py` |
+| `samtidig` | `sim/samtidighet` | `film_samtidig.py` |
+| `spalte` | `sim/dobbeltspalte` | `film_spalte.py` og `spalte_fysikk.py` (regner ut bølgen og trekker treffene) |
 | `intro` | `spill/siste-draape` (bare på norsk, `film/draape-intro.mp4`) | `film_intro.py`, og lyden i `film_lyd.py` |
 
-1. `manus.py` er manuset for alle filmene, på norsk og engelsk. De nyeste filmene står i `manus_f1.py` og `manus_ekstra.py`, som `manus.py` henter inn. Endre der. Felles byggeklosser for scenene ligger i `felles_scene.py` og `f1_felles.py`.
+1. `manus.py` er manuset for alle filmene, på norsk og engelsk. De nyeste filmene står i `manus_f1.py`, `manus_ekstra.py` og `manus_f2.py`, som `manus.py` henter inn. Endre der. Felles byggeklosser for scenene ligger i `felles_scene.py` og `f1_felles.py`, og astronauten og personene i `figurer.py`.
 2. `tale_elevenlabs.py --film FILM` leser den norske talen (koster tegn hos ElevenLabs, og bare setninger som er endret, leses på nytt). `film_tale.py` leser den engelske med Kokoro og skriver lengdene til `film_tale-FILM.json`. `film_plan.py` regner ut når hver scene starter.
 3. `film_motor.py` rendrer bildene i Blender. Bilder som finnes fra før, hoppes over. Jordkartet lages av `jordkart.py`, og stien settes i `JORDKART`.
-4. `film_sett.py` legger på tekst, figurer (`film_paneler.py`, `film_paneler_f1.py` og `film_paneler_ekstra.py`) og tale, og setter sammen filmen og plakaten.
+4. `film_sett.py` legger på tekst, figurer (`film_paneler.py`, `film_paneler_f1.py`, `film_paneler_ekstra.py` og `film_paneler_f2.py`) og tale, og setter sammen filmen og plakaten.
 5. `film_side.py` skriver filmdelen på simuleringssidene. Bygg sidene etterpå.
 
 ## Forsøkssidene

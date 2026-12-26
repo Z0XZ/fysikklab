@@ -52,7 +52,15 @@ SIDER = dict(
  foto=dict(tittel="Film: Hvorfor virker svakt blått lys når sterkt rødt lys ikke gjør det?", naar="Se filmen når du har gjettet og testet.", script="fotoelektrisk.js",
   bilde="Animasjon av blått lys som treffer en metallplate og slår løs elektroner.",
   kap=dict(apning="Spørsmålet", bolge="Mer lys", foton="Fotonene", grop="Gropa", rodt="Rødt foton", blaatt="Blått foton", flere="Sterkere lys", frekvens="Høyere frekvens", graf="Grafen", husk="Oppsummering"),
-  om="Metallet i filmen er cesium. Elektronene er tegnet med den største farten de kan få, men i virkeligheten mister mange av dem energi på vei ut av metallet."))
+  om="Metallet i filmen er cesium. Elektronene er tegnet med den største farten de kan få, men i virkeligheten mister mange av dem energi på vei ut av metallet."),
+ samtidig=dict(tittel="Film: Hvorfor er vi ikke enige om hva som skjer samtidig?", naar="Se filmen når du har gjettet og prøvd simuleringen i begge systemene.", script="samtidighet.js",
+  bilde="Animasjon av et tog på en perrong om natten. Lyset fra to lyn brer seg mot P på perrongen og T i toget.",
+  kap=dict(apning="Spørsmålet", regel="Lysfarten", perrong="Sett fra perrongen", moter="T ser det fremste først", innvending="Er det bare lyset?", tog="Sett fra toget", tall="Hvor stor forskjell?", rett="Hvem har rett?", enige="Det alle er enige om", aarsak="Årsak og virkning", hverdag="Til vanlig", husk="Oppsummering"),
+  om="Tallene er de samme som i simuleringen med farten 0,60c. Lyset er vist ekstremt sakte, og figurene er tegnet mye større enn toget skulle tilsi."),
+ spalte=dict(tittel="Film: Hvordan kan ett og ett elektron lage et bølgemønster?", naar="Se filmen når du har gjettet og testet.", script="dobbeltspalte.js",
+  bilde="Animasjon av en elektronkanon som skyter elektroner mot en vegg med to spalter. Treffene på skjermen danner striper.",
+  kap=dict(apning="Spørsmålet", kuler="Kuler", bolger="Bølger", ett="Ett elektron", mange="Mange elektroner", alene="Alltid alene", sjanse="Sannsynlighet", maal="Når vi måler veien", spor="Et spor er nok", lengde="Bølgelengden", stor="Klinkekuler", husk="Oppsummering"),
+  om="Spaltene, bølgelengden og mønsteret er tegnet mye større enn de er. Treffene er trukket tilfeldig etter samme bølgemodell som i simuleringen."))
 def tid(t): return f"{int(t) // 60}:{int(t) % 60:02d}"
 def del_(f):
     m, sc, v = SIDER[f], plan(f), round(varighet(f)); inn = " " * 10

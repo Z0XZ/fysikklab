@@ -1,7 +1,8 @@
 """Scenene til «Vektløs i bane». Rendres av film_motor.py. Banene er regnet ut steg for steg med Newtons gravitasjonslov.
 Blå pil er fart, oransje pil er tyngdekraft eller akselerasjon mot jorda."""
 from f1_felles import *
-from film_motkraft import jordklode, Astronaut, kapsel, uten, ORAP, BLAAP
+from film_motkraft import jordklode, Astronaut, uten, ORAP, BLAAP
+from figurer import Person
 VIPP = 1.05
 def vipp(j, x=VIPP, z=20): j.rotation_euler = (x, 0, math.radians(z)); return j     # polen skal ikke ligge øverst, for der blir kartet strukket
 def romlys(s, st=3.6): s.stjerner(1800, seed=12); s.lampe((-7, -8, 7), (0, 0, 0), st, .01, (1, .97, .92), True); s.lampe((6, -8, -5), (0, 0, 0), .5, .5, (.35, .55, 1), True)
@@ -22,7 +23,7 @@ def svev(o):
     """Astronauten ved romstasjonen."""
     n = o.navn(o.fra + .01); s = scene(24, (.0006, .0009, .0022), "None", .45); vipp(jordklode(s, 30, (6, 34, -31.5), 150)); romlys(s); a = Astronaut(s); st = stasjon(s, 1.15); st.rotation_euler = (.25, .0, .60); stp = Vector((3.6, 4.2, .9)); mo = s.stoff((.75, .20, .05), .2, .4); sk = s.stoff((.7, .72, .76), .9, .25); vk = gruppe(s); s.ror([(-.24, 0, 0), (.16, 0, 0)], .045, mo, forelder=vk); s.ror([(.16, 0, 0), (.40, 0, 0)], .022, sk, forelder=vk); lin = s.strek(60, .018, s.stoff((.75, .75, .72), 0, .6)); p1, p2 = s.vektor(.060, s.lys_stoff(ORAP, .95)), s.vektor(.060, s.lys_stoff(ORAP, .95)); uten(p1, p2)
     def sett(t):
-        i = t - o.fra; f = i if n != "sammen" else i + 3; pa = Vector((-1.5 + .10 * math.sin(.35 * f), -.6, .05 + .10 * math.sin(.5 * f))); a.g.location = pa; a.g.rotation_euler = (.12 * math.sin(.3 * f), -.18 + .12 * math.sin(.4 * f), .25 + .05 * f); a.arm(.45 + .3 * math.sin(.6 * f)); st.location = stp; vk.location = pa + Vector((1.75 + .03 * f, -.35, .55 + .05 * f)); vk.rotation_euler = (.5 * f, .35 * f, .2 * f)
+        i = t - o.fra; f = i if n != "sammen" else i + 3; pa = Vector((-1.5 + .10 * math.sin(.35 * f), -.6, .05 + .10 * math.sin(.5 * f))); a.g.location = pa; a.g.rotation_euler = (.12 * math.sin(.3 * f), -.18 + .12 * math.sin(.4 * f), -.22 + .03 * f); a.hj.rotation_euler = (0, .05 * math.sin(.5 * f), -.30 + .12 * math.sin(.33 * f)); a.arm(.45 + .3 * math.sin(.6 * f), .9 * math.sin(.42 * f + .6)); st.location = stp; vk.location = pa + Vector((1.75 + .03 * f, -.35, .55 + .05 * f)); vk.rotation_euler = (.5 * f, .35 * f, .2 * f)
         b, c = pa + Vector((-.45, .1, -.1)), stp + Vector((-1.6, -1.3, -.1)); lin.sett([b.lerp(c, u) + Vector((.25 * math.sin(6 * u + .5 * f), .3 * math.sin(4 * u), -.9 * u * (1 - u) + .15 * math.sin(9 * u + .4 * f))) * min(1, 6 * u, 6 * (1 - u)) for u in np.linspace(0, 1, 60)]); s.merker = {}
         p1.sett((0, 0, 0), (0, 0, 0)); p2.sett((0, 0, 0), (0, 0, 0))
         if n == "sammen":
@@ -47,19 +48,17 @@ def heis(o):
     s = scene(24, (.006, .008, .014), "None", .25); s.lampe((-5, -8, 6), (0, 0, 0), 900, 4, (1, .95, .88)); s.lampe((6, -6, 2), (0, 0, 0), 420, 5, (.6, .75, 1)); s.lampe((0, 7, 6), (0, 0, 0), 380, 5, (.8, .88, 1)); me, mo, gu, gl = s.stoff((.52, .54, .60), .9, .3), s.stoff((.05, .06, .09), .2, .5), s.stoff((.95, .55, .08), .2, .4), glass(s, (.7, .85, 1), .08); sj = s.stoff((.035, .045, .07), .1, .6)
     kab = gruppe(s); s.boks((3.2, 2.4, .14), (0, 0, -1.6), me, .04, kab); s.boks((3.2, 2.4, .14), (0, 0, 1.75), me, .04, kab); [s.boks((.09, .09, 3.3), (x, y, .08), me, .02, kab) for x in (-1.55, 1.55) for y in (-1.15, 1.15)]; bak = s.boks((3.1, .05, 3.2), (0, 1.14, .08), s.stoff((.12, .15, .22), .1, .5), 0, kab); s.boks((.5, .5, .22), (0, 0, 1.92), mo, .04, kab); s.boks((1.6, 1.0, .03), (0, 0, 1.66), s.lys_stoff((1, .95, .85), 2.2), .01, kab)
     kabel = s.strek(2, .035, me); loes = s.strek(30, .035, me); trinn = [s.boks((9, .10, .16), (0, 1.75, 0), s.stoff((.16, .19, .27), .3, .4), 0) for _ in range(16)]; [s.boks((.22, .30, 80), (x, 1.6, 0), sj, 0) for x in (-2.3, 2.3)]
-    hu, bu, tr, ha = s.stoff((.80, .52, .38), 0, .5), s.stoff((.04, .10, .28), 0, .7), s.stoff((.05, .52, .45), 0, .6), s.stoff((.10, .05, .03), 0, .7); p = gruppe(s); kapsel(s, (0, 0, -.05), (0, 0, .42), .24, tr, p); s.kule(.21, (0, 0, .92), hu, 32, p); hh = s.kule(.225, (0, .035, .965), ha, 32, p); hh.scale = (1, 1, .92); le = []
-    for x in (-1, 1): le.append((x, s.strek(3, .075, tr), s.kule(.085, (0, 0, 0), hu, 16, p), s.strek(3, .10, bu), s.boks((.17, .32, .12), (0, 0, 0), mo, .04, p)))
-    for q in le: q[1].o.parent = p; q[3].o.parent = p
+    pe = Person(s); p = pe.g; mk = lambda a, c, n: Vector(a).lerp(Vector(c), n)
     ba = s.kule(.20, (0, 0, 0), s.stoff((.95, .16, .04), 0, .35, .15), 40); TB = o.fra + 3.4
     def sett(t):
         f = max(0, t - TB); fall = .5 * 2.2 * min(f, 5) ** 2 + 11 * max(0, f - 5); n = mellom(f, .2, 2.4); v = -fall
         for k, q in enumerate(trinn): q.location.z = (k * 2.2 - v + 17.6) % 35.2 - 17.6     # kamera følger heisen, så sjakta går oppover
         kabel.sett([(0, 0, 2.0), (0, 0, 12)], None, f == 0); loes.sett([(.25 * math.sin(3 * u + 4 * f) * u * min(1, 2 * f), 0, 2.0 + 1.1 * u) for u in np.linspace(0, 1, 30)], None, f > 0)
-        p.location = (-.55 + .10 * n * math.sin(.5 * f), -.1, -.42 + .42 * n + .05 * n * math.sin(.9 * f)); p.rotation_euler = (.10 * n * math.sin(.7 * f), .28 * n * math.sin(.45 * f), .25); ba.location = (.55 + .06 * f * n * .5, -.35, (-.25 + .30 * n + .06 * math.sin(.8 * f) * n) if f > 0 else -.25); 
-        for x, arm, haand, ben, sko in le:
-            hd = Vector((x * (.42 + .42 * n), -.12, .04 + .62 * n)) if x < 0 else Vector((.42 + .32 * n, -.20, .10 + .42 * n)); al = Vector((x * (.36 + .10 * n), -.02, .20 + .12 * n)); arm.sett([(x * .24, 0, .44), al, hd]); haand.location = hd; kn = Vector((x * (.13 + .10 * n), -.18 * n, -.52 + .06 * n)); fo = Vector((x * (.14 + .16 * n), .12 * n, -.98 + .12 * n)); ben.sett([(x * .11, 0, -.14), kn, fo]); sko.location = fo + Vector((0, -.06, -.04))
-        if f == 0: ba.location = Vector((-.55, -.1, -.42)) + Vector((.42 + .10, -.42, .22))
-        else: a0 = Vector((-.03, -.52, -.20)); ba.location = a0 + Vector((.50 * n, .1 * n, .42 * n + .05 * n * math.sin(.9 * f + 1)))
+        p.location = (-.55 + .10 * n * math.sin(.5 * f), -.1, -.42 + .42 * n + .05 * n * math.sin(.9 * f)); p.rotation_euler = (.10 * n * math.sin(.7 * f), .28 * n * math.sin(.45 * f), .25)
+        h, w, q = mellom(f, .15, 1.1), .05 * math.sin(1.3 * f), t - o.fra; bl = max(0, 1 - abs((q % 3.1) - 2.6) / .09)      # hendene slipper ballen, og figuren blunker av og til
+        pe.still(hender=(mk((-.175, -.35, .06), (-.55, -.10, .56 + w), h), mk((.205, -.35, .06), (.58, -.18, .40 - w), h)), frem=(mk((.12, -1, .1), (-.6, -.25, .8), h), mk((-.12, -1, .1), (.95, -.2, .25), h)), bak=(mk((-1, -.1, 0), (0, 1, .3), h), mk((1, -.1, 0), (0, 1, .3), h)), albuer=((-1, .5, -.6), (1, .5, -.6)), krum=.55 - .3 * h,
+                 fotter=(mk((-.12, 0, -.98), (-.24, .20 + w, -.80), n), mk((.12, 0, -.98), (.27, .02 - w, -.88), n)), hode=(-.10 * h, .10 * n * math.sin(.6 * f), .14 * h), aapen=mellom(f, .05, .35) * (1 - mellom(f, 2.6, 3.0)), smil=1, svev=n, blunk=bl, taa=.5 * n)
+        A = Vector((-.425, -.44, -.33)); ba.location = A.lerp(Vector((.56, -.46, .22)), n) + Vector((0, 0, .05 * n * math.sin(.9 * f + 1)))
         s.merker = {}; az, el, av, z = bane([(o.fra, -74, 8, 10.6, .25), (TB, -84, 5, 11.6, .25), (o.til, -96, 3, 10.2, .05)], t); s.se(rundt(az, el, av, (0, 0, z)), (0, 0, z), 38)
     return s, sett
 def kast(v, h=.0, dt=.0008, n=40000, R=1.0, r0=1.12):

@@ -2,33 +2,20 @@
 blått på astronauten, raketten, boka og bilen (det vi ser på), og oransje på satellitten, gassen, bordet, veien og jorda."""
 from f1_felles import *
 from jord_stoff import jord
+from figurer import Astronaut
 uten = lambda *v: [setattr(q, "visible_shadow", False) for p in v for q in (p.k, p.hode)]   # piler kaster ikke skygge
 BLAAP, ORAP = (.03, .30, 1.0), (1.0, .20, .02)
 def jordklode(s, r, sted, vri=172):
     jm = jord(s); prins(jm)["Roughness"].default_value = .95; prins(jm)["Specular IOR Level"].default_value = .12; j = s.kule(r, sted, jm, 200); j.rotation_euler = (0, 0, math.radians(vri)); m, l = nytt_stoff("luft"); v = node(m, "ShaderNodeLayerWeight", Blend=.25); c = rampe(m, (.0, (0, 0, 0)), (.55, (.02, .09, .30)), (.85, (.12, .38, 1.0)), (1, (0, 0, 0))); l.new(v.outputs["Facing"], c.inputs[0]); e = node(m, "ShaderNodeEmission", Strength=.7); l.new(c.outputs[0], e.inputs[0]); a = node(m, "ShaderNodeAddShader"); tr = node(m, "ShaderNodeBsdfTransparent"); l.new(e.outputs[0], a.inputs[0]); l.new(tr.outputs[0], a.inputs[1]); ut = node(m, "ShaderNodeOutputMaterial"); l.new(a.outputs[0], ut.inputs[0]); o = s.kule(r * 1.025, sted, m, 200); o.visible_shadow = False; return j
 def kapsel(s, a, b, r, mat, g):
     a, b = Vector(a), Vector(b); s.ror([a, b], r, mat, forelder=g); s.kule(r, a, mat, 20, g); s.kule(r, b, mat, 20, g)
-class Astronaut:
-    """Ser mot +x. arm(u): 1 er strake armer framover, 0 er bøyde."""
-    def __init__(a, s):
-        g = a.g = gruppe(s); h = s.stoff((.80, .82, .86), 0, .55); mo = s.stoff((.10, .12, .17), .1, .5); bl = s.stoff((.05, .26, .80), 0, .4); gu = s.stoff((.95, .55, .10), 1, .08)
-        s.boks((.52, .72, .86), (0, 0, 0), h, .20, g); s.boks((.34, .66, .92), (-.40, 0, .06), h, .10, g); s.boks((.06, .34, .22), (.27, 0, .04), mo, .02, g); [s.boks((.02, .05, .05), (.305, y, .06), s.lys_stoff(f, 1.2), 0, g) for y, f in ((-.09, (1, .2, .1)), (0, (.2, 1, .4)), (.09, (.2, .6, 1)))]
-        s.kule(.36, (.02, 0, .70), h, 40, g); v = s.kule(.30, (.11, 0, .71), gu, 40, g); v.scale = (.95, .92, .82)
-        for y in (-1, 1): s.ror([(0, y * .44, .20), (0, y * .30, .20)], .135, bl, forelder=g); s.boks((.05, .02, .30), (.02, y * .37, -.10), bl, 0, g)
-        for y, k in ((-.19, .10), (.19, -.06)): kapsel(s, (0, y, -.44), (.14 + k, y, -.92), .165, h, g); kapsel(s, (.14 + k, y, -.92), (-.10 + k, y, -1.36), .15, h, g); s.boks((.38, .22, .16), (-.03 + k, y, -1.50), mo, .06, g)
-        a.arm_ = [(s.strek(2, .125, h), s.strek(2, .115, h), s.kule(.125, (0, 0, 0), h, 20, g), s.kule(.135, (0, 0, 0), mo, 20, g), y) for y in (-.42, .42)]
-        for o1, o2, *_ in a.arm_: o1.o.parent = o2.o.parent = g
-        a.arm(1)
-    def arm(a, u):
-        for o1, o2, k, h, y in a.arm_:
-            sk = Vector((.05, y, .22)); ha = Vector((.42 + .52 * u, y * .75, .16)); L = .50; d = (ha - sk).length; m = (sk + ha) / 2 + Vector((0, math.copysign(.35, y), -1)).normalized() * math.sqrt(max(0, L * L - d * d / 4)); o1.sett([sk, m]); o2.sett([m, ha]); k.location = m; h.location = ha
 def satellitt(s):
     g = gruppe(s); fo = s.stoff((.90, .50, .12), .9, .22); mo = s.stoff((.06, .07, .10), .3, .4); s.boks((1.5, 1.5, 1.7), (0, 0, 0), fo, .05, g); [s.boks(b_, q_, mo, .01, g) for b_, q_ in [((1.56, 1.56, .10), (0, 0, z)) for z in (-.82, .82)] + [((.10, 1.56, 1.7), (x, 0, 0)) for x in (-.74, .74)]]; s.boks((.62, .04, .40), (.0, -.76, .28), s.stoff((.75, .78, .84), .3, .35), .02, g); [s.boks((.34, .04, .06), (-.14, -.76, -.25 - .14 * k), mo, 0, g) for k in range(3)]; pa = s.stoff((.02, .05, .24), .4, .18)
     for z in (-1, 1):
         s.ror([(0, 0, z * .85), (0, 0, z * 1.35)], .05, mo, forelder=g); s.boks((1.5, .06, 2.6), (0, 0, z * 2.65), pa, 0, g); [s.boks((1.52, .075, .025), (0, 0, z * (1.35 + .52 * k)), s.stoff((.6, .65, .75), .8, .3), 0, g) for k in range(6)]; s.boks((.025, .075, 2.6), (0, 0, z * 2.65), s.stoff((.6, .65, .75), .8, .3), 0, g)
     s.dreid([(.0, .02), (.30, .06), (.52, .20), (.60, .32), (.57, .32), (.50, .23), (.28, .10), (0, .06)], s.stoff((.85, .87, .9), .2, .35), 48, (.75, -.2, .1), g, akse="x"); s.ror([(.75, -.2, .1), (1.25, -.2, .1)], .025, mo, forelder=g); return g
 def rom(o):
-    n = o.navn(o.fra + .01); s = scene(24, (.0006, .0009, .0022), "None", .45); s.stjerner(1800, seed=12); jordklode(s, 30, (6, 34, -30.5), 150).rotation_euler = (1.05, 0, math.radians(20)); s.lampe((-7, -8, 7), (0, 0, 0), 3.6, .01, (1, .97, .92), True); s.lampe((6, -8, -5), (0, 0, 0), .55, .5, (.35, .55, 1), True); a, sat = Astronaut(s), satellitt(s); a.g.scale = (1.12,) * 3; p1, p2 = s.vektor(.060, s.lys_stoff(BLAAP, .95)), s.vektor(.060, s.lys_stoff(ORAP, .95)); uten(p1, p2); T = {k: o.S[k]["fra"] for k in ("dytt", "hver", "masse")}; A0, S0 = Vector((-1.40, 0, 0)), Vector((.0, 0, .1)); KA, KS = .80, .20   # 150 kg og 600 kg: fartene er som 4 til 1
+    n = o.navn(o.fra + .01); s = scene(24, (.0006, .0009, .0022), "None", .45); s.stjerner(1800, seed=12); jordklode(s, 30, (6, 34, -30.5), 150).rotation_euler = (1.05, 0, math.radians(20)); s.lampe((-7, -8, 7), (0, 0, 0), 3.6, .01, (1, .97, .92), True); s.lampe((6, -8, -5), (0, 0, 0), .55, .5, (.35, .55, 1), True); a, sat = Astronaut(s), satellitt(s); a.g.scale = (1.12,) * 3; a.skyv = 1.0; a.hj.rotation_euler = (0, 0, -.50); p1, p2 = s.vektor(.060, s.lys_stoff(BLAAP, .95)), s.vektor(.060, s.lys_stoff(ORAP, .95)); uten(p1, p2); T = {k: o.S[k]["fra"] for k in ("dytt", "hver", "masse")}; A0, S0 = Vector((-1.40, 0, 0)), Vector((.0, 0, .1)); KA, KS = .80, .20   # 150 kg og 600 kg: fartene er som 4 til 1
     hl = [s.lampe((-4, -6, 4), (-1.85, 0, 0), 0, 2, (.5, .7, 1)), s.lampe((3, -6, 4), (.8, 0, 0), 0, 2, (1, .7, .4))]
     def sett(t):
         i = t - o.fra; s.merker = {}
@@ -36,11 +23,11 @@ def rom(o):
         elif n == "husk": x = .30 * i; u = 1; az, el, av, mx, z = bane([(o.fra, -84, 10, 11.5, -.9, .1), (o.til, -98, 6, 14.5, -1.4, 0)], t); g1 = g2 = 0
         else:
             f = max(0, t - T["masse"] - .5); dy = min(f, .9); x = .15 + .25 * dy * dy + .45 * max(0, f - .9); u = .2 + .8 * klem(f / .8); g2, g1 = mellom(t, T["dytt"] + .6, T["dytt"] + 1.8), mellom(t, T["dytt"] + 3.6, T["dytt"] + 4.8); b = 1 - mellom(f, .7, 1.1); g1, g2 = g1 * b, g2 * b; az, el, av, mx, z = bane([(o.fra, -96, 5, 10.2, -.5, .42), (T["hver"], -90, 7, 10.0, -.5, .42), (T["masse"], -88, 7, 10.2, -.5, .42), (o.til, -90, 6, 14.0, -1.4, 0)], t)
-        pa, ps = A0 - Vector((KA * x * 1.35, 0, 0)), S0 + Vector((KS * x * 1.35, 0, 0)); a.g.location = pa; a.g.rotation_euler = (0, -.03 * x, 0); sat.location = ps + Vector((.05, 0, 0)); sat.rotation_euler = (0, .008 * x, 0); a.arm(min(1, 2.32 * x))   # hendene følger satellitten til armene er strake
+        pa, ps = A0 - Vector((KA * x * 1.35, 0, 0)), S0 + Vector((KS * x * 1.35, 0, 0)); a.g.location = pa; a.g.rotation_euler = (0, -.03 * x, 0); sat.location = ps + Vector((.05, 0, 0)); sat.rotation_euler = (0, .008 * x, 0); a.arm(min(1, 2.32 * x), .5 * math.sin(1.1 * x))   # hendene følger satellitten til armene er strake
         if n in ("dytt",):
             h1, h2 = puls(t, T["hver"] + 4.4, T["hver"] + 7.4, .4, .4), puls(t, T["hver"] + 2.0, T["hver"] + 4.6, .4, .4); st1, st2 = 1 + .35 * h1, 1 + .35 * h2; k = Vector((-.72, 0, .16)) + (pa - A0) * .5
             e1 = p1.sett(pa + Vector((-.1, -.75, 1.30)), Vector((-1.7 * g1, 0, 0)), st1); e2 = p2.sett(ps + Vector((-.35, -.95, 1.30)), Vector((1.7 * g2, 0, 0)), st2); s.merker = {"på astronauten": (*(e1 + Vector((.7, 0, .30))), g1), "på satellitten": (*(e2 + Vector((-.7, 0, .30))), g2)}; hl[0].data.energy = 420 * h1; hl[1].data.energy = 420 * h2
-            if t > T["masse"] + 1.8: w = mellom(t, T["masse"] + 1.8, T["masse"] + 2.6); s.merker = {"150 kg": (*(pa + Vector((0, 0, -2.2))), w), "600 kg": (*(ps + Vector((1.9, 0, -1.5))), w)}
+            if t > T["masse"] + 1.8: w = mellom(t, T["masse"] + 1.8, T["masse"] + 2.6); s.merker = {"150 kg": (*(pa + Vector((-1.75, 0, -1.25))), w), "600 kg": (*(ps + Vector((1.9, 0, -1.5))), w)}
         else: p1.sett((0, 0, 0), (0, 0, 0)); p2.sett((0, 0, 0), (0, 0, 0))
         s.se(rundt(az, el, av, (mx, 0, z)), (mx, 0, z), 40)
     return s, sett
