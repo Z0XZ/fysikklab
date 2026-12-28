@@ -26,6 +26,21 @@ DOMENE = "https://fysikklab.no/"
 DAGER_NY = 30   # brukes i js/tema.js (NY_DAGER) – endre begge steder
 
 NYTT = [
+    dict(dato="2026-12-27", type="Nytt", fag="f2", tittel="Tre nye filmer i Fysikk 2: sirkelbevegelse, GPS og ekvivalensprinsippet",
+         tekst="Hva er det som skyver deg utover i en sving? Hvorfor trenger GPS relativitetsteori? Kan du merke forskjell på å stå på jorda og å være i en rakett? Hver film varer rundt to minutter og finnes med norsk og engelsk tale og tekst.",
+         sider=[("sim/sirkelbevegelse", "Sirkelbevegelse"), ("sim/gps", "GPS"), ("sim/ekvivalensprinsippet", "Ekvivalensprinsippet")]),
+    dict(dato="2026-12-27", type="Nytt", fag="f1", tittel="Ny film i Fysikk 1: Hvor blir energien av når vogna stopper?",
+         tekst="Vi følger en vogn i en berg-og-dal-bane, først uten friksjon og så med, og helt inn til atomene i skinna. Filmen har norsk og engelsk tale og tekst.",
+         sider=[("sim/berg-og-dal", "Berg-og-dal-bane")]),
+    dict(dato="2026-12-27", type="Nytt", fag="begge", tittel="Hva skjer nå? Fem filmklipp til avstemning",
+         tekst="Klippet stanser rett før noe skjer, og elevene stemmer på mobilen. Når du viser riktig svar, går klippet videre på tavla. Klippene handler om kula på vogna, snora som ryker, fall uten luft, magneten i kobberrøret og badevekta i heisen.",
+         sider=[("opplegg/begrep-hva-skjer-naa", "Hva skjer nå? Fem filmklipp"), ("avstemning/laerer", "Avstemning i klassen")]),
+    dict(dato="2026-12-27", type="Nytt", fag="begge", tittel="13 modeller i 3D som du kan dreie med musa",
+         tekst="Høyrehåndsreglene med en hånd du kan sammenligne med din egen, ladning i magnetfelt, motoren, spolen, jordas magnetfelt, satellittbaner, hydrogenatomet, kretsen som et landskap og flere. Alle har oppgaver, løsningsforslag og tips til timen, og de virker i fullskjerm på projektoren.",
+         sider=[("sim/3d-hoyrehand", "Høyrehåndsreglene i 3D"), ("sim/3d-ladning", "Ladning i magnetfelt i 3D"), ("sim/3d-to-ledere", "To parallelle ledere i 3D"), ("sim/3d-spolefelt", "Magnetfeltet i en spole i 3D"), ("sim/3d-motor", "Likestrømsmotoren i 3D"), ("sim/3d-spole-i-felt", "Spolen i feltet i 3D"), ("sim/3d-jordas-magnetfelt", "Jordas magnetfelt i 3D"), ("sim/3d-elektrisk-felt", "Elektrisk felt i 3D"), ("sim/3d-elektromagnetisk-bolge", "Elektromagnetisk bølge i 3D"), ("sim/3d-hydrogenatomet", "Hydrogenatomet i 3D"), ("sim/3d-kretsen", "Kretsen som landskap i 3D"), ("sim/3d-konisk-pendel", "Konisk pendel og dosert sving i 3D"), ("sim/3d-satellittbane", "Satellittbaner i 3D")]),
+    dict(dato="2026-12-27", type="Rettet", fag="begge", tittel="Avstemningen blir stående i fullskjerm",
+         tekst="Før lukket fullskjermen seg når du viste resultatet eller gikk til neste spørsmål. Nå står den til du lukker den selv.",
+         sider=[("avstemning/laerer", "Avstemning i klassen")]),
     dict(dato="2026-12-27", type="Nytt", fag="f2", tittel="To nye filmer i Fysikk 2: samtidighet og ett elektron om gangen",
          tekst="Se Einsteins tog med to lyn, først fra perrongen og så fra toget, og hvorfor begge har rett. Den andre filmen viser hvordan ett og ett elektron bygger opp et stripemønster, og hvorfor stripene forsvinner når vi måler veien. Begge finnes med norsk og engelsk tale og tekst.",
          sider=[("sim/samtidighet", "Toget og lynene"), ("sim/dobbeltspalte", "Dobbeltspalte med én partikkel om gangen")]),

@@ -60,7 +60,23 @@ SIDER = dict(
  spalte=dict(tittel="Film: Hvordan kan ett og ett elektron lage et bølgemønster?", naar="Se filmen når du har gjettet og testet.", script="dobbeltspalte.js",
   bilde="Animasjon av en elektronkanon som skyter elektroner mot en vegg med to spalter. Treffene på skjermen danner striper.",
   kap=dict(apning="Spørsmålet", kuler="Kuler", bolger="Bølger", ett="Ett elektron", mange="Mange elektroner", alene="Alltid alene", sjanse="Sannsynlighet", maal="Når vi måler veien", spor="Et spor er nok", lengde="Bølgelengden", stor="Klinkekuler", husk="Oppsummering"),
-  om="Spaltene, bølgelengden og mønsteret er tegnet mye større enn de er. Treffene er trukket tilfeldig etter samme bølgemodell som i simuleringen."))
+  om="Spaltene, bølgelengden og mønsteret er tegnet mye større enn de er. Treffene er trukket tilfeldig etter samme bølgemodell som i simuleringen."),
+ utover=dict(tittel="Film: Hva er det som skyver deg utover i en sving?", naar="Se filmen når du har gjettet og testet, eller som innledning.", script="sirkel.js",
+  bilde="Animasjon av en åpen bil som svinger brått til venstre, mens den som sitter i passasjersetet, blir presset mot døra.",
+  kap=dict(apning="Spørsmålet", ovenfra="Sett ovenfra", doera="Døra skyver innover", snor="Kule i snor", kutt="Snora ryker", formel="Dobbel fart", navn="Ikke en egen kraft", dosert="Når veien heller", loop="Loopen", topp="Farten avgjør", husk="Oppsummering"),
+  om="Bevegelsen går i sakte film noen steder. Pilene viser retningen og forholdet mellom kreftene, og månen og jorda er ikke i målestokk."),
+ gps=dict(tittel="Film: Hvorfor må mobilen din kunne relativitetsteori?", naar="Se filmen før du begynner å regne, eller som oppsummering.", script="gps.js",
+  bilde="Animasjon av satellitter som sender signaler til en mobil på bakken.",
+  kap=dict(apning="Spørsmålet", signal="Klokker i rommet", flere="Flere satellitter", mikro="Ett mikrosekund", fart="Farten", hoyde="Høyden", sum="Høyden vinner", feil="Etter ett døgn", rette="Stilt på forhånd", husk="Oppsummering"),
+  om="Satellittene og klokkene er tegnet mye større enn de er, og signalene er vist ekstremt sakte. Tallene er de samme som i simuleringen."),
+ ekvivalens=dict(tittel="Film: Kan du merke forskjell på å stå på jorda og å være i en rakett?", naar="Se filmen når du har gjettet og testet.", script="ekvivalens.js",
+  bilde="Animasjon av en person i et lukket rom uten vinduer som slipper en ball.",
+  kap=dict(apning="Spørsmålet", jorda="På jorda", rakett="I en rakett", utenfra="Sett utenfra", likt="Helt likt", fall="Fritt fall", lys="Et glimt av lys", bue="En bue", jordlys="Lys på jorda", liten="Målt ved sola", husk="Oppsummering"),
+  om="Avbøyningen av lyset er tegnet ekstremt mye større enn den er. Raketten, sola og månen er ikke i målestokk."),
+ energi=dict(tittel="Film: Hvor blir energien av når vogna stopper?", naar="Se filmen når du har prøvd simuleringen med friksjon.", script="berg-og-dal.js",
+  bilde="Animasjon av en vogn som triller fram og tilbake i en dal, med stolper for energien.",
+  kap=dict(apning="Spørsmålet", ned="Fra høyde til fart", sum="Uten friksjon", topp="Høyeste topp", friksjon="Med friksjon", varme="Varmekameraet", atomer="Atomene", tall="Hvor mye?", tilbake="Hvorfor ikke tilbake?", kvalitet="Energikvalitet", husk="Oppsummering"),
+  om="Fargene i varmekameraet og vibrasjonene i metallet er sterkt overdrevet, og atomene er tegnet mye større enn de er."))
 def tid(t): return f"{int(t) // 60}:{int(t) % 60:02d}"
 def del_(f):
     m, sc, v = SIDER[f], plan(f), round(varighet(f)); inn = " " * 10

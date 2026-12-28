@@ -1,6 +1,6 @@
 # Kildefiler for begrepstestene (opplegg/begrep-*.html). Brukes av bygg.py.
 # Rediger spørsmålene her. Hvert spørsmål: (spørsmål, [(alternativ, hvorfor feil eller ""), …], riktig nr fra 1, forklaring)
-import os, sys, random
+import html, os, sys, random
 
 SETT = {}
 
@@ -1147,18 +1147,65 @@ SETT["begrep-sirkelbevegelse"] = dict(
          "Ved ekvator går du i en sirkel med radius lik jordradien én gang i døgnet. Da må kraftsummen peke inn mot sentrum: G − N = mω²R. Normalkraften, som er det vekta viser, blir derfor litt mindre enn gravitasjonskraften. Forskjellen er omtrent 0,3 %. Ved polene går du ikke i sirkel, og der er N = G."),
     ])
 
+SETT["begrep-hva-skjer-naa"] = dict(
+    tittel="Hva skjer nå? Fem filmklipp",
+    tema="Fysikk 1 og 2 · Filmklipp",
+    beskr="Fem korte animasjoner som stanser rett før noe skjer. Elevene gjetter, stemmer og ser hva som skjer: kula på vogna, snora som ryker, fall uten luft, magneten i kobberrøret og badevekta i heisen.",
+    ingress="Klippet stanser rett før noe skjer. Bestem deg for hva du tror, og velg et svar. Når du har svart riktig, ser du resten. Klipp 2 og 4 hører til Fysikk 2.",
+    laerer="La alle bestemme seg før resten vises. Poenget er at de har en forventning før de ser hva som skjer. Klippene er animasjoner som er regnet ut fra fysikkens lover, ikke opptak. Har dere utstyret, så gjør forsøket på ordentlig etterpå. ",
+    lenker='<a href="../sim/skratt-kast">Skrått kast</a>, <a href="../sim/sirkelbevegelse">Sirkelbevegelse</a>, <a href="../sim/heis">Baderomsvekt i heisen</a> og forsøket <a href="fallende-magnet">Fallende magnet</a>',
+    klipp=[("vogn", 3.3, "En vogn ruller med jevn fart mot høyre. Øverst i masta sitter en kule. Klippet stanser idet kula slippes."),
+           ("snor", 4.4, "En kule går i sirkel på et glatt bord, sett ovenfra. Klippet stanser rett før snora ryker."),
+           ("luft", 7.1, "En bowlingkule og en badeball faller i et høyt glassrør med luft. Bowlingkula lander først. Så pumpes lufta ut, og viseren på trykkmåleren går mot null. Klippet stanser idet de slippes på nytt."),
+           ("magnet", 1.9, "To like kobberrør. En magnet slippes i det venstre og et like stort stållodd uten magnetisme i det høyre. Klippet stanser idet begge har forsvunnet ned i rørene."),
+           ("heis", 2.5, "En person står på en badevekt i en heis som står stille. Vekta viser 60 kg. Klippet stanser idet heisen begynner å gå oppover.")],
+    sp=[
+        ("Vogna ruller med jevn fart. Hvor på vogna lander kula?",
+         [("Bak masta, i felt A", "Slik ville det gått hvis kula mistet farten framover idet den ble sluppet. Men ingenting bremser den."),
+          ("Ved foten av masta, i felt B", ""),
+          ("Foran masta, i felt C", "Da måtte kula fått større fart framover enn vogna. Ingen krefter skyver den framover.")], 2,
+         "Kula lander ved foten av masta. Spor i lufta viser at den følger en kastebane sett fra bakken. Kula og vogna har samme fart framover når kula slippes. I fallet virker bare tyngdekraften, og den peker rett ned. Farten framover endrer seg ikke. Sett fra bakken går kula i en bue, men sett fra vogna faller den rett ned. Fallet tar 0,575 s. På den tiden har både vogna og kula kommet 0,92 m framover, med farten 1,6 m/s. Klippet går i sakte film (40 % av virkelig fart). Vi ser bort fra luftmotstand."),
+        ("Snora ryker akkurat her. Hvilken vei går kula?",
+         [("Langs A", ""),
+          ("Langs B", "Kula har ingen fart rett ut fra sentrum når snora ryker, og ingen kraft skyver den utover."),
+          ("Langs C", "For å fortsette i en bue trenger kula en kraft på tvers av farten. Den kraften kom fra snora.")], 1,
+         "Kula går rett fram langs tangenten. Snora drar kula inn mot sentrum hele tiden, og det er det som gjør at farten skifter retning. Uten snora er summen av kreftene null. Newtons første lov sier at kula da går rett fram, altså langs tangenten i det punktet der snora røk. Bordet er uten friksjon."),
+        ("Nå er lufta pumpet ut av røret. Hvilken ball lander først?",
+         [("Bowlingkula", "I luft landet den først, men det var fordi luftmotstanden bremset badeballen. Nå er det ingen luft."),
+          ("Badeballen", "Uten luft er det ingenting som gir badeballen større akselerasjon enn bowlingkula."),
+          ("De lander samtidig", "")], 3,
+         "De faller side om side hele veien og lander samtidig. Tyngdekraften på bowlingkula er mye større, men massen er større i samme forhold. Derfor er a = G/m = g for begge. Det som skilte dem i første runde, var lufta. Fallet er 3,0 m. I luft: bowlingkula 0,78 s og badeballen 1,24 s. Uten luft: 0,78 s for begge. Badeballen veier 30 g."),
+        ("Magneten og loddet er like tunge, og kobber er ikke magnetisk. Hvem kommer først ut?",
+         [("Magneten", "Magneten får ingen ekstra kraft nedover. Endringen i fluks gir tvert imot en kraft som bremser."),
+          ("De kommer ut samtidig", "Det ville vært riktig i et plastrør. Men kobber leder strøm, og magneten beveger seg."),
+          ("Loddet", "")], 3,
+         "Loddet faller rett gjennom. Røret blir litt gjennomsiktig, og vi ser ringstrømmene rundt magneten mens den synker sakte ned. Når magneten faller, endrer fluksen seg gjennom hver ring av kobber. Det blir indusert strømmer i røret. Etter Lenz' lov virker de mot endringen, og kraften på magneten peker oppover. Den når raskt en fart der kraften oppover er like stor som tyngdekraften. Da synker den med jevn fart. Røret er 1,0 m. Loddet bruker 0,45 s og magneten omtrent 6,7 s, med farten 0,15 m/s. Farten avhenger av magneten og røret. Verdien er valgt innenfor det som er vanlig i slike forsøk."),
+        ("Heisen starter oppover. Hva viser vekta mens farten øker?",
+         [("Mer enn 60 kg", ""),
+          ("60 kg", "Det gjelder når heisen står stille eller har jevn fart. Her øker farten."),
+          ("Mindre enn 60 kg", "Det skjer når akselerasjonen peker nedover, for eksempel når heisen bremser på vei opp.")], 1,
+         "Vekta viser 69 kg mens farten øker. Når farten er jevn, viser den 60 kg igjen, selv om heisen fortsatt går oppover. Vekta måler normalkraften. Newtons andre lov gir N − G = ma, altså N = m(g + a). Det er akselerasjonen som avgjør, ikke farten. Derfor er vekta tilbake på 60 kg så snart farten er jevn. a = 1,5 m/s². N = 60 kg · (9,81 + 1,5) m/s² = 679 N. Vekta deler på 9,81 m/s² og viser 69 kg."),
+    ])
+
+def klipp(k):
+    if not k: return ""
+    navn, stopp, ser = k
+    return f'''
+    <figure class="bt-klipp" data-stopp="{stopp}"><video src="../film/klipp/{navn}.mp4" poster="../film/klipp/{navn}.webp" width="1920" height="1080" muted playsinline controls preload="metadata" aria-label="{html.escape(ser)}"></video><figcaption>{ser}</figcaption></figure>'''
+
 def side(navn, d):
     sp = []
     for i, (q, alt, r, fork) in enumerate(d["sp"]):
+        k = d.get("klipp", [None] * 99)[i]      # filmklipp: (navn, stopp i sekunder, beskrivelse)
         # Stokk alternativene (fast rekkefølge for hver side), men ikke når alle alternativene er tall
-        if not all(a[:1].isdigit() or a[:1] in "−-" for a, _ in alt):
+        if not k and not all(a[:1].isdigit() or a[:1] in "−-" for a, _ in alt):
             riktig = alt[r - 1]
             alt = alt[:]
             random.Random(f"{navn}-{i}").shuffle(alt)
             r = alt.index(riktig) + 1
         valg = "\n".join(f'      <li{f" data-hvorfor=\"{h}\"" if h else ""}>{a}</li>' for a, h in alt)
         sp.append(f"""  <li class="bt" data-riktig="{r}">
-    <p>{q}</p>
+    <p>{q}</p>{klipp(k)}
     <ol class="bt-valg">
 {valg}
     </ol>
@@ -1169,7 +1216,7 @@ beskrivelse: {d['beskr']}
 fagside: undervisningsopplegg.html
 fag: Undervisningsopplegg
 tema: {d['tema']}
-script: begrepstest.js
+script: {'klipp.js,' if 'klipp' in d else ''}begrepstest.js
 meny: undervisningsopplegg.html
 ---
 <h1>{d['tittel']}</h1>
@@ -1181,7 +1228,7 @@ meny: undervisningsopplegg.html
 
 <div class="tekst opplegg">
   <h2>Til læreren</h2>
-  <p>Spørsmålene passer som oppstart, underveis i timen eller som exit ticket. Hvert feil svar gir en kort tilbakemelding om hvorfor det er feil. Ingenting lagres, og ingen svar sendes noe sted. Poengsummen teller bare første svar på hvert spørsmål.</p>
+  <p>{d.get('laerer', '')}Spørsmålene passer som oppstart, underveis i timen eller som exit ticket. Hvert feil svar gir en kort tilbakemelding om hvorfor det er feil. Ingenting lagres, og ingen svar sendes noe sted. Poengsummen teller bare første svar på hvert spørsmål.</p>
   <p><strong>Til klassediskusjon:</strong> Bruk testen som <a href="../avstemning/laerer.html?test={navn}">avstemning i klassen</a>. Spørsmålet vises på tavla, og elevene svarer anonymt på mobilen. Du ser fordelingen, lar elevene diskutere to og to, og stemmer på nytt. Spørsmålene er laget for fysikklab.no. Se også {d['lenker']}.</p>
 </div>
 """
@@ -1189,7 +1236,7 @@ meny: undervisningsopplegg.html
 def bygg(UT):
     """Skriver én kildefil per begrepstest i mappa UT."""
     for navn, d in SETT.items():
-        assert len(d["sp"]) == 8, navn
+        assert len(d["sp"]) == (len(d["klipp"]) if "klipp" in d else 8), navn
         for q, alt, r, f in d["sp"]:
             assert 1 <= r <= len(alt)
         open(os.path.join(UT, navn + ".html"), "w", encoding="utf-8").write(side(navn, d))

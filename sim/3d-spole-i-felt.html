@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="nb">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Spolen i feltet i 3D – fysikklab.no</title>
+  <meta name="description" content="3D-modell med oppgaver i Fysikk 2: Fluksen gjennom en spole i et homogent magnetfelt. Se normalvektoren, vinkelen og arealet som feltet går gjennom.">
+  <script src="../js/tema.js"></script>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="icon" href="../favicon.ico" sizes="32x32">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png">
+  <link rel="canonical" href="https://fysikklab.no/sim/3d-spole-i-felt">
+</head>
+<body>
+  <a class="hopp" href="#innhold">Hopp til innholdet</a>
+  <header class="topp">
+    <div class="ramme">
+      <a class="logo" href="../">fysikklab<span>.no</span></a>
+      <nav aria-label="Hovedmeny"><ul class="meny">
+        <li><a href="../simuleringer" aria-current="page">Simuleringer</a></li>
+        <li><a href="../undervisningsopplegg">Undervisningsopplegg</a></li>
+        <li><a href="../programmering">Programmering</a></li>
+        <li><a href="../laerer/">Til læreren</a></li>
+      </ul></nav>
+      <button id="tema-knapp" class="tema-knapp" type="button" aria-label="Bytt mellom lys og mørk modus">
+        <svg class="ikon-sol" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9L7 7M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg>
+        <svg class="ikon-mane" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg>
+      </button>
+    </div>
+  </header>
+  <main id="innhold">
+    <section class="side sim-side">
+      <div class="ramme">
+        <p class="brodsmuler"><a href="../simuleringer">Simuleringer</a> / <a href="../simuleringer?tema=elektromagnetisk-induksjon">Fysikk 2 · Elektromagnetisk induksjon</a></p>
+        <h1>Spolen i feltet i 3D</h1>
+        <p class="ingress">Fluksen gjennom en spole er Φ = BA cos α. Men hvor er α, og hvorfor cosinus? Drei spolen, og velg «Mot feltet» for å se hvor stort areal feltet faktisk går gjennom.</p>
+
+        <figure class="sim sim-bred">
+          <div class="m3-ramme"><canvas id="m3-lerret" data-m3="spole-i-felt" role="img" aria-label="En spole i 3D mellom en nordpol og en sørpol, med feltlinjer og normalvektor."></canvas><div class="m3-vinkler" role="group" aria-label="Synsvinkel"><button class="knapp lys liten" type="button" data-vinkel="1.5,-3.2,1.9">Skrått</button><button class="knapp lys liten" type="button" data-vinkel="0,-1,.02">Langs akselen</button><button class="knapp lys liten" type="button" data-vinkel="1,-.001,.001">Mot feltet</button></div></div>
+          <dl class="sim-tall">
+            <div><dt>areal på tvers av feltet</dt><dd id="sf-areal"></dd></div>
+            <div><dt>fluks gjennom én vinding</dt><dd id="sf-fluks"></dd></div>
+            <div><dt>NΦ</dt><dd id="sf-nfluks"></dd></div>
+            <div><dt>spenning, andel av toppverdien</dt><dd id="sf-eps"></dd></div>
+          </dl>
+          <div class="sim-styring mange">
+            <label for="sf-alfa">Vinkel α mellom normalen n og feltet <output id="sf-alfa-ut" for="sf-alfa"></output><input id="sf-alfa" type="range" min="0" max="359" step="1" value="60"></label>
+            <label for="sf-b">Magnetfelt B <output id="sf-b-ut" for="sf-b"></output><input id="sf-b" type="range" min="0.05" max="0.5" step="0.01" value="0.2"></label>
+            <label for="sf-a">Areal A <output id="sf-a-ut" for="sf-a"></output><input id="sf-a" type="range" min="20" max="200" step="10" value="100"></label>
+            <label for="sf-n">Antall vindinger N <output id="sf-n-ut" for="sf-n"></output><input id="sf-n" type="range" min="1" max="200" step="1" value="50"></label>
+            <div class="sim-knapper"><button id="sf-start" class="knapp" type="button">Drei spolen</button></div>
+          </div>
+          <figcaption class="sim-hint">Den grønne flaten er sterkest farget når fluksen er stor. Spenningen gjelder når spolen dreier med jevn fart. Størrelsen på modellen endrer seg ikke når du endrer arealet.</figcaption>
+        </figure>
+
+        <section class="oppgaver" aria-labelledby="oppgaver-tittel">
+          <h2 id="oppgaver-tittel">Oppgaver</h2>
+          <ol class="oppgaveliste">
+          <li><span class="fase tipp">Gjett</span><div><p>Fluksen er størst når spolen står på tvers av feltet. Hvor stor er vinkelen α da?</p></div></li>
+          <li><span class="fase test">Test</span><div><p>Velg «Mot feltet» og dra i vinkelen. Hvordan ser spolen ut når α er 0°, 60° og 90°?</p></div></li>
+          <li><span class="fase test">Regn</span><div><p>B = 0,20 T, A = 100 cm², α = 60° og N = 50. Regn ut fluksen gjennom én vinding og gjennom hele spolen.</p></div></li>
+          <li><span class="fase forklar">Forklar</span><div><p>Fluksen blir negativ når α er mellom 90° og 270°. Hva betyr det?</p></div></li>
+          <li><span class="fase forklar">Forklar</span><div><p>Drei spolen og sammenlign fluksen med spenningen. Hvorfor er spenningen størst når fluksen er null?</p></div></li>
+          <li><span class="fase utfordring">Utfordring</span><div><p>Spolen i oppgave 3 dreier fra α = 0° til α = 90° på 0,020 s. Hvor stor er den gjennomsnittlige induserte spenningen?</p></div></li>
+          </ol>
+
+          <details class="fasit">
+            <summary>Løsningsforslag og tips til læreren</summary>
+            <ol>
+              <li>α = 0°. Vinkelen måles fra normalvektoren, ikke fra spoleplanet. Dette er en vanlig feil.</li>
+              <li>Ved 0° ser vi hele åpningen. Ved 60° ser den halvparten så stor ut, for cos 60° = 0,5. Ved 90° ser vi spolen rett fra kanten, og ingen feltlinjer går gjennom den.</li>
+              <li>Φ = BA cos α = 0,20 · 0,0100 · 0,50 Wb = 1,0 mWb. For hele spolen er NΦ = 50 mWb.</li>
+              <li>Feltet går gjennom spolen fra motsatt side, sett fra normalvektoren. Fortegnet forteller hvilken vei feltet går gjennom.</li>
+              <li>Spenningen avhenger av hvor fort fluksen endrer seg. Når α er nær 90°, endrer det synlige arealet seg raskest. Når α er nær 0°, endrer det seg nesten ikke.</li>
+              <li>ε = NΔΦ/Δt = 50 · 0,20 · 0,0100 Wb/0,020 s = 5,0 V.</li>
+            </ol>
+            <p><strong>Bruk i timen:</strong> 10–15 minutter, gjerne på storskjerm før elevene regner på fluks. Fortsett med <a href="generator">Generator</a>, som har graf og film.</p>
+          </details>
+        </section>
+      </div>
+    </section>
+  </main>
+  <footer class="bunn">
+    <div class="ramme">
+      <span>© 2026 fysikklab.no · <a href="../om-meg">Om fysikklab.no</a></span>
+      <span>Ingen innlogging, informasjonskapsler eller sporing.</span>
+    </div>
+  </footer>
+  <script src="../js/felles.js"></script>
+  <script src="../js/m3d.js"></script>
+</body>
+</html>

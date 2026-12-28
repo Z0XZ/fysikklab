@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="nb">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hva skjer nå? Fem filmklipp – fysikklab.no</title>
+  <meta name="description" content="Fem korte animasjoner som stanser rett før noe skjer. Elevene gjetter, stemmer og ser hva som skjer: kula på vogna, snora som ryker, fall uten luft, magneten i kobberrøret og badevekta i heisen.">
+  <script src="../js/tema.js"></script>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="icon" href="../favicon.ico" sizes="32x32">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png">
+  <link rel="canonical" href="https://fysikklab.no/opplegg/begrep-hva-skjer-naa">
+</head>
+<body>
+  <a class="hopp" href="#innhold">Hopp til innholdet</a>
+  <header class="topp">
+    <div class="ramme">
+      <a class="logo" href="../">fysikklab<span>.no</span></a>
+      <nav aria-label="Hovedmeny"><ul class="meny">
+        <li><a href="../simuleringer">Simuleringer</a></li>
+        <li><a href="../undervisningsopplegg" aria-current="page">Undervisningsopplegg</a></li>
+        <li><a href="../programmering">Programmering</a></li>
+        <li><a href="../laerer/">Til læreren</a></li>
+      </ul></nav>
+      <button id="tema-knapp" class="tema-knapp" type="button" aria-label="Bytt mellom lys og mørk modus">
+        <svg class="ikon-sol" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9L7 7M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg>
+        <svg class="ikon-mane" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg>
+      </button>
+    </div>
+  </header>
+  <main id="innhold">
+    <section class="side sim-side">
+      <div class="ramme">
+        <p class="brodsmuler"><a href="../undervisningsopplegg">Undervisningsopplegg</a> / Fysikk 1 og 2 · Filmklipp</p>
+        <h1>Hva skjer nå? Fem filmklipp</h1>
+        <p class="ingress">Klippet stanser rett før noe skjer. Bestem deg for hva du tror, og velg et svar. Når du har svart riktig, ser du resten. Klipp 2 og 4 hører til Fysikk 2.</p>
+
+        <ol class="bt-liste">
+          <li class="bt" data-riktig="2">
+            <p>Vogna ruller med jevn fart. Hvor på vogna lander kula?</p>
+            <figure class="bt-klipp" data-stopp="3.3"><video src="../film/klipp/vogn.mp4" poster="../film/klipp/vogn.webp" width="1920" height="1080" muted playsinline controls preload="metadata" aria-label="En vogn ruller med jevn fart mot høyre. Øverst i masta sitter en kule. Klippet stanser idet kula slippes."></video><figcaption>En vogn ruller med jevn fart mot høyre. Øverst i masta sitter en kule. Klippet stanser idet kula slippes.</figcaption></figure>
+            <ol class="bt-valg">
+              <li data-hvorfor="Slik ville det gått hvis kula mistet farten framover idet den ble sluppet. Men ingenting bremser den.">Bak masta, i felt A</li>
+              <li>Ved foten av masta, i felt B</li>
+              <li data-hvorfor="Da måtte kula fått større fart framover enn vogna. Ingen krefter skyver den framover.">Foran masta, i felt C</li>
+            </ol>
+            <details class="bt-forklaring"><summary>Svar og forklaring</summary><p><strong>Riktig svar: B.</strong> Kula lander ved foten av masta. Spor i lufta viser at den følger en kastebane sett fra bakken. Kula og vogna har samme fart framover når kula slippes. I fallet virker bare tyngdekraften, og den peker rett ned. Farten framover endrer seg ikke. Sett fra bakken går kula i en bue, men sett fra vogna faller den rett ned. Fallet tar 0,575 s. På den tiden har både vogna og kula kommet 0,92 m framover, med farten 1,6 m/s. Klippet går i sakte film (40 % av virkelig fart). Vi ser bort fra luftmotstand.</p></details>
+          </li>
+          <li class="bt" data-riktig="1">
+            <p>Snora ryker akkurat her. Hvilken vei går kula?</p>
+            <figure class="bt-klipp" data-stopp="4.4"><video src="../film/klipp/snor.mp4" poster="../film/klipp/snor.webp" width="1920" height="1080" muted playsinline controls preload="metadata" aria-label="En kule går i sirkel på et glatt bord, sett ovenfra. Klippet stanser rett før snora ryker."></video><figcaption>En kule går i sirkel på et glatt bord, sett ovenfra. Klippet stanser rett før snora ryker.</figcaption></figure>
+            <ol class="bt-valg">
+              <li>Langs A</li>
+              <li data-hvorfor="Kula har ingen fart rett ut fra sentrum når snora ryker, og ingen kraft skyver den utover.">Langs B</li>
+              <li data-hvorfor="For å fortsette i en bue trenger kula en kraft på tvers av farten. Den kraften kom fra snora.">Langs C</li>
+            </ol>
+            <details class="bt-forklaring"><summary>Svar og forklaring</summary><p><strong>Riktig svar: A.</strong> Kula går rett fram langs tangenten. Snora drar kula inn mot sentrum hele tiden, og det er det som gjør at farten skifter retning. Uten snora er summen av kreftene null. Newtons første lov sier at kula da går rett fram, altså langs tangenten i det punktet der snora røk. Bordet er uten friksjon.</p></details>
+          </li>
+          <li class="bt" data-riktig="3">
+            <p>Nå er lufta pumpet ut av røret. Hvilken ball lander først?</p>
+            <figure class="bt-klipp" data-stopp="7.1"><video src="../film/klipp/luft.mp4" poster="../film/klipp/luft.webp" width="1920" height="1080" muted playsinline controls preload="metadata" aria-label="En bowlingkule og en badeball faller i et høyt glassrør med luft. Bowlingkula lander først. Så pumpes lufta ut, og viseren på trykkmåleren går mot null. Klippet stanser idet de slippes på nytt."></video><figcaption>En bowlingkule og en badeball faller i et høyt glassrør med luft. Bowlingkula lander først. Så pumpes lufta ut, og viseren på trykkmåleren går mot null. Klippet stanser idet de slippes på nytt.</figcaption></figure>
+            <ol class="bt-valg">
+              <li data-hvorfor="I luft landet den først, men det var fordi luftmotstanden bremset badeballen. Nå er det ingen luft.">Bowlingkula</li>
+              <li data-hvorfor="Uten luft er det ingenting som gir badeballen større akselerasjon enn bowlingkula.">Badeballen</li>
+              <li>De lander samtidig</li>
+            </ol>
+            <details class="bt-forklaring"><summary>Svar og forklaring</summary><p><strong>Riktig svar: C.</strong> De faller side om side hele veien og lander samtidig. Tyngdekraften på bowlingkula er mye større, men massen er større i samme forhold. Derfor er a = G/m = g for begge. Det som skilte dem i første runde, var lufta. Fallet er 3,0 m. I luft: bowlingkula 0,78 s og badeballen 1,24 s. Uten luft: 0,78 s for begge. Badeballen veier 30 g.</p></details>
+          </li>
+          <li class="bt" data-riktig="3">
+            <p>Magneten og loddet er like tunge, og kobber er ikke magnetisk. Hvem kommer først ut?</p>
+            <figure class="bt-klipp" data-stopp="1.9"><video src="../film/klipp/magnet.mp4" poster="../film/klipp/magnet.webp" width="1920" height="1080" muted playsinline controls preload="metadata" aria-label="To like kobberrør. En magnet slippes i det venstre og et like stort stållodd uten magnetisme i det høyre. Klippet stanser idet begge har forsvunnet ned i rørene."></video><figcaption>To like kobberrør. En magnet slippes i det venstre og et like stort stållodd uten magnetisme i det høyre. Klippet stanser idet begge har forsvunnet ned i rørene.</figcaption></figure>
+            <ol class="bt-valg">
+              <li data-hvorfor="Magneten får ingen ekstra kraft nedover. Endringen i fluks gir tvert imot en kraft som bremser.">Magneten</li>
+              <li data-hvorfor="Det ville vært riktig i et plastrør. Men kobber leder strøm, og magneten beveger seg.">De kommer ut samtidig</li>
+              <li>Loddet</li>
+            </ol>
+            <details class="bt-forklaring"><summary>Svar og forklaring</summary><p><strong>Riktig svar: C.</strong> Loddet faller rett gjennom. Røret blir litt gjennomsiktig, og vi ser ringstrømmene rundt magneten mens den synker sakte ned. Når magneten faller, endrer fluksen seg gjennom hver ring av kobber. Det blir indusert strømmer i røret. Etter Lenz' lov virker de mot endringen, og kraften på magneten peker oppover. Den når raskt en fart der kraften oppover er like stor som tyngdekraften. Da synker den med jevn fart. Røret er 1,0 m. Loddet bruker 0,45 s og magneten omtrent 6,7 s, med farten 0,15 m/s. Farten avhenger av magneten og røret. Verdien er valgt innenfor det som er vanlig i slike forsøk.</p></details>
+          </li>
+          <li class="bt" data-riktig="1">
+            <p>Heisen starter oppover. Hva viser vekta mens farten øker?</p>
+            <figure class="bt-klipp" data-stopp="2.5"><video src="../film/klipp/heis.mp4" poster="../film/klipp/heis.webp" width="1920" height="1080" muted playsinline controls preload="metadata" aria-label="En person står på en badevekt i en heis som står stille. Vekta viser 60 kg. Klippet stanser idet heisen begynner å gå oppover."></video><figcaption>En person står på en badevekt i en heis som står stille. Vekta viser 60 kg. Klippet stanser idet heisen begynner å gå oppover.</figcaption></figure>
+            <ol class="bt-valg">
+              <li>Mer enn 60 kg</li>
+              <li data-hvorfor="Det gjelder når heisen står stille eller har jevn fart. Her øker farten.">60 kg</li>
+              <li data-hvorfor="Det skjer når akselerasjonen peker nedover, for eksempel når heisen bremser på vei opp.">Mindre enn 60 kg</li>
+            </ol>
+            <details class="bt-forklaring"><summary>Svar og forklaring</summary><p><strong>Riktig svar: A.</strong> Vekta viser 69 kg mens farten øker. Når farten er jevn, viser den 60 kg igjen, selv om heisen fortsatt går oppover. Vekta måler normalkraften. Newtons andre lov gir N − G = ma, altså N = m(g + a). Det er akselerasjonen som avgjør, ikke farten. Derfor er vekta tilbake på 60 kg så snart farten er jevn. a = 1,5 m/s². N = 60 kg · (9,81 + 1,5) m/s² = 679 N. Vekta deler på 9,81 m/s² og viser 69 kg.</p></details>
+          </li>
+        </ol>
+
+        <div class="tekst opplegg">
+          <h2>Til læreren</h2>
+          <p>La alle bestemme seg før resten vises. Poenget er at de har en forventning før de ser hva som skjer. Klippene er animasjoner som er regnet ut fra fysikkens lover, ikke opptak. Har dere utstyret, så gjør forsøket på ordentlig etterpå. Spørsmålene passer som oppstart, underveis i timen eller som exit ticket. Hvert feil svar gir en kort tilbakemelding om hvorfor det er feil. Ingenting lagres, og ingen svar sendes noe sted. Poengsummen teller bare første svar på hvert spørsmål.</p>
+          <p><strong>Til klassediskusjon:</strong> Bruk testen som <a href="../avstemning/laerer?test=begrep-hva-skjer-naa">avstemning i klassen</a>. Spørsmålet vises på tavla, og elevene svarer anonymt på mobilen. Du ser fordelingen, lar elevene diskutere to og to, og stemmer på nytt. Spørsmålene er laget for fysikklab.no. Se også <a href="../sim/skratt-kast">Skrått kast</a>, <a href="../sim/sirkelbevegelse">Sirkelbevegelse</a>, <a href="../sim/heis">Baderomsvekt i heisen</a> og forsøket <a href="fallende-magnet">Fallende magnet</a>.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="bunn">
+    <div class="ramme">
+      <span>© 2026 fysikklab.no · <a href="../om-meg">Om fysikklab.no</a></span>
+      <span>Ingen innlogging, informasjonskapsler eller sporing.</span>
+    </div>
+  </footer>
+  <script src="../js/felles.js"></script>
+  <script src="../js/klipp.js"></script>
+  <script src="../js/begrepstest.js"></script>
+</body>
+</html>

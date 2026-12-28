@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="nb">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Elektromagnetisk bølge i 3D – fysikklab.no</title>
+  <meta name="description" content="3D-modell med oppgaver i Fysikk 1 og 2: En elektromagnetisk bølge fra radio til røntgen. Se det elektriske og det magnetiske feltet svinge vinkelrett på hverandre.">
+  <script src="../js/tema.js"></script>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="icon" href="../favicon.ico" sizes="32x32">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png">
+  <link rel="canonical" href="https://fysikklab.no/sim/3d-elektromagnetisk-bolge">
+</head>
+<body>
+  <a class="hopp" href="#innhold">Hopp til innholdet</a>
+  <header class="topp">
+    <div class="ramme">
+      <a class="logo" href="../">fysikklab<span>.no</span></a>
+      <nav aria-label="Hovedmeny"><ul class="meny">
+        <li><a href="../simuleringer" aria-current="page">Simuleringer</a></li>
+        <li><a href="../undervisningsopplegg">Undervisningsopplegg</a></li>
+        <li><a href="../programmering">Programmering</a></li>
+        <li><a href="../laerer/">Til læreren</a></li>
+      </ul></nav>
+      <button id="tema-knapp" class="tema-knapp" type="button" aria-label="Bytt mellom lys og mørk modus">
+        <svg class="ikon-sol" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9L7 7M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg>
+        <svg class="ikon-mane" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg>
+      </button>
+    </div>
+  </header>
+  <main id="innhold">
+    <section class="side sim-side">
+      <div class="ramme">
+        <p class="brodsmuler"><a href="../simuleringer">Simuleringer</a> / <a href="../simuleringer?tema=straling-og-klima">Fysikk 1 · Stråling og klima</a></p>
+        <h1>Elektromagnetisk bølge i 3D</h1>
+        <p class="ingress">Lys, radiobølger og røntgenstråling er det samme: elektriske og magnetiske felt som svinger. Feltene står vinkelrett på hverandre og på retningen bølgen går. Drei modellen til du ser det.</p>
+
+        <figure class="sim sim-bred">
+          <div class="m3-ramme"><canvas id="m3-lerret" data-m3="embolge" role="img" aria-label="En elektromagnetisk bølge i 3D med elektrisk felt loddrett, magnetisk felt vannrett og farten langs aksen."></canvas><div class="m3-vinkler" role="group" aria-label="Synsvinkel"><button class="knapp lys liten" type="button" data-vinkel="-1.35,-2.5,1.15">Skrått</button><button class="knapp lys liten" type="button" data-vinkel="0,-1,.001">Fra siden</button><button class="knapp lys liten" type="button" data-vinkel="0,-.001,1">Ovenfra</button><button class="knapp lys liten" type="button" data-vinkel="1,-.04,.04">Mot deg</button></div></div>
+          <p id="em-maal" class="m3-tekst" aria-live="polite"></p>
+          <dl class="sim-tall">
+            <div><dt>bølgelengde λ</dt><dd id="em-lam"></dd></div>
+            <div><dt>frekvens f</dt><dd id="em-f"></dd></div>
+            <div><dt>energi per foton</dt><dd id="em-foton"></dd></div>
+            <div><dt>største magnetfelt</dt><dd id="em-b0"></dd></div>
+          </dl>
+          <div class="sim-styring mange">
+            <label for="em-type">Type stråling<select id="em-type"><option value="radio">radio (FM, 100 MHz)</option><option value="mikro">mikrobølger (ovn, 2,45 GHz)</option><option value="ir">infrarød varmestråling</option><option value="roedt">rødt lys</option><option value="groent">grønt lys</option><option value="blaatt">blått lys</option><option value="uv">ultrafiolett</option><option value="roentgen">røntgenstråling</option></select></label>
+            <label for="em-e">Største elektriske felt <output id="em-e-ut" for="em-e"></output><input id="em-e" type="range" min="1" max="10" step="0.5" value="5"></label>
+            <label for="em-pol">Drei svingeretningen <output id="em-pol-ut" for="em-pol"></output><input id="em-pol" type="range" min="0" max="90" step="5" value="0"></label>
+            <label class="avkrysning" for="em-vise"><input id="em-vise" type="checkbox" checked> Vis det elektriske feltet E</label>
+            <label class="avkrysning" for="em-visb"><input id="em-visb" type="checkbox" checked> Vis det magnetiske feltet B</label>
+            <div class="sim-knapper"><button id="em-start" class="knapp" type="button">Start</button></div>
+          </div>
+          <figcaption class="sim-hint">Pilene viser hvor sterkt feltet er langs én linje i rommet. Ingenting beveger seg opp og ned. Animasjonen er ekstremt sakte. Bølgene går like fort i figuren, som de gjør i vakuum. Feltene E og B har ulik enhet, så lengden på de to piltypene kan ikke sammenlignes.</figcaption>
+        </figure>
+
+        <section class="oppgaver" aria-labelledby="oppgaver-tittel">
+          <h2 id="oppgaver-tittel">Oppgaver</h2>
+          <ol class="oppgaveliste">
+          <li><span class="fase test">Test</span><div><p>Velg «Mot deg». Hva er vinkelen mellom E og B? Når er begge feltene null?</p></div></li>
+          <li><span class="fase tipp">Gjett</span><div><p>Hva er likt for alle typene i lista, og hva er forskjellig? Bytt mellom rødt og blått lys, og følg med på én av pilene. Når svinger den oftest?</p></div></li>
+          <li><span class="fase test">Regn</span><div><p>Grønt lys har bølgelengden 532 nm. Regn ut frekvensen, og sjekk med modellen.</p></div></li>
+          <li><span class="fase test">Regn</span><div><p>Regn ut energien til ett foton av det grønne lyset, i joule og i elektronvolt.</p></div></li>
+          <li><span class="fase forklar">Forklar</span><div><p>Røntgenstråling kan slå løs elektroner fra atomer i kroppen, men radiobølger kan ikke. Bruk energien per foton til å forklare det.</p></div></li>
+          <li><span class="fase utfordring">Utfordring</span><div><p>Polariserte solbriller slipper bare gjennom lys som svinger loddrett. Drei svingeretningen til 90°. Hvorfor demper brillene gjenskinn fra vann?</p></div></li>
+          </ol>
+
+          <details class="fasit">
+            <summary>Løsningsforslag og tips til læreren</summary>
+            <ol>
+              <li>Vinkelen er 90°. Feltene er i takt: De er størst samtidig og null samtidig.</li>
+              <li>Farten i vakuum er lik, 3,00 · 10⁸ m/s. Bølgelengden, frekvensen og energien per foton er forskjellig. Pila svinger oftest for det blå lyset: Bølgetoppene ligger tettere, og de går like fort. Kort bølgelengde gir høy frekvens, for c = λf.</li>
+              <li>f = c/λ = 3,00 · 10⁸/(532 · 10⁻⁹) Hz = 5,64 · 10¹⁴ Hz.</li>
+              <li>E = hf = 6,63 · 10⁻³⁴ · 5,64 · 10¹⁴ J = 3,74 · 10⁻¹⁹ J. Vi deler på 1,60 · 10⁻¹⁹ J/eV og får 2,3 eV.</li>
+              <li>Et røntgenfoton har omtrent 12 000 eV, og det skal bare noen få eV til for å slå løs et elektron. Et radiofoton har under en milliondels eV. Flere radiofotoner hjelper ikke, for elektronet tar normalt opp ett foton om gangen.</li>
+              <li>Lys som er reflektert fra en vannrett flate, svinger mest vannrett. Det blir stoppet i brillene, mens halvparten av det upolariserte lyset fra omgivelsene slipper gjennom.</li>
+            </ol>
+            <p><strong>Bruk i timen:</strong> 10–15 minutter. En vanlig misforståelse er at lyset beveger seg i en bølgelinje. Spør elevene hva pilene egentlig viser. Oppgavene med fotoner krever at elevene kjenner E = hf. Se også <a href="spektre">Spektre</a>.</p>
+          </details>
+        </section>
+      </div>
+    </section>
+  </main>
+  <footer class="bunn">
+    <div class="ramme">
+      <span>© 2026 fysikklab.no · <a href="../om-meg">Om fysikklab.no</a></span>
+      <span>Ingen innlogging, informasjonskapsler eller sporing.</span>
+    </div>
+  </footer>
+  <script src="../js/felles.js"></script>
+  <script src="../js/m3d.js"></script>
+</body>
+</html>

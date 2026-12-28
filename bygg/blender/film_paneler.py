@@ -164,7 +164,7 @@ ENGELSK = {"Ladd partikkel": "Charged particle", "i magnetfelt": "in a magnetic 
  "Det svarte hullet i galaksen M87": "The black hole in the galaxy M87", "6,5 milliarder solmasser": "6.5 billion solar masses", "Avstand": "Distance", "rundt 55 millioner lysår": "about 55 million light-years", "Fotografert med": "Imaged with", "radioteleskoper over hele jorda": "radio telescopes around the world", "Bildet over er vår egen beregning, ikke fotografiet.": "The image above is our own computation, not the photo.", "Inni horisonten slipper ingenting ut.": "From inside the horizon, nothing escapes.", "Utenfor bøyes lyset.": "Outside, light bends.", "Nær hullet går tiden saktere.": "Close to the hole, time runs slower.", "Slik er jorda i dag": "The Earth today", "Svart hull": "Black hole", "Utregnet bilde": "Computed image",
  "Et svart hull": "A black hole", "Unnslipningsfarten": "Escape speed", "Hvor lite må det bli?": "How small must it get?", "Suger det til seg alt?": "Does it swallow everything?", "Lyset bøyes": "Light bends", "Lys i sirkel": "Light in a circle", "Vi ser baksiden": "We see the far side", "Den ene siden er lysest": "One side is brighter", "Tiden går saktere": "Time runs slower", "35 minutter": "35 minutes", "Å falle inn": "Falling in", "Det første bildet": "The first image"}
 # ---------- Filmene fra Fysikk 1 har figurene sine i en egen fil ----------
-import film_paneler_f1 as F1_, film_paneler_ekstra as EK_, film_paneler_f2 as F2_
-for _m in (F1_, EK_, F2_):
+import film_paneler_f1 as F1_, film_paneler_ekstra as EK_, film_paneler_f2 as F2_, film_paneler_f3 as F3_
+for _m in (F1_, EK_, F2_, F3_):
     for _a, _b in ((PANEL, _m.PANEL), (KUTT, _m.KUTT), (LAPP, _m.LAPP), (MERKE, _m.MERKE), (OPPAA, _m.OPPAA), (PLAKAT, _m.PLAKAT), (CRF, _m.CRF)): _a.update(_b)
-ENGELSK = {**F2_.ENGELSK, **EK_.ENGELSK, **F1_.ENGELSK, **ENGELSK}
+ENGELSK = {**F3_.ENGELSK, **F2_.ENGELSK, **EK_.ENGELSK, **F1_.ENGELSK, **ENGELSK}

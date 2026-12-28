@@ -15,7 +15,7 @@ Kjør `--sjekk` først. Hvis den viser endringer du ikke har gjort i kildene, er
 | Kilde | Sider |
 |---|---|
 | `kilder/opplegg/*.html` | Forsøkene: sentripetalakselerasjon og heis med mobilen, e/m, videoanalyse av skrått kast, pendelens svingetid, g med mobilen, følg grafen med bevegelsessensor, Newtons andre lov med vogn og lodd, effekt i trappa, energitap i sprettball, energibevaring på skråplan, ballistisk pendel, rekyl med to vogner og ballstabelen. Fysikk 2: treff koppen, sentripetalkraft med snor, elektrisk felt i vannbad, strømvekt, induksjon med fallende magnet og Plancks konstant med lysdioder |
-| `kilder/sim/*.html` | Simuleringene e/m for elektronet og Millikans oljedråpeforsøk |
+| `kilder/sim/*.html` | Simuleringene e/m for elektronet, Millikans oljedråpeforsøk og flere, og 3D-modellene (`3d-*.html`, se «3D-modellene») |
 | `kilder/programmering/*.html` og `kilder/py/*.py` | Programmeringssidene grunnkurs, regresjon, satellittbane, elektrisk felt, energi med friksjon, rakett, Monte Carlo og Biot–Savart. `@@fil.py@@` i kilden byttes med koden i `kilder/py/`. |
 | `begrep.py` | Begrepstestene `opplegg/begrep-*.html`. Spørsmålene står i skriptet. Alternativene stokkes, men i samme rekkefølge hver gang. |
 | `repetisjon.py` | Repetisjonssidene `opplegg/repetisjon-*.html` |
@@ -58,6 +58,16 @@ meny: undervisningsopplegg.html
 
 Test alltid sidene i nettleseren etterpå, og sjekk tall i nye fasiter med Python.
 
+## 3D-modellene
+
+Sidene `sim/3d-*.html` bygges fra `kilder/sim/3d-*.html`. Lerretet har `data-m3="navn"`, og `js/m3d.js` laster da `js/m3d/navn.js`.
+
+- `js/m3d/scene.js` er felles: scene, lys, dreiing med mus og piltaster, piler, etiketter og knappene for synsvinkel. `v(x, y, z)` har z opp, som i formlene.
+- `js/m3d/three/` er three.js 0.180.0 (MIT-lisens), kopiert hit så ingenting hentes fra andre nettsteder. Importstiene er gjort relative.
+- `js/m3d/modeller/` er hånda, generatoren, bilen og jordkartet. Generatoren og bilen lages i Blender med `bygg/blender/modell3d.py`. Hånda er skåret ut av en kroppsmodell fra Blender Studio (CC0, Dan Ulrich) med `bygg/blender/hand_klipp.py`, og `bygg/blender/hand.py` bøyer fingrene og lager flat hånd, grep om en leder og grep om en spole. Kilden er på 50 MB og ligger ikke i repoet; lenken står i `hand_klipp.py`. Hendene som holder mobilen i filmen `gps`, lages også av `hand.py` (`telefon`). Filmen finner dem gjennom miljøvariabelen `TLFHAND`.
+- Fargene er de samme overalt: blå er fart og strøm, turkis er magnetfelt, rosa er elektrisk felt, oransje er kraft og lilla er normalvektor.
+- Testen `tester/m3d-nettleser.mjs` sjekker tallene mot løsningsforslagene og pilene mot kryssproduktet. En ny side må føres opp i tabellen `T` der.
+
 ## Filmene
 
 Filmene ligger i `film/`. Bildene fra Blender og lydfilene skal ikke inn i repoet. Knappene for språk og kapitler styres av `js/film.js`.
@@ -93,13 +103,21 @@ Kommandoene står øverst i hver fil. Når tidene endres, må også tidene på k
 | `foto` | `sim/fotoelektrisk` | `film_foto.py` |
 | `samtidig` | `sim/samtidighet` | `film_samtidig.py` |
 | `spalte` | `sim/dobbeltspalte` | `film_spalte.py` og `spalte_fysikk.py` (regner ut bølgen og trekker treffene) |
+| `utover` | `sim/sirkelbevegelse` | `film_utover.py` |
+| `gps` | `sim/gps` | `film_gps.py` |
+| `ekvivalens` | `sim/ekvivalensprinsippet` | `film_ekvivalens.py` |
+| `energi` | `sim/berg-og-dal` | `film_energi.py`, `film_energi_tid.py` og `energi_fysikk.py` (regner ut bevegelsen) |
 | `intro` | `spill/siste-draape` (bare på norsk, `film/draape-intro.mp4`) | `film_intro.py`, og lyden i `film_lyd.py` |
 
-1. `manus.py` er manuset for alle filmene, på norsk og engelsk. De nyeste filmene står i `manus_f1.py`, `manus_ekstra.py` og `manus_f2.py`, som `manus.py` henter inn. Endre der. Felles byggeklosser for scenene ligger i `felles_scene.py` og `f1_felles.py`, og astronauten og personene i `figurer.py`.
+1. `manus.py` er manuset for alle filmene, på norsk og engelsk. De nyeste filmene står i `manus_f1.py`, `manus_ekstra.py`, `manus_f2.py` og `manus_f3.py`, som `manus.py` henter inn. Endre der. Felles byggeklosser for scenene ligger i `felles_scene.py` og `f1_felles.py`, og astronauten og personene i `figurer.py`.
 2. `tale_elevenlabs.py --film FILM` leser den norske talen (koster tegn hos ElevenLabs, og bare setninger som er endret, leses på nytt). `film_tale.py` leser den engelske med Kokoro og skriver lengdene til `film_tale-FILM.json`. `film_plan.py` regner ut når hver scene starter.
 3. `film_motor.py` rendrer bildene i Blender. Bilder som finnes fra før, hoppes over. Jordkartet lages av `jordkart.py`, og stien settes i `JORDKART`.
-4. `film_sett.py` legger på tekst, figurer (`film_paneler.py`, `film_paneler_f1.py`, `film_paneler_ekstra.py` og `film_paneler_f2.py`) og tale, og setter sammen filmen og plakaten.
+4. `film_sett.py` legger på tekst, figurer (`film_paneler.py`, `film_paneler_f1.py`, `film_paneler_ekstra.py`, `film_paneler_f2.py` og `film_paneler_f3.py`) og tale, og setter sammen filmen og plakaten.
 5. `film_side.py` skriver filmdelen på simuleringssidene. Bygg sidene etterpå.
+
+### Klippene i «Hva skjer nå?»
+
+`opplegg/begrep-hva-skjer-naa` har fem korte klipp uten lyd, i `film/klipp/`. `klipp.py` rendrer dem, `klipp_fysikk.py` regner ut bevegelsen, og `klipp_sett.py` legger på bokstavene og lager mp4-filen. Spørsmålene og stopptidene står i `begrep.py`. `js/klipp.js` stanser klippet på stopptiden, både på siden og på tavla i avstemningen.
 
 ## Forsøkssidene
 

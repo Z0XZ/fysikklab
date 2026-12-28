@@ -58,6 +58,7 @@ if (!rask && chrome) steg.push(
   ["Tekst i spillfigurene på mobil i Chrome", () => kjor("Tekst i spillfigurene på mobil i Chrome", "node", ["spillfigurer-nettleser.mjs"])],
   ["Tallene i simuleringene mot løsningsforslagene i Chrome", () => kjor("Tallene i simuleringene mot løsningsforslagene i Chrome", "node", ["simfasit-nettleser.mjs"])],
   ["Forsøkssidene med måletabell i Chrome", () => kjor("Forsøkssidene med måletabell i Chrome", "node", ["forsok-nettleser.mjs"])],
+  ["3D-modellene i Chrome", () => kjor("3D-modellene i Chrome", "node", ["m3d-nettleser.mjs"])],
 );
 const feilet = steg.filter(([, f]) => !f()).map(([n]) => n);
 if (!rask && !chrome) console.log(`(Hoppet over nettlesertestene: fant ikke Chrome på ${CHROME}. Sett CHROME=sti.)`);

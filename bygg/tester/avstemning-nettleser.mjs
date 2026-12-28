@@ -79,6 +79,25 @@ await L.waitForSelector(".av-hode span");
 const etter = await tekst(L, ".av-hode span");
 sjekk(/Spørsmål 2 av/.test(etter), `økten fortsatte ikke på spørsmål 2 etter ny innlasting (${forste} → ${etter})`);
 
+// ---------- Filmklipp: står på tavla, ikke på mobilen, og resten kan ikke vises før svaret ----------
+{
+  const K = await side({ width: 1366, height: 768 });
+  await K.goto(`${ADR}/avstemning/laerer?test=begrep-hva-skjer-naa`);
+  await K.waitForSelector("#av-start button"); await K.click("#av-start button"); await K.waitForSelector(".av-venterom .av-stor-kode");
+  const k = await kodeI(K), e = await side({ width: 390, height: 800 });
+  await e.goto(`${ADR}/stem?k=${k.toLowerCase()}`); await K.click('[data-g="start"]');
+  await K.waitForSelector(".av-klipp video"); const rest = K.getByRole("button", { name: "Se hva som skjer" });
+  sjekk(await rest.isHidden(), "resten av klippet kan vises før svaret");
+  await K.evaluate(() => { document.querySelector(".av-klipp video").merke = 1; });
+  await vent(e, ".av-sporsmal", /kula/, "eleven ser ikke spørsmålet til klippet"); sjekk(await e.locator("video").count() === 0, "klippet vises på mobilen");
+  await e.click('[data-b="B"]'); await vent(K, ".av-antall", /1 av 1 har svart/, "læreren ser ikke svaret på klippet");
+  await K.click('[data-g="fullskjerm"]'); await K.waitForFunction(() => document.fullscreenElement);
+  await K.click('[data-g="vis"]'); sjekk(await K.evaluate(() => document.querySelector(".av-klipp video").merke === 1), "klippet lastes på nytt når siden tegnes");
+  await K.click('[data-g="fasit"]'); await K.waitForSelector(".av-forklaring"); sjekk(await rest.isVisible(), "resten av klippet kan ikke vises etter svaret");
+  sjekk(await K.evaluate(() => !!document.fullscreenElement), "fullskjermen lukkes når siden tegnes på nytt");
+  await K.click('[data-g="neste"]'); await vent(K, ".av-hode span", /Spørsmål 2 av 5/, "neste klipp kommer ikke"); sjekk(await rest.isHidden(), "resten av neste klipp vises for tidlig");
+}
+
 // ---------- Egne spørsmål og feil kode ----------
 const L2 = await side({ width: 1280, height: 900 });
 await L2.goto(`${ADR}/avstemning/laerer`);

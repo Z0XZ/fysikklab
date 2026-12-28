@@ -1,0 +1,61 @@
+tittel: Konisk pendel og dosert sving i 3D – fysikklab.no
+beskrivelse: 3D-modell med oppgaver i Fysikk 2: Kreftene på en konisk pendel og på en bil i en dosert sving, med og uten friksjon. Se at summen av kreftene peker inn mot sentrum.
+fagside: simuleringer.html
+fag: Simuleringer
+tema: <a href="../simuleringer?tema=sirkelbevegelse">Fysikk 2 · Sirkelbevegelse</a>
+script: m3d.js
+meny: simuleringer.html
+---
+<h1>Konisk pendel og dosert sving i 3D</h1>
+<p class="ingress">En kule i en snor går i en vannrett sirkel, og en bil kjører gjennom en sving som heller. Det er to ulike situasjoner, men uten friksjon danner kreftene den samme trekanten. Drei modellen og se at summen peker vannrett inn mot sentrum.</p>
+
+<figure class="sim sim-bred">
+  <div class="m3-ramme"><canvas id="m3-lerret" data-m3="konisk" role="img" aria-label="En kule i snor som går i vannrett sirkel i 3D, med piler for tyngdekraft, snordrag og kraftsum."></canvas><div class="m3-vinkler" role="group" aria-label="Synsvinkel"><button class="knapp lys liten" type="button" data-vinkel=".6,-2.8,.95">Skrått</button><button class="knapp lys liten" type="button" data-vinkel="0,-1,.03">Fra siden</button><button class="knapp lys liten" type="button" data-vinkel="0,-.03,1">Ovenfra</button></div></div>
+  <p id="kp-tekst" class="m3-tekst" aria-live="polite" hidden></p>
+  <dl class="sim-tall tre">
+    <div><dt>radius</dt><dd id="kp-rad"></dd></div>
+    <div><dt>fart</dt><dd id="kp-v"></dd></div>
+    <div><dt>omløpstid</dt><dd id="kp-t"></dd></div>
+    <div><dt><span id="kp-hva"></span></dt><dd id="kp-s"></dd></div>
+    <div><dt>kraftsum</dt><dd id="kp-f"></dd></div>
+    <div hidden><dt>friksjon R langs veien</dt><dd id="kp-frik"></dd></div>
+  </dl>
+  <div class="sim-styring mange">
+    <label for="kp-type">Situasjon<select id="kp-type"><option value="pendel">kule i snor (0,20 kg)</option><option value="bil">bil i dosert sving (1200 kg)</option></select></label>
+    <label for="kp-alfa">Vinkel α <output id="kp-alfa-ut" for="kp-alfa"></output><input id="kp-alfa" type="range" min="5" max="60" step="1" value="30"></label>
+    <label for="kp-l">Lengde på snora <output id="kp-l-ut" for="kp-l"></output><input id="kp-l" type="range" min="0.5" max="2" step="0.05" value="1"></label>
+    <label for="kp-r">Radius i svingen <output id="kp-r-ut" for="kp-r"></output><input id="kp-r" type="range" min="20" max="120" step="5" value="50"></label>
+    <label for="kp-fore">Friksjon<select id="kp-fore"><option value="ingen">uten friksjon</option><option value="torr">tørr asfalt (μ = 0,8)</option><option value="vat">våt asfalt (μ = 0,5)</option><option value="sno">snø (μ = 0,2)</option><option value="is">is (μ = 0,1)</option></select></label>
+    <label for="kp-kmt">Fart <output id="kp-kmt-ut" for="kp-kmt"></output><input id="kp-kmt" type="range" min="10" max="150" step="1" value="72"></label>
+    <label class="avkrysning" for="kp-sum"><input id="kp-sum" type="checkbox" checked> Vis kraftsummen</label>
+    <label class="avkrysning" for="kp-komp"><input id="kp-komp" type="checkbox"> Del opp kraften</label>
+    <label class="avkrysning" for="kp-fart"><input id="kp-fart" type="checkbox" checked> Vis farten</label>
+    <div class="sim-knapper"><button id="kp-start" class="knapp" type="button">Start</button></div>
+  </div>
+  <figcaption class="sim-hint">Farten er den som passer til vinkelen, og den regnes ut for deg. For bilen er det den ene farten der den ikke trenger friksjon. Velger du friksjon, kan du stille inn farten selv. Kraftpilene viser forholdet mellom kreftene. Bilen er tegnet for stor, men både bilen og kula bruker riktig tid på en runde. Friksjonstallene er omtrentlige.</figcaption>
+</figure>
+
+<section class="oppgaver" aria-labelledby="oppgaver-tittel">
+  <h2 id="oppgaver-tittel">Oppgaver</h2>
+  <ol class="oppgaveliste">
+  <li><span class="fase tipp">Gjett</span><div><p>Hvor mange krefter virker på kula? Tegn dem før du ser på modellen.</p></div></li>
+  <li><span class="fase test">Test</span><div><p>Velg «Fra siden» og del opp kraften. Hvor stor er den loddrette delen av snordraget?</p></div></li>
+  <li><span class="fase forklar">Utled</span><div><p>Vis at tan α = v²/(gr).</p></div></li>
+  <li><span class="fase test">Regn</span><div><p>Snora er 1,00 m, vinkelen er 30° og massen er 0,20 kg. Regn ut radien, farten og snordraget.</p></div></li>
+  <li><span class="fase test">Regn</span><div><p>Bytt til bilen, med radius 50 m og helling 15°. Hvilken fart trenger ikke friksjon? Avhenger den av massen?</p></div></li>
+  <li><span class="fase utfordring">Utfordring</span><div><p>Hva skjer hvis bilen i oppgave 5 kjører saktere eller fortere enn dette? Velg «våt asfalt», og finn den største farten bilen kan ha. Hvilken vei virker friksjonen da? Kan snora til kula noen gang bli helt vannrett?</p></div></li>
+  </ol>
+
+  <details class="fasit">
+    <summary>Løsningsforslag og tips til læreren</summary>
+    <ol>
+      <li>To: tyngdekraften og snordraget. Kraftsummen er ikke en egen kraft, men summen av de to.</li>
+      <li>Like stor som tyngdekraften, for kula beveger seg ikke opp eller ned: S cos α = mg.</li>
+      <li>Vannrett: S sin α = mv²/r. Loddrett: S cos α = mg. Vi deler den første likningen på den andre og får tan α = v²/(gr).</li>
+      <li>r = 1,00 m · sin 30° = 0,50 m. v = √(gr tan α) = √(9,81 · 0,50 · 0,577) m/s = 1,7 m/s. S = mg/cos α = 0,20 · 9,81/0,866 N = 2,3 N.</li>
+      <li>v = √(9,81 · 50 · tan 15°) m/s = 11,5 m/s = 41 km/h. Massen forkortes bort, så farten er den samme for en motorsykkel og en lastebil.</li>
+      <li>Kjører den saktere, må friksjonen virke oppover langs veien. Kjører den fortere, må den virke nedover. På våt asfalt er den største farten omtrent 75 km/h. Det følger av v² = gr(sin α + μ cos α)/(cos α − μ sin α). Snora kan ikke bli vannrett, for da hadde den ingen loddrett del som kunne holde kula oppe.</li>
+    </ol>
+    <p><strong>Bruk i timen:</strong> 15–20 minutter. Det viktigste er at elevene ser at kraftsummen er vannrett, ikke langs snora eller langs veien. Se også <a href="dosert-sving">Dosert sving</a>, som viser tverrsnittet av veien og regner ut største og minste fart, og filmen «Den usynlige kraften utover» på <a href="sirkelbevegelse#film">Sirkelbevegelse</a>.</p>
+  </details>
+</section>

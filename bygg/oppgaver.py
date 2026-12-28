@@ -209,6 +209,7 @@ def begrep_js():
     kjente = {k for _, k, *_ in TEMAER} | {MAALING}
     data = []
     for navn, d in b.SETT.items():
+        if "klipp" in d: continue      # spørsmålene trenger filmklippet
         fag, kap = BEGREP_KAPITTEL[navn]   # ny begrepstest? Legg den til i BEGREP_KAPITTEL
         for i, (q, alt, r, f) in enumerate(d["sp"]):
             k = kap[i] if isinstance(kap, list) else kap

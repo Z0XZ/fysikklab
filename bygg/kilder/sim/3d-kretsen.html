@@ -1,0 +1,57 @@
+tittel: Kretsen som landskap i 3D – fysikklab.no
+beskrivelse: 3D-modell med oppgaver i Fysikk 1: En strømkrets der høyden er potensialet. Se spenning, strøm og effekt i seriekobling og parallellkobling.
+fagside: simuleringer.html
+fag: Simuleringer
+tema: <a href="../simuleringer?tema=elektrisitet">Fysikk 1 · Elektrisitet</a>
+script: m3d.js
+meny: simuleringer.html
+---
+<h1>Kretsen som landskap i 3D</h1>
+<p class="ingress">Spenning kan være vanskelig å se for seg. Her er kretsen bygd som et landskap: Høyden viser potensialet. Batteriet løfter ladningene opp, og i motstandene går det nedover igjen. Bytt mellom seriekobling og parallellkobling.</p>
+
+<figure class="sim sim-bred">
+  <div class="m3-ramme"><canvas id="m3-lerret" data-m3="kretslandskap" role="img" aria-label="En elektrisk krets i 3D der høyden viser potensialet, med kuler som viser ladningene."></canvas><div class="m3-vinkler" role="group" aria-label="Synsvinkel"><button class="knapp lys liten" type="button" data-vinkel=".75,-2.7,1.55">Skrått</button><button class="knapp lys liten" type="button" data-vinkel="0,-1,.12">Fra siden</button><button class="knapp lys liten" type="button" data-vinkel="0,-.05,1">Ovenfra</button></div></div>
+  <dl class="sim-tall tre">
+    <div><dt>strøm fra batteriet</dt><dd id="kl-i"></dd></div>
+    <div><dt>strøm i R₁</dt><dd id="kl-i1"></dd></div>
+    <div><dt>strøm i R₂</dt><dd id="kl-i2"></dd></div>
+    <div><dt>spenning over R₁</dt><dd id="kl-u1"></dd></div>
+    <div><dt>spenning over R₂</dt><dd id="kl-u2"></dd></div>
+    <div><dt>effekt fra batteriet</dt><dd id="kl-p"></dd></div>
+  </dl>
+  <div class="sim-styring mange">
+    <label for="kl-type">Kobling<select id="kl-type"><option value="serie">seriekobling</option><option value="parallell">parallellkobling</option></select></label>
+    <label for="kl-u">Batterispenning U <output id="kl-u-ut" for="kl-u"></output><input id="kl-u" type="range" min="1" max="12" step="0.5" value="9"></label>
+    <label for="kl-r1">Motstand R₁ <output id="kl-r1-ut" for="kl-r1"></output><input id="kl-r1" type="range" min="1" max="20" step="1" value="4"></label>
+    <label for="kl-r2">Motstand R₂ <output id="kl-r2-ut" for="kl-r2"></output><input id="kl-r2" type="range" min="1" max="20" step="1" value="2"></label>
+    <div class="sim-knapper"><button id="kl-start" class="knapp" type="button">Start</button></div>
+  </div>
+  <figcaption class="sim-hint">Hver kule er en positiv ladning på 1 C. Strømmen i ampere er tallet på kuler som går forbi hvert sekund. En bred bakke er en motstand med liten resistans. Kulene går med jevn fart ned bakken, for i motstanden blir energien til varme hele veien. Batteriet og ledningene har ingen resistans i modellen. I virkeligheten er det elektroner som går motsatt vei, og de beveger seg mye saktere.</figcaption>
+</figure>
+
+<section class="oppgaver" aria-labelledby="oppgaver-tittel">
+  <h2 id="oppgaver-tittel">Oppgaver</h2>
+  <ol class="oppgaveliste">
+  <li><span class="fase test">Test</span><div><p>Start med seriekoblingen. Hvor mye høyde mister ladningene til sammen i de to motstandene?</p></div></li>
+  <li><span class="fase tipp">Gjett</span><div><p>Blir strømmen mindre etter at den har gått gjennom R₁? Se på kulene før og etter.</p></div></li>
+  <li><span class="fase test">Regn</span><div><p>Seriekobling med U = 9,0 V, R₁ = 4,0 Ω og R₂ = 2,0 Ω. Regn ut strømmen og spenningen over hver motstand.</p></div></li>
+  <li><span class="fase test">Regn</span><div><p>Bytt til parallellkobling med de samme verdiene. Regn ut strømmen i hver motstand og fra batteriet. Tell så kulene som går ned gjennom R₁ på 10 sekunder. Stemmer det?</p></div></li>
+  <li><span class="fase forklar">Forklar</span><div><p>Hvorfor er bakkene like høye i parallellkoblingen, og hvorfor går det flest kuler der bakken er bred? Hva skjer med strømmen i R₁ når du endrer R₂?</p></div></li>
+  <li><span class="fase forklar">Forklar</span><div><p>Hvor går energien som ladningene mister på vei ned?</p></div></li>
+  <li><span class="fase utfordring">Utfordring</span><div><p>En bil som ruller ned en bakke, får større og større fart. Kulene her gjør ikke det. Hva mangler i sammenligningen med tyngdekraften?</p></div></li>
+  </ol>
+
+  <details class="fasit">
+    <summary>Løsningsforslag og tips til læreren</summary>
+    <ol>
+      <li>Like mye som batteriet løfter dem. Spenningene over motstandene blir til sammen batterispenningen: U = U₁ + U₂. Det er Kirchhoffs andre lov.</li>
+      <li>Nei. Strømmen er like stor overalt i en seriekobling. Det er energien per ladning som blir mindre, ikke strømmen.</li>
+      <li>I = U/(R₁ + R₂) = 9,0/6,0 A = 1,5 A. U₁ = R₁I = 6,0 V og U₂ = R₂I = 3,0 V.</li>
+      <li>Begge har spenningen 9,0 V. I₁ = 9,0/4,0 A = 2,25 A og I₂ = 9,0/2,0 A = 4,5 A. Fra batteriet går det 6,75 A. Det er Kirchhoffs første lov. På 10 s går det 2,25 A · 10 s = 22,5 C gjennom R₁, altså 22 eller 23 kuler.</li>
+      <li>Begge motstandene er koblet til de samme to nivåene, så spenningen er lik. Den brede bakken har minst resistans, og I = U/R gir størst strøm der. Er resistansene like, blir strømmene også like. Strømmen i R₁ endrer seg ikke når R₂ endres. Derfor kan du slå av én lampe hjemme uten at de andre påvirkes.</li>
+      <li>Den blir til varme i motstanden. Effekten er P = UI. I seriekoblingen i oppgave 3 er den 9,0 V · 1,5 A = 13,5 W til sammen.</li>
+      <li>I motstanden støter elektronene hele tiden mot ionene i metallet og gir fra seg energi. Det tilsvarer en bakke med så mye friksjon at farten er konstant. Da blir all den potensielle energien til varme.</li>
+    </ol>
+    <p><strong>Bruk i timen:</strong> 15–20 minutter. Modellen er nyttig mot forestillingen om at strøm «brukes opp». Spørsmålet i oppgave 2 passer til en avstemning. Bredden på bakkene er proporsjonal med 1/R, akkurat som tverrsnittet av en leder: R = ρl/A. Se også <a href="kretsbygger">Kretsbyggeren</a>.</p>
+  </details>
+</section>

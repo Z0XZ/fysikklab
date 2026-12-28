@@ -1,0 +1,56 @@
+tittel: Hydrogenatomet i 3D – fysikklab.no
+beskrivelse: 3D-modell med oppgaver i Fysikk 1 og 2: Hydrogenatomet i kvantefysikken. Se hvor elektronet kan bli funnet i ulike tilstander, og sammenlign med Bohrs modell.
+fagside: simuleringer.html
+fag: Simuleringer
+tema: <a href="../simuleringer?tema=atommodeller">Fysikk 1 · Atommodeller</a>
+script: m3d.js
+meny: simuleringer.html
+---
+<h1>Hydrogenatomet i 3D</h1>
+<p class="ingress">I Bohrs modell går elektronet i bane rundt kjernen. Kvantefysikken sier noe annet: Vi kan bare regne ut hvor sannsynlig det er å finne elektronet på et sted. Hver prikk er ett mulig funn. Mange prikker tett sammen betyr stor sannsynlighet.</p>
+
+<figure class="sim sim-bred">
+  <div class="m3-ramme"><canvas id="m3-lerret" data-m3="orbital" role="img" aria-label="En sky av prikker i 3D rundt en atomkjerne som viser hvor elektronet i et hydrogenatom kan bli funnet."></canvas><div class="m3-vinkler" role="group" aria-label="Synsvinkel"><button class="knapp lys liten" type="button" data-vinkel="1.3,-2.7,1.1">Skrått</button><button class="knapp lys liten" type="button" data-vinkel="0,-1,.001">Fra siden</button><button class="knapp lys liten" type="button" data-vinkel="0,-.001,1">Ovenfra</button></div></div>
+  <dl class="sim-tall">
+    <div><dt>energi</dt><dd id="ho-en"></dd></div>
+    <div><dt>mest sannsynlige avstand</dt><dd id="ho-rt"></dd></div>
+    <div><dt>radius i Bohrs modell</dt><dd id="ho-rb"></dd></div>
+    <div><dt>sannsynlighet innenfor r</dt><dd id="ho-inni"></dd></div>
+  </dl>
+  <div class="sim-styring mange">
+    <label for="ho-type">Tilstand<select id="ho-type"><option value="1s">1s, grunntilstanden (n = 1)</option><option value="2s">2s (n = 2)</option><option value="2p">2p (n = 2)</option><option value="3s">3s (n = 3)</option><option value="3p">3p (n = 3)</option><option value="3d">3d, rund om aksen (n = 3)</option><option value="3dxy">3d, fire blader (n = 3)</option></select></label>
+    <label for="ho-skala">Størrelse på figuren<select id="ho-skala"><option value="tilpass">tilpasset tilstanden</option><option value="lik">samme målestokk for alle</option></select></label>
+    <label for="ho-n">Antall prikker <output id="ho-n-ut" for="ho-n"></output><input id="ho-n" type="range" min="1000" max="40000" step="1000" value="12000"></label>
+    <label for="ho-zoom">Avstand til kjernen <output id="ho-zoom-ut" for="ho-zoom"></output><input id="ho-zoom" type="range" min="0" max="100" step="1" value="80"></label>
+    <label for="ho-visning">Vis<select id="ho-visning"><option value="hel">hele skyen</option><option value="bit">skyen med en firedel skåret bort</option><option value="snitt">bare et tynt snitt gjennom kjernen</option></select></label>
+    <label for="ho-r">Radius r <output id="ho-r-ut" for="ho-r"></output><input id="ho-r" type="range" min="10" max="1200" step="10" value="50"></label>
+    <label class="avkrysning" for="ho-tomt"><input id="ho-tomt" type="checkbox"> Vis hvor elektronet aldri blir funnet</label>
+    <label class="avkrysning" for="ho-bohr"><input id="ho-bohr" type="checkbox"> Vis banen i Bohrs modell</label>
+  </div>
+  <figcaption class="sim-hint">Prikkene er trukket tilfeldig etter løsningen av Schrödingerligningen for hydrogen. De viser ikke mange elektroner, og heller ikke en bane. Det er mange tenkte målinger av det samme elektronet. Kjernen er tegnet mye for stor. Var banen i Bohrs modell så stor som en fotballbane, ville kjernen vært på størrelse med et knappenålshode.</figcaption>
+</figure>
+
+<section class="oppgaver" aria-labelledby="oppgaver-tittel">
+  <h2 id="oppgaver-tittel">Oppgaver</h2>
+  <ol class="oppgaveliste">
+  <li><span class="fase test">Test</span><div><p>Start med 1 000 prikker og øk antallet. Hva forteller prikkene om hvor elektronet er?</p></div></li>
+  <li><span class="fase test">Undersøk</span><div><p>Slå på banen i Bohrs modell for 1s. Hva stemmer med prikkene, og hva stemmer ikke?</p></div></li>
+  <li><span class="fase test">Undersøk</span><div><p>Still inn radien r, og finn sannsynligheten for at elektronet i 1s er nærmere kjernen enn 50 pm. I hvilken avstand er sannsynligheten 90 %?</p></div></li>
+  <li><span class="fase test">Regn</span><div><p>Velg 1s, 2s og 3s med «samme målestokk for alle». Sammenlign størrelsen og energien. Kontroller at energien følger E = −13,6 eV/n².</p></div></li>
+  <li><span class="fase forklar">Forklar</span><div><p>Elektronet går fra n = 2 til n = 1. Hvor stor energi får fotonet?</p></div></li>
+  <li><span class="fase utfordring">Utfordring</span><div><p>Velg 2p og skjær bort en firedel av skyen. Finnes det steder der elektronet aldri blir funnet? Velg 2s, gå nærmere kjernen og finn et slikt område der også. Kryss til slutt av for «Vis hvor elektronet aldri blir funnet», og se om du hadde rett.</p></div></li>
+  </ol>
+
+  <details class="fasit">
+    <summary>Løsningsforslag og tips til læreren</summary>
+    <ol>
+      <li>Hver prikk er et tilfeldig funn, men mange prikker viser et mønster: Elektronet blir oftest funnet nær kjernen. Vi kan ikke si hvor det er før vi måler.</li>
+      <li>Den mest sannsynlige avstanden er 53 pm, akkurat radien i Bohrs modell. Men elektronet kan også bli funnet nærmere og lenger ute, og i alle retninger. Det følger ikke en bane.</li>
+      <li>Den er 29 % innenfor 50 pm. Innenfor omtrent 140 pm er den 90 %.</li>
+      <li>Atomet blir mye større når n øker. Energien er −13,6 eV, −3,4 eV og −1,5 eV.</li>
+      <li>−3,4 eV − (−13,6 eV) = 10,2 eV. Det er en ultrafiolett linje i hydrogenspekteret.</li>
+      <li>I 2p er sannsynligheten null i hele planet på tvers av aksen, midt mellom de to delene. I 2s er sannsynligheten null på et kuleskall med radius to bohrradier, omtrent 106 pm. Nær skallet er det svært få prikker, så det ser ut som et tomrom.</li>
+    </ol>
+    <p><strong>Bruk i timen:</strong> 15–20 minutter. I Fysikk 1 viser modellen at Bohrs atommodell har grenser. I Fysikk 2 passer den til kvantefysikken og usikkerhet. Navnene på orbitalene er ikke pensum. Med «Avstand til kjernen» kan du gå helt inn i skyen. Se også <a href="bohr-spekter">Bohrs atommodell og spektre</a>.</p>
+  </details>
+</section>

@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="nb">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Elektrisk felt i 3D – fysikklab.no</title>
+  <meta name="description" content="3D-modell med oppgaver i Fysikk 2: Feltlinjer og ekvipotensialflater rundt to punktladninger, og feltet i et punkt som vektorsum.">
+  <script src="../js/tema.js"></script>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="icon" href="../favicon.ico" sizes="32x32">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png">
+  <link rel="canonical" href="https://fysikklab.no/sim/3d-elektrisk-felt">
+</head>
+<body>
+  <a class="hopp" href="#innhold">Hopp til innholdet</a>
+  <header class="topp">
+    <div class="ramme">
+      <a class="logo" href="../">fysikklab<span>.no</span></a>
+      <nav aria-label="Hovedmeny"><ul class="meny">
+        <li><a href="../simuleringer" aria-current="page">Simuleringer</a></li>
+        <li><a href="../undervisningsopplegg">Undervisningsopplegg</a></li>
+        <li><a href="../programmering">Programmering</a></li>
+        <li><a href="../laerer/">Til læreren</a></li>
+      </ul></nav>
+      <button id="tema-knapp" class="tema-knapp" type="button" aria-label="Bytt mellom lys og mørk modus">
+        <svg class="ikon-sol" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9L7 7M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg>
+        <svg class="ikon-mane" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg>
+      </button>
+    </div>
+  </header>
+  <main id="innhold">
+    <section class="side sim-side">
+      <div class="ramme">
+        <p class="brodsmuler"><a href="../simuleringer">Simuleringer</a> / <a href="../simuleringer?tema=elektriske-felt-og-krefter">Fysikk 2 · Elektriske felt og krefter</a></p>
+        <h1>Elektrisk felt i 3D</h1>
+        <p class="ingress">I boka er feltlinjene tegnet på et flatt ark, men feltet fyller hele rommet. Drei modellen og se linjene stråle ut i alle retninger. Slå på punktet P for å legge sammen feltene fra to ladninger.</p>
+
+        <figure class="sim sim-bred">
+          <div class="m3-ramme"><canvas id="m3-lerret" data-m3="elfelt" role="img" aria-label="To ladninger i 3D med elektriske feltlinjer i rommet rundt."></canvas><div class="m3-vinkler" role="group" aria-label="Synsvinkel"><button class="knapp lys liten" type="button" data-vinkel="-.5,-2.7,1">Skrått</button><button class="knapp lys liten" type="button" data-vinkel="0,-1,.001">Fra siden</button><button class="knapp lys liten" type="button" data-vinkel="-1,-.001,.12">Langs aksen</button></div></div>
+          <dl class="sim-tall">
+            <div><dt>felt fra ladning 1, E₁</dt><dd id="ef-e1"></dd></div>
+            <div><dt>felt fra ladning 2, E₂</dt><dd id="ef-e2"></dd></div>
+            <div><dt>samlet felt E</dt><dd id="ef-e"></dd></div>
+            <div><dt>potensial i P</dt><dd id="ef-v"></dd></div>
+          </dl>
+          <div class="sim-styring mange">
+            <label for="ef-q1">Ladning 1 (venstre) <output id="ef-q1-ut" for="ef-q1"></output><input id="ef-q1" type="range" min="-3" max="3" step="1" value="3"></label>
+            <label for="ef-q2">Ladning 2 (høyre) <output id="ef-q2-ut" for="ef-q2"></output><input id="ef-q2" type="range" min="-3" max="3" step="1" value="-3"></label>
+            <label for="ef-d">Avstand mellom ladningene <output id="ef-d-ut" for="ef-d"></output><input id="ef-d" type="range" min="2" max="8" step="0.5" value="6"></label>
+            <label class="avkrysning" for="ef-linjer"><input id="ef-linjer" type="checkbox" checked> Vis feltlinjer</label>
+            <label class="avkrysning" for="ef-flater"><input id="ef-flater" type="checkbox"> Vis ekvipotensialflater</label>
+            <label class="avkrysning" for="ef-p"><input id="ef-p" type="checkbox"> Vis feltet i punktet P</label>
+            <label for="ef-x">P: avstand mot høyre <output id="ef-x-ut" for="ef-x"></output><input id="ef-x" type="range" min="-6" max="6" step="0.5" value="0"></label>
+            <label for="ef-z">P: avstand oppover <output id="ef-z-ut" for="ef-z"></output><input id="ef-z" type="range" min="-4" max="4" step="0.5" value="3"></label>
+          </div>
+          <figcaption class="sim-hint">P måles fra midtpunktet mellom ladningene. På en ekvipotensialflate er potensialet det samme overalt. Røde flater har positivt potensial, og blå har negativt.</figcaption>
+        </figure>
+
+        <section class="oppgaver" aria-labelledby="oppgaver-tittel">
+          <h2 id="oppgaver-tittel">Oppgaver</h2>
+          <ol class="oppgaveliste">
+          <li><span class="fase test">Test</span><div><p>Sett ladning 2 til 0. Hvilken form har feltet og ekvipotensialflatene rundt én ladning?</p></div></li>
+          <li><span class="fase tipp">Gjett</span><div><p>To like ladninger står ved siden av hverandre. Hvordan er feltet midt mellom dem? Sett begge til +3 nC og sjekk.</p></div></li>
+          <li><span class="fase forklar">Forklar</span><div><p>Slå på ekvipotensialflatene. Hvilken vinkel danner de med feltlinjene, og hvorfor?</p></div></li>
+          <li><span class="fase test">Regn</span><div><p>Ladningene er +3,0 nC og −3,0 nC med 6,0 cm avstand. P er 3,0 cm rett over midtpunktet. Regn ut det samlede feltet, og sjekk med modellen.</p></div></li>
+          <li><span class="fase forklar">Forklar</span><div><p>Potensialet i P i oppgave 4 er null, men feltet er ikke null. Hvordan er det mulig?</p></div></li>
+          <li><span class="fase utfordring">Utfordring</span><div><p>Sett ladningene til +3 nC og −1 nC. Finn et punkt på linja gjennom ladningene der feltet er null. Regn det også ut.</p></div></li>
+          </ol>
+
+          <details class="fasit">
+            <summary>Løsningsforslag og tips til læreren</summary>
+            <ol>
+              <li>Feltlinjene går rett ut i alle retninger, og ekvipotensialflatene er kuler med ladningen i midten.</li>
+              <li>Feltet er null. Feltene fra de to ladningene er like store og motsatt rettet. Feltlinjene bøyer av fra midten.</li>
+              <li>De står vinkelrett på hverandre. Flytter vi en ladning langs flaten, endrer ikke den potensielle energien seg. Da gjør feltet ikke noe arbeid, og kraften må stå vinkelrett på flaten.</li>
+              <li>Avstanden til hver ladning er 3,0 cm · √2 = 4,24 cm. E₁ = E₂ = 8,99 · 10⁹ · 3,0 · 10⁻⁹/0,0424² N/C = 15,0 kN/C. De loddrette delene opphever hverandre. E = 2 · 15,0 · cos 45° kN/C = 21 kN/C, rettet mot den negative ladningen.</li>
+              <li>Potensialene fra de to ladningene er like store med motsatt fortegn. Feltet forteller hvor raskt potensialet endrer seg, og det endrer seg når vi går fra den ene ladningen mot den andre.</li>
+              <li>Punktet ligger utenfor den minste ladningen. Med avstanden x fra den negative er 3/(x + 6,0)² = 1/x², så x = 6,0/(√3 − 1) cm = 8,2 cm. I modellen kommer P bare 6 cm fra midten. Sett avstanden til 3,0 cm: Da er x = 4,1 cm, og punktet ligger 5,6 cm til høyre for midten.</li>
+            </ol>
+            <p><strong>Bruk i timen:</strong> 15–20 minutter. La elevene tegne feltet i planet først, og spør så hvordan det ser ut bak arket. Se også <a href="elektrisk-felt">2D-simuleringen</a>.</p>
+          </details>
+        </section>
+      </div>
+    </section>
+  </main>
+  <footer class="bunn">
+    <div class="ramme">
+      <span>© 2026 fysikklab.no · <a href="../om-meg">Om fysikklab.no</a></span>
+      <span>Ingen innlogging, informasjonskapsler eller sporing.</span>
+    </div>
+  </footer>
+  <script src="../js/felles.js"></script>
+  <script src="../js/m3d.js"></script>
+</body>
+</html>

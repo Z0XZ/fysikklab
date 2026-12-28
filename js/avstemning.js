@@ -42,6 +42,7 @@
         alt: [...li.querySelectorAll(".bt-valg > li")].map((x) => x.innerHTML),
         riktig: BOKST[Number(li.dataset.riktig) - 1],
         forklaring: f ? f.innerHTML.trim() : "",
+        klipp: li.querySelector(".bt-klipp"),      // filmklipp på tavla (js/klipp.js). Mobilene viser bare spørsmålet.
       };
     });
     return (testCache[test] = { tittel, sp });
@@ -290,7 +291,7 @@
       if (t.startet === false) { tegnVenterom(); return; }
       const harR2 = t.runde === 2, tall = sp && sp.type === "tall";
       const fasitTekst = tall ? `<strong>Fasit: ${sp.fasit}</strong> <span class="jk-dempet">(${sp.d.sif} gjeldende siffer)</span>` : `<strong>Riktig svar: ${t.fasit}.</strong>`;
-      okt.innerHTML = `<div class="av-panel">
+      okt.innerHTML = `<div class="av-panel${sp && sp.klipp ? " har-klipp" : ""}">
         <div class="av-kode-boks">
           <button type="button" class="av-qr-liten" title="Vis QR-koden stort">${qrSvg}</button>
           <div><span class="av-ga-til">Gå til <strong>fysikklab.no/stem</strong></span>
@@ -300,7 +301,7 @@
           <span>${test ? esc(navn()) + " · " : ""}${sp && sp.hode ? esc(sp.hode) + " · " : ""}Spørsmål ${t.spm + 1}${n ? " av " + n : ""}${harR2 ? " · <strong>runde 2</strong>" : ""}</span>
           <span class="av-antall" aria-live="polite"></span>
         </div>
-        ${sp ? `<div class="av-sporsmal">${sp.tekst}</div>` : `<p class="av-sporsmal av-eget">Vis spørsmålet på tavla. Elevene svarer med bokstavene.</p>`}
+        ${sp ? `<div class="av-sporsmal">${sp.tekst}</div>${sp.klipp ? '<div class="av-klipp"></div>' : ""}` : `<p class="av-sporsmal av-eget">Vis spørsmålet på tavla. Elevene svarer med bokstavene.</p>`}
         ${tall ? `<p class="av-svar-i">Elevene skriver svaret som et tall${enhetVis(sp) ? ` i <strong>${esc(enhetVis(sp))}</strong>` : ""}.</p>` : ""}
         <div class="av-resultat"></div>
         ${t.fasit && sp && (sp.forklaring || tall) ? `<div class="av-forklaring">${fasitTekst} ${sp.forklaring}</div>` : ""}
@@ -318,9 +319,25 @@
           <button type="button" class="knapp lys" data-g="avslutt">Avslutt</button>
         </div>
       </div>`;
+      if (sp && sp.klipp) tegnKlipp(t, sp);
       tegnTall();
       okt.querySelector(".av-qr-liten").onclick = storQR;
       kobleKnapper(t, sp);
+    }
+    // Klippet er det samme elementet hver gang siden tegnes på nytt, så det står der det sto. Resten vises når svaret vises.
+    const klippVist = new Map();
+    function tegnKlipp(t, sp) {
+      const plass = okt.querySelector(".av-klipp");
+      let k = klippVist.get(sp);
+      if (!k) {
+        const fig = document.importNode(sp.klipp, true), v = fig.querySelector("video");
+        for (const a of ["src", "poster"]) v.setAttribute(a, new URL(sp.klipp.querySelector("video").getAttribute(a), ROT + "opplegg/").href);
+        klippVist.set(sp, k = { fig, styr: KLIPP.koble(fig), fasit: null });
+      }
+      plass.append(k.fig);
+      if (t.fasit && !k.fasit) { k.styr.laasOpp(); if (k.sett) k.styr.resten(); }
+      if (!t.fasit && k.fasit) k.styr.laas();
+      k.fasit = t.fasit; k.sett = true;
     }
     function kobleKnapper(t, sp) {
       for (const k of okt.querySelectorAll("[data-g]")) {
@@ -338,10 +355,11 @@
             styr({ spm: ny, runde: 1, aapen: true, fasit: null, ...(test ? { antall: antallFor(test.sp[ny]) } : {}) });
           }
           if (g === "fullskjerm") {
-            const el = okt.querySelector(".av-panel");
+            const el = okt;      // rammen, ikke panelet: panelet tegnes på nytt ved hvert trykk, og da ville fullskjermen lukket seg
             if (document.fullscreenElement) document.exitFullscreen(); else if (el.requestFullscreen) el.requestFullscreen();
           }
           if (g === "avslutt" && confirm("Avslutte avstemningen? Elevene kan ikke svare mer.")) {
+            if (document.fullscreenElement) document.exitFullscreen();
             styr({ aapen: false }); if (stopp) stopp();
             lagre(sessionStorage, "fl-avstemning", null); s = null;
             okt.hidden = true; okt.innerHTML = ""; start.hidden = false;
@@ -430,7 +448,7 @@
       }
       const sp = test ? test.sp[t.spm] : null;
       const hode = `<p class="av-hode"><span>Spørsmål ${t.spm + 1}${test ? " av " + test.sp.length : ""}${t.runde === 2 ? " · runde 2" : ""}</span><span class="jk-dempet">Kode ${esc(kode)}</span></p>
-        ${sp ? `<div class="av-sporsmal">${sp.tekst}</div>` : '<p class="av-sporsmal av-eget">Se spørsmålet på tavla.</p>'}`;
+        ${sp ? `<div class="av-sporsmal">${sp.tekst}</div>${sp.klipp ? '<p class="jk-dempet">Se klippet på tavla.</p>' : ""}` : '<p class="av-sporsmal av-eget">Se spørsmålet på tavla.</p>'}`;
       if (sp && sp.type === "tall") { tegnTall(sp, hode); return; }
       const mitt = hent(sessionStorage, nokkel());
       const kan = t.aapen && !t.fasit;

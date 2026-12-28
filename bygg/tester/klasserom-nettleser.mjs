@@ -90,6 +90,7 @@ await Promise.all(Object.entries(VISNINGER).filter(([n]) => !vis || vis.includes
           await p.locator(".fs-topp button").click(); await p.waitForTimeout(150);
           feil(await p.locator(".fullskjerm").count() === 0, "fullskjermen ble ikke avsluttet");
           await p.setViewportSize({ width: 900, height: 800 }); await p.waitForTimeout(150);
+          await p.waitForFunction(() => !document.querySelector(".sim.spalter"), null, { timeout: 5000 }).catch(() => {});   // 3D-sidene bruker litt tid når maskinen er opptatt
           const na = await p.evaluate(rekkefolge), html = await p.evaluate(async ([f]) => {
             const d = new DOMParser().parseFromString(await (await fetch(location.href)).text(), "text/html");
             return new Function("document", `return (${f})()`)(d);

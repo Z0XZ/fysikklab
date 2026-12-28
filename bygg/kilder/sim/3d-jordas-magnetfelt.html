@@ -1,0 +1,54 @@
+tittel: Jordas magnetfelt i 3D – fysikklab.no
+beskrivelse: 3D-modell med oppgaver i Fysikk 2: Jordas magnetfelt som en dipol. Se hvor sterkt feltet er, og hvor bratt det går ned i bakken, i Norge og andre steder.
+fagside: simuleringer.html
+fag: Simuleringer
+tema: <a href="../simuleringer?tema=magnetiske-felt-og-krefter">Fysikk 2 · Magnetiske felt og krefter</a>
+script: m3d.js
+meny: simuleringer.html
+---
+<h1>Jordas magnetfelt i 3D</h1>
+<p class="ingress">Kompassnåla peker mot nord, men magnetfeltet går ikke langs bakken. I Norge peker det bratt ned i jorda. Flytt målepunktet rundt på kloden og se hvordan feltet endrer seg.</p>
+
+<figure class="sim sim-bred">
+  <div class="m3-ramme"><canvas id="m3-lerret" data-m3="jordfelt" role="img" aria-label="Jordkloden i 3D med magnetiske feltlinjer, jordaksen og den magnetiske aksen."></canvas><div class="m3-vinkler" role="group" aria-label="Synsvinkel"><button class="knapp lys liten" type="button" data-vinkel="1.1,-2.4,.9">Skrått</button><button class="knapp lys liten" type="button" data-vinkel="0,-1,.001">Fra siden</button><button class="knapp lys liten" type="button" data-vinkel="0,-.001,1">Over nordpolen</button></div></div>
+  <dl class="sim-tall">
+    <div><dt>feltstyrke</dt><dd id="jf-st"></dd></div>
+    <div><dt>vannrett del</dt><dd id="jf-h"></dd></div>
+    <div><dt>vinkel med bakken</dt><dd id="jf-i"></dd></div>
+    <div><dt>loddrett del</dt><dd id="jf-v"></dd></div>
+  </dl>
+  <div class="sim-styring mange">
+    <label for="jf-b">Breddegrad <output id="jf-b-ut" for="jf-b"></output><input id="jf-b" type="range" min="-85" max="85" step="1" value="59"></label>
+    <label for="jf-l">Lengdegrad <output id="jf-l-ut" for="jf-l"></output><input id="jf-l" type="range" min="-180" max="180" step="1" value="6"></label>
+    <label class="avkrysning" for="jf-felt"><input id="jf-felt" type="checkbox" checked> Vis feltlinjer</label>
+    <label class="avkrysning" for="jf-komp"><input id="jf-komp" type="checkbox"> Vis vannrett og loddrett del</label>
+    <label class="avkrysning" for="jf-magnet"><input id="jf-magnet" type="checkbox"> Vis «magneten» inni jorda</label>
+    <div class="sim-knapper"><button id="jf-hit" class="knapp" type="button">Vis målepunktet</button></div>
+  </div>
+  <figcaption class="sim-hint">Modellen er en dipol i sentrum av jorda, med aksen fra den internasjonale feltmodellen IGRF for 2025. Det virkelige feltet er mer ujevnt, så målte verdier avviker noe. Kartet er forenklet.</figcaption>
+</figure>
+
+<section class="oppgaver" aria-labelledby="oppgaver-tittel">
+  <h2 id="oppgaver-tittel">Oppgaver</h2>
+  <ol class="oppgaveliste">
+  <li><span class="fase tipp">Gjett</span><div><p>Hva slags magnetisk pol ligger i nærheten av den geografiske nordpolen?</p></div></li>
+  <li><span class="fase test">Undersøk</span><div><p>Målepunktet står på Sør-Vestlandet, 59° nord og 6° øst. Hvor bratt går feltet ned i bakken? Finn et sted der det er vannrett, og et sted der det går rett ned.</p></div></li>
+  <li><span class="fase test">Regn</span><div><p>Bruk feltstyrken og vinkelen på 59° nord og 6° øst til å regne ut den vannrette delen av feltet. Sjekk med modellen.</p></div></li>
+  <li><span class="fase forklar">Forklar</span><div><p>Hvorfor virker et kompass dårlig langt mot nord?</p></div></li>
+  <li><span class="fase test">Undersøk</span><div><p>Bruk en magnetfeltmåler på mobilen (for eksempel i phyphox). Mål alle tre komponentene og regn ut feltstyrken. Sammenlign med modellen.</p></div></li>
+  <li><span class="fase utfordring">Utfordring</span><div><p>En ledning går vannrett mot øst på Sør-Vestlandet og fører 10 A. Hvor stor er kraften fra jordfeltet på hver meter, og hvilken vei peker den?</p></div></li>
+  </ol>
+
+  <details class="fasit">
+    <summary>Løsningsforslag og tips til læreren</summary>
+    <ol>
+      <li>En magnetisk sørpol. Nordenden av kompassnåla trekkes mot den, for motsatte poler tiltrekker hverandre.</li>
+      <li>På Sør-Vestlandet er vinkelen omtrent 74°. Feltet er vannrett nær ekvator (ved den magnetiske ekvator) og går rett ned ved den magnetiske polen i nord.</li>
+      <li>Feltet er 53 µT og vinkelen er 74°. Den vannrette delen er 53 µT · cos 74° = 15 µT.</li>
+      <li>Kompassnåla kan bare dreie vannrett, så det er den vannrette delen av feltet som virker på den. Nær den magnetiske polen er den nesten null.</li>
+      <li>B = √(Bₓ² + Bᵧ² + B_z²). I Sør-Norge er det virkelige feltet omtrent 51 µT. Jern i bygninger og pulter kan endre målingen mye, så mål helst ute.</li>
+      <li>Strømmen går mot øst, omtrent vinkelrett på feltet. F = BIL = 53 · 10⁻⁶ · 10 · 1,0 N ≈ 0,5 mN. Feltet peker mot nord og bratt ned. Høyrehåndsregelen gir en kraft mot nord og litt opp.</li>
+    </ol>
+    <p><strong>Bruk i timen:</strong> 15 minutter. Mål gjerne jordfeltet med mobilen først, og bruk modellen til å forklare hvorfor den loddrette delen er størst. Se også <a href="3d-ladning">Ladning i magnetfelt i 3D</a> om nordlyset.</p>
+  </details>
+</section>

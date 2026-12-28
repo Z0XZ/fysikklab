@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="nb">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Likestrømsmotoren i 3D – fysikklab.no</title>
+  <meta name="description" content="3D-modell med oppgaver i Fysikk 2: Kreftene på en spole i et magnetfelt gir et dreiemoment. Se hva kommutatoren gjør, og hvorfor motoren stopper uten den.">
+  <script src="../js/tema.js"></script>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="icon" href="../favicon.ico" sizes="32x32">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png">
+  <link rel="canonical" href="https://fysikklab.no/sim/3d-motor">
+</head>
+<body>
+  <a class="hopp" href="#innhold">Hopp til innholdet</a>
+  <header class="topp">
+    <div class="ramme">
+      <a class="logo" href="../">fysikklab<span>.no</span></a>
+      <nav aria-label="Hovedmeny"><ul class="meny">
+        <li><a href="../simuleringer" aria-current="page">Simuleringer</a></li>
+        <li><a href="../undervisningsopplegg">Undervisningsopplegg</a></li>
+        <li><a href="../programmering">Programmering</a></li>
+        <li><a href="../laerer/">Til læreren</a></li>
+      </ul></nav>
+      <button id="tema-knapp" class="tema-knapp" type="button" aria-label="Bytt mellom lys og mørk modus">
+        <svg class="ikon-sol" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9L7 7M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg>
+        <svg class="ikon-mane" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg>
+      </button>
+    </div>
+  </header>
+  <main id="innhold">
+    <section class="side sim-side">
+      <div class="ramme">
+        <p class="brodsmuler"><a href="../simuleringer">Simuleringer</a> / <a href="../simuleringer?tema=magnetiske-felt-og-krefter">Fysikk 2 · Magnetiske felt og krefter</a></p>
+        <h1>Likestrømsmotoren i 3D</h1>
+        <p class="ingress">En elektrisk motor er en spole i et magnetfelt. Kreftene på sidene dreier spolen, men hvorfor fortsetter den å gå rundt? Slipp spolen med og uten kommutator og se forskjellen.</p>
+
+        <figure class="sim sim-bred">
+          <div class="m3-ramme"><canvas id="m3-lerret" data-m3="motor" role="img" aria-label="En spole mellom to magnetpoler i 3D, med strøm, krefter på sidene og en kommutator på akselen."></canvas><div class="m3-vinkler" role="group" aria-label="Synsvinkel"><button class="knapp lys liten" type="button" data-vinkel=".95,-3,1.7">Skrått</button><button class="knapp lys liten" type="button" data-vinkel="0,-1,.02">Langs akselen</button><button class="knapp lys liten" type="button" data-vinkel="0,-.05,1">Ovenfra</button></div></div>
+          <dl class="sim-tall">
+            <div><dt>kraft på hver side</dt><dd id="mo-f"></dd></div>
+            <div><dt>dreiemoment</dt><dd id="mo-m"></dd></div>
+            <div><dt>vinkel nå</dt><dd id="mo-vinkel"></dd></div>
+            <div><dt>omdreininger</dt><dd id="mo-omd"></dd></div>
+          </dl>
+          <div class="sim-styring mange">
+            <label for="mo-i">Strøm I <output id="mo-i-ut" for="mo-i"></output><input id="mo-i" type="range" min="-3" max="3" step="0.1" value="1"></label>
+            <label for="mo-b">Magnetfelt B <output id="mo-b-ut" for="mo-b"></output><input id="mo-b" type="range" min="0.05" max="0.4" step="0.01" value="0.2"></label>
+            <label for="mo-n">Antall vindinger N <output id="mo-n-ut" for="mo-n"></output><input id="mo-n" type="range" min="10" max="100" step="5" value="50"></label>
+            <label for="mo-alfa">Vinkel mellom normalen n og feltet <output id="mo-alfa-ut" for="mo-alfa"></output><input id="mo-alfa" type="range" min="0" max="359" step="1" value="60"></label>
+            <label for="mo-komm">Kommutator<select id="mo-komm"><option value="ja">ja, delt ring</option><option value="nei">nei, to hele ringer</option></select></label>
+            <label class="avkrysning" for="mo-kraft"><input id="mo-kraft" type="checkbox" checked> Vis kreftene</label>
+            <label class="avkrysning" for="mo-normal"><input id="mo-normal" type="checkbox" checked> Vis normalvektoren n</label>
+            <div class="sim-knapper"><button id="mo-start" class="knapp" type="button">Slipp spolen</button></div>
+          </div>
+          <figcaption class="sim-hint">Sidene langs akselen er 5,0 cm, og spolen er 8,0 cm bred. Kreftene på endestykkene er ikke tegnet. De peker langs akselen og dreier ikke spolen. Bevegelsen går i sakte film, med friksjon.</figcaption>
+        </figure>
+
+        <section class="oppgaver" aria-labelledby="oppgaver-tittel">
+          <h2 id="oppgaver-tittel">Oppgaver</h2>
+          <ol class="oppgaveliste">
+          <li><span class="fase tipp">Gjett</span><div><p>I hvilken stilling er dreiemomentet størst, og når er det null?</p></div></li>
+          <li><span class="fase test">Test</span><div><p>Velg «nei, to hele ringer» og slipp spolen. Hva skjer? Prøv så med kommutator.</p></div></li>
+          <li><span class="fase forklar">Forklar</span><div><p>Følg den ene siden av spolen gjennom en halv omdreining. Hva gjør kommutatoren med strømmen, og hvorfor hjelper det?</p></div></li>
+          <li><span class="fase test">Regn</span><div><p>N = 50, B = 0,20 T, I = 1,0 A, og siden langs akselen er 5,0 cm. Regn ut kraften på siden og det største dreiemomentet.</p></div></li>
+          <li><span class="fase forklar">Forklar</span><div><p>Kraften på siden er like stor i alle stillinger. Hvorfor endrer dreiemomentet seg likevel?</p></div></li>
+          <li><span class="fase utfordring">Utfordring</span><div><p>Hva er forskjellen på en motor og en generator? Hva skjer hvis du dreier akselen på motoren for hånd?</p></div></li>
+          </ol>
+
+          <details class="fasit">
+            <summary>Løsningsforslag og tips til læreren</summary>
+            <ol>
+              <li>Det er størst når normalen står vinkelrett på feltet, altså når spoleplanet ligger langs feltet. Det er null når normalen er parallell med feltet.</li>
+              <li>Uten kommutator svinger spolen fram og tilbake og stopper med normalen langs feltet. Med kommutator går den rundt og rundt.</li>
+              <li>Kommutatoren snur strømmen i spolen hver gang normalen passerer feltretningen. Da snur også kreftene, så dreiemomentet virker samme vei hele tiden.</li>
+              <li>F = NBIL = 50 · 0,20 · 1,0 · 0,050 N = 0,50 N. Hver kraft har armen 4,0 cm, og det er to av dem: M = 2 · 0,50 · 0,040 N m = 40 mN m.</li>
+              <li>Kraften står alltid vinkelrett på feltet og peker rett opp eller ned. Armen er den vannrette avstanden til akselen, og den endrer seg når spolen dreier: M = NBIA sin α.</li>
+              <li>De er bygd likt. I motoren gir strøm og felt en bevegelse, og i generatoren gir bevegelsen en indusert spenning. Dreier du akselen, virker motoren som generator. Slik lader elbiler batteriet når de bremser.</li>
+            </ol>
+            <p><strong>Bruk i timen:</strong> 15–20 minutter. Passer godt sammen med å bygge en enkel motor av en magnet, et batteri og en spole. Se også <a href="3d-spole-i-felt">Spolen i feltet i 3D</a> og <a href="generator">Generator</a>.</p>
+          </details>
+        </section>
+      </div>
+    </section>
+  </main>
+  <footer class="bunn">
+    <div class="ramme">
+      <span>© 2026 fysikklab.no · <a href="../om-meg">Om fysikklab.no</a></span>
+      <span>Ingen innlogging, informasjonskapsler eller sporing.</span>
+    </div>
+  </footer>
+  <script src="../js/felles.js"></script>
+  <script src="../js/m3d.js"></script>
+</body>
+</html>

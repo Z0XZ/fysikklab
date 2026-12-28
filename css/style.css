@@ -648,6 +648,21 @@ h1, h2 { overflow-wrap: break-word; hyphens: auto; }
 .bt-tilbakemelding.feil { color: var(--f1); }
 .bt-forklaring[hidden] { display: none; }
 .bt-forklaring summary { cursor: pointer; color: var(--dempet); }
+.bt-klipp { margin: .7rem 0 .8rem; max-width: 46rem; }
+.bt-klipp video { display: block; width: 100%; height: auto; border-radius: 8px; background: #10161f; cursor: pointer; }
+.bt-klipp figcaption { font-size: .92rem; color: var(--dempet); margin-top: .4rem; }
+.bt-klipp-knapper { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: .55rem; }
+.bt-klipp-knapper .knapp[hidden] { display: none; }
+.av-klipp .bt-klipp { max-width: none; margin: 0 0 1rem; }
+/* Klippet og svarene side om side, så begge synes samtidig på tavla */
+@media (min-width: 900px) {
+  .av-panel.har-klipp { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); column-gap: 1.5rem; align-content: start; }
+  .av-panel.har-klipp > * { grid-column: 1 / -1; }
+  .av-panel.har-klipp > .av-klipp { grid-column: 1; }
+  .av-panel.har-klipp > .av-resultat { grid-column: 2; }
+  .av-panel.har-klipp .av-klipp .bt-klipp { max-width: calc((100vh - 27rem) * 1.78); min-width: 24rem; }
+}
+.av-klipp .bt-klipp figcaption { display: none; }
 .bt-bunn { display: flex; flex-wrap: wrap; gap: .75rem 1.25rem; align-items: center; margin: 1rem 0 2rem; padding: .9rem 1rem; border: 1px solid var(--rute); border-radius: 8px; background: var(--flate); }
 .bt-status { margin: 0; font-weight: 600; }
 .bt-tilbakemelding[hidden] { display: none; }
@@ -1208,7 +1223,9 @@ h2[data-tid]::after { content: attr(data-tid); display: inline-block; vertical-a
 .av-start select { font: inherit; font-weight: 400; padding: .45rem .5rem; color: var(--blekk); background: var(--papir); border: 1px solid var(--rute-sterk); border-radius: 4px; max-width: 100%; }
 .av-start p { margin: 0; }
 .av-panel { margin: 1.25rem 0 2rem; padding: 1.25rem 1.5rem; border: 1.5px solid var(--f2); border-radius: 8px; background: var(--flate); }
-.av-panel:fullscreen { margin: 0; border: 0; border-radius: 0; overflow: auto; font-size: 1.35rem; padding: 2rem 3rem; }
+#av-okt:fullscreen { overflow: auto; background: var(--flate); }
+#av-okt:fullscreen .av-panel { margin: 0; border: 0; border-radius: 0; font-size: 1.35rem; padding: 2rem 3rem; min-height: 100%; }
+#av-okt:fullscreen .har-klipp { font-size: 1.15rem; padding: 1.2rem 3rem; }
 .av-kode-boks { display: flex; align-items: center; gap: 1rem; margin-bottom: 1rem; padding-bottom: 1rem; border-bottom: 1px solid var(--rute); }
 .av-qr-liten { width: 6.5rem; height: 6.5rem; padding: 0; border: 0; background: none; cursor: zoom-in; flex: none; }
 .av-qr-liten svg { width: 100%; height: 100%; }
@@ -1287,8 +1304,8 @@ h2[data-tid]::after { content: attr(data-tid); display: inline-block; vertical-a
 .av-venterom .av-stor-kode { margin: .2rem 0 .6rem; }
 .av-deltakere { margin: 0; font-size: 1.35rem; }
 .av-deltakere strong { font-size: 2rem; color: var(--f2); }
-.av-panel.av-venterom:fullscreen { display: flex; flex-direction: column; justify-content: center; }
-.av-panel.av-venterom:fullscreen .av-venterom-qr { width: min(34rem, 60vh); }
+#av-okt:fullscreen .av-venterom { display: flex; flex-direction: column; justify-content: center; }
+#av-okt:fullscreen .av-venterom .av-venterom-qr { width: min(34rem, 60vh); }
 @media (max-width: 760px) { .av-venterom-innhold { grid-template-columns: 1fr; } .av-venterom-qr { margin-inline: auto; } }
 .av-venter { margin: 1.5rem 0; padding: 1.5rem; text-align: center; border: 1.5px dashed var(--f2); border-radius: 8px; }
 .av-venter-stor { margin: 0 0 .4rem; font-family: var(--serif); font-size: 1.8rem; font-weight: 600; color: var(--f2); }
@@ -1885,3 +1902,29 @@ body:has(.rs) :is(.topp, .bunn, .hopp) { display: none; }
 @media (pointer: coarse) { .rs[data-modus="kjorer"] .rs-taster { display: flex; } .rs[data-modus="kjorer"] .rs-regn-knapp { display: none; } .rs-laer { bottom: 7.5em; } .rs[data-modus="kjorer"] .rs-snarvei { bottom: 6.6em; } .rs:has(.rs-laer:not([hidden])) .rs-snarvei { display: none; } }
 @media (max-width: 700px) { .rs[data-laer="tall"] .rs-laer { display: none; } .rs-maal { flex-wrap: wrap; } .rs-krana { inset: 45% 0 0; width: auto; border: 0; border-top: 1px solid rgb(140 165 220 / .35); } .rs-hud { inset: .5em .5em auto; gap: .35em; } .rs-boks { padding: .35em .7em; gap: .6em; font-size: .82em; } .rs-beskjed { bottom: 22%; width: 80%; } .rs-topp h1 { left: .8rem; top: .7rem; } .rs-topp .rs-status { left: .8rem; right: .8rem; top: 3rem; max-width: none; justify-content: flex-start; gap: .4em .7em; font-size: .85em; } .rs-bunn { padding-inline: .8rem; } .rs-bunn .rs-om > div { left: .8rem; } }
 @media (prefers-reduced-motion: reduce) { .rs * { animation: none !important; transition: none !important; } }
+
+/* 3D-modellene (js/m3d.js). Lerretet ligger i en ramme med etiketter og knapper for synsvinkel oppå. */
+.m3-ramme { position: relative; overflow: hidden; container-type: inline-size; background: radial-gradient(ellipse at 50% 40%, var(--flate), var(--papir)); }
+.sim .m3-ramme canvas { width: 100%; aspect-ratio: 16 / 9.4; cursor: grab; }
+.sim .m3-ramme canvas:active { cursor: grabbing; }
+.sim .m3-ramme canvas:focus-visible { outline: 3px solid var(--f1); outline-offset: -3px; }
+.m3-etikett { position: absolute; transform: translate(-50%, -50%); padding: 0 .25em; border-radius: 4px; background: color-mix(in srgb, var(--flate) 78%, transparent); color: var(--blekk); font: 600 clamp(1rem, 2.5cqw, 2.2rem)/1.25 var(--serif); pointer-events: none; white-space: nowrap; text-align: center; }
+.m3-etikett[hidden] { display: none; }
+.m3-etikett.fart, .m3-etikett .fart { color: #1c62bd; } .m3-etikett.felt { color: #0b7468; } .m3-etikett.kraft { color: #b4500a; } .m3-etikett.normal { color: #6f36b3; } .m3-etikett.efelt { color: #b3264f; }
+.m3-etikett.navn, .m3-etikett.pol, .m3-etikett.smaa { font-family: var(--sans); font-size: clamp(.8125rem, 1.7cqw, 1.6rem); }
+.m3-etikett.pol { font-size: clamp(.9375rem, 2.1cqw, 2rem); }
+.m3-etikett.ladn { background: none; color: #fff; font-family: var(--sans); }
+[data-tema="mork"] .m3-etikett.fart, [data-tema="mork"] .m3-etikett .fart { color: #8dbcff; } [data-tema="mork"] .m3-etikett.felt { color: #54d2c3; } [data-tema="mork"] .m3-etikett.kraft { color: #ffab66; } [data-tema="mork"] .m3-etikett.normal { color: #cfa0f0; } [data-tema="mork"] .m3-etikett.efelt { color: #ff9ab8; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-tema="lys"]) .m3-etikett.fart, :root:not([data-tema="lys"]) .m3-etikett .fart { color: #8dbcff; } :root:not([data-tema="lys"]) .m3-etikett.felt { color: #54d2c3; } :root:not([data-tema="lys"]) .m3-etikett.kraft { color: #ffab66; } :root:not([data-tema="lys"]) .m3-etikett.normal { color: #cfa0f0; } :root:not([data-tema="lys"]) .m3-etikett.efelt { color: #ff9ab8; }
+}
+.m3-vinkler { position: absolute; left: .6rem; bottom: .6rem; display: flex; flex-wrap: wrap; gap: .35rem; }
+.m3-vinkler .knapp.lys { background: var(--flate); }
+.m3-vinkler .knapp.lys:hover { background: var(--blekk); }
+.m3-tekst { margin: 0; padding: .7rem 1rem 0; }
+.m3-tekst.rett { color: var(--f2); font-weight: 600; } .m3-tekst.galt { color: var(--f1); font-weight: 600; }
+.m3-feil { margin: 0; padding: 4rem 1.5rem; text-align: center; }
+@media (max-width: 760px) {
+  .sim .m3-ramme canvas { aspect-ratio: 1 / 1; }
+  .m3-vinkler { position: static; padding: .5rem 1rem 0; }
+}

@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="nb">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Magnetfeltet i en spole i 3D – fysikklab.no</title>
+  <meta name="description" content="3D-modell med oppgaver i Fysikk 2: Magnetfeltet fra en sirkelformet leder og en spole, regnet ut fra hver vinding. Finn nordpolen med høyre hånd.">
+  <script src="../js/tema.js"></script>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="icon" href="../favicon.ico" sizes="32x32">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png">
+  <link rel="canonical" href="https://fysikklab.no/sim/3d-spolefelt">
+</head>
+<body>
+  <a class="hopp" href="#innhold">Hopp til innholdet</a>
+  <header class="topp">
+    <div class="ramme">
+      <a class="logo" href="../">fysikklab<span>.no</span></a>
+      <nav aria-label="Hovedmeny"><ul class="meny">
+        <li><a href="../simuleringer" aria-current="page">Simuleringer</a></li>
+        <li><a href="../undervisningsopplegg">Undervisningsopplegg</a></li>
+        <li><a href="../programmering">Programmering</a></li>
+        <li><a href="../laerer/">Til læreren</a></li>
+      </ul></nav>
+      <button id="tema-knapp" class="tema-knapp" type="button" aria-label="Bytt mellom lys og mørk modus">
+        <svg class="ikon-sol" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9L7 7M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg>
+        <svg class="ikon-mane" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg>
+      </button>
+    </div>
+  </header>
+  <main id="innhold">
+    <section class="side sim-side">
+      <div class="ramme">
+        <p class="brodsmuler"><a href="../simuleringer">Simuleringer</a> / <a href="../simuleringer?tema=magnetiske-felt-og-krefter">Fysikk 2 · Magnetiske felt og krefter</a></p>
+        <h1>Magnetfeltet i en spole i 3D</h1>
+        <p class="ingress">Bøyer vi en leder til en sirkel, samler feltet seg inne i den. Setter vi mange sirkler etter hverandre, får vi en spole med et sterkt og nesten homogent felt. Drei modellen og se hvordan feltlinjene går gjennom spolen og tilbake på utsiden.</p>
+
+        <figure class="sim sim-bred">
+          <div class="m3-ramme"><canvas id="m3-lerret" data-m3="spolefelt" role="img" aria-label="En spole i 3D med feltlinjer som går gjennom den og tilbake på utsiden."></canvas><div class="m3-vinkler" role="group" aria-label="Synsvinkel"><button class="knapp lys liten" type="button" data-vinkel=".9,-2.7,1.1">Skrått</button><button class="knapp lys liten" type="button" data-vinkel="0,-1,.001">Fra siden</button><button class="knapp lys liten" type="button" data-vinkel="0,-.001,1">Langs aksen</button></div></div>
+          <dl class="sim-tall tre">
+            <div><dt>felt midt i</dt><dd id="sm-b"></dd></div>
+            <div><dt>μ₀NI/L (lang spole)</dt><dd id="sm-lang"></dd></div>
+            <div><dt>felt i åpningen</dt><dd id="sm-kant"></dd></div>
+          </dl>
+          <div class="sim-styring mange">
+            <label for="sm-type">Form<select id="sm-type"><option value="spole">spole</option><option value="ring">én sirkelformet leder</option></select></label>
+            <label for="sm-n">Antall vindinger N <output id="sm-n-ut" for="sm-n"></output><input id="sm-n" type="range" min="2" max="30" step="1" value="20"></label>
+            <label for="sm-l">Lengde L <output id="sm-l-ut" for="sm-l"></output><input id="sm-l" type="range" min="3" max="10" step="0.5" value="8"></label>
+            <label for="sm-i">Strøm I <output id="sm-i-ut" for="sm-i"></output><input id="sm-i" type="range" min="-5" max="5" step="0.5" value="2"></label>
+            <label class="avkrysning" for="sm-felt"><input id="sm-felt" type="checkbox" checked> Vis feltlinjer</label>
+            <label class="avkrysning" for="sm-hand"><input id="sm-hand" type="checkbox" checked> Vis høyre hånd</label>
+          </div>
+          <figcaption class="sim-hint">Spolen har radius 2,0 cm og luft inni. Feltet er summen av feltene fra alle vindingene, regnet som sirkler. Avstanden mellom linjene viser omtrent hvor sterkt feltet er. Vi har tegnet bare noen av linjene.</figcaption>
+        </figure>
+
+        <section class="oppgaver" aria-labelledby="oppgaver-tittel">
+          <h2 id="oppgaver-tittel">Oppgaver</h2>
+          <ol class="oppgaveliste">
+          <li><span class="fase test">Test</span><div><p>Velg «Langs aksen» og finn ut hvilken vei strømmen går. Bruk høyre hånd til å finne nordpolen. Snu strømmen og prøv igjen.</p></div></li>
+          <li><span class="fase forklar">Forklar</span><div><p>Hvorfor er feltet sterkt inne i spolen og svakt utenfor?</p></div></li>
+          <li><span class="fase test">Regn</span><div><p>En spole har 20 vindinger, er 8,0 cm lang og fører 2,0 A. Regn ut feltet med B = μ₀NI/L. Hvor mye avviker det fra feltet midt i modellen?</p></div></li>
+          <li><span class="fase test">Undersøk</span><div><p>Sammenlign feltet midt i spolen med feltet i åpningen. Hva er forholdet når spolen er lang?</p></div></li>
+          <li><span class="fase test">Regn</span><div><p>Velg «én sirkelformet leder» og 2,0 A. Kontroller at feltet i sentrum er B = μ₀I/(2r).</p></div></li>
+          <li><span class="fase utfordring">Utfordring</span><div><p>Sammenlign feltet rundt spolen med feltet rundt en stavmagnet. Hva er likt, og hva er annerledes? Hvor går feltlinjene inne i en stavmagnet?</p></div></li>
+          </ol>
+
+          <details class="fasit">
+            <summary>Løsningsforslag og tips til læreren</summary>
+            <ol>
+              <li>Fingrene følger strømmen rundt spolen, og tommelen peker mot nordpolen. Sett fra nordpolen går strømmen mot klokka.</li>
+              <li>Inne i spolen peker feltene fra alle vindingene samme vei, og de legges sammen. Utenfor sprer de samme feltlinjene seg ut over et mye større område.</li>
+              <li>B = 4π · 10⁻⁷ · 20 · 2,0/0,080 T = 0,628 mT. Modellen gir 0,54 mT, så formelen gir 17 % for mye. Den gjelder for spoler som er mye lengre enn de er brede.</li>
+              <li>Feltet i åpningen er omtrent halvparten av feltet midt i. Fra åpningen er det vindinger bare på den ene siden.</li>
+              <li>B = 4π · 10⁻⁷ · 2,0/(2 · 0,020) T = 63 µT = 0,063 mT.</li>
+              <li>Utenfor har de samme form, med en nordpol der linjene går ut, og en sørpol der de går inn. Inne i spolen ser vi at linjene går fra sør til nord, så de er lukkede kurver. Slik er det i stavmagneten også.</li>
+            </ol>
+            <p><strong>Bruk i timen:</strong> 15–20 minutter. Modellen viser hvorfor formelen for en lang spole bare er en tilnærming. Se også <a href="magnetfelt-ledere">Magnetfelt rundt ledere</a> og programmeringssiden om <a href="../programmering">Biot–Savarts lov</a>.</p>
+          </details>
+        </section>
+      </div>
+    </section>
+  </main>
+  <footer class="bunn">
+    <div class="ramme">
+      <span>© 2026 fysikklab.no · <a href="../om-meg">Om fysikklab.no</a></span>
+      <span>Ingen innlogging, informasjonskapsler eller sporing.</span>
+    </div>
+  </footer>
+  <script src="../js/felles.js"></script>
+  <script src="../js/m3d.js"></script>
+</body>
+</html>

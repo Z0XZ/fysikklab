@@ -3,6 +3,7 @@
 //   <ol class="bt-liste">
 //     <li class="bt" data-riktig="2">                     (nummeret til riktig alternativ, fra 1)
 //       <p>Spørsmålet</p>
+//       (<figure class="bt-klipp"> kan stå her, se js/klipp.js)
 //       <ol class="bt-valg"><li>Alternativ</li><li data-hvorfor="Hvorfor dette er feil">…</li></ol>
 //       <details class="bt-forklaring"><summary>Svar og forklaring</summary><p>…</p></details>
 //     </li>
@@ -31,7 +32,9 @@
       : `Du har svart på ${svart.length} av ${sporsmal.length} spørsmål. ${riktige} riktige på første forsøk.`;
   }
 
+  const klipp = (s) => { const f = s.querySelector(".bt-klipp"); return f && window.KLIPP ? KLIPP.koble(f) : null; };
   for (const s of sporsmal) {
+    const film = klipp(s);
     const riktig = Number(s.dataset.riktig);
     const valg = s.querySelector(".bt-valg");
     const forklaring = s.querySelector(".bt-forklaring");
@@ -57,6 +60,7 @@
         tilbake.className = "bt-tilbakemelding " + (ok ? "riktig" : "feil");
         tilbake.textContent = ok ? "Riktig!" : "Ikke riktig. " + (li.dataset.hvorfor ? li.dataset.hvorfor + " " : "") + "Prøv igjen, eller les forklaringen.";
         if (forklaring) { forklaring.hidden = false; if (ok) forklaring.open = true; }
+        if (ok && film) { film.laasOpp(); film.resten(); }
         if (ok) valg.querySelectorAll(".bt-knapp").forEach((k) => (k.disabled = true));
       });
     });
@@ -67,6 +71,7 @@
       s.querySelectorAll(".bt-knapp").forEach((k) => { k.disabled = false; k.classList.remove("riktig", "feil"); k.removeAttribute("aria-label"); });
       const t = s.querySelector(".bt-tilbakemelding"); t.hidden = true;
       const f = s.querySelector(".bt-forklaring"); if (f) { f.hidden = true; f.open = false; }
+      const k = klipp(s); if (k) k.laas();
     }
     oppdater();
     liste.scrollIntoView({ behavior: "smooth", block: "start" });

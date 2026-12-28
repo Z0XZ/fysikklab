@@ -1,0 +1,56 @@
+tittel: Satellittbaner i 3D – fysikklab.no
+beskrivelse: 3D-modell med oppgaver i Fysikk 2: Satellitter rundt den roterende jorda. Se sporet på bakken og finn ut hvorfor en geostasjonær satellitt må gå over ekvator.
+fagside: simuleringer.html
+fag: Simuleringer
+tema: <a href="../simuleringer?tema=gravitasjon">Fysikk 2 · Gravitasjon</a>
+script: m3d.js
+meny: simuleringer.html
+---
+<h1>Satellittbaner i 3D</h1>
+<p class="ingress">En satellitt går i en fast bane mens jorda roterer under den. Derfor passerer den nye steder hele tiden. Kan vi plassere en satellitt som alltid står rett over Norge? Prøv.</p>
+
+<figure class="sim sim-bred">
+  <div class="m3-ramme"><canvas id="m3-lerret" data-m3="satellitt" role="img" aria-label="Jordkloden i 3D med en satellitt i bane og sporet den tegner på bakken."></canvas><div class="m3-vinkler" role="group" aria-label="Synsvinkel"><button class="knapp lys liten" type="button" data-vinkel="1.6,-2.4,1.15">Skrått</button><button class="knapp lys liten" type="button" data-vinkel="0,-1,.02">Fra siden</button><button class="knapp lys liten" type="button" data-vinkel="0,-.001,1">Over nordpolen</button></div></div>
+  <dl class="sim-tall tre">
+    <div><dt>fart i banen</dt><dd id="sb-v"></dd></div>
+    <div><dt>omløpstid</dt><dd id="sb-t"></dd></div>
+    <div><dt>avstand fra sentrum</dt><dd id="sb-r"></dd></div>
+    <div><dt>omløp per døgn</dt><dd id="sb-antall"></dd></div>
+    <div><dt>rett over</dt><dd id="sb-under"></dd></div>
+  </dl>
+  <div class="sim-styring mange">
+    <label for="sb-type">Bane<select id="sb-type"><option value="iss">romstasjonen ISS</option><option value="polar">værsatellitt over polene</option><option value="gps">GPS-satellitt</option><option value="geo">geostasjonær</option><option value="egen">egen bane</option></select></label>
+    <label for="sb-h">Høyde over bakken <output id="sb-h-ut" for="sb-h"></output><input id="sb-h" type="range" min="300" max="40000" step="1" value="420"></label>
+    <label for="sb-i">Helling mot ekvator <output id="sb-i-ut" for="sb-i"></output><input id="sb-i" type="range" min="0" max="100" step="0.1" value="51.6"></label>
+    <label for="sb-fart">Tempo <output id="sb-fart-ut" for="sb-fart"></output><input id="sb-fart" type="range" min="0.2" max="6" step="0.1" value="1"></label>
+    <label class="avkrysning" for="sb-spor"><input id="sb-spor" type="checkbox" checked> Vis sporet på bakken</label>
+    <label class="avkrysning" for="sb-folg"><input id="sb-folg" type="checkbox"> Følg jordas rotasjon</label>
+    <div class="sim-knapper"><button id="sb-start" class="knapp" type="button">Start</button></div>
+  </div>
+  <figcaption class="sim-hint">Banene er sirkler, og jorda og avstandene er i riktig målestokk. Satellitten er tegnet mye for stor. Med «Følg jordas rotasjon» ser du satellitten slik den ser ut fra bakken. Kartet er forenklet.</figcaption>
+</figure>
+
+<section class="oppgaver" aria-labelledby="oppgaver-tittel">
+  <h2 id="oppgaver-tittel">Oppgaver</h2>
+  <ol class="oppgaveliste">
+  <li><span class="fase test">Test</span><div><p>Velg romstasjonen. Hvorfor blir sporet på bakken flyttet mot vest for hvert omløp?</p></div></li>
+  <li><span class="fase test">Regn</span><div><p>Romstasjonen går 420 km over bakken. Regn ut farten og omløpstiden.</p></div></li>
+  <li><span class="fase test">Regn</span><div><p>En geostasjonær satellitt bruker 23 h 56 min på ett omløp, like lenge som jorda. Regn ut høyden over bakken.</p></div></li>
+  <li><span class="fase tipp">Gjett</span><div><p>Velg «geostasjonær» og endre hellingen til 60°. Omløpstiden er fortsatt ett døgn. Står satellitten stille over ett sted? Kryss av for «Følg jordas rotasjon».</p></div></li>
+  <li><span class="fase forklar">Forklar</span><div><p>Hvorfor kan ingen satellitt stå stille rett over Oslo?</p></div></li>
+  <li><span class="fase utfordring">Utfordring</span><div><p>Svalbard har en av verdens viktigste stasjoner for å laste ned data fra værsatellitter. Velg værsatellitten og finn ut hvorfor.</p></div></li>
+  </ol>
+
+  <details class="fasit">
+    <summary>Løsningsforslag og tips til læreren</summary>
+    <ol>
+      <li>Banen ligger fast i rommet, mens jorda roterer mot øst. På et omløp på 93 minutter dreier jorda 23°.</li>
+      <li>r = 6,371 · 10⁶ m + 0,420 · 10⁶ m = 6,791 · 10⁶ m. v = √(GM/r) = √(3,99 · 10¹⁴/6,791 · 10⁶) m/s = 7,66 km/s. T = 2πr/v = 5570 s = 93 min.</li>
+      <li>T = 86 164 s. r = ∛(GMT²/(4π²)) = 4,22 · 10⁷ m. Høyden er 4,22 · 10⁷ m − 0,64 · 10⁷ m = 3,58 · 10⁷ m, omtrent 36 000 km.</li>
+      <li>Nei. Sporet på bakken blir et åttetall. Satellitten er halvparten av tiden nord for ekvator og halvparten av tiden sør for den.</li>
+      <li>Gravitasjonskraften peker mot jordas sentrum, så banen må ha sentrum av jorda i midten. En satellitt som alltid var over 60° nord, måtte gått i en sirkel rundt et punkt nord for sentrum. Bare baner over ekvator kan følge jordas rotasjon.</li>
+      <li>Satellitten passerer nær polene i hvert omløp, mens jorda dreier under den. Fra Svalbard kan man se den på alle de omtrent 14 omløpene hvert døgn. Ved ekvator ser man den bare noen få ganger.</li>
+    </ol>
+    <p><strong>Bruk i timen:</strong> 15–20 minutter. Spørsmålet om satellitten over Oslo gir en god diskusjon om hvilken retning gravitasjonskraften har. Se også <a href="satellittbaner">Satellittbaner</a> (2D, med film) og <a href="gps">GPS</a>.</p>
+  </details>
+</section>

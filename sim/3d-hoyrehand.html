@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="nb">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Høyrehåndsreglene i 3D – fysikklab.no</title>
+  <meta name="description" content="3D-modell med oppgaver i Fysikk 2: Drei en høyre hånd og se retningen på strøm, magnetfelt og kraft. Øv på høyrehåndsregelen med nye oppgaver.">
+  <script src="../js/tema.js"></script>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="icon" href="../favicon.ico" sizes="32x32">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png">
+  <link rel="canonical" href="https://fysikklab.no/sim/3d-hoyrehand">
+</head>
+<body>
+  <a class="hopp" href="#innhold">Hopp til innholdet</a>
+  <header class="topp">
+    <div class="ramme">
+      <a class="logo" href="../">fysikklab<span>.no</span></a>
+      <nav aria-label="Hovedmeny"><ul class="meny">
+        <li><a href="../simuleringer" aria-current="page">Simuleringer</a></li>
+        <li><a href="../undervisningsopplegg">Undervisningsopplegg</a></li>
+        <li><a href="../programmering">Programmering</a></li>
+        <li><a href="../laerer/">Til læreren</a></li>
+      </ul></nav>
+      <button id="tema-knapp" class="tema-knapp" type="button" aria-label="Bytt mellom lys og mørk modus">
+        <svg class="ikon-sol" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9L7 7M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg>
+        <svg class="ikon-mane" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg>
+      </button>
+    </div>
+  </header>
+  <main id="innhold">
+    <section class="side sim-side">
+      <div class="ramme">
+        <p class="brodsmuler"><a href="../simuleringer">Simuleringer</a> / <a href="../simuleringer?tema=magnetiske-felt-og-krefter">Fysikk 2 · Magnetiske felt og krefter</a></p>
+        <h1>Høyrehåndsreglene i 3D</h1>
+        <p class="ingress">Hvilken vei går kraften på en leder i et magnetfelt? Tre retninger som står vinkelrett på hverandre, er vanskelige å se på et flatt ark. Her kan du dreie hånda og se den fra alle kanter.</p>
+
+        <figure class="sim sim-bred">
+          <div class="m3-ramme"><canvas id="m3-lerret" data-m3="hoyrehand" role="img" aria-label="En høyre hånd i 3D ved en strømførende leder, med piler for strøm, magnetfelt og kraft."></canvas><div class="m3-vinkler" role="group" aria-label="Synsvinkel"><button class="knapp lys liten" type="button" data-vinkel="-1.25,-2.5,1.05">Skrått</button><button class="knapp lys liten" type="button" data-vinkel="0,-1,.02">Forfra</button><button class="knapp lys liten" type="button" data-vinkel="-1,-.05,.05">Fra siden</button><button class="knapp lys liten" type="button" data-vinkel="0,-.05,1">Ovenfra</button></div></div>
+          <p id="hh-tekst" class="m3-tekst" aria-live="polite"></p>
+          <dl class="sim-tall">
+            <div><dt>strømmen går</dt><dd id="hh-i"></dd></div>
+            <div><dt>feltet går</dt><dd id="hh-b"></dd></div>
+          </dl>
+          <div class="sim-styring mange">
+            <label for="hh-regel">Regel<select id="hh-regel"><option value="kraft">Kraft på en leder</option><option value="leder">Felt rundt en leder</option></select></label>
+            <label for="hh-svar">Hvilken vei går kraften?<select id="hh-svar"><option value="">velg svar</option><option value="opp">opp</option><option value="ned">ned</option><option value="hoyre">mot høyre</option><option value="venstre">mot venstre</option><option value="mot">mot deg</option><option value="fra">inn i skjermen</option></select></label>
+            <label class="avkrysning" for="hh-hand"><input id="hh-hand" type="checkbox" checked> Vis hånda</label>
+            <label class="avkrysning" for="hh-fasit"><input id="hh-fasit" type="checkbox" checked> <span id="hh-hva">Vis kraften</span></label>
+            <div class="knapperad hel-rad"><button id="hh-snu-i" class="knapp lys" type="button">Snu strømmen</button><button id="hh-snu-b" class="knapp lys" type="button">Snu feltet</button></div>
+            <div class="sim-knapper"><button id="hh-ny" class="knapp" type="button">Ny oppgave</button><button id="hh-nullstill" class="knapp lys" type="button">Nullstill</button></div>
+          </div>
+          <figcaption class="sim-hint">Dra i figuren med musa for å dreie den, eller bruk piltastene. «Mot deg» og «inn i skjermen» gjelder når du ser modellen forfra. For en ladning er regelen den samme: Tommelen peker langs farten til en positiv ladning, og motsatt vei av farten til en negativ.</figcaption>
+        </figure>
+
+        <section class="oppgaver" aria-labelledby="oppgaver-tittel">
+          <h2 id="oppgaver-tittel">Oppgaver</h2>
+          <ol class="oppgaveliste">
+          <li><span class="fase test">Øv</span><div><p>Trykk «Ny oppgave». Bruk din egen høyre hånd, og velg svaret i lista. Fortsett til du har fem riktige på rad.</p></div></li>
+          <li><span class="fase tipp">Gjett</span><div><p>Hva skjer med kraften hvis du snur strømmen? Hva om du snur feltet? Og hva om du snur begge?</p></div></li>
+          <li><span class="fase forklar">Forklar</span><div><p>Hvorfor kan ikke kraften ha en del langs strømmen eller langs feltet?</p></div></li>
+          <li><span class="fase test">Prøv</span><div><p>Bruk venstre hånd på en av oppgavene. Hva går galt?</p></div></li>
+          <li><span class="fase test">Undersøk</span><div><p>Velg «Felt rundt en leder». Strømmen går opp. Hvilken vei peker feltet rett foran lederen, på den siden som er nærmest deg? Og bak den?</p></div></li>
+          <li><span class="fase utfordring">Utfordring</span><div><p>Et elektron beveger seg mot høyre i et felt som peker inn i skjermen. Hvilken vei går kraften?</p></div></li>
+          </ol>
+
+          <details class="fasit">
+            <summary>Løsningsforslag og tips til læreren</summary>
+            <ol>
+              <li>Kryss av for «Vis hånda» når du er usikker. Kontroller alltid at tommelen peker langs strømmen og fingrene langs feltet, før du leser av kraften.</li>
+              <li>Snur du én av dem, snur kraften. Snur du begge, går kraften samme vei som før.</li>
+              <li>Kraften på lederen står alltid vinkelrett på både strømmen og feltet. Den følger retningen til vektorproduktet <strong>F</strong> = I<strong>L</strong> × <strong>B</strong>.</li>
+              <li>Du får kraften motsatt vei. Venstre hånd er et speilbilde av høyre hånd, og speilingen snur én av de tre retningene.</li>
+              <li>Foran lederen peker feltet mot høyre, og bak peker det mot venstre. Sett ovenfra går feltet mot klokka.</li>
+              <li>For en positiv ladning med fart mot høyre og felt innover går kraften opp. Elektronet er negativt, så kraften går ned.</li>
+            </ol>
+            <p><strong>Bruk i timen:</strong> 10–15 minutter, eller på storskjerm når regelen skal læres. Skjul hånda, la elevene holde opp sin egen, og dreie så modellen til alle ser det samme. Se også <a href="3d-ladning">Ladning i magnetfelt i 3D</a>, <a href="magnetfelt-ledere">magnetfelt rundt ledere</a> og begrepstesten om <a href="../opplegg/begrep-magnetisk-kraft">magnetisk kraft</a>.</p>
+          </details>
+        </section>
+      </div>
+    </section>
+  </main>
+  <footer class="bunn">
+    <div class="ramme">
+      <span>© 2026 fysikklab.no · <a href="../om-meg">Om fysikklab.no</a></span>
+      <span>Ingen innlogging, informasjonskapsler eller sporing.</span>
+    </div>
+  </footer>
+  <script src="../js/felles.js"></script>
+  <script src="../js/m3d.js"></script>
+</body>
+</html>

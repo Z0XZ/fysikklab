@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="nb">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>To parallelle ledere i 3D – fysikklab.no</title>
+  <meta name="description" content="3D-modell med oppgaver i Fysikk 2: Kraften mellom to parallelle strømførende ledere. Se feltet fra den ene lederen og kraften på den andre.">
+  <script src="../js/tema.js"></script>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="icon" href="../favicon.ico" sizes="32x32">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png">
+  <link rel="canonical" href="https://fysikklab.no/sim/3d-to-ledere">
+</head>
+<body>
+  <a class="hopp" href="#innhold">Hopp til innholdet</a>
+  <header class="topp">
+    <div class="ramme">
+      <a class="logo" href="../">fysikklab<span>.no</span></a>
+      <nav aria-label="Hovedmeny"><ul class="meny">
+        <li><a href="../simuleringer" aria-current="page">Simuleringer</a></li>
+        <li><a href="../undervisningsopplegg">Undervisningsopplegg</a></li>
+        <li><a href="../programmering">Programmering</a></li>
+        <li><a href="../laerer/">Til læreren</a></li>
+      </ul></nav>
+      <button id="tema-knapp" class="tema-knapp" type="button" aria-label="Bytt mellom lys og mørk modus">
+        <svg class="ikon-sol" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9L7 7M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg>
+        <svg class="ikon-mane" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg>
+      </button>
+    </div>
+  </header>
+  <main id="innhold">
+    <section class="side sim-side">
+      <div class="ramme">
+        <p class="brodsmuler"><a href="../simuleringer">Simuleringer</a> / <a href="../simuleringer?tema=magnetiske-felt-og-krefter">Fysikk 2 · Magnetiske felt og krefter</a></p>
+        <h1>To parallelle ledere i 3D</h1>
+        <p class="ingress">To ledninger ved siden av hverandre virker på hverandre med krefter når det går strøm i dem. Trekker de på hverandre, eller skyver de? Her ser du feltet fra den ene lederen og kraften det gir på den andre.</p>
+
+        <figure class="sim sim-bred">
+          <div class="m3-ramme"><canvas id="m3-lerret" data-m3="to-ledere" role="img" aria-label="To loddrette ledere i 3D med strøm, magnetfelt i ringer rundt den ene og krefter mellom dem."></canvas><div class="m3-vinkler" role="group" aria-label="Synsvinkel"><button class="knapp lys liten" type="button" data-vinkel="-1.35,-2.2,1.5">Skrått</button><button class="knapp lys liten" type="button" data-vinkel="0,-1,.02">Forfra</button><button class="knapp lys liten" type="button" data-vinkel="0,-.05,1">Ovenfra</button></div></div>
+          <dl class="sim-tall tre">
+            <div><dt>felt fra leder 1 ved leder 2</dt><dd id="tl-b"></dd></div>
+            <div><dt>kraft per meter</dt><dd id="tl-fl"></dd></div>
+            <div><dt>retning</dt><dd id="tl-hva"></dd></div>
+          </dl>
+          <div class="sim-styring mange">
+            <label for="tl-i1">Strøm i leder 1 <output id="tl-i1-ut" for="tl-i1"></output><input id="tl-i1" type="range" min="-10" max="10" step="1" value="10"></label>
+            <label for="tl-i2">Strøm i leder 2 <output id="tl-i2-ut" for="tl-i2"></output><input id="tl-i2" type="range" min="-10" max="10" step="1" value="10"></label>
+            <label for="tl-d">Avstand <output id="tl-d-ut" for="tl-d"></output><input id="tl-d" type="range" min="2" max="10" step="0.5" value="4"></label>
+            <label for="tl-felt">Vis feltet fra<select id="tl-felt"><option value="1">leder 1</option><option value="2">leder 2</option><option value="0">ingen</option></select></label>
+            <label class="avkrysning" for="tl-hand"><input id="tl-hand" type="checkbox"> Vis høyre hånd</label>
+          </div>
+          <figcaption class="sim-hint">Positiv strøm går oppover. Modellen gjelder lange, rette ledere. Pilene for krefter og felt er forstørret.</figcaption>
+        </figure>
+
+        <section class="oppgaver" aria-labelledby="oppgaver-tittel">
+          <h2 id="oppgaver-tittel">Oppgaver</h2>
+          <ol class="oppgaveliste">
+          <li><span class="fase tipp">Gjett</span><div><p>Strømmen går samme vei i begge lederne. Trekker de på hverandre, eller skyver de?</p></div></li>
+          <li><span class="fase forklar">Forklar</span><div><p>Bruk to høyrehåndsregler: Finn først feltet fra leder 1 der leder 2 står, og så kraften på leder 2. Kontroller med «Vis høyre hånd».</p></div></li>
+          <li><span class="fase test">Test</span><div><p>Snu strømmen i den ene lederen. Hva skjer med kreftene? Snu så den andre også.</p></div></li>
+          <li><span class="fase test">Regn</span><div><p>Strømmen er 10 A i begge lederne, og avstanden er 4,0 cm. Regn ut feltet fra leder 1 ved leder 2, og kraften på hver meter.</p></div></li>
+          <li><span class="fase forklar">Forklar</span><div><p>Sett strømmen til 10 A i leder 1 og 2 A i leder 2. Hvilken leder får størst kraft?</p></div></li>
+          <li><span class="fase utfordring">Utfordring</span><div><p>I en vanlig ledning går strømmen fram i den ene lederen og tilbake i den andre. Hvilken vei virker kreftene? Hvorfor merker vi dem ikke?</p></div></li>
+          </ol>
+
+          <details class="fasit">
+            <summary>Løsningsforslag og tips til læreren</summary>
+            <ol>
+              <li>De trekker på hverandre.</li>
+              <li>Strømmen i leder 1 går opp, så feltet går mot klokka sett ovenfra. Ved leder 2, til høyre, peker det bort fra deg. Med strøm opp og felt innover peker kraften mot venstre, altså mot leder 1.</li>
+              <li>Når strømmene går hver sin vei, skyver lederne på hverandre. Snur du begge, trekker de på hverandre igjen.</li>
+              <li>B = μ₀I/(2πr) = 2 · 10⁻⁷ · 10/0,040 T = 5,0 · 10⁻⁵ T = 50 µT. F = BIL = 5,0 · 10⁻⁵ · 10 · 1,0 N = 0,50 mN.</li>
+              <li>Kreftene er like store. De er kraft og motkraft. Feltet fra leder 1 er fem ganger så sterkt, men strømmen det virker på, er fem ganger så liten.</li>
+              <li>Strømmene går hver sin vei, så lederne skyver på hverandre. Med 10 A og 4 mm avstand er kraften 2 · 10⁻⁷ · 10²/0,004 N = 5 mN på hver meter. Det er vekta av et halvt gram, og isolasjonen holder lederne på plass. Ved en kortslutning kan strømmen bli tusenvis av ampere, og da blir kreftene store.</li>
+            </ol>
+            <p><strong>Bruk i timen:</strong> 10–15 minutter. Spørsmålet om hvilken leder som får størst kraft, passer til en avstemning. Se også <a href="magnetfelt-ledere">Magnetfelt rundt ledere</a> og forsøket <a href="../opplegg/stromvekt">Strømvekt</a>.</p>
+          </details>
+        </section>
+      </div>
+    </section>
+  </main>
+  <footer class="bunn">
+    <div class="ramme">
+      <span>© 2026 fysikklab.no · <a href="../om-meg">Om fysikklab.no</a></span>
+      <span>Ingen innlogging, informasjonskapsler eller sporing.</span>
+    </div>
+  </footer>
+  <script src="../js/felles.js"></script>
+  <script src="../js/m3d.js"></script>
+</body>
+</html>

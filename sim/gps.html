@@ -55,7 +55,7 @@
             <div><dt>tid på bakken</dt><dd id="dag"></dd></div>
             <div><dt>satellittklokka</dt><dd id="hvem"></dd></div>
             <div><dt>avvik så langt</dt><dd id="avvik-naa"></dd></div>
-            <div><dt>posisjonsfeil så langt</dt><dd id="feil-naa"></dd></div>
+            <div><dt>feil i avstanden så langt</dt><dd id="feil-naa"></dd></div>
           </dl>
           <div class="tabell-ramme">
             <table class="sim-tabell alle">
@@ -64,7 +64,7 @@
                 <tr><th scope="row" class="f2">Farten: klokka går saktere</th><td id="sr-dogn"></td></tr>
                 <tr><th scope="row" class="f1">Tyngden: klokka går raskere høyere oppe</th><td id="gr-dogn"></td></tr>
                 <tr><th scope="row">Sum</th><td id="sum-dogn"></td></tr>
-                <tr><th scope="row">Posisjonsfeil uten korreksjon</th><td id="feil-dogn"></td></tr>
+                <tr><th scope="row">Feil i avstanden til satellitten uten korreksjon</th><td id="feil-dogn"></td></tr>
               </tbody>
             </table>
           </div>
@@ -86,11 +86,51 @@
           <ol class="oppgaveliste">
           <li><span class="fase tipp">Gjett</span><div><p>Se bare på farten. Går klokka i en GPS-satellitt raskere eller saktere enn klokka på bakken? Hvor mye tror dere det blir per døgn?</p></div></li>
           <li><span class="fase test">Regn</span><div><p>GPS-satellittene går i 20 200 km høyde. Regn ut farten deres, og hvor mange mikrosekunder klokka går for sakte per døgn. Sjekk med simuleringen.</p></div></li>
-          <li><span class="fase test">Regn</span><div><p>Hvor stor posisjonsfeil gir dette etter ett døgn?</p></div></li>
-          <li><span class="fase forklar">Forklar</span><div><p>Slå på tyngden. Hvilken effekt er størst for GPS? Hvor stor blir posisjonsfeilen etter ett døgn uten korreksjon, og etter en uke?</p></div></li>
+          <li><span class="fase test">Regn</span><div><p>Hvor stor feil gir dette i avstanden til satellitten etter ett døgn?</p></div></li>
+          <li><span class="fase forklar">Forklar</span><div><p>Slå på tyngden. Hvilken effekt er størst for GPS? Hvor stor blir feilen i avstanden etter ett døgn uten korreksjon, og etter en uke?</p></div></li>
           <li><span class="fase tipp">Gjett</span><div><p>Trykk på ISS. Hvilken effekt vinner for en klokke på romstasjonen?</p></div></li>
           <li><span class="fase utfordring">Utfordring</span><div><p>I hvilken høyde opphever de to effektene hverandre? Bruk v² = GM/r og vis at svaret er r = 1,5R.</p></div></li>
           </ol>
+
+          <!-- film -->
+          <h2 id="film">Film: Hvorfor må mobilen din kunne relativitetsteori?</h2>
+          <p>Se filmen før du begynner å regne, eller som oppsummering. Filmen varer i 1 minutt og 58 sekunder, finnes med norsk eller engelsk tale og tekst, og kan også ses uten lyd.</p>
+          <figure class="sim film">
+            <div class="film-spraak" role="group" aria-label="Språk i filmen"><span>Språk:</span><button class="knapp" type="button" data-film="no" aria-pressed="true">Norsk</button><button class="knapp lys" type="button" data-film="en" aria-pressed="false" lang="en">English</button></div>
+            <video controls playsinline preload="none" width="1920" height="1080" poster="../film/gps.webp" aria-label="Animasjon av satellitter som sender signaler til en mobil på bakken.">
+              <source src="../film/gps.mp4" data-no="../film/gps.mp4" data-en="../film/gps-en.mp4" type="video/mp4">
+            </video>
+            <div class="film-kapitler" role="group" aria-label="Hopp til en del av filmen"><button class="knapp lys" type="button" data-tid="0.00">0:00 Spørsmålet</button><button class="knapp lys" type="button" data-tid="9.63">0:09 Klokker i rommet</button><button class="knapp lys" type="button" data-tid="22.33">0:22 Flere satellitter</button><button class="knapp lys" type="button" data-tid="34.73">0:34 Ett mikrosekund</button><button class="knapp lys" type="button" data-tid="48.47">0:48 Farten</button><button class="knapp lys" type="button" data-tid="60.47">1:00 Høyden</button><button class="knapp lys" type="button" data-tid="72.73">1:12 Høyden vinner</button><button class="knapp lys" type="button" data-tid="84.27">1:24 Etter ett døgn</button><button class="knapp lys" type="button" data-tid="96.77">1:36 Stilt på forhånd</button><button class="knapp lys" type="button" data-tid="106.93">1:46 Oppsummering</button></div>
+            <figcaption class="sim-hint">Satellittene og klokkene er tegnet mye større enn de er, og signalene er vist ekstremt sakte. Tallene er de samme som i simuleringen. Animasjonen er laget i Blender, og stemmen er datagenerert (ElevenLabs på norsk, Kokoro på engelsk).</figcaption>
+          </figure>
+          <details class="film-tekst">
+            <summary>Les hele teksten i filmen</summary>
+            <div data-film-tekst="no">
+              <p>Mobilen finner stedet du er på, med noen få meters nøyaktighet. Uten Einstein hadde det ikke gått. Hvorfor ikke?</p>
+              <p>Hver satellitt har en atomklokke, og sender hele tiden ut hva klokka er. Mobilen finner ut hvor lenge signalet har vært på vei. Det gir avstanden til satellitten.</p>
+              <p>Med avstanden til flere satellitter er det bare ett sted du kan være. Mobilen trenger minst fire: tre for stedet, og én for å stille sin egen klokke.</p>
+              <p>Klokkene må gå svært likt. På ett eneste mikrosekund går lyset tre hundre meter. Så mye bommer vi på avstanden hvis klokka går ett mikrosekund feil.</p>
+              <p>Satellitten går i nesten fire kilometer i sekundet. En klokke i fart går litt saktere. Det gjør at den taper sju mikrosekunder hvert døgn.</p>
+              <p>Men satellitten er også høyt oppe. Jo høyere opp i tyngdefeltet en klokke er, desto fortere går den. Det gjør at den vinner nesten førtiseks mikrosekunder.</p>
+              <p>De to virkningene trekker hver sin vei, og høyden vinner. Til sammen går klokka over trettiåtte mikrosekunder for fort hvert døgn.</p>
+              <p>Det høres lite ut. Men ganger vi med lysfarten, bommer avstanden til satellitten med over elleve kilometer etter bare ett døgn.</p>
+              <p>Derfor stilles klokkene til å gå litt for sakte før de sendes opp. I bane går de da like fort som klokkene på bakken.</p>
+              <p>Fart får en klokke til å gå saktere, og høyde får den til å gå fortere. GPS virker bare fordi vi regner med begge deler.</p>
+            </div>
+            <div data-film-tekst="en" lang="en" hidden>
+              <p>Your phone finds your position to within a few meters. Without Einstein, that would not work. Why not?</p>
+              <p>Every satellite has an atomic clock, and keeps sending out the time. The phone works out how long the signal has been traveling. That gives the distance to the satellite.</p>
+              <p>With the distance to several satellites, there is only one place you can be. The phone needs at least four: three for the position, and one to set its own clock.</p>
+              <p>The clocks must agree very closely. In a single microsecond, light travels three hundred meters. That is how wrong the distance becomes if the clock is off by one microsecond.</p>
+              <p>The satellite moves at almost four kilometers per second. A moving clock runs a little slower. It loses seven microseconds every day.</p>
+              <p>But the satellite is also high up. The higher a clock is in the gravitational field, the faster it runs. It gains almost forty-six microseconds.</p>
+              <p>The two effects pull in opposite directions, and the height wins. In total, the clock runs more than thirty-eight microseconds fast every day.</p>
+              <p>That sounds like very little. But multiply it by the speed of light, and the distance to the satellite is wrong by more than eleven kilometers after just one day.</p>
+              <p>So the clocks are set to run a little slow before they are launched. In orbit, they then run at the same rate as the clocks on the ground.</p>
+              <p>Speed makes a clock run slower, and height makes it run faster. GPS works only because we take both into account.</p>
+            </div>
+          </details>
+          <!-- /film -->
 
           <details class="fasit">
             <summary>Løsningsforslag og tips til læreren</summary>
@@ -98,11 +138,11 @@
               <li>Klokka i satellitten går saktere på grunn av farten. Mange tror effekten er så liten at den ikke spiller noen rolle.</li>
               <li>r = 6371 km + 20 200 km = 26 571 km. v = √(GM/r) = √(3,99 · 10¹⁴ / 2,657 · 10⁷) m/s ≈ 3,87 km/s. v²/(2c²) ≈ 8,3 · 10⁻¹¹, og med 86 400 s per døgn blir det ca. 7,2 µs per døgn for sakte.</li>
               <li>s = c · Δt = 3,00 · 10⁸ m/s · 7,2 · 10⁻⁶ s ≈ 2,2 km per døgn.</li>
-              <li>Tyngden gjør at satellittklokka går 45,7 µs per døgn for fort. Sammen med farten blir det +38,5 µs per døgn. Det gir en posisjonsfeil på ca. 11,5 km per døgn, eller ca. 80 km etter en uke. Derfor er klokkene i satellittene justert til å gå litt saktere før de skytes opp.</li>
+              <li>Tyngden gjør at satellittklokka går 45,7 µs per døgn for fort. Sammen med farten blir det +38,5 µs per døgn. Det gir en feil i avstanden til satellitten på ca. 11,5 km per døgn, eller ca. 80 km etter en uke. Derfor er klokkene i satellittene justert til å gå litt saktere før de skytes opp.</li>
               <li>På ISS i 400 km høyde er farten 7,7 km/s. Farten gir −28,3 µs per døgn og tyngden +3,5 µs per døgn. Farten vinner, og klokka går 24,7 µs per døgn for sakte.</li>
               <li>v²/(2c²) = (GM/c²)(1/R − 1/r) med v² = GM/r gir 1/(2r) = 1/R − 1/r, altså 3/(2r) = 1/R og r = 1,5R. Det svarer til 3190 km over bakken.</li>
             </ol>
-            <p><strong>Bruk i timen:</strong> 20–30 minutter. Har klassen bare jobbet med den spesielle relativitetsteorien, kan tyngdeeffekten presenteres som et faktum. GPS er et godt eksempel på at relativitetsteori er nødvendig i hverdagsteknologi.</p>
+            <p><strong>Bruk i timen:</strong> 20–30 minutter. Har klassen bare jobbet med den spesielle relativitetsteorien, kan tyngdeeffekten presenteres som et faktum. GPS er et godt eksempel på at relativitetsteori er nødvendig i hverdagsteknologi. 3D-modell til samme tema: <a href="3d-satellittbane">Satellittbaner i 3D</a>.</p>
           </details>
         </section>
       </div>
@@ -116,5 +156,6 @@
   </footer>
   <script src="../js/felles.js"></script>
   <script src="../js/gps.js"></script>
+  <script src="../js/film.js"></script>
 </body>
 </html>

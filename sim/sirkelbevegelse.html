@@ -72,6 +72,48 @@
           <li><span class="fase utfordring">Utfordring</span><div><p>Månen går rundt Jorda med radius 3,84 · 10⁸ m og omløpstid 27,3 døgn. Regn ut sentripetalakselerasjonen til Månen. Sammenlign med g/3600. Månen er omtrent 60 jordradier unna. Hva sier det om tyngdekraften?</p></div></li>
           </ol>
 
+          <!-- film -->
+          <h2 id="film">Film: Hva er det som skyver deg utover i en sving?</h2>
+          <p>Se filmen når du har gjettet og testet, eller som innledning. Filmen varer i 2 minutter og 14 sekunder, finnes med norsk eller engelsk tale og tekst, og kan også ses uten lyd.</p>
+          <figure class="sim film">
+            <div class="film-spraak" role="group" aria-label="Språk i filmen"><span>Språk:</span><button class="knapp" type="button" data-film="no" aria-pressed="true">Norsk</button><button class="knapp lys" type="button" data-film="en" aria-pressed="false" lang="en">English</button></div>
+            <video controls playsinline preload="none" width="1920" height="1080" poster="../film/utover.webp" aria-label="Animasjon av en åpen bil som svinger brått til venstre, mens den som sitter i passasjersetet, blir presset mot døra.">
+              <source src="../film/utover.mp4" data-no="../film/utover.mp4" data-en="../film/utover-en.mp4" type="video/mp4">
+            </video>
+            <div class="film-kapitler" role="group" aria-label="Hopp til en del av filmen"><button class="knapp lys" type="button" data-tid="0.00">0:00 Spørsmålet</button><button class="knapp lys" type="button" data-tid="11.07">0:11 Sett ovenfra</button><button class="knapp lys" type="button" data-tid="23.70">0:23 Døra skyver innover</button><button class="knapp lys" type="button" data-tid="33.47">0:33 Kule i snor</button><button class="knapp lys" type="button" data-tid="46.43">0:46 Snora ryker</button><button class="knapp lys" type="button" data-tid="59.53">0:59 Dobbel fart</button><button class="knapp lys" type="button" data-tid="71.40">1:11 Ikke en egen kraft</button><button class="knapp lys" type="button" data-tid="85.23">1:25 Når veien heller</button><button class="knapp lys" type="button" data-tid="98.50">1:38 Loopen</button><button class="knapp lys" type="button" data-tid="107.93">1:47 Farten avgjør</button><button class="knapp lys" type="button" data-tid="120.53">2:00 Oppsummering</button></div>
+            <figcaption class="sim-hint">Bevegelsen går i sakte film noen steder. Pilene viser retningen og forholdet mellom kreftene, og månen og jorda er ikke i målestokk. Animasjonen er laget i Blender, og stemmen er datagenerert (ElevenLabs på norsk, Kokoro på engelsk).</figcaption>
+          </figure>
+          <details class="film-tekst">
+            <summary>Les hele teksten i filmen</summary>
+            <div data-film-tekst="no">
+              <p>Bilen svinger til venstre, og du blir presset mot døra til høyre. Det kjennes som en kraft som skyver deg utover. Men hva er det som skyver?</p>
+              <p>Vi legger en ball på et glatt gulv i bilen, og ser det ovenfra. Bilen svinger. Ballen gjør ikke det. Den fortsetter rett fram, helt til den treffer døra.</p>
+              <p>Nå skyver døra på ballen, innover i svingen. Det er den eneste kraften til siden. Ingenting skyver ballen utover.</p>
+              <p>Slik er det med en kule i en snor også. Farten er like stor hele tiden, men den skifter retning. Derfor har kula akselerasjon, og den peker inn mot sentrum.</p>
+              <p>Så ryker snora. Fantes det en kraft utover, ville kula fart rett ut fra sentrum. Men den går rett fram, i den retningen den hadde.</p>
+              <p>Akselerasjonen er farten i andre, delt på radien. Dobler du farten i svingen, må kraften innover bli fire ganger så stor.</p>
+              <p>Vi kaller det sentripetalkraft. Men det er ikke en egen kraft, bare et navn på summen av kreftene inn mot sentrum. Her er det snora, friksjonen og tyngdekraften som gjør jobben.</p>
+              <p>I en dosert sving heller veien innover. Da peker normalkraften litt inn mot sentrum. Ved én bestemt fart trenger ikke bilen noen friksjon for å komme rundt.</p>
+              <p>På toppen av en loop peker både tyngdekraften og normalkraften nedover, inn mot sentrum. Hvorfor faller ikke vogna ned?</p>
+              <p>Den akselererer faktisk nedover. Men farten framover er så stor at den følger sirkelen. Er farten for liten, slipper vogna skinnene.</p>
+              <p>Når noe går i sirkel, peker summen av kreftene inn mot sentrum. Det som føles som et dytt utover, er at du fortsetter rett fram mens bilen svinger.</p>
+            </div>
+            <div data-film-tekst="en" lang="en" hidden>
+              <p>The car turns left, and you are pressed against the door on the right. It feels like a force pushing you outward. But what is doing the pushing?</p>
+              <p>We put a ball on a smooth floor in the car, and look from above. The car turns. The ball does not. It carries on straight ahead, until it hits the door.</p>
+              <p>Now the door pushes on the ball, into the turn. That is the only sideways force. Nothing pushes the ball outward.</p>
+              <p>It is the same for a ball on a string. The speed is the same all the time, but the direction changes. So the ball has an acceleration, and it points toward the center.</p>
+              <p>Then the string breaks. If there were an outward force, the ball would fly straight out from the center. But it goes straight ahead, in the direction it was already moving.</p>
+              <p>The acceleration is the speed squared, divided by the radius. If you double the speed in the turn, the inward force must be four times as large.</p>
+              <p>We call it centripetal force. But it is not a force of its own, only a name for the sum of the forces toward the center. Here, the string, the friction and gravity do the job.</p>
+              <p>In a banked turn, the road tilts inward. Then the normal force points partly toward the center. At one particular speed, the car needs no friction to get around.</p>
+              <p>At the top of a loop, gravity and the normal force both point down, toward the center. Why does the car not fall?</p>
+              <p>It is in fact accelerating downward. But its forward speed is so great that it follows the circle. If the speed is too small, the car leaves the rails.</p>
+              <p>When something moves in a circle, the sum of the forces points toward the center. What feels like an outward push is you carrying on straight ahead while the car turns.</p>
+            </div>
+          </details>
+          <!-- /film -->
+
           <aside class="spill-tips" aria-label="Fysikkspill">
             <p class="spill-tips-tittel">Prøv deg i et spill</p>
             <p><a href="../spill/berg-og-dalbane?bane=dal2">Berg-og-dal-banen: sirkelbevegelse</a>: Dimensjoner loopen, dumpa og den doserte svingen.</p>
@@ -87,7 +129,7 @@
               <li>Snorkraften for ballen, friksjonen mellom dekk og vei for bilen, og gravitasjonskraften fra Jorda for Månen. Sentripetalkraft er et navn på summen av kreftene mot sentrum.</li>
               <li>v = 2πr/T ≈ 1,02 · 10³ m/s og a = v²/r ≈ 2,72 · 10⁻³ m/s². g/3600 = 2,73 · 10⁻³ m/s². Akselerasjonen er 60² ganger mindre enn ved jordoverflaten. Det tyder på at tyngdekraften avtar som 1/r². Dette var Newtons argument for gravitasjonsloven.</li>
             </ol>
-            <p><strong>Bruk i timen:</strong> 30 minutter. Passer som innledning til sirkelbevegelse. Se også <a href="dosert-sving">Dosert sving</a> og <a href="loddrett-sirkel">Vertikal sirkelbevegelse</a>.</p>
+            <p><strong>Bruk i timen:</strong> 30 minutter. Passer som innledning til sirkelbevegelse. Se også <a href="dosert-sving">Dosert sving</a> og <a href="loddrett-sirkel">Vertikal sirkelbevegelse</a>. 3D-modell til samme tema: <a href="3d-konisk-pendel">Konisk pendel og dosert sving i 3D</a>.</p>
           </details>
         </section>
       </div>
@@ -101,5 +143,6 @@
   </footer>
   <script src="../js/felles.js"></script>
   <script src="../js/sirkel.js"></script>
+  <script src="../js/film.js"></script>
 </body>
 </html>

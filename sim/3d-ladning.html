@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="nb">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ladning i magnetfelt i 3D – fysikklab.no</title>
+  <meta name="description" content="3D-modell med oppgaver i Fysikk 2: En ladd partikkel går i sirkel eller skruelinje i et magnetfelt. Endre vinkelen, farten og feltet, og se kraften hele veien.">
+  <script src="../js/tema.js"></script>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="icon" href="../favicon.ico" sizes="32x32">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png">
+  <link rel="canonical" href="https://fysikklab.no/sim/3d-ladning">
+</head>
+<body>
+  <a class="hopp" href="#innhold">Hopp til innholdet</a>
+  <header class="topp">
+    <div class="ramme">
+      <a class="logo" href="../">fysikklab<span>.no</span></a>
+      <nav aria-label="Hovedmeny"><ul class="meny">
+        <li><a href="../simuleringer" aria-current="page">Simuleringer</a></li>
+        <li><a href="../undervisningsopplegg">Undervisningsopplegg</a></li>
+        <li><a href="../programmering">Programmering</a></li>
+        <li><a href="../laerer/">Til læreren</a></li>
+      </ul></nav>
+      <button id="tema-knapp" class="tema-knapp" type="button" aria-label="Bytt mellom lys og mørk modus">
+        <svg class="ikon-sol" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9L7 7M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg>
+        <svg class="ikon-mane" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg>
+      </button>
+    </div>
+  </header>
+  <main id="innhold">
+    <section class="side sim-side">
+      <div class="ramme">
+        <p class="brodsmuler"><a href="../simuleringer">Simuleringer</a> / <a href="../simuleringer?tema=magnetiske-felt-og-krefter">Fysikk 2 · Magnetiske felt og krefter</a></p>
+        <h1>Ladning i magnetfelt i 3D</h1>
+        <p class="ingress">En ladd partikkel i et magnetfelt går i sirkel hvis den beveger seg vinkelrett på feltet. Hva skjer hvis farten er på skrå? Drei modellen og se banen langs feltet og fra siden.</p>
+
+        <figure class="sim sim-bred">
+          <div class="m3-ramme"><canvas id="m3-lerret" data-m3="ladning" role="img" aria-label="En ladd partikkel i 3D som går i sirkel eller skruelinje i et homogent magnetfelt, med piler for fart og kraft."></canvas><div class="m3-vinkler" role="group" aria-label="Synsvinkel"><button class="knapp lys liten" type="button" data-vinkel="1.4,-2.7,1.5">Skrått</button><button class="knapp lys liten" type="button" data-vinkel="0,-.001,1">Mot feltet</button><button class="knapp lys liten" type="button" data-vinkel="0,-1,.001">Fra siden</button></div></div>
+          <dl class="sim-tall">
+            <div><dt>radius</dt><dd id="lm-r"></dd></div>
+            <div><dt>omløpstid</dt><dd id="lm-t"></dd></div>
+            <div><dt>kraft</dt><dd id="lm-f"></dd></div>
+            <div><dt>framover per omløp</dt><dd id="lm-h"></dd></div>
+          </dl>
+          <div class="sim-styring mange">
+            <label for="lm-alfa">Vinkel mellom fart og felt <output id="lm-alfa-ut" for="lm-alfa"></output><input id="lm-alfa" type="range" min="0" max="90" step="1" value="90"></label>
+            <label for="lm-v">Fart <output id="lm-v-ut" for="lm-v"></output><input id="lm-v" type="range" min="0.5" max="3" step="0.1" value="2"></label>
+            <label for="lm-b">Magnetfelt B <output id="lm-b-ut" for="lm-b"></output><input id="lm-b" type="range" min="0.06" max="0.2" step="0.01" value="0.1"></label>
+            <label for="lm-q">Ladning<select id="lm-q"><option value="1">positiv (proton)</option><option value="-1">negativ (antiproton)</option></select></label>
+            <label class="avkrysning" for="lm-hand"><input id="lm-hand" type="checkbox"> Vis høyre hånd</label>
+            <div class="sim-knapper"><button id="lm-start" class="knapp" type="button">Start</button></div>
+          </div>
+          <figcaption class="sim-hint">Partikkelen har masse som et proton, 1,67 · 10⁻²⁷ kg, og ladningen ±e. Et antiproton er protonets antipartikkel. Hånda viser regelen for den delen av farten som står vinkelrett på feltet. Animasjonen går i svært sakte film.</figcaption>
+        </figure>
+
+        <section class="oppgaver" aria-labelledby="oppgaver-tittel">
+          <h2 id="oppgaver-tittel">Oppgaver</h2>
+          <ol class="oppgaveliste">
+          <li><span class="fase tipp">Gjett</span><div><p>Farten er 90° på feltet. Hva skjer med banen når du gjør vinkelen mindre?</p></div></li>
+          <li><span class="fase test">Test</span><div><p>Velg «Mot feltet» og endre vinkelen. Hvilken form har banen sett fra denne kanten? Se den så fra siden.</p></div></li>
+          <li><span class="fase test">Regn</span><div><p>Et proton har farten 2,0 · 10⁵ m/s vinkelrett på et felt på 0,10 T. Regn ut kraften, radien og omløpstiden. Sjekk med modellen.</p></div></li>
+          <li><span class="fase forklar">Forklar</span><div><p>Hvorfor endrer ikke omløpstiden seg når du endrer farten eller vinkelen?</p></div></li>
+          <li><span class="fase test">Regn</span><div><p>Sett vinkelen til 60°. Hvor langt kommer protonet langs feltet i hvert omløp?</p></div></li>
+          <li><span class="fase utfordring">Utfordring</span><div><p>Nordlyset kommer av ladde partikler fra sola. Bruk modellen til å forklare hvorfor de kommer ned nær de magnetiske polene.</p></div></li>
+          </ol>
+
+          <details class="fasit">
+            <summary>Løsningsforslag og tips til læreren</summary>
+            <ol>
+              <li>Banen blir en skruelinje. Radien blir mindre, og partikkelen beveger seg framover langs feltet.</li>
+              <li>Langs feltet ser banen alltid ut som en sirkel. Fra siden ser den ut som en sinuskurve.</li>
+              <li>F = qvB = 1,60 · 10⁻¹⁹ · 2,0 · 10⁵ · 0,10 N = 3,2 · 10⁻¹⁵ N. r = mv/(qB) = 2,1 cm. T = 2πm/(qB) = 0,66 µs.</li>
+              <li>T = 2πm/(qB) inneholder ikke farten. Et raskere proton går i en større sirkel, og de to virkningene opphever hverandre.</li>
+              <li>Farten langs feltet er v cos 60° = 1,0 · 10⁵ m/s. På ett omløp blir det 1,0 · 10⁵ m/s · 0,656 µs = 6,6 cm. Radien er mv sin 60°/(qB) = 1,8 cm.</li>
+              <li>Partiklene går i skruelinjer langs feltlinjene. Feltlinjene går inn mot jorda i områdene rundt de magnetiske polene, så det er der partiklene treffer atmosfæren.</li>
+            </ol>
+            <p><strong>Bruk i timen:</strong> 15–20 minutter. Modellen passer sammen med filmen og 2D-simuleringen <a href="magnetfelt-bane">Ladd partikkel i magnetfelt</a>. Be elevene tegne banen fra to kanter før de dreier modellen.</p>
+          </details>
+        </section>
+      </div>
+    </section>
+  </main>
+  <footer class="bunn">
+    <div class="ramme">
+      <span>© 2026 fysikklab.no · <a href="../om-meg">Om fysikklab.no</a></span>
+      <span>Ingen innlogging, informasjonskapsler eller sporing.</span>
+    </div>
+  </footer>
+  <script src="../js/felles.js"></script>
+  <script src="../js/m3d.js"></script>
+</body>
+</html>

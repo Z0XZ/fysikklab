@@ -1,0 +1,53 @@
+tittel: Spolen i feltet i 3D – fysikklab.no
+beskrivelse: 3D-modell med oppgaver i Fysikk 2: Fluksen gjennom en spole i et homogent magnetfelt. Se normalvektoren, vinkelen og arealet som feltet går gjennom.
+fagside: simuleringer.html
+fag: Simuleringer
+tema: <a href="../simuleringer?tema=elektromagnetisk-induksjon">Fysikk 2 · Elektromagnetisk induksjon</a>
+script: m3d.js
+meny: simuleringer.html
+---
+<h1>Spolen i feltet i 3D</h1>
+<p class="ingress">Fluksen gjennom en spole er Φ = BA cos α. Men hvor er α, og hvorfor cosinus? Drei spolen, og velg «Mot feltet» for å se hvor stort areal feltet faktisk går gjennom.</p>
+
+<figure class="sim sim-bred">
+  <div class="m3-ramme"><canvas id="m3-lerret" data-m3="spole-i-felt" role="img" aria-label="En spole i 3D mellom en nordpol og en sørpol, med feltlinjer og normalvektor."></canvas><div class="m3-vinkler" role="group" aria-label="Synsvinkel"><button class="knapp lys liten" type="button" data-vinkel="1.5,-3.2,1.9">Skrått</button><button class="knapp lys liten" type="button" data-vinkel="0,-1,.02">Langs akselen</button><button class="knapp lys liten" type="button" data-vinkel="1,-.001,.001">Mot feltet</button></div></div>
+  <dl class="sim-tall">
+    <div><dt>areal på tvers av feltet</dt><dd id="sf-areal"></dd></div>
+    <div><dt>fluks gjennom én vinding</dt><dd id="sf-fluks"></dd></div>
+    <div><dt>NΦ</dt><dd id="sf-nfluks"></dd></div>
+    <div><dt>spenning, andel av toppverdien</dt><dd id="sf-eps"></dd></div>
+  </dl>
+  <div class="sim-styring mange">
+    <label for="sf-alfa">Vinkel α mellom normalen n og feltet <output id="sf-alfa-ut" for="sf-alfa"></output><input id="sf-alfa" type="range" min="0" max="359" step="1" value="60"></label>
+    <label for="sf-b">Magnetfelt B <output id="sf-b-ut" for="sf-b"></output><input id="sf-b" type="range" min="0.05" max="0.5" step="0.01" value="0.2"></label>
+    <label for="sf-a">Areal A <output id="sf-a-ut" for="sf-a"></output><input id="sf-a" type="range" min="20" max="200" step="10" value="100"></label>
+    <label for="sf-n">Antall vindinger N <output id="sf-n-ut" for="sf-n"></output><input id="sf-n" type="range" min="1" max="200" step="1" value="50"></label>
+    <div class="sim-knapper"><button id="sf-start" class="knapp" type="button">Drei spolen</button></div>
+  </div>
+  <figcaption class="sim-hint">Den grønne flaten er sterkest farget når fluksen er stor. Spenningen gjelder når spolen dreier med jevn fart. Størrelsen på modellen endrer seg ikke når du endrer arealet.</figcaption>
+</figure>
+
+<section class="oppgaver" aria-labelledby="oppgaver-tittel">
+  <h2 id="oppgaver-tittel">Oppgaver</h2>
+  <ol class="oppgaveliste">
+  <li><span class="fase tipp">Gjett</span><div><p>Fluksen er størst når spolen står på tvers av feltet. Hvor stor er vinkelen α da?</p></div></li>
+  <li><span class="fase test">Test</span><div><p>Velg «Mot feltet» og dra i vinkelen. Hvordan ser spolen ut når α er 0°, 60° og 90°?</p></div></li>
+  <li><span class="fase test">Regn</span><div><p>B = 0,20 T, A = 100 cm², α = 60° og N = 50. Regn ut fluksen gjennom én vinding og gjennom hele spolen.</p></div></li>
+  <li><span class="fase forklar">Forklar</span><div><p>Fluksen blir negativ når α er mellom 90° og 270°. Hva betyr det?</p></div></li>
+  <li><span class="fase forklar">Forklar</span><div><p>Drei spolen og sammenlign fluksen med spenningen. Hvorfor er spenningen størst når fluksen er null?</p></div></li>
+  <li><span class="fase utfordring">Utfordring</span><div><p>Spolen i oppgave 3 dreier fra α = 0° til α = 90° på 0,020 s. Hvor stor er den gjennomsnittlige induserte spenningen?</p></div></li>
+  </ol>
+
+  <details class="fasit">
+    <summary>Løsningsforslag og tips til læreren</summary>
+    <ol>
+      <li>α = 0°. Vinkelen måles fra normalvektoren, ikke fra spoleplanet. Dette er en vanlig feil.</li>
+      <li>Ved 0° ser vi hele åpningen. Ved 60° ser den halvparten så stor ut, for cos 60° = 0,5. Ved 90° ser vi spolen rett fra kanten, og ingen feltlinjer går gjennom den.</li>
+      <li>Φ = BA cos α = 0,20 · 0,0100 · 0,50 Wb = 1,0 mWb. For hele spolen er NΦ = 50 mWb.</li>
+      <li>Feltet går gjennom spolen fra motsatt side, sett fra normalvektoren. Fortegnet forteller hvilken vei feltet går gjennom.</li>
+      <li>Spenningen avhenger av hvor fort fluksen endrer seg. Når α er nær 90°, endrer det synlige arealet seg raskest. Når α er nær 0°, endrer det seg nesten ikke.</li>
+      <li>ε = NΔΦ/Δt = 50 · 0,20 · 0,0100 Wb/0,020 s = 5,0 V.</li>
+    </ol>
+    <p><strong>Bruk i timen:</strong> 10–15 minutter, gjerne på storskjerm før elevene regner på fluks. Fortsett med <a href="generator">Generator</a>, som har graf og film.</p>
+  </details>
+</section>
