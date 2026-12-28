@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="nb">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bevegelse og krefter i to dimensjoner – Fysikk 2 – fysikklab.no</title>
+  <meta name="description" content="Bevegelse og krefter i to dimensjoner i Fysikk 2: Vektorer, kast, skråplan og krefter i flere retninger. Simuleringer, forsøk, oppgaver og repetisjon samlet på én side.">
+  <script src="../js/tema.js"></script>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="icon" href="../favicon.ico" sizes="32x32">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png">
+  <link rel="canonical" href="https://fysikklab.no/tema/bevegelse-og-krefter-i-to-dimensjoner">
+</head>
+<body>
+  <a class="hopp" href="#innhold">Hopp til innholdet</a>
+  <header class="topp">
+    <div class="ramme">
+      <a class="logo" href="../">fysikklab<span>.no</span></a>
+      <nav aria-label="Hovedmeny"><ul class="meny">
+        <li><a href="../simuleringer">Simuleringer</a></li>
+        <li><a href="../undervisningsopplegg">Undervisningsopplegg</a></li>
+        <li><a href="../programmering">Programmering</a></li>
+        <li><a href="../laerer/">Til læreren</a></li>
+      </ul></nav>
+      <button id="tema-knapp" class="tema-knapp" type="button" aria-label="Bytt mellom lys og mørk modus">
+        <svg class="ikon-sol" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9L7 7M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg>
+        <svg class="ikon-mane" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg>
+      </button>
+    </div>
+  </header>
+  <main id="innhold">
+    <section class="side sim-side">
+      <div class="ramme">
+        <p class="brodsmuler"><a href="../fysikk-2">Fysikk 2</a> / Bevegelse og krefter i to dimensjoner</p>
+        <div class="te f2">
+        <h1>Bevegelse og krefter i to dimensjoner</h1>
+        <p class="ingress">Vektorer, kast, skråplan og krefter i flere retninger.</p>
+        <ol class="te-start" aria-label="Start her">
+          <li><a href="../sim/skratt-kast"><span class="te-bilde"><svg class="sim-ikon" viewBox="0 0 120 72" aria-hidden="true"><path class="strek-dempet" d="M8 64H114"/><path class="strek-f1" d="M10 64Q50 -6 98 64" style="stroke-width:2.5;fill:none"/><path class="strek-blekk" d="M30 34H46M30 34V20" style="stroke-width:2"/></svg></span><span class="te-tekst"><b>1. Prøv selv</b><span class="sim-kort-tittel">Skrått kast</span><span>Hvilken vinkel gir lengst kast, og hva gjør luftmotstanden med banen?</span></span></a></li>
+          <li><a href="../opplegg/treff-koppen"><span class="te-bilde"><svg class="sim-ikon" viewBox="0 0 120 72" aria-hidden="true"><path class="strek-blekk" d="M6 22H44V66" style="stroke-width:2;fill:none"/><path class="strek-f2" d="M44 18Q70 20 86 58" style="stroke-width:2;fill:none;stroke-dasharray:4 3"/><circle class="fyll-f1" cx="44" cy="17" r="4"/><path class="strek-f1" d="M80 54L84 66H96L100 54" style="stroke-width:2;fill:none"/><path class="strek-dempet" d="M4 66H116"/></svg></span><span class="te-tekst"><b>2. Gjør et forsøk</b><span class="sim-kort-tittel">Horisontalt kast: treff koppen</span><span>Mål farten ved bordkanten, regn ut hvor kula lander, og sett koppen der før dere slipper.</span></span></a></li>
+          <li><a href="../oppgaver/kast"><span class="te-bilde"><svg class="sim-ikon" viewBox="0 0 120 72" aria-hidden="true"><rect class="strek-dempet" x="14" y="10" width="92" height="52" rx="4"/><path class="strek-f1" d="M24 24H56M24 36H56M24 48H56"/><path class="strek-f2" d="M64 24H96M64 36H96M64 48H84"/></svg></span><span class="te-tekst"><b>3. Regn</b><span class="sim-kort-tittel">Horisontalt og skrått kast</span><span>Nye tall hver gang, med hint og løsning.</span></span></a></li>
+        </ol>
+        <nav class="te-hopp" aria-label="På denne siden"><a href="#utforsk">Utforsk</a><a href="#forsok">Forsøk</a><a href="#regn">Regn</a><a href="#programmer">Programmer</a><a href="#test">Repeter og test deg selv</a><a href="#spill">Spill</a></nav>
+        <section class="te-del" id="utforsk">
+        <h2>Utforsk</h2>
+        <p>Simuleringer med oppgaver og løsningsforslag.</p>
+        <ul class="sim-kort-liste">
+          <li><a class="sim-kort" href="../sim/luftmotstand"><svg class="sim-ikon" viewBox="0 0 120 72" aria-hidden="true"><path class="strek-dempet" d="M10 66H110"/><path class="fyll-f1" d="M44 30H76L70 44H50Z"/><path class="strek-f2" d="M60 24V6M54 12L60 6L66 12" style="stroke-width:2.5"/><path class="strek-blekk" d="M60 50V64M54 58L60 64L66 58" style="stroke-width:2.5"/></svg><span class="sim-kort-tekst"><span class="sim-kort-tittel">Fall med luftmotstand</span><span>Muffinsformer faller med terminalfart. Hva skjer når du stabler flere former?</span></span></a></li>
+          <li><a class="sim-kort" href="../sim/skraaplan"><svg class="sim-ikon" viewBox="0 0 120 72" aria-hidden="true"><path class="strek-blekk" d="M10 64H110L110 18Z" style="fill:none;stroke-width:2"/><rect class="fyll-f2" x="62" y="28" width="20" height="14" transform="rotate(-24.7 72 35)"/><path class="strek-dempet" d="M72 36V60" style="stroke-width:2"/><path class="strek-f1" d="M72 36L62 14" style="stroke-width:2"/></svg><span class="sim-kort-tekst"><span class="sim-kort-tittel">Skråplan med friksjon</span><span>Når begynner klossen å gli? Hvorfor bremser den fortere på vei opp enn den akselererer ned?</span></span></a></li>
+          <li><a class="sim-kort" href="../sim/lodd-i-snorer"><svg class="sim-ikon" viewBox="0 0 120 72" aria-hidden="true"><path class="strek-blekk" d="M8 8H112" style="stroke-width:3"/><path class="strek-dempet" d="M20 8L60 34L100 8M60 34V44"/><rect class="fyll-f2" x="50" y="44" width="20" height="16"/><path class="strek-f1" d="M60 34L36 18" style="stroke-width:2.5"/><path class="strek-f2" d="M60 34L84 18" style="stroke-width:2.5"/></svg><span class="sim-kort-tekst"><span class="sim-kort-tittel">Lodd i to snorer</span><span>Likevekt og dekomponering. Hvorfor kan en klessnor aldri strammes helt rett?</span></span></a></li>
+        </ul>
+        </section>
+        <section class="te-del" id="forsok">
+        <h2>Forsøk</h2>
+        <ul class="sim-kort-liste">
+          <li><a class="sim-kort" href="../opplegg/video-skratt-kast"><svg class="sim-ikon" viewBox="0 0 120 72" aria-hidden="true"><rect class="strek-dempet" x="8" y="6" width="104" height="60" rx="3" style="fill:none"/><circle class="fyll-f2" cx="22" cy="50" r="3"/><circle class="fyll-f2" cx="38" cy="30" r="3"/><circle class="fyll-f2" cx="56" cy="20" r="3"/><circle class="fyll-f2" cx="74" cy="22" r="3"/><circle class="fyll-f1" cx="92" cy="36" r="4"/></svg><span class="sim-kort-tekst"><span class="sim-kort-tittel">Videoanalyse av skrått kast</span><span>Film et kast, analyser x og y hver for seg i Tracker, og finn startfarten, kastvinkelen og g.</span></span></a></li>
+        </ul>
+        </section>
+        <section class="te-del" id="regn">
+        <h2>Regn</h2>
+        <p>Oppgaver med nye tall hver gang, med hint og løsning.</p>
+        <ul class="te-oppg">
+          <li><a href="../oppgaver/krefter-2d"><strong>Krefter i to dimensjoner</strong><span>Kraftsum og akselerasjon i planet, lodd i to snorer, lampe på en vaier og kloss holdt av en vannrett kraft.</span></a></li>
+          <li><a href="../oppgaver/kast"><strong>Horisontalt og skrått kast</strong><span>Kast fra bord og klipper, skrått kast fra bakken og fra en høyde, posisjon og fart underveis, og å treffe et mål.</span></a></li>
+          <li><a href="../oppgaver/bevegelsesvektorer"><strong>Fart og akselerasjon som vektorer</strong><span>Forflytning og gjennomsnittsfart, akselerasjon når farten skifter retning, båt over en elv og fart og akselerasjon fra posisjonsvektoren.</span></a></li>
+          <li><a href="../oppgaver/variabel-kraft"><strong>Arbeid fra en kraft som varierer</strong><span>Arbeid som arealet under en F,x-graf, arbeid mot en fjærkraft og integralet av en kraft som varierer.</span></a></li>
+        </ul>
+        </section>
+        <section class="te-del" id="programmer">
+        <h2>Programmer</h2>
+        <p>Python rett i nettleseren.</p>
+        <ul class="sim-kort-liste">
+          <li><a class="sim-kort" href="../programmering/python-horisontalt-kast"><svg class="sim-ikon" viewBox="0 0 120 72" aria-hidden="true"><rect class="strek-dempet" x="10" y="10" width="100" height="52" rx="4" style="fill:none"/><path class="strek-f1" d="M20 28L28 34L20 40" style="stroke-width:2.5"/><path class="strek-f2" d="M40 24Q74 24 96 54" style="stroke-width:2"/></svg><span class="sim-kort-tekst"><span class="sim-kort-tittel">Horisontalt kast med Eulers metode</span><span>Simuler kastet med numpy-vektorer og sammenlign med bevegelseslikningene.</span></span></a></li>
+          <li><a class="sim-kort" href="../programmering/python-bil-luftmotstand"><svg class="sim-ikon" viewBox="0 0 120 72" aria-hidden="true"><rect class="strek-dempet" x="10" y="10" width="100" height="52" rx="4" style="fill:none"/><path class="strek-f1" d="M20 28L28 34L20 40" style="stroke-width:2.5"/><path class="strek-f2" d="M40 54C52 30 70 26 102 25" style="stroke-width:2"/><path class="strek-blekk" d="M40 25H102" style="stroke-width:1;stroke-dasharray:4 3"/></svg><span class="sim-kort-tekst"><span class="sim-kort-tittel">Bil med luftmotstand</span><span>Finn toppfarten numerisk og sammenlign med den eksakte løsningen.</span></span></a></li>
+        </ul>
+        </section>
+        <section class="te-del" id="test">
+        <h2>Repeter og test deg selv</h2>
+        <ul class="sim-kort-liste">
+          <li><a class="sim-kort" href="../opplegg/repetisjon-mekanikk-2"><svg class="sim-ikon" viewBox="0 0 120 72" aria-hidden="true"><rect class="strek-dempet" x="14" y="10" width="92" height="52" rx="4" style="fill:none"/><path class="strek-f1" d="M24 24H56M24 36H56M24 48H56"/><path class="strek-f2" d="M64 24H96M64 36H96M64 48H96"/></svg><span class="sim-kort-tekst"><span class="sim-kort-tittel">Repetisjon: kast og sirkelbevegelse</span><span>Kast, krefter i to dimensjoner og sirkelbevegelse, med blandede oppgaver og løsningsforslag.</span></span></a></li>
+          <li><a class="sim-kort" href="../opplegg/begrep-to-dimensjoner"><svg class="sim-ikon" viewBox="0 0 120 72" aria-hidden="true"><rect class="strek-dempet" x="14" y="8" width="92" height="56" rx="4" style="fill:none"/><circle class="strek-dempet" cx="30" cy="24" r="5" style="fill:none"/><circle class="fyll-f2" cx="30" cy="40" r="5"/><circle class="strek-dempet" cx="30" cy="56" r="5" style="fill:none"/><path class="strek-blekk" d="M42 24H92M42 40H84M42 56H88" style="stroke-width:2"/></svg><span class="sim-kort-tekst"><span class="sim-kort-tittel">Begrepstest: bevegelse og krefter i to dimensjoner</span><span>Åtte flervalgsspørsmål om typiske misoppfatninger, med tilbakemelding med en gang.</span></span></a></li>
+          <li><a class="sim-kort" href="../opplegg/begrep-kast-sirkel"><svg class="sim-ikon" viewBox="0 0 120 72" aria-hidden="true"><rect class="strek-dempet" x="14" y="8" width="92" height="56" rx="4" style="fill:none"/><circle class="strek-dempet" cx="30" cy="24" r="5" style="fill:none"/><circle class="fyll-f2" cx="30" cy="40" r="5"/><circle class="strek-dempet" cx="30" cy="56" r="5" style="fill:none"/><path class="strek-blekk" d="M42 24H92M42 40H84M42 56H88" style="stroke-width:2"/></svg><span class="sim-kort-tekst"><span class="sim-kort-tittel">Begrepstest: kast og sirkelbevegelse</span><span>Åtte flervalgsspørsmål om typiske misoppfatninger, med tilbakemelding med en gang.</span></span></a></li>
+        </ul>
+        </section>
+        <section class="te-del" id="spill">
+        <h2>Spill</h2>
+        <ul class="sim-kort-liste">
+          <li data-ny="2026-12-10|Ny"><a class="sim-kort" href="../spill/treff-maalet"><svg class="sim-ikon" viewBox="0 0 120 72" aria-hidden="true"><path class="strek-dempet" d="M8 64H112" style="fill:none"/><path class="strek-dempet" d="M14 60Q52 -6 92 60" style="fill:none;stroke-dasharray:5 4"/><circle class="fyll-f1" cx="14" cy="58" r="5"/><path class="strek-blekk" d="M94 64V40" style="fill:none"/><path class="fyll-f2" d="M94 40l14 4-14 4z"/></svg><span class="sim-kort-tekst"><span class="sim-kort-tittel">Treff målet</span><span>Regn ut farten, vinkelen eller kraften som trengs, og se om du treffer. Kast, fritt fall, bremsing, fjærer og friksjon. Øv, eller konkurrer om topplisten.</span></span></a></li>
+        </ul>
+        </section>
+        <nav class="te-naboer" aria-label="Andre temaer">
+        <a href="tenke-og-gjore-fysikk">← Tenke og gjøre fysikk</a>
+        <a href="../fysikk-2">Alle temaene i Fysikk 2</a>
+        <a href="sirkelbevegelse">Sirkelbevegelse →</a>
+        </nav>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="bunn">
+    <div class="ramme">
+      <span>© 2026 fysikklab.no · <a href="../om-meg">Om fysikklab.no</a></span>
+      <span>Ingen innlogging, informasjonskapsler eller sporing.</span>
+    </div>
+  </footer>
+
+</body>
+</html>

@@ -45,6 +45,7 @@ if (!rask && chrome) steg.push(
   ["Siste dråpe: flyplanen og kalkulatoren i Chrome", () => kjor("Siste dråpe: flyplanen og kalkulatoren i Chrome", "node", ["draape-plan-nettleser.mjs"])],
   ["Siste dråpe: regneprøvene og draktene i Chrome", () => kjor("Siste dråpe: regneprøvene og draktene i Chrome", "node", ["draape-prove-nettleser.mjs"])],
   ["Oppdrag i Chrome", () => kjor("Oppdrag i Chrome", "node", ["oppdrag-nettleser.mjs"])],
+  ["Temasidene, fagsidene og lenker rett til et oppdrag i Chrome", () => kjor("Temasidene, fagsidene og lenker rett til et oppdrag i Chrome", "node", ["temasider-nettleser.mjs"])],
   ["Fagfilteret i Chrome", () => kjor("Fagfilteret i Chrome", "node", ["filter-nettleser.mjs"])],
   ["Årsplanen i Chrome", () => kjor("Årsplanen i Chrome", "node", ["arsplan-nettleser.mjs"])],
   ["Avstemningen i Chrome", () => kjor("Avstemningen i Chrome", "node", ["avstemning-nettleser.mjs"])],

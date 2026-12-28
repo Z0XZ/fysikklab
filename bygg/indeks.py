@@ -80,6 +80,7 @@ def seksjon(sti):
     if sti.startswith("programmering/"): return "Programmering"
     if sti.startswith("joulekalender/"): return "Joulekalender"
     if sti.startswith("avstemning/"): return "Avstemning"
+    if sti.startswith("tema/"): return "Tema"
     return "Oversikt"
 
 def endret_dato(sti, skitne):
@@ -104,7 +105,7 @@ def lag():
         rein = re.sub(r"\s+[–|-]\s+fysikklab\.no$", "", f["title"])
         tittel = rein if seksjon(sti) == "Oversikt" or not f["h1"] else f["h1"]
         brod = f["brod"].split("/", 1)[-1].strip() if "/" in f["brod"] else ""
-        fag = "F1" if "Fysikk 1" in brod else "F2" if "Fysikk 2" in brod else ""
+        fag = "F1" if "Fysikk 1" in f["brod"] else "F2" if "Fysikk 2" in f["brod"] else ""
         overskrifter = [h for h in f["h"] if h and h not in ("Til læreren", "Oppgaver", "Løsningsforslag")]
         indeks.append({
             "u": u, "t": tittel, "d": f["desc"], "s": seksjon(sti), "f": fag, "tema": brod,

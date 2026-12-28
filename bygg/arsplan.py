@@ -23,7 +23,7 @@ import html, json, os, re, sys
 
 HER = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HER)
-import kompetansemaal, oppgaver
+import kompetansemaal, oppgaver, temasider
 
 REP = {"type": "vurdering", "uker": 1}
 
@@ -81,6 +81,7 @@ OPPLEGGTYPE = {"forsok": "Forsøk", "okt": "Økt", "repetisjon": "Repetisjon", "
 def kort_i_blokker(ROT):
     """{("f1", "Krefter"): [(sti, tittel, type)], ("spill", ...)}: kortene på oversiktssidene, i rekkefølgen på sidene."""
     ut = {}
+    oppdrag = temasider.oppdrag(ROT)
     for side in SIDER:
         s = open(os.path.join(ROT, side), encoding="utf-8").read()
         for blokk in s.split('<div class="tema-blokk"')[1:]:
@@ -100,7 +101,9 @@ def kort_i_blokker(ROT):
                     fag = re.search(r'data-fag="(\w+)"', attr).group(1)
                     for t in re.search(r'data-tema="([^"]+)"', attr).group(1).split("|"):
                         for f in (["f1", "f2"] if fag == "begge" else [fag]):
-                            ut.setdefault((f, t), []).append((sti, tittel, typ))
+                            # Hvert oppdrag har sin egen lenke, så temaet får det oppdraget som handler om det
+                            nye = [(f"{sti}?oppdrag={i}", "Oppdrag: " + n, typ) for i, n, _, temaer in oppdrag if t in temaer] if sti == "spill/oppdrag" else [(sti, tittel, typ)]
+                            ut.setdefault((f, t), []).extend(nye)
                 elif " · " in overskrift:
                     fagnavn, t = overskrift.split(" · ", 1)
                     f = {"Fysikk 1": "f1", "Fysikk 2": "f2"}[fagnavn]
@@ -119,7 +122,7 @@ def enheter(fag, plan, ROT, kort):
         ress, sett = [], set()
         def legg(sti, t, typ):
             if sti in sett: return
-            assert os.path.exists(os.path.join(ROT, sti + ".html")), f"årsplan: {sti} finnes ikke"
+            assert os.path.exists(os.path.join(ROT, sti.split("?")[0] + ".html")), f"årsplan: {sti} finnes ikke"
             sett.add(sti); ress.append({"h": sti, "t": t or tittel(ROT, sti), "type": typ})
         for sti, t, typ in e.get("lenker", []): legg(sti, t, typ)
         for b in e.get("blokker", []):

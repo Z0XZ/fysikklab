@@ -18,7 +18,7 @@ const data = JSON.parse(fs.readFileSync(path.join(ROT, "laerer/arsplan.html"), "
 
 // Alle ressursene i dataene finnes
 for (const f of ["f1", "f2"]) for (const e of data[f]) for (const r of e.ressurser)
-  sjekk(fs.existsSync(path.join(ROT, r.h + ".html")), `${f} ${e.navn}: ${r.h} finnes ikke`);
+  sjekk(fs.existsSync(path.join(ROT, r.h.split("?")[0] + ".html")), `${f} ${e.navn}: ${r.h} finnes ikke`);
 sjekk(data.f1.filter((e) => e.type === "tema").every((e) => e.km.length > 0), "et tema i Fysikk 1 mangler kompetansemål");
 sjekk(data.f2.filter((e) => e.type === "tema").every((e) => e.km.length > 0), "et tema i Fysikk 2 mangler kompetansemål");
 
@@ -35,7 +35,7 @@ sjekk(skoleuker === 40, `${skoleuker} skoleuker, ventet 40`);
 sjekk((await tekst(".ap-enhet.ap-naa .ap-navn"))[0] === "Bevegelsesmengde og støt", "uke 50 er ikke Bevegelsesmengde og støt med start i uke 34");
 // Lenkene på siden peker på filer som finnes
 for (const h of await p.$$eval(".ap-ress a", (a) => a.map((x) => x.getAttribute("href"))))
-  sjekk(h.startsWith("../") && fs.existsSync(path.join(ROT, h.slice(3) + ".html")), `død lenke ${h}`);
+  sjekk(h.startsWith("../") && fs.existsSync(path.join(ROT, h.slice(3).split("?")[0] + ".html")), `død lenke ${h}`);
 
 // Start i uke 33 som Kraft: da er uke 50 halvårsvurdering
 await p.click(".ap-tilpass summary");

@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="nb">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Krefter – Fysikk 1 – fysikklab.no</title>
+  <meta name="description" content="Krefter i Fysikk 1: Newtons lover, friksjon, skråplan og luftmotstand. Simuleringer, forsøk, oppgaver og repetisjon samlet på én side.">
+  <script src="../js/tema.js"></script>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="icon" href="../favicon.ico" sizes="32x32">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png">
+  <link rel="canonical" href="https://fysikklab.no/tema/krefter">
+</head>
+<body>
+  <a class="hopp" href="#innhold">Hopp til innholdet</a>
+  <header class="topp">
+    <div class="ramme">
+      <a class="logo" href="../">fysikklab<span>.no</span></a>
+      <nav aria-label="Hovedmeny"><ul class="meny">
+        <li><a href="../simuleringer">Simuleringer</a></li>
+        <li><a href="../undervisningsopplegg">Undervisningsopplegg</a></li>
+        <li><a href="../programmering">Programmering</a></li>
+        <li><a href="../laerer/">Til læreren</a></li>
+      </ul></nav>
+      <button id="tema-knapp" class="tema-knapp" type="button" aria-label="Bytt mellom lys og mørk modus">
+        <svg class="ikon-sol" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9L7 7M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg>
+        <svg class="ikon-mane" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg>
+      </button>
+    </div>
+  </header>
+  <main id="innhold">
+    <section class="side sim-side">
+      <div class="ramme">
+        <p class="brodsmuler"><a href="../fysikk-1">Fysikk 1</a> / Krefter</p>
+        <div class="te f1">
+        <h1>Krefter</h1>
+        <p class="ingress">Newtons lover, friksjon, skråplan og luftmotstand.</p>
+        <ol class="te-start" aria-label="Start her">
+          <li><a href="../sim/rekyl#film"><span class="te-bilde"><img src="../film/motkraft.webp" alt="" width="1920" height="1080"></span><span class="te-tekst"><b>1. Se filmen (2 min)</b><span class="sim-kort-tittel">Hvordan kan noe bevege seg når kraft og motkraft er like store?</span></span></a></li>
+          <li><a href="../sim/heis"><span class="te-bilde"><svg class="sim-ikon" viewBox="0 0 120 72" aria-hidden="true"><rect class="strek-blekk" x="40" y="10" width="40" height="54" style="fill:none;stroke-width:2"/><path class="strek-dempet" d="M60 0V10"/><circle class="fyll-dempet" cx="60" cy="26" r="5"/><path class="strek-dempet" d="M60 31V48M54 60L60 48L66 60" style="stroke-width:2"/><path class="strek-f1" d="M92 50V20M86 26L92 20L98 26" style="stroke-width:2.5"/></svg></span><span class="te-tekst"><b>2. Prøv selv</b><span class="sim-kort-tittel">Baderomsvekt i heisen</span><span>Hva viser vekta når heisen starter, kjører jevnt og stopper? Og hvis kabelen ryker?</span></span></a></li>
+          <li><a href="../oppgaver/newtons-lover"><span class="te-bilde"><svg class="sim-ikon" viewBox="0 0 120 72" aria-hidden="true"><rect class="strek-dempet" x="14" y="10" width="92" height="52" rx="4"/><path class="strek-f1" d="M24 24H56M24 36H56M24 48H56"/><path class="strek-f2" d="M64 24H96M64 36H96M64 48H84"/></svg></span><span class="te-tekst"><b>3. Regn</b><span class="sim-kort-tittel">Newtons lover</span><span>Nye tall hver gang, med hint og løsning.</span></span></a></li>
+        </ol>
+        <nav class="te-hopp" aria-label="På denne siden"><a href="#utforsk">Utforsk</a><a href="#forsok">Forsøk</a><a href="#regn">Regn</a><a href="#programmer">Programmer</a><a href="#test">Repeter og test deg selv</a><a href="#spill">Spill</a></nav>
+        <section class="te-del" id="utforsk">
+        <h2>Utforsk</h2>
+        <p>Simuleringer med oppgaver og løsningsforslag.</p>
+        <ul class="sim-kort-liste">
+          <li><a class="sim-kort" href="../sim/friksjon"><svg class="sim-ikon" viewBox="0 0 120 72" aria-hidden="true"><path class="strek-dempet" d="M4 52H116"/><rect class="fyll-f2" x="30" y="30" width="34" height="22"/><path class="strek-f1" d="M64 41H100M94 36L100 41L94 46" style="stroke-width:2.5"/><path class="strek-blekk" d="M30 50H10M16 45L10 50L16 55" style="stroke-width:2"/></svg><span class="sim-kort-tekst"><span class="sim-kort-tittel">Friksjon</span><span>Dra en kloss med økende kraft. Hvorfor trengs det mer kraft for å få den i gang enn for å holde den i gang?</span></span></a></li>
+          <li><a class="sim-kort" href="../sim/luftmotstand"><svg class="sim-ikon" viewBox="0 0 120 72" aria-hidden="true"><path class="strek-dempet" d="M10 66H110"/><path class="fyll-f1" d="M44 30H76L70 44H50Z"/><path class="strek-f2" d="M60 24V6M54 12L60 6L66 12" style="stroke-width:2.5"/><path class="strek-blekk" d="M60 50V64M54 58L60 64L66 58" style="stroke-width:2.5"/></svg><span class="sim-kort-tekst"><span class="sim-kort-tittel">Fall med luftmotstand</span><span>Muffinsformer faller med terminalfart. Hva skjer når du stabler flere former?</span></span></a></li>
+          <li><a class="sim-kort" href="../sim/vogn-og-lodd"><svg class="sim-ikon" viewBox="0 0 120 72" aria-hidden="true"><path class="strek-blekk" d="M6 30H86V66" style="stroke-width:2;fill:none"/><circle class="strek-blekk" cx="92" cy="26" r="5" style="fill:none;stroke-width:2"/><rect class="fyll-f2" x="30" y="16" width="28" height="12"/><path class="strek-dempet" d="M58 21H92M97 26V46"/><rect class="fyll-f1" x="90" y="46" width="14" height="14"/></svg><span class="sim-kort-tekst"><span class="sim-kort-tittel">Vogn trukket av lodd</span><span>Newtons 2. lov for to legemer. Er snorkraften like stor som tyngden til loddet?</span></span></a></li>
+          <li><a class="sim-kort" href="../sim/skraaplan"><svg class="sim-ikon" viewBox="0 0 120 72" aria-hidden="true"><path class="strek-blekk" d="M10 64H110L110 18Z" style="fill:none;stroke-width:2"/><rect class="fyll-f2" x="62" y="28" width="20" height="14" transform="rotate(-24.7 72 35)"/><path class="strek-dempet" d="M72 36V60" style="stroke-width:2"/><path class="strek-f1" d="M72 36L62 14" style="stroke-width:2"/></svg><span class="sim-kort-tekst"><span class="sim-kort-tittel">Skråplan med friksjon</span><span>Når begynner klossen å gli? Hvorfor bremser den fortere på vei opp enn den akselererer ned?</span></span></a></li>
+        </ul>
+        </section>
+        <section class="te-del" id="forsok">
+        <h2>Forsøk</h2>
+        <ul class="sim-kort-liste">
+          <li><a class="sim-kort" href="../opplegg/kraftsensorer"><svg class="sim-ikon" viewBox="0 0 120 72" aria-hidden="true"><path class="strek-blekk" d="M20 8H100" style="stroke-width:3"/><rect class="strek-f1" x="34" y="14" width="14" height="24" rx="2" style="fill:none;stroke-width:2"/><rect class="strek-f2" x="72" y="14" width="14" height="24" rx="2" style="fill:none;stroke-width:2"/><path class="strek-dempet" d="M41 38V48M79 38V48M41 48L60 56L79 48"/><rect class="fyll-dempet" x="52" y="54" width="16" height="12"/></svg><span class="sim-kort-tekst"><span class="sim-kort-tittel">Kraftsensorer og Newtons lover</span><span>Sju korte stasjoner: kalibrering, sensorer i serie og parallell, Newtons tre lover.</span></span></a></li>
+          <li><a class="sim-kort" href="../opplegg/friksjonsforsok"><svg class="sim-ikon" viewBox="0 0 120 72" aria-hidden="true"><path class="strek-dempet" d="M6 52H114"/><rect class="fyll-f2" x="26" y="32" width="32" height="20"/><path class="strek-blekk" d="M58 42H74" style="stroke-width:1.5"/><rect class="strek-f1" x="74" y="36" width="26" height="12" rx="2" style="fill:none;stroke-width:2"/></svg><span class="sim-kort-tekst"><span class="sim-kort-tittel">Friksjonstall med friksjonskloss</span><span>Finn μ med kraftsensor og med videoanalyse av en kloss som glir til den stopper.</span></span></a></li>
+          <li><a class="sim-kort" href="../opplegg/video-muffins"><svg class="sim-ikon" viewBox="0 0 120 72" aria-hidden="true"><rect class="strek-dempet" x="20" y="6" width="80" height="60" rx="3" style="fill:none"/><path class="fyll-f1" d="M42 26H60L56 34H46Z"/><path class="fyll-f1" d="M64 40H82L78 48H68Z"/><path class="strek-f2" d="M51 20V12M73 34V24" style="stroke-width:2"/></svg><span class="sim-kort-tekst"><span class="sim-kort-tittel">Videoanalyse av muffinsformer</span><span>Mål terminalfarten med flere former stablet, og bestem luftmotstandstallet k.</span></span></a></li>
+          <li><a class="sim-kort" href="../opplegg/heis-mobil"><svg class="sim-ikon" viewBox="0 0 120 72" aria-hidden="true"><rect class="strek-blekk" x="40" y="6" width="40" height="60" style="fill:none;stroke-width:2"/><rect class="fyll-f2" x="52" y="40" width="16" height="22" rx="2"/><path class="strek-f1" d="M96 52V18M90 24L96 18L102 24" style="stroke-width:2"/></svg><span class="sim-kort-tekst"><span class="sim-kort-tittel">Heisen med mobilen</span><span>Mål akselerasjonen i en heis med phyphox, regn ut fart og høyde, og finn ut hva en badevekt ville vist.</span></span></a></li>
+          <li><a class="sim-kort" href="../opplegg/newton2-vogn"><svg class="sim-ikon" viewBox="0 0 120 72" aria-hidden="true"><path class="strek-blekk" d="M6 44H96" style="stroke-width:2"/><rect class="fyll-f2" x="26" y="30" width="30" height="12" rx="2"/><path class="strek-dempet" d="M56 36H98M102 40V56"/><circle class="strek-blekk" cx="98" cy="40" r="4" style="fill:none;stroke-width:1.5"/><rect class="fyll-f1" x="96" y="56" width="12" height="10"/></svg><span class="sim-kort-tekst"><span class="sim-kort-tittel">Newtons andre lov med vogn og lodd</span><span>Akselerasjonen mot kraft og mot masse. Finn massen og friksjonen fra grafene.</span></span></a></li>
+        </ul>
+        </section>
+        <section class="te-del" id="regn">
+        <h2>Regn</h2>
+        <p>Oppgaver med nye tall hver gang, med hint og løsning.</p>
+        <ul class="te-oppg">
+          <li><a href="../oppgaver/newtons-lover"><strong>Newtons lover</strong><span>Kraftsum og akselerasjon, konstant fart, heis og baderomsvekt, bremsekraft, trinser og klosser som dytter hverandre.</span></a></li>
+          <li><a href="../oppgaver/friksjon"><strong>Friksjon</strong><span>Statisk og kinetisk friksjon, akselerasjon med friksjon, bremselengde, glidning til stopp og krefter på skrå.</span></a></li>
+          <li><a href="../oppgaver/skraaplan"><strong>Kloss på skråplan</strong><span>Akselerasjon med og uten friksjon, normalkraft, friksjonstall, vinkelen der klossen begynner å gli, og klosser som trekkes eller sendes oppover.</span></a></li>
+          <li><a href="../oppgaver/andre-krefter"><strong>Fjærkraft, luftmotstand og oppdrift</strong><span>Hookes lov, terminalfart, akselerasjon med luftmotstand og oppdrift i vann.</span></a></li>
+        </ul>
+        </section>
+        <section class="te-del" id="programmer">
+        <h2>Programmer</h2>
+        <p>Python rett i nettleseren.</p>
+        <ul class="sim-kort-liste">
+          <li><a class="sim-kort" href="../programmering/python-variable-krefter"><svg class="sim-ikon" viewBox="0 0 120 72" aria-hidden="true"><rect class="strek-dempet" x="10" y="10" width="100" height="52" rx="4" style="fill:none"/><path class="strek-f1" d="M20 28L28 34L20 40" style="stroke-width:2.5"/><path class="strek-f2" d="M40 52C56 24 76 22 100 22" style="stroke-width:2"/></svg><span class="sim-kort-tekst"><span class="sim-kort-tittel">Variable krefter i Python</span><span>Bremsing med friksjon som endrer seg, og et kast med luftmotstand. Inkludert en feilsøkingsoppgave.</span></span></a></li>
+        </ul>
+        </section>
+        <section class="te-del" id="test">
+        <h2>Repeter og test deg selv</h2>
+        <ul class="sim-kort-liste">
+          <li><a class="sim-kort" href="../opplegg/repetisjon-krefter"><svg class="sim-ikon" viewBox="0 0 120 72" aria-hidden="true"><rect class="strek-dempet" x="14" y="10" width="92" height="52" rx="4" style="fill:none"/><path class="strek-f1" d="M24 24H56M24 36H56M24 48H56"/><path class="strek-f2" d="M64 24H96M64 36H96M64 48H96"/></svg><span class="sim-kort-tekst"><span class="sim-kort-tittel">Repetisjon: krefter</span><span>Newtons lover, kraftsum på skråplan og blandede oppgaver med løsningsforslag.</span></span></a></li>
+          <li><a class="sim-kort" href="../opplegg/begrep-krefter"><svg class="sim-ikon" viewBox="0 0 120 72" aria-hidden="true"><rect class="strek-dempet" x="14" y="8" width="92" height="56" rx="4" style="fill:none"/><circle class="strek-dempet" cx="30" cy="24" r="5" style="fill:none"/><circle class="fyll-f2" cx="30" cy="40" r="5"/><circle class="strek-dempet" cx="30" cy="56" r="5" style="fill:none"/><path class="strek-blekk" d="M42 24H92M42 40H84M42 56H88" style="stroke-width:2"/></svg><span class="sim-kort-tekst"><span class="sim-kort-tittel">Begrepstest: krefter og bevegelse</span><span>Åtte flervalgsspørsmål om typiske misoppfatninger, med tilbakemelding med en gang.</span></span></a></li>
+        </ul>
+        </section>
+        <section class="te-del" id="spill">
+        <h2>Spill</h2>
+        <ul class="sim-kort-liste">
+          <li data-ny="2026-12-10|Ny"><a class="sim-kort" href="../spill/oppdrag?oppdrag=heisen"><svg class="sim-ikon" viewBox="0 0 120 72" aria-hidden="true"><rect class="strek-blekk" x="14" y="14" width="92" height="44" rx="4" style="fill:none"/><path class="strek-dempet" d="M24 28H70M24 40H86" style="fill:none"/><circle class="fyll-f1" cx="92" cy="28" r="5"/><path class="strek-blekk" d="M30 50l6 5 10-10" style="fill:none"/></svg><span class="sim-kort-tekst"><span class="sim-kort-tittel">Oppdrag: Heisen som stoppet</span><span>Newtons lover, fritt fall og bremsing. Du sitter fast i en heis og må regne deg ut.</span></span></a></li>
+        </ul>
+        </section>
+        <nav class="te-naboer" aria-label="Andre temaer">
+        <a href="rettlinjet-bevegelse">← Rettlinjet bevegelse</a>
+        <a href="../fysikk-1">Alle temaene i Fysikk 1</a>
+        <a href="mekanisk-energi">Mekanisk energi →</a>
+        </nav>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="bunn">
+    <div class="ramme">
+      <span>© 2026 fysikklab.no · <a href="../om-meg">Om fysikklab.no</a></span>
+      <span>Ingen innlogging, informasjonskapsler eller sporing.</span>
+    </div>
+  </footer>
+
+</body>
+</html>

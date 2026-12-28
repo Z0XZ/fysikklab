@@ -17,7 +17,7 @@ const bare = process.env.SIDER ? process.env.SIDER.split(",") : null;
 const med = (s) => !bare || bare.some((b) => s.includes(b));
 const html = (mappe) => fs.readdirSync(path.join(ROT, mappe)).filter((f) => f.endsWith(".html")).map((f) => (mappe === "." ? "" : mappe + "/") + f.replace(/\.html$/, "")).filter(med).sort();
 const figurer = [...html("sim"), ...html("spill")];
-const andre = [".", "opplegg", "oppgaver", "avstemning", "laerer"].filter((m) => fs.existsSync(path.join(ROT, m))).flatMap(html);
+const andre = [".", "tema", "opplegg", "oppgaver", "avstemning", "laerer"].filter((m) => fs.existsSync(path.join(ROT, m))).flatMap(html);
 
 const b = await nettleser();
 let sjekket = 0;

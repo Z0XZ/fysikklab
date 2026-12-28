@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="nb">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sirkelbevegelse – Fysikk 2 – fysikklab.no</title>
+  <meta name="description" content="Sirkelbevegelse i Fysikk 2: Sentripetalakselerasjon, svinger, kjeglependel og loddrette sirkler. Simuleringer, forsøk, oppgaver og repetisjon samlet på én side.">
+  <script src="../js/tema.js"></script>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="icon" href="../favicon.ico" sizes="32x32">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png">
+  <link rel="canonical" href="https://fysikklab.no/tema/sirkelbevegelse">
+</head>
+<body>
+  <a class="hopp" href="#innhold">Hopp til innholdet</a>
+  <header class="topp">
+    <div class="ramme">
+      <a class="logo" href="../">fysikklab<span>.no</span></a>
+      <nav aria-label="Hovedmeny"><ul class="meny">
+        <li><a href="../simuleringer">Simuleringer</a></li>
+        <li><a href="../undervisningsopplegg">Undervisningsopplegg</a></li>
+        <li><a href="../programmering">Programmering</a></li>
+        <li><a href="../laerer/">Til læreren</a></li>
+      </ul></nav>
+      <button id="tema-knapp" class="tema-knapp" type="button" aria-label="Bytt mellom lys og mørk modus">
+        <svg class="ikon-sol" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9L7 7M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg>
+        <svg class="ikon-mane" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg>
+      </button>
+    </div>
+  </header>
+  <main id="innhold">
+    <section class="side sim-side">
+      <div class="ramme">
+        <p class="brodsmuler"><a href="../fysikk-2">Fysikk 2</a> / Sirkelbevegelse</p>
+        <div class="te f2">
+        <h1>Sirkelbevegelse</h1>
+        <p class="ingress">Sentripetalakselerasjon, svinger, kjeglependel og loddrette sirkler.</p>
+        <ol class="te-start" aria-label="Start her">
+          <li><a href="../sim/sirkelbevegelse#film"><span class="te-bilde"><img src="../film/utover.webp" alt="" width="1920" height="1080"></span><span class="te-tekst"><b>1. Se filmen (2 min)</b><span class="sim-kort-tittel">Hva er det som skyver deg utover i en sving?</span></span></a></li>
+          <li><a href="../sim/sirkelbevegelse"><span class="te-bilde"><svg class="sim-ikon" viewBox="0 0 120 72" aria-hidden="true"><circle class="strek-dempet" cx="56" cy="36" r="26" style="fill:none;stroke-dasharray:4 4"/><circle class="fyll-f1" cx="78" cy="22" r="5"/><path class="strek-blekk" d="M78 22L64 4" style="stroke-width:2"/><path class="strek-f2" d="M78 22L64 30" style="stroke-width:2.5"/></svg></span><span class="te-tekst"><b>2. Prøv selv</b><span class="sim-kort-tittel">Sirkelbevegelse</span><span>Fart, sentripetalakselerasjon og Δv. Hva skjer når snora kuttes?</span></span></a></li>
+          <li><a href="../oppgaver/sirkelbevegelse"><span class="te-bilde"><svg class="sim-ikon" viewBox="0 0 120 72" aria-hidden="true"><rect class="strek-dempet" x="14" y="10" width="92" height="52" rx="4"/><path class="strek-f1" d="M24 24H56M24 36H56M24 48H56"/><path class="strek-f2" d="M64 24H96M64 36H96M64 48H84"/></svg></span><span class="te-tekst"><b>3. Regn</b><span class="sim-kort-tittel">Jevn sirkelbevegelse</span><span>Nye tall hver gang, med hint og løsning.</span></span></a></li>
+        </ol>
+        <nav class="te-hopp" aria-label="På denne siden"><a href="#utforsk">Utforsk</a><a href="#forsok">Forsøk</a><a href="#regn">Regn</a><a href="#programmer">Programmer</a><a href="#test">Repeter og test deg selv</a><a href="#spill">Spill</a></nav>
+        <section class="te-del" id="utforsk">
+        <h2>Utforsk</h2>
+        <p>Simuleringer med oppgaver og løsningsforslag.</p>
+        <ul class="sim-kort-liste">
+          <li><a class="sim-kort" href="../sim/dosert-sving"><svg class="sim-ikon" viewBox="0 0 120 72" aria-hidden="true"><path class="strek-blekk" d="M10 56L110 26" style="stroke-width:2"/><rect class="fyll-f2" x="48" y="30" width="26" height="12" rx="2" transform="rotate(-16.7 61 36)"/><path class="strek-f1" d="M61 36L54 12" style="stroke-width:2.5"/><path class="strek-blekk" d="M61 36V62" style="stroke-width:2"/></svg><span class="sim-kort-tekst"><span class="sim-kort-tittel">Dosert sving</span><span>Ideell fart, og største og minste fart med friksjon. Hvorfor er velodromer så bratte?</span></span></a></li>
+          <li><a class="sim-kort" href="../sim/loddrett-sirkel"><svg class="sim-ikon" viewBox="0 0 120 72" aria-hidden="true"><circle class="strek-blekk" cx="60" cy="34" r="26" style="fill:none;stroke-width:3"/><circle class="fyll-f1" cx="60" cy="8" r="5"/><path class="strek-f2" d="M60 13V26" style="stroke-width:2.5"/><path class="strek-blekk" d="M60 13V2" style="stroke-width:0"/></svg><span class="sim-kort-tekst"><span class="sim-kort-tittel">Vertikal sirkelbevegelse</span><span>Ball i snor eller vogn i loop. Hvor stor fart trengs i bunnen for å komme helt rundt?</span></span></a></li>
+          <li data-ny="2026-12-27|Ny"><a class="sim-kort" href="../sim/3d-konisk-pendel"><svg class="sim-ikon" viewBox="0 0 120 72" aria-hidden="true"><path class="strek-dempet" d="M40 6H80" style="stroke-width:3"/><path class="strek-blekk" d="M60 6L88 50" style="stroke-width:2.5"/><ellipse class="strek-dempet" cx="60" cy="50" rx="28" ry="9" style="fill:none;stroke-width:1.5"/><circle class="fyll-f2" cx="88" cy="50" r="6"/><path class="strek-f1" d="M82 50H62M69 44L62 50L69 56" style="stroke-width:3;fill:none"/></svg><span class="sim-kort-tekst"><span class="type-merke">3D</span><span class="sim-kort-tittel">Konisk pendel og dosert sving i 3D</span><span>Kule i snor og bil i sving: to situasjoner, samme krafttrekant.</span></span></a></li>
+        </ul>
+        </section>
+        <section class="te-del" id="forsok">
+        <h2>Forsøk</h2>
+        <ul class="sim-kort-liste">
+          <li><a class="sim-kort" href="../opplegg/sentripetal-mobil"><svg class="sim-ikon" viewBox="0 0 120 72" aria-hidden="true"><circle class="strek-dempet" cx="60" cy="36" r="28" style="fill:none;stroke-width:2"/><rect class="fyll-f2" x="74" y="26" width="10" height="20" rx="2"/><path class="strek-f1" d="M74 36H62M68 31L62 36L68 41" style="stroke-width:2"/><circle class="fyll-dempet" cx="60" cy="36" r="3"/></svg><span class="sim-kort-tekst"><span class="sim-kort-tittel">Sentripetalakselerasjon med mobilen</span><span>Mobilen i en salatslynge: Mål a og ω med phyphox, plott a mot ω², og finn hvor sensoren sitter.</span></span></a></li>
+          <li><a class="sim-kort" href="../opplegg/sentripetalkraft-snor"><svg class="sim-ikon" viewBox="0 0 120 72" aria-hidden="true"><ellipse class="strek-dempet" cx="60" cy="16" rx="44" ry="9" style="fill:none;stroke-width:1.5"/><path class="strek-blekk" d="M60 20V56M60 20L100 18" style="stroke-width:1.5"/><rect class="fyll-dempet" x="56" y="20" width="8" height="22"/><circle class="fyll-f1" cx="102" cy="18" r="5"/><rect class="fyll-f2" x="54" y="56" width="12" height="10"/></svg><span class="sim-kort-tekst"><span class="sim-kort-tittel">Sentripetalkraft med snor og rør</span><span>En gummipropp svinges rundt, og et lodd i snora gir kraften. Stemmer Mg = mω²L?</span></span></a></li>
+        </ul>
+        </section>
+        <section class="te-del" id="regn">
+        <h2>Regn</h2>
+        <p>Oppgaver med nye tall hver gang, med hint og løsning.</p>
+        <ul class="te-oppg">
+          <li><a href="../oppgaver/sirkelbevegelse"><strong>Jevn sirkelbevegelse</strong><span>Periode, fart og sentripetalakselerasjon, karusell, sentrifuge, jordrotasjonen og snorkraft på et vannrett bord.</span></a></li>
+          <li><a href="../oppgaver/sving"><strong>Svinger og kjeglependel</strong><span>Flat sving med friksjon, dosert sving, fly i sving og kjeglependel.</span></a></li>
+          <li><a href="../oppgaver/loddrett-sirkel"><strong>Loddrett sirkelbevegelse</strong><span>Loop i berg-og-dal-bane, bil over en bakketopp, bøtte som svinges, pendel og snorkraft i bunnen og på toppen.</span></a></li>
+        </ul>
+        </section>
+        <section class="te-del" id="programmer">
+        <h2>Programmer</h2>
+        <p>Python rett i nettleseren.</p>
+        <ul class="sim-kort-liste">
+          <li><a class="sim-kort" href="../programmering/python-sirkelbevegelse"><svg class="sim-ikon" viewBox="0 0 120 72" aria-hidden="true"><rect class="strek-dempet" x="10" y="10" width="100" height="52" rx="4" style="fill:none"/><path class="strek-f1" d="M20 28L28 34L20 40" style="stroke-width:2.5"/><circle class="strek-f2" cx="72" cy="36" r="17" style="fill:none;stroke-width:2"/></svg><span class="sim-kort-tekst"><span class="sim-kort-tittel">Sirkelbevegelse med sympy og simulering</span><span>Løs likningssett med sympy, og simuler en snøkuppel og en loop med friksjon.</span></span></a></li>
+          <li><a class="sim-kort" href="../programmering/python-satellittbane"><svg class="sim-ikon" viewBox="0 0 120 72" aria-hidden="true"><rect class="strek-dempet" x="10" y="10" width="100" height="52" rx="4" style="fill:none"/><path class="strek-f1" d="M20 28L28 34L20 40" style="stroke-width:2.5"/><circle class="strek-blekk" cx="72" cy="36" r="6" style="fill:none;stroke-width:2"/><ellipse class="strek-f2" cx="78" cy="36" rx="24" ry="17" style="fill:none;stroke-width:2"/></svg><span class="sim-kort-tekst"><span class="sim-kort-tittel">Satellittbane med Eulers metode</span><span>Simuler ISS rundt jorda, finn omløpstiden, og se hva som skjer når farten øker.</span></span></a></li>
+        </ul>
+        </section>
+        <section class="te-del" id="test">
+        <h2>Repeter og test deg selv</h2>
+        <ul class="sim-kort-liste">
+          <li><a class="sim-kort" href="../opplegg/repetisjon-mekanikk-2"><svg class="sim-ikon" viewBox="0 0 120 72" aria-hidden="true"><rect class="strek-dempet" x="14" y="10" width="92" height="52" rx="4" style="fill:none"/><path class="strek-f1" d="M24 24H56M24 36H56M24 48H56"/><path class="strek-f2" d="M64 24H96M64 36H96M64 48H96"/></svg><span class="sim-kort-tekst"><span class="sim-kort-tittel">Repetisjon: kast og sirkelbevegelse</span><span>Kast, krefter i to dimensjoner og sirkelbevegelse, med blandede oppgaver og løsningsforslag.</span></span></a></li>
+          <li><a class="sim-kort" href="../opplegg/begrep-kast-sirkel"><svg class="sim-ikon" viewBox="0 0 120 72" aria-hidden="true"><rect class="strek-dempet" x="14" y="8" width="92" height="56" rx="4" style="fill:none"/><circle class="strek-dempet" cx="30" cy="24" r="5" style="fill:none"/><circle class="fyll-f2" cx="30" cy="40" r="5"/><circle class="strek-dempet" cx="30" cy="56" r="5" style="fill:none"/><path class="strek-blekk" d="M42 24H92M42 40H84M42 56H88" style="stroke-width:2"/></svg><span class="sim-kort-tekst"><span class="sim-kort-tittel">Begrepstest: kast og sirkelbevegelse</span><span>Åtte flervalgsspørsmål om typiske misoppfatninger, med tilbakemelding med en gang.</span></span></a></li>
+          <li><a class="sim-kort" href="../opplegg/begrep-sirkelbevegelse"><svg class="sim-ikon" viewBox="0 0 120 72" aria-hidden="true"><rect class="strek-dempet" x="14" y="8" width="92" height="56" rx="4" style="fill:none"/><circle class="strek-dempet" cx="30" cy="24" r="5" style="fill:none"/><circle class="fyll-f2" cx="30" cy="40" r="5"/><circle class="strek-dempet" cx="30" cy="56" r="5" style="fill:none"/><path class="strek-blekk" d="M42 24H92M42 40H84M42 56H88" style="stroke-width:2"/></svg><span class="sim-kort-tekst"><span class="sim-kort-tittel">Begrepstest: sirkelbevegelse</span><span>Åtte flervalgsspørsmål om typiske misoppfatninger, med tilbakemelding med en gang.</span></span></a></li>
+        </ul>
+        </section>
+        <section class="te-del" id="spill">
+        <h2>Spill</h2>
+        <ul class="sim-kort-liste">
+          <li data-ny="2026-12-10|Ny"><a class="sim-kort" href="../spill/berg-og-dalbane"><svg class="sim-ikon" viewBox="0 0 120 72" aria-hidden="true"><path class="strek-dempet" d="M4 66H116" style="fill:none"/><path class="strek-blekk" d="M6 12L34 64H58A16 16 0 1 0 58 32A16 16 0 1 0 58 64H114" style="fill:none"/><rect class="fyll-f1" x="10" y="12" width="12" height="7" transform="rotate(62 16 16)"/></svg><span class="sim-kort-tekst"><span class="sim-kort-tittel">Berg-og-dal-banen</span><span>Design banen: starthøyde, radius i loopen, bremser og dosering. Vogna kjører banen du har regnet ut, og passasjerene kjenner g-kreftene.</span></span></a></li>
+        </ul>
+        </section>
+        <nav class="te-naboer" aria-label="Andre temaer">
+        <a href="bevegelse-og-krefter-i-to-dimensjoner">← Bevegelse og krefter i to dimensjoner</a>
+        <a href="../fysikk-2">Alle temaene i Fysikk 2</a>
+        <a href="spesiell-relativitetsteori">Spesiell relativitetsteori →</a>
+        </nav>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="bunn">
+    <div class="ramme">
+      <span>© 2026 fysikklab.no · <a href="../om-meg">Om fysikklab.no</a></span>
+      <span>Ingen innlogging, informasjonskapsler eller sporing.</span>
+    </div>
+  </footer>
+
+</body>
+</html>

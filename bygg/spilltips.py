@@ -11,15 +11,15 @@ SPILL = {
     "bane": ("spill/rett-i-bane", "Rett i bane", "Regn ut farten, høyden eller massen som gir riktig bane."),
     "dal1": ("spill/berg-og-dalbane?bane=dal1", "Berg-og-dal-banen", "Design banen med energibevaring og friksjon."),
     "dal2": ("spill/berg-og-dalbane?bane=dal2", "Berg-og-dal-banen: sirkelbevegelse", "Dimensjoner loopen, dumpa og den doserte svingen."),
-    "oppdrag": ("spill/oppdrag", "Oppdrag", "Løs et sammensatt problem steg for steg, for eksempel heisen som stoppet."),
+    "heisen": ("spill/oppdrag?oppdrag=heisen", "Oppdrag: Heisen som stoppet", "Du sitter fast i en heis og må regne deg ut med Newtons lover."),
     "strom": ("spill/la-det-bli-lys", "La det bli lys", "Regn ut motstanden, effekten eller lengden som får kretsen til å virke."),
     "varme": ("spill/perfekt-temperatur", "Perfekt temperatur", "Regn ut hvor mye varmtvann, is eller gass som trengs, og treff måltemperaturen."),
-    "vintertur": ("spill/oppdrag", "Oppdrag: Vintertur", "Smelt snø på fjellet, og finn ut om gassen holder hele turen."),
+    "vintertur": ("spill/oppdrag?oppdrag=vintertur", "Oppdrag: Vintertur", "Smelt snø på fjellet, og finn ut om gassen holder hele turen."),
     "spektrum": ("spill/spektrallampa", "Spektrallampa", "Regn ut bølgelengden når elektronet hopper, og treff linja i spektrometeret."),
     "fusjon": ("spill/stjerneovnen", "Stjerneovnen", "Regn ut energien fra fusjon med massedefekt og E = mc²."),
     "straling": ("spill/gullhaarplaneten", "Gullhårplaneten", "Finn temperaturen til stjerner og planeter, og plasser planeten der flytende vann er mulig."),
-    "nyplanet": ("spill/oppdrag", "Oppdrag: Den nye planeten", "Fra stjernas spekter til temperaturen på bakken: kan det finnes flytende vann?"),
-    "stjernasliv": ("spill/oppdrag", "Oppdrag: Stjernas liv", "Hvor mye hydrogen bruker stjerna, og hvor lenge lever den?"),
+    "nyplanet": ("spill/oppdrag?oppdrag=nyplanet", "Oppdrag: Den nye planeten", "Fra stjernas spekter til temperaturen på bakken: kan det finnes flytende vann?"),
+    "stjernasliv": ("spill/oppdrag?oppdrag=stjernasliv", "Oppdrag: Stjernas liv", "Hvor mye hydrogen bruker stjerna, og hvor lenge lever den?"),
 }
 
 SIDER = {
@@ -31,7 +31,7 @@ SIDER = {
     "sim/satellittbaner.html": ["bane"], "sim/unnslipningsfart.html": ["bane"], "opplegg/repetisjon-gravitasjon.html": ["bane"],
     "sim/berg-og-dal.html": ["dal1"], "sim/to-baner.html": ["dal1"], "sim/pendel-pinne.html": ["dal1"], "opplegg/repetisjon-energi.html": ["dal1"],
     "sim/loddrett-sirkel.html": ["dal2"], "sim/dosert-sving.html": ["dal2"], "sim/sirkelbevegelse.html": ["dal2"],
-    "sim/heis.html": ["oppdrag"], "opplegg/repetisjon-krefter.html": ["oppdrag"],
+    "sim/heis.html": ["heisen"], "opplegg/repetisjon-krefter.html": ["heisen"],
     "sim/kretsbygger.html": ["strom"], "sim/resistans.html": ["strom"], "sim/polspenning.html": ["strom"],
     "sim/oppvarmingskurve.html": ["varme", "vintertur"], "sim/partikkelmodell.html": ["varme"],
     "sim/bohr-spekter.html": ["spektrum"], "sim/fotoelektrisk.html": ["spektrum"],

@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="nb">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gravitasjon – Fysikk 2 – fysikklab.no</title>
+  <meta name="description" content="Gravitasjon i Fysikk 2: Gravitasjonsloven, satellittbaner, Keplers lover og energi i gravitasjonsfeltet. Simuleringer, forsøk, oppgaver og repetisjon samlet på én side.">
+  <script src="../js/tema.js"></script>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="icon" href="../favicon.ico" sizes="32x32">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png">
+  <link rel="canonical" href="https://fysikklab.no/tema/gravitasjon">
+</head>
+<body>
+  <a class="hopp" href="#innhold">Hopp til innholdet</a>
+  <header class="topp">
+    <div class="ramme">
+      <a class="logo" href="../">fysikklab<span>.no</span></a>
+      <nav aria-label="Hovedmeny"><ul class="meny">
+        <li><a href="../simuleringer">Simuleringer</a></li>
+        <li><a href="../undervisningsopplegg">Undervisningsopplegg</a></li>
+        <li><a href="../programmering">Programmering</a></li>
+        <li><a href="../laerer/">Til læreren</a></li>
+      </ul></nav>
+      <button id="tema-knapp" class="tema-knapp" type="button" aria-label="Bytt mellom lys og mørk modus">
+        <svg class="ikon-sol" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9L7 7M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg>
+        <svg class="ikon-mane" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg>
+      </button>
+    </div>
+  </header>
+  <main id="innhold">
+    <section class="side sim-side">
+      <div class="ramme">
+        <p class="brodsmuler"><a href="../fysikk-2">Fysikk 2</a> / Gravitasjon</p>
+        <div class="te f2">
+        <h1>Gravitasjon</h1>
+        <p class="ingress">Gravitasjonsloven, satellittbaner, Keplers lover og energi i gravitasjonsfeltet.</p>
+        <ol class="te-start" aria-label="Start her">
+          <li><a href="../sim/satellittbaner#film"><span class="te-bilde"><img src="../film/vektlos.webp" alt="" width="1920" height="1080"></span><span class="te-tekst"><b>1. Se filmen (2 min)</b><span class="sim-kort-tittel">Hvorfor svever astronautene når tyngdekraften fortsatt virker?</span></span></a></li>
+          <li><a href="../sim/satellittbaner"><span class="te-bilde"><svg class="sim-ikon" viewBox="0 0 120 72" aria-hidden="true"><circle class="fyll-f2" cx="50" cy="36" r="14"/><ellipse class="strek-f1" cx="62" cy="36" rx="46" ry="26" style="fill:none;stroke-width:2"/><circle class="fyll-blekk" cx="108" cy="36" r="4"/></svg></span><span class="te-tekst"><b>2. Prøv selv</b><span class="sim-kort-tittel">Satellittbaner</span><span>Sirkelbane, ellipse eller flukt? Sirkelbanefart, omløpstid, geostasjonær bane og energi.</span></span></a></li>
+          <li><a href="../oppgaver/gravitasjonsloven"><span class="te-bilde"><svg class="sim-ikon" viewBox="0 0 120 72" aria-hidden="true"><rect class="strek-dempet" x="14" y="10" width="92" height="52" rx="4"/><path class="strek-f1" d="M24 24H56M24 36H56M24 48H56"/><path class="strek-f2" d="M64 24H96M64 36H96M64 48H84"/></svg></span><span class="te-tekst"><b>3. Regn</b><span class="sim-kort-tittel">Gravitasjonsloven</span><span>Nye tall hver gang, med hint og løsning.</span></span></a></li>
+        </ol>
+        <nav class="te-hopp" aria-label="På denne siden"><a href="#utforsk">Utforsk</a><a href="#filmer">Flere filmer</a><a href="#forsok">Forsøk og økter</a><a href="#regn">Regn</a><a href="#programmer">Programmer</a><a href="#test">Repeter og test deg selv</a><a href="#spill">Spill</a></nav>
+        <section class="te-del" id="utforsk">
+        <h2>Utforsk</h2>
+        <p>Simuleringer med oppgaver og løsningsforslag.</p>
+        <ul class="sim-kort-liste">
+          <li><a class="sim-kort" href="../sim/unnslipningsfart"><svg class="sim-ikon" viewBox="0 0 120 72" aria-hidden="true"><path class="fyll-f2" d="M4 72A40 40 0 0 1 44 32V72Z"/><path class="strek-f1" d="M52 40H104M98 34L104 40L98 46" style="stroke-width:2.5;fill:none"/><circle class="fyll-blekk" cx="70" cy="40" r="4"/></svg><span class="sim-kort-tekst"><span class="sim-kort-tittel">Unnslipningsfart</span><span>Skyt rett opp fra jorda, månen eller Mars. Ep = −GMm/r, største høyde og unnslipningsfart.</span></span></a></li>
+          <li data-ny="2026-12-27|Ny"><a class="sim-kort" href="../sim/3d-satellittbane"><svg class="sim-ikon" viewBox="0 0 120 72" aria-hidden="true"><circle class="fyll-f2" cx="60" cy="36" r="14"/><ellipse class="strek-blekk" cx="60" cy="36" rx="46" ry="15" transform="rotate(-24 60 36)" style="fill:none;stroke-width:2"/><rect class="fyll-f1" x="94" y="12" width="9" height="9"/><path class="strek-f1" d="M50 44Q60 30 70 28" style="fill:none;stroke-width:2;stroke-dasharray:3 3"/></svg><span class="sim-kort-tekst"><span class="type-merke">3D</span><span class="sim-kort-tittel">Satellittbaner i 3D</span><span>Hvorfor kan ingen satellitt stå stille over Norge? Se sporet på bakken.</span></span></a></li>
+          <li data-ny="2026-12-27|Ny"><a class="sim-kort" href="../sim/gps"><svg class="sim-ikon" viewBox="0 0 120 72" aria-hidden="true"><circle class="strek-f2" cx="60" cy="36" r="12"/><circle class="strek-dempet" cx="60" cy="36" r="30" style="stroke-dasharray:3 4"/><rect class="fyll-f1" x="85" y="18" width="8" height="8"/></svg><span class="sim-kort-tekst"><span class="sim-kort-tittel">GPS-klokkene</span><span>Hvor stor blir feilen uten relativitetsteori? Fart og tyngde i satellittbanen.</span></span></a></li>
+        </ul>
+        </section>
+        <section class="te-del" id="filmer">
+        <h2>Flere filmer</h2>
+        <ul class="te-start te-filmer">
+          <li><a href="../sim/gps#film"><span class="te-bilde"><img src="../film/gps.webp" alt="" width="1920" height="1080" loading="lazy"></span><span class="te-tekst"><b>Film (2 min)</b><span class="sim-kort-tittel">Hvorfor må mobilen din kunne relativitetsteori?</span></span></a></li>
+        </ul>
+        </section>
+        <section class="te-del" id="forsok">
+        <h2>Forsøk og økter</h2>
+        <ul class="sim-kort-liste">
+          <li><a class="sim-kort" href="../opplegg/jupiters-maner"><svg class="sim-ikon" viewBox="0 0 120 72" aria-hidden="true"><circle class="fyll-f1" cx="56" cy="36" r="12"/><circle class="fyll-blekk" cx="22" cy="36" r="2.5"/><circle class="fyll-blekk" cx="38" cy="36" r="2.5"/><circle class="fyll-blekk" cx="80" cy="36" r="2.5"/><circle class="fyll-blekk" cx="104" cy="36" r="2.5"/></svg><span class="sim-kort-tekst"><span class="sim-kort-tittel">Jupiters måner og Keplers tredje lov</span><span>Observer månene, eller bruk tabellverdier, plott T² mot a³ og bestem massen til Jupiter.</span></span></a></li>
+          <li><a class="sim-kort" href="../opplegg/gravitasjonsloven"><svg class="sim-ikon" viewBox="0 0 120 72" aria-hidden="true"><circle class="fyll-f2" cx="40" cy="36" r="16"/><circle class="fyll-dempet" cx="96" cy="36" r="6"/><path class="strek-f1" d="M88 36H62M68 31L62 36L68 41" style="stroke-width:2;fill:none"/></svg><span class="sim-kort-tekst"><span class="type-merke">Økt</span><span class="sim-kort-tittel">Newtons gravitasjonslov og gravitasjonsfelt – økt på 90 minutter</span><span>Ferdig planlagt økt med Newtons månregnestykke, gravitasjonsloven, gravitasjonsfelt, sirkelbaner og hvordan vi veier Jupiter. Oppgaver fra Kraft 2 og ERGO 2.</span></span></a></li>
+          <li><a class="sim-kort" href="../opplegg/energi-gravitasjonsfelt"><svg class="sim-ikon" viewBox="0 0 120 72" aria-hidden="true"><path class="strek-dempet" d="M10 64H114M10 64V6"/><path class="strek-f2" d="M14 60Q24 18 60 14T114 10" style="stroke-width:2.5;fill:none"/><path class="strek-f1" d="M10 30H114" style="stroke-width:2"/></svg><span class="sim-kort-tekst"><span class="type-merke">Økt</span><span class="sim-kort-tittel">Energi i gravitasjonsfeltet – økt på 90 minutter</span><span>Ferdig planlagt økt om E<sub>p</sub> = −GMm/r, unnslipningsfart og energi i satellittbaner, med simuleringer, oppgaver på tre nivåer og exit ticket.</span></span></a></li>
+        </ul>
+        </section>
+        <section class="te-del" id="regn">
+        <h2>Regn</h2>
+        <p>Oppgaver med nye tall hver gang, med hint og løsning.</p>
+        <ul class="te-oppg">
+          <li><a href="../oppgaver/gravitasjonsloven"><strong>Gravitasjonsloven</strong><span>Gravitasjonskraft og feltstyrke i en høyde, tyngdeakselerasjon på andre kloder, punktet der feltene opphever hverandre og masse fra tyngdeakselerasjonen.</span></a></li>
+          <li><a href="../oppgaver/satellitter"><strong>Satellitter og planetbaner</strong><span>Fart og omløpstid i sirkelbane, høyde fra omløpstiden, massen til en planet fra en månebane, Keplers tredje lov og vektløshet i romstasjonen.</span></a></li>
+          <li><a href="../oppgaver/gravitasjonsenergi"><strong>Energi i gravitasjonsfelt</strong><span>Unnslipningsfart, rakett skutt loddrett opp, energi for å sende opp en satellitt og fra en lav til en høy bane.</span></a></li>
+        </ul>
+        </section>
+        <section class="te-del" id="programmer">
+        <h2>Programmer</h2>
+        <p>Python rett i nettleseren.</p>
+        <ul class="sim-kort-liste">
+          <li><a class="sim-kort" href="../programmering/python-satellittbane"><svg class="sim-ikon" viewBox="0 0 120 72" aria-hidden="true"><rect class="strek-dempet" x="10" y="10" width="100" height="52" rx="4" style="fill:none"/><path class="strek-f1" d="M20 28L28 34L20 40" style="stroke-width:2.5"/><circle class="strek-blekk" cx="72" cy="36" r="6" style="fill:none;stroke-width:2"/><ellipse class="strek-f2" cx="78" cy="36" rx="24" ry="17" style="fill:none;stroke-width:2"/></svg><span class="sim-kort-tekst"><span class="sim-kort-tittel">Satellittbane med Eulers metode</span><span>Simuler ISS rundt jorda, finn omløpstiden, og se hva som skjer når farten øker.</span></span></a></li>
+        </ul>
+        </section>
+        <section class="te-del" id="test">
+        <h2>Repeter og test deg selv</h2>
+        <ul class="sim-kort-liste">
+          <li><a class="sim-kort" href="../opplegg/repetisjon-gravitasjon"><svg class="sim-ikon" viewBox="0 0 120 72" aria-hidden="true"><rect class="strek-dempet" x="14" y="10" width="92" height="52" rx="4" style="fill:none"/><path class="strek-f1" d="M24 24H56M24 36H56M24 48H56"/><path class="strek-f2" d="M64 24H96M64 36H96M64 48H96"/></svg><span class="sim-kort-tekst"><span class="sim-kort-tittel">Repetisjon: gravitasjon og generell relativitetsteori</span><span>Gravitasjonsloven, felt, energi, satellitter og generell relativitetsteori, med blandede oppgaver og løsningsforslag.</span></span></a></li>
+          <li><a class="sim-kort" href="../opplegg/begrep-gravitasjon"><svg class="sim-ikon" viewBox="0 0 120 72" aria-hidden="true"><rect class="strek-dempet" x="14" y="8" width="92" height="56" rx="4" style="fill:none"/><circle class="strek-dempet" cx="30" cy="24" r="5" style="fill:none"/><circle class="fyll-f2" cx="30" cy="40" r="5"/><circle class="strek-dempet" cx="30" cy="56" r="5" style="fill:none"/><path class="strek-blekk" d="M42 24H92M42 40H84M42 56H88" style="stroke-width:2"/></svg><span class="sim-kort-tekst"><span class="sim-kort-tittel">Begrepstest: gravitasjon og generell relativitetsteori</span><span>Åtte flervalgsspørsmål om typiske misoppfatninger, med tilbakemelding med en gang.</span></span></a></li>
+        </ul>
+        </section>
+        <section class="te-del" id="spill">
+        <h2>Spill</h2>
+        <ul class="sim-kort-liste">
+          <li data-ny="2026-12-10|Ny"><a class="sim-kort" href="../spill/rett-i-bane"><svg class="sim-ikon" viewBox="0 0 120 72" aria-hidden="true"><circle class="fyll-f2" cx="60" cy="36" r="14" style="opacity:.35"/><circle class="strek-blekk" cx="60" cy="36" r="14" style="fill:none"/><ellipse class="strek-dempet" cx="60" cy="36" rx="42" ry="26" style="fill:none;stroke-dasharray:5 4"/><rect class="fyll-f1" x="97" y="32" width="8" height="8"/></svg><span class="sim-kort-tekst"><span class="sim-kort-tittel">Rett i bane</span><span>Sett satellitter i sirkelbane, ta bilder på riktig sted og send sonder ut i rommet. Gravitasjon, omløpstid og energi i gravitasjonsfelt.</span></span></a></li>
+          <li data-ny="2026-12-10|Ny"><a class="sim-kort" href="../spill/oppdrag?oppdrag=romskipet"><svg class="sim-ikon" viewBox="0 0 120 72" aria-hidden="true"><rect class="strek-blekk" x="14" y="14" width="92" height="44" rx="4" style="fill:none"/><path class="strek-dempet" d="M24 28H70M24 40H86" style="fill:none"/><circle class="fyll-f1" cx="92" cy="28" r="5"/><path class="strek-blekk" d="M30 50l6 5 10-10" style="fill:none"/></svg><span class="sim-kort-tekst"><span class="sim-kort-tittel">Oppdrag: Motorstans i bane</span><span>Gravitasjon, sirkelbevegelse og energi. Romskipet har motorstans, og dere må komme hjem.</span></span></a></li>
+        </ul>
+        </section>
+        <p class="tema-merknad">Andre steder: <a href="https://www.viten.no/kjerner-og-stjerner">Kjerner og stjerner på viten.no</a></p>
+        <nav class="te-naboer" aria-label="Andre temaer">
+        <a href="elektromagnetisk-induksjon">← Elektromagnetisk induksjon</a>
+        <a href="../fysikk-2">Alle temaene i Fysikk 2</a>
+        <a href="generell-relativitetsteori">Generell relativitetsteori →</a>
+        </nav>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="bunn">
+    <div class="ramme">
+      <span>© 2026 fysikklab.no · <a href="../om-meg">Om fysikklab.no</a></span>
+      <span>Ingen innlogging, informasjonskapsler eller sporing.</span>
+    </div>
+  </footer>
+
+</body>
+</html>

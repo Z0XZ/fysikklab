@@ -4,6 +4,9 @@
 //
 // Poeng: Eleven starter med 100. Feil svar koster 10, et hint 10 og å vise løsningen 25. Svaret godtas når det er
 // høyst 2 % fra riktig svar. Eleven får ikke vite om svaret var for stort eller for lite, så det lønner seg ikke å gjette.
+//
+// Hvert oppdrag har sin egen adresse: spill/oppdrag?oppdrag=hytta starter «Mørkt på hytta» uten å vise lista.
+// tema er temaet på temasidene (bygg/temasider.py) og i årsplanen. Flere temaer skilles med |.
 const OPPDRAG = (() => {
   "use strict";
   const { k, t3, vit, tall, sif, grad } = typeof TREFF !== "undefined" ? TREFF : require("./treff-brett.js");
@@ -24,7 +27,7 @@ const OPPDRAG = (() => {
 
   const LISTE = [
     {
-      id: "heisen", fag: "Fysikk 1", navn: "Heisen som stoppet",
+      id: "heisen", fag: "Fysikk 1", tema: "Krefter", navn: "Heisen som stoppet",
       kort: "Newtons lover, fritt fall og bremsing. Du sitter fast i en heis og må regne deg ut.",
       gen: (r) => ({ m: r.heltall(600, 1200, 50), a: r.tall(0.8, 2, 1), a2: r.tall(2.5, 4, 1), hf: r.tall(1.5, 4, 1), s: r.tall(0.5, 1.5, 1) }),
       intro: (p) => `Det er kveld i et høyhus. Du er på vei ned med heisen da lyset blinker og heisen stopper mellom to etasjer. Displayet viser: «Last: ${sif(p.m)} kg (heis og passasjerer). Kontrollsystemet starter på nytt. Svar på spørsmålene for å godkjenne omstarten.»`,
@@ -46,7 +49,7 @@ const OPPDRAG = (() => {
       ],
     },
     {
-      id: "hytta", fag: "Fysikk 1", navn: "Mørkt på hytta",
+      id: "hytta", fag: "Fysikk 1", tema: "Elektrisitet", navn: "Mørkt på hytta",
       kort: "Strøm, spenning, resistans og effekt. Strømmen er borte, og du har bare et 12 V-batteri.",
       gen: (r) => ({ P: r.heltall(15, 40, 5), n: r.heltall(2, 4), Q: r.heltall(40, 100, 5), Rl: r.tall(0.2, 0.9, 1) }),
       intro: (p) => `Du er på en hytte på fjellet. Det er vinter, og strømmen er borte. I boden finner du et fulladet 12 V-batteri og noen lamper merket «${sif(p.P)} W, 12,0 V». Du må regne ut om batteriet holder til i morgen.`,
@@ -66,7 +69,7 @@ const OPPDRAG = (() => {
       ],
     },
     {
-      id: "vintertur", fag: "Fysikk 1", navn: "Vintertur",
+      id: "vintertur", fag: "Fysikk 1", tema: "Termofysikk", navn: "Vintertur",
       kort: "Varmekapasitet, smeltevarme og virkningsgrad. Du må smelte snø til drikkevann, og gassen må vare hele turen.",
       gen: (r) => {
         const p = { m: r.tall(1, 2.5, 1), Ts: -r.heltall(10, 25), eta: r.heltall(40, 60) };
@@ -92,7 +95,7 @@ const OPPDRAG = (() => {
       ],
     },
     {
-      id: "nyplanet", fag: "Fysikk 1", navn: "Den nye planeten",
+      id: "nyplanet", fag: "Fysikk 1", tema: "Stråling og klima", navn: "Den nye planeten",
       kort: "Wiens lov, Stefan–Boltzmanns lov og strålingsbalanse. Et teleskop har funnet en planet rundt en fjern stjerne. Kan det finnes flytende vann der?",
       gen: (r) => {
         const p = { T: r.heltall(3500, 7500, 100), R: r.tall(0.5, 2, 2), r: r.tall(0.3, 3, 2), al: r.tall(0.2, 0.4, 2), f: r.tall(0.6, 0.9, 2) };
@@ -119,7 +122,7 @@ const OPPDRAG = (() => {
       ],
     },
     {
-      id: "stjernasliv", fag: "Fysikk 1", navn: "Stjernas liv",
+      id: "stjernasliv", fag: "Fysikk 1", tema: "Kjerner og stjerner", navn: "Stjernas liv",
       kort: "Fusjon, massedefekt og E = mc². Hvor mye hydrogen brenner en stjerne, og hvor lenge kan den lyse?",
       gen: (r) => {
         const p = { M: r.tall(0.8, 2.5, 1) }, x = LSOL * p.M ** 3.5;
@@ -148,7 +151,7 @@ const OPPDRAG = (() => {
       ],
     },
     {
-      id: "romskipet", fag: "Fysikk 2", navn: "Motorstans i bane",
+      id: "romskipet", fag: "Fysikk 2", tema: "Gravitasjon", navn: "Motorstans i bane",
       kort: "Gravitasjon, sirkelbevegelse og energi. Romskipet har motorstans, og dere må komme hjem.",
       gen: (r) => ({ h: r.heltall(300, 900, 10), m: r.heltall(2000, 9000, 100), h2: r.heltall(150, 250, 10) }),
       intro: (p) => `Romskipet ditt har massen ${sif(p.m)} kg og går i sirkelbane ${sif(p.h)} km over jorda. Hovedmotoren har stoppet, og navigasjonsdatamaskinen har mistet dataene sine. Du må regne ut alt på nytt. Jorda har massen 5,97 · 10²⁴ kg og radien 6,37 · 10⁶ m.`,
@@ -170,7 +173,7 @@ const OPPDRAG = (() => {
       ],
     },
     {
-      id: "akseleratoren", fag: "Fysikk 2", navn: "Protonstrålen",
+      id: "akseleratoren", fag: "Fysikk 2", tema: "Elektriske felt og krefter|Magnetiske felt og krefter", navn: "Protonstrålen",
       kort: "Elektriske og magnetiske felt. Partikkelakseleratoren må kalibreres før forsøket starter.",
       gen: (r) => ({ U: r.heltall(1000, 5000, 100), d: r.tall(2, 5, 1), B: r.heltall(50, 200, 10) }),
       intro: (p) => `Du er sommerstudent ved et forskningslaboratorium. Kalibreringsfilene til en liten protonakselerator er slettet, og forsøket skal starte om en time. Mellom akselerasjonsplatene er spenningen ${sif(p.U)} V, og platene står ${sif(p.d)} cm fra hverandre. Bruk e = 1,60 · 10⁻¹⁹ C og m<sub>p</sub> = 1,67 · 10⁻²⁷ kg.`,
@@ -264,7 +267,14 @@ if (typeof module !== "undefined") module.exports = OPPDRAG;
     const sek = Math.round((Date.now() - S.start) / 1000);
     $("op-status").textContent = `Steg ${Math.min(S.i + 1, S.op.steg.length)} av ${S.op.steg.length} · ${S.poeng} poeng · ${tid(sek)}`;
   }
-  function start(id) {
+  // Adressen følger oppdraget, så lenken i adressefeltet kan deles. Uten id vises lista.
+  function settAdresse(id) {
+    const q = new URLSearchParams(location.search);
+    id ? q.set("oppdrag", id) : q.delete("oppdrag");
+    const t = q.toString();
+    history.replaceState(null, "", location.pathname + (t ? "?" + t : "") + location.hash);
+  }
+  function start(id, rull = true) {
     S.op = LISTE.find((o) => o.id === id);
     const r = trekker();
     S.p = null;
@@ -276,8 +286,9 @@ if (typeof module !== "undefined") module.exports = OPPDRAG;
     $("op-slutt").hidden = true; $("op-steg").hidden = false;
     $("op-liste-del").hidden = true; $("op-spill").hidden = false;
     clearInterval(S.klokke); S.klokke = setInterval(oppdaterStatus, 1000);
+    settAdresse(id);
     visSteg();
-    $("op-spill").scrollIntoView({ block: "start" });
+    if (rull) $("op-spill").scrollIntoView({ block: "start" });
   }
   function visSteg() {
     const st = S.op.steg[S.i];
@@ -289,7 +300,7 @@ if (typeof module !== "undefined") module.exports = OPPDRAG;
     $("op-melding").innerHTML = ""; $("op-melding").className = "treff-resultat";
     $("op-hint").hidden = true; $("op-vis").hidden = true; $("op-neste").hidden = true; $("op-hjelp").innerHTML = "";
     oppdaterStatus();
-    $("op-svar").focus();
+    $("op-svar").focus({ preventScroll: true });
   }
   function trekk(n) { S.poeng = Math.max(0, S.poeng - n); oppdaterStatus(); }
   function ferdigSteg(vist) {
@@ -343,7 +354,9 @@ if (typeof module !== "undefined") module.exports = OPPDRAG;
   $("op-igjen").addEventListener("click", () => start(S.op.id));
   for (const id of ["op-tilbake", "op-tilbake2"]) $(id).addEventListener("click", () => {
     clearInterval(S.klokke);
-    $("op-spill").hidden = true; $("op-liste-del").hidden = false; visListe();
+    $("op-spill").hidden = true; $("op-liste-del").hidden = false; settAdresse(); visListe();
   });
+  const fraLenke = new URLSearchParams(location.search).get("oppdrag");
   visListe();
+  if (LISTE.some((o) => o.id === fraLenke)) start(fraLenke, false);
 })();

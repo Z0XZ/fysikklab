@@ -20,6 +20,7 @@ Hva som bygges:
     kilder/avstemning/*.html                     avstemning i klassen: elevsiden (index) og lærersiden (laerer). SQL i supabase/avstemning.sql
     kilder/spill/*.html                          fysikkspillene på fysikklab.no/spill. Konkurransen og topplisten: SQL i supabase/spill.sql
     nytt.py                                      «Nytt på fysikklab.no»: laerer/nytt.html, nytt.xml (RSS), boksen på forsiden og Til læreren, og «Ny»-merker på kortene
+    temasider.py                                 temasidene (tema/*.html) og fagsidene (fysikk-1.html og fysikk-2.html). Bygges sist, leser kortene fra oversiktssidene
     oppgaver.py                                  oppgavegeneratoren (oppgaver/*.html og js/oppgaver/temaer.js). Malene: js/oppgaver/f1-*.js
     Til slutt lager indeks.py søkeindeksen sok.json, sitemap.xml og robots.txt.
 
@@ -126,6 +127,10 @@ def main():
     for mappe, navn in [("opplegg", "kompetansemaal"), ("laerer", "arsplan")]:   # leser de ferdige sidene, så de bygges sist
         if not args or f"{mappe}/{navn}" in args:
             sider.append((mappe, navn, None))
+    d = os.path.join(tmp, "temasider"); os.makedirs(d)
+    temasider = modul("temasider")
+    sider += [(mappe, navn, os.path.join(d, navn + ".html")) for mappe, navn in temasider.bygg(ROT, d)
+              if not args or os.path.join(mappe, navn) in args]
     endret = 0
     for mappe, navn, kilde in sider:
         if kilde is None:   # kompetansemål og årsplan leser titlene og kortene fra de ferdige sidene
@@ -135,6 +140,7 @@ def main():
         tekst = open(kilde, encoding="utf-8").read()
         if mappe in ("programmering", "utdanningsvalg"): tekst = kodeside(tekst)
         s = lag_side(tekst)
+        if not mappe: s = temasider.til_rota(s, "f1" if navn == "fysikk-1" else "f2")
         if mappe in ("programmering", "utdanningsvalg") and navn in PY_SIDER: s = aktiver(s, navn)
         s = elevark_lenke(s, mappe, navn)
         s = uten_html(s)

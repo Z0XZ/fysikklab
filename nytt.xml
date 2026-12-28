@@ -6,7 +6,14 @@
     <atom:link href="https://fysikklab.no/nytt.xml" rel="self" type="application/rss+xml"/>
     <description>Nye og forbedrede ressurser for fysikklærere på fysikklab.no</description>
     <language>nb</language>
-    <lastBuildDate>Sun, 27 Dec 2026 12:00:00 +0100</lastBuildDate>
+    <lastBuildDate>Mon, 28 Dec 2026 12:00:00 +0100</lastBuildDate>
+    <item>
+      <title>Alt om et tema samlet på én side</title>
+      <link>https://fysikklab.no/fysikk-1</link>
+      <guid isPermaLink="false">fysikklab-nytt-2026-12-28-alt-om-et-tema-samlet-pa-n-side</guid>
+      <pubDate>Mon, 28 Dec 2026 12:00:00 +0100</pubDate>
+      <description>&lt;p&gt;Hvert tema i Fysikk 1 og Fysikk 2 har fått sin egen side med tre steg å starte med, og så simuleringer, filmer, forsøk, oppgaver, repetisjon og spill. Velg tema på siden til faget. Oppdragene har også fått hver sin lenke, så du kan sende elevene rett til for eksempel «Mørkt på hytta».&lt;/p&gt;&lt;ul&gt;&lt;li&gt;&lt;a href=&quot;https://fysikklab.no/fysikk-1&quot;&gt;Fysikk 1&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href=&quot;https://fysikklab.no/fysikk-2&quot;&gt;Fysikk 2&lt;/a&gt;&lt;/li&gt;&lt;/ul&gt;</description>
+    </item>
     <item>
       <title>Tre nye filmer i Fysikk 2: sirkelbevegelse, GPS og ekvivalensprinsippet</title>
       <link>https://fysikklab.no/sim/sirkelbevegelse</link>
@@ -209,13 +216,6 @@
       <guid isPermaLink="false">fysikklab-nytt-2026-12-11-fem-nye-forsok-i-fysikk-1</guid>
       <pubDate>Fri, 11 Dec 2026 12:00:00 +0100</pubDate>
       <description>&lt;p&gt;Forsøk med måletabell, graf og eksempeldata i termofysikk, elektrisitet, atommodeller, stråling og kjernefysikk.&lt;/p&gt;&lt;ul&gt;&lt;li&gt;&lt;a href=&quot;https://fysikklab.no/opplegg/varmekapasitet-vannkoker&quot;&gt;Varmekapasitet med vannkoker&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href=&quot;https://fysikklab.no/opplegg/polspenning-batteri&quot;&gt;Polspenning og indre resistans&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href=&quot;https://fysikklab.no/opplegg/hydrogenspekteret&quot;&gt;Hydrogenspekteret&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href=&quot;https://fysikklab.no/opplegg/lys-avstand-mobil&quot;&gt;Lysstyrke og avstand med mobilen&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href=&quot;https://fysikklab.no/opplegg/terning-henfall&quot;&gt;Radioaktivt henfall med terninger&lt;/a&gt;&lt;/li&gt;&lt;/ul&gt;</description>
-    </item>
-    <item>
-      <title>Repetisjon for resten av Fysikk 1, og påstandsøkt om energi og klima</title>
-      <link>https://fysikklab.no/opplegg/repetisjon-termofysikk</link>
-      <guid isPermaLink="false">fysikklab-nytt-2026-12-11-repetisjon-for-resten-av-fysikk-1-og-pastandsokt-o</guid>
-      <pubDate>Fri, 11 Dec 2026 12:00:00 +0100</pubDate>
-      <description>&lt;p&gt;Repetisjonssider med blandede oppgaver og løsningsforslag i termofysikk, elektrisitet, atommodeller, stråling og klima og kjerner og stjerner. Påstandskortene om energi og klima er en ferdig økt for diskusjon i grupper.&lt;/p&gt;&lt;ul&gt;&lt;li&gt;&lt;a href=&quot;https://fysikklab.no/opplegg/repetisjon-termofysikk&quot;&gt;Termofysikk&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href=&quot;https://fysikklab.no/opplegg/repetisjon-elektrisitet&quot;&gt;Elektrisitet&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href=&quot;https://fysikklab.no/opplegg/repetisjon-atommodeller&quot;&gt;Atommodeller&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href=&quot;https://fysikklab.no/opplegg/repetisjon-straling-klima&quot;&gt;Stråling og klima&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href=&quot;https://fysikklab.no/opplegg/repetisjon-kjerner-stjerner&quot;&gt;Kjerner og stjerner&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href=&quot;https://fysikklab.no/opplegg/pastander-energi-klima&quot;&gt;Påstander om energi og klima&lt;/a&gt;&lt;/li&gt;&lt;/ul&gt;</description>
     </item>
   </channel>
 </rss>

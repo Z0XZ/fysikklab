@@ -1928,3 +1928,30 @@ body:has(.rs) :is(.topp, .bunn, .hopp) { display: none; }
   .sim .m3-ramme canvas { aspect-ratio: 1 / 1; }
   .m3-vinkler { position: static; padding: .5rem 1rem 0; }
 }
+
+/* ---------- Temasidene (tema/) og fagsidene (fysikk-1 og fysikk-2), laget av bygg/temasider.py ---------- */
+.te { --farge: var(--f1); }
+.te.f2 { --farge: var(--f2); }
+.te-start { display: grid; grid-template-columns: 1.35fr 1fr 1fr; gap: 1rem; margin: 1.5rem 0 0; padding: 0; list-style: none; }
+.te-start a { display: flex; flex-direction: column; height: 100%; overflow: hidden; text-decoration: none; color: var(--dempet); background: var(--flate); border: 1px solid var(--rute-sterk); border-top: 4px solid var(--farge); border-radius: 6px; }
+.te-start a:hover { border-color: var(--blekk); }
+.te-bilde { display: grid; place-items: center; height: 11rem; overflow: hidden; border-bottom: 1px solid var(--rute); }
+/* Plakatene til filmene har et tekstfelt nederst. Bildet er høyere enn ramma, så feltet ikke vises. */
+.te-bilde img { width: 100%; height: 16.9rem; align-self: start; object-fit: cover; }
+.te-bilde .sim-ikon { width: 11rem; }
+.te-tekst { display: flex; flex-direction: column; gap: .2rem; padding: .9rem 1rem 1rem; }
+.te-tekst b { font-family: var(--mono); font-size: .8125rem; color: var(--farge); }
+.te-filmer { grid-template-columns: repeat(3, 1fr); margin-top: 1.25rem; }
+.te-filmer a { border-top: 1px solid var(--rute-sterk); }
+.te-hopp { display: flex; flex-wrap: wrap; gap: .4rem 1.5rem; margin: 1.75rem 0 0; padding: .8rem 0; border-block: 1px solid var(--rute-sterk); }
+.te-del { margin-top: 2.5rem; scroll-margin-top: 1rem; }
+.te-del h2 { font-size: 1.625rem; }
+.te .sim-kort-tittel { hyphens: manual; }
+.te-del > p:not(.tema-merknad) { margin: .3rem 0 0; color: var(--dempet); }
+.te-oppg { margin: 1rem 0 0; padding: 0; list-style: none; border-top: 1px solid var(--rute); }
+.te-oppg a { display: grid; grid-template-columns: 20rem 1fr; gap: 0 1.5rem; padding: .7rem .25rem; border-bottom: 1px solid var(--rute); text-decoration: none; color: var(--dempet); }
+.te-oppg a:hover { background: var(--flate); }
+.te-oppg strong { color: var(--blekk); }
+.te-antall { margin-top: .15rem; font-family: var(--mono); font-size: .8125rem; }
+.te-naboer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; margin-top: 3rem; padding-top: 1.25rem; border-top: 1px solid var(--rute-sterk); }
+@media (max-width: 760px) { .te-start, .te-oppg a { grid-template-columns: 1fr; } }

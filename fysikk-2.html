@@ -2,13 +2,74 @@
 <html lang="nb">
 <head>
   <meta charset="utf-8">
-  <title>Fysikk 2 – fysikklab.no</title>
-  <meta name="robots" content="noindex">
-  <link rel="canonical" href="https://fysikklab.no/simuleringer">
-  <meta http-equiv="refresh" content="0; url=simuleringer?fag=f2">
-  <script>location.replace("simuleringer.html?fag=f2" + location.search.replace(/^\?/, "&").replace(/&fag=[^&]*/, "") + location.hash);</script>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fysikk 2 – temaer – fysikklab.no</title>
+  <meta name="description" content="Alle temaene i Fysikk 2, i samme rekkefølge som i årsplanen: simuleringer, filmer, forsøk, oppgaver, repetisjon og spill samlet for hvert tema.">
+  <script>if (/[?&](tema|sok|type)=/.test(location.search)) location.replace("simuleringer?fag=f2" + location.search.replace(/^\?/, "&").replace(/&fag=[^&]*/, "") + location.hash);
+    // Fagvalget i menyen øverst bytter mellom de to fagsidene
+    addEventListener("fagendring", () => { const f = window.Fag.hent(); if (f && f !== "f2") location.href = f === "f1" ? "fysikk-1" : "fysikk-2"; });</script>
+  <script src="js/tema.js"></script>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="icon" href="favicon.ico" sizes="32x32">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="canonical" href="https://fysikklab.no/fysikk-2">
 </head>
 <body>
-  <p>Simuleringene til Fysikk 2 er flyttet til <a href="simuleringer?fag=f2">simuleringssiden</a>.</p>
+  <a class="hopp" href="#innhold">Hopp til innholdet</a>
+  <header class="topp">
+    <div class="ramme">
+      <a class="logo" href="./">fysikklab<span>.no</span></a>
+      <nav aria-label="Hovedmeny"><ul class="meny">
+        <li><a href="simuleringer">Simuleringer</a></li>
+        <li><a href="undervisningsopplegg">Undervisningsopplegg</a></li>
+        <li><a href="programmering">Programmering</a></li>
+        <li><a href="laerer/">Til læreren</a></li>
+      </ul></nav>
+      <button id="tema-knapp" class="tema-knapp" type="button" aria-label="Bytt mellom lys og mørk modus">
+        <svg class="ikon-sol" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9L7 7M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg>
+        <svg class="ikon-mane" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg>
+      </button>
+    </div>
+  </header>
+  <main id="innhold">
+    <section class="side sim-side">
+      <div class="ramme">
+        <div class="te f2" data-fagside="f2">
+        <h1>Fysikk 2</h1>
+        <p class="ingress">Velg et tema. Der finner du alt om temaet på én side.</p>
+        <ol class="sim-kort-liste te-temaer">
+          <li><a class="sim-kort" href="tema/tenke-og-gjore-fysikk"><svg class="sim-ikon" viewBox="0 0 120 72" aria-hidden="true"><path class="strek-blekk" d="M10 62H110" style="stroke-width:1.5"/><path class="fyll-f2" d="M30 62V54H38V44H46V26H54V14H62V18H70V34H78V48H86V58H94V62Z"/><path class="strek-f1" d="M36 8H88" style="stroke-width:2.5"/></svg><span class="sim-kort-tekst"><span class="sim-kort-tittel">1. Tenke og gjøre fysikk</span><span>Usikkerhet, regresjon, linearisering og analyse av egne målinger.</span><span class="te-antall">6 simuleringer</span></span></a></li>
+          <li><a class="sim-kort" href="tema/bevegelse-og-krefter-i-to-dimensjoner"><svg class="sim-ikon" viewBox="0 0 120 72" aria-hidden="true"><path class="strek-dempet" d="M8 64H114"/><path class="strek-f1" d="M10 64Q50 -6 98 64" style="stroke-width:2.5;fill:none"/><path class="strek-blekk" d="M30 34H46M30 34V20" style="stroke-width:2"/></svg><span class="sim-kort-tekst"><span class="sim-kort-tittel">2. Bevegelse og krefter i to dimensjoner</span><span>Vektorer, kast, skråplan og krefter i flere retninger.</span><span class="te-antall">4 simuleringer · 2 forsøk</span></span></a></li>
+          <li><a class="sim-kort" href="tema/sirkelbevegelse"><svg class="sim-ikon" viewBox="0 0 120 72" aria-hidden="true"><circle class="strek-dempet" cx="56" cy="36" r="26" style="fill:none;stroke-dasharray:4 4"/><circle class="fyll-f1" cx="78" cy="22" r="5"/><path class="strek-blekk" d="M78 22L64 4" style="stroke-width:2"/><path class="strek-f2" d="M78 22L64 30" style="stroke-width:2.5"/></svg><span class="sim-kort-tekst"><span class="sim-kort-tittel">3. Sirkelbevegelse</span><span>Sentripetalakselerasjon, svinger, kjeglependel og loddrette sirkler.</span><span class="te-antall">4 simuleringer · 1 film · 2 forsøk</span></span></a></li>
+          <li><a class="sim-kort" href="tema/spesiell-relativitetsteori"><svg class="sim-ikon" viewBox="0 0 120 72" aria-hidden="true"><path class="strek-dempet" d="M4 62H116M4 12H116"/><path class="strek-f1" d="M8 62L36 12L64 62L92 12L116 55"/><circle class="fyll-f1" cx="92" cy="12" r="4"/></svg><span class="sim-kort-tekst"><span class="sim-kort-tittel">4. Spesiell relativitetsteori</span><span>Samtidighet, tid og lengde, bevegelsesmengde og energi nær lysfarten.</span><span class="te-antall">8 simuleringer · 2 filmer</span></span></a></li>
+          <li><a class="sim-kort" href="tema/elektriske-felt-og-krefter"><svg class="sim-ikon" viewBox="0 0 120 72" aria-hidden="true"><path class="strek-dempet" d="M38 36C50 14 70 14 82 36M38 36C50 58 70 58 82 36M38 36H82M38 36L14 14M38 36L14 58M82 36L106 14M82 36L106 58"/><circle class="fyll-f1" cx="38" cy="36" r="8"/><circle class="fyll-f2" cx="82" cy="36" r="8"/></svg><span class="sim-kort-tekst"><span class="sim-kort-tittel">5. Elektriske felt og krefter</span><span>Coulombs lov, feltstyrke, spenning og ladninger som akselereres.</span><span class="te-antall">7 simuleringer · 2 forsøk</span></span></a></li>
+          <li><a class="sim-kort" href="tema/magnetiske-felt-og-krefter"><svg class="sim-ikon" viewBox="0 0 120 72" aria-hidden="true"><path class="strek-dempet" d="M10 64H52M66 64H112"/><path class="strek-f1" d="M59 72V64C59 30 26 16 18 40C14 52 16 60 18 64" style="stroke-width:2.5"/><path class="strek-dempet" d="M80 16l6 6m0-6l-6 6M98 34l6 6m0-6l-6 6M80 44l6 6m0-6l-6 6"/></svg><span class="sim-kort-tekst"><span class="sim-kort-tittel">6. Magnetiske felt og krefter</span><span>Kraft på ladninger og ledere, og magnetfeltet rundt strømmer.</span><span class="te-antall">12 simuleringer · 1 film · 3 forsøk</span></span></a></li>
+          <li><a class="sim-kort" href="tema/elektromagnetisk-induksjon"><svg class="sim-ikon" viewBox="0 0 120 72" aria-hidden="true"><path class="strek-f1" d="M54 18V54M62 18V54M70 18V54M78 18V54" style="stroke-width:3"/><rect class="fyll-f2" x="14" y="30" width="16" height="12"/><rect class="fyll-f1" x="30" y="30" width="16" height="12"/></svg><span class="sim-kort-tekst"><span class="sim-kort-tittel">7. Elektromagnetisk induksjon</span><span>Fluks, Faradays og Lenz' lov, generatoren og transformatoren.</span><span class="te-antall">5 simuleringer · 1 film · 2 forsøk</span></span></a></li>
+          <li><a class="sim-kort" href="tema/gravitasjon"><svg class="sim-ikon" viewBox="0 0 120 72" aria-hidden="true"><circle class="fyll-f2" cx="50" cy="36" r="14"/><ellipse class="strek-f1" cx="62" cy="36" rx="46" ry="26" style="fill:none;stroke-width:2"/><circle class="fyll-blekk" cx="108" cy="36" r="4"/></svg><span class="sim-kort-tekst"><span class="sim-kort-tittel">8. Gravitasjon</span><span>Gravitasjonsloven, satellittbaner, Keplers lover og energi i gravitasjonsfeltet.</span><span class="te-antall">4 simuleringer · 2 filmer · 1 forsøk</span></span></a></li>
+          <li><a class="sim-kort" href="tema/generell-relativitetsteori"><svg class="sim-ikon" viewBox="0 0 120 72" aria-hidden="true"><circle class="fyll-f1" cx="56" cy="46" r="12"/><path class="strek-f2" d="M6 26H56L114 38" style="stroke-width:2.5;fill:none"/><path class="strek-dempet" d="M114 38L6 16" style="stroke-dasharray:4 3"/></svg><span class="sim-kort-tekst"><span class="sim-kort-tittel">9. Generell relativitetsteori</span><span>Ekvivalensprinsippet, krumt tidrom, avbøyning av lys og klokker i gravitasjonsfelt.</span><span class="te-antall">3 simuleringer · 3 filmer · 1 forsøk</span></span></a></li>
+          <li><a class="sim-kort" href="tema/kvantefysikk"><svg class="sim-ikon" viewBox="0 0 120 72" aria-hidden="true"><path class="strek-f2" d="M28 8V64" style="stroke-width:5"/><path class="strek-f1" d="M4 10L26 30M4 24L26 40M4 38L26 50" style="stroke-width:1.5"/><circle class="fyll-blekk" cx="50" cy="30" r="3"/><circle class="fyll-blekk" cx="72" cy="44" r="3"/><circle class="fyll-blekk" cx="88" cy="22" r="3"/><path class="strek-blekk" d="M108 8V64" style="stroke-width:3"/></svg><span class="sim-kort-tekst"><span class="sim-kort-tittel">10. Kvantefysikk</span><span>Fotoelektrisk effekt, fotoner, materiebølger og uskarphet.</span><span class="te-antall">6 simuleringer · 2 filmer · 2 forsøk</span></span></a></li>
+        </ol>
+        <section class="te-del" id="hele-faget">
+        <h2>For hele faget</h2>
+        <ul class="sim-kort-liste">
+          <li data-ny="2026-12-09|Ny"><a class="sim-kort" href="oppgaver/prove"><svg class="sim-ikon" viewBox="0 0 120 72" aria-hidden="true"><rect class="strek-dempet" x="30" y="6" width="60" height="60" rx="3" style="fill:none"/><path class="strek-blekk" d="M40 20H80M40 32H76M40 44H66" style="stroke-width:2"/><path class="strek-f2" d="M62 54l6 6 12-14" style="stroke-width:3;fill:none"/></svg><span class="sim-kort-tekst"><span class="sim-kort-tittel">Øv til heldagsprøve eller eksamen</span><span>Lag en øvingsprøve med nye tall i Fysikk 1 eller Fysikk 2, med del 1 uten hjelpemidler og del 2. Velg kapitlene dere har hatt og hvor lang prøven skal være.</span></span></a></li>
+          <li data-ny="2026-12-09|Ny"><a class="sim-kort" href="oppgaver/eksamen"><svg class="sim-ikon" viewBox="0 0 120 72" aria-hidden="true"><rect class="strek-dempet" x="22" y="6" width="56" height="60" rx="3" style="fill:none"/><path class="strek-blekk" d="M32 20H68M32 32H64M32 44H66" style="stroke-width:2"/><circle class="strek-f2" cx="88" cy="46" r="15" style="fill:none;stroke-width:2.5"/><path class="strek-f2" d="M88 37V46L95 51" style="stroke-width:2.5;fill:none"/></svg><span class="sim-kort-tekst"><span class="sim-kort-tittel">Tidligere eksamener i Fysikk 2</span><span>Udir-eksamenene fra V2023 til V2026 med egne figurer og løsningsforslag. Elevene retter regnesvarene automatisk og vurderer resten selv.</span></span></a></li>
+          <li data-ny="2026-11-28|Ny"><a class="sim-kort" href="opplegg/formelsamling"><svg class="sim-ikon" viewBox="0 0 120 72" aria-hidden="true"><rect class="strek-dempet" x="24" y="6" width="72" height="60" rx="3" style="fill:none"/><path class="strek-f1" d="M34 20H52M34 34H58M34 48H50" style="stroke-width:2"/><path class="strek-f2" d="M64 20H86M68 34H86M64 48H86" style="stroke-width:2"/></svg><span class="sim-kort-tekst"><span class="sim-kort-tittel">Formelsamling for Fysikk 1 og 2</span><span>Formlene sortert etter tema, med forklaring av symbolene, konstanter og tabeller. Filtrer på fag og tema, eller last ned som PDF.</span></span></a></li>
+        </ul>
+        <p class="tema-merknad">Se alt av én type: <a href="simuleringer?fag=f2">simuleringer</a> · <a href="undervisningsopplegg?fag=f2">undervisningsopplegg</a> · <a href="programmering?fag=f2">programmering</a> · <a href="oppgaver/?fag=f2">oppgaver</a> · <a href="spill/?fag=f2">spill</a></p>
+        </section>
+        <nav class="te-naboer" aria-label="Det andre faget"><a href="laerer/arsplan">Årsplan for læreren</a><a href="fysikk-1">Fysikk 1 →</a></nav>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="bunn">
+    <div class="ramme">
+      <span>© 2026 fysikklab.no · <a href="om-meg">Om fysikklab.no</a></span>
+      <span>Ingen innlogging, informasjonskapsler eller sporing.</span>
+    </div>
+  </footer>
+
 </body>
 </html>

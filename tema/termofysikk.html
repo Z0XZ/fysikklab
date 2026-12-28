@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="nb">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Termofysikk – Fysikk 1 – fysikklab.no</title>
+  <meta name="description" content="Termofysikk i Fysikk 1: Temperatur, varme, faseoverganger, gasser og varmepumper. Simuleringer, forsøk, oppgaver og repetisjon samlet på én side.">
+  <script src="../js/tema.js"></script>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="icon" href="../favicon.ico" sizes="32x32">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png">
+  <link rel="canonical" href="https://fysikklab.no/tema/termofysikk">
+</head>
+<body>
+  <a class="hopp" href="#innhold">Hopp til innholdet</a>
+  <header class="topp">
+    <div class="ramme">
+      <a class="logo" href="../">fysikklab<span>.no</span></a>
+      <nav aria-label="Hovedmeny"><ul class="meny">
+        <li><a href="../simuleringer">Simuleringer</a></li>
+        <li><a href="../undervisningsopplegg">Undervisningsopplegg</a></li>
+        <li><a href="../programmering">Programmering</a></li>
+        <li><a href="../laerer/">Til læreren</a></li>
+      </ul></nav>
+      <button id="tema-knapp" class="tema-knapp" type="button" aria-label="Bytt mellom lys og mørk modus">
+        <svg class="ikon-sol" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9L7 7M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg>
+        <svg class="ikon-mane" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg>
+      </button>
+    </div>
+  </header>
+  <main id="innhold">
+    <section class="side sim-side">
+      <div class="ramme">
+        <p class="brodsmuler"><a href="../fysikk-1">Fysikk 1</a> / Termofysikk</p>
+        <div class="te f1">
+        <h1>Termofysikk</h1>
+        <p class="ingress">Temperatur, varme, faseoverganger, gasser og varmepumper.</p>
+        <ol class="te-start" aria-label="Start her">
+          <li><a href="../sim/varmepumpe#film"><span class="te-bilde"><img src="../film/varmepumpe.webp" alt="" width="1920" height="1080"></span><span class="te-tekst"><b>1. Se filmen (2 min)</b><span class="sim-kort-tittel">Hvordan kan iskald luft varme opp et hus?</span></span></a></li>
+          <li><a href="../sim/partikkelmodell"><span class="te-bilde"><svg class="sim-ikon" viewBox="0 0 120 72" aria-hidden="true"><rect class="strek-blekk" x="6" y="8" width="108" height="56" style="fill:none;stroke-width:2"/><path class="strek-dempet" d="M60 8V64" style="stroke-width:4"/><circle cx="22" cy="22" r="4" style="fill:#d2452b"/><circle cx="40" cy="46" r="4" style="fill:#d2452b"/><circle cx="28" cy="52" r="4" style="fill:#e07a3b"/><circle cx="80" cy="24" r="4" style="fill:#2c6fd1"/><circle cx="98" cy="44" r="4" style="fill:#2c6fd1"/><circle cx="84" cy="54" r="4" style="fill:#4a8ad6"/></svg></span><span class="te-tekst"><b>2. Prøv selv</b><span class="sim-kort-tittel">Temperatur og varme i partikkelmodellen</span><span>To gasser med ulik temperatur skilt av en vegg. Varme går fra varmt til kaldt, og aldri motsatt av seg selv.</span></span></a></li>
+          <li><a href="../oppgaver/varmekapasitet"><span class="te-bilde"><svg class="sim-ikon" viewBox="0 0 120 72" aria-hidden="true"><rect class="strek-dempet" x="14" y="10" width="92" height="52" rx="4"/><path class="strek-f1" d="M24 24H56M24 36H56M24 48H56"/><path class="strek-f2" d="M64 24H96M64 36H96M64 48H84"/></svg></span><span class="te-tekst"><b>3. Regn</b><span class="sim-kort-tittel">Spesifikk varmekapasitet</span><span>Nye tall hver gang, med hint og løsning.</span></span></a></li>
+        </ol>
+        <nav class="te-hopp" aria-label="På denne siden"><a href="#utforsk">Utforsk</a><a href="#forsok">Forsøk</a><a href="#regn">Regn</a><a href="#test">Repeter og test deg selv</a><a href="#spill">Spill</a></nav>
+        <section class="te-del" id="utforsk">
+        <h2>Utforsk</h2>
+        <p>Simuleringer med oppgaver og løsningsforslag.</p>
+        <ul class="sim-kort-liste">
+          <li data-ny="2026-11-29|Ny"><a class="sim-kort" href="../sim/oppvarmingskurve"><svg class="sim-ikon" viewBox="0 0 120 72" aria-hidden="true"><path class="strek-dempet" d="M8 64H114M8 64V6"/><path class="strek-f1" d="M8 58L16 48H32L48 26H96L106 10" style="stroke-width:2.5"/></svg><span class="sim-kort-tekst"><span class="sim-kort-tittel">Oppvarmingskurve og blandingsforsøk</span><span>Varm is til damp og se temperaturen stå stille ved faseovergangene. Bland vann og is med energibevaring.</span></span></a></li>
+          <li data-ny="2026-12-26|Ny"><a class="sim-kort" href="../sim/varmepumpe"><svg class="sim-ikon" viewBox="0 0 120 72" aria-hidden="true"><path class="strek-blekk" d="M70 34L90 16L110 34V62H70Z" style="fill:none;stroke-width:2"/><path class="strek-f2" d="M6 48H36M28 41L36 48L28 55" style="stroke-width:4"/><path class="strek-f1" d="M60 48H100M91 40L100 48L91 56" style="stroke-width:6"/><circle class="strek-blekk" cx="48" cy="48" r="8" style="fill:none;stroke-width:2"/><path class="strek-blekk" d="M48 14V34M43 29L48 34L53 29" style="stroke-width:2"/></svg><span class="sim-kort-tekst"><span class="sim-kort-tittel">Varmepumpe og energikvalitet</span><span>Hvordan kan 1 kW strøm gi 3 kW varme? Effektfaktoren (COP), utetemperaturen og forskjellen på strøm og varme.</span></span></a></li>
+          <li data-ny="2026-12-25|Ny"><a class="sim-kort" href="../sim/varmetap-hus"><svg class="sim-ikon" viewBox="0 0 120 72" aria-hidden="true"><path class="strek-blekk" d="M38 32L60 14L82 32V60H38Z" style="fill:none;stroke-width:2"/><rect class="strek-dempet" x="62" y="38" width="12" height="11" style="fill:none;stroke-width:2"/><path class="strek-f1" d="M34 48H14M20 42L14 48L20 54M86 44H106M100 38L106 44L100 50" style="stroke-width:3"/><path class="strek-f1" d="M72 16L80 6M73 6H80V13" style="stroke-width:2.5"/></svg><span class="sim-kort-tekst"><span class="sim-kort-tittel">Hvorfor blir huset kaldt?</span><span>Skru av ovnen og se varmen forsvinne gjennom vegger, tak, vinduer og luft. Hva hjelper mest? Med varmekamera.</span></span></a></li>
+        </ul>
+        </section>
+        <section class="te-del" id="forsok">
+        <h2>Forsøk</h2>
+        <ul class="sim-kort-liste">
+          <li data-ny="2026-12-11|Ny"><a class="sim-kort" href="../opplegg/varmekapasitet-vannkoker"><svg class="sim-ikon" viewBox="0 0 120 72" aria-hidden="true"><path class="strek-dempet" d="M14 62H106M14 62V8"/><path class="strek-f1" d="M18 56L98 14" style="stroke-width:2"/><circle class="fyll-f2" cx="30" cy="50" r="3"/><circle class="fyll-f2" cx="50" cy="39" r="3"/><circle class="fyll-f2" cx="70" cy="29" r="3"/><circle class="fyll-f2" cx="90" cy="18" r="3"/></svg><span class="sim-kort-tekst"><span class="sim-kort-tittel">Oppvarming av vann i en vannkoker</span><span>Mål temperaturen mens vannet varmes, og finn nyttig effekt og virkningsgrad fra stigningstallet.</span></span></a></li>
+        </ul>
+        </section>
+        <section class="te-del" id="regn">
+        <h2>Regn</h2>
+        <p>Oppgaver med nye tall hver gang, med hint og løsning.</p>
+        <ul class="te-oppg">
+          <li><a href="../oppgaver/varmekapasitet"><strong>Spesifikk varmekapasitet</strong><span>Energi til oppvarming, finn stoffet fra varmekapasiteten, og tid og virkningsgrad for en vannkoker.</span></a></li>
+          <li><a href="../oppgaver/faseoverganger"><strong>Faseoverganger</strong><span>Smeltevarme og fordampingsvarme, og hele veien fra is til varmt vann.</span></a></li>
+          <li><a href="../oppgaver/blanding"><strong>Blanding og felles temperatur</strong><span>Blanding av varmt og kaldt vann, metallblokk i vann og varmekapasitet fra et blandingsforsøk.</span></a></li>
+          <li><a href="../oppgaver/termofysikkens-lover"><strong>Gasser og termofysikkens lover</strong><span>Termofysikkens 1. lov, arbeid ved konstant trykk, lukket gassmengde, varmekraftmaskiner og varmepumper.</span></a></li>
+        </ul>
+        </section>
+        <section class="te-del" id="test">
+        <h2>Repeter og test deg selv</h2>
+        <ul class="sim-kort-liste">
+          <li data-ny="2026-12-11|Ny"><a class="sim-kort" href="../opplegg/repetisjon-termofysikk"><svg class="sim-ikon" viewBox="0 0 120 72" aria-hidden="true"><rect class="strek-dempet" x="14" y="10" width="92" height="52" rx="4" style="fill:none"/><path class="strek-f1" d="M24 24H56M24 36H56M24 48H56"/><path class="strek-f2" d="M64 24H96M64 36H96M64 48H96"/></svg><span class="sim-kort-tekst"><span class="sim-kort-tittel">Repetisjon: temperatur og varme</span><span>Varmekapasitet, faseoverganger, termofysikkens lover og varmepumper, med løsningsforslag.</span></span></a></li>
+          <li data-ny="2026-12-08|Ny"><a class="sim-kort" href="../opplegg/begrep-termofysikk"><svg class="sim-ikon" viewBox="0 0 120 72" aria-hidden="true"><rect class="strek-dempet" x="14" y="8" width="92" height="56" rx="4" style="fill:none"/><circle class="strek-dempet" cx="30" cy="24" r="5" style="fill:none"/><circle class="fyll-f2" cx="30" cy="40" r="5"/><circle class="strek-dempet" cx="30" cy="56" r="5" style="fill:none"/><path class="strek-blekk" d="M42 24H92M42 40H84M42 56H88" style="stroke-width:2"/></svg><span class="sim-kort-tekst"><span class="sim-kort-tittel">Begrepstest: temperatur og varme</span><span>Åtte flervalgsspørsmål om typiske misoppfatninger, med tilbakemelding med en gang.</span></span></a></li>
+        </ul>
+        </section>
+        <section class="te-del" id="spill">
+        <h2>Spill</h2>
+        <ul class="sim-kort-liste">
+          <li data-ny="2026-12-11|Ny"><a class="sim-kort" href="../spill/perfekt-temperatur"><svg class="sim-ikon" viewBox="0 0 120 72" aria-hidden="true"><path class="strek-blekk" d="M26 14L30 62H62L66 14" style="fill:none"/><rect class="fyll-f2" x="30" y="34" width="32" height="26" style="opacity:.35"/><rect class="strek-dempet" x="36" y="24" width="9" height="9" style="fill:#fffdf8"/><rect class="strek-dempet" x="48" y="28" width="8" height="8" style="fill:#fffdf8"/><rect class="strek-blekk" x="86" y="8" width="8" height="44" rx="4" style="fill:none"/><circle class="fyll-f1" cx="90" cy="58" r="7"/><rect class="fyll-f1" x="88" y="30" width="4" height="26"/></svg><span class="sim-kort-tekst"><span class="sim-kort-tittel">Perfekt temperatur</span><span>Bland badevann, kjøl brus med is, kok vann og smelt snø på tur. Varmekapasitet, smeltevarme, virkningsgrad og varmepumpe.</span></span></a></li>
+          <li data-ny="2026-12-10|Ny"><a class="sim-kort" href="../spill/oppdrag?oppdrag=vintertur"><svg class="sim-ikon" viewBox="0 0 120 72" aria-hidden="true"><rect class="strek-blekk" x="14" y="14" width="92" height="44" rx="4" style="fill:none"/><path class="strek-dempet" d="M24 28H70M24 40H86" style="fill:none"/><circle class="fyll-f1" cx="92" cy="28" r="5"/><path class="strek-blekk" d="M30 50l6 5 10-10" style="fill:none"/></svg><span class="sim-kort-tekst"><span class="sim-kort-tittel">Oppdrag: Vintertur</span><span>Varmekapasitet, smeltevarme og virkningsgrad. Du må smelte snø til drikkevann, og gassen må vare hele turen.</span></span></a></li>
+        </ul>
+        </section>
+        <nav class="te-naboer" aria-label="Andre temaer">
+        <a href="bevegelsesmengde-og-stot">← Bevegelsesmengde og støt</a>
+        <a href="../fysikk-1">Alle temaene i Fysikk 1</a>
+        <a href="elektrisitet">Elektrisitet →</a>
+        </nav>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="bunn">
+    <div class="ramme">
+      <span>© 2026 fysikklab.no · <a href="../om-meg">Om fysikklab.no</a></span>
+      <span>Ingen innlogging, informasjonskapsler eller sporing.</span>
+    </div>
+  </footer>
+
+</body>
+</html>

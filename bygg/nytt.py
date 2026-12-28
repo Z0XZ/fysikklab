@@ -26,6 +26,9 @@ DOMENE = "https://fysikklab.no/"
 DAGER_NY = 30   # brukes i js/tema.js (NY_DAGER) – endre begge steder
 
 NYTT = [
+    dict(dato="2026-12-28", type="Nytt", fag="begge", tittel="Alt om et tema samlet på én side",
+         tekst="Hvert tema i Fysikk 1 og Fysikk 2 har fått sin egen side med tre steg å starte med, og så simuleringer, filmer, forsøk, oppgaver, repetisjon og spill. Velg tema på siden til faget. Oppdragene har også fått hver sin lenke, så du kan sende elevene rett til for eksempel «Mørkt på hytta».",
+         sider=[("fysikk-1", "Fysikk 1"), ("fysikk-2", "Fysikk 2")]),
     dict(dato="2026-12-27", type="Nytt", fag="f2", tittel="Tre nye filmer i Fysikk 2: sirkelbevegelse, GPS og ekvivalensprinsippet",
          tekst="Hva er det som skyver deg utover i en sving? Hvorfor trenger GPS relativitetsteori? Kan du merke forskjell på å stå på jorda og å være i en rakett? Hver film varer rundt to minutter og finnes med norsk og engelsk tale og tekst.",
          sider=[("sim/sirkelbevegelse", "Sirkelbevegelse"), ("sim/gps", "GPS"), ("sim/ekvivalensprinsippet", "Ekvivalensprinsippet")]),
