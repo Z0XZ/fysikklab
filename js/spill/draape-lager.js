@@ -55,7 +55,7 @@
       { id: "tenner", navn: "Haitenner", pris: 6 }, { id: "krone", navn: "Krone", pris: 12 } ] },
   ];
   // Utstyr: id er programmet i regnepanelet (se draape.js), og prover er antall beståtte regneprøver som trengs. Brettene i maa kan ikke klares uten.
-  // De andre kan klares, men ikke med alle stjernene. Læreren åpner utstyret sammen med verdenen, og ukens oppdrag og regneprøvene har alltid
+  // De andre kan klares, men ikke med alle stjernene. Læreren åpner utstyret sammen med verdenen, og ukens oppdrag regneprøvene og egne brett har alltid
   // utstyret med. Prisen lagres i kjøpet (utstyr.skjerm.30), så en ny pris ikke endrer det eleven har igjen. Kjøp uten pris er fra før 29.12.2026
   // og kostet det som står i for_.
   const UTSTYR = [
@@ -158,7 +158,7 @@
     R.harOkt = (v) => !!VERDEN[v]?.okter && gjort(v) < OKTER && !alt && !aapnet.includes(v);
     R.oktGir = (v) => { const b = i(v)[gjort(v)]; return b ? `«${b.navn}»` : "løftet i krana"; };   // det neste økta åpner
     // Utstyr eleven eier eller låner. Drivstoffstjerna på et slikt brett går ikke an å få uten, så den som har den, har brukt utstyret før det kostet noe.
-    R.har = (id, b) => alt || !!b?.uke || !!b?.prove || h.kjopt.some((k) => k.startsWith(`utstyr.${id}.`) || k === `utstyr.${id}`) || (b && (aapnet.includes(b.verden) || aapnet.includes(b.id))) || BANER.some((q) => q.program === id && beste[q.id]?.st?.[1]);
+    R.har = (id, b) => alt || !!b?.uke || !!b?.prove || !!b?.egen || h.kjopt.some((k) => k.startsWith(`utstyr.${id}.`) || k === `utstyr.${id}`) || (b && (aapnet.includes(b.verden) || aapnet.includes(b.id))) || BANER.some((q) => q.program === id && beste[q.id]?.st?.[1]);
     R.prover = () => BANER.filter((b) => R.prove(b.id)).length;
     // Utstyret eleven mangler på et brett eller i en verden
     R.manglerUtstyr = (q) => UTSTYR.filter((u) => (q.typer ? [q] : i(q.id)).some((b) => b.typer.includes(u.id) && !R.har(u.id, b)));

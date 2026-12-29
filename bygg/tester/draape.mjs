@@ -40,6 +40,8 @@ for (const [b, vp] of [[ned, [[0, -1, 0]]], [fjell, [[107, 60, 12], [107, -1, 0]
 // Krystallene kan nås: skipet får plass der de henger
 for (const b of BANER) for (const [x, y] of b.krystaller) sjekk(!D.punkter({ x, y: y - D.TYNGDEPUNKT, vinkel: 0 }).some(([u, v]) => b.terreng.some((t) => D.inni(t, u, v))), `${b.id}: krystallen i (${x}, ${y}) sitter for nær fjellet`);
 
+// Den som skal levere en last, har ikke løst oppdraget ved å lande uten den
+{ const b = BANER.find((q) => q.id === "gruve2"), s = D.ny(b), p = b.plasser.find((q) => q.mal); Object.assign(s, { status: "flyr", x: (p.x0 + p.x1) / 2, y: 0.2, vx: 0, vy: -1 }); for (let i = 0; i < 400 && s.status === "flyr"; i++) D.steg(b, s, {}); sjekk(s.status === "staar", `gruve2: landing uten lasta gir ${s.status}`); }
 // Alle krystallene går an å få. draape-flyginger.json er tasteopptak som datamaskinen har søkt seg fram til: v, h og g er venstre, høyre og gass,
 // - er ingen taster, og tallet er antall 1/60 s. !program:verdi:helling er et program fra regnepanelet. Endres en bane, må den kanskje søkes på nytt.
 const les = (fil) => { const f = path.join(ROT, "bygg/tester", fil); return fs.existsSync(f) ? JSON.parse(fs.readFileSync(f, "utf8")) : null; }, per = Math.round(1 / 60 / DT);

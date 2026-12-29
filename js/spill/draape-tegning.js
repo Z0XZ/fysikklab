@@ -63,7 +63,7 @@
     // Kantene av fjellet uten strekene der to stykker ligger inntil hverandre
     const kantene = (terreng) => { const n = (a, b) => [a, b].map((q) => q.join()).sort().join("|"), ant = {}, hver = (f) => terreng.forEach((p) => p.forEach((a, i) => f(a, p[(i + 1) % p.length]))); hver((a, b) => { const q = n(a, b); ant[q] = (ant[q] || 0) + 1; }); const k = new Path2D(); hver((a, b) => { if (ant[n(a, b)] < 2) { k.moveTo(...a); k.lineTo(...b); } }); return [k]; };
     t.settBane = (b, lett) => {   // lett: uten de malte bildene, mens eleven drar i bakken i brettbyggeren
-      bane = b; P = PALETT[b.palett] || PALETT[b.id] || PALETT[b.prove] || PALETT[b.verden]; if (lett) P = { ...P, maalt: false }; stier = b.terreng.map(sti); kanter = b.terreng.length > 1 && !P.rom ? kantene(b.terreng) : stier; bakvegg = b.bakvegg ? sti(b.bakvegg) : null; t.partikler = []; t.ringer = []; himmel = malt = null;
+      bane = b; P = PALETT[b.palett] || PALETT[b.id] || PALETT[b.prove] || PALETT[b.verden]; if (lett) P = { ...P, maalt: false }; if (b.bakvegg && !P.vegg) P = { ...P, vegg: [P.fjell[1], "#05070f"] }; stier = b.terreng.map(sti); kanter = b.terreng.length > 1 && !P.rom ? kantene(b.terreng) : stier; bakvegg = b.bakvegg ? sti(b.bakvegg) : null; t.partikler = []; t.ringer = []; himmel = malt = null;
       // Fjellrekker i bakgrunnen
       lagstier = P.lag.map((_, n) => { const p = new Path2D(); p.moveTo(-700, -300); for (let x = -700; x <= 900; x += 9) { const q = x / (70 - 14 * n) + n * 11; p.lineTo(x, 44 - 15 * n + 17 * Math.sin(q) + 9 * Math.sin(q * 2.7 + 1) + 5 * Math.sin(q * 6.1) + 4 * (tilf(x + n * 77) - 0.5)); } p.lineTo(900, -300); p.closePath(); return p; });
       // Små krystaller og steiner langs fjellkantene

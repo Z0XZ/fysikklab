@@ -38,8 +38,8 @@ Chrome ligger på standardplassen på Mac. På en annen maskin setter du stien m
 | `draape-uke.mjs` | Ukens oppdrag i Siste dråpe: riktig ukenummer, samme tall for alle, og at hver uke de neste to årene kan løses med tre stjerner (et halvt minutt). |
 | `draape-uke-nettleser.mjs` | Ukens oppdrag i Chrome: kometen på kartet, de fem typene, resultatet, krystallene og loggboka. |
 | `draape-prove.mjs` | Regneprøvene i Siste dråpe: alle brettene har en, riktig svar med tre siffer består med alle tallene som trekkes, og 15 % feil gjør det ikke. `node draape-prove.mjs ned fjell` prøver bare de brettene. |
-| `draape-egne.mjs` | Brettbyggeren i Siste dråpe: lenken gir samme brett tilbake, ødelagte og fiklede lenker avvises, og alle lovlige brett kan startes. |
-| `draape-bygg-nettleser.mjs` | Brettbyggeren i Chrome: forme brettet, angre, klare det, dele lenken og åpne den på en annen maskin, og spøkelset med sekundene foran eller bak. |
+| `draape-egne.mjs` | Brettbyggeren i Siste dråpe: lenken gir samme brett eller verden tilbake, ødelagte og fiklede lenker avvises, alle lovlige brett kan startes, og luft, vind, felt, is og last følger fysikken. |
+| `draape-bygg-nettleser.mjs` | Brettbyggeren i Chrome: forme brettet, angre, klare det, dele lenken og åpne den på en annen maskin, og spøkelset med sekundene foran eller bak. Elementene, og en verden som settes sammen, deles og flys på en annen maskin. `node draape-bygg-nettleser.mjs verden` kjører bare den delen (bygging, dele, elementer eller verden). |
 | `draape-plan-nettleser.mjs` | Flyplanen og kalkulatoren i Chrome: flere steg uten stopp, planen etter et nytt forsøk, feil i planen, motorstart i en høyde mens skipet stiger, og regnestykkene. |
 | `draape-prove-nettleser.mjs` | Regneprøvene i Chrome: alle fløyet gjennom regnepanelet, nye tall i hvert forsøk, tastene av, gullringen og draktene. |
 | `draape-lager.mjs` | Siste dråpe: hva som åpner verdenene, brettene, krana og bonusbrettene, krystallene, utstyret, gullringene, prisene, historien og lagringskoden. Oppgavene i øktene finnes i oppgavegeneratoren. |

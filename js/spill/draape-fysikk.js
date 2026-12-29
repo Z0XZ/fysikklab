@@ -491,7 +491,7 @@
       if (-s.vy > SKIP.maksFart) return krasj(s, "fart");
       if (Math.abs(s.vx) > SKIP.maksSide) return krasj(s, "side");
       if (Math.abs(s.vinkel) > SKIP.maksVinkel) return krasj(s, "vinkel");
-      Object.assign(s, { y: p.y, vx: 0, vy: 0, vinkel: 0, gass: false, status: p.mal ? "landet" : "staar" });
+      Object.assign(s, { y: p.y, vx: 0, vy: 0, vinkel: 0, gass: false, status: p.mal && (!s.last || s.last.festet) ? "landet" : "staar" });   // uten lasta er oppdraget ikke løst
       if (s.program && (p.mal || s.program.type !== "varm")) ferdig(s);
       return;
     }
@@ -514,6 +514,7 @@
   function beregn(bane, s, type, verdi, phi = 0) {
     s = { ...s };   // formlene brukes etterpå, når skipet har flydd videre
     const { F } = SKIP, m = masse(s), g = bane.g, a = F / m, deler = [], h0 = hoyde(s);
+    if (bane.egen && ((type === "ladning" && bane.sone.B) || ((bane.luft || bane.sone) && ["landing", "tid", "ladning"].includes(type) && (bane.luft || s.q)))) return { deler, slutt: verdi, hoyde: h0 };   // på egne brett kan flere krefter virke samtidig, og da finnes det ingen enkel formel
     let n = { x: s.x, y: h0, vx: s.vx, vy: s.vy }, t = 0;
     const del = (tid, ax, ay) => {
       if (!(tid > 0)) return;
