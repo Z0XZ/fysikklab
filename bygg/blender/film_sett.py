@@ -27,7 +27,7 @@ def scenebilde(film, mappe, b, kutt):
     return FP.GLOD[film](im) if film in FP.GLOD else im
 def lag(film, mappe, b, en):
     T.sett_spraak(en, FP.ENGELSK); t = b / FPS; P = plan(film); q = finn(P, t); i = t - q["fra"]; V = P[-1]["fra"] + P[-1]["varighet"]; kutt = kutt_tider(film)
-    if film == "intro": return FP.intro_bilde(scenebilde(film, mappe, b, kutt), P, q, i, t, V)
+    if film in SPILL: return FP.intro_bilde(scenebilde(film, mappe, b, kutt), P, q, i, t, V)
     im = Image.new("RGB", (BR * SS, HO * SS), FLATE); im.paste(scenebilde(film, mappe, b, kutt).resize((BR * SS, SCENE * SS), Image.LANCZOS)); d = ImageDraw.Draw(im); mf = os.path.join(mappe, f"{b:05d}.json"); merker = json.load(open(mf)); ny = max((k for k in kutt if k <= b), default=-99); inn = myk((b - ny + 1) / 16) if b - ny < 15 else 1
     if film == "partikkel" and q["navn"] == "radius" and "r" in merker and "F" in merker:   # F ved pila og r ved resten av radien
         (rx, ry, rs), (fx, fy, fs) = merker["r"], merker["F"]; k = myk(i / .7); merker["F"] = (fx + (rx - fx) * k, fy + (ry - fy) * k, fs); merker["r"] = (fx, fy, min(rs, k))
@@ -56,7 +56,7 @@ def jobb(a): im = lag(*a); return im.tobytes(), sorted(T.MANGLER)
 def lydspor(film, sp, ut):
     P = plan(film); x = np.zeros(round(varighet(film) * TAKT), np.float32)
     for q in P: w = wave.open(os.path.join(LYD, film, sp, q["navn"] + ".wav")); y = np.frombuffer(w.readframes(w.getnframes()), "<i2").astype(np.float32) / 32768; a = round((q["fra"] + q["start"]) * TAKT); y = y[:len(x) - a]; x[a:a + len(y)] += y
-    if film == "intro": import film_lyd; x = film_lyd.bland(x, P, TAKT)
+    if film in SPILL: import film_lyd; x = (film_lyd.bland if film == "intro" else film_lyd.bland_sorlys)(x, P, TAKT)
     kan = 1 if x.ndim == 1 else x.shape[1]
     with wave.open(ut, "wb") as w: w.setparams((kan, 2, TAKT, 0, "NONE", "")); w.writeframes((np.clip(x, -1, 1) * 32767).astype("<i2").tobytes())
 if __name__ == "__main__":
@@ -69,7 +69,7 @@ if __name__ == "__main__":
     N = round(varighet(v.film) * FPS); mangler = [b for b in range(N) if not os.path.exists(os.path.join(v.mappe, f"{b:05d}.json"))]
     if mangler: sys.exit(f"{len(mangler)} bilder mangler, det første er {mangler[0]}")
     wav = v.ut[:-4] + ".wav"; lydspor(v.film, sp, wav); plakat = round(FP.PLAKAT[v.film] * FPS); savn = set()
-    f = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{BR}x{HO}", "-r", str(FPS), "-i", "-", "-i", wav, "-c:v", "libx264", "-crf", str(FP.CRF[v.film]), "-preset", "slower", "-tune", "animation", "-pix_fmt", "yuv420p", "-af", "loudnorm=I=-16:TP=-1.5", "-ar", "48000", "-c:a", "aac", "-b:a", "96k" if v.film != "intro" else "160k", "-movflags", "+faststart", v.ut], stdin=subprocess.PIPE)
+    f = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{BR}x{HO}", "-r", str(FPS), "-i", "-", "-i", wav, "-c:v", "libx264", "-crf", str(FP.CRF[v.film]), "-preset", "slower", "-tune", "animation", "-pix_fmt", "yuv420p", "-af", "loudnorm=I=-16:TP=-1.5", "-ar", "48000", "-c:a", "aac", "-b:a", "96k" if v.film not in SPILL else "160k", "-movflags", "+faststart", v.ut], stdin=subprocess.PIPE)
     with ProcessPoolExecutor(v.traader) as e:
         for fra in range(0, N, 160):   # i bolker, så minnet ikke fylles
             for b, (r, m) in enumerate(e.map(jobb, [(v.film, v.mappe, b, v.en) for b in range(fra, min(N, fra + 160))], chunksize=4), fra):

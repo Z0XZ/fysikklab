@@ -9,6 +9,7 @@
 (function () {
   "use strict";
   const D = window.DRAAPE, TAU = Math.PI * 2, RAD = Math.PI / 180;
+  const rot = (document.currentScript?.src || "").replace(/js\/spill\/[^/]*$/, "");   // rotmappa til nettstedet
   const tilf = (n) => { const x = Math.sin(n * 127.1 + 3.7) * 43758.5453; return x - Math.floor(x); };
   const lerret = (b, h) => { const k = document.createElement("canvas"); k.width = Math.max(1, Math.round(b)); k.height = Math.max(1, Math.round(h)); return k; };
   const tall = (f) => [1, 3, 5].map((i) => parseInt(f.slice(i, i + 2), 16));
@@ -154,6 +155,8 @@
   const KLODER = {
     rust: { farger: [[0.3, 58, 26, 34], [0.44, 122, 52, 38], [0.54, 190, 96, 56], [0.68, 236, 178, 122]], f: 3.1, kr: 34, dyp: 0.55, rel: 7, sprekk: (x, y, z, v) => glatt(0.962, 0.995, aas(x + v * 0.25, y, z, 4.2, 4, 77, 0.47)), spdyp: 0.05, spfarge: [40, 14, 18, 0.7], glo: [255, 96, 24], hvit: [246, 226, 214] },
     is: { farger: [[0.3, 70, 124, 178], [0.46, 134, 186, 222], [0.58, 206, 230, 244], [0.72, 244, 250, 255]], f: 2.3, kr: 12, dyp: 0.3, rel: 5, sprekk: (x, y, z, v) => Math.max(glatt(0.955, 0.99, aas(x + v * 0.25, y, z, 3.4, 3, 77, 0.47)), 0.6 * glatt(0.97, 0.995, aas(x, y + v * 0.3, z, 6.5, 2, 133, 0.38))), spdyp: 0.025, spfarge: [44, 74, 128, 0.72] },
+    vrak: { farger: [[0.3, 10, 40, 58], [0.46, 26, 84, 100], [0.58, 70, 140, 146], [0.72, 150, 200, 200]], f: 1.4, kr: 0, dyp: 0, rel: 2 },
+    isen: { farger: [[0.3, 96, 152, 190], [0.46, 158, 206, 232], [0.58, 220, 240, 250], [0.72, 250, 253, 255]], f: 1.6, kr: 8, dyp: 0.25, rel: 7, sprekk: (x, y, z, v) => glatt(0.955, 0.985, aas(x + v * 0.35, y, z, 2.3, 3, 211, 0.47)), spdyp: 0.03, spfarge: [255, 138, 78, 0.7], glo: [255, 120, 56], alltid: 0.35, hvit: [255, 255, 255] },
     maane: { farger: [[0.32, 74, 78, 116], [0.45, 116, 121, 160], [0.55, 172, 177, 208], [0.7, 226, 230, 248]], f: 1.7, kr: 95, dyp: 1.5, rel: 5 },
     gruve: { farger: [[0.1, 26, 13, 7], [0.36, 78, 45, 24], [0.5, 142, 88, 46], [0.7, 224, 168, 104]], f: 3.4, kr: 22, dyp: 0.5, rel: 7, sprekk: (x, y, z, v) => glatt(0.965, 0.995, aas(x + v * 0.3, y, z, 3.8, 3, 41, 0.47)) * glatt(0.95, 1.25, grop(x, y)), spdyp: 0.02, spfarge: [255, 196, 96, 0.75], glo: [235, 150, 50], alltid: 0.3,
       form: (h, x, y) => { const q = grop(x, y); return q < 1 ? Math.min(h, 0.5) * 0.5 + 0.22 - 0.34 * (Math.ceil((1 - q) * 5) / 5) : h + 0.08 * Math.max(0, 1 - (q - 1) * 6); }, lys: (x, y) => [255, 160, 62, 0.62 * (1 - glatt(0, 0.62, grop(x, y)))] },   // dagbruddet, med avsatser og lys i bunnen
@@ -227,7 +230,23 @@
     c.fillStyle = "#20342f"; for (let i = 0; i < 8; i++) { c.save(); c.translate(x, y); c.rotate((i / 8) * TAU + 0.39); c.fillRect(35, -1.8, 10, 3.6); c.fillStyle = "rgb(190 255 230 / .25)"; c.fillRect(35, 1.2, 10, 0.5); c.fillStyle = "#20342f"; c.restore(); }
     c.fillStyle = "rgb(4 20 16 / .46)"; c.fillRect(-300, -200, 800, 500); for (const [a, b] of [[-14, 12], [22, 10], [-22, 72], [30, 70]]) lykt(c, a, b, 15);
   }
-  const VEGG = { sjakt: stillas, gruve1: sjaktvegg, gruve2: hallvegg, magnet1: platevegg, magnet2: spolevegg };
+  // Hula under isen: mørke søyler av is, varme sprekker i bunnen og istapper
+  function isvegg(fra, til, bunn, tak) {
+    return (c) => {
+      for (let x = fra, i = 0; x < til; i++) { const b = 9 + 14 * tilf(i + fra + 300); const g = c.createLinearGradient(x, 0, x + b, 0); g.addColorStop(0, "rgb(170 225 255 / .20)"); g.addColorStop(0.35, "rgb(120 190 240 / .05)"); g.addColorStop(1, "rgb(3 14 32 / .34)"); c.fillStyle = g; c.beginPath(); c.moveTo(x + 5 * tilf(i + 9), tak + 20); c.lineTo(x + b, tak + 20); c.lineTo(x + b - 3 * tilf(i + 2), bunn - 30); c.lineTo(x, bunn - 30); c.fill(); x += b; }
+      for (let i = 0; i < 9; i++) { const x = fra + ((i + 0.5) * (til - fra)) / 9 + 8 * (tilf(i + 70) - 0.5), y = bunn + 8 + (tak - bunn) * 0.75 * tilf(i + 40), r = 14 + 16 * tilf(i + 5), g = c.createRadialGradient(x, y, 0, x, y, r); g.addColorStop(0, "rgb(90 240 230 / .26)"); g.addColorStop(1, "rgb(60 180 220 / 0)"); c.fillStyle = g; c.fillRect(x - r, y - r, 2 * r, 2 * r); }
+      const g = c.createLinearGradient(0, bunn - 6, 0, bunn + 34); g.addColorStop(0, "rgb(255 150 80 / .62)"); g.addColorStop(0.4, "rgb(255 120 90 / .22)"); g.addColorStop(1, "rgb(255 110 90 / 0)"); c.fillStyle = g; c.fillRect(fra, bunn - 40, til - fra, 80);   // varmen nedenfra
+    };
+  }
+  // Sjakta på vraket: stålbjelker, kabler og store spoler rundt feltet
+  function stalvegg(c) {
+    for (let y = 72; y < 330; y += 22) { c.fillStyle = "rgb(3 6 16 / .6)"; c.fillRect(-60, y, 120, 3.4); c.fillStyle = "rgb(170 200 245 / .22)"; c.fillRect(-60, y + 2.9, 120, 0.5); c.strokeStyle = "rgb(150 180 230 / .12)"; c.lineWidth = 1; c.beginPath(); c.moveTo(-30, y + 3); c.lineTo(30, y + 22); c.moveTo(30, y + 3); c.lineTo(-30, y + 22); c.stroke(); }
+    for (const x of [-22, 24]) { c.fillStyle = "#0c1222"; c.fillRect(x - 1, 66, 2, 270); c.fillStyle = "rgb(190 215 255 / .2)"; c.fillRect(x - 0.8, 66, 0.4, 270); }
+    c.strokeStyle = "#070b16"; c.lineWidth = 0.7; for (const [x, a] of [[-12, 3], [-9.5, 2], [13, 3.4]]) { c.beginPath(); for (let y = 62; y < 330; y += 4) c.lineTo(x + a * Math.sin(y / 27 + x), y); c.stroke(); }
+    for (const y of [6, 20, 34, 48]) { c.fillStyle = "#190d08"; c.fillRect(-20, y - 1.2, 40, 9.4); for (let i = 0; i < 6; i++) { const g = c.createLinearGradient(-19, 0, 19, 0); g.addColorStop(0, "#5a2e1a"); g.addColorStop(0.35, "#d08a58"); g.addColorStop(0.6, "#9a5632"); g.addColorStop(1, "#3c1d10"); c.fillStyle = g; c.fillRect(-20, y - 0.6 + i * 1.4, 40, 1.1); } }
+    c.fillStyle = "rgb(5 10 24 / .52)"; c.fillRect(-60, -10, 120, 75); for (const [x, y] of [[-15, 84], [15, 128], [-18, 172], [20, 216]]) lykt(c, x, y, 17);
+  }
+  const VEGG = { vrak1: stalvegg, is1: isvegg(-100, 100, 0, 66), is2: isvegg(-70, 150, 0, 106), sjakt: stillas, gruve1: sjaktvegg, gruve2: hallvegg, magnet1: platevegg, magnet2: spolevegg };
 
   // ---------- Himmelen ----------
   // Skylaget på Stormplaneten: en flis som passer sammen med seg selv sidelengs, og som blir gjennomsiktig øverst og nederst
@@ -398,5 +417,9 @@
   const TING = { ekstra2: [[-98, mast], [-58, mast], [58, mast], [100, mast]],  ned: [[-43, flagg], [75, kjoretoy], [38, kasser]], fjell: [[-14, flagg], [150, kjoretoy]], sjakt: [[148, kjoretoy]], ekstra1: [[-46, flagg], [116, kjoretoy]], storm1: [[-42, vaerstasjon], [41, pose(0)]], storm2: [[-58, pose(-11)], [175, pose(0)]] };
   const paaBakken = (b) => (TING[grunnbrett(b)] || []).map(([x, tegn]) => ({ x, y: Y(b.terreng, x), v: [vaerstasjon].includes(tegn) || tegn.length > 1 && tegn !== kjoretoy ? 0 : Math.atan2(Y(b.terreng, x + 2) - Y(b.terreng, x - 2), 4), tegn }));
 
-  window.DRAAPE_LANDSKAP = { flis, rekker, brett, himmel, jord, paaBakken, stein, skyer, lyn, regn, romstasjon, modul, banestasjon, klode };
+  // Bildene som er laget i Blender (bygg/blender/spill_bilder.py). Gir null til bildet er hentet, og et brett som bruker det, tegner noe enklere så lenge.
+  const fotoer = {};
+  function foto(id) { let f = fotoer[id]; if (!f) { f = fotoer[id] = new Image(); f.decoding = "async"; f.onload = () => window.DRAAPE_LANDSKAP.vedFoto?.(); f.src = `${rot}film/spill/${id}.webp`; } return f.complete && f.naturalWidth ? f : null; }
+
+  window.DRAAPE_LANDSKAP = { foto, flis, rekker, brett, himmel, jord, paaBakken, stein, skyer, lyn, regn, romstasjon, modul, banestasjon, klode };
 })();

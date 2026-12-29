@@ -1795,6 +1795,10 @@ body:has(.rs) :is(.topp, .bunn, .hopp) { display: none; }
 .rs-tank.lav { border-color: var(--rs-ild); } .rs-tank.lav b { color: #ff9b8a; }
 .rs-prove-knapp { position: absolute; right: 1.3em; top: calc(50% + 3.4em); } .rs-ringtall { color: var(--rs-gul); font-weight: 700; }
 .rs-regn-knapp { position: absolute; right: 1.3em; top: 50%; transform: translateY(-50%); }
+#rs-foran { color: var(--rs-gr); font-weight: 650; white-space: nowrap; } #rs-foran:empty { display: none; } #rs-foran.bak { color: #ffb58a; }
+/* Brettbyggeren */
+.rs-bygg { width: min(25em, 100vw); } .rs-bygg h3 { margin: .7em 0 .3em; font: 700 1em var(--sans); color: var(--rs-tekst); } .rs-bygg h3.rs-bygg-navn { margin: 0; font-size: 1.3em; color: var(--rs-gul); } .rs-bygg hr { margin: 1em 0; border: 0; border-top: 1px solid rgb(140 165 220 / .3); } .rs-bygg .rs-valg { margin-bottom: .8em; } .rs-bygg .rs-lenke:disabled { opacity: .5; cursor: default; }
+.rs-skyver { display: grid; grid-template-columns: 1fr auto; gap: .1em .6em; margin: .45em 0; } .rs-skyver b { font-variant-numeric: tabular-nums; } .rs-skyver input { grid-column: 1 / -1; width: 100%; margin: 0; accent-color: var(--rs-gul); } .rs-bygg .rs-auto { margin: .5em 0; } .rs-bygg textarea { width: 100%; box-sizing: border-box; margin-top: .5em; padding: .5em; font: .85em ui-monospace, monospace; color: var(--rs-tekst); background: #16203f; border: 1px solid rgb(140 165 220 / .5); border-radius: .5em; }
 /* Kartet og På nytt: dempet, så den ikke forstyrrer flygingen */
 .rs-snarvei { position: absolute; left: 1.3em; bottom: 1.1em; display: flex; gap: .5em; } .rs-snarvei button { padding: .4em .9em; font: 600 .88em var(--sans); color: var(--rs-tekst); background: rgb(10 16 36 / .6); border: 1px solid rgb(140 165 220 / .3); border-radius: .7em; cursor: pointer; opacity: .8; transition: opacity .2s; } .rs-snarvei button:is(:hover, :focus-visible) { opacity: 1; border-color: var(--rs-is); }
 .rs-laer { position: absolute; left: 50%; bottom: 5%; transform: translateX(-50%); z-index: 2; width: min(34em, 92vw); box-sizing: border-box; padding: 1em 1.4em; background: rgb(10 16 36 / .94); border: 2px solid var(--rs-gul); border-radius: 1.1em; box-shadow: 0 1em 4em rgb(0 0 0 / .5); }
@@ -1894,7 +1898,7 @@ body:has(.rs) :is(.topp, .bunn, .hopp) { display: none; }
 .rs-film-valg { position: absolute; top: 1em; right: 1em; display: flex; gap: .6em; } .rs-film-valg .rs-knapp { padding: .45em 1em; opacity: .75; } .rs-film-valg .rs-knapp:is(:hover, :focus-visible) { opacity: 1; }
 @keyframes rs-intro { from { opacity: 0; transform: translateY(.5em); } }
 /* Hangaren, øktene med oppgaver og stengte verdener */
-.rs:is([data-modus="intro"], [data-modus="meny"], [data-modus="skip"], [data-modus="logg"], [data-modus="krana"], [data-modus="hangar"], [data-modus="skole"]) .rs-hud { opacity: 0; }
+.rs:is([data-modus="intro"], [data-modus="meny"], [data-modus="skip"], [data-modus="logg"], [data-modus="krana"], [data-modus="hangar"], [data-modus="bygg"], [data-modus="skole"]) .rs-hud { opacity: 0; }
 .rs-status { display: flex; flex-wrap: wrap; align-items: center; gap: .6em 1em; } .rs-tall b { color: var(--rs-gul); font-size: 1.15em; } .rs-aapnet { color: var(--rs-gr); }
 .rs-status .rs-knapp { padding: .45em 1em; } .rs-knapp .rs-kr { margin-left: .3em; } .rs-kr { font-weight: 700; color: var(--rs-is); white-space: nowrap; } .rs-knapp:not(.lys) .rs-kr { color: #0b4a63; }
 .rs .rs-knapp:disabled { opacity: .6; cursor: default; }

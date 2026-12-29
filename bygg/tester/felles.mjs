@@ -40,6 +40,9 @@ export function slutt(navn) {
   process.exit(antallFeil ? 1 : 0);
 }
 
+// Kjører f på alle i lista, høyst n samtidig, så maskinen henger med
+export async function puljer(liste, f, n = 8) { const igjen = liste.map((x, i) => [x, i]); await Promise.all(Array.from({ length: n }, async () => { while (igjen.length) { const q = igjen.shift(); try { await f(...q); } catch (e) { sjekk(false, `${q[0]}: stoppet: ${String(e.message).split("\n")[0]}`); } } })); }
+
 // Databasen: PGlite med SQL-filene i bygg/supabase (standard spill.sql), som i Supabase (rollene anon og authenticated)
 export async function database(filer = ["spill.sql"]) {
   const { PGlite } = await import("@electric-sql/pglite");

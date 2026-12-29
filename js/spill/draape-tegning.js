@@ -17,6 +17,11 @@
     ekstra1: { maalt: true, topp: "#04101c", midt: "#123a5a", bunn: "#e08a5a", taake: "#ffc08a", fjell: ["#4c5a7c", "#151d38"], kant: "#ffe0bd", lag: ["#3d5478", "#2c3f63", "#1e2c4a"], sky: "#4a90d0" },
     ekstra2: { maalt: true, nordlys: true, topp: "#04120e", midt: "#0e3d38", bunn: "#4f8f6a", taake: "#8ff0c0", fjell: ["#3a6a60", "#0e2622"], kant: "#b8ffe0", lag: ["#2a6a5c", "#1d5048", "#123a34"], sky: "#2fae8a" },
     ekstra3: { maalt: true, klode: "is", sol: "190 215 255", topp: "#030612", midt: "#0a1636", bunn: "#142a50", taake: "#60a0e0", fjell: ["#4a8ac0", "#1a2f66"], kant: "#c0e6ff", lag: [], sky: "#3f70d0", rom: true, hav: "110 180 255" },
+    // Vraket: sjakta i en asteroide av metall, og Sørlys foran den magnetiske planeten. Isplaneten: is overalt.
+    vrak1: { maalt: true, malm: [["#5a2c14", "#d07a3a", "#ffd9b0"], ["#0f4a5c", "#46c8d8", "#dcfcff"]], topp: "#04070f", midt: "#0c1830", bunn: "#1c3a52", taake: "#6fb8d8", fjell: ["#4a5878", "#141a2e"], kant: "#c4dcff", lag: ["#22304e", "#1a2540", "#131b31"], sky: "#3a78c0", vegg: ["#1c2744", "#0a0f20"] },
+    vrak2: { maalt: true, foto: ["vrakplanet", 0.3, 0.64, 0.52], topp: "#020810", midt: "#06182a", bunn: "#0d3040", taake: "#40b0b0", fjell: ["#7c7a80", "#272a38"], kant: "#e2f0ff", lag: [], sky: "#2890a8", rom: true },
+    is1: { maalt: true, is: true, topp: "#061226", midt: "#12395e", bunn: "#6db4d8", taake: "#c8f0ff", fjell: ["#6fa9cf", "#173a5c"], kant: "#effaff", lag: ["#5b93bb", "#41759f", "#2c5880"], sky: "#4aa8e0", vegg: ["#1c4e74", "#0a2138"] },
+    is2: { maalt: true, is: true, topp: "#0a0c26", midt: "#2a2f66", bunn: "#e8a0a8", taake: "#ffd8d0", fjell: ["#7c9ed0", "#1d2f5c"], kant: "#f4f4ff", lag: ["#7d8cc0", "#5b6aa4", "#3e4a80"], sky: "#8a78e0", vegg: ["#27457c", "#0d1a3a"] },
     planet: { maalt: true, klode: "rust", sol: "255 190 120", hav: "255 150 100", topp: "#08030f", midt: "#170a2a", bunn: "#2a1038", taake: "#b060d0", fjell: ["#c9754a", "#5c2440"], kant: "#ffd0a8", lag: [], sky: "#a03fb0", rom: true },
   };
   const tilf = (n) => { const x = Math.sin(n * 127.1 + 3.7) * 43758.5453; return x - Math.floor(x); };
@@ -39,7 +44,7 @@
     const HJUL = ["255 80 80", "255 160 50", "250 230 80", "90 230 120", "80 160 255", "180 110 255"];
     const drakt = () => window.DRAAPE_DRAKTER[t.utseende.drakt?.id];
     const flamme = () => { const f = t.utseende.flamme.f, d = drakt(); if (d?.flamme && t.utseende.flamme.id === "oransje") return d.flamme; if (f) return f; const i = Math.floor(t.tid * 5); return [HJUL[i % 6], HJUL[i % 6], HJUL[(i + 1) % 6], "255 255 245"]; };
-    let bane = null, P = null, stier = null, bakvegg = null, lagstier = [], pynt = [], vignett = null, himmel = null, malt = null, lynet = false;   // malt: bildene fra draape-landskap.js for brettet
+    let bane = null, P = null, stier = null, kanter = null, bakvegg = null, lagstier = [], pynt = [], vignett = null, himmel = null, malt = null, lynet = false;   // malt: bildene fra draape-landskap.js for brettet
     const STJ = Array.from({ length: 190 }, (_, i) => [tilf(i), tilf(i + 500), 0.4 + 1.5 * tilf(i + 900) ** 3, tilf(i + 1300) * TAU]);
 
     t.tilpass = () => {
@@ -55,8 +60,10 @@
     t.X = X; t.Y = Y; t.tilBane = (x, y) => [t.kam.x + (x - (t.b - t.forskyv) / 2) / k(), t.kam.y - (y - t.h / 2) / k()];
     const sti = (poly) => { const p = new Path2D(); poly.forEach(([x, y], i) => (i ? p.lineTo(x, y) : p.moveTo(x, y))); p.closePath(); return p; };
 
-    t.settBane = (b) => {
-      bane = b; P = PALETT[b.palett] || PALETT[b.id] || PALETT[b.prove] || PALETT[b.verden]; stier = b.terreng.map(sti); bakvegg = b.bakvegg ? sti(b.bakvegg) : null; t.partikler = []; t.ringer = []; himmel = malt = null;
+    // Kantene av fjellet uten strekene der to stykker ligger inntil hverandre
+    const kantene = (terreng) => { const n = (a, b) => [a, b].map((q) => q.join()).sort().join("|"), ant = {}, hver = (f) => terreng.forEach((p) => p.forEach((a, i) => f(a, p[(i + 1) % p.length]))); hver((a, b) => { const q = n(a, b); ant[q] = (ant[q] || 0) + 1; }); const k = new Path2D(); hver((a, b) => { if (ant[n(a, b)] < 2) { k.moveTo(...a); k.lineTo(...b); } }); return [k]; };
+    t.settBane = (b, lett) => {   // lett: uten de malte bildene, mens eleven drar i bakken i brettbyggeren
+      bane = b; P = PALETT[b.palett] || PALETT[b.id] || PALETT[b.prove] || PALETT[b.verden]; if (lett) P = { ...P, maalt: false }; stier = b.terreng.map(sti); kanter = b.terreng.length > 1 && !P.rom ? kantene(b.terreng) : stier; bakvegg = b.bakvegg ? sti(b.bakvegg) : null; t.partikler = []; t.ringer = []; himmel = malt = null;
       // Fjellrekker i bakgrunnen
       lagstier = P.lag.map((_, n) => { const p = new Path2D(); p.moveTo(-700, -300); for (let x = -700; x <= 900; x += 9) { const q = x / (70 - 14 * n) + n * 11; p.lineTo(x, 44 - 15 * n + 17 * Math.sin(q) + 9 * Math.sin(q * 2.7 + 1) + 5 * Math.sin(q * 6.1) + 4 * (tilf(x + n * 77) - 0.5)); } p.lineTo(900, -300); p.closePath(); return p; });
       // Små krystaller og steiner langs fjellkantene
@@ -108,7 +115,8 @@
       const rom = t.b * 0.125; c.drawImage(himmel, Math.max(-2 * rom, Math.min(0, -rom - (t.kam.x - (bane.felt[0] + bane.felt[1]) / 2) * 0.4)), 0, t.b * 1.25, t.h);
       if (P.storm) { L.skyer(c, t.b, t.h, t.tid, t.kam.x, t.kam.y); if (lynet) L.lyn(c, t.b, t.h, t.tid, flekk); }
       else { c.fillStyle = "#fff"; for (const [x, y, r, f] of STJ) { if (r < 0.6) continue; c.globalAlpha = 0.5 + 0.4 * Math.sin(t.tid * 1.6 + f); const sx = (((x * t.b * 1.2 - t.kam.x * 0.4) % t.b) + t.b) % t.b, sy = y * t.h * 0.7 + t.kam.y * 0.2; c.beginPath(); c.arc(sx, sy, r * 0.85, 0, TAU); c.fill(); } c.globalAlpha = 1; }
-      if (!P.storm && !bane.planet) jorda(t.b * 0.76 - t.kam.x * 0.7, t.h * 0.27 + t.kam.y * 0.35, t.h * 0.105);
+      if (P.foto) { const [id, fx, fy, fr] = P.foto, f = L.foto(id), r = t.h * fr; if (f) { c.imageSmoothingQuality = "high"; c.drawImage(f, t.b * fx - t.kam.x * 0.35 - r, t.h * fy + t.kam.y * 0.2 - r, 2 * r, 2 * r); c.fillStyle = "rgb(2 8 18 / .32)"; c.beginPath(); c.arc(t.b * fx - t.kam.x * 0.35, t.h * fy + t.kam.y * 0.2, r * 0.862, 0, TAU); c.fill(); } }   // dempet, så ingen tror de kan treffe den
+      else if (!P.storm && !bane.planet) jorda(t.b * 0.76 - t.kam.x * 0.7, t.h * 0.27 + t.kam.y * 0.35, t.h * 0.105);
       L.rekker(P).forEach((q, n) => { rekke(n); bilde(q.k, q.utsnitt); }); skjerm();
     }
     function bakgrunn() {
@@ -161,7 +169,7 @@
         const n = Math.sin(s.vinkel * RAD), q = Math.cos(s.vinkel * RAD), R = s.gass ? 44 + 5 * Math.random() : 25; c.globalAlpha = s.gass ? 0.6 : 0.26;
         c.drawImage(flekk(s.gass ? flamme()[0] : "150 190 255"), s.x - (s.gass ? 9 * n : 0) - R, s.y + 4 - (s.gass ? 9 * q : 0) - R, 2 * R, 2 * R); c.restore();
       }
-      for (const p of stier) { c.lineWidth = malt ? 0.4 : 0.55; c.strokeStyle = P.kant; c.globalAlpha = bane.planet ? 0.3 : P.rom ? 0.55 : 0.85; c.stroke(p); } c.globalAlpha = 1;
+      c.lineCap = "round"; for (const p of kanter) { c.lineWidth = malt ? 0.4 : 0.55; c.strokeStyle = P.kant; c.globalAlpha = bane.planet ? 0.3 : P.rom ? 0.55 : 0.85; c.stroke(p); } c.globalAlpha = 1;
       if (malt && !helt) {   // høye og smale skjermer ser under fjellet (og over taket i ei grotte): der fortsetter berget
         const y = bane.terreng.flat().map((q) => q[1]), ned = Math.min(...y) + 1, opp = Math.max(...y) - 1; c.fillStyle = P.fjell[1]; c.fillRect(-1500, ned - 1500, 3000, 1500); if (bakvegg && bane.bakvegg[0][0] <= -200) { c.fillStyle = P.fjell[0]; c.fillRect(-1500, opp, 3000, 1500); }
       }
@@ -171,7 +179,8 @@
         else { c.fillStyle = P.fjell[0]; c.strokeStyle = P.kant + "99"; c.lineWidth = 0.3; c.beginPath(); c.moveTo(-1.6 * q.s, -0.3); c.lineTo(-1 * q.s, 1.1 * q.s); c.lineTo(0.5 * q.s, 1.4 * q.s); c.lineTo(1.7 * q.s, -0.3); c.fill(); c.stroke(); }
         c.restore();
       }
-      for (const p of bane.plasser) {
+      for (const p of s ? D.plasser(bane, s) : bane.plasser) {
+        if (p.is) { isplugg(p, s); continue; }
         const m = (p.x0 + p.x1) / 2, w = (p.x1 - p.x0) / 2 - 1, f = p.mal ? "255 205 90" : "150 175 220", blunk = p.mal ? 0.55 + 0.45 * Math.sin(t.tid * 4) : 0.4;
         c.fillStyle = "#2b3352"; c.beginPath(); c.moveTo(m - w, p.y); c.lineTo(m + w, p.y); c.lineTo(m + w - 2, p.y - 2.2); c.lineTo(m - w + 2, p.y - 2.2); c.fill();
         c.fillStyle = `rgb(${f})`; c.fillRect(m - w, p.y - 0.45, 2 * w, 0.45);
@@ -191,6 +200,50 @@
       });
     }
 
+    // ---------- Isen og skinnene ----------
+    // Isen som holder skipet oppe: ei plate med ei rille på hver side. Rilla lyser sterkere jo mer av energien den har fått.
+    function isplugg(p, s) {
+      const varm = s && s.status === "staar" && Math.abs(s.y - p.y) < 0.2 && s.x > p.x0 && s.x < p.x1, u = varm ? Math.min(1, s.smeltet / D.smeltevarme(bane, p.is)) : 0, h = 7, g = c.createLinearGradient(0, p.y, 0, p.y - h); g.addColorStop(0, "#f4fcff"); g.addColorStop(0.12, "#b9e2f6"); g.addColorStop(0.6, "#6fb2da"); g.addColorStop(1, "#3f7fb0");
+      c.fillStyle = g; c.beginPath(); c.moveTo(p.x0 - 0.4, p.y); c.lineTo(p.x1 + 0.4, p.y); c.lineTo(p.x1 + 0.4, p.y - h + 0.6); for (let x = p.x1; x >= p.x0; x -= 2) c.lineTo(x, p.y - h - 1.2 * tilf(x)); c.closePath(); c.fill();
+      c.strokeStyle = "rgb(255 255 255 / .35)"; c.lineWidth = 0.25; for (let i = 0; i < 6; i++) { const x = p.x0 + 3 + i * 4.2; c.beginPath(); c.moveTo(x, p.y - 0.8); c.lineTo(x + 2.4 * (tilf(i + p.y) - 0.5), p.y - 3); c.lineTo(x + 1.5, p.y - 5.4); c.stroke(); }
+      for (const [x, sd] of [[p.x0 + 0.5, 1], [p.x1 - 0.5, -1]]) {
+        c.fillStyle = "#1d4a72"; c.fillRect(x - 0.55, p.y - h - 0.4, 1.1, h + 0.4);
+        if (u > 0) { const d = h * Math.min(1, 0.15 + u); c.fillStyle = `rgb(255 ${Math.round(120 + 110 * u)} ${Math.round(60 + 110 * u)} / ${0.35 + 0.65 * u})`; c.fillRect(x - 0.45, p.y - d, 0.9, d); c.globalCompositeOperation = "lighter"; c.globalAlpha = 0.35 + 0.55 * u; c.drawImage(flekk("255 150 70"), x - 5, p.y - d / 2 - 6, 10, 12); c.globalAlpha = 1; c.globalCompositeOperation = "source-over"; }
+        if (u > 0.05 && Math.random() < 0.5) t.partikkel({ x: x + (Math.random() - 0.5), y: p.y, vx: sd * -3 * Math.random(), vy: 5 + 7 * Math.random(), liv: 0.9 + Math.random(), r: 1.4, type: "royk", brems: 1 });
+      }
+      c.fillStyle = "rgb(150 175 220)"; c.fillRect(p.x0 + 2, p.y - 0.35, p.x1 - p.x0 - 4, 0.35);
+    }
+    t.isfall = (x, y) => { t.rist = Math.max(t.rist, 0.35); for (let i = 0; i < 46; i++) t.partikkel({ x: x - 13 + 26 * Math.random(), y: y - 5 * Math.random(), vx: (Math.random() - 0.5) * 9, vy: -3 * Math.random(), g: bane.g * 1.6, liv: 1.4 + 1.6 * Math.random(), r: 0.5 + 1.1 * Math.random(), vinkel: Math.random() * 6, spinn: 5 * (Math.random() - 0.5), type: "vrak", farge: i % 3 ? "#bfe6f8" : "#7db9dc" }); };
+    // Skinnene, ledningen som glir på dem, og resistansen som lukker kretsen. Strømmen synes som lys i kretsen.
+    function skinner(s) {
+      const q = bane.skinner, h = q.L / 2, inne = s && D.iFelt(bane, s), I = inne && s.R ? D.spenning(bane, s) / Math.max(s.R, 0.02) : 0, lys = Math.min(1, Math.sqrt(I / (q.E ? 60 : 45))), a = q.E ? q.x0 : 0, b = q.E ? q.x1 : q.y1, P2 = (u, v) => (q.E ? [u, v] : [v, u]), linje = (f, l, ...p) => { c.strokeStyle = f; c.lineWidth = l; c.beginPath(); p.forEach(([u, v], i) => (i ? c.lineTo(...P2(u, v)) : c.moveTo(...P2(u, v)))); c.stroke(); };
+      c.lineCap = "round"; for (const m of [-1, 1]) {
+        const ute = m * (h + 0.6); linje("#0b1024", 1.9, [a - 1, ute], [b, ute]); linje("#b87342", 1.3, [a - 1, ute], [b, ute]); linje("#ffd9b0", 0.35, [a - 1, ute + 0.35], [b, ute + 0.35]); c.fillStyle = "#39425f"; for (let u = a + 5; u < b; u += 12) { const [x, y] = P2(u, m * (h + 1.6)); c.fillRect(x - 0.7, y - 0.7, 1.4, 1.4); }
+      }
+      if (!s || s.status === "krasj") return;
+      const u = q.E ? Math.min(s.x, b) : s.y, glo = (x, y, r, al) => { c.globalCompositeOperation = "lighter"; c.globalAlpha = al; c.drawImage(flekk("120 210 255"), x - r, y - r, 2 * r, 2 * r); c.globalAlpha = 1; c.globalCompositeOperation = "source-over"; };
+      if (q.E ? s.paa || s.status === "ferdig" && s.x > a : s.y <= b) {
+        const fra = q.E ? b : 0.9; if (lys > 0.02) { for (const m of [-1, 1]) linje(`rgb(150 230 255 / ${lys})`, 0.9, [u, m * (h + 0.6)], [fra, m * (h + 0.6)]); }
+        linje("#0b1024", 1.1, [u, -h - 0.6], [u, h + 0.6]); linje(lys > 0.02 ? `rgb(${Math.round(190 - 60 * lys)} ${Math.round(150 + 90 * lys)} ${Math.round(110 + 145 * lys)})` : "#c98a5a", 0.65, [u, -h - 0.6], [u, h + 0.6]);
+        for (const m of [-1, 1]) { const [x, y] = P2(u, m * (h + 0.6)); c.fillStyle = "#ffcd5a"; c.beginPath(); c.arc(x, y, 0.95, 0, TAU); c.fill(); if (lys > 0.05) { glo(x, y, 5, lys); if (Math.random() < lys * 0.6) t.partikkel({ x, y, vx: (Math.random() - 0.5) * 16, vy: (Math.random() - 0.5) * 16, liv: 0.25, r: 0.7, type: "is" }); } }
+        if (lys > 0.03) for (let i = 0; i < 5; i++) { const v = ((i / 5 + t.tid * (0.3 + 0.9 * lys)) % 1) * q.L - h; glo(...P2(u, v), 2.2, 0.9 * lys); }   // strømmen i ledningen
+      } else if (!q.E) { linje("#0b1024", 1.1, [u, -h], [u, h]); linje("#c98a5a", 0.65, [u, -h], [u, h]); }   // ledningen henger under skipet før den når skinnene
+      if (!q.E) {   // motstanden som lukker kretsen i bunnen
+        linje("#0b1024", 1.3, [-1.5, -h - 0.6], [-1.5, -7]); linje("#b87342", 0.7, [-1.5, -h - 0.6], [-1.5, -7]); linje("#0b1024", 1.3, [-1.5, h + 0.6], [-1.5, 7]); linje("#b87342", 0.7, [-1.5, h + 0.6], [-1.5, 7]); c.fillStyle = `rgb(${Math.round(120 + 135 * lys)} ${Math.round(90 + 60 * lys)} 70)`; c.strokeStyle = "#0b1024"; c.lineWidth = 0.4; boks(-7, -3.6, 14, 1.1, 0.3); c.fill(); c.stroke();
+      }
+    }
+    // Sørlys ved dokken. Lysene tennes utover fra porten etter hvert som skipet får energi.
+    function vraket(s) {
+      const q = bane.skinner, m = L.foto("sorlys-mork"), l = L.foto("sorlys-lys"), u = s?.strom ? Math.min(1, s.strom / q.E) : 0, X0 = q.x1 - 4, Y0 = -62;
+      if (!m) { c.fillStyle = "#6b625c"; c.strokeStyle = "#0b1024"; c.lineWidth = 0.6; boks(q.x1 + 8, -40, 23, 80, 11); c.fill(); c.stroke(); c.fillStyle = "#30364a"; boks(q.x1, -10.5, 9, 21, 1); c.fill(); }
+      else {
+        c.save(); c.scale(1, -1); c.imageSmoothingQuality = "high"; c.drawImage(m, X0, -Y0 - 128, 64, 128);
+        if (u > 0 && l) { const h = 6 + 62 * u; c.beginPath(); c.rect(X0, -h, 64, 2 * h); c.clip(); c.globalAlpha = 0.86 + 0.14 * Math.sin(t.tid * 31) * (u < 1 ? 1 : 0); c.drawImage(l, X0, -Y0 - 128, 64, 128); } c.restore();
+      }
+      if (u > 0) { c.globalCompositeOperation = "lighter"; c.globalAlpha = 0.3 * u; c.drawImage(flekk("255 190 110"), q.x1 - 26, -60, 90, 120); c.globalAlpha = 1; c.globalCompositeOperation = "source-over"; }
+      const p = 0.55 + 0.45 * Math.sin(t.tid * 4); c.globalCompositeOperation = "lighter"; c.globalAlpha = p; for (const y of [9.4, -9.4]) c.drawImage(flekk("255 205 90"), q.x1 - 4.5, y - 5, 10, 10); c.globalAlpha = 1; c.globalCompositeOperation = "source-over";
+    }
+
     // ---------- Feltene, vinden, planeten, stasjonen, modulen og lasta ----------
     function piler(x, y, dx, dy) { const L = Math.hypot(dx, dy), u = dx / L, v = dy / L; c.beginPath(); c.moveTo(x, y); c.lineTo(x + dx, y + dy); c.moveTo(x + dx - 1.6 * u - 1.1 * v, y + dy - 1.6 * v + 1.1 * u); c.lineTo(x + dx, y + dy); c.lineTo(x + dx - 1.6 * u + 1.1 * v, y + dy - 1.6 * v - 1.1 * u); c.stroke(); }
     function felt() {   // tegnes bak fjellet
@@ -203,6 +256,11 @@
           if (E) piler(x, y + ((t.tid * 5 + x) % 13), 0, 6);   // feltet oppover
           else { c.beginPath(); c.arc(x, y, 1.9, 0, TAU); c.moveTo(x - 1.3, y - 1.3); c.lineTo(x + 1.3, y + 1.3); c.moveTo(x - 1.3, y + 1.3); c.lineTo(x + 1.3, y - 1.3); c.stroke(); }   // feltet inn i skjermen
         }
+      }
+      if (bane.skinner) {   // magnetfeltet mellom skinnene, inn i skjermen
+        const q = bane.skinner, [a, b, d, e] = q.E ? [q.x0, q.x1, -q.L / 2, q.L / 2] : [-q.L / 2, q.L / 2, 0, q.y1]; c.fillStyle = "rgb(120 170 255 / .13)"; c.fillRect(a, d, b - a, e - d);
+        c.strokeStyle = "rgb(165 200 255 / .5)"; c.lineWidth = 0.4; const n = q.E ? 5 : 8, r = 1.1; for (let x = a + n / 2; x < b; x += n) for (let y = d + n / 2; y < e; y += n) { c.beginPath(); c.moveTo(x - r, y - r); c.lineTo(x + r, y + r); c.moveTo(x - r, y + r); c.lineTo(x + r, y - r); c.stroke(); }
+        c.strokeStyle = "rgb(165 200 255 / .75)"; c.lineWidth = 0.35; c.setLineDash([2, 1.6]); c.beginPath(); if (q.E) { c.moveTo(a, d); c.lineTo(a, e); } else { c.moveTo(a, e); c.lineTo(b, e); } c.stroke(); c.setLineDash([]);
       }
       if (P.storm) { const h = t.kam.h / 2, b = (h * t.b) / t.h, m = t.kam.x + t.forskyv / 2 / k(); L.regn(c, t.tid, [m - b, m + b, t.kam.y - h, t.kam.y + h], bane.vind); }
       for (const w of bane.vind || []) {
@@ -223,7 +281,7 @@
       c.strokeStyle = "#ffcd5a"; c.lineWidth = 0.9; c.setLineDash([4, 2.2]); c.lineDashOffset = -t.tid * 4; c.beginPath(); c.arc(x, y, r, 0, TAU); c.stroke(); c.setLineDash([]); c.lineDashOffset = 0;
     }
     function utstyr(s) {   // tegnes foran fjellet, bak skipet
-      c.lineJoin = "round";
+      c.lineJoin = "round"; if (bane.skinner?.E) vraket(s); if (bane.skinner) skinner(s);
       if (bane.ring) lysring(bane.ring.x, bane.ring.y, bane.ring.r || 9);
       if (bane.stasjon) {
         const q = D.stasjon(bane, s ? s.t : t.tid); lysring(q.x, q.y, 9); c.save(); c.translate(q.x, q.y); c.rotate(-Math.atan2(q.x, q.y));
@@ -257,7 +315,7 @@
         c.globalCompositeOperation = lys ? "lighter" : "source-over";
         for (const p of t.partikler) {
           const u = p.t / p.liv, ild = p.type === "ild"; if ((p.type === "royk" || p.type === "stov" || p.type === "vrak") === lys) continue;
-          if (p.type === "vrak") { c.save(); c.globalAlpha = 1 - u ** 3; c.translate(p.x, p.y); c.rotate(p.vinkel); c.fillStyle = "#cbd3e6"; c.fillRect(-p.r, -p.r * 0.4, 2 * p.r, 0.8 * p.r); c.restore(); continue; }
+          if (p.type === "vrak") { c.save(); c.globalAlpha = 1 - u ** 3; c.translate(p.x, p.y); c.rotate(p.vinkel); c.fillStyle = p.farge || "#cbd3e6"; c.fillRect(-p.r, -p.r * 0.4, 2 * p.r, 0.8 * p.r); c.restore(); continue; }
           const f = ild ? (p.f || ILD)[u < 0.25 ? 0 : u < 0.6 ? 1 : 2] : p.type === "royk" ? "150 155 185" : p.type === "stov" ? "200 200 220" : PF[p.type];
           const r = p.r * (p.type === "royk" ? 1 + 3 * u : p.type === "stov" ? 1 + 1.4 * u : ild ? 1.3 * (1 - 0.4 * u) : 1.3); c.globalAlpha = (1 - u) * (p.type === "royk" ? 0.22 : p.type === "stov" ? 0.4 : ild ? 0.5 : 0.85); c.drawImage(flekk(f), p.x - r, p.y - r, 2 * r, 2 * r);
         }
@@ -267,7 +325,11 @@
     }
     function skip(x, y, vinkel, gass, spok) {
       iMeter(); c.save(); c.translate(x, y + D.TYNGDEPUNKT); c.rotate(-vinkel * RAD);
-      if (spok) { c.globalAlpha = 0.38; c.fillStyle = "#7fe7ff"; kropp(); c.fill(); c.restore(); return; }
+      if (spok) {   // et gjennomsiktig skip av lys
+        c.globalCompositeOperation = "lighter"; c.globalAlpha = 0.3; c.drawImage(flekk("90 210 255"), -8, -8, 16, 16); c.globalCompositeOperation = "source-over"; c.globalAlpha = 1; const g = c.createLinearGradient(0, -2, 0, 4); g.addColorStop(0, "rgb(90 200 255 / .16)"); g.addColorStop(1, "rgb(190 245 255 / .5)");
+        c.strokeStyle = "rgb(170 240 255 / .85)"; c.lineWidth = 0.22; c.lineCap = c.lineJoin = "round"; for (const m of [-1, 1]) { c.beginPath(); c.moveTo(m * 1.7, -0.4); c.lineTo(m * 2.95, -3.65); c.moveTo(m * 2.2, -3.75); c.lineTo(m * 3.5, -3.75); c.stroke(); }
+        c.fillStyle = g; kropp(); c.fill(); c.stroke(); c.beginPath(); c.arc(0, 1.5, 1, 0, TAU); c.stroke(); c.restore(); return;
+      }
       const dr = drakt(), dk = { c, tid: t.tid, flekk }; dr?.bak?.(dk);
       c.translate(0, -D.TYNGDEPUNKT);
       if (gass) {
@@ -340,18 +402,21 @@
       const y = Math.max(y0, y1) + str() * 1.3; skriv(`${komma(Math.hypot(b[0] - a[0], b[1] - a[1]), 1)} m  (vannrett ${komma(Math.abs(b[0] - a[0]), 1)} m, loddrett ${komma(Math.abs(b[1] - a[1]), 1)} m)`, (x0 + x1) / 2, y > t.h - str() ? Math.min(y0, y1) - str() : y, "#ffd166");
     }
 
-    // o: { s, spok: [x, y, vinkel], pause, merker: [[h, tekst, x0, x1]], linjal, gass, rolig }
+    // o: { s, spok: { p: [x, y, vinkel], sti: [[x, y], …], navn }, pause, merker: [[h, tekst, x0, x1]], linjal, gass, rolig }
     t.tegn = (o) => {
       if (!t.b || !bane) return; const s = o.s, kam = { ...t.kam };
       if (t.rist > 0 && !o.rolig) { t.kam.x += (Math.random() - 0.5) * 7 * t.rist ** 2; t.kam.y += (Math.random() - 0.5) * 7 * t.rist ** 2; }
       lynet = !o.rolig && !o.pause; bakgrunn(); terreng(s);
-      if (o.spok) skip(o.spok[0], o.spok[1], o.spok[2], false, true);
+      if (o.spok) {   // spøkelset med sporet det nettopp har fløyet
+        const { p, sti: q } = o.spok; iMeter(); c.lineCap = "round"; c.lineWidth = 0.5; for (let i = 1; i < q.length; i++) { c.strokeStyle = `rgb(150 235 255 / ${(0.55 * i) / q.length})`; c.beginPath(); c.moveTo(q[i - 1][0], q[i - 1][1] + D.TYNGDEPUNKT); c.lineTo(q[i][0], q[i][1] + D.TYNGDEPUNKT); c.stroke(); } skip(...p, false, true);
+      }
       partikler();
       if (s && s.status !== "krasj") skip(s.x, s.y, s.vinkel, s.gass && !o.pause);
       skjerm();
       if (!vignett) { vignett = c.createRadialGradient(t.b / 2, t.h / 2, t.h * 0.45, t.b / 2, t.h / 2, Math.hypot(t.b, t.h) * 0.56); vignett.addColorStop(0, "rgb(2 4 14 / 0)"); vignett.addColorStop(1, "rgb(2 4 14 / .62)"); }
       c.fillStyle = vignett; c.fillRect(0, 0, t.b, t.h);
       if (o.pause) rutenett();
+      if (o.spok && Math.hypot(o.spok.p[0] - s.x, o.spok.p[1] - s.y) > 11) skriv(o.spok.navn, X(o.spok.p[0]), Y(o.spok.p[1] + 11), "#a5efff");
       for (const m of o.merker || []) merke(...m);
       if (o.pause && s) krefter(s, o.gass);
       if (o.linjal) linjal(o.linjal);

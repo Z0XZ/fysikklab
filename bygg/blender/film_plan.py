@@ -8,12 +8,15 @@ PAUSE = dict(
  partikkel=dict(apning=1.2, gaten=1.2, storrelse=1.4, sving=1.0, arbeid=.8, radius=1.4, kapplop=1.6, uavgjort=1.2, skrue=3.6, langs=3.2, nordlys=1.6, husk=2.2),
  stjerne=dict(apning=1.2, varme=1.8, fusjon=1.6, sola=1.0, masse=1.4, kjempe=1.2, helium=1.4, supernova=2.0, husk=2.4),
  hull=dict(apning=1.4, flukt=1.4, radius=1.2, suger=1.2, boyning=1.4, ring=2.2, skive=1.2, tid=1.0, tall=1.6, fall=1.2, bilde=1.2, husk=2.4),
- intro=dict(hjem=2.6, stille=2.4, treff=2.6, lekkasje=1.0, draapen=1.2, pilot=3.2, maanen=4.2))
-START_INTRO = dict(hjem=1.6, stille=.9, treff=.5, lekkasje=.6, draapen=.8, pilot=1.2, maanen=.8)
+ intro=dict(hjem=2.6, stille=2.4, treff=2.6, lekkasje=1.0, draapen=1.2, pilot=3.2, maanen=4.2),
+ sorlys=dict(moerkt=1.6, tennes=4.6, mote=2.2, hender=1.8, plata=1.6, avreise=3.0, hjemover=5.4))
+START_INTRO = dict(hjem=1.6, stille=.9, treff=.5, lekkasje=.6, draapen=.8, pilot=1.2, maanen=.8,
+ moerkt=2.4, tennes=.9, mote=1.6, hender=2.6, plata=.9, avreise=1.0, hjemover=2.0)
+SPILL = ("intro", "sorlys")   # filmene i Siste dråpe: hele bildet, bare norsk tale og egne lydeffekter
 def plan(film):
     tale = json.load(open(os.path.join(HER, f"film_tale-{film}.json"))); ut, t = [], 0.0
     for navn, ser, overskrift, no, en in FILMER[film]["scener"]:
-        st = START_INTRO[navn] if film == "intro" else START; l = tale[navn]; d = round((st + (l["no"] if film == "intro" else max(l["no"], l["en"])) + FILMER[film].get("pause", PAUSE.get(film, {})).get(navn, .7)) * FPS) / FPS
+        st = START_INTRO[navn] if film in SPILL else START; l = tale[navn]; d = round((st + (l["no"] if film in SPILL else max(l["no"], l["en"])) + FILMER[film].get("pause", PAUSE.get(film, {})).get(navn, .7)) * FPS) / FPS
         ut.append(dict(navn=navn, nr=len(ut), fra=round(t, 5), varighet=d, start=st, tale=l, overskrift=overskrift, no=no, en=en)); t += d
     return ut
 def varighet(film): s = plan(film)[-1]; return s["fra"] + s["varighet"]

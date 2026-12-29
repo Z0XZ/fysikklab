@@ -109,6 +109,9 @@ Kommandoene står øverst i hver fil. Når tidene endres, må også tidene på k
 | `ekvivalens` | `sim/ekvivalensprinsippet` | `film_ekvivalens.py` |
 | `energi` | `sim/berg-og-dal` | `film_energi.py`, `film_energi_tid.py` og `energi_fysikk.py` (regner ut bevegelsen) |
 | `intro` | `spill/siste-draape` (bare på norsk, `film/draape-intro.mp4`) | `film_intro.py`, og lyden i `film_lyd.py` |
+| `sorlys` | `spill/siste-draape` (sluttfilmen, bare på norsk, `film/draape-sorlys.mp4`) | `film_sorlys.py`, og lyden i `film_lyd.py` |
+
+`spill_bilder.py` lager bildene av Sørlys og den magnetiske planeten til brettet «Strøm til Sørlys» (`film/spill/`).
 
 1. `manus.py` er manuset for alle filmene, på norsk og engelsk. De nyeste filmene står i `manus_f1.py`, `manus_ekstra.py`, `manus_f2.py` og `manus_f3.py`, som `manus.py` henter inn. Endre der. Felles byggeklosser for scenene ligger i `felles_scene.py` og `f1_felles.py`, og astronauten og personene i `figurer.py`.
 2. `tale_elevenlabs.py --film FILM` leser den norske talen (koster tegn hos ElevenLabs, og bare setninger som er endret, leses på nytt). `film_tale.py` leser den engelske med Kokoro og skriver lengdene til `film_tale-FILM.json`. `film_plan.py` regner ut når hver scene starter.

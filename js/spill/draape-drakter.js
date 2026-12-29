@@ -10,6 +10,12 @@
   const stjerner = (k, n, a = 1) => { for (let i = 0; i < n; i++) { k.c.globalAlpha = a * (0.45 + 0.55 * Math.sin(k.tid * (1 + 2 * tilf(i + 8)) + i)) ** 2; k.c.fillStyle = "#fff"; k.c.beginPath(); k.c.arc(-2.5 + 5 * tilf(i), -1.9 + 5.9 * tilf(i + 60), 0.03 + 0.06 * tilf(i + 30) ** 2, 0, TAU); k.c.fill(); } k.c.globalAlpha = 1; };
 
   const DRAKTER = {
+    // Som skroget til Sørlys: varm bronse, solceller og sørlyset som bølger i rødt, rosa og gult
+    sorlys: { flamme: ["255 90 120", "255 70 110", "255 170 90", "255 244 214"], bak(k) { glo(k, "255 80 130", -0.6, 0.6, 5.6, 0.34 + 0.08 * Math.sin(k.tid * 1.7)); glo(k, "255 180 70", 0.9, 2, 4.4, 0.24); }, skrog(k) {
+      const { c } = k; fyll(c, "#d8bfa6", "#8d6c5a", "#3a2530"); c.save(); c.globalCompositeOperation = "lighter";
+      for (const [y, f, h] of [[-0.35, "255 70 80", 0.95], [-0.95, "255 60 160", 0.85], [-1.5, "255 190 70", 0.7]]) for (let x = -3; x < 3; x += 0.14) { const b = y + 0.22 * Math.sin(x * 2.1 + k.tid * 1.3 + y * 4), a = 0.35 + 0.5 * tilf(Math.round(x * 7) + 200) * (0.7 + 0.3 * Math.sin(k.tid * 2 + x * 3)), g = c.createLinearGradient(0, b, 0, b + h); g.addColorStop(0, `rgb(${f} / ${a})`); g.addColorStop(1, `rgb(${f} / 0)`); c.fillStyle = g; c.fillRect(x, b, 0.15, h); }
+      c.restore(); c.fillStyle = "rgb(40 14 20 / .4)"; for (const y of [0.08, 3]) c.fillRect(-3, y, 6, 0.09); c.fillStyle = "#ffd98a"; for (const x of [-1.72, 1.72]) for (let i = 0; i < 3; i++) { c.beginPath(); c.arc(x + (x < 0 ? 0.13 : -0.13) * i, 0.75 + i * 0.62, 0.13, 0, TAU); c.fill(); }
+    } },
     tavla: { skrog({ c }) {
       fyll(c, "#3f7a5c", "#24523d", "#14352a"); c.fillStyle = "rgb(255 255 255 / .05)"; for (let i = 0; i < 5; i++) { c.beginPath(); c.ellipse(-1.5 + 3 * tilf(i), -1.4 + 5 * tilf(i + 9), 1.3, 0.22, 0.5, 0, TAU); c.fill(); }
       c.save(); c.scale(1, -1); c.textAlign = "center"; c.textBaseline = "middle"; c.fillStyle = "#f4f1e4"; for (const [t, x, y, s, v] of [["F = ma", 0, 0.32, 0.72, -0.06], ["E = mc²", 0, 1.25, 0.6, 0.04], ["½mv²", 0, -3.1, 0.38, 0]]) { c.save(); c.translate(x, y); c.rotate(v); c.font = `italic 700 ${s}px "Chalkboard SE", "Segoe Print", cursive`; c.fillText(t, 0, 0); c.restore(); } c.restore();

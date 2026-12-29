@@ -1,7 +1,7 @@
 // Siste dråpe i Chrome: menyen, tastene, pausen, brennprogrammet, landing med tre stjerner, krasj, spøkelse og lagring.
 import fs from "fs";
-const FLAGG = () => { localStorage.setItem("fl-draape-laer", "1"); localStorage.setItem("fl-draape-sett", JSON.stringify(Object.fromEntries("storm1 storm2 magnet1 magnet2 ekstra2 uke".split(" ").map((x) => [x, 1])))); };   // opplæringen og panelet som åpner seg selv, prøves i draape-hangar-nettleser.mjs
-import { nettleser, rute, ADR, sjekk, slutt } from "./felles.mjs";
+const FLAGG = () => { localStorage.setItem("fl-draape-laer", "1"); localStorage.setItem("fl-draape-sett", JSON.stringify(Object.fromEntries("storm1 storm2 magnet1 magnet2 ekstra2 vrak1 vrak2 is1 is2 uke".split(" ").map((x) => [x, 1])))); };   // opplæringen og panelet som åpner seg selv, prøves i draape-hangar-nettleser.mjs
+import { nettleser, rute, ADR, sjekk, slutt, puljer } from "./felles.mjs";
 const FASIT = new URL("draape-fasit.json", import.meta.url), fasit = fs.existsSync(FASIT) ? JSON.parse(fs.readFileSync(FASIT, "utf8")) : null;   // finnes bare lokalt
 const b = await nettleser(), ctx = await b.newContext({ viewport: { width: 1366, height: 768 } });
 await rute(ctx); await ctx.route("https://**", (r) => r.abort());
@@ -57,7 +57,9 @@ await p.keyboard.press("Space"); const hoyde = await p.evaluate(() => { const e 
 sjekk(hoyde <= 0, `panelet er ${hoyde} px for høyt på 1366 × 768`);
 // Alle banene, samtidig i hvert sitt vindu: hele planen fra den lokale fasiten kjøres steg for steg gjennom pausepanelet. Uten fasit testes bare pausen og gassen.
 const ID = await p.evaluate(() => DRAAPE.BANER.map((b) => b.id));
-await Promise.all(ID.map(async (id, nr) => {
+const BARE = process.argv.slice(2);   // node draape-nettleser.mjs is1 vrak2 flyr bare de brettene
+await puljer(BARE.length ? BARE : ID, async (id) => {
+  const nr = ID.indexOf(id);
   const x = await b.newContext({ viewport: { width: 1366, height: 768 } }); await x.addInitScript(FLAGG); await rute(x); await x.route("https://**", (r) => r.abort());
   const q = await x.newPage(), S = process.env.S, modus = () => q.evaluate(() => DRAAPE_SPILL.modus); q.setDefaultTimeout(40000); q.on("pageerror", (e) => sjekk(false, `${id}: JavaScript-feil: ${e.message}`)); await q.goto(`${ADR}/spill/siste-draape?aapne=alt`); await q.waitForFunction(() => window.DRAAPE_SPILL);
   await q.locator(`#rs-baner button[data-i="${nr}"]`).click(); await q.waitForTimeout(150); sjekk((await q.textContent("#rs-beskjed")).length > 20, `${id}: oppdraget vises ikke`);
@@ -69,13 +71,14 @@ await Promise.all(ID.map(async (id, nr) => {
     if ((await modus()) !== "pause") { sjekk(false, `${id}: tida sto ikke stille før steg ${i + 1} (${await modus()})`); break; }
     await q.selectOption("#rs-program", type); if (type === "skra") await q.fill("#rs-phi", String(phi).replace(".", ",")); await q.fill("#rs-verdi", String(v).replace(".", ","));
     if (S && i === 0) await q.screenshot({ path: `${S}/g-${id}-1.png` });
-    await q.locator("#rs-kjor").click(); const feil = await q.textContent("#rs-leses"); if (type === "ladning") { sjekk(/Ladningen er/.test(feil), `${id}: ladningen ble ikke satt: ${feil}`); continue; }
-    sjekk((await modus()) === "kjorer", `${id}: steg ${i + 1} startet ikke: ${feil}`); await q.waitForFunction(() => ["pause", "slutt"].includes(DRAAPE_SPILL.modus)); await ren(`etter steg ${i + 1}`);
+    await q.locator("#rs-kjor").click(); const feil = await q.textContent("#rs-leses"); if (type === "ladning" || type === "motstand") { sjekk(/Ladningen er|Resistansen er/.test(feil), `${id}: ${type} ble ikke satt: ${feil}`); continue; }
+    sjekk((await modus()) === "kjorer", `${id}: steg ${i + 1} startet ikke: ${feil}`); await q.waitForFunction(() => ["pause", "slutt"].includes(DRAAPE_SPILL.modus) || (DRAAPE_SPILL.s.status === "staar" && !DRAAPE_SPILL.s.program)); if ((await modus()) === "kjorer") await q.keyboard.press("Space");   // på isen går tida videre til eleven stopper den
+    await ren(`etter steg ${i + 1}`);
   }
   if ((await modus()) === "pause") await q.keyboard.press("Space");
   await q.waitForFunction(() => DRAAPE_SPILL.modus === "slutt"); await q.waitForSelector("#rs-slutt:not([hidden])"); if (S) { await q.waitForTimeout(1200); await q.screenshot({ path: `${S}/g-${id}-2.png` }); }
   const n = await q.locator("#rs-slutt .paa").count(); sjekk(n === 3, `${id}: planen ga ${n} stjerner i spillet: ${(await q.textContent("#rs-slutt-innhold")).slice(0, 160)}`); await ren("til slutt"); await x.close();
-}));
+});
 // Spillet sier hvordan fallskjermen åpnes mens skipet faller
 await p.keyboard.press("m"); await p.locator('#rs-baner button[data-i="' + ID.indexOf("storm1") + '"]').click(); await p.keyboard.press("ArrowUp"); await p.waitForTimeout(600); sjekk(/åpne fallskjermen/.test(await p.textContent("#rs-beskjed")), "storm1: spillet sier ikke hvordan fallskjermen åpnes");
 // Oppløsningen: Er farten låst til 30 bilder i sekundet (batterisparing), skal den ikke synke. Er maskinen treg på grunn av antall punkter, skal den det.

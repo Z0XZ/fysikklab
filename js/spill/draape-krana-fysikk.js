@@ -1,4 +1,4 @@
-// Siste dråpe, krana: fysikken i de seks løftene. Ingen tegning og ingen DOM. Kjøres også i Node av bygg/tester/draape-krana.mjs.
+// Siste dråpe, krana: fysikken i de åtte løftene. Ingen tegning og ingen DOM. Kjøres også i Node av bygg/tester/draape-krana.mjs.
 //
 // Hvert løft har én størrelse eleven bestemmer: ved å holde inne og slippe, eller ved å skrive inn det som er regnet ut. Tallene er nye hver gang,
 // så et svar som virket sist, virker ikke nå. Bevegelsen regnes steg for steg. Ingen formel for svaret avgjør om lasta kommer fram.
@@ -95,6 +95,30 @@
     },
   };
 
+  Object.assign(LOFT, {
+    kran7: {   // mgh = ½mv², og så ε = NBLv når spolen går inn i magnetfeltet
+      enhet: "m", hold(s, dt) { s.verdi = Math.min(s.p.maks, s.verdi + 1.5 * dt); s.ly = s.verdi; }, slipp(s) { s.fase = "gaar"; }, sett(s, v) { s.maal = v; s.fase = "opp"; },
+      trekk(r) { const p = { m: r(100, 400, 10), g: r(3, 9, 0.1), n: r(10, 60, 5), B: r(0.2, 1.5, 0.05), L: r(0.6, 1.6, 0.1), U: r(20, 400, 5) }, v = p.U / (p.n * p.B * p.L), h = (v * v) / (2 * p.g); p.maks = 9; return h > 2 && h < 7.5 && v > 3 && Math.abs(p.n * p.B * p.L - 2 * p.g) > 3 ? p : null; },
+      start(s) { s.ly = 0; },   // (0, 0) er der underkanten av spolen er ved kanten av feltet
+      steg(s, dt) {
+        if (s.fase === "opp") { s.verdi = Math.min(s.maal, s.verdi + 4 * dt); s.ly = s.verdi; if (s.verdi >= s.maal) s.fase = "gaar"; return; }
+        if (s.verdi <= 0) { ferdig(s, "stille"); return; }
+        const y = s.ly; s.ly += s.w * dt - (s.p.g * dt * dt) / 2; s.w -= s.p.g * dt;
+        if (s.ly <= 0) { s.v = Math.sqrt(2 * s.p.g * s.verdi); s.U = s.p.n * s.p.B * s.p.L * s.v; s.ly = Math.min(y, 0); ferdig(s, "", 100 * (s.U / s.p.U - 1), 2.5, 9); }
+      },
+    },
+    kran8: {   // c₁m₁T = m₂(c₂ΔT + l)
+      enhet: "°C", maks: 900, hold(s, dt) { s.verdi = Math.min(900, s.verdi + 110 * dt); }, slipp(s) { s.fase = "gaar"; }, sett(s, v) { s.maal = v; s.fase = "opp"; },
+      trekk(r) { const p = { m1: r(100, 500, 10), c1: [450, 900, 390][r(0, 2, 1)], m2: r(20, 90, 1), T: -r(10, 80, 1) }, T1 = (p.m2 * (2100 * -p.T + 334000)) / (p.m1 * p.c1); return T1 > 90 && T1 < 620 && (p.c1 !== 900 || T1 < 560) ? p : null; },
+      start(s) { s.ly = 6; s.dyp = 0; },
+      steg(s, dt) {   // loddet senkes ned på isen og synker etter hvert som den smelter
+        if (s.fase === "opp") { s.verdi = Math.min(s.maal, s.verdi + 260 * dt); if (s.verdi >= s.maal) s.fase = "gaar"; return; }
+        if (s.verdi <= 0) { ferdig(s, "stille"); return; } if (s.ly > 0) { s.ly = Math.max(0, s.ly - 3.2 * dt); return; }
+        const kan = (s.p.m1 * s.p.c1 * s.verdi) / (s.p.m2 * (2100 * -s.p.T + 334000)); s.dyp = Math.min(Math.min(kan, 1.25), s.dyp + 0.45 * dt); s.kald = 1 - s.dyp / kan;
+        if (s.dyp >= Math.min(kan, 1.25)) ferdig(s, "", 100 * (kan - 1), 2.5, 9);
+      },
+    },
+  });
   function trekk(id, tilf = Math.random) { const r = (a, b, steg) => Number((a + steg * Math.floor(tilf() * (Math.round((b - a) / steg) + 1))).toFixed(4)); for (;;) { const p = LOFT[id].trekk(r); if (p) return p; } }
   // fase: klar, hold (eleven holder inne), opp (vinsjen går), gaar og ferdig. verdi er det eleven bestemmer. (lx, ly) er lasta, x er vogna.
   function ny(id, p) { const s = { id, p, fase: "klar", t: 0, x: 0, v: 0, a: 0, w: 0, lx: 0, ly: 0, verdi: 0, maal: 0, svar: null }; LOFT[id].start(s); return s; }

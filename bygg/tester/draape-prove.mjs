@@ -12,7 +12,7 @@ for (const org of D.BANER) {
   for (let i = 0; i < N; i++) {
     const t0 = performance.now(), b = P.bane(org.id, tilf); tider.push(performance.now() - t0); const T = P.PROVER[org.id], plan = P.avrund(T.fly({ ...b, terreng: [] })), s = P.fly(b, plan), hva = `${org.id} (${b.intro})`;
     sjekk(P.bestaar(b, s), `${hva}: ${JSON.stringify(plan)} gir ${s.status} ${s.grunn} ${s.t.toFixed(2)}/${b.krav.tid} s og ${s.brukt.toFixed(2)}/${b.krav.drivstoff} s gass`);
-    sjekk(b.typer.includes(b.program) && !/NaN|undefined/.test(b.intro + b.sporsmal) && b.verden === org.verden && b.id === "ny-" + org.id, `${hva}: teksten eller programmet`); ulike.add(JSON.stringify([b.g, b.start, b.luft, b.last, b.modul, b.sone, b.ring, b.stasjon]));
+    sjekk(b.typer.includes(b.program) && !/NaN|undefined/.test(b.intro + b.sporsmal) && b.verden === org.verden && b.id === "ny-" + org.id, `${hva}: teksten eller programmet`); ulike.add(JSON.stringify([b.g, b.start, b.luft, b.last, b.modul, b.sone, b.ring, b.stasjon, b.skinner, b.varme, b.plasser]));
     sjekk(!D.punkter({ ...b.start, vinkel: b.start.vinkel || 0, y: b.start.y + 0.01 }).some(([x, y]) => b.terreng.some((t) => D.inni(t, x, y))), `${hva}: starter i fjellet`);
     // 15 % feil i én av verdiene (40 % for fallskjermen, der farten kan være fra 2,6 til 3,0 m/s), og svaret fra forrige forsøk
     for (const j of plan.keys()) for (const f of plan[j][0] === "skjerm" ? [0.6, 1.4] : [0.85, 1.15]) { const q = plan.map((p) => [...p]); q[j][1] *= f; if (b.maksQ && q[j][0] === "ladning") continue; if (P.bestaar(b, P.fly({ ...b, terreng: [] }, q))) { feil++; if (VIS) console.log(b.intro, JSON.stringify(q)); } }

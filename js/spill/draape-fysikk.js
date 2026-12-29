@@ -158,6 +158,50 @@
       intro: "Nå er det du som er ytterst, 115 m fra sentrum. Stasjonen går fortere enn deg, i bane 75 m fra sentrum. Møt den der.",
       sporsmal: "Hvilken fart må skipet ha for at banen skal gå akkurat inn til 75 m fra sentrum? Hvor langt bak deg må stasjonen være når du endrer farten?" },
   ];
+  // ---------- Vraket: induksjon ----------
+  // skinner: Skipet har en ledning som glir langs to skinner med avstanden L i et magnetfelt B. Eleven velger resistansen R i kretsen.
+  // I sjakta står skinnene loddrett og virker når føttene er under y1. Ved Sørlys er de vannrette fra x0 til dokken i x1, og E er energien Sørlys trenger (J).
+  BANER.push(
+    { id: "vrak1", verden: "vrak", navn: "Magnetbremsen", g: 1.9, start: { x: 0, y: 165, vx: 0, vy: -10 }, tank: 12, krav: { drivstoff: 0.2, tid: 18.8 }, skinner: { y1: 62, B: 1.5, L: 32 },
+      felt: [-75, 75, -14, 182], program: "motstand", typer: ["motstand", "vent", "skra"], krystaller: [[8, 128], [-7, 84], [7, 30]],
+      bakvegg: [[-60, -10], [-60, 330], [60, 330], [60, -10]],
+      terreng: [[[-400, -60], [-400, 330], [-44, 330], [-38, 240], [-31, 190], [-26, 150], [-23, 118], [-25, 90], [-19, 66], [-18.5, 34], [-18, 0], [18, 0], [18.5, 34], [19, 66], [24, 88], [22, 120], [27, 152], [32, 188], [39, 242], [45, 330], [400, 330], [400, -60]]],
+      plasser: [{ x0: -14, x1: 14, y: 0, mal: true }],
+      intro: "Nederst i sjakta er det et magnetfelt og to skinner. Ledningen under skipet lukker kretsen, og strømmen bremser deg uten drivstoff.",
+      sporsmal: "Hvor stor må resistansen være for at skipet skal falle med konstant fart rett under 3 m/s i magnetfeltet?" },
+    { id: "vrak2", verden: "vrak", navn: "Strøm til Sørlys", g: 0, start: { x: 0, y: -4, vx: 0, vy: 0, vinkel: 90 }, tank: 16, krav: { drivstoff: 2.85, tid: 21.5 }, skinner: { x0: 80, x1: 160, B: 2, L: 15, E: 70000 },
+      felt: [-30, 215, -62, 62], program: "fart", typer: ["fart", "motstand", "vent", "skra"], maal: "strom", hele: true, krystaller: [[20, -14], [46, 11], [67, 9]],
+      terreng: [[[14, 34], [27, 29], [39, 34], [41, 45], [29, 53], [17, 48]], [[20, -46], [31, -40], [44, -44], [48, -54], [36, -62], [23, -58]], [[-24, 18], [-14, 14], [-7, 22], [-13, 31], [-24, 29]]],
+      plasser: [],
+      intro: "Sørlys har ingen strøm. Fly inn mellom skinnene, så blir bevegelsesenergien til skipet til elektrisk energi. Sørlys trenger 70 kJ.",
+      sporsmal: "Hvor fort må skipet gå inn på skinnene for å gi fra seg 70 kJ og ha farten 2,5 m/s ved dokken? Hvor stor må resistansen være for at farten skal synke akkurat så mye på 80 m?" },
+    // ---------- Isplaneten: varme ----------
+    // is: ei rille med is rundt plata holder skipet oppe. m er massen i rilla (eller V og rho), og T er temperaturen. Motoren smelter den med effekten P.
+    { id: "is1", verden: "isen", navn: "Gjennom isen", g: 1.4, start: { x: 0, y: 72, vx: 0, vy: 0 }, tank: 26, krav: { drivstoff: 10.8, tid: 19.2 }, varme: { P: 4e7, c: 2100, l: 334000 },
+      felt: [-80, 80, -14, 112], program: "varm", typer: ["varm", "landing", "vent", "skra"], krystaller: [[7, 54], [-8, 34], [7, 14]],
+      bakvegg: [[-200, -40], [-200, 66], [200, 66], [200, -40]],
+      terreng: [
+        [[-400, -60], [-400, 40], [-90, 34], [-62, 25], [-40, 11], [-26, 4], [-18, 0], [18, 0], [28, 5], [42, 13], [60, 24], [88, 36], [400, 40], [400, -60]],
+        [[-400, 40], [-400, 84], [-96, 86], [-60, 79], [-34, 74], [-14, 72], [-14, 65], [-24, 61], [-44, 55], [-66, 46], [-90, 34]],
+        [[400, 40], [88, 36], [66, 47], [42, 56], [24, 61], [14, 65], [14, 72], [36, 75], [62, 82], [98, 85], [400, 84]],
+      ],
+      plasser: [{ x0: -14, x1: 14, y: 72, start: true, is: { m: 600, T: -50 } }, { x0: -14, x1: 14, y: 0, mal: true }],
+      intro: "Under isen ligger ei varm hule. Vend varmen fra motoren ned mot isen, smelt rilla rundt plata og fall gjennom.",
+      sporsmal: "Hvor lenge må motoren varme for å smelte 600 kg is som er −50 °C? Hvor høyt over plassen må du så begynne å bremse?" },
+    { id: "is2", verden: "isen", navn: "To lag is", g: 1.4, start: { x: 0, y: 112, vx: 0, vy: 0 }, tank: 44, krav: { drivstoff: 21.8, tid: 37 }, varme: { P: 4e7, c: 2100, l: 334000 },
+      felt: [-45, 125, -14, 146], program: "varm", typer: ["varm", "skra", "landing", "vent"], krystaller: [[-8, 92], [34, 78], [54, 20]],
+      bakvegg: [[-200, -40], [-200, 106], [300, 106], [300, -40]],
+      terreng: [
+        [[-400, -60], [-400, 74], [-60, 74], [-42, 58], [-30, 44], [-14, 36], [2, 31], [18, 29], [34, 32], [46, 38], [46, 31], [36, 26], [31, 16], [38, 5], [44, 0], [76, 0], [84, 7], [91, 17], [85, 27], [74, 31], [74, 38], [92, 42], [106, 52], [118, 64], [134, 74], [400, 76], [400, -60]],
+        [[-400, 74], [-400, 126], [-70, 124], [-40, 117], [-14, 112], [-14, 105], [-28, 101], [-46, 90], [-60, 74]],
+        [[400, 76], [134, 74], [120, 88], [100, 99], [74, 106], [48, 105], [26, 102], [14, 105], [14, 112], [34, 116], [66, 121], [110, 126], [400, 128]],
+      ],
+      plasser: [{ x0: -14, x1: 14, y: 112, start: true, is: { V: 0.45, rho: 920, T: -80 } }, { x0: 46, x1: 74, y: 38, is: { V: 0.62, rho: 920, T: -25 } }, { x0: 46, x1: 74, y: 0, mal: true }],
+      intro: "To lag is, og det nederste ligger 60 m lenger til høyre, 38 m over landingsplassen. Smelt det første, fly gjennom hula, land på det andre og smelt det også.",
+      sporsmal: "Hvor lenge må motoren varme for å smelte isen under deg? Finn massen fra volumet og tettheten først." },
+  );
+  // Energien som må til for å smelte rilla: først varmes isen til 0 °C, så smelter den
+  const ismasse = (is) => is.m || is.V * is.rho, smeltevarme = (bane, is) => ismasse(is) * (bane.varme.c * -is.T + bane.varme.l), NOK = 0.985;   // litt slingringsmonn, så tre siffer holder
   // Planetene er mangekanter med ujevn overflate
   for (const b of BANER) if (b.planet) b.terreng = [Array.from({ length: 90 }, (_, i) => { const v = (i * 4 * Math.PI) / 180, r = b.planet.R + 0.9 * Math.sin(5 * v) + 0.6 * Math.sin(13 * v + 1); return [r * Math.cos(v), r * Math.sin(v)]; })];
 
@@ -197,6 +241,8 @@
     if (l) s.last = l.festet ? { x: s.x, y: s.y + TYNGDEPUNKT - TAU_LENGDE, vx: s.vx, vy: s.vy, m: l.m, festet: true } : { x: l.x, y: l.y, vx: 0, vy: 0, m: l.m, festet: false };
     if (m) s.modul = { x: m.x, vx: m.vx, m: m.m, festet: false };
     if (bane.q !== undefined) s.q = bane.q;
+    if (bane.varme) { s.hull = []; s.smeltet = 0; }   // plasser som er smeltet bort, og energien isen har fått nå
+    if (bane.skinner?.E) { s.strom = 0; s.paa = false; }   // energien Sørlys har fått, og om skipet er på skinnene
     if (bane.planet) s.runde = 0;   // grader rundt planeten, med klokka
     return s;
   }
@@ -204,6 +250,10 @@
   const masse = (s) => SKIP.m + (s.last?.festet ? s.last.m : 0) + (s.modul?.festet ? s.modul.m : 0);
   const hoyde = (s) => (s.last?.festet ? s.last.y - LAST : s.y);
   const vind = (bane, y) => (bane.vind || []).reduce((v, w) => (y >= w.y ? w.vx : v), 0);
+  const plasser = (bane, s) => (s.hull?.length ? bane.plasser.filter((p) => !s.hull.includes(p)) : bane.plasser);
+  // Ledningen på skinnene: k er B²L²/R, så bremsekraften er kv, og spenningen er vBL
+  const iFelt = (bane, s) => !!bane.skinner && (bane.skinner.E ? s.paa : s.y <= bane.skinner.y1), demp = (bane, s) => (s.R && iFelt(bane, s) ? (bane.skinner.B * bane.skinner.L) ** 2 / Math.max(s.R, 0.02) : 0);
+  const spenning = (bane, s) => (iFelt(bane, s) ? bane.skinner.B * bane.skinner.L * Math.abs(bane.skinner.E ? s.vx : s.vy) : 0);
   const iSone = (bane, x) => !!bane.sone && x >= bane.sone.x0 && x <= bane.sone.x1;
   // Stasjonen i bane rundt planeten: sted og fart ved tida t
   function stasjon(bane, t) {
@@ -219,10 +269,11 @@
       const u = s.vx - vind(bane, y), v = Math.hypot(u, s.vy), k = 0.5 * bane.luft * (s.program?.type === "skjerm" ? LUFT.skjerm * s.program.verdi : LUFT.skip);
       ut.push(["L", -k * v * u, -k * v * s.vy]);
     }
+    const k = demp(bane, s); if (k) ut.push(bane.skinner.E ? ["Fm", -k * s.vx, 0] : ["Fm", 0, -k * s.vy]);
     if (s.q && iSone(bane, s.x)) { const { E, B } = bane.sone; if (E) ut.push(["Fe", 0, s.q * E]); if (B) ut.push(["Fm", -s.q * B * s.vy, s.q * B * s.vx]); }
     return ut;
   }
-  const FASTE = (bane) => !bane.last && !bane.luft && !bane.sone && !bane.planet && !bane.modul;   // bare konstante krefter
+  const FASTE = (bane) => !bane.last && !bane.luft && !bane.sone && !bane.planet && !bane.modul && !bane.skinner;   // bare konstante krefter
   function aks(bane, s, gass) {
     let ax = gass ? (SKIP.F * Math.sin(s.vinkel * RAD)) / SKIP.m : 0, ay = gass ? (SKIP.F * Math.cos(s.vinkel * RAD)) / SKIP.m : 0;
     for (const [, x, y] of krefter(bane, s)) { ax += x / SKIP.m; ay += y / SKIP.m; }
@@ -257,6 +308,10 @@
     if (m) m.x += m.vx * tau;
     if (m?.festet) {   // skipet og modulen henger sammen og går på skinner
       const a = gass ? SKIP.F / masse(s) : 0; m.x += 0.5 * a * tau * tau; m.vx += a * tau; s.vx = m.vx; s.vy = 0; s.x = m.x - MODUL - 4; return;
+    }
+    if (s.paa) {   // på skinnene: skyvekraften og bremsekraften kv gir en eksakt løsning. Det skipet mister av energi, får Sørlys.
+      const F = gass ? SKIP.F * Math.sign(Math.sin(s.vinkel * RAD)) : 0, k = demp(bane, s) / SKIP.m, a = F / SKIP.m, v = s.vx, e = Math.exp(-k * tau), u = k ? a / k : 0, dx = k ? u * tau + ((v - u) * (1 - e)) / k : v * tau + 0.5 * a * tau * tau;
+      s.vx = k ? u + (v - u) * e : v + a * tau; s.vy = 0; s.x += dx; s.strom = k ? s.strom + 0.5 * SKIP.m * (v * v - s.vx * s.vx) + F * dx : s.strom; return;
     }
     const v0 = [s.vx, s.vy], [ax, ay] = aks(bane, s, gass);
     if (l?.festet) {
@@ -303,6 +358,8 @@
     if (type === "skra") { s.program = { type, verdi, fase: "brenn", igjen: verdi, phi }; s.vinkel = phi; return; }
     if (type === "vent") { s.program = { type, verdi, fase: "fri", igjen: verdi }; return; }
     if (type === "ladning") { s.q = verdi; s.program = null; return; }
+    if (type === "motstand") { s.R = verdi; s.program = null; return; }
+    if (type === "varm") { s.program = { type, verdi, fase: "brenn", igjen: verdi }; s.vinkel = 0; s.smeltet = 0; return; }
     if (type === "skjerm") { s.program = { type, verdi, fase: "skjerm" }; s.vinkel = 0; return; }
     if (type === "fart" || type === "banefart") { const b = finnBrenning(bane, s, type, verdi); s.program = { type, verdi, fase: "brenn", igjen: b.tid }; s.vinkel = b.vinkel; return; }
     s.program = { type, verdi, fase: type === "landing" ? "vent" : "brenn", igjen: verdi };
@@ -311,11 +368,24 @@
   const ferdig = (s) => { if (s.program.type === "fart") s.vinkel = 90;   // nesa peker framover igjen
     s.program.fase = "ferdig"; s.sisteProgram = s.program; s.program = null; };
 
+  function krystallene(bane, s) {
+    bane.krystaller.forEach(([x, y], i) => { if (!s.krystaller[i] && (Math.hypot(s.x - x, s.y + TYNGDEPUNKT - y) < 6 || (s.last?.festet && Math.hypot(s.last.x - x, s.last.y - y) < 4))) s.krystaller[i] = true; });
+  }
   // Ett steg på DT sekunder. styring: { venstre, hoyre, gass }
   function steg(bane, s, styring) {
     if (s.status === "landet" || s.status === "krasj") return s;
     let gass = !!styring.gass && igjen(bane, s) > 0, rest = DT;
     const p = s.program, full = igjen(bane, s) > 0;
+    if (p?.type === "varm") {   // motoren varmer nedover uten å løfte. Smelter ikke hele rilla, fryser den igjen.
+      const w = bane.plasser.find((q) => q.is && !s.hull.includes(q) && s.status === "staar" && Math.abs(s.y - q.y) < 0.1 && s.x > q.x0 && s.x < q.x1), Q = w && NOK * smeltevarme(bane, w.is) - s.smeltet, tau = Math.min(p.igjen, rest, igjen(bane, s), w ? Q / bane.varme.P : Infinity);
+      if (w) { s.t += tau; s.smeltet += tau * bane.varme.P; s.brukt = Math.min(bane.tank, s.brukt + tau); if (tau >= Q / bane.varme.P - 1e-12) { s.hull = [...s.hull, w]; s.status = "flyr"; p.gjennom = true; s.smeltet = 0; s.falt = { t: s.t, x: s.x, y: s.y }; } }
+      else if (s.status === "flyr" && !p.gjennom) { flytt(bane, s, rest, false); s.varmer = false; krystallene(bane, s); kontakt(bane, s); return s; }   // de siste centimeterne ned til isen
+      else if (s.status === "flyr") { flytt(bane, s, tau, false); s.brukt = Math.min(bane.tank, s.brukt + tau); }
+      rest -= tau; p.igjen -= tau; s.gass = false; s.varmer = true;
+      if (p.igjen <= 1e-9 || !(igjen(bane, s) > 0) || (!w && s.status !== "flyr")) { s.varmer = false; if (s.status === "staar") { s.kald = s.smeltet; s.smeltet = 0; } ferdig(s); }
+      if (s.status === "staar") { s.t += rest; return s; }
+      if (rest > 0) { flytt(bane, s, rest, false); if (s.program) { s.brukt = Math.min(bane.tank, s.brukt + rest); p.igjen -= rest; } } krystallene(bane, s); kontakt(bane, s); return s;
+    }
     if (s.status === "staar") {
       const opp = (gass && !p) || (p && (p.type === "tid" || p.type === "skra") && full);
       if (!opp) { s.gass = false; s.t += DT; return s; }
@@ -343,13 +413,15 @@
         if (p.igjen <= rest || !full) { const tau = Math.min(p.igjen, rest); flytt(bane, s, tau, full); rest -= tau; ferdig(s); }
         else { gass = true; p.igjen -= rest; }
       }
-    } else {
+    } else if (s.paa) s.vinkel = 90;
+    else {
       const d = s.modul?.festet ? 0 : (styring.hoyre ? 1 : 0) - (styring.venstre ? 1 : 0);
       s.vinkel += d * SKIP.rot * DT;
       if (s.vinkel > 180) s.vinkel -= 360; else if (s.vinkel < -180) s.vinkel += 360;
     }
     flytt(bane, s, rest, gass);
-    bane.krystaller.forEach(([x, y], i) => { if (!s.krystaller[i] && (Math.hypot(s.x - x, s.y + TYNGDEPUNKT - y) < 6 || (s.last?.festet && Math.hypot(s.last.x - x, s.last.y - y) < 4))) s.krystaller[i] = true; });
+    krystallene(bane, s);
+    if (bane.skinner?.E && kontaktSkinner(bane, s)) return s;
     if (s.last && kontaktLast(bane, s)) return s;
     if (s.modul && kontaktModul(bane, s)) return s;
     if (bane.ring || bane.stasjon) {
@@ -394,9 +466,25 @@
     if (k.some(([x, y]) => (Math.abs(x - m.x) < MODUL && Math.abs(y) < 4.6) || (x > bane.port && Math.abs(y) < 48))) { s.nedslag = {}; krasj(s, "modul"); return true; }
     return false;
   }
+  // Skinnene ved Sørlys: skipet må komme inn på linja, og i dokken må farten være lav og Sørlys ha fått nok energi
+  function kontaktSkinner(bane, s) {
+    const { x0, x1, L, E } = bane.skinner, y = s.y + TYNGDEPUNKT;
+    if (s.paa) {
+      if (s.x < x0) { s.paa = false; return false; }
+      if (s.x < x1) return false; s.x = x1; s.nedslag = { vy: s.vx, vx: 0, vinkel: 0, strom: s.strom };
+      if (s.vx > SKIP.maksFart + 1e-6) krasj(s, "dokk"); else if (s.strom < NOK * E) krasj(s, "strom"); else { Object.assign(s, { status: "landet", gass: false }); if (s.program) ferdig(s); }
+      return true;
+    }
+    if (s.x >= x0 && s.x < x0 + 4 && Math.abs(y) <= 3 && s.vx > 0) {
+      s.nedslag = { vy: s.vx, vx: Math.abs(s.vy) }; if (Math.abs(s.vy) > SKIP.maksSide || Math.abs(s.vinkel - 90) > SKIP.maksVinkel) { krasj(s, "skinner"); return true; }
+      Object.assign(s, { paa: true, y: -TYNGDEPUNKT, vy: 0, vinkel: 90, inn: { t: s.t, v: s.vx } }); return false;
+    }
+    if ((s.x >= x0 + 4 && Math.abs(y) < L / 2) || punkter(s).some(([a, b]) => (a > x0 - 1 && a < x1 + 8 && Math.abs(Math.abs(b) - L / 2) < 1) || (a > x1 + 4 && Math.abs(b) < 20))) { s.nedslag = {}; krasj(s, "skinner"); return true; }
+    return false;
+  }
   function kontakt(bane, s) {
     const k = punkter(s), [v, h] = k;
-    for (const p of bane.plasser) {
+    for (const p of plasser(bane, s)) {
       if (Math.min(v[1], h[1]) > p.y || Math.min(v[1], h[1]) < p.y - 3 || v[0] < p.x0 || h[0] > p.x1) continue;
       if (s.vy > 0) return;   // letter: en fot kan være litt under kanten når skipet heller
       s.nedslag = { vy: -s.vy, vx: Math.abs(s.vx), vinkel: Math.abs(s.vinkel) };
@@ -404,7 +492,7 @@
       if (Math.abs(s.vx) > SKIP.maksSide) return krasj(s, "side");
       if (Math.abs(s.vinkel) > SKIP.maksVinkel) return krasj(s, "vinkel");
       Object.assign(s, { y: p.y, vx: 0, vy: 0, vinkel: 0, gass: false, status: p.mal ? "landet" : "staar" });
-      if (s.program) ferdig(s);
+      if (s.program && (p.mal || s.program.type !== "varm")) ferdig(s);
       return;
     }
     // Et ladd skip stopper like over bakken og ville steget igjen. Landingsbeina når de siste desimeterne.
@@ -440,11 +528,18 @@
     }
     if (type === "skra" || type === "vent") { if (FASTE(bane)) del(verdi, type === "vent" ? 0 : a * Math.sin(phi * RAD), type === "vent" ? -g : a * Math.cos(phi * RAD) - g); return { deler, slutt: verdi, hoyde: n.y, x: n.x }; }
     if (type === "skjerm") { const fart = Math.sqrt((2 * m * g) / (bane.luft * LUFT.skjerm * verdi)); return { slutt: Math.min(60, s.y / fart + 2), fart }; }
+    if (type === "fart" && !s.modul) return { slutt: 60, felles: verdi };
     if (type === "fart") { const v = (m * verdi + s.modul.m * s.modul.vx) / (m + s.modul.m); return { slutt: 60, felles: v }; }
     if (type === "banefart") { const r = Math.hypot(s.x, s.y + TYNGDEPUNKT), k = GAMMA * bane.planet.M, A = 1 / (2 / r - (verdi * verdi) / k); 
       // Keplers likning gir avstanden mot tid. For svært store farter (ingen lukket bane) brukes energien steg for steg.
       const e = 1 - r / A, w = Math.sqrt(k / Math.abs(A) ** 3), radius = A > 0 ? (t) => { let E = w * t; for (let i = 0; i < 40; i++) E -= (E - e * Math.sin(E) - w * t) / (1 - e * Math.cos(E)); return A * (1 - e * Math.cos(E)); } : (t) => { let q = r, n = 400, d = t / n, u = 0; for (let i = 0; i < n; i++) { u += ((r * verdi) ** 2 / q ** 3 - k / q ** 2) * d; q += u * d; } return q; };
       return { slutt: Math.min(40, A > 0 ? 2 * Math.PI * Math.sqrt(A ** 3 / k) : 40), r, andre: A > 0 ? 2 * A - r : Infinity, radius }; }
+    if (type === "varm") return { deler: [], slutt: verdi };
+    if (type === "motstand") {   // bremsing med kraften kv: farten går mot mg/k (eller mot null uten tyngde)
+      const k = (bane.skinner.B * bane.skinner.L) ** 2 / verdi / m, u = bane.skinner.E ? 0 : g / k, { x0, x1, y1 } = bane.skinner;
+      if (bane.skinner.E) { const v = s.vx, fra = s.paa ? s.x : x0, n = Math.max(0, v - k * (x1 - fra)); return { slutt: 60, fart: n, k }; }
+      return { slutt: 60, fart: u, k, y1 };
+    }
     if (type === "ladning" && bane.sone.B) {   // rett fram til feltet, så en sirkelbue med r = mv/(qB) til skipet er ute av feltet igjen
       const v = Math.hypot(s.vx, s.vy), r = (m * v) / (verdi * bane.sone.B), y0 = s.y + TYNGDEPUNKT, tid = s.x < bane.sone.x0 ? (bane.sone.x0 - s.x) / s.vx : 0, x = s.x + s.vx * tid, y = y0 + s.vy * tid, b0 = Math.atan2(s.vy, s.vx), sted = (t) => { if (t <= tid) return [s.x + s.vx * t, y0 + s.vy * t]; const b = b0 + ((t - tid) * v) / r; return [x + r * (Math.sin(b) - Math.sin(b0)), y - r * (Math.cos(b) - Math.cos(b0))]; };
       let slutt = tid + (Math.PI * r) / v; for (let t = tid + 0.05; t < slutt; t += 0.02) if (sted(t)[0] < bane.sone.x0) { slutt = t; break; }
@@ -466,6 +561,6 @@
     return { x: d.x + d.vx * u + 0.5 * d.ax * u * u, y: d.y + d.vy * u + 0.5 * d.ay * u * u, vx: d.vx + d.ax * u, vy: d.vy + d.ay * u };
   }
 
-  const API = { SKIP, BANER, DT, TYNGDEPUNKT, TAU_LENGDE, LAST, LUFT, MODUL, KOBLING, GAMMA, masse, hoyde, vind, iSone, stasjon, krefter, snordrag, aks, ny, steg, sett, igjen, stjerner, beregn, ved, punkter, inni };
+  const API = { SKIP, BANER, DT, TYNGDEPUNKT, TAU_LENGDE, LAST, LUFT, MODUL, KOBLING, GAMMA, masse, hoyde, vind, iSone, stasjon, krefter, snordrag, plasser, spenning, demp, iFelt, ismasse, smeltevarme, aks, ny, steg, sett, igjen, stjerner, beregn, ved, punkter, inni };
   if (typeof module !== "undefined" && module.exports) module.exports = API; else window.DRAAPE = API;
 })();

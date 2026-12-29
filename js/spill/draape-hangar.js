@@ -28,24 +28,25 @@
     // ---------- Hangaren ----------
     function hangar() { prov = null; kle(); visHangar(); o.sett("hangar"); $("rs-hangar").scrollTop = 0; $("rs-hangar-tittel").focus({ preventScroll: true }); }
     const prove = (f, id) => { const s = [].concat(id === "regnbue" || !f ? ["#ff5a5a", "#ffe95a", "#5fdc7a", "#4aa8ff", "#a57aff"] : f).map((x) => (x[0] === "#" ? x : `rgb(${x})`)); return `<i class="rs-prove" style="background:${s.length > 1 ? `linear-gradient(135deg, ${s.join(", ")})` : s[0]}"></i>`; };
+    const proverTekst = (n) => `${n} ${n > 1 ? "prøver" : "prøve"}`;
     function visHangar() {
       const na = R.utseende();
       $("rs-saldo").innerHTML = `${krystall(R.saldo())} å bruke`;
-      $("rs-utstyr").innerHTML = `<h3>Utstyr</h3><div class="rs-valg">${L.UTSTYR.map((u) => `<button type="button" data-g="utstyr" data-v="${u.id}" aria-pressed="${prov?.gruppe === "utstyr" && prov.id === u.id}">${u.navn} ${R.har(u.id) ? "<b>✓</b>" : krystall(u.pris)}</button>`).join("")}</div>`;
+      $("rs-utstyr").innerHTML = `<h3>Utstyr</h3><div class="rs-valg">${L.UTSTYR.map((u) => `<button type="button" data-g="utstyr" data-v="${u.id}" aria-pressed="${prov?.gruppe === "utstyr" && prov.id === u.id}">${u.navn} ${R.har(u.id) ? "<b>✓</b>" : `${krystall(u.pris)} <small>+ ${proverTekst(u.prover)}</small>`}</button>`).join("")}</div>`;
       const ringer = R.gullringer(); $("rs-drakter").innerHTML = `<h3>Drakter <span class="rs-ringtall">◎ ${ringer} ${ringer === 1 ? "gullring" : "gullringer"}</span></h3><div class="rs-valg">${L.DRAKTER.map((d) => `<button type="button" data-g="drakt" data-v="${d.id}" aria-pressed="${prov?.gruppe === "drakt" ? prov.id === d.id : !prov && na.drakt?.id === d.id}">${d.navn}${d.ringer <= ringer ? "" : ` <span class="rs-ringtall">◎ ${d.ringer}</span>`}</button>`).join("")}</div>`;
       $("rs-varer").innerHTML = L.VARER.map((g) => `<div role="group" aria-label="${g.navn}"><h3>${g.navn}</h3><div class="rs-valg">${g.valg.map((v) => {
         const eier = R.eier(g.id, v.id), paa = prov?.gruppe === g.id ? prov.id === v.id : na[g.id].id === v.id;
         return `<button type="button" data-g="${g.id}" data-v="${v.id}" aria-pressed="${paa}">${"f" in v ? prove(v.f, v.id) : ""}${v.navn}${eier ? "" : ` <span class="rs-kr">◆ ${v.pris}</span>`}</button>`;
       }).join("")}</div></div>`).join("");
       const v = prov && L.vare(prov.gruppe, prov.id), drakt = prov?.gruppe === "drakt", mangler = v && !drakt ? v.pris - R.saldo() : 0;
-      $("rs-kjop").innerHTML = (v?.om ? `<p>${v.om}</p>` : "") + (drakt ? `<p>«${v.navn}» får du når du har ${v.ringer} ${v.ringer === 1 ? "gullring" : "gullringer"}. Et brett får gullring når du har alle stjernene og krystallene og har bestått regneprøven.</p>` : !v || R.eier(prov.gruppe, prov.id) ? "" : mangler > 0 ? `<p>${v.navn} koster ${v.pris} krystaller. Du mangler ${mangler}.</p>` : `<button type="button" class="rs-knapp" id="rs-kjop-knapp">Kjøp «${v.navn}» for ${v.pris} krystaller</button>`);
+      $("rs-kjop").innerHTML = (v?.om ? `<p>${v.om}</p>` : "") + (drakt ? `<p>«${v.navn}» får du når du har ${v.ringer} ${v.ringer === 1 ? "gullring" : "gullringer"}. Et brett får gullring når du har alle stjernene og krystallene og har bestått regneprøven.</p>` : !v || R.eier(prov.gruppe, prov.id) ? "" : v.prover && (mangler > 0 || R.prover() < v.prover) ? `<p>Pris: ${v.pris} krystaller. Du må også ha bestått ${v.prover} ${v.prover > 1 ? "regneprøver" : "regneprøve"}.</p><p>Du har ${R.saldo()} krystaller og har bestått ${R.prover()}.${R.prover() < v.prover ? " Regneprøven til et brett åpnes når du har klart brettet." : ""}</p>` : mangler > 0 ? `<p>${v.navn} koster ${v.pris} krystaller. Du mangler ${mangler}.</p>` : `<button type="button" class="rs-knapp" id="rs-kjop-knapp">Kjøp «${v.navn}» for ${v.pris} krystaller</button>`);
       if ($("rs-kjop-knapp")) $("rs-kjop-knapp").onclick = () => { if (R.kjop(prov.gruppe, prov.id)) { if (prov.gruppe !== "utstyr") h.valgt[prov.gruppe] = prov.id; if (["skrog", "stripe"].includes(prov.gruppe)) delete h.valgt.drakt; prov = null; lagreH(); kle(); visHangar(); } };
     }
     // Loggboka. hvor = "deler" går rett til lista over delene.
     function visLogg() {
       $("rs-sider").innerHTML = R.logg().map((l) => `<h3>${l.tittel}</h3><p>${l.tekst}</p>`).join("");
       const punkt = (d) => `<li class="${d.funnet ? "paa" : ""}"><b>${d.navn}</b> <small>${d.ombord ? "Løftet om bord med krana" : d.funnet ? "Funnet. Løft den om bord med krana." : `Klar alle brettene: ${L.VERDEN[d.verden].navn}`}</small></li>`, del = (n) => R.deler().filter((d) => d.kapittel === n).map(punkt).join("");
-      $("rs-deler").innerHTML = del(1); $("rs-deler2").innerHTML = del(2); $("rs-se-hjem").hidden = !R.flyr();
+      $("rs-deler").innerHTML = del(1); $("rs-deler2").innerHTML = del(2); $("rs-se-hjem").hidden = !R.flyr(); $("rs-se-sorlys").hidden = !R.motte();
       const uker = R.uker(); $("rs-uker").innerHTML = uker.length ? `<h3>Ukens oppdrag</h3><ul>${uker.map((id) => `<li>Uke ${+id.slice(4)} (20${id.slice(1, 3)}): <b>${"★".repeat(o.beste[id].kry)}</b> ${Sim.komma(L.sumUke(o.beste[id]), 2)} s</li>`).join("")}</ul>` : "";
       $("rs-kode").value = L.kode(o.beste, h); $("rs-kode-svar").textContent = "";
     }
@@ -67,12 +68,13 @@
     // ---------- Øktene med oppgaver. v er verdenen som skal åpnes, eller "" for dagens trening ----------
     let verden = "";
     const nr = () => h.okt.oppg.findIndex((q) => !q.ok);
+    const utstyrTekst = (v) => { const u = R.manglerUtstyr(L.VERDEN[v]); return u.length ? `Her får du bruk for ${u.map((x) => x.navn.toLowerCase()).join(" og ")} fra hangaren. ` : ""; };
     function skole(v) {
       if (v && R.verdenApen(v) && (h.okter[v] || 0) >= L.OKTER) return;
       verden = v; $("rs-skole-tittel").textContent = v ? `${L.VERDEN[v].navn}: økt ${Math.min(L.OKTER, (h.okter[v] || 0) + 1)} av ${L.OKTER}` : "Dagens trening";
       const hinder = R.oktHindring(v); o.sett("skole"); $("rs-skole").scrollTop = 0; $("rs-skole-tittel").focus({ preventScroll: true });
       if (hinder) { $("rs-skole-om").textContent = `${hinder}${R.oktIdag(v) ? "" : " Fly flere brett, eller slå dine egne tider."}`; $("rs-steg").innerHTML = $("opg-app").innerHTML = $("rs-skole-knapper").innerHTML = ""; return; }
-      $("rs-skole-om").textContent = `${v ? `Løs ${L.PER_OKT} oppgaver, så åpner du ${R.oktGir(v)}.` : `Løs ${L.PER_OKT} oppgaver.`} Du får ${L.LONN} krystaller når økta er ferdig. Se gjerne på hint. Ser du på løsningsforslaget, får du samme oppgave med nye tall.${v || L.testfase ? "" : " Treningen teller som dagens økt. Vil du heller åpne en ny verden, velger du den på kartet."}`;
+      $("rs-skole-om").textContent = `${v ? `Løs ${L.PER_OKT} oppgaver, så åpner du ${R.oktGir(v)}.` : `Løs ${L.PER_OKT} oppgaver.`} Du får ${L.LONN} krystaller når økta er ferdig. ${v ? utstyrTekst(v) : ""}Se gjerne på hint. Ser du på løsningsforslaget, får du samme oppgave med nye tall.${v || L.testfase ? "" : " Treningen teller som dagens økt. Vil du heller åpne en ny verden, velger du den på kartet."}`;
       if (!h.okt || h.okt.verden !== v || h.okt.oppg.some((q) => !OPPG.hentMal(q.id)) || nr() < 0) { h.okt = { verden: v, oppg: R.neste(v).map((id) => ({ id, fro: OPPG.nyttFro(), ok: false })) }; lagreH(); }
       oppgave();
     }
@@ -97,7 +99,7 @@
       $("rs-skole-om").textContent = `Du fikk ${L.LONN} krystaller.${n === 1 ? ` Første brett er ${gir}. Når du har klart det, åpner tre nye oppgaver ${R.oktGir(v)}.` : v && n < L.OKTER ? ` Når du har klart brettet, åpner tre nye oppgaver ${R.oktGir(v)}.` : v ? " Du finner krana om bord i Nordlys." : " I morgen kan du ta en ny."}`;
       $("opg-app").innerHTML = ""; knapper(["Til kartet", o.meny], klar ? [`Fly «${b.navn}»`, () => o.velg(b), true] : ["Til hangaren", hangar, true]); $("rs-skole-tittel").focus();
     }
-    $("rs-se-intro").onclick = o.intro; $("rs-se-hjem").onclick = o.hjem; if (L.testfase) $("rs-takt").textContent = "så mange økter du vil mens spillet testes";
+    $("rs-se-intro").onclick = o.intro; $("rs-se-hjem").onclick = o.hjem; $("rs-se-sorlys").onclick = o.sorlys; if (L.testfase) $("rs-takt").textContent = "så mange økter du vil mens spillet testes";
     $("rs-skole-meny").onclick = o.meny;
     return { taPaa(id) { h.valgt.drakt = id; lagreH(); kle(); }, regler: R, h, laas, nesteOkt, visStatus, hangar, logg, skole, ut, brenner: () => prov?.gruppe === "flamme" || Math.sin(o.T.tid * 0.9) > 0.1 };
   }

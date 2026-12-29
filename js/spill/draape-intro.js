@@ -1,7 +1,7 @@
 // Siste dråpe: introen som spilles første gang noen åpner spillet, avslutningen når Nordlys er reparert (HJEM), og tegningen av moderskipet Nordlys.
 // Fire scener på én tidslinje: reisen, treffet, Dråpen kobler fra, og månen. Den siste scenen er det første brettet, så spillet begynner der introen slutter.
-// En ny scene er en ny linje i SCENER og en gren i tegn().
-// Introfilmen (film/draape-intro.mp4, laget med bygg/blender/film_intro.py) vises i stedet for de tre første scenene. Kommer den ikke fram, eller vil eleven ha lite bevegelse, brukes scenene her.
+// En ny scene er en ny linje i SCENER og en gren i tegn(). HJEM er slutten på Fysikk 1 og SORLYS slutten på Fysikk 2.
+// Introfilmen (film/draape-intro.mp4, laget med bygg/blender/film_intro.py) vises i stedet for de tre første scenene, og sluttfilmen (film/draape-sorlys.mp4, film_sorlys.py) i stedet for scenene i SORLYS. Kommer den ikke fram, eller vil eleven ha lite bevegelse, brukes scenene her.
 (function () {
   "use strict";
   const TAU = Math.PI * 2;
@@ -16,6 +16,13 @@
     { fra: 6.5, tekst: "Motoren starter. Nordlys kan fly igjen, takket være deg." },
     { fra: 13.5, tekst: "På vei hjem fanger radioen opp tre korte pip og ett ord: «Sørlys»." },
   ];
+  const SORLYS = [
+    { fra: 0, tekst: "Lysene om bord i Sørlys er tent igjen, vindu etter vindu." },
+    { fra: 6.5, tekst: "Nordlys legger seg ved siden av. Mannskapet på Sørlys har ikke sett et annet skip på fjorten år." },
+    { fra: 14.5, tekst: "Nå setter vi kursen hjem, to skip side om side. Dråpen flyr først. Takk for turen, pilot." },
+  ];
+  const TITTEL = new Map([[SCENER, "Siste <span>dråpe</span>"], [HJEM, "Nordlys <span>flyr!</span>"], [SORLYS, "Sørlys <span>svarer</span>"]]);
+  const VIDEO = new Map([[SCENER, ["draape-intro", "Animasjon: Romskipet Nordlys blir truffet av en meteoritt, og det lille landingsfartøyet Dråpen flyr mot månen. Teksten som leses, står i bildet."],], [SORLYS, ["draape-sorlys", "Animasjon: Lysene tennes i romskipet Sørlys. Mannskapene fra Sørlys og Nordlys møtes i rommet, og de to skipene flyr hjem sammen med Dråpen først. Teksten som leses, står i bildet."]]]);
   const mykt = (a, b, t) => { const u = Math.max(0, Math.min(1, (t - a) / (b - a))); return u * u * (3 - 2 * u); };
 
   // Nordlys sett fra siden, 100 m langt med nesa mot høyre og sentrum i (0, 0). Tegnes i meter med y oppover.
@@ -23,17 +30,18 @@
   function nordlys({ c, flekk }, x, y, vinkel, o) {
     c.save(); c.translate(x, y); c.rotate(vinkel); c.lineJoin = "round"; const boks = (a, b, l, h, r) => { c.beginPath(); c.roundRect(a, b, l, h, r); };
     if (o.motor > 0) { c.globalCompositeOperation = "lighter"; for (const m of [-6.5, 6.5]) { const L = (30 + 3 * Math.sin(o.tid * 31 + m)) * o.motor, g = c.createLinearGradient(-51, 0, -51 - L, 0); g.addColorStop(0, "rgb(190 235 255 / .95)"); g.addColorStop(0.3, "rgb(80 160 255 / .6)"); g.addColorStop(1, "rgb(60 100 255 / 0)"); c.fillStyle = g; c.beginPath(); c.moveTo(-51, m + 2.8); c.quadraticCurveTo(-60, m + 3.4, -51 - L, m); c.quadraticCurveTo(-60, m - 3.4, -51, m - 2.8); c.fill(); c.globalAlpha = 0.7 * o.motor; c.drawImage(flekk("90 160 255"), -66, m - 14, 28, 28); c.globalAlpha = 1; } c.globalCompositeOperation = "source-over"; }
-    const metall = (a, b) => { const g = c.createLinearGradient(0, b, 0, a); g.addColorStop(0, "#f4f7ff"); g.addColorStop(0.4, "#a9b4d2"); g.addColorStop(1, "#3c4566"); return g; };
+    const S = o.sorlys, metall = (a, b) => { const g = c.createLinearGradient(0, b, 0, a); (S ? ["#fff2e4", "#c0a592", "#4e3c40"] : ["#f4f7ff", "#a9b4d2", "#3c4566"]).forEach((f, i) => g.addColorStop([0, 0.4, 1][i], f)); return g; };
+    if (S) for (const m of [-1, 1]) { c.strokeStyle = "#2b3048"; c.lineWidth = 1; c.beginPath(); c.moveTo(27, m * 8); c.lineTo(27, m * 37); c.stroke(); c.fillStyle = "#16264f"; c.fillRect(20.5, m * 27 - 10, 13, 20); c.strokeStyle = "#a4916f"; c.lineWidth = 0.4; c.beginPath(); for (let i = 0; i < 6; i++) { c.moveTo(20.5, m * 27 - 10 + 4 * i); c.lineTo(33.5, m * 27 - 10 + 4 * i); } for (const x of [20.5, 24.8, 29.2, 33.5]) { c.moveTo(x, m * 27 - 10); c.lineTo(x, m * 27 + 10); } c.stroke(); }   // solvingene
     c.strokeStyle = "#0b1024"; c.lineWidth = 0.6;
     for (const m of [-6.5, 6.5]) { c.fillStyle = "#3a4262"; c.beginPath(); c.moveTo(-44, m + 2); c.lineTo(-51, m + 3.4); c.lineTo(-51, m - 3.4); c.lineTo(-44, m - 2); c.fill(); c.stroke(); }
-    c.fillStyle = "#2c5fb8"; for (const m of [-1, 1]) { c.beginPath(); c.moveTo(-40, m * 9); c.lineTo(-47, m * 21); c.lineTo(-33, m * 21); c.lineTo(-20, m * 10); c.fill(); c.stroke(); }   // finnene
+    c.fillStyle = S ? "#a83a28" : "#2c5fb8"; for (const m of [-1, 1]) { c.beginPath(); c.moveTo(-40, m * 9); c.lineTo(-47, m * 21); c.lineTo(-33, m * 21); c.lineTo(-20, m * 10); c.fill(); c.stroke(); }   // finnene
     c.fillStyle = metall(-11.5, 11.5); c.beginPath(); c.moveTo(-45, 10); c.lineTo(18, 11.5); c.quadraticCurveTo(42, 10, 51, 0); c.quadraticCurveTo(42, -10, 18, -11.5); c.lineTo(-45, -10); c.quadraticCurveTo(-48, 0, -45, 10); c.closePath(); c.fill(); c.stroke();
-    c.save(); c.clip(); const n = c.createLinearGradient(-45, 0, 40, 0); for (const [i, f] of ["#1fd39a", "#36e0ff", "#5a7bff", "#b45aff"].entries()) n.addColorStop(i / 3, f); c.fillStyle = n; c.fillRect(-50, -5.6, 105, 1.8); c.fillStyle = "rgb(10 15 35 / .22)"; for (const a of [-30, -12, 8, 26]) c.fillRect(a, -13, 0.35, 26); c.restore();
+    c.save(); c.clip(); const n = c.createLinearGradient(-45, 0, 40, 0); for (const [i, f] of (S ? ["#ffb45a", "#ff5a5a", "#ff5ab4", "#b45aff"] : ["#1fd39a", "#36e0ff", "#5a7bff", "#b45aff"]).entries()) n.addColorStop(i / 3, f); c.fillStyle = n; if (S) c.globalAlpha = 0.12 + 0.88 * o.lys; c.fillRect(-50, -5.6, 105, 1.8); c.globalAlpha = 1; c.fillStyle = "rgb(10 15 35 / .22)"; for (const a of [-30, -12, 8, 26]) c.fillRect(a, -13, 0.35, 26); c.restore();
     c.fillStyle = "#6e7a9c"; boks(-16, 11, 24, 4.5, 2); c.fill(); c.stroke();   // broa
     for (let i = 0; i < 6; i++) { c.fillStyle = `rgb(255 225 150 / ${0.12 + 0.88 * o.lys})`; c.fillRect(-13.5 + i * 3.4, 12.4, 2.2, 1.6); }
     for (let i = 0; i < 15; i++) { c.fillStyle = `rgb(255 225 150 / ${0.12 + 0.88 * o.lys * (i % 4 === 3 ? 0.3 : 1)})`; c.beginPath(); c.arc(-39 + i * 4.6, 3.4, 0.95, 0, TAU); c.fill(); }
     c.fillStyle = "#123064"; c.beginPath(); c.moveTo(36, 5.8); c.quadraticCurveTo(43, 4, 46.5, 0.6); c.lineTo(35, 1); c.closePath(); c.fill(); c.stroke();
-    c.save(); c.scale(1, -1); c.fillStyle = "#1b2550"; c.font = "800 italic 5.2px system-ui, sans-serif"; c.textAlign = "center"; c.textBaseline = "middle"; c.fillText("NORDLYS", 8, 0.6); c.restore();
+    c.save(); c.scale(1, -1); c.fillStyle = "#1b2550"; c.font = "800 italic 5.2px system-ui, sans-serif"; c.textAlign = "center"; c.textBaseline = "middle"; c.fillText(S ? "SØRLYS" : "NORDLYS", 8, 0.6); c.restore();
     c.fillStyle = "#080d1e"; boks(-15, -11.7, 20, 5, 0.8); c.fill(); c.stroke(); c.fillStyle = "#ffcd5a"; for (const m of [-15, 5 - 1]) c.fillRect(m, -11.7, 1, 1);   // luka til hangaren
     c.fillStyle = "#525c7c"; const L = 10 * (1 - (o.luke || 0)); c.fillRect(-15, -11.6, L, 4.8); c.fillRect(5 - L, -11.6, L, 4.8);
     if (o.hull) { c.fillStyle = "#070a16"; c.beginPath(); for (let i = 0; i < 11; i++) { const a = (i * TAU) / 11, r = i % 2 ? 1.9 : 3.3; c.lineTo(-24 + r * Math.cos(a), 6.4 + r * Math.sin(a)); } c.fill(); c.lineWidth = 0.4; c.strokeStyle = "#ff8a4a"; c.stroke(); }
@@ -44,25 +52,26 @@
   function lag(o) {
     const { T } = o, G = T.tegner, { c, flekk } = G, $ = (id) => document.getElementById(id); let t = 0, vist = -1, truffet = false, rolig = false, film = SCENER;
     const scene = () => film.reduce((n, s, i) => (t >= s.fra ? i : n), 0);
-    function vis() { const n = scene(), siste = film.length - 1, slutt = film === HJEM; if (n === vist) return; vist = n; const e = $("rs-intro-tekst"); e.textContent = film[n].tekst; e.style.animation = "none"; void e.offsetWidth; e.style.animation = ""; $("rs-intro-tittel").hidden = n < siste; $("rs-intro-tittel").innerHTML = slutt ? "Nordlys <span>flyr!</span>" : "Siste <span>dråpe</span>"; $("rs-intro-videre").innerHTML = n < siste ? "Videre <kbd>mellomrom</kbd>" : `${slutt ? "Til stjernekartet" : "Start oppdraget"} <kbd>mellomrom</kbd>`; $("rs-intro-hopp").hidden = slutt && n === siste; $("rs-intro-hopp").textContent = n < siste ? "Hopp over" : "Til menyen"; }
-    function begynn(r, navn) { film = navn === "hjem" ? HJEM : SCENER; t = 0; vist = -1; truffet = false; rolig = r; visFilm(!r && !virkerIkke && navn !== "hjem"); T.partikler = []; T.ringer = []; T.rist = T.glimt = 0; T.forskyv = 0; vis(); if (iFilm) { $("rs-film-spill").focus({ preventScroll: true }); spill(); } else $("rs-intro-videre").focus({ preventScroll: true }); }
+    function vis() { const n = scene(), siste = film.length - 1, slutt = film !== SCENER; if (n === vist) return; vist = n; const e = $("rs-intro-tekst"); e.textContent = film[n].tekst; e.style.animation = "none"; void e.offsetWidth; e.style.animation = ""; $("rs-intro-tittel").hidden = n < siste; $("rs-intro-tittel").innerHTML = TITTEL.get(film); $("rs-intro-videre").innerHTML = n < siste ? "Videre <kbd>mellomrom</kbd>" : `${slutt ? "Til stjernekartet" : "Start oppdraget"} <kbd>mellomrom</kbd>`; $("rs-intro-hopp").hidden = slutt && n === siste; $("rs-intro-hopp").textContent = n < siste ? "Hopp over" : "Til menyen"; }
+    function begynn(r, navn) { film = { hjem: HJEM, sorlys: SORLYS }[navn] || SCENER; t = 0; vist = -1; truffet = false; rolig = r; velgVideo(); visFilm(!r && VIDEO.has(film) && !virkerIkke[VIDEO.get(film)[0]]); T.partikler = []; T.ringer = []; T.rist = T.glimt = 0; T.forskyv = 0; vis(); if (iFilm) { $("rs-film-spill").focus({ preventScroll: true }); spill(); } else $("rs-intro-videre").focus({ preventScroll: true }); }
     // Filmen. Nettleseren lar den ofte ikke starte med lyd før eleven har trykket. Da står plakaten og venter på knappen.
-    const video = $("rs-film-video"); let iFilm = false, virkerIkke = false;
+    const video = $("rs-film-video"); let iFilm = false, lastet = "draape-intro"; const virkerIkke = {};
+    function velgVideo() { const [id, om] = VIDEO.get(film) || []; if (!id || id === lastet) return; lastet = id; const q = video.querySelector("source"), sti = q.src.replace(/[^/]*$/, ""); q.src = `${sti}${id}.mp4`; video.poster = `${sti}${id}.webp`; video.setAttribute("aria-label", om); video.load(); }
     function visFilm(paa) { iFilm = paa; $("rs-film").hidden = !paa; $("rs-intro").classList.toggle("bak-film", paa); if (!paa) video.pause(); else if (video.readyState) video.currentTime = 0; }
     const spill = () => { const p = video.play(); if (p) p.catch(() => {}); };
     const veksle = () => { if (!iFilm) return; if (video.paused) { if (video.currentTime < 0.1) o.full(); spill(); } else video.pause(); };
-    function etterFilm() { if (!iFilm) return; visFilm(false); t = SCENER[SCENER.length - 1].fra; vis(); $("rs-intro-videre").focus({ preventScroll: true }); }
+    function etterFilm() { if (!iFilm) return; visFilm(false); t = film[film.length - 1].fra; vis(); $("rs-intro-videre").focus({ preventScroll: true }); }
     for (const n of ["play", "pause"]) video.addEventListener(n, () => { $("rs-film-spill").classList.toggle("spiller", !video.paused); $("rs-film-spill").setAttribute("aria-label", video.paused ? "Spill av filmen" : "Sett filmen på pause"); });
     video.addEventListener("ended", etterFilm); $("rs-film-spill").onclick = veksle; $("rs-film-hopp").onclick = etterFilm;
-    video.querySelector("source").addEventListener("error", () => { virkerIkke = true; if (iFilm) { visFilm(false); t = 0; $("rs-intro-videre").focus({ preventScroll: true }); } });
+    video.querySelector("source").addEventListener("error", () => { virkerIkke[lastet] = true; if (iFilm) { visFilm(false); t = 0; $("rs-intro-videre").focus({ preventScroll: true }); } });
     $("rs-film-lyd").onclick = () => { video.muted = !video.muted; $("rs-film-lyd").textContent = video.muted ? "Lyd på" : "Lyd av"; };
     const stopp = () => { if (iFilm) visFilm(false); };
-    const videre = (tast) => { if (iFilm) { if (tast === "ArrowRight") etterFilm(); else veksle(); return; } const n = scene(); if (n === film.length - 1) { (film === HJEM ? o.ferdig : o.start)(); return; } t = film[n + 1].fra; if (n + 1 !== 1) { T.partikler = []; T.ringer = []; } vis(); };
+    const videre = (tast) => { if (iFilm) { if (tast === "ArrowRight") etterFilm(); else veksle(); return; } const n = scene(); if (n === film.length - 1) { (film === SCENER ? o.start : o.ferdig)(); return; } t = film[n + 1].fra; if (film !== SCENER || n + 1 !== 1) { T.partikler = []; T.ringer = []; } vis(); };
     $("rs-intro-videre").onclick = videre; $("rs-intro-hopp").onclick = o.ferdig;
 
     function tegn(dt, s) {
       if (iFilm) return;
-      if (film === HJEM) { tegnHjem(dt); return; }
+      if (film === HJEM) { tegnHjem(dt); return; } if (film === SORLYS) { tegnSorlys(dt); return; }
       // Med redusert bevegelse står bildene stille, og eleven går videre selv
       if (!rolig) t = Math.min(t + dt, 60); vis(); const n = scene(), q = rolig ? [3, 9, 17, 30][n] : t;
       if (n === SCENER.length - 1) {   // det første brettet, med kameraet på vei ned mot skipet
@@ -99,6 +108,15 @@
       if (n === 2) { G.skjerm(); const x = T.b * 0.86, y = T.h * 0.2; c.globalCompositeOperation = "lighter"; for (let i = 0; i < 3; i++) { const u = rolig ? 0.25 + i * 0.25 : ((q - 13.5) * 0.45 - i * 0.16) % 1; if (u <= 0) continue; c.globalAlpha = (1 - u) * 0.8; c.strokeStyle = "#ffd166"; c.lineWidth = 2.5; c.beginPath(); c.arc(x, y, T.h * 0.13 * u, 0, TAU); c.stroke(); } c.globalAlpha = 1; c.drawImage(flekk("255 215 130"), x - 14, y - 14, 28, 28); c.globalCompositeOperation = "source-over"; }
       svart(1 - mykt(0, 1.2, q));
     }
+    // Sørlys ligger foran planeten, Nordlys kommer inn ved siden av, og skipene drar hjem med Dråpen først. Vises når filmen ikke kan spilles, eller eleven vil ha lite bevegelse.
+    function tegnSorlys(dt) {
+      if (!rolig) t = Math.min(t + dt, 60); vis(); const n = scene(), q = rolig ? [6, 13.5, 19][n] : t, inn = mykt(6.5, 11, q), ut = mykt(14.5, 16.5, q), vei = Math.max(0, q - 15.5) ** 2 * 1.1;
+      G.skjerm(); const g = c.createLinearGradient(0, 0, T.b, T.h); g.addColorStop(0, "#020810"); g.addColorStop(1, "#0b2a3a"); c.fillStyle = g; c.fillRect(0, 0, T.b, T.h); for (let i = 0; i < 170; i++) { const z = 0.25 + 0.75 * G.tilf(i + 7), B = T.b * 1.1, x = (((G.tilf(i) * B - (q * 4 + vei * 6) * z) % B) + B) % B; c.globalAlpha = 0.35 + 0.6 * z; c.fillStyle = "#fff"; c.fillRect(x, G.tilf(i + 300) * T.h, (1.6 + 22 * mykt(15.5, 20, q) * z) * z, 1.6 * z); } c.globalAlpha = 1;
+      const f = DRAAPE_LANDSKAP.foto("vrakplanet"), r = T.h * 0.62, px = T.b * 0.24 - vei * 6, py = T.h * 0.98; if (f) c.drawImage(f, px - r, py - r, 2 * r, 2 * r); else maane(px, py, r * 0.86);
+      T.kam = { x: 6 - 8 * inn, y: -14 * inn, h: Math.max(96 + 34 * inn, ((116 + 34 * inn) * T.h) / T.b) }; G.iMeter();
+      nordlys(G, 6 - 4 * ut, 18 * inn, 0, { tid: q, motor: ut, lys: Math.min(1, mykt(0.8, 5.5, q) * (q < 5 && Math.sin(q * 23) > 0.6 ? 0.5 : 1)), luke: 0, sorlys: true }); G.iMeter(); if (inn > 0) nordlys(G, -150 + 142 * inn, -27, 0, { tid: q + 2, motor: inn < 1 ? 1 - inn : ut, lys: 1, luke: 0 });
+      if (ut > 0) { G.iMeter(); G.skip(-20 + 92 * ut, -4, 90, "vis"); } svart(1 - mykt(0, 1.2, q));
+    }
     const svart = (a) => { if (a > 0.003 && !rolig) { G.skjerm(); c.fillStyle = `rgb(2 4 12 / ${a})`; c.fillRect(0, 0, T.b, T.h); } };
     function maane(x, y, r) {
       c.save(); c.beginPath(); c.arc(x, y, r, 0, TAU); c.clip(); const g = c.createRadialGradient(x - r * 0.45, y - r * 0.5, r * 0.1, x, y, r * 1.15); g.addColorStop(0, "#e2e6fa"); g.addColorStop(0.5, "#8d94bd"); g.addColorStop(1, "#1f2447"); c.fillStyle = g; c.fillRect(x - r, y - r, 2 * r, 2 * r);
@@ -106,5 +124,5 @@
     }
     return { begynn, videre, tegn, stopp, get iFilm() { return iFilm; }, get scene() { return scene(); } };
   }
-  window.DRAAPE_INTRO = { lag, nordlys, SCENER, HJEM };
+  window.DRAAPE_INTRO = { lag, nordlys, SCENER, HJEM, SORLYS };
 })();

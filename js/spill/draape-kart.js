@@ -14,6 +14,8 @@
   const STEDER = {
     maanen: { x: 225, y: 535, r: 74, type: "maane" }, gruva: { x: 250, y: 215, r: 58, type: "gruve" }, rommet: { x: 655, y: 145, r: 54, type: "stasjon" },
     stormen: { x: 905, y: 285, r: 64, type: "storm" }, magnet: { x: 680, y: 572, r: 50, type: "magnet" }, planet: { x: 965, y: 556, r: 60, type: "rust" },
+    isen: { x: 450, y: 588, r: 46, type: "isen" }, vrak: { x: 1045, y: 126, r: 52, type: "vrak" },
+    egen: { x: 98, y: 376, r: 34, type: "egen" },   // brettbyggeren
     uke: { x: 440, y: 92, r: 34, type: "komet" },   // ukens oppdrag er ikke en verden, men har sin plass på kartet
     ekstra: { x: 1220, y: 300, r: 40, punkter: { ekstra1: [1195, 205, 40, "maane"], ekstra2: [1262, 420, 46, "nordlys"], ekstra3: [1185, 600, 38, "is"] } },
   };
@@ -21,6 +23,7 @@
   const KLODE = {
     maane: ["#e6eafc", "#8d94bd", "#1f2447", "150 170 230"], gruve: ["#e8b074", "#8a5428", "#26120a", "255 160 80"], storm: ["#ffeaa8", "#c39a3e", "#3d2c10", "255 220 110"],
     magnet: ["#b8ffe2", "#279a74", "#06281e", "80 255 180"], rust: ["#ffc79a", "#c0603f", "#3a1530", "255 130 110"], is: ["#dff4ff", "#4a8ac0", "#122250", "110 180 255"],
+    isen: ["#f4fcff", "#8cc4e4", "#1c4468", "160 220 255"], vrak: ["#7ab0b4", "#1f5a66", "#04141c", "80 210 220"],
     nordlys: ["#d6ffe8", "#5c9c84", "#12302a", "110 255 190"],
   };
 
@@ -64,7 +67,12 @@ if (type === "rust") bane(x, y, r, dim);
       c.save(); if (dim) c.globalAlpha = 0.45; c.globalCompositeOperation = "lighter"; for (const [b, l, f] of [[1, 4.6, "90 190 255"], [0.6, 3.6, "190 235 255"]]) { const g = c.createLinearGradient(x, y, x + l * r, y - l * r * 0.32); g.addColorStop(0, `rgb(${f} / .6)`); g.addColorStop(1, `rgb(${f} / 0)`); c.fillStyle = g; c.beginPath(); c.moveTo(x - 0.2 * r, y - b * r * 0.7); c.lineTo(x + l * r, y - l * r * 0.32); c.lineTo(x + 0.2 * r, y + b * r * 0.7); c.fill(); }
       c.restore(); klode(x, y, r * 0.72, "is", dim);
     }
-    const sted = (p, dim) => (p.type === "stasjon" ? stasjon(p.x, p.y, p.r, dim) : klode(p.x, p.y, p.r, p.type, dim));
+    // Planeten med sørlys rundt polen og Sørlys foran, begge fra Blender. Skipet er mørkt til verdenen er klar.
+    function vrak(x, y, r, dim) {
+      const f = LA.foto("vrakplanet"), s = LA.foto(R.verdenKlar("vrak") ? "sorlys-lys" : "sorlys-mork"), q = r * 1.16; if (!f) { klode(x, y, r, "vrak", dim); return; } lys(x, y, r * 1.9, KLODE.vrak[3], dim ? 0.18 : 0.42); c.save(); c.imageSmoothingQuality = "high"; c.drawImage(f, x - q, y - q, 2 * q, 2 * q); if (dim) { c.fillStyle = "rgb(8 12 30 / .5)"; c.beginPath(); c.arc(x, y, r, 0, TAU); c.fill(); }
+      if (s) { const h = r * 1.5; c.translate(x + r * 0.72, y + r * 0.42); c.rotate(0.95); if (dim) c.globalAlpha = 0.6; c.drawImage(s, -h / 4, -h / 2, h / 2, h); } c.restore();
+    }
+    const sted = (p, dim) => (p.type === "vrak" ? vrak(p.x, p.y, p.r, dim) : p.type === "stasjon" ? stasjon(p.x, p.y, p.r, dim) : klode(p.x, p.y, p.r, p.type, dim));
     const kurve = (p) => [(NORDLYS.x + p.x) / 2 + (p.y - NORDLYS.y) * 0.25, (NORDLYS.y + p.y) / 2 - (p.x - NORDLYS.x) * 0.15];
     function rute(p, farge, l, forskyv = 0) { c.strokeStyle = farge; c.lineWidth = l; c.setLineDash([3, 9]); c.lineDashOffset = forskyv; c.lineCap = "round"; c.beginPath(); c.moveTo(NORDLYS.x, NORDLYS.y); c.quadraticCurveTo(...kurve(p), p.x, p.y); c.stroke(); c.setLineDash([]); c.lineDashOffset = 0; c.lineCap = "butt"; }
 
@@ -79,10 +87,19 @@ if (type === "rust") bane(x, y, r, dim);
       for (const v of L.VERDENER) { const p = STEDER[v.id]; if (!p.punkter) rute(p, R.verdenApen(v.id) ? "rgb(255 209 102 / .9)" : "rgb(150 170 220 / .4)", 2.5); }
       lys(NORDLYS.x, NORDLYS.y, 200, "90 160 255", 0.45); c.save(); c.translate(NORDLYS.x, NORDLYS.y); c.scale(1.75, -1.75); window.DRAAPE_INTRO.nordlys({ c, flekk }, 0, 0, 0.08, { tid: 1, motor: R.flyr() ? 1 : 0, lys: 0.9, hull: !R.verdenKlar("gruva"), luke: 1 }); c.restore();
       { const p = STEDER.uke; komet(p.x, p.y, p.r, !!R.ukeStengt()); }
+      tegnebrett(STEDER.egen, byggStengt());
       for (const v of L.VERDENER) {
         const p = STEDER[v.id]; if (!p.punkter) { const apen = R.verdenApen(v.id); sted(p, !apen); if (!apen && !brett(v.id).some((b) => !R.stengt(b))) laas(p.x, p.y, 20); continue; }
         for (const b of brett(v.id)) { const [x, y, r, type] = p.punkter[b.id]; if (!R.stengt(b)) { klode(x, y, r, type); continue; } c.setLineDash([5, 7]); c.strokeStyle = "rgb(150 170 220 / .55)"; c.lineWidth = 2; c.fillStyle = "rgb(20 28 60 / .6)"; c.beginPath(); c.arc(x, y, r, 0, TAU); c.fill(); c.stroke(); c.setLineDash([]); }
       }
+    }
+    // Brettbyggeren: et landskap av lys, som en arbeidstegning
+    const byggStengt = () => (R.ukeStengt() && !o.egne() && !o.aapnet.includes("alt") ? "Klar «Rett ned» først" : "");
+    function tegnebrett({ x, y, r }, stengt) {
+      c.save(); c.translate(x, y); c.globalAlpha = stengt ? 0.45 : 1; if (!stengt) lys(0, 0, r * 2, "90 200 255", 0.35); c.beginPath(); c.arc(0, 0, r, 0, TAU); c.fillStyle = "rgb(10 34 74 / .92)"; c.fill(); c.save(); c.clip();
+      c.strokeStyle = "rgb(127 231 255 / .28)"; c.lineWidth = 1; for (let i = -30; i <= 30; i += 10) { c.beginPath(); c.moveTo(i, -r); c.lineTo(i, r); c.moveTo(-r, i); c.lineTo(r, i); c.stroke(); }
+      c.beginPath(); [[-36, 6], [-26, 14], [-18, 14], [-9, -2], [-2, -8], [6, 4], [11, 16], [26, 16], [36, 2], [36, 40], [-36, 40]].forEach(([a, b], i) => (i ? c.lineTo(a, b) : c.moveTo(a, b))); c.closePath(); c.fillStyle = "rgb(127 231 255 / .22)"; c.fill(); c.strokeStyle = "#9bf0ff"; c.lineWidth = 2; c.stroke(); c.fillStyle = "#ffcd5a"; c.fillRect(12, 14, 13, 3);
+      c.setLineDash([3, 3]); c.strokeStyle = "#ffd166"; c.lineWidth = 1.6; c.beginPath(); c.moveTo(-22, 8); c.quadraticCurveTo(-4, -40, 17, 11); c.stroke(); c.restore(); c.setLineDash([6, 4]); c.strokeStyle = "rgb(155 240 255 / .9)"; c.lineWidth = 2; c.beginPath(); c.arc(0, 0, r, 0, TAU); c.stroke(); c.setLineDash([]); c.restore();
     }
     // Der Dråpen venter ved et sted
     const ved = (v) => { const p = STEDER[v]; return p ? [p.x + p.r + 34, p.y - p.r * 0.75] : [NORDLYS.x - 60, NORDLYS.y + 112]; };
@@ -93,7 +110,7 @@ if (type === "rust") bane(x, y, r, dim);
     }
 
     // ---------- Rommene i Nordlys. inn() er det som skjer når eleven går inn. Uten inn er rommet stengt. ----------
-    const deler = () => { const d = R.deler().filter((q) => q.kapittel === (R.flyr() ? 2 : 1)), n = d.filter((q) => q.funnet).length; return !R.flyr() ? `${n} av ${d.length} deler er funnet` : n < d.length ? "Nordlys kan fly!" : "Klar for å finne Sørlys"; };
+    const deler = () => { const d = R.deler().filter((q) => q.kapittel === (R.flyr() ? 2 : 1)), n = d.filter((q) => q.funnet).length; return !R.flyr() ? `${n} av ${d.length} deler er funnet` : R.motte() ? "Sørlys er funnet" : ["magnet", "planet"].every(R.verdenKlar) ? "Klar for å finne Sørlys" : "Nordlys kan fly!"; };
     const ROM = [
       { id: "motor", navn: "Motorrommet", x: 92, y: 200, b: 250, h: 175, under: deler, inn: () => H.logg("deler"), tegn(x, y) {
         IN.motor(c, flekk, x, y, R.deler().map((d) => d.funnet), R.flyr()); } },
@@ -130,10 +147,10 @@ if (type === "rust") bane(x, y, r, dim);
     function tegn(dt, modus, rolig) {
       const kart = modus === "meny" || modus === "skole"; tid += dt; if (modus === "meny" || modus === "skip") maal(kart ? "kart" : "skip", kart ? "rs-baner" : "rs-rom");
       const ny = venter.shift(); if (ny) { malte[ny.id] = LA.klode(ny.type, KLODE[ny.type][3].split(" ").map(Number), ny.N); nokkel = ""; }
-      const n = [kart, k, ox, oy, T.b, T.h, T.px, BANER.map((b) => (R.stengt(b) ? 0 : beste[b.id] ? 2 : 1)).join(""), R.deler().map((d) => +d.funnet).join(""), R.ukeStengt()].join();
+      const n = [kart, k, ox, oy, T.b, T.h, T.px, BANER.map((b) => (R.stengt(b) ? 0 : beste[b.id] ? 2 : 1)).join(""), R.deler().map((d) => +d.funnet).join(""), R.ukeStengt(), byggStengt(), !!LA.foto("vrakplanet"), !!LA.foto("sorlys-mork"), !!LA.foto("sorlys-lys")].join();
       if (n !== nokkel) { nokkel = n; lerret.width = T.lerret.width; lerret.height = T.lerret.height; c = lerret.getContext("2d"); (kart ? tegnKart : tegnSkip)(); c = G.c; }
       c.setTransform(1, 0, 0, 1, 0, 0); c.globalAlpha = 1; c.globalCompositeOperation = "source-over"; c.drawImage(lerret, 0, 0); enhet();
-      if (kart) { flytt(dt, rolig); const p = STEDER[mot]; if (p && !p.punkter && mot !== "uke" && !rolig) rute(p, "rgb(255 236 170 / .9)", 3, -tid * 30); draapen(skip.x, skip.y + (rolig ? 0 : 3 * Math.sin(tid * 1.7)), 4.6, skip.v, skip.fart > 45); }
+      if (kart) { flytt(dt, rolig); const p = STEDER[mot]; if (p && !p.punkter && mot !== "uke" && mot !== "egen" && !rolig) rute(p, "rgb(255 236 170 / .9)", 3, -tid * 30); draapen(skip.x, skip.y + (rolig ? 0 : 3 * Math.sin(tid * 1.7)), 4.6, skip.v, skip.fart > 45); }
       else for (const r of ROM) r.etter?.();
       const v = c.createRadialGradient(FLATE.kart.b / 2, 384, 420, FLATE.kart.b / 2, 384, 900); v.addColorStop(0, "rgb(2 4 14 / 0)"); v.addColorStop(1, "rgb(2 4 14 / .6)"); c.setTransform(T.px * k, 0, 0, T.px * k, ox * T.px, oy * T.px); c.fillStyle = v; c.fillRect(-ox / k, -oy / k, T.b / k, T.h / k);
     }
@@ -148,10 +165,11 @@ if (type === "rust") bane(x, y, r, dim);
       let ut = `<button type="button" class="rs-nordlys" id="rs-ombord" ${pos(NORDLYS.x, NORDLYS.y)}><span class="rs-navn"><b>Nordlys</b><small>Gå om bord</small></span></button>`;
       { const u = DRAAPE_UKE.uke(), p = STEDER.uke, g = beste[u.id], las = R.ukeStengt(), under = las || (g ? `${[0, 1, 2].map((i) => (g.st[i] ? "★" : "☆")).join("")} ${Sim.komma(L.sumUke(g), 2)} s` : "Nytt: ◆ +3");
         ut += `<div data-sted="uke"><button type="button" class="rs-klode rs-uke" data-uke="1" ${pos(p.x, p.y, p.r)}${las ? " disabled" : ""}><span class="rs-navn tett"><b>Ukens oppdrag</b><small>Uke ${u.nr}: ${DRAAPE_UKE.navn(u)}</small><small class="gul">${under}</small></span></button></div>`; }
+      { const p = STEDER.egen, las = byggStengt(); ut += `<div data-sted="egen"><button type="button" class="rs-klode rs-uke" data-bygg="1" ${pos(p.x, p.y, p.r)}${las ? " disabled" : ""}><span class="rs-navn tett"><b>Brettbyggeren</b><small>${las || "Lag brett og del dem"}</small></span></button></div>`; }
       for (const v of L.VERDENER) {
         const p = STEDER[v.id], alle = brett(v.id), apen = R.verdenApen(v.id), synlige = apen ? alle : alle.filter((b) => !R.stengt(b)), neste = alle.find((b) => !R.stengt(b) && !beste[b.id]);
         if (p.punkter) { ut += `<div role="group" aria-label="${v.navn}" data-sted="${v.id}"><div class="rs-navn fri" ${pos(1262, 305)}><b>${v.navn}</b><small>${v.om}</small></div>${alle.map((b) => node(b, p.punkter[b.id][0], p.punkter[b.id][1], b === neste)).join("")}</div>`; continue; }
-        const navn = `<b>${v.navn}</b><small>${v.om}${v.fag === "f2" ? " · Fysikk 2" : ""}</small>${apen ? `<small class="gul">★ ${alle.reduce((a, b) => a + antall(beste[b.id]?.st), 0)}/${3 * alle.length} <span class="rs-kr">◆ ${alle.reduce((a, b) => a + (beste[b.id]?.kry || 0), 0)}/${3 * alle.length}</span></small>` : H.laas(v)}`;
+        const navn = `<b>${v.navn}</b><small>${v.om}${v.fag === "f2" ? " · Fysikk 2" : ""}</small>${apen ? `<small class="gul">★ ${alle.reduce((a, b) => a + antall(beste[b.id]?.st), 0)}/${3 * alle.length} <span class="rs-kr">◆ ${alle.reduce((a, b) => a + (beste[b.id]?.kry || 0), 0)}/${3 * alle.length}</span></small>` : H.laas(v)}${R.manglerUtstyr(v).map((u) => `<small>Utstyr: ${u.navn.toLowerCase()}</small>`).join("")}`;
         const nr = synlige.map((b, i) => { const a = Math.PI * (0.5 - 0.29 * (i - (synlige.length - 1) / 2)); return node(b, p.x + Math.cos(a) * p.r * 1.12, p.y + Math.sin(a) * p.r * 1.12, b === neste); }).join("");
         ut += `<div role="group" aria-label="${v.navn}" data-sted="${v.id}">${apen ? (H.nesteOkt(v) && !R.oktIdag(v.id) ? `<button type="button" class="rs-klode rs-laas" data-okt="${v.id}" ${pos(p.x, p.y, p.r)}><span class="rs-navn">${navn}<small class="gul">${H.nesteOkt(v)}</small></span></button>` : `<div class="rs-klode" ${pos(p.x, p.y, p.r)}><span class="rs-navn">${navn}${H.nesteOkt(v) ? `<small>${H.nesteOkt(v)}</small>` : ""}</span></div>`) : `<button type="button" class="rs-klode rs-laas" data-verden="${v.id}" ${pos(p.x, p.y, p.r)}><span class="rs-navn${synlige.length ? "" : " tett"}">${navn}</span></button>`}${nr}</div>`;
       }
@@ -165,7 +183,7 @@ if (type === "rust") bane(x, y, r, dim);
     function finnFram() { maal("kart", "rs-baner"); const m = $("rs-meny"), p = STEDER[mot] || NORDLYS; m.scrollLeft = p.x * k - m.clientWidth / 2; m.scrollTop = p.y * k - m.clientHeight / 2; }
     const hvor = (e) => { const v = e.target.closest?.("[data-sted]")?.dataset.sted; if (v) mot = v; };
     $("rs-baner").addEventListener("pointerover", hvor); $("rs-baner").addEventListener("focusin", hvor);
-    $("rs-baner").addEventListener("click", (e) => { const b = e.target.closest("button"); if (b?.dataset.uke) o.velg(DRAAPE_UKE.bane()); else if (b?.dataset.verden || b?.dataset.okt) H.skole(b.dataset.verden || b.dataset.okt); else if (b?.dataset.i) o.velg(BANER[+b.dataset.i]); });
+    $("rs-baner").addEventListener("click", (e) => { const b = e.target.closest("button"); if (b?.dataset.uke) o.velg(DRAAPE_UKE.bane()); else if (b?.dataset.bygg) o.bygg(); else if (b?.dataset.verden || b?.dataset.okt) H.skole(b.dataset.verden || b.dataset.okt); else if (b?.dataset.i) o.velg(BANER[+b.dataset.i]); });
     $("rs-rom").addEventListener("click", (e) => { const r = ROM.find((q) => q.id === e.target.closest("button")?.dataset.rom); r?.inn?.(); });
     return { tegn, visKart, visSkip, finnFram, ROM };
   }

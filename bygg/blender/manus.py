@@ -77,6 +77,19 @@ FILMER = {
  ("pilot", "Dråpen kobler fra, svinger rundt og tenner motoren. Nordlys blir liten bak den.", "", "Det er du som er piloten.", "You are the pilot."),
  ("maanen", "Dråpen faller mot månen. Jorda står opp over horisonten. Tittelen kommer fram.", "", "På månen under oss ligger et gammelt lager. Land forsiktig. Hver dråpe teller.", "On the moon below us, there is an old depot. Land gently. Every drop counts."),
  ]),
+"sorlys": dict(
+ tittel="Siste dråpe: sluttfilmen", fag="Spillet", side="spill/siste-draape",
+ sporsmal="",
+ ide="Slutten på historien i Siste dråpe. Vises når alle verdenene i Fysikk 2 er klare. Samme skip, stemme og stil som introfilmen.",
+ scener=[
+ ("moerkt", "Sørlys ligger mørkt og stille foran en planet med sørlys rundt polen.", "", "Etter stormen ligger Sørlys helt i mørket.", "After the storm, Sørlys lies in complete darkness."),
+ ("tennes", "Kameraet følger skroget mens vinduene tennes ett etter ett. Til slutt lyser stripa og navnet kommer fram.", "", "Så kommer strømmen tilbake. Vindu etter vindu tennes.", "Then the power returns. Window after window lights up."),
+ ("mote", "Nordlys glir inn ved siden av Sørlys.", "", "Nordlys legger seg ved siden av. Mannskapet på Sørlys har ikke sett et annet skip på fjorten år.", "Nordlys pulls up alongside. The crew of Sørlys has not seen another ship in fourteen years."),
+ ("hender", "To astronauter svever mot hverandre mellom skipene, til hendene møtes.", "", "Ingen sier noe på en lang stund. Så snakker alle på én gang.", "No one says anything for a long while. Then everyone talks at once."),
+ ("plata", "Kapteinen på Sørlys legger hånda på titanplata i skroget til Nordlys. Pila og ordet «hjem» er risset inn.", "", "Kapteinen kjenner igjen plata i skroget. «Den pila risset jeg inn. Jeg håpet at noen skulle følge den.»", "The captain recognises the plate in the hull. \"I carved that arrow. I hoped that someone would follow it.\""),
+ ("avreise", "Motorene på begge skipene tennes. Dråpen flyr foran.", "", "Nå setter vi kursen hjem, to skip side om side. Dråpen flyr først.", "Now we set course for home, two ships side by side. Dråpen flies first."),
+ ("hjemover", "Skipene blir små og flyr mot en liten, blå prikk. Tittelen kommer fram.", "", "Takk for turen, pilot.", "Thank you for the journey, pilot."),
+ ]),
 }
 import manus_f1, manus_ekstra, manus_f2, manus_f3
 FILMER.update(manus_f1.FILMER); FILMER.update(manus_ekstra.FILMER); FILMER.update(manus_f2.FILMER); FILMER.update(manus_f3.FILMER)   # filmene fra Fysikk 1 står i en egen fil

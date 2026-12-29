@@ -7,26 +7,29 @@ import jord_stoff as J
 from film_stjerne import Glod
 STRIPE = ((.014, .65, .32), (.037, .74, 1.0), (.10, .20, 1.0), (.46, .10, 1.0))
 def gruppe(s, sted=(0, 0, 0), vri=(0, 0, 0)): o = s.nytt("gruppe", None); o.location = sted; o.rotation_euler = [math.radians(a) for a in vri]; return o
-def nordlys(s, g, motor=1.0, lys=1.0, hull=False, luke=0.0):
-    """100 m langt med nesa mot +x. Vi ser det fra −y."""
-    H = dict(stripe=[], flammer=[], dorer=[], ruter=[])
-    skrog = s.stoff((.50, .55, .68), .55, .34); morkt = s.stoff((.045, .055, .12), .6, .4); fin = s.stoff((.025, .11, .47), .3, .35); pr = [(0, -46.2), (9.2, -46.2), (10, -45)] + [(10 + 1.5 * (i / 10), -45 + 63 * i / 10) for i in range(1, 11)]
+def nordlys(s, g, motor=1.0, lys=1.0, hull=False, luke=0.0, navn="NORDLYS", farger=STRIPE, skrogf=(.50, .55, .68), finnef=(.025, .11, .47), hver=False):
+    """100 m langt med nesa mot +x. Vi ser det fra −y. Med hver=True har hvert vindu sitt eget lys (H["hver"]: x og styrken)."""
+    H = dict(stripe=[], flammer=[], dorer=[], ruter=[], hver=[])
+    skrog = s.stoff(skrogf, .55, .34); morkt = s.stoff((.045, .055, .12), .6, .4); fin = s.stoff(finnef, .3, .35); pr = [(0, -46.2), (9.2, -46.2), (10, -45)] + [(10 + 1.5 * (i / 10), -45 + 63 * i / 10) for i in range(1, 11)]
     pr += [(q[1], q[0]) for t in np.linspace(.04, 1, 26) for q in [((1 - t) ** 2 * 18 + 2 * t * (1 - t) * 42 + t * t * 51, (1 - t) ** 2 * 11.5 + 2 * t * (1 - t) * 10 + 0)]]; rad = lambda x: float(np.interp(x, [q[1] for q in pr], [q[0] for q in pr])); s.dreid(pr, skrog, 128, forelder=g, akse="x")
     for x in (-30, -12, 8, 26): s.ror([(x, rad(x) * 1.001 * math.cos(a), rad(x) * 1.001 * math.sin(a)) for a in np.linspace(0, 2 * math.pi, 96, endpoint=False)], .10, morkt, True, forelder=g)
     def paa(x, v, u=0.0): r = rad(x) + u; return (x, -r * math.cos(v), r * math.sin(v))   # punkt på skroget, v = 0 rett mot oss
     for side in (1, -1):   # nordlysstripa
         m = bpy.data.materials.new("stripe"); m.use_nodes = True; l = m.node_tree.links; n = m.node_tree.nodes; n.clear(); k, sp, mr, r, e, ut = (n.new("ShaderNode" + q) for q in ("TexCoord", "SeparateXYZ", "MapRange", "ValToRGB", "Emission", "OutputMaterial")); l.new(k.outputs["Object"], sp.inputs[0]); l.new(sp.outputs[0], mr.inputs[0]); mr.inputs[1].default_value = -45; mr.inputs[2].default_value = 45; l.new(mr.outputs[0], r.inputs[0]); el = r.color_ramp.elements; el.new(.33); el.new(.66)
-        for q, (p_, f) in zip(el, zip((0, .33, .66, 1), STRIPE)): q.position = p_; q.color = (*f, 1)
+        for q, (p_, f) in zip(el, zip((0, .33, .66, 1), farger)): q.position = p_; q.color = (*f, 1)
         l.new(r.outputs[0], e.inputs[0]); e.inputs[1].default_value = .25 + 1.5 * lys; H["stripe"].append(e.inputs[1]); l.new(e.outputs[0], ut.inputs[0]); p, f = [], []
         for x in np.linspace(-45, 46, 120):
             for v in (-.50, -.33): q = paa(x, v, .08); p.append((q[0], q[1] * side, q[2]))
         s.flate(p, [(2 * i, 2 * i + 1, 2 * i + 3, 2 * i + 2) for i in range(119)], m, forelder=g)
     vindu, slukt = s.lys_stoff((1, .72, .32), 2.6 * lys), s.stoff((.03, .035, .06), .2, .2)
     H["vindu"] = next(q for q in vindu.node_tree.nodes if q.type == "EMISSION").inputs[1]
+    def rute(x):
+        if not hver: return vindu
+        m = s.lys_stoff((1, .72, .32), 2.6 * lys); H["hver"].append((x, next(q for q in m.node_tree.nodes if q.type == "EMISSION").inputs[1])); return m
     for i in range(15):
-        x = -39 + i * 4.6; m = vindu if i % 4 != 3 else slukt; c = Vector(paa(x, .34, .03)); n = Vector((0, c.y, c.z)).normalized(); a, b = Vector((1, 0, 0)), n.cross(Vector((1, 0, 0))); q = [c + (a * math.cos(w) + b * math.sin(w)) * .95 + n * .05 for w in np.arange(24) * 2 * math.pi / 24]; s.flate(q, [tuple(range(24))], m, forelder=g); s.ror(q, .16, morkt, True, forelder=g)
+        x = -39 + i * 4.6; m = rute(x) if i % 4 != 3 else slukt; c = Vector(paa(x, .34, .03)); n = Vector((0, c.y, c.z)).normalized(); a, b = Vector((1, 0, 0)), n.cross(Vector((1, 0, 0))); q = [c + (a * math.cos(w) + b * math.sin(w)) * .95 + n * .05 for w in np.arange(24) * 2 * math.pi / 24]; s.flate(q, [tuple(range(24))], m, forelder=g); s.ror(q, .16, morkt, True, forelder=g)
     s.boks((24, 9, 4.6), (-4, 0, 13.0), s.stoff((.17, .21, .34), .5, .35), 1.6, g)   # broa
-    for i in range(6): s.boks((2.2, .3, 1.7), (-12.4 + i * 3.4, -4.5, 13.3), vindu, 0, g)
+    for i in range(6): s.boks((2.2, .3, 1.7), (-12.4 + i * 3.4, -4.5, 13.3), rute(-12.4 + i * 3.4), 0, g)
     fr = s.stoff((.006, .03, .13), .2, .08, .15, (.05, .2, .6))   # frontruta
     p, f = [], []
     for x in np.linspace(35, 46.5, 14):
@@ -40,7 +43,7 @@ def nordlys(s, g, motor=1.0, lys=1.0, hull=False, luke=0.0):
                 for rr, L, fa, al in ((2.7, 42, (.05, .22, 1), .10), (2.0, 30, (.12, .42, 1), .22), (1.2, 19, (.5, .85, 1), .65)): H["flammer"].append(s.dreid([(rr * (1 - t) ** .8 * (1 + .25 * math.sin(3 * t)), -51 - L * motor * t) for t in np.linspace(0, 1, 18)], s.lys_stoff(fa, 1.0, al), 32, (0, y, z), g, akse="x"))
     for vinkel in (90, -90, 0, 180):   # finnene
         w = math.radians(vinkel); u = (math.cos(w), math.sin(w)); q = [(-40, 9), (-47, 22), (-34, 22), (-19, 10)]; t = (-u[1] * .5, u[0] * .5); s.flate([(x, u[0] * r + k * t[0], u[1] * r + k * t[1]) for k in (-1, 1) for x, r in q], [(3, 2, 1, 0), (4, 5, 6, 7), (0, 1, 5, 4), (1, 2, 6, 5), (2, 3, 7, 6), (3, 0, 4, 7)], fin, forelder=g)
-    t = bpy.data.curves.new("navn", "FONT"); t.body = "NORDLYS"; t.size = 6.6; t.align_x = "CENTER"; t.align_y = "CENTER"; t.shear = .25; t.extrude = .05; t.offset = .10; t.font = bpy.data.fonts.load("/System/Library/Fonts/Supplemental/Arial Black.ttf"); o = s.nytt("navn", t, s.stoff((.012, .02, .085), .2, .4), g); o.location = (9, -11.62, -.2); o.rotation_euler = (math.radians(90), 0, 0)
+    t = bpy.data.curves.new("navn", "FONT"); t.body = navn; t.size = 6.6; t.align_x = "CENTER"; t.align_y = "CENTER"; t.shear = .25; t.extrude = .05; t.offset = .10; t.font = bpy.data.fonts.load("/System/Library/Fonts/Supplemental/Arial Black.ttf"); o = s.nytt("navn", t, s.stoff((.012, .02, .085), .2, .4), g); o.location = (9, -11.62, -.2); o.rotation_euler = (math.radians(90), 0, 0)
     # Luka i buken: mørk åpning, varmt lys og to dører som glir fra hverandre
     if luke: s.boks((20, 11, .4), (-5, 0, -11.2), s.stoff((.02, .015, .01), 0, .8, 1.6, (1, .55, .18)), 0, g); [s.boks((.7, 11.6, .9), (x, 0, -11.35), s.lys_stoff((1, .62, .12), 2.2), .1, g) for x in (-15.3, 5.3)]
     for m in (-1, 1): H["dorer"].append((m, s.boks((10.2, 11.4, .5), (-5 + m * (5.1 + 10 * luke), 0, -11.3), s.stoff((.09, .11, .20), .6, .4), .12, g)))

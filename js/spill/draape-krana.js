@@ -32,6 +32,14 @@
       tabell: (p) => [["Massen til tønna, m", KG(p.m)], G(p), ["Lengden på vaieren, L", `${T_(p.L)} m`], ["Fallet ned til plattformen, H", `${T_(p.H)} m`], ["Vannrett til plattformen, x", `${T_(p.x)} m`]],
       hint: "Farten i det laveste punktet kommer fra energibevaring. Derfra er det et vannrett kast: konstant fart bortover og fritt fall nedover.",
       svar: { stille: "Tønna ble ikke løftet.", ok: "Tønna landet på plattformen, men ikke midt på." }, m: (s) => (s.svar.feil / 100) * s.p.x, felt: (p) => [-9.5, 16.5, -3, p.H + p.L + 1.4] },
+    kran7: { last: "spolen", om: "Generatoren til Sørlys skal prøves. Slipp spolen fra riktig høyde, så spenningen blir akkurat stor nok idet den går inn i magnetfeltet. Da måler voltmeteret.", hva: "Høyden over kanten av feltet", hold: "Hold inne: løft spolen. Slipp når høyden er riktig", vis: (v) => `Høyde ${T_(v)} m`,
+      tabell: (p) => [["Massen til spolen, m", KG(p.m)], G(p), ["Antall vindinger, N", p.n], ["Magnetisk flukstetthet, B", `${T_(p.B, 2)} T`], ["Bredden på spolen, L", `${T_(p.L)} m`], ["Spenningen som trengs, ε", `${p.U} V`]],
+      hint: "Bare den nederste kanten av spolen er i feltet når den går inn. Hvor stor spenning blir indusert i én vinding, og i N vindinger? Finn farten først, og så høyden.",
+      svar: { stille: "Spolen ble ikke løftet.", kort: "Spenningen ble for lav.", langt: "Spenningen ble for høy, og sikringen gikk.", ok: "Spenningen var nesten riktig." }, felt: () => [-9, 9, -4.6, 13.4] },
+    kran8: { last: "loddet", om: "Is har tettet røret til vanntanken. Varm opp loddet og senk det ned, så smelter det akkurat all isen. All varmen går til isen, og både loddet og vannet er 0 °C til slutt.", hva: "Temperaturen til loddet", hold: "Hold inne: varm opp. Slipp når temperaturen er riktig", vis: (v) => `${T_(v, 0)} °C`,
+      tabell: (p) => [["Massen til loddet, m₁", KG(p.m1)], [`Varmekapasiteten til ${{ 450: "stål", 900: "aluminium", 390: "kopper" }[p.c1]}, c₁`, `${p.c1} J/(kg·K)`], ["Massen til isen, m₂", KG(p.m2)], ["Temperaturen i isen", `${T_(p.T, 0)} °C`], ["Varmekapasiteten til is, c₂", "2100 J/(kg·K)"], ["Smeltevarmen, l", "334 kJ/kg"]],
+      hint: "Isen må først varmes opp til 0 °C, og så må den smelte. Hvor mye energi trengs til sammen? Loddet gir fra seg like mye når det kjøles ned til 0 °C.",
+      svar: { stille: "Loddet ble ikke varmet opp.", kort: "Loddet ble kaldt før all isen hadde smeltet.", langt: "Loddet var for varmt. Isen smeltet, men vannet begynte å koke.", ok: "Røret er åpent, men temperaturen var ikke helt riktig." }, felt: () => [-9, 9, -4.6, 11.4] },
   };
 
   function lag(o) {   // o: { T, R, beste, regn, rolig, lagreBeste(), sett(modus), ut(), medLyd(f) }
@@ -114,6 +122,7 @@
       kran1: (d, p, [x0, x1]) => I.gulv(d, x0 - 20, x1 + 20, -N), kran2: (d, p, [x0, x1]) => I.gulv(d, x0 - 20, x1 + 20, -1),
       kran3(d, p, [x0, x1]) { I.gulv(d, x0 - 20, x1 + 20, -N); I.blokk(d, 1.6, 2, x1 + 20, 40, "bunn"); I.blokk(d, 17.5, -N, 40, 60); },
       kran4(d, p, [x0, x1]) { I.gulv(d, x0 - 20, x1 + 20, -N); I.blokk(d, 17, -N, 40, 60); },
+      kran7(d, p, [x0, x1]) { I.gulv(d, x0 - 20, x1 + 20, -3.6); }, kran8(d, p, [x0, x1]) { I.gulv(d, x0 - 20, x1 + 20, -3.2); },
       kran6(d, p, [x0]) { I.gulv(d, x0 - 20, 0.8, p.H - N, 60); I.gulv(d, p.x - Math.max(1.2, p.x * 0.1) - 0.4, p.x + 60, -N); },
     };
     const SCENE = {
@@ -151,6 +160,26 @@
       kran6(s, [x0]) {
         const { H: fall, x: m } = s.p, halv = Math.max(1.2, m * 0.1), y = fall - N; maalplate(m, -N, halv); bjelke(x0 - 20, 3, s.vy0); vogn(0, s.vy0); mal(0, -N - 1.1, m, -N - 1.1, `x = ${T_(m)} m`); mal(1.6, -N, 1.6, y, `H = ${T_(fall)} m`);
         strek("rgb(127 231 255 / .35)", 0.05, [-9, fall], [0, fall]); if (s.verdi > 0.2 && !s.sluppet) strek("rgb(127 231 255 / .6)", 0.06, [s.lx, s.ly], [s.lx, fall]); if (!s.sluppet) tau(s); else vaier(0, s.vy0, 0.4 * Math.sin(T.tid * 3), s.vy0 - 5); last("kran6", s.lx, s.ly, s.sluppet ? 0 : s.a); return s.sluppet ? null : [s.lx, s.ly + 1.7];
+      },
+      kran7(s, [x0, x1]) {   // spolen faller ned i feltet, som går inn i skjermen fra magnetpolen bak
+        const fri = s.fase === "gaar" || s.fase === "ferdig", inne = s.svar ? 2.7 * (1 - Math.exp(-2.4 * etterpaa)) : 0, y = s.ly + N - inne, u = s.svar?.ok ? 1 : s.svar && s.svar.grunn !== "stille" ? 0.6 : 0, puls = u * Math.max(0, 1 - etterpaa / 2.5);
+        boks(-3.5, -3.6, 7, 3.6, 0.1, "#28407a"); c.fillStyle = "rgb(120 170 255 / .12)"; c.fillRect(-3.4, -3.6, 6.8, 3.6); c.strokeStyle = "rgb(165 200 255 / .65)"; c.lineWidth = 0.08; for (let a = -2.8; a < 3; a += 1.12) for (let b = -3; b < -0.2; b += 1.05) { c.beginPath(); c.moveTo(a - 0.2, b - 0.2); c.lineTo(a + 0.2, b + 0.2); c.moveTo(a - 0.2, b + 0.2); c.lineTo(a + 0.2, b - 0.2); c.stroke(); }
+        c.setLineDash([0.4, 0.3]); strek("#a5c8ff", 0.08, [-5.6, 0], [3.4, 0]); c.setLineDash([]); for (const m of [-1, 1]) { boks(m > 0 ? 3.4 : -4.8, -3.6, 1.4, 3.6, 0.12, "#46537f"); boks(m > 0 ? 3.4 : -4.8, -0.35, 1.4, 0.35, 0.05, "#c7d2ee"); } skriv("B", -5.4, -1.8, "#a5c8ff");
+        bjelke(x0 - 20, x1 + 20, 11.4); vogn(0, 11.4); if (!fri) vaier(0, 11.3, 0, y + N + 0.1); else vaier(0, 11.3, 0.3 * Math.sin(T.tid * 3), 10); if (s.verdi > 0.15) mal(-1.9, 0, -1.9, s.fase === "ferdig" ? s.verdi : s.ly, "");
+        // Ledningen til voltmeteret følger spolen
+        c.strokeStyle = "#e4572e"; c.lineWidth = 0.09; c.beginPath(); c.moveTo(0.8, y); c.quadraticCurveTo(4.5, Math.min(y, 1) - 1.5, 6.1, 1.6); c.stroke(); boks(5.1, -3.6, 3, 5.6, 0.2, "#2a3356"); boks(5.4, -0.1, 2.4, 1.8, 0.12, "#eef3ff"); const vis = s.svar && s.U ? s.U : 0, vi = Math.PI * (0.9 - 0.8 * Math.min(1, vis / (s.p.U * 1.6))); strek("#7dffb2", 0.12, [6.6 + 0.85 * Math.cos(Math.PI * 0.4), 0.15 + 0.85 * Math.sin(Math.PI * 0.4)], [6.6 + 1.2 * Math.cos(Math.PI * 0.4), 0.15 + 1.2 * Math.sin(Math.PI * 0.4)]); strek("#b3263f", 0.09, [6.6, 0.15], [6.6 + 1.15 * Math.cos(vi), 0.15 + 1.15 * Math.sin(vi)]); skriv(s.svar && s.U ? `${Sim.tall(s.U, 3)} V` : "0 V", 6.6, -0.9);
+        for (let i = 0; i < 3; i++) lys(5.8 + i * 0.8, -2.3, 0.9, u ? "255 214 120" : "90 110 160", u ? 0.9 : 0.25); last("kran7", 0, y); if (puls) lys(0, y - N, 2.6, "120 210 255", puls); return fri ? null : [2, y, "left"];
+      },
+      kran8(s, [x0, x1]) {   // loddet smelter seg ned gjennom isen i røret
+        const H = 2.6, d = Math.min(1, s.dyp) * H, y = s.ly + N - d, varm = s.verdi * (s.dyp ? Math.max(0, s.kald ?? 1) : 1), u = Math.min(1, varm / 620), bunn = -H, over = s.dyp > 1;
+        bjelke(x0 - 20, x1 + 20, 9.8); vogn(0, 9.8); vaier(0, 9.7, 0, y + N);
+        for (const m of [-1, 1]) boks(m > 0 ? 1.35 : -1.75, bunn - 0.6, 0.4, H + 1.5, 0.05, "#6d7ba9"); c.fillStyle = "#0b1024"; c.fillRect(-1.35, bunn - 0.6, 2.7, 0.6); const g = c.createLinearGradient(-1.35, 0, 1.35, 0); g.addColorStop(0, "#d9f3ff"); g.addColorStop(0.5, "#8fcdee"); g.addColorStop(1, "#5aa2d2");
+        c.fillStyle = "rgb(60 140 220 / .75)"; c.fillRect(-1.35, -d, 2.7, d); c.fillStyle = g; c.fillRect(-1.35, bunn, 2.7, H - d); strek("rgb(255 255 255 / .6)", 0.06, [-0.9, bunn + 0.2], [-0.5, bunn + (H - d) * 0.5], [-0.9, bunn + (H - d) * 0.85]); mal(-2.6, bunn, -2.6, 0, ""); skriv(s.dyp >= 0.97 ? "smeltet" : "is", -3.1, -H / 2, "#bfe9ff");
+        // Ovnen: glør rundt loddet mens det varmes
+        if (s.ly > 5.9 && s.verdi > 0) for (const m of [-1, 1]) for (let i = 0; i < 4; i++) { boks(m * 1.55 - 0.12, y - 0.75 + i * 0.42, 0.24, 0.24, 0.06, "#ff7a3d", 0.04); lys(m * 1.55, y - 0.63 + i * 0.42, 0.6, "255 120 50", 0.4 + 0.5 * u); }
+        last("kran8", 0, y); c.save(); c.globalAlpha = Math.min(0.85, u * 1.25); boks(-0.95, y - N, 1.9, 1.35, 0.12, `rgb(255 ${Math.round(70 + 150 * u)} ${Math.round(30 + 70 * u)})`, 0); c.restore(); if (u > 0.05) lys(0, y - 0.15, 2.4, "255 130 50", 0.75 * u);
+        if ((s.fase === "gaar" && s.dyp > 0 || over && s.fase === "ferdig" && etterpaa < 3) && Math.random() < 0.5) T.partikkel({ x: (Math.random() - 0.5) * 2.4, y: 0.1, vx: (Math.random() - 0.5) * 0.6, vy: 1.4 + 1.5 * Math.random(), liv: 1 + Math.random(), r: 0.22, type: "royk", brems: 0.6 });
+        return s.ly > 0 ? [1.9, y, "left"] : null;
       },
     };
     function bilde(dt) {

@@ -41,13 +41,13 @@ for (const [b, vp] of [[ned, [[0, -1, 0]]], [fjell, [[107, 60, 12], [107, -1, 0]
 for (const b of BANER) for (const [x, y] of b.krystaller) sjekk(!D.punkter({ x, y: y - D.TYNGDEPUNKT, vinkel: 0 }).some(([u, v]) => b.terreng.some((t) => D.inni(t, u, v))), `${b.id}: krystallen i (${x}, ${y}) sitter for nær fjellet`);
 
 // Alle krystallene går an å få. draape-flyginger.json er tasteopptak som datamaskinen har søkt seg fram til: v, h og g er venstre, høyre og gass,
-// - er ingen taster, og tallet er antall 1/60 s. Endres en bane, må den kanskje søkes på nytt.
+// - er ingen taster, og tallet er antall 1/60 s. !program:verdi:helling er et program fra regnepanelet. Endres en bane, må den kanskje søkes på nytt.
 const les = (fil) => { const f = path.join(ROT, "bygg/tester", fil); return fs.existsSync(f) ? JSON.parse(fs.readFileSync(f, "utf8")) : null; }, per = Math.round(1 / 60 / DT);
 const opptak = les("draape-flyginger.json");
 for (const b of BANER) {
   const s = D.ny(b);
-  for (const [, k, n] of (opptak[b.id] || "").matchAll(/([vhg]+|-)(\d+)/g)) for (let i = 0; i < n * per && s.status !== "landet" && s.status !== "krasj"; i++) D.steg(b, s, { venstre: k.includes("v"), hoyre: k.includes("h"), gass: k.includes("g") });
-  resultat(b, s); sjekk(s.status === "landet" && s.krystaller.every(Boolean), `${b.id}: opptaket gir ${s.status} ${s.grunn || ""} og ${s.krystaller.filter(Boolean).length} krystaller`);
+  for (const [, type, verdi, phi, k, n] of (opptak[b.id] || "").matchAll(/!([a-z]+):([\d.]+)(?::(-?[\d.]+))?|([vhg]+|-)(\d+)/g)) if (type) { D.sett(s, type, +verdi, b, +(phi || 0)); fly(b, s, (q) => (q.program ? ro : null)); } else for (let i = 0; i < n * per && s.status !== "landet" && s.status !== "krasj"; i++) D.steg(b, s, { venstre: k.includes("v"), hoyre: k.includes("h"), gass: k.includes("g") });
+  fly(b, s, () => ro); resultat(b, s); sjekk(s.status === "landet" && s.krystaller.every(Boolean), `${b.id}: opptaket gir ${s.status} ${s.grunn || ""} og ${s.krystaller.filter(Boolean).length} krystaller`);
 }
 
 // Riktig regning gir tre stjerner på alle banene. Planene er fasit og ligger bare lokalt (repoet er offentlig): [[program, verdi, helling], ...]
@@ -71,6 +71,12 @@ else for (const b of BANER) {
   b = B.bane2; s = D.ny(b); const E = (q) => (q.vx ** 2 + q.vy ** 2) / 2 - (D.GAMMA * 3e14) / Math.hypot(q.x, q.y + D.TYNGDEPUNKT), e0 = E(s); til(b, s, (q) => q.t > 60); naer(E(s) / e0, 1, 1e-4, "energien etter to runder");
   b = { ...B.gruve1, terreng: [], plasser: [], g: 0 }; s = D.ny(b); s.vx = s.vy = 0; s.last.vy = 0; s.last.vx = 5; const K = (q) => 500 * (q.vx ** 2 + q.vy ** 2) + 200 * (q.last.vx ** 2 + q.last.vy ** 2), k0 = K(s); til(b, s, (q) => q.t > 10); naer(K(s) / k0, 1, 0.01, "energien til lasta i tauet"); naer(1000 * s.vx + 400 * s.last.vx, 2000, 0.01, "bevegelsesmengden til skipet og lasta");
   b = { ...B.storm1, terreng: [], plasser: [], felt: [-100, 100, -5000, 200] }; s = D.ny(b); til(b, s, (q) => q.t > 20); naer(-s.vy, Math.sqrt(2500 / 10), 0.01, "terminalfarten til skipet");
+  // Magnetbremsen: farten går mot mgR/(BL)², og på skinnene er farten avhengig av strekningen: Δv = −(BL)²s/(mR). Energien skipet mister, er den Sørlys får.
+  b = { ...B.vrak1, terreng: [], plasser: [], felt: [-100, 100, -5000, 200] }; for (const R of [2, 3.6]) { s = D.ny(b); D.sett(s, "motstand", R, b); til(b, s, (q) => q.t > 40); naer(-s.vy, (1000 * b.g * R) / (b.skinner.B * b.skinner.L) ** 2, 0.01, `farten i magnetbremsen med ${R} ohm`); }
+  s = D.ny(b); til(b, s, (q) => q.y < 0); naer(-s.vy, Math.sqrt(100 + 2 * b.g * 165), 0.05, "uten resistans bremser ikke feltet");
+  b = B.vrak2; s = D.ny(b); D.sett(s, "motstand", 12, b); D.sett(s, "fart", 14, b); til(b, s, (q) => q.status !== "flyr"); naer(s.vx, 14 - (30 ** 2 * 80) / (1000 * 12), 0.01, "farten ved dokken"); naer(s.strom, 500 * (14 ** 2 - s.vx ** 2), 20, "energien til Sørlys");
+  // Isen: tida er (cmΔT + lm)/P, og motoren løfter ikke skipet
+  for (const id of ["is1", "is2"]) { b = B[id]; const is = b.plasser[0].is, m = is.m || is.V * is.rho, t = (m * (2100 * -is.T + 334000)) / 4e7; s = D.ny(b); D.sett(s, "varm", 0.95 * t, b); til(b, s, (q) => !q.program); sjekk(s.status === "staar" && s.smeltet === 0, `${id}: isen smeltet på for kort tid`); s = D.ny(b); D.sett(s, "varm", 1.2 * t, b); til(b, s, (q) => q.status === "flyr"); naer(s.t, t, 0.02 * t, `${id}: smeltetida`); }
 }
 
 // Formlene i grafen og spillet gir samme bevegelse, også med feil svar og fra andre tilstander

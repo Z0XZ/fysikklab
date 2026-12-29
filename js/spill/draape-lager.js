@@ -5,7 +5,7 @@
 // oppgaver fra oppgavegeneratoren åpner det første brettet, økt 2 det andre og økt 3 løftet i krana, og brettet må være klart før neste økt.
 // Bare én økt teller per dag, så spillet varer og øvingen blir spredt ut over tid.
 // I testfasen kan eleven ta så mange økter hen vil for å åpne verdener, men treningen går fortsatt bare én gang per dag. Sett TESTFASE til false når spillet publiseres.
-// Krystaller: 3 på hvert brett (høyeste antall i én landing teller) og 2 for hver økt. De brukes i hangaren, til utseende og til utstyr (UTSTYR). Bonusbrettene åpnes av
+// Krystaller: 3 på hvert brett (høyeste antall i én landing teller) og 2 for hver økt. De brukes i hangaren, til utseende og til utstyr (UTSTYR), som også krever beståtte regneprøver. Bonusbrettene åpnes av
 // krystallene som er funnet på brettene, og de blir ikke stengt når krystallene brukes opp.
 // Krana: ett løft for hver verden, som åpnes når alle brettene i verdenen er klart. Stjernene fra krana gir ett krystall hver, men teller ikke når
 // verdener og bonusbrett åpnes.
@@ -18,8 +18,8 @@
   "use strict";
   const TESTFASE = true;
   const OKTER = 3, PER_OKT = 3, LONN = 2;
-  const STJERNEKRAV = [4, 7, 10, 13, 16];   // stjerner for å åpne den første, andre, tredje … verdenen
-  const BONUSKRAV = { ekstra1: 9, ekstra2: 18, ekstra3: 27 };   // krystaller funnet på brettene
+  const STJERNEKRAV = [7, 11, 15, 20, 25, 30, 35];   // stjerner for å åpne den første, andre, tredje … verdenen, 58–73 % av det som kan være samlet da
+  const BONUSKRAV = { ekstra1: 18, ekstra2: 30, ekstra3: 42 };   // krystaller funnet på brettene
   // Malene fra oppgavegeneratoren i hver økt. Endres en mal-id her, må den finnes i js/oppgaver/f1-*.js eller f2-*.js.
   const VERDENER = [
     { id: "maanen", navn: "Månen", om: "Newtons 2. lov og energi", fag: "f1" },
@@ -28,6 +28,8 @@
     { id: "rommet", navn: "Romstasjonen", om: "Bevegelsesmengde", fag: "f1", okter: [["im1", "st1", "im2"], ["st2", "st3", "im4"], ["st4", "st5", "st2"]] },
     { id: "magnet", navn: "Magnethula", om: "Elektriske og magnetiske felt", fag: "f2", okter: [["hom1", "hom2", "mk1"], ["hom4", "mk3", "mk5"], ["hom3", "mk4", "mk3"]] },
     { id: "planet", navn: "Rundt planeten", om: "Gravitasjon", fag: "f2", okter: [["gl1", "gl2", "sa1"], ["sa2", "sa3", "ge2"], ["ge3", "ge4", "sa3"]] },
+    { id: "isen", navn: "Isplaneten", om: "Varme og smelting", fag: "f1", okter: [["vk1", "fa1", "vk2"], ["fa2", "vk3", "vk4"], ["fa1", "fa2", "tl1"]] },
+    { id: "vrak", navn: "Vraket", om: "Induksjon", fag: "f2", okter: [["in1", "in2", "mk1"], ["in3", "in2", "in4"], ["in4", "in3", "in2"]] },
     { id: "ekstra", navn: "Ukjent område", om: "Finn krystaller på brettene" },
   ];
   const VERDEN = Object.fromEntries(VERDENER.map((v) => [v.id, v]));
@@ -52,16 +54,28 @@
       { id: "ingen", navn: "Ingen", pris: 0 }, { id: "flagg", navn: "Norsk flagg", pris: 3 }, { id: "stjerne", navn: "Stjerne", pris: 3 }, { id: "lyn", navn: "Lyn", pris: 4 },
       { id: "tenner", navn: "Haitenner", pris: 6 }, { id: "krone", navn: "Krone", pris: 12 } ] },
   ];
-  // Utstyr: id er programmet i regnepanelet (se draape.js). Alle brettene kan klares uten, men ikke med alle stjernene. Læreren åpner utstyret
-  // sammen med verdenen, og ukens oppdrag har alltid utstyret med, så alle konkurrerer likt.
+  // Utstyr: id er programmet i regnepanelet (se draape.js), og prover er antall beståtte regneprøver som trengs. Brettene i maa kan ikke klares uten.
+  // De andre kan klares, men ikke med alle stjernene. Læreren åpner utstyret sammen med verdenen, og ukens oppdrag og regneprøvene har alltid
+  // utstyret med. Prisen lagres i kjøpet (utstyr.skjerm.30), så en ny pris ikke endrer det eleven har igjen. Kjøp uten pris er fra før 29.12.2026
+  // og kostet det som står i for_.
   const UTSTYR = [
-    { id: "skjerm", navn: "Fallskjerm", pris: 8, om: "Trengs for alle stjernene på Stormplaneten." },
-    { id: "ladning", navn: "Batteri", pris: 10, om: "Endrer ladningen til skipet. Trengs for alle stjernene i Magnethula og på «Uten motor»." },
+    { id: "skjerm", navn: "Fallskjerm", pris: 30, prover: 1, for_: 8, om: "Trengs for alle stjernene på Stormplaneten." },
+    { id: "varm", navn: "Smeltebrenner", pris: 40, prover: 2, maa: ["is1", "is2"], om: "Retter varmen fra motoren mot isen. Uten den kommer du ikke gjennom isen på Isplaneten." },
+    { id: "ladning", navn: "Batteri", pris: 50, prover: 3, for_: 10, om: "Endrer ladningen til skipet. Trengs for alle stjernene i Magnethula og på «Uten motor»." },
+    { id: "motstand", navn: "Bremsespole", pris: 60, prover: 4, maa: ["vrak2"], om: "Gjør fart om til strøm i et magnetfelt. Trengs for alle stjernene i Vraket, og for å gi Sørlys strøm." },
   ];
-  // Drakter: ringer er antall gullringer som trengs. Tegningene er i draape-drakter.js. Ti brett og ett bonusbrett er Fysikk 1, så 11 kan nås uten Fysikk 2.
+  const betalt = (k) => { const [g, id, pris] = k.split("."), v = vare(g, id); return +pris || v?.for_ || v?.pris || 0; };
+  // Fjerner ugyldige kjøp og kjøp som står to ganger. Er utstyret kjøpt til to priser (på to maskiner), gjelder den laveste.
+  function ryddKjop(liste) {
+    const ut = new Map();
+    for (const k of liste) { if (typeof k !== "string") continue; const [g, id, pris, mer] = k.split("."), n = `${g}.${id}`; if (!(vare(g, id)?.pris > 0) || mer !== undefined || (pris !== undefined && (g !== "utstyr" || !/^[1-9]\d{0,2}$/.test(pris)))) continue; if (!ut.has(n) || betalt(k) < betalt(ut.get(n))) ut.set(n, k); }
+    return [...ut.values()];
+  }
+  // Drakter: ringer er antall gullringer som trengs. Tegningene er i draape-drakter.js. Tolv brett og to bonusbrett er Fysikk 1, så 14 kan nås uten Fysikk 2.
   const DRAKTER = [
     { id: "tavla", navn: "Tavla", ringer: 1 }, { id: "frost", navn: "Frost", ringer: 2 }, { id: "lava", navn: "Lava", ringer: 4 }, { id: "krets", navn: "Kretskort", ringer: 6 },
     { id: "nordlys", navn: "Nordlys", ringer: 8 }, { id: "galakse", navn: "Galakse", ringer: 11 }, { id: "supernova", navn: "Supernova", ringer: 14 }, { id: "hull", navn: "Svart hull", ringer: 17 },
+    { id: "sorlys", navn: "Sørlys", ringer: 21 },
   ];
   const vare = (gruppe, id) => (gruppe === "utstyr" ? UTSTYR : gruppe === "drakt" ? DRAKTER : VARER.find((g) => g.id === gruppe)?.valg)?.find((v) => v.id === id);
 
@@ -72,21 +86,28 @@
     { id: "gruva", tittel: "Gruva", tekst: "Plata du hentet, er av titan. Den dekker hullet i Nordlys med god margin. På baksiden har noen risset inn en pil og ordet «hjem». Ingen her om bord har gjort det." },
     { id: "stormen", tittel: "Stormplaneten", tekst: "I dalen, der det er vindstille, sto en værstasjon med en pumpe som passer til tanken vår. Loggen i stasjonen var ført hver dag i elleve år. Siste linje: «Fikk napp på radioen. Drar nå.»" },
     { id: "rommet", tittel: "Romstasjonen", tekst: "Modulene er på plass, og stasjonen har strøm igjen. Som takk fikk vi en ny tank. Den er tom, men den er tett. Stasjonen kjente igjen pila fra plata: Den er merket til et skip som het Sørlys." },
+    { id: "isen", tittel: "Isplaneten", tekst: "Under to lag is lå det et lunt hav, og der hentet vi rent vann til hele turen. Kokken har varmet opp badstua for første gang siden meteoritten. På isen sto det tomme tønner med samme pil som på plata fra Gruva. Noen har fylt vann her før oss." },
     { id: "hjem", tittel: "Nordlys flyr", tekst: "Plata er sveiset fast, pumpa går, og tanken er på plass. Vi tømte det gamle lageret på månen for det siste drivstoffet, og det holder akkurat til å komme hjem. Nordlys er reddet, og det er din fortjeneste. Men i natt fanget radioen opp noe nytt, svakt og langt ute: tre korte pip og ordet «Sørlys». Skal vi lete etter dem, må motoren tåle mer, og tanken må være full." },
     { id: "magnet", tittel: "Magnethula", tekst: "Dypt i hula lå en spole som holder flammen i motoren på plass uten at noe smelter. Ved siden av sto spor etter et landingsfartøy. Det er like stort som Dråpen." },
     { id: "planet", tittel: "Rundt planeten", tekst: "Stasjonen i den ytre banen hadde drivstoff nok til å fylle tanken. Den så Sørlys for siste gang i samme bane, på vei utover. Banen er enkel å regne ut for den som kan det." },
     { id: "slutt", tittel: "På sporet av Sørlys", tekst: "Motoren tåler å gå for fullt, tanken er full, og vi vet hvilken bane Sørlys fulgte. Vi stemte over det ved frokosten, og alle rakte opp hånda. I kveld svarte radioen for første gang på anropet vårt: «Hører dere. Vi venter.» Mannskapet ser på deg." },
+    { id: "vrak", tittel: "Vraket", tekst: "Vi fant Sørlys i en stille bane rundt den magnetiske planeten. Alt var mørkt. En storm på stjernen hadde slått ut strømmen, og de har klart seg med stearinlys og én radio på batteri. Med generatoren fra sjakta og energien fra farten din tentes lysene, ett etter ett. Seks mennesker sto i luka og vinket." },
+    { id: "sorlys", tittel: "Sørlys svarer", tekst: "Vi spiste middag sammen i kveld, begge mannskapene rundt samme bord. De har vært ute i fjorten år. Kapteinen på Sørlys strøk hånda over plata du fant i Gruva, den som nå sitter i skroget vårt: «Jeg risset inn den pila. Jeg håpet at noen skulle følge den.» I morgen setter vi kursen hjem, to skip side om side. Dråpen flyr først." },
   ];
 
   // Det Nordlys trenger. Verdenene i Fysikk 1 gir det som må til for å fly (første del av historien), og de i Fysikk 2 det som må til for å lete etter
   // Sørlys (andre del). En elev som bare har Fysikk 1, får altså en hel historie. Hver del er funnet når alle brettene i verdenen er klart.
-  const DELER = [["gruva", "Titanplate til hullet i skroget"], ["stormen", "Pumpe til drivstoffet"], ["rommet", "Ny tank"], ["magnet", "Spole til motoren"], ["planet", "Full tank med drivstoff"]];
+  const DELER = [["gruva", "Titanplate til hullet i skroget"], ["stormen", "Pumpe til drivstoffet"], ["rommet", "Ny tank"], ["magnet", "Spole til motoren"], ["planet", "Full tank med drivstoff"], ["vrak", "Generator til Sørlys"]];
+
+  // Verdenene som reparerer Nordlys. Isplaneten kom til senere og er frivillig, så ingen som har sett Nordlys fly, mister noe.
+  const FORSTE = ["maanen", "gruva", "stormen", "rommet"];
 
   // Løftene i krana. Resultatet ligger sammen med brettene i { id: { st, t, brukt, kry } }, så lagringskoden er den samme: brukt er avviket
   // (1 er grensen for en presis levering), og t er 1 delt på det høyeste antallet presise leveringer på rad.
   const KRAN = [
     { id: "kran1", verden: "maanen", navn: "Tungt løft" }, { id: "kran2", verden: "gruva", navn: "Opp på hylla" }, { id: "kran3", verden: "stormen", navn: "Under taket" },
     { id: "kran4", verden: "rommet", navn: "Rivningskula" }, { id: "kran5", verden: "magnet", navn: "Feltsjakta" }, { id: "kran6", verden: "planet", navn: "Over avgrunnen" },
+    { id: "kran7", verden: "vrak", navn: "Fallprøven" }, { id: "kran8", verden: "isen", navn: "Varmt lodd" },
   ].map((k) => ({ ...k, krav: { drivstoff: 1, tid: 0.5 } }));
 
   // Ukene: kry er antall stjerner den uka, for kravene regnes ikke ut på nytt senere. Resultatet er gass + tid, og lavest er best.
@@ -99,7 +120,7 @@
     const ut = tom(); if (!h || typeof h !== "object") return ut;
     for (const v of VERDENER) if (v.okter && h.okter?.[v.id]) ut.okter[v.id] = heltall(h.okter[v.id], OKTER);
     ut.trening = heltall(h.trening, 999); ut.dag = /^\d{4}-\d\d-\d\d$/.test(h.dag) ? h.dag : "";
-    if (Array.isArray(h.kjopt)) ut.kjopt = [...new Set(h.kjopt)].filter((k) => typeof k === "string" && vare(...k.split("."))?.pris > 0);
+    if (Array.isArray(h.kjopt)) ut.kjopt = ryddKjop(h.kjopt);
     for (const g of VARER) { const v = vare(g.id, h.valgt?.[g.id]); if (v && (!v.pris || ut.kjopt.includes(`${g.id}.${v.id}`))) ut.valgt[g.id] = v.id; }
     if (vare("drakt", h.valgt?.drakt)) ut.valgt.drakt = h.valgt.drakt;
     const o = h.okt; if (o && Array.isArray(o.oppg) && o.oppg.length && o.oppg.every((q) => q && typeof q.id === "string" && q.fro > 0)) ut.okt = { verden: String(o.verden), oppg: o.oppg.map((q) => ({ id: q.id, fro: q.fro, ok: !!q.ok })) };
@@ -113,7 +134,7 @@
     R.funnet = () => BANER.reduce((a, b) => a + (beste[b.id]?.kry || 0), 0);
     R.stjerner = () => BANER.reduce((a, b) => a + (beste[b.id]?.st || []).filter(Boolean).length, 0);
     R.antallOkter = () => Object.values(h.okter).reduce((a, n) => a + n, 0) + h.trening;
-    R.brukt = () => h.kjopt.reduce((a, k) => a + (vare(...k.split("."))?.pris || 0), 0);
+    R.brukt = () => h.kjopt.reduce((a, k) => a + betalt(k), 0);
     R.kranstjerner = () => KRAN.reduce((a, k) => a + (beste[k.id]?.st || []).filter(Boolean).length, 0);
     R.uker = () => Object.keys(beste).filter(erUke).sort().reverse();
     R.ukestjerner = () => R.uker().reduce((a, id) => a + (beste[id].kry || 0), 0);
@@ -137,7 +158,10 @@
     R.harOkt = (v) => !!VERDEN[v]?.okter && gjort(v) < OKTER && !alt && !aapnet.includes(v);
     R.oktGir = (v) => { const b = i(v)[gjort(v)]; return b ? `«${b.navn}»` : "løftet i krana"; };   // det neste økta åpner
     // Utstyr eleven eier eller låner. Drivstoffstjerna på et slikt brett går ikke an å få uten, så den som har den, har brukt utstyret før det kostet noe.
-    R.har = (id, b) => alt || !!b?.uke || !!b?.prove || h.kjopt.includes(`utstyr.${id}`) || (b && (aapnet.includes(b.verden) || aapnet.includes(b.id))) || BANER.some((q) => q.program === id && beste[q.id]?.st?.[1]);
+    R.har = (id, b) => alt || !!b?.uke || !!b?.prove || h.kjopt.some((k) => k.startsWith(`utstyr.${id}.`) || k === `utstyr.${id}`) || (b && (aapnet.includes(b.verden) || aapnet.includes(b.id))) || BANER.some((q) => q.program === id && beste[q.id]?.st?.[1]);
+    R.prover = () => BANER.filter((b) => R.prove(b.id)).length;
+    // Utstyret eleven mangler på et brett eller i en verden
+    R.manglerUtstyr = (q) => UTSTYR.filter((u) => (q.typer ? [q] : i(q.id)).some((b) => b.typer.includes(u.id) && !R.har(u.id, b)));
     R.solv = (id) => (beste[id]?.st || []).filter(Boolean).length === 3 && beste[id].kry === 3;
     R.prove = (id) => !!beste["ny-" + id];   // regneprøven er bestått
     R.gull = (id) => R.solv(id) && R.prove(id);
@@ -162,11 +186,12 @@
     };
     R.fullfor = (v) => { if (v) h.okter[v] = Math.min(OKTER, (h.okter[v] || 0) + 1); else h.trening++; if (!v || !API.testfase) h.dag = idag(); h.okt = null; };
     R.eier = (g, id) => (g === "utstyr" ? R.har(id) : g === "drakt" ? R.gullringer() >= (vare(g, id)?.ringer ?? Infinity) : !vare(g, id).pris || h.kjopt.includes(`${g}.${id}`));
-    R.kjop = (g, id) => { if (R.eier(g, id)) return true; if (!(vare(g, id).pris <= R.saldo())) return false; h.kjopt.push(`${g}.${id}`); return true; };
+    R.kjop = (g, id) => { if (R.eier(g, id)) return true; const v = vare(g, id); if (!(v.pris <= R.saldo()) || R.prover() < (v.prover || 0)) return false; h.kjopt.push(`${g}.${id}${g === "utstyr" ? "." + v.pris : ""}`); return true; };
     R.utseende = () => ({ ...Object.fromEntries(VARER.map((g) => [g.id, vare(g.id, h.valgt[g.id]) || g.valg[0]])), drakt: R.eier("drakt", h.valgt.drakt) ? vare("drakt", h.valgt.drakt) : null });
-    R.flyr = () => VERDENER.every((v) => v.fag !== "f1" || R.verdenKlar(v.id));   // Nordlys er reparert
+    R.flyr = () => FORSTE.every(R.verdenKlar);   // Nordlys er reparert
+    R.motte = () => R.flyr() && ["magnet", "planet", "vrak"].every(R.verdenKlar);   // Sørlys er funnet, og Nordlys kan fly dit
     R.deler = () => DELER.map(([v, navn]) => ({ verden: v, navn, kapittel: VERDEN[v].fag === "f1" ? 1 : 2, funnet: R.verdenKlar(v), ombord: !!beste[KRAN.find((k) => k.verden === v).id] }));
-    R.logg = () => LOGG.filter((l) => l.id === "start" || (l.id === "hjem" ? R.flyr() : l.id === "slutt" ? VERDENER.every((v) => v.id === "ekstra" || R.verdenKlar(v.id)) : R.verdenKlar(l.id)));
+    R.logg = () => LOGG.filter((l) => l.id === "start" || (l.id === "hjem" ? R.flyr() : l.id === "slutt" ? R.flyr() && R.verdenKlar("magnet") && R.verdenKlar("planet") : l.id === "sorlys" ? R.motte() : R.verdenKlar(l.id)));
     return R;
   }
 
@@ -198,7 +223,7 @@
     for (const [id, g] of Object.entries(inn.beste)) { const e = beste[id], kry = Math.max(g.kry, e?.kry || 0); if (bedre(g, e, erUke(id))) beste[id] = { ...g, kry }; else e.kry = kry; }
     for (const [v, n] of Object.entries(inn.h.okter)) h.okter[v] = Math.max(n, h.okter[v] || 0);
     h.trening = Math.max(h.trening, inn.h.trening); if (inn.h.dag > h.dag) h.dag = inn.h.dag;
-    h.kjopt = [...new Set([...h.kjopt, ...inn.h.kjopt])]; Object.assign(h.valgt, inn.h.valgt);
+    h.kjopt = ryddKjop([...h.kjopt, ...inn.h.kjopt]); Object.assign(h.valgt, inn.h.valgt);
   }
 
   const API = { testfase: TESTFASE, OKTER, PER_OKT, LONN, STJERNEKRAV, BONUSKRAV, VERDENER, VERDEN, VARER, UTSTYR, DRAKTER, LOGG, DELER, KRAN, erUke, sumUke, vare, tom, rens, idag, lag, kode, lesKode, stjerner, bedre, slaaSammen };
