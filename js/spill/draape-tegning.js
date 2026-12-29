@@ -22,6 +22,9 @@
     vrak2: { maalt: true, foto: ["vrakplanet", 0.3, 0.64, 0.52], topp: "#020810", midt: "#06182a", bunn: "#0d3040", taake: "#40b0b0", fjell: ["#7c7a80", "#272a38"], kant: "#e2f0ff", lag: [], sky: "#2890a8", rom: true },
     is1: { maalt: true, is: true, topp: "#061226", midt: "#12395e", bunn: "#6db4d8", taake: "#c8f0ff", fjell: ["#6fa9cf", "#173a5c"], kant: "#effaff", lag: ["#5b93bb", "#41759f", "#2c5880"], sky: "#4aa8e0", vegg: ["#1c4e74", "#0a2138"] },
     is2: { maalt: true, is: true, topp: "#0a0c26", midt: "#2a2f66", bunn: "#e8a0a8", taake: "#ffd8d0", fjell: ["#7c9ed0", "#1d2f5c"], kant: "#f4f4ff", lag: ["#7d8cc0", "#5b6aa4", "#3e4a80"], sky: "#8a78e0", vegg: ["#27457c", "#0d1a3a"] },
+    // Frostmånen: gul svovelis øverst, og blå metanis lenger nede
+    kald1: { maalt: true, is: true, topp: "#05060f", midt: "#1c2440", bunn: "#8a7a48", taake: "#ffe9a0", fjell: ["#b3a25a", "#34301f"], kant: "#fffbd6", lag: ["#8f8250", "#6a6144", "#474438"], sky: "#c0a850", vegg: ["#4a4526", "#17170f"] },
+    kald2: { maalt: true, is: true, topp: "#03040c", midt: "#141a3c", bunn: "#6a6a8c", taake: "#cfd8ff", fjell: ["#6f86b8", "#161f42"], kant: "#fff6c0", lag: ["#9a8f5e", "#5b648c", "#38426a"], sky: "#6a78d8", vegg: ["#24366c", "#0a1130"] },
     planet: { maalt: true, klode: "rust", sol: "255 190 120", hav: "255 150 100", topp: "#08030f", midt: "#170a2a", bunn: "#2a1038", taake: "#b060d0", fjell: ["#c9754a", "#5c2440"], kant: "#ffd0a8", lag: [], sky: "#a03fb0", rom: true },
   };
   const tilf = (n) => { const x = Math.sin(n * 127.1 + 3.7) * 43758.5453; return x - Math.floor(x); };
@@ -109,9 +112,10 @@
     // ---------- Bakgrunnen ----------
     const bilde = (k, [x0, x1, y0, y1]) => { c.save(); c.scale(1, -1); c.drawImage(k, x0, -y1, x1 - x0, y1 - y0); c.restore(); };   // et bilde i meter
     const rekke = (n) => { const f = 0.12 + 0.17 * n, s = (t.h / 150) * (1 + ((t.kam.h > 0 ? 150 / t.kam.h : 1) - 1) * f * 0.6) * t.px; c.setTransform(s, 0, 0, -s, ((t.b - t.forskyv) / 2) * t.px - t.kam.x * f * s, (t.h * 0.97 + (t.kam.y - 55) * f * 1.6 * (t.h / 150)) * t.px); };
+    const lukket = () => !!bane.bakvegg && bane.bakvegg[0][0] <= -200 && bane.bakvegg[1][1] >= 200;   // ei grotte med tak. Hullene under isen er åpne mot himmelen
     function maltBakgrunn() {
       malt ||= { ...L.brett(bane, P, stier, bakvegg), ting: L.paaBakken(bane) }; if (!himmel) himmel = L.himmel(P, t.b, t.h, flekk);
-      if (bane.bakvegg && bane.bakvegg[0][0] <= -200) { c.fillStyle = P.topp; c.fillRect(0, 0, t.b, t.h); return; }   // inne i ei grotte synes ikke himmelen
+      if (lukket()) { c.fillStyle = P.topp; c.fillRect(0, 0, t.b, t.h); return; }   // inne i ei grotte synes ikke himmelen
       const rom = t.b * 0.125; c.drawImage(himmel, Math.max(-2 * rom, Math.min(0, -rom - (t.kam.x - (bane.felt[0] + bane.felt[1]) / 2) * 0.4)), 0, t.b * 1.25, t.h);
       if (P.storm) { L.skyer(c, t.b, t.h, t.tid, t.kam.x, t.kam.y); if (lynet) L.lyn(c, t.b, t.h, t.tid, flekk); }
       else { c.fillStyle = "#fff"; for (const [x, y, r, f] of STJ) { if (r < 0.6) continue; c.globalAlpha = 0.5 + 0.4 * Math.sin(t.tid * 1.6 + f); const sx = (((x * t.b * 1.2 - t.kam.x * 0.4) % t.b) + t.b) % t.b, sy = y * t.h * 0.7 + t.kam.y * 0.2; c.beginPath(); c.arc(sx, sy, r * 0.85, 0, TAU); c.fill(); } c.globalAlpha = 1; }
@@ -171,7 +175,7 @@
       }
       c.lineCap = "round"; for (const p of kanter) { c.lineWidth = malt ? 0.4 : 0.55; c.strokeStyle = P.kant; c.globalAlpha = bane.planet ? 0.3 : P.rom ? 0.55 : 0.85; c.stroke(p); } c.globalAlpha = 1;
       if (malt && !helt) {   // høye og smale skjermer ser under fjellet (og over taket i ei grotte): der fortsetter berget
-        const y = bane.terreng.flat().map((q) => q[1]), ned = Math.min(...y) + 1, opp = Math.max(...y) - 1; c.fillStyle = P.fjell[1]; c.fillRect(-1500, ned - 1500, 3000, 1500); if (bakvegg && bane.bakvegg[0][0] <= -200) { c.fillStyle = P.fjell[0]; c.fillRect(-1500, opp, 3000, 1500); }
+        const y = bane.terreng.flat().map((q) => q[1]), ned = Math.min(...y) + 1, opp = Math.max(...y) - 1; c.fillStyle = P.fjell[1]; c.fillRect(-1500, ned - 1500, 3000, 1500); if (bakvegg && lukket()) { c.fillStyle = P.fjell[0]; c.fillRect(-1500, opp, 3000, 1500); }
       }
       for (const q of malt && !bakvegg ? [] : pynt) {
         c.save(); c.translate(q.x, q.y); c.rotate(q.v - Math.PI / 2);
@@ -202,18 +206,20 @@
 
     // ---------- Isen og skinnene ----------
     // Isen som holder skipet oppe: ei plate med ei rille på hver side. Rilla lyser sterkere jo mer av energien den har fått.
+    const ISFARGE = { so2: ["#fffce0", "#efe08e", "#c9b24e", "#8d7a2c", "#5e5218"], ch4: ["#eaf2ff", "#8fc0ff", "#4a86e6", "#2550a8", "#162f78"] }, VANN = ["#f4fcff", "#b9e2f6", "#6fb2da", "#3f7fb0", "#1d4a72"];
     function isplugg(p, s) {
-      const varm = s && s.status === "staar" && Math.abs(s.y - p.y) < 0.2 && s.x > p.x0 && s.x < p.x1, u = varm ? Math.min(1, s.smeltet / D.smeltevarme(bane, p.is)) : 0, h = 7, g = c.createLinearGradient(0, p.y, 0, p.y - h); g.addColorStop(0, "#f4fcff"); g.addColorStop(0.12, "#b9e2f6"); g.addColorStop(0.6, "#6fb2da"); g.addColorStop(1, "#3f7fb0");
+      const F = ISFARGE[p.is.stoff] || VANN;
+      const varm = s && s.status === "staar" && Math.abs(s.y - p.y) < 0.2 && s.x > p.x0 && s.x < p.x1, u = varm ? Math.min(1, s.smeltet / D.smeltevarme(bane, p.is)) : 0, h = 7, g = c.createLinearGradient(0, p.y, 0, p.y - h); g.addColorStop(0, F[0]); g.addColorStop(0.12, F[1]); g.addColorStop(0.6, F[2]); g.addColorStop(1, F[3]);
       c.fillStyle = g; c.beginPath(); c.moveTo(p.x0 - 0.4, p.y); c.lineTo(p.x1 + 0.4, p.y); c.lineTo(p.x1 + 0.4, p.y - h + 0.6); for (let x = p.x1; x >= p.x0; x -= 2) c.lineTo(x, p.y - h - 1.2 * tilf(x)); c.closePath(); c.fill();
       c.strokeStyle = "rgb(255 255 255 / .35)"; c.lineWidth = 0.25; for (let i = 0; i < 6; i++) { const x = p.x0 + 3 + i * 4.2; c.beginPath(); c.moveTo(x, p.y - 0.8); c.lineTo(x + 2.4 * (tilf(i + p.y) - 0.5), p.y - 3); c.lineTo(x + 1.5, p.y - 5.4); c.stroke(); }
       for (const [x, sd] of [[p.x0 + 0.5, 1], [p.x1 - 0.5, -1]]) {
-        c.fillStyle = "#1d4a72"; c.fillRect(x - 0.55, p.y - h - 0.4, 1.1, h + 0.4);
+        c.fillStyle = F[4]; c.fillRect(x - 0.55, p.y - h - 0.4, 1.1, h + 0.4);
         if (u > 0) { const d = h * Math.min(1, 0.15 + u); c.fillStyle = `rgb(255 ${Math.round(120 + 110 * u)} ${Math.round(60 + 110 * u)} / ${0.35 + 0.65 * u})`; c.fillRect(x - 0.45, p.y - d, 0.9, d); c.globalCompositeOperation = "lighter"; c.globalAlpha = 0.35 + 0.55 * u; c.drawImage(flekk("255 150 70"), x - 5, p.y - d / 2 - 6, 10, 12); c.globalAlpha = 1; c.globalCompositeOperation = "source-over"; }
         if (u > 0.05 && Math.random() < 0.5) t.partikkel({ x: x + (Math.random() - 0.5), y: p.y, vx: sd * -3 * Math.random(), vy: 5 + 7 * Math.random(), liv: 0.9 + Math.random(), r: 1.4, type: "royk", brems: 1 });
       }
       c.fillStyle = "rgb(150 175 220)"; c.fillRect(p.x0 + 2, p.y - 0.35, p.x1 - p.x0 - 4, 0.35);
     }
-    t.isfall = (x, y) => { t.rist = Math.max(t.rist, 0.35); for (let i = 0; i < 46; i++) t.partikkel({ x: x - 13 + 26 * Math.random(), y: y - 5 * Math.random(), vx: (Math.random() - 0.5) * 9, vy: -3 * Math.random(), g: bane.g * 1.6, liv: 1.4 + 1.6 * Math.random(), r: 0.5 + 1.1 * Math.random(), vinkel: Math.random() * 6, spinn: 5 * (Math.random() - 0.5), type: "vrak", farge: i % 3 ? "#bfe6f8" : "#7db9dc" }); };
+    t.isfall = (x, y, stoff) => { const F = ISFARGE[stoff] || ["", "#bfe6f8", "#7db9dc"]; t.rist = Math.max(t.rist, 0.35); for (let i = 0; i < 46; i++) t.partikkel({ x: x - 13 + 26 * Math.random(), y: y - 5 * Math.random(), vx: (Math.random() - 0.5) * 9, vy: -3 * Math.random(), g: bane.g * 1.6, liv: 1.4 + 1.6 * Math.random(), r: 0.5 + 1.1 * Math.random(), vinkel: Math.random() * 6, spinn: 5 * (Math.random() - 0.5), type: "vrak", farge: i % 3 ? F[1] : F[2] }); };
     // Skinnene, ledningen som glir på dem, og resistansen som lukker kretsen. Strømmen synes som lys i kretsen.
     function skinner(s) {
       const q = bane.skinner, h = q.L / 2, inne = s && D.iFelt(bane, s), I = inne && s.R ? D.spenning(bane, s) / Math.max(s.R, 0.02) : 0, lys = Math.min(1, Math.sqrt(I / (q.E ? 60 : 45))), a = q.E ? q.x0 : 0, b = q.E ? q.x1 : q.y1, P2 = (u, v) => (q.E ? [u, v] : [v, u]), linje = (f, l, ...p) => { c.strokeStyle = f; c.lineWidth = l; c.beginPath(); p.forEach(([u, v], i) => (i ? c.lineTo(...P2(u, v)) : c.moveTo(...P2(u, v)))); c.stroke(); };

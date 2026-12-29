@@ -15,6 +15,7 @@
     maanen: { x: 225, y: 535, r: 74, type: "maane" }, gruva: { x: 250, y: 215, r: 58, type: "gruve" }, rommet: { x: 655, y: 145, r: 54, type: "stasjon" },
     stormen: { x: 905, y: 285, r: 64, type: "storm" }, magnet: { x: 680, y: 572, r: 50, type: "magnet" }, planet: { x: 965, y: 556, r: 60, type: "rust" },
     isen: { x: 450, y: 588, r: 46, type: "isen" }, vrak: { x: 1045, y: 126, r: 52, type: "vrak" },
+    frost: { x: 372, y: 300, r: 46, type: "frost" },
     egen: { x: 98, y: 376, r: 34, type: "egen" },   // brettbyggeren
     uke: { x: 440, y: 92, r: 34, type: "komet" },   // ukens oppdrag er ikke en verden, men har sin plass på kartet
     ekstra: { x: 1220, y: 300, r: 40, punkter: { ekstra1: [1195, 205, 40, "maane"], ekstra2: [1262, 420, 46, "nordlys"], ekstra3: [1185, 600, 38, "is"] } },
@@ -23,7 +24,7 @@
   const KLODE = {
     maane: ["#e6eafc", "#8d94bd", "#1f2447", "150 170 230"], gruve: ["#e8b074", "#8a5428", "#26120a", "255 160 80"], storm: ["#ffeaa8", "#c39a3e", "#3d2c10", "255 220 110"],
     magnet: ["#b8ffe2", "#279a74", "#06281e", "80 255 180"], rust: ["#ffc79a", "#c0603f", "#3a1530", "255 130 110"], is: ["#dff4ff", "#4a8ac0", "#122250", "110 180 255"],
-    isen: ["#f4fcff", "#8cc4e4", "#1c4468", "160 220 255"], vrak: ["#7ab0b4", "#1f5a66", "#04141c", "80 210 220"],
+    isen: ["#f4fcff", "#8cc4e4", "#1c4468", "160 220 255"], vrak: ["#7ab0b4", "#1f5a66", "#04141c", "80 210 220"], frost: ["#fff6c0", "#c8b45a", "#1c3050", "240 225 130"],
     nordlys: ["#d6ffe8", "#5c9c84", "#12302a", "110 255 190"],
   };
 

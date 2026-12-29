@@ -62,15 +62,19 @@
       fly(b) { const { x0, x1, B, L, E } = b.skinner, v = Math.sqrt((2 * E) / D.SKIP.m + 6.25); return [["motstand", ((B * L) ** 2 * (x1 - x0)) / (D.SKIP.m * (v - 2.5))], ["fart", v]]; } },
     is1: { fra: "is1", lag: (r) => isen(r, false), fly: smelt },
     is2: { fra: "is1", lag: (r) => isen(r, true), fly: smelt },
+    // Bremsingen til plata og ned i hula er øvd på fra før. Prøven er å finne varmetida for begge slags is med egne målinger (opptil 8 % feil godtas).
+    kald1: { fra: "kald1", lag: (r) => isen(r, false, "so2"), fly: smelt, ogsaa: malt },
+    kald2: { fra: "kald1", lag: (r) => isen(r, false, "ch4"), fly: smelt, ogsaa: malt },
     ekstra3: { fra: "ekstra3", lag: (r) => mote(r(104, 120, 1), r(66, 82, 1)), fly: tilRadius },
   };
   // Resistansen som gir den konstante farten v i magnetbremsen
   const R_ = (b, v) => ((b.skinner.B * b.skinner.L) ** 2 * v) / (D.SKIP.m * b.g);
-  function isen(r, volum) {   // smelt rilla, fall og land. Med volum må massen regnes ut fra tettheten.
-    const g = r(1.2, 2.4, 0.1), h = r(50, 80, 1), T = -r(10, 90, 1), P = r(20, 60, 5), m = r(200, 900, 10), V = r(0.2, 0.9, 0.01), is = volum ? { V, rho: 920, T } : { m, T };
-    return { ...FRI, g, plasser: [{ x0: -14, x1: 14, y: h, start: true, is }, { x0: -14, x1: 14, y: 0, mal: true }], start: { x: 0, y: h, vx: 0, vy: 0 }, varme: { P: P * 1e6, c: 2100, l: 334000 }, felt: [-60, 60, -14, h + 26], palett: volum ? "is2" : "is1", program: "varm", typer: ["varm", "landing"], intro: `Smelt isen (${volum ? `${k(V, 2)} m³` : `${m} kg`}, ${k(T)} °C), fall ${h} m og land.`, sporsmal: "Hvor lenge må motoren varme? Hvor høyt over plassen må du så starte bremsingen?" };
+  function malt(b, [[, t], h]) { return [0.92, 1.08].map((f) => [["varm", t * f], h]); }
+  function isen(r, volum, stoff) {   // smelt rilla, fall og land. Med volum må massen regnes ut fra tettheten.
+    const g = r(1.2, 2.4, 0.1), h = r(50, 80, 1), T = stoff === "so2" ? -r(100, 190, 1) : stoff ? -r(193, 220, 1) : -r(10, 90, 1), P = r(20, 60, 5), m = stoff ? r(500, 2400, 10) : r(200, 900, 10), V = r(0.2, 0.9, 0.01), is = volum ? { V, rho: 920, T } : stoff ? { stoff, m, T } : { m, T };
+    return { ...FRI, g, plasser: [{ x0: -14, x1: 14, y: h, start: true, is }, { x0: -14, x1: 14, y: 0, mal: true }], start: { x: 0, y: h, vx: 0, vy: 0 }, varme: { P: P * 1e6, c: 2100, l: 334000 }, felt: [-60, 60, -14, h + 26], palett: stoff ? (stoff === "so2" ? "kald1" : "kald2") : volum ? "is2" : "is1", program: "varm", typer: ["varm", "landing"], intro: `Smelt ${stoff ? `den ${stoff === "so2" ? "gule" : "blå"} ` : ""}isen (${volum ? `${k(V, 2)} m³` : `${m} kg`}, ${k(T)} °C), fall ${h} m og land.`, sporsmal: stoff ? "Hvor lenge må motoren varme? Bruk målingene dine fra laboratoriet. Hvor høyt over plassen må du så starte bremsingen?" : "Hvor lenge må motoren varme? Hvor høyt over plassen må du så starte bremsingen?" };
   }
-  function smelt(b) { const t = D.smeltevarme(b, b.plasser[0].is) / b.varme.P; if (t < 2.8 || t > 12) return null; const h = grense(0, b.start.y, (v) => { const s = fly({ ...b, start: { ...b.start, y: b.start.y - 0.01 }, plasser: [b.plasser[1]] }, [["landing", v]], (q) => !q.program); return s.status === "flyr" || (s.status === "landet" && s.nedslag.vy < 0.25); }); return [["varm", t], ["landing", h]]; }
+  function smelt(b) { const t = D.smeltevarme(b, b.plasser[0].is) / b.varme.P; if (t < (b.plasser[0].is.stoff ? 4 : 2.8) || t > 12) return null; const h = grense(0, b.start.y, (v) => { const s = fly({ ...b, start: { ...b.start, y: b.start.y - 0.01 }, plasser: [b.plasser[1]] }, [["landing", v]], (q) => !q.program); return s.status === "flyr" || (s.status === "landet" && s.nedslag.vy < 0.25); }); return [["varm", t], ["landing", h]]; }
   function stot(b) { const v = grense(3.05, 18, (u) => { const s = fly(b, [["fart", u]]); return s.status === "krasj" && ["port", "kobling"].includes(s.grunn); }, 20), svar = Math.round(v * 100) / 100; return Math.abs(v - svar) < 0.001 && svar - b.modul.vx < D.KOBLING - 0.5 ? [["fart", svar]] : null; }
   const mote = (r0, r1) => ({ start: { x: 0, y: r0 - D.TYNGDEPUNKT, vx: Math.sqrt((D.GAMMA * 3e14) / r0), vy: 0, vinkel: 90 }, stasjon: { r: r1, fra: 0 }, felt: [-145, 145, -132, 132], program: "banefart", typer: ["banefart"], intro: `Du går i bane ${r0} m fra sentrum, og stasjonen går i bane ${r1} m fra sentrum. Stasjonen er akkurat der den skal være hvis du endrer farten med en gang.`, sporsmal: `Hvilken fart må skipet få for at banen skal nå akkurat til ${r1} m fra sentrum?` });
 

@@ -77,6 +77,19 @@ else for (const b of BANER) {
   b = { ...B.vrak1, terreng: [], plasser: [], felt: [-100, 100, -5000, 200] }; for (const R of [2, 3.6]) { s = D.ny(b); D.sett(s, "motstand", R, b); til(b, s, (q) => q.t > 40); naer(-s.vy, (1000 * b.g * R) / (b.skinner.B * b.skinner.L) ** 2, 0.01, `farten i magnetbremsen med ${R} ohm`); }
   s = D.ny(b); til(b, s, (q) => q.y < 0); naer(-s.vy, Math.sqrt(100 + 2 * b.g * 165), 0.05, "uten resistans bremser ikke feltet");
   b = B.vrak2; s = D.ny(b); D.sett(s, "motstand", 12, b); D.sett(s, "fart", 14, b); til(b, s, (q) => q.status !== "flyr"); naer(s.vx, 14 - (30 ** 2 * 80) / (1000 * 12), 0.01, "farten ved dokken"); naer(s.strom, 500 * (14 ** 2 - s.vx ** 2), 20, "energien til Sørlys");
+  // Frostmånen: ny is i hvert forsøk, og kravene følger med. Riktig svar gir tre stjerner med all is som trekkes, også med målinger som er 8 % feil. Den som
+  // regner som om isen var vann, får det ikke, og det gjør heller ikke svaret fra forrige forsøk. Resultatet som lagres, kan sammenliknes med krav0.
+  for (const id of ["kald1", "kald2"]) {
+    const org = B[id], b = { ...org, plasser: org.plasser.map((p) => ({ ...p, is: p.is && { ...p.is } })) }, plan = fasit?.[id], isen = b.plasser.filter((p) => p.is), P = b.varme.P; let vann = 0, gammel = 0, for_ = null; const n = 40, ulike = new Set();
+    sjekk(isen.every((p) => D.smeltevarme(b, p.is) / P > 2.5), `${id}: isen smelter for fort`); sjekk(!D.harTrekk(B.is1), "isen på Isplaneten skal være den samme hver gang");
+    for (let i = 0; i < n; i++) {
+      D.nyIs(b); ulike.add(isen.map((p) => `${p.is.m} ${p.is.T}`).join()); const tider = isen.map((p) => D.smeltevarme(b, p.is) / P), prov = (t) => { let k = 0, over = 0; const s = D.ny(b); for (const [type, v, phi] of plan) { if (type === "varm") over = t[k] - tider[k]; D.sett(s, type, type === "varm" ? t[k++] : type === "vent" && over ? Math.max(0.2, v - over) : v, b, phi); if (type === "vent") over = 0; fly(b, s, (q) => (q.program ? ro : null)); } fly(b, s, () => ro); return s; };
+      sjekk(isen.every((p) => p.is.T < D.STOFF[p.is.stoff].Ts - 10) && b.tank > b.krav.drivstoff + 3, `${id}: rare tall ${[...ulike].at(-1)}`); if (!plan) continue;
+      for (const f of [1, 0.92, 1.08]) { const s = prov(tider.map((t) => tre(t * f))); sjekk(D.stjerner(b, s).every(Boolean), `${id} (${[...ulike].at(-1)}): ${f} av varmetida gir ${s.status} ${s.grunn}, ${s.t.toFixed(2)}/${b.krav.tid.toFixed(2)} s og ${s.brukt.toFixed(2)}/${b.krav.drivstoff.toFixed(2)} s`); if (f === 1) sjekk(s.brukt - b.tillegg <= b.krav0.drivstoff && s.t - b.tillegg <= b.krav0.tid && s.brukt > b.tillegg, `${id}: resultatet kan ikke lagres`); }
+      if (D.stjerner(b, prov(isen.map((p) => (p.is.m * (2100 * -p.is.T + 334000)) / P))).every(Boolean)) vann++; if (for_ && D.stjerner(b, prov(for_)).every(Boolean)) gammel++; for_ = tider;
+    }
+    sjekk(ulike.size > 0.8 * n && !vann && gammel < 0.35 * n, `${id}: ${ulike.size} ulike av ${n}, vann ga tre stjerner ${vann} ganger, og forrige svar ${gammel} ganger`);
+  }
   // Isen: tida er (cmΔT + lm)/P, og motoren løfter ikke skipet
   for (const id of ["is1", "is2"]) { b = B[id]; const is = b.plasser[0].is, m = is.m || is.V * is.rho, t = (m * (2100 * -is.T + 334000)) / 4e7; s = D.ny(b); D.sett(s, "varm", 0.95 * t, b); til(b, s, (q) => !q.program); sjekk(s.status === "staar" && s.smeltet === 0, `${id}: isen smeltet på for kort tid`); s = D.ny(b); D.sett(s, "varm", 1.2 * t, b); til(b, s, (q) => q.status === "flyr"); naer(s.t, t, 0.02 * t, `${id}: smeltetida`); }
 }

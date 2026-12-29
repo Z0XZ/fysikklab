@@ -32,7 +32,7 @@ await Promise.all([
     const q = await maskin({ "fl-draape-intro": 0 }, "?aapne=rom1"); sjekk(await modus(q) === "meny", "lærerlenken skal gå rett til menyen");
   })(),
   (async () => {   // en helt ny elev
-    const p = await maskin(); sjekk(await apne(p) === 1, "en ny elev skal ha ett åpent brett"); sjekk(await p.locator(".rs-laas").count() === 7, "sju verdener skal være stengt"); await bilde(p, "ny");
+    const p = await maskin(); sjekk(await apne(p) === 1, "en ny elev skal ha ett åpent brett"); sjekk(await p.locator(".rs-laas").count() === 8, "åtte verdener skal være stengt"); await bilde(p, "ny");
     await p.locator('[data-verden="gruva"]').click(); sjekk(await modus(p) === "skole" && /Du trenger 7 stjerner/.test(await p.textContent("#rs-skole-om")), "det står ikke hva som mangler"); await bilde(p, "mangler"); await p.keyboard.press("Escape"); sjekk(await modus(p) === "meny", "Escape går ikke til menyen");
   })(),
   (async () => {   // økt, brett, økt, brett, økt, kran i Romstasjonen
@@ -96,7 +96,7 @@ await Promise.all([
     for (const [w, h] of [[1024, 768], [390, 844]]) { await p.setViewportSize({ width: w, height: h }); await p.keyboard.press("m"); await p.evaluate(() => document.getElementById("rs-laer-igjen").click()); await p.keyboard.press("Enter"); await p.waitForTimeout(300); await bilde(p, "laer-" + w); }
   })(),
   (async () => {   // resultatkortet: beste antall krystaller, hva som mangler, og gullringen på kartet
-    const p = await maskin({ "fl-draape": { ned: { ...g(3), st: [true, true, false] }, fjell: { st: [true, true, true], t: 12, brukt: 11, kry: 3 }, "ny-fjell": g(0) } }); await p.waitForTimeout(300); sjekk(await p.locator(".rs-node.gull").count() === 1 && /◆ 6.*63/.test(await p.textContent("#rs-status")), "gullringen eller summen mangler på kartet"); await bilde(p, "gull-kart"); await p.locator('#rs-baner button[data-i="0"]').click(); await p.keyboard.press("f"); await p.fill("#rs-verdi", "88,5"); await p.locator("#rs-kjor").click(); await p.waitForSelector("#rs-slutt:not([hidden])", { timeout: 30000 }); const t = await p.textContent("#rs-slutt"); sjekk(/0 av 3.*best: 3/.test(t) && /Til gullringen mangler du|Gullring!/.test(t), "kortet viser ikke beste antall krystaller: " + t.slice(0, 200)); await p.waitForTimeout(900); await bilde(p, "kort");
+    const p = await maskin({ "fl-draape": { ned: { ...g(3), st: [true, true, false] }, fjell: { st: [true, true, true], t: 12, brukt: 11, kry: 3 }, "ny-fjell": g(0) } }); await p.waitForTimeout(300); sjekk(await p.locator(".rs-node.gull").count() === 1 && /◆ 6.*69/.test(await p.textContent("#rs-status")), "gullringen eller summen mangler på kartet"); await bilde(p, "gull-kart"); await p.locator('#rs-baner button[data-i="0"]').click(); await p.keyboard.press("f"); await p.fill("#rs-verdi", "88,5"); await p.locator("#rs-kjor").click(); await p.waitForSelector("#rs-slutt:not([hidden])", { timeout: 30000 }); const t = await p.textContent("#rs-slutt"); sjekk(/0 av 3.*best: 3/.test(t) && /Til gullringen mangler du|Gullring!/.test(t), "kortet viser ikke beste antall krystaller: " + t.slice(0, 200)); await p.waitForTimeout(900); await bilde(p, "kort");
   })(),
   (async () => {   // lenken fra læreren, og den største menyen på en vanlig PC-skjerm
     const p = await maskin({}, "?aapne=rom1"); sjekk(await apne(p) === 2 && /Læreren har åpnet Dyttet/.test(await p.textContent("#rs-status")), "lærerlenken til ett brett virker ikke");
@@ -113,7 +113,7 @@ await Promise.all([
   })(),
   (async () => {   // alt er klart: Nordlys er reparert
     const p = await maskin({ "fl-draape": Object.fromEntries("ned fjell sjakt grotte gruve1 gruve2 storm1 storm2 rom1 rom2 magnet1 magnet2 bane1 bane2".split(" ").map((x) => [x, g(3)])) }); await p.waitForTimeout(300); await bilde(p, "ferdig-kart");
-    await p.locator("#rs-ombord").click(); sjekk(/5 deler kan stilles inn/.test(await p.textContent('[data-rom="motor"]')) && /9 av 12/.test(await p.textContent('[data-rom="logg"]')), "skipet er ikke reparert når alt er klart"); await p.waitForTimeout(200); await bilde(p, "ferdig-skip");
+    await p.locator("#rs-ombord").click(); sjekk(/5 deler kan stilles inn/.test(await p.textContent('[data-rom="motor"]')) && /9 av 13/.test(await p.textContent('[data-rom="logg"]')), "skipet er ikke reparert når alt er klart"); await p.waitForTimeout(200); await bilde(p, "ferdig-skip");
     for (const [w, h] of [[1920, 1080], [1366, 768], [1280, 720], [1024, 768]]) {   // teksten på broa ligger inne i vinduet, ikke oppå skroget
       await p.setViewportSize({ width: w, height: h }); await p.waitForTimeout(200); await bilde(p, `broa-${w}`);
       const luft = await p.evaluate(() => { const f = document.getElementById("rs-rom").getBoundingClientRect(), k = f.width / 1366, r = document.querySelector('[data-rom="broa"] small').getBoundingClientRect(), x = (r.right - f.left) / k, y = (r.bottom - f.top) / k; let kant = 0; for (let t = 0; t <= 1; t += 0.001) { const u = 1 - t; if (u * u * 382 + 2 * u * t * 565 + t * t * 580 >= y) { kant = u * u * 1282 + 2 * u * t * 1180 + t * t * 962; break; } } return Math.round(kant - x); });

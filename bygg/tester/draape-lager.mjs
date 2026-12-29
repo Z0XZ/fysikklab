@@ -12,7 +12,7 @@ for (const b of BANER) sjekk(L.VERDEN[b.verden], `${b.id}: ukjent verden ${b.ver
 const maler = fs.readdirSync(path.join(ROT, "js/oppgaver")).filter((f) => /^f[12]-/.test(f)).map((f) => [f.replace(".js", ""), fs.readFileSync(path.join(ROT, "js/oppgaver", f), "utf8")]);
 const side = fs.readFileSync(path.join(ROT, "spill/siste-draape.html"), "utf8");
 for (const v of L.VERDENER) if (v.okter) {
-  sjekk(v.okter.length === L.OKTER && v.okter.every((o) => o.length === L.PER_OKT && new Set(o).size === o.length), `${v.id}: feil antall økter eller oppgaver`);
+  sjekk(v.okter.length === (L.KRAN.some((k) => k.verden === v.id) ? L.OKTER : BANER.filter((b) => b.verden === v.id).length) && v.okter.every((o) => o.length === L.PER_OKT && new Set(o).size === o.length), `${v.id}: feil antall økter eller oppgaver`);
   for (const id of v.okter.flat()) { const fil = maler.find(([, t]) => new RegExp(`id: ?"${id}"`).test(t)); sjekk(fil && side.includes(`oppgaver/${fil[0]}.js`), `${v.id}: malen ${id} finnes ikke, eller filen lastes ikke på siden`); }
 }
 for (const id of Object.keys(L.BONUSKRAV)) sjekk(nr(id)?.verden === "ekstra", `bonuskravet ${id} hører ikke til et bonusbrett`);
@@ -52,7 +52,7 @@ r = L.lag(BANER, klar("rom1"), L.tom()); sjekk(!r.stengt(nr("rom1")) && r.stengt
 h = L.tom(); const rike = { ...klar("ned", 3), ...klar("fjell", 3), ...klar("sjakt", 3), ...klar("grotte", 3), ...klar("gruve1", 3), ...klar("gruve2", 3) }; r = L.lag(BANER, rike, h);
 sjekk(r.saldo() === 18 && !r.stengt(nr("ekstra1")) && r.stengt(nr("ekstra2")), "18 krystaller skal åpne det første bonusbrettet");
 sjekk(r.kjop("skrog", "sort") && r.kjop("skrog", "sort") && r.saldo() === 12 && !r.kjop("skrog", "gull") && !r.stengt(nr("ekstra1")), "kjøpet er feil");
-const sum = (l) => l.reduce((a, v) => a + v.pris, 0), pris = sum(L.VARER.flatMap((g) => g.valg)) + sum(L.UTSTYR), tak = 3 * BANER.length + 3 * L.KRAN.length + L.LONN * L.OKTER * L.VERDENER.filter((v) => v.okter).length; console.log(`draape-lager: utstyret koster ${sum(L.UTSTYR)} krystaller, og alt i hangaren ${pris}. Brettene, krana og øktene gir ${tak}.`);
+const sum = (l) => l.reduce((a, v) => a + v.pris, 0), pris = sum(L.VARER.flatMap((g) => g.valg)) + sum(L.UTSTYR), tak = 3 * BANER.length + 3 * L.KRAN.length + L.LONN * L.VERDENER.reduce((a, v) => a + (v.okter?.length || 0), 0); console.log(`draape-lager: utstyret koster ${sum(L.UTSTYR)} krystaller, og alt i hangaren ${pris}. Brettene, krana og øktene gir ${tak}.`);
 sjekk(pris > tak && pris < 3 * tak && sum(L.UTSTYR) > tak, "prisene passer ikke til det eleven kan tjene");
 for (const g of L.VARER) sjekk(!g.valg[0].pris && new Set(g.valg.map((v) => v.id)).size === g.valg.length, `${g.id}: første valg skal være gratis, og id-ene unike`);
 

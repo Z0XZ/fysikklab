@@ -5,6 +5,7 @@
 // Laboratoriet: hver verden gir en prøve med en ukjent størrelse. Eleven måler, tegner en linje eller leser av grafen, og regner ut størrelsen.
 //   type "punkt"  punkt(p, x) gir én måling [X, Y] når bryteren står på x.   type "kurve"  kurve(p, x) gir { T, y(t) } for hele forløpet.
 //   trekk(r)      trekker tallene. r(a, b, steg). Gir null hvis tallene ikke passer, og da trekkes det på nytt.   svar(p) er den ukjente størrelsen.
+//   to            en ukjent størrelse til fra samme forsøk: { finn, enhet, n, tol (i enheten), svar }. Den spørres det om først.
 // Ny del eller prøve: én linje i MOTOR eller PROVER i draape-lager.js, ett objekt her, og en tegning i draape-rom.js.
 (function () {
   "use strict";
@@ -53,6 +54,18 @@
     },
   };
 
+  // Isen fra Frostmånen: smeltepunktet og smeltevarmen er de samme for alle (STOFF i draape-fysikk.js), men massen og starttemperaturen er nye. cv er
+  // varmekapasiteten til væska, og topp er temperaturen der forsøket stopper, før den koker.
+  const STOFF = (typeof module !== "undefined" && module.exports ? require("./draape-fysikk.js") : window.DRAAPE).STOFF;
+  function frossen(q, navn, cv, topp, y, m, T0) {
+    return {
+      navn, finn: "Smeltevarmen", enhet: "kJ/kg", n: 0, to: { finn: "Smeltepunktet", enhet: "°C", n: 1, tol: 1.5, svar: () => q.Ts }, type: "kurve", linje: false, tol: 0.07,
+      om: "Dette er ikke vann. Varm isen med konstant effekt, og følg temperaturen. Du trenger resultatene på Frostmånen.", hint: "Temperaturen står stille mens isen smelter. Hvilken temperatur er det? Hvor lenge varer det, og hvor mye energi får isen da?",
+      bryter: { navn: "Effekt", enhet: "W", min: 100, maks: 300, steg: 10, start: 100, n: 0 }, tabell: (p, k) => [["Massen til isen, m", `${k(p.m, 3)} kg`]], akser: () => [akse("Tid", "s", 0, 600, 100, 0), akse("Temperatur", "°C", ...y, 1)],
+      trekk: (r) => ({ m: r(...m, 0.005), T0: r(...T0, 1) }), svar: () => q.l / 1000,
+      kurve(p, P) { const a = (p.m * q.c * (q.Ts - p.T0)) / P, b = a + (p.m * q.l) / P; return { T: Math.min(600, b + (p.m * cv * (topp - q.Ts)) / P), y: (t) => (t < a ? p.T0 + ((q.Ts - p.T0) * t) / a : t < b ? q.Ts : q.Ts + (P * (t - b)) / (p.m * cv)), a, b }; },
+    };
+  }
   const akse = (navn, enhet, min, maks, steg, n) => ({ navn, enhet, min, maks, steg, n });   // n er antall desimaler i avlesningen
   // Et pent høyeste tall på aksen, minst x, og avstanden mellom strekene
   function pen(x) { const e = 10 ** Math.floor(Math.log10(x / 4)), s = [1, 2, 2.5, 5, 10].map((q) => q * e).find((q) => q * 5 >= x); return [Math.ceil(x / s - 1e-9) * s, s]; }
@@ -115,12 +128,14 @@
       tabell: (p, k) => [["Magnetisk flukstetthet, B", `${k(p.B, 3)} T`], ["Høyden av spolen", `${k(p.l, 1)} cm`]], akser(p) { const [y, d] = pen(this.punkt(p, 2)[1]); return [akse("Fart, v", "m/s", 0, 2, 0.5, 2), akse("Spenning, U", "V", 0, y, d, 2)]; },
       trekk(r) { const p = { N: r(40, 160, 1), B: r(0.1, 0.4, 0.005), l: r(5, 10, 0.1), u: 0 }; p.u = r(0.15, 0.4, 0.01) * p.N * p.B * (p.l / 100) * 2; return p; }, punkt: (p, v) => [v, (p.N * p.B * p.l * v) / 100 + p.u], svar: (p) => p.N,
     },
+    "lab-gul": frossen(STOFF.so2, "Gul is", 1360, -25, [-120, -20, 20], [0.15, 0.3], [-112, -95]),
+    "lab-blaa": frossen(STOFF.ch4, "Blå is", 3400, -165, [-210, -160, 10], [0.25, 0.45], [-203, -194]),
   };
   // En måling med litt støy: opptil 0,5 % av aksen
   function maal(id, p, x, tilf = Math.random) { const L = LAB[id], q = L.punkt(p, x); if (!q) return null; const [, ay] = L.akser(p, x); return [q[0], q[1] + (tilf() - 0.5) * 0.01 * (ay.maks - ay.min)]; }
   // Hele kurven som punkter [t, y]
   function kurve(id, p, x, tilf = Math.random, n = 240) { const L = LAB[id], k = L.kurve(p, x), [, ay] = L.akser(p, x); return Array.from({ length: n + 1 }, (_, i) => { const t = (k.T * i) / n, y = k.y(t); return [t, y + (tilf() - 0.5) * (id === "lab-ekstra" ? 1.5 * Math.sqrt(y) : 0.01 * (ay.maks - ay.min))]; }); }
-  const tol = (id) => LAB[id].tol || LABTOL, riktigLab = (id, p, v) => Math.abs(v / LAB[id].svar(p) - 1) <= tol(id) + 1e-9, riktigMotor = (id, p, v) => Math.abs(MOTOR[id].maal(p, v) - 1) <= TOL;
-  const API = { MOTOR, LAB, TOL, LABTOL, trekk, maal, kurve, tol, riktigLab, riktigMotor };
+  const tol = (id) => LAB[id].tol || LABTOL, riktigTo = (id, p, w) => !LAB[id].to || Math.abs(w - LAB[id].to.svar(p)) <= LAB[id].to.tol + 1e-9, riktigLab = (id, p, v, w) => (w === undefined || riktigTo(id, p, w)) && Math.abs(v / LAB[id].svar(p) - 1) <= tol(id) + 1e-9, riktigMotor = (id, p, v) => Math.abs(MOTOR[id].maal(p, v) - 1) <= TOL;
+  const API = { MOTOR, LAB, TOL, LABTOL, trekk, maal, kurve, tol, riktigTo, riktigLab, riktigMotor };
   if (typeof module !== "undefined" && module.exports) module.exports = API; else window.DRAAPE_ROMFYSIKK = API;
 })();

@@ -199,9 +199,48 @@
       plasser: [{ x0: -14, x1: 14, y: 112, start: true, is: { V: 0.45, rho: 920, T: -80 } }, { x0: 46, x1: 74, y: 38, is: { V: 0.62, rho: 920, T: -25 } }, { x0: 46, x1: 74, y: 0, mal: true }],
       intro: "To lag is, og det nederste ligger 60 m lenger til høyre, 38 m over landingsplassen. Smelt det første, fly gjennom hula, land på det andre og smelt det også.",
       sporsmal: "Hvor lenge må motoren varme for å smelte isen under deg? Finn massen fra volumet og tettheten først." },
+
+    // ---------- Frostmånen: is av andre stoffer ----------
+    // stoff viser til STOFF. trekk gir grensene for massen og temperaturen, som er nye i hvert forsøk (se nyIs). m og T her er bare utgangspunktet.
+    { id: "kald1", verden: "frost", navn: "Gul is", g: 1.2, start: { x: 0, y: 128, vx: 0, vy: -6 }, tank: 17, krav: { drivstoff: 12, tid: 26.2 }, varme: { P: 4e7 },
+      felt: [-85, 85, -14, 146], program: "landing", typer: ["landing", "varm", "vent", "skra"], krystaller: [[16, 100], [-8, 44], [8, 18]],
+      bakvegg: [[-200, -40], [-200, 58], [200, 58], [200, -40]],
+      terreng: [
+        [[-400, -60], [-400, 34], [-92, 30], [-70, 21], [-52, 12], [-34, 6], [-18, 0], [18, 0], [30, 4], [44, 9], [58, 19], [78, 26], [96, 34], [400, 36], [400, -60]],
+        [[-400, 34], [-400, 128], [-96, 124], [-74, 108], [-58, 90], [-40, 80], [-26, 68], [-14, 64], [-14, 57], [-22, 52], [-38, 49], [-58, 44], [-78, 37], [-92, 30]],
+        [[400, 36], [96, 34], [80, 42], [60, 48], [40, 51], [24, 53], [14, 57], [14, 64], [30, 70], [46, 84], [62, 92], [80, 112], [100, 126], [400, 130]],
+      ],
+      plasser: [{ x0: -14, x1: 14, y: 64, is: { stoff: "so2", m: 1000, T: -140, trekk: { m: [600, 1400, 10], T: [-190, -110, 1] } } }, { x0: -14, x1: 14, y: 0, mal: true }],
+      intro: "Den gule isen er ikke vann. Land på den, og smelt deg ned i hula. Isen er ny i hvert forsøk.",
+      sporsmal: "I hvilken høyde må motoren starte for å lande på isen? Hvor lenge må den varme isen?" },
+    { id: "kald2", verden: "frost", navn: "Gul og blå is", g: 1.2, start: { x: 0, y: 118, vx: 0, vy: 0 }, tank: 30, krav: { drivstoff: 21.2, tid: 36.6 }, varme: { P: 4e7 },
+      felt: [-122, 56, -14, 152], program: "varm", typer: ["varm", "landing", "skra", "vent"], krystaller: [[8, 97], [-24, 48], [-68, 22]],
+      bakvegg: [[-300, -40], [-300, 112], [200, 112], [200, -40]],
+      terreng: [
+        [[-400, -60], [-400, 70], [-134, 68], [-120, 52], [-108, 34], [-98, 16], [-84, 5], [-74, 0], [-42, 0], [-30, 6], [-12, 9], [8, 13], [24, 24], [32, 40], [30, 54], [24, 62], [14, 67], [14, 74], [22, 79], [27, 90], [24, 102], [14, 111], [14, 118], [34, 123], [58, 128], [90, 132], [400, 136], [400, -60]],
+        [[-400, 70], [-400, 134], [-110, 131], [-70, 126], [-38, 122], [-14, 118], [-14, 111], [-23, 104], [-27, 92], [-23, 80], [-14, 74], [-14, 67], [-26, 66], [-46, 68], [-70, 74], [-96, 76], [-118, 74], [-134, 68]],
+      ],
+      plasser: [{ x0: -14, x1: 14, y: 118, start: true, is: { stoff: "so2", m: 900, T: -170, trekk: { m: [600, 1300, 10], T: [-190, -140, 1] } } }, { x0: -14, x1: 14, y: 74, is: { stoff: "ch4", m: 1800, T: -203, trekk: { m: [1200, 2600, 10], T: [-210, -196, 1] } } }, { x0: -72, x1: -44, y: 0, mal: true }],
+      intro: "Gul is øverst, og blå is 44 m lenger ned. Plassen ligger 58 m til venstre. Isen er ny i hvert forsøk.",
+      sporsmal: "Hvor lenge må motoren varme isen under deg? Den gule og den blå isen er ulike stoffer." },
   );
-  // Energien som må til for å smelte rilla: først varmes isen til 0 °C, så smelter den
-  const ismasse = (is) => is.m || is.V * is.rho, smeltevarme = (bane, is) => ismasse(is) * (bane.varme.c * -is.T + bane.varme.l), NOK = 0.985;   // litt slingringsmonn, så tre siffer holder
+  // Stoffene på Frostmånen (avrundede verdier): varmekapasitet, smeltevarme og smeltepunkt. Eleven måler de to siste i laboratoriet (prove). Målingene
+  // kan være noen prosent feil, så rilla løsner når den har fått 90 % av energien. For mye varme koster bare drivstoff.
+  const NOK = 0.985, STOFF = {
+    so2: { navn: "gul is", kjemi: "svoveldioksid", c: 1000, l: 115500, Ts: -75.5, nok: 0.9, prove: "lab-gul" },
+    ch4: { navn: "blå is", kjemi: "metan", c: 2500, l: 59000, Ts: -182.5, nok: 0.9, prove: "lab-blaa" },
+  };
+  // Energien som må til for å smelte rilla: først varmes isen til smeltepunktet, så smelter den
+  const stoff = (bane, is) => STOFF[is.stoff] || { c: bane.varme.c, l: bane.varme.l, Ts: 0, nok: NOK };   // vann har litt slingringsmonn, så tre siffer holder
+  const ismasse = (is) => is.m || is.V * is.rho, smeltevarme = (bane, is) => { const q = stoff(bane, is); return ismasse(is) * (q.c * (q.Ts - is.T) + q.l); };
+  // Ny is til et nytt forsøk. Grensene for drivstoff, tid og tanken følger med energien som trengs. tillegg er sekundene de har flyttet seg, og det trekkes
+  // fra før resultatet lagres, så det alltid kan sammenliknes med krav0.
+  const harTrekk = (bane) => bane.plasser.some((p) => p.is?.trekk);
+  function nyIs(bane, tilf = Math.random) {
+    if (!harTrekk(bane)) return; bane.krav0 = bane.krav0 || bane.krav; bane.tank0 = bane.tank0 || bane.tank; bane.tillegg = 0; const velg = ([a, b, steg]) => a + steg * Math.floor(tilf() * (Math.round((b - a) / steg) + 1));
+    for (const { is } of bane.plasser) if (is?.trekk) { is.fra = is.fra || { ...is }; is.m = velg(is.trekk.m); is.T = velg(is.trekk.T); bane.tillegg += (smeltevarme(bane, is) - smeltevarme(bane, is.fra)) / bane.varme.P; }
+    bane.krav = { drivstoff: bane.krav0.drivstoff + bane.tillegg, tid: bane.krav0.tid + bane.tillegg }; bane.tank = bane.tank0 + bane.tillegg;
+  }
   // Planetene er mangekanter med ujevn overflate
   for (const b of BANER) if (b.planet) b.terreng = [Array.from({ length: 90 }, (_, i) => { const v = (i * 4 * Math.PI) / 180, r = b.planet.R + 0.9 * Math.sin(5 * v) + 0.6 * Math.sin(13 * v + 1); return [r * Math.cos(v), r * Math.sin(v)]; })];
 
@@ -377,8 +416,8 @@
     let gass = !!styring.gass && igjen(bane, s) > 0, rest = DT;
     const p = s.program, full = igjen(bane, s) > 0;
     if (p?.type === "varm") {   // motoren varmer nedover uten å løfte. Smelter ikke hele rilla, fryser den igjen.
-      const w = bane.plasser.find((q) => q.is && !s.hull.includes(q) && s.status === "staar" && Math.abs(s.y - q.y) < 0.1 && s.x > q.x0 && s.x < q.x1), Q = w && NOK * smeltevarme(bane, w.is) - s.smeltet, tau = Math.min(p.igjen, rest, igjen(bane, s), w ? Q / bane.varme.P : Infinity);
-      if (w) { s.t += tau; s.smeltet += tau * bane.varme.P; s.brukt = Math.min(bane.tank, s.brukt + tau); if (tau >= Q / bane.varme.P - 1e-12) { s.hull = [...s.hull, w]; s.status = "flyr"; p.gjennom = true; s.smeltet = 0; s.falt = { t: s.t, x: s.x, y: s.y }; } }
+      const w = bane.plasser.find((q) => q.is && !s.hull.includes(q) && s.status === "staar" && Math.abs(s.y - q.y) < 0.1 && s.x > q.x0 && s.x < q.x1), Q = w && stoff(bane, w.is).nok * smeltevarme(bane, w.is) - s.smeltet, tau = Math.min(p.igjen, rest, igjen(bane, s), w ? Q / bane.varme.P : Infinity);
+      if (w) { s.t += tau; s.smeltet += tau * bane.varme.P; s.brukt = Math.min(bane.tank, s.brukt + tau); if (tau >= Q / bane.varme.P - 1e-12) { s.hull = [...s.hull, w]; s.status = "flyr"; p.gjennom = true; s.smeltet = 0; s.falt = { t: s.t, x: s.x, y: s.y, stoff: w.is.stoff }; } }
       else if (s.status === "flyr" && !p.gjennom) { flytt(bane, s, rest, false); s.varmer = false; krystallene(bane, s); kontakt(bane, s); return s; }   // de siste centimeterne ned til isen
       else if (s.status === "flyr") { flytt(bane, s, tau, false); s.brukt = Math.min(bane.tank, s.brukt + tau); }
       rest -= tau; p.igjen -= tau; s.gass = false; s.varmer = true;
@@ -562,6 +601,6 @@
     return { x: d.x + d.vx * u + 0.5 * d.ax * u * u, y: d.y + d.vy * u + 0.5 * d.ay * u * u, vx: d.vx + d.ax * u, vy: d.vy + d.ay * u };
   }
 
-  const API = { SKIP, BANER, DT, TYNGDEPUNKT, TAU_LENGDE, LAST, LUFT, MODUL, KOBLING, GAMMA, masse, hoyde, vind, iSone, stasjon, krefter, snordrag, plasser, spenning, demp, iFelt, ismasse, smeltevarme, aks, ny, steg, sett, igjen, stjerner, beregn, ved, punkter, inni };
+  const API = { SKIP, BANER, DT, TYNGDEPUNKT, TAU_LENGDE, LAST, LUFT, MODUL, KOBLING, GAMMA, masse, hoyde, vind, iSone, stasjon, krefter, snordrag, plasser, spenning, demp, iFelt, STOFF, stoff, harTrekk, nyIs, ismasse, smeltevarme, aks, ny, steg, sett, igjen, stjerner, beregn, ved, punkter, inni };
   if (typeof module !== "undefined" && module.exports) module.exports = API; else window.DRAAPE = API;
 })();

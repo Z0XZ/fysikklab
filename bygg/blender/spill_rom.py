@@ -1,4 +1,4 @@
-"""Rommene i Siste dråpe som er laget i Blender: motorrommet, prøvehylla i laboratoriet og de ni forsøkene. Legges i film/spill/ som WebP av spill_rom.sh.
+"""Rommene i Siste dråpe som er laget i Blender: motorrommet, prøvehylla i laboratoriet og de elleve forsøkene. Legges i film/spill/ som WebP av spill_rom.sh.
 
   /Applications/Blender.app/Contents/MacOS/Blender -b --factory-startup -P bygg/blender/spill_rom.py -- UTMAPPE [motor,hylle,maanen,gruva,…]
 
@@ -105,6 +105,10 @@ def prove(s, id, x, y, z, k=1.0):
         for a, c in ((-.24, .13), (.24, .13), (0, .39)): o = s.boks((.44 * k, .75 * k, .24 * k), p(a, 0, c), s.stoff((.60, .63, .70), .95, .24), .05 * k); o.scale = (1, 1, 1)
     elif id == "stormen": kant_(s.dreid([(r * k, h * k) for r, h in ((0, 0), (.34, 0), (.40, .06), (.40, .32), (.12, .68), (.12, .92), (.15, .95))], s.glass, 64, p(0, 0, 0))); s.dreid([(r * k, h * k) for r, h in ((0, .03), (.33, .03), (.37, .08), (.37, .31), (.10, .66), (0, .66))], s.stoff((1, .36, .02), 0, .3, .55, (1, .36, .01), .75), 64, p(0, 0, 0)); s.dreid([(0, 0), (.13 * k, 0), (.15 * k, .16 * k), (0, .16 * k)], s.stoff((.32, .17, .08), 0, .8), 32, p(0, 0, .86))
     elif id == "rommet": [ring(s, (.36 - .05 * (i % 2)) * k, .055 * k, s.staal, p(0, 0, .06 + .105 * i), "z") for i in range(5)]; s.ror([p(.36, 0, .5), p(.45, -.3, .4), p(.5, -.42, .06)], .05 * k, s.staal); kant_(s.dreid([(0, 0), (.09 * k, 0), (.09 * k, .1 * k), (0, .1 * k)], s.gul, 24, p(.5, -.42, .02)))
+    elif id in ("gul", "blaa"):   # is fra Frostmånen: kantete krystaller i en kald skål
+        a, c, e = ((.62, .50, .10), (1, .95, .55), (1, .85, .2)) if id == "gul" else ((.02, .12, .62), (.35, .62, 1), (.1, .4, 1)); m = tekstur(s.stoff(c, 0, .10, .10, e, .86), 3 / k, a, c, .3)
+        for u, w, h, r, v in ((-.12, .05, .74, .17, .12), (.16, -.02, .58, .15, -.25), (-.30, -.10, .40, .12, .38), (.34, .06, .38, .11, -.5), (.02, -.20, .34, .12, .05), (.02, .20, .52, .13, -.05)): o = kant_(s.dreid([(0, 0), (r * k, 0), (r * k, h * .74 * k), (r * .45 * k, h * k), (0, h * k)], m, 5 if id == "gul" else 6, p(u, w, .10)), 15); o.rotation_euler = (-w * .6, v * .7, u * 9)
+        kant_(s.dreid([(0, .02 * k), (.42 * k, .02 * k), (.50 * k, .17 * k), (.47 * k, .17 * k), (.40 * k, .06 * k), (0, .06 * k)], s.staal, 72, p(0, 0, 0)))
     elif id == "isen": m = tekstur(s.stoff((.55, .82, 1), 0, .08, .12, (.3, .7, 1), .82), 2.5 / k, (.10, .42, .80), (.62, .86, 1), .25); [setattr(s.boks((a * k,) * 3, p(b, c, d), m, .07 * k), "rotation_euler", (0, 0, v)) for a, b, c, d, v in ((.46, -.2, 0, .23, .2), (.38, .29, -.08, .19, -.35), (.34, .0, .02, .63, .7))]
     elif id == "magnet":
         m = s.stoff((.02, .10, .07), .5, .14, .25, (.05, .9, .5)); s.kule(.38 * k, p(0, 0, 0), s.svart, 24).scale = (1, .8, .35)
@@ -112,15 +116,15 @@ def prove(s, id, x, y, z, k=1.0):
     elif id == "planet": m = s.stoff((.80, .50, .30), 1, .16); o = kant_(s.dreid([(0, 0), (.40 * k, 0), (.42 * k, .02 * k), (.42 * k, .1 * k), (.40 * k, .12 * k), (0, .12 * k)], m, 96, p(0, .06, .45))); o.rotation_euler = (pi / 2 - .2, 0, 0); s.boks((.6 * k, .3 * k, .08 * k), p(0, .05, .04), s.mork, .02 * k)
     elif id == "vrak": [ring(s, .30 * k, .035 * k, s.kobber, p(0, 0, .14 + .068 * i), "z") for i in range(9)]; [kant_(s.dreid([(0, 0), (.40 * k, 0), (.40 * k, .06 * k), (0, .06 * k)], s.svart, 64, p(0, 0, h))) for h in (.02, .74)]; s.ror([p(.3, 0, .2), p(.48, -.2, .1), p(.5, -.35, .03)], .025 * k, s.kobber)
     elif id == "ekstra": m = s.stoff((.05, .10, .03), 0, .5, .9, (.30, 1, .10)); stein(s, .25 * k, p(0, 0, .30), m, 12, .9, .5); kant_(s.dreid([(r * k, h * k) for r, h in ((0, 0), (.36, 0), (.38, .03), (.38, .72), (.30, .80))], s.glass, 64, p(0, 0, .04))); kant_(s.dreid([(0, 0), (.33 * k, 0), (.33 * k, .14 * k), (0, .14 * k)], s.mork, 48, p(0, 0, .82))); kant_(s.dreid([(0, 0), (.42 * k, 0), (.42 * k, .06 * k), (0, .06 * k)], s.mork, 48, p(0, 0, 0)))
-REKKE = ["maanen", "gruva", "stormen", "rommet", "isen", "ekstra", "magnet", "planet", "vrak"]
+REKKE = ["maanen", "gruva", "stormen", "rommet", "isen", "ekstra", "magnet", "planet", "vrak", "gul", "blaa"]
 def hylle():
     s = sc(); s.se((0, -10.5, 2.75), (0, 0, 2.66), 34); s.boks((16, 8, .2), (0, -1, -.1), s.stoff((.10, .13, .21), .5, .25), 0)
     for i in range(-4, 5):
         for j in range(3): s.boks((1.72, .12, 1.72), (i * 1.8, 1.3, .95 + j * 1.8), s.vegg, .05)
     s.boks((8.9, .7, 4.55), (0, 1.0, 2.75), s.stoff((.045, .06, .12), .3, .5), .08); lh = s.lys_stoff((.55, .80, 1), 2.6); hy = s.lyst
-    X, Z = (-2.8, 0, 2.8), (3.58, 2.20, .82)
-    s.boks((9.1, 1.25, .12), (0, .55, 5.02), hy, .04); [s.boks((.12, 1.25, 4.5), (x, .55, 2.75), hy, .04) for x in (-4.45, -1.4, 1.4, 4.45)]
-    for z in Z: s.boks((9.0, 1.25, .10), (0, .55, z - .05), hy, .03); [s.boks((2.3, .06, .035), (x, .02, z + 1.16), lh, .01) for x in X]; [s.boks((1.35, .02, .24), (x, -.10, z - .22), s.skjerm, .02) for x in X]
+    X, Z = (-3.33, -1.11, 1.11, 3.33), (3.58, 2.20, .82); n = len(X)
+    s.boks((9.1, 1.25, .12), (0, .55, 5.02), hy, .04); [s.boks((.12, 1.25, 4.5), (x, .55, 2.75), hy, .04) for x in (-4.45, -2.22, 0, 2.22, 4.45)]
+    for z in Z: s.boks((9.0, 1.25, .10), (0, .55, z - .05), hy, .03); [s.boks((1.75, .06, .035), (x, .02, z + 1.16), lh, .01) for x in X]; [s.boks((1.35, .02, .24), (x, -.10, z - .22), s.skjerm, .02) for x in X]
     for z in Z:
         for x in X: o = s.lampe((x, .1, z + 1.12), (x, .5, z), 26, 1.5, (.78, .90, 1)); o.visible_camera = False
     # Benken foran, med en mikroskop og noen kolber på sidene
@@ -128,8 +132,8 @@ def hylle():
     for x, f, h in ((-6.5, (.05, .9, .45), .8), (-5.9, (1, .25, .6), 1.0), (-5.35, (.1, .6, 1), .7)): kant_(s.dreid([(r * h, z * h) for r, z in ((0, 0), (.36, 0), (.40, .06), (.10, .70), (.10, 1.1), (.13, 1.12))], s.glass, 64, (x, -.25, 1.57))); s.dreid([(0, .03 * h), (.35 * h, .03 * h), (.37 * h, .07 * h), (.23 * h, .40 * h), (0, .40 * h)], s.lys_stoff(f, .9, .6), 48, (x, -.25, 1.57))
     s.boks((.9, .6, .08), (6.0, -.3, 1.61), s.mork, .03); s.ror(boyd([(6.3, -.3, 1.6), (6.4, -.3, 2.3), (5.95, -.3, 2.75)], .4), .09, s.lyst); s.ror([(5.75, -.3, 2.05), (6.05, -.3, 2.95)], .12, s.lyst); s.ror([(6.04, -.3, 2.92), (6.10, -.3, 3.1)], .08, s.mork); s.boks((.5, .4, .05), (5.8, -.3, 1.95), s.staal, .02)
     s.lampe((-5, -6, 5.5), (0, 1, 2), 420, 3.5, (.72, .84, 1)); s.lampe((6, -5, 5), (3, 1, 2), 220, 3, (1, .80, .62)); s.lampe((0, -4, 6.5), (0, 0, 0), 160, 4, (.6, .75, 1))
-    for i, id in enumerate(REKKE): s.merker[id] = (X[i % 3], .3, Z[i // 3] + .5); s.merker["navn-" + id] = (X[i % 3], -.12, Z[i // 3] - .22); s.merker["hoyre-" + id] = (X[i % 3] + 1.3, -.1, Z[i // 3] + 1.2); s.merker["nede-" + id] = (X[i % 3] - 1.3, -.1, Z[i // 3] - .36)
-    s.ta(f"{ut}/lab-tom"); [prove(s, id, X[i % 3], .35, Z[i // 3], 1.12) for i, id in enumerate(REKKE)]; s.ta(f"{ut}/lab-full")
+    for i, id in enumerate(REKKE): s.merker[id] = (X[i % n], .3, Z[i // n] + .5); s.merker["navn-" + id] = (X[i % n], -.12, Z[i // n] - .22); s.merker["hoyre-" + id] = (X[i % n] + 1.04, -.1, Z[i // n] + 1.2); s.merker["nede-" + id] = (X[i % n] - 1.04, -.1, Z[i // n] - .36)
+    s.ta(f"{ut}/lab-tom"); [prove(s, id, X[i % n], .35, Z[i // n], 1.05) for i, id in enumerate(REKKE)]; s.ta(f"{ut}/lab-full")
 
 # ---------- Forsøkene. Benken er z = 0, og oppstillingen står mellom x = −1,9 og 1,9. ----------
 def benk(id):
@@ -154,8 +158,9 @@ def forsok(id):
         kant_(s.dreid([(0, 0), (.75, 0), (.75, .16), (0, .16)], s.mork, 64)); g = s.dreid([(.52, .16), (.52, 3.0)], s.glass, 96); s.dreid([(0, .17), (.50, .17), (.50, 2.98), (0, 2.98)], s.lys_stoff((1, .55, .08), .34, .30), 64); kant_(s.dreid([(0, 0), (.58, 0), (.58, .12), (0, .12)], s.mork, 64, (0, 0, 3.0))); [ring(s, .53, .015, s.gul, (0, 0, z), "z") for z in (.8, 1.5, 2.2)]; [s.ror([(x, .35, .1), (x, .35, 3.05)], .035, s.staal) for x in (-.65, .65)]; skap(s, 1.55, .1); M["topp"] = (0, 0, 2.85); M["bunn"] = (0, 0, .28); M["kant"] = (.5, 0, .28); [s.kule(r, (x, -.5, r), s.staal, 32) for x, r in ((-1.0, .16), (-1.35, .13), (-1.65, .10))]
     elif id == "rommet":
         stativ(s, -1.1, 3.25, .1, .45); s.boks((.16, .05, 2.9), (.75, .1, 1.45), s.gul, .02); [s.boks((.10 if i % 5 else .16, .012, .012), (.75, .07, .2 + i * .1), s.svart, 0) for i in range(26)]; M["feste"] = (.1, 0, 3.05); M["ned"] = (.1, 0, .35); [kant_(s.dreid([(0, 0), (.24, 0), (.24, .14), (0, .14)], s.staal, 40, (x, -.35, z))) for x, z in ((1.35, 0), (1.35, .15), (1.35, .30), (1.8, .0), (1.8, .15))]; s.boks((.24, .24, .16), (.1, 0, 3.08), s.oransje, .03)
-    elif id == "isen":
+    elif id in ("isen", "gul", "blaa"):
         s.boks((1.7, 1.3, .3), (0, 0, .15), s.lyst, .06); kant_(s.dreid([(0, 0), (.62, 0), (.62, .05), (0, .05)], s.svart, 64, (0, 0, .30))); kant_(s.dreid([(0, 0), (.55, 0), (.58, .04), (.58, 1.55), (.62, 1.6)], s.glass, 72, (0, 0, .36))); skap(s, 1.6, .1, 1.0, .75, "skjerm"); skap(s, -1.6, .1, 1.0, .75, "effekt"); s.ror(boyd([(.2, 0, 1.0), (.2, 0, 2.5), (1.5, .2, 2.4), (1.6, .2, .8)], .4), .028, s.staal); M["bunn"] = (0, 0, .42); M["topp"] = (0, 0, 1.6); M["kant"] = (.55, 0, .42); M["plate"] = (0, -.62, .33)
+        if id != "isen": prove(s, id, -.95, -.75, 0, .62)
     elif id == "ekstra":
         for a in (((1.7, .22, 1.1), (-.5, .62, .55)), ((.22, 1.2, 1.1), (-1.25, .0, .55)), ((.22, 1.2, 1.1), (.25, .0, .55)), ((1.7, 1.4, .14), (-.5, .0, .07))): s.boks(*a, s.stoff((.16, .17, .20), .7, .55), .04)
         prove(s, "ekstra", -.5, -.05, .14, .85); s.ror([(-.05, -.75, 1.35), (.8, -.75, 1.75)], .11, s.staal); s.ror([(-.12, -.75, 1.32), (.0, -.75, 1.38)], .125, s.gul); s.ror(boyd([(.8, -.75, 1.75), (1.2, -.6, 1.9), (1.5, 0, .9)], .4), .03, s.svart); skap(s, 1.45, .1, 1.2, .9); M["stein"] = (-.5, -.05, .42); M["ror"] = (-.08, -.75, 1.34)

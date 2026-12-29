@@ -1,6 +1,6 @@
 // Siste dråpe i Chrome: menyen, tastene, pausen, brennprogrammet, landing med tre stjerner, krasj, spøkelse og lagring.
 import fs from "fs";
-const FLAGG = () => { localStorage.setItem("fl-draape-laer", "1"); localStorage.setItem("fl-draape-sett", JSON.stringify(Object.fromEntries("storm1 storm2 magnet1 magnet2 ekstra2 vrak1 vrak2 is1 is2 uke".split(" ").map((x) => [x, 1])))); };   // opplæringen og panelet som åpner seg selv, prøves i draape-hangar-nettleser.mjs
+const FLAGG = () => { localStorage.setItem("fl-draape-laer", "1"); localStorage.setItem("fl-draape-sett", JSON.stringify(Object.fromEntries("storm1 storm2 magnet1 magnet2 ekstra2 vrak1 vrak2 is1 is2 kald1 kald2 uke".split(" ").map((x) => [x, 1])))); if (!localStorage.getItem("fl-draape")) localStorage.setItem("fl-draape", JSON.stringify({ "lab-gul": { st: [true, true, true], t: 75.5, brukt: 115.5, kry: 0 }, "lab-blaa": { st: [true, true, true], t: 182.5, brukt: 59, kry: 0 } })); };   // opplæringen og panelet (isen på Frostmånen er målt på forhånd) som åpner seg selv, prøves i draape-hangar-nettleser.mjs
 import { nettleser, rute, ADR, sjekk, slutt, puljer } from "./felles.mjs";
 const FASIT = new URL("draape-fasit.json", import.meta.url), fasit = fs.existsSync(FASIT) ? JSON.parse(fs.readFileSync(FASIT, "utf8")) : null;   // finnes bare lokalt
 const b = await nettleser(), ctx = await b.newContext({ viewport: { width: 1366, height: 768 } });
@@ -67,8 +67,9 @@ await puljer(BARE.length ? BARE : ID, async (id) => {
   const ren = async (hvor) => { const t = await q.evaluate(() => document.getElementById("rs-regn").textContent + document.getElementById("rs-slutt").textContent); sjekk(!/NaN|undefined|Infinity/.test(t), `${id} ${hvor}: ${t.match(/.{0,30}(NaN|undefined|Infinity).{0,20}/)?.[0]}`); sjekk(!/Vis utregningen/.test(t), `${id}: utregningen vises til elevene`); };
   await ren("i pausen");
   if (!fasit) { await q.keyboard.press("Space"); await q.keyboard.down("ArrowUp"); await q.waitForTimeout(1200); await q.keyboard.up("ArrowUp"); sjekk((await q.evaluate(() => DRAAPE_SPILL.s.brukt)) > 0.5, `${id}: gassen virker ikke`); await x.close(); return; }
-  for (const [i, [type, v, phi]] of fasit[id].entries()) {
+  for (let [i, [type, v, phi]] of fasit[id].entries()) {
     if ((await modus()) !== "pause") { sjekk(false, `${id}: tida sto ikke stille før steg ${i + 1} (${await modus()})`); break; }
+    if (type === "varm") v = await q.evaluate((v) => { const { bane, s } = DRAAPE_SPILL, p = bane.plasser.find((q) => q.is?.trekk && Math.abs(q.y - s.y) < 0.1); return p ? Math.ceil((1000 * DRAAPE.smeltevarme(bane, p.is)) / bane.varme.P) / 1000 : v; }, v);   // isen på Frostmånen er ny hver gang
     await q.selectOption("#rs-program", type); if (type === "skra") await q.fill("#rs-phi", String(phi).replace(".", ",")); await q.fill("#rs-verdi", String(v).replace(".", ","));
     if (S && i === 0) await q.screenshot({ path: `${S}/g-${id}-1.png` });
     await q.locator("#rs-kjor").click(); const feil = await q.textContent("#rs-leses"); if (type === "ladning" || type === "motstand") { sjekk(/Ladningen er|Resistansen er/.test(feil), `${id}: ${type} ble ikke satt: ${feil}`); continue; }

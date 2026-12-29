@@ -21,7 +21,7 @@
   "use strict";
   const TESTFASE = true;
   const OKTER = 3, PER_OKT = 3, LONN = 2;
-  const STJERNEKRAV = [7, 11, 15, 20, 25, 30, 35];   // stjerner for å åpne den første, andre, tredje … verdenen, 58–73 % av det som kan være samlet da
+  const STJERNEKRAV = [7, 11, 15, 20, 25, 30, 35, 39];   // stjerner for å åpne den første, andre, tredje … verdenen, 58–73 % av det som kan være samlet da
   const BONUSKRAV = { ekstra1: 18, ekstra2: 30, ekstra3: 42 };   // krystaller funnet på brettene
   // Malene fra oppgavegeneratoren i hver økt. Endres en mal-id her, må den finnes i js/oppgaver/f1-*.js eller f2-*.js.
   const VERDENER = [
@@ -33,6 +33,7 @@
     { id: "planet", navn: "Rundt planeten", om: "Gravitasjon", fag: "f2", okter: [["gl1", "gl2", "sa1"], ["sa2", "sa3", "ge2"], ["ge3", "ge4", "sa3"]] },
     { id: "isen", navn: "Isplaneten", om: "Varme og smelting", fag: "f1", okter: [["vk1", "fa1", "vk2"], ["fa2", "vk3", "vk4"], ["fa1", "fa2", "tl1"]] },
     { id: "vrak", navn: "Vraket", om: "Induksjon", fag: "f2", okter: [["in1", "in2", "mk1"], ["in3", "in2", "in4"], ["in4", "in3", "in2"]] },
+    { id: "frost", navn: "Frostmånen", om: "Smelting av ukjent is", fag: "f1", okter: [["fa1", "vk3", "vk2"], ["fa2", "fa1", "vk4"]] },   // to økter, for det er ikke noe løft her
     { id: "ekstra", navn: "Ukjent område", om: "Finn krystaller på brettene" },
   ];
   const VERDEN = Object.fromEntries(VERDENER.map((v) => [v.id, v]));
@@ -64,7 +65,7 @@
   // og kostet det som står i for_.
   const UTSTYR = [
     { id: "skjerm", navn: "Fallskjerm", pris: 30, prover: 1, for_: 8, om: "Trengs for alle stjernene på Stormplaneten." },
-    { id: "varm", navn: "Smeltebrenner", pris: 40, prover: 2, maa: ["is1", "is2"], om: "Retter varmen fra motoren mot isen. Uten den kommer du ikke gjennom isen på Isplaneten." },
+    { id: "varm", navn: "Smeltebrenner", pris: 40, prover: 2, maa: ["is1", "is2", "kald1", "kald2"], om: "Retter varmen fra motoren mot isen. Uten den kommer du ikke gjennom isen på Isplaneten og Frostmånen." },
     { id: "ladning", navn: "Batteri", pris: 50, prover: 3, for_: 10, om: "Endrer ladningen til skipet. Trengs for alle stjernene i Magnethula og på «Uten motor»." },
     { id: "motstand", navn: "Bremsespole", pris: 60, prover: 4, maa: ["vrak2"], om: "Gjør fart om til strøm i et magnetfelt. Trengs for alle stjernene i Vraket, og for å gi Sørlys strøm." },
   ];
@@ -75,11 +76,11 @@
     for (const k of liste) { if (typeof k !== "string") continue; const [g, id, pris, mer] = k.split("."), n = `${g}.${id}`; if (!(vare(g, id)?.pris > 0) || mer !== undefined || (pris !== undefined && (g !== "utstyr" || !/^[1-9]\d{0,2}$/.test(pris)))) continue; if (!ut.has(n) || betalt(k) < betalt(ut.get(n))) ut.set(n, k); }
     return [...ut.values()];
   }
-  // Drakter: ringer er antall gullringer som trengs. Tegningene er i draape-drakter.js. Tolv brett og to bonusbrett er Fysikk 1, så 14 kan nås uten Fysikk 2.
+  // Drakter: ringer er antall gullringer som trengs. Tegningene er i draape-drakter.js. Fjorten brett og to bonusbrett er Fysikk 1, så 16 kan nås uten Fysikk 2.
   const DRAKTER = [
     { id: "tavla", navn: "Tavla", ringer: 1 }, { id: "frost", navn: "Frost", ringer: 2 }, { id: "lava", navn: "Lava", ringer: 4 }, { id: "krets", navn: "Kretskort", ringer: 6 },
     { id: "nordlys", navn: "Nordlys", ringer: 8 }, { id: "galakse", navn: "Galakse", ringer: 11 }, { id: "supernova", navn: "Supernova", ringer: 14 }, { id: "hull", navn: "Svart hull", ringer: 17 },
-    { id: "sorlys", navn: "Sørlys", ringer: 21 }, { id: "lovlos", navn: "Lovløs", gave: "bygger" },
+    { id: "sorlys", navn: "Sørlys", ringer: 21 }, { id: "svovel", navn: "Svovelis", ringer: 23 }, { id: "lovlos", navn: "Lovløs", gave: "bygger" },
   ];
   const vare = (gruppe, id) => (gruppe === "utstyr" ? UTSTYR : gruppe === "drakt" ? DRAKTER : VARER.find((g) => g.id === gruppe)?.valg)?.find((v) => v.id === id);
 
@@ -91,6 +92,7 @@
     { id: "stormen", tittel: "Stormplaneten", tekst: "I dalen, der det er vindstille, sto en værstasjon med en pumpe som passer til tanken vår. Loggen i stasjonen var ført hver dag i elleve år. Siste linje: «Fikk napp på radioen. Drar nå.»" },
     { id: "rommet", tittel: "Romstasjonen", tekst: "Modulene er på plass, og stasjonen har strøm igjen. Som takk fikk vi en ny tank. Den er tom, men den er tett. Stasjonen kjente igjen pila fra plata: Den er merket til et skip som het Sørlys." },
     { id: "isen", tittel: "Isplaneten", tekst: "Under to lag is lå det et lunt hav, og der hentet vi rent vann til hele turen. Kokken har varmet opp badstua for første gang siden meteoritten. På isen sto det tomme tønner med samme pil som på plata fra Gruva. Noen har fylt vann her før oss." },
+    { id: "frost", tittel: "Frostmånen", tekst: "Den gule isen er svoveldioksid, og den blå er metan. Kokken vil ikke ha noen av dem i maten. Under det nederste laget sto en frossen kasse med prøveglass, pent merket for hånd: smeltepunkt, smeltevarme og dato. Tallene ligner på våre. På lokket er det risset inn den samme pila som på plata fra Gruva." },
     { id: "hjem", tittel: "Nordlys flyr", tekst: "Plata er sveiset fast, pumpa går, og tanken er på plass. Vi tømte det gamle lageret på månen for det siste drivstoffet, og det holder akkurat til å komme hjem. Nordlys er reddet, og det er din fortjeneste. Men i natt fanget radioen opp noe nytt, svakt og langt ute: tre korte pip og ordet «Sørlys». Skal vi lete etter dem, må motoren tåle mer, og tanken må være full." },
     { id: "magnet", tittel: "Magnethula", tekst: "Dypt i hula lå en spole som holder flammen i motoren på plass uten at noe smelter. Ved siden av sto spor etter et landingsfartøy. Det er like stort som Dråpen." },
     { id: "planet", tittel: "Rundt planeten", tekst: "Stasjonen i den ytre banen hadde drivstoff nok til å fylle tanken. Den så Sørlys for siste gang i samme bane, på vei utover. Banen er enkel å regne ut for den som kan det." },
@@ -103,7 +105,7 @@
   // Sørlys (andre del). En elev som bare har Fysikk 1, får altså en hel historie. Hver del er funnet når alle brettene i verdenen er klart.
   const DELER = [["gruva", "Titanplate til hullet i skroget"], ["stormen", "Pumpe til drivstoffet"], ["rommet", "Ny tank"], ["magnet", "Spole til motoren"], ["planet", "Full tank med drivstoff"], ["vrak", "Generator til Sørlys"]];
 
-  // Verdenene som reparerer Nordlys. Isplaneten kom til senere og er frivillig, så ingen som har sett Nordlys fly, mister noe.
+  // Verdenene som reparerer Nordlys. Isplaneten og Frostmånen kom til senere og er frivillige, så ingen som har sett Nordlys fly, mister noe.
   const FORSTE = ["maanen", "gruva", "stormen", "rommet"];
 
   // Løftene i krana. Resultatet ligger sammen med brettene i { id: { st, t, brukt, kry } }, så lagringskoden er den samme: brukt er avviket
@@ -116,7 +118,8 @@
 
   const uten = { drivstoff: 1e9, tid: 1e9 };   // ingen krav, for det finnes bare ett resultat
   const MOTOR = ["gruva", "stormen", "rommet", "magnet", "planet", "vrak"].map((verden, i) => ({ id: `mot${i + 1}`, verden, krav: uten }));
-  const PROVER = ["maanen", "gruva", "stormen", "rommet", "isen", "ekstra", "magnet", "planet", "vrak"].map((verden) => ({ id: `lab-${verden}`, verden, krav: uten }));
+  const PROVER = ["maanen", "gruva", "stormen", "rommet", "isen", "ekstra", "magnet", "planet", "vrak"].map((verden) => ({ id: `lab-${verden}`, verden, krav: uten }))
+    .concat(["gul", "blaa"].map((x) => ({ id: `lab-${x}`, verden: "frost", krav: uten, forst: true })));   // forst: kan undersøkes med en gang verdenen er åpen, for tallene trengs på brettene
   const GAVER = { motor: "Start motoren i motorrommet", lab: "Undersøk seks prøver i laboratoriet", beryktet: "Klar et beryktet brett som noen andre har laget", bygger: "Lag et brett i brettbyggeren som blir beryktet" };
   // Beryktede brett (draape-beryktet.js) ligger sammen med brettene: by-<nøkkel> er et eleven har laget, og bk-<nøkkel> et hen har klart. nøkkel er de åtte første tegnene.
   const erBeryktet = (id) => /^b[yk]-[0-9a-f]{8}$/.test(id), BERYKTET_LONN = 2, BERYKTET_MAKS = 3;   // krystaller per brett, og hvor mange brett som gir krystaller
@@ -129,7 +132,7 @@
   // Retter opp det som er lagret, så resten av spillet kan stole på det
   function rens(h) {
     const ut = tom(); if (!h || typeof h !== "object") return ut;
-    for (const v of VERDENER) if (v.okter && h.okter?.[v.id]) ut.okter[v.id] = heltall(h.okter[v.id], OKTER);
+    for (const v of VERDENER) if (v.okter && h.okter?.[v.id]) ut.okter[v.id] = heltall(h.okter[v.id], v.okter.length);
     ut.trening = heltall(h.trening, 999); ut.dag = /^\d{4}-\d\d-\d\d$/.test(h.dag) ? h.dag : "";
     if (Array.isArray(h.kjopt)) ut.kjopt = ryddKjop(h.kjopt);
     for (const g of VARER) { const v = vare(g.id, h.valgt?.[g.id]); if (v && (!v.pris || ut.kjopt.includes(`${g.id}.${v.id}`))) ut.valgt[g.id] = v.id; }
@@ -151,20 +154,24 @@
     R.ukestjerner = () => R.uker().reduce((a, id) => a + (beste[id].kry || 0), 0);
     // Motorrommet og laboratoriet
     const provIBruk = (v) => (v === "ekstra" ? !!beste.ekstra1 : R.verdenKlar(v)), rom = (hva, q) => alt || [hva, q.id, q.verden].some((x) => aapnet.includes(x)) || !!beste[q.id];
-    R.romStengt = (q) => (rom(q.id.startsWith("lab-") ? "lab" : "motor", q) || provIBruk(q.verden) ? "" : q.verden === "ekstra" ? "Klar det første brettet i Ukjent område" : `Klar alle brettene: ${VERDEN[q.verden].navn}`);
+    R.romStengt = (q) => (rom(q.id.startsWith("lab-") ? "lab" : "motor", q) || (q.forst ? R.verdenApen(q.verden) : provIBruk(q.verden)) ? "" : q.forst ? `Åpne ${VERDEN[q.verden].navn} først` : q.verden === "ekstra" ? "Klar det første brettet i Ukjent område" : `Klar alle brettene: ${VERDEN[q.verden].navn}`);
     R.innstilt = (fag) => MOTOR.filter((q) => beste[q.id] && (!fag || VERDEN[q.verden].fag === fag)).length;
     R.motorKlar = () => (R.innstilt("f1") < 3 ? 0 : R.innstilt() < MOTOR.length ? 1 : 2);   // 1: kan startes, 2: full kraft
     R.undersokt = () => PROVER.filter((q) => beste[q.id]).length;
     R.stiltInn = (id) => { beste[id] = beste[id] || { st: [true, true, true], t: 1, brukt: 1, kry: 0 }; };
     // Gir sann når forsøket telte som dagens trening
-    R.undersok = (id, v) => { beste[id] = { st: [true, true, true], t: 1, brukt: v, kry: 0 }; if (R.oktIdag()) return false; h.trening++; h.dag = idag(); return true; };
+    // w er en størrelse til fra samme forsøk (smeltepunktet). Den lagres som t uten fortegn, for t må være over 0 i koden.
+    R.undersok = (id, v, w) => { beste[id] = { st: [true, true, true], t: w ? Math.abs(w) : 1, brukt: v, kry: 0 }; if (R.oktIdag()) return false; h.trening++; h.dag = idag(); return true; };
+    // Det eleven selv har målt av isen på Frostmånen, eller null
+    R.maalt = (id) => (beste[id] ? { Ts: -beste[id].t, l: beste[id].brukt } : null);
     R.gave = (g) => (g === "motor" ? R.motorKlar() > 0 : g === "lab" ? R.undersokt() >= 6 : R.beryktet()[g === "bygger" ? "laget" : "klart"] > 0);
     R.beryktet = () => { const n = (x) => Object.keys(beste).filter((id) => erBeryktet(id) && id.startsWith(x)).length; return { laget: n("by-"), klart: n("bk-") }; };
     const nyB = (id) => { if (beste[id]) return false; beste[id] = { st: [true, true, true], t: 1, brukt: 1, kry: 0 }; return true; };
     R.beryktetLaget = (k) => nyB("by-" + k.slice(0, 8)); R.beryktetKlart = (k) => nyB("bk-" + k.slice(0, 8)); Object.assign(R, { BERYKTET_LONN, BERYKTET_MAKS });
     R.ukeStengt = () => (alt || aapnet.includes("uke") || beste.ned ? "" : "Klar «Rett ned» først");
     R.saldo = () => Math.max(0, R.funnet() + R.kranstjerner() + R.ukestjerner() + R.innstilt() + BERYKTET_LONN * Math.min(BERYKTET_MAKS, R.beryktet().laget) + LONN * R.antallOkter() - R.brukt());
-    const gjort = (v) => h.okter[v] || 0;
+    const gjort = (v) => h.okter[v] || 0, okter = (v) => VERDEN[v]?.okter?.length || 0;
+    R.okter = okter;
     const egen = (v) => v === "maanen" || v === "ekstra" || gjort(v) > 0;   // åpnet av eleven selv
     R.verdenApen = (v) => alt || aapnet.includes(v) || egen(v);
     R.verdenKlar = (v) => i(v).every((b) => beste[b.id]);
@@ -175,11 +182,11 @@
       if (BONUSKRAV[b.id]) return R.funnet() >= BONUSKRAV[b.id] ? "" : `Finn ${BONUSKRAV[b.id]} krystaller`;
       if (!egen(b.verden)) return "Verdenen er stengt";
       const q = i(b.verden), n = q.indexOf(b); if (n > 0 && !beste[q[n - 1].id]) return `Klar «${q[n - 1].navn}» først`;
-      return manglerOkt(b) ? `Ta økt ${gjort(b.verden) + 1} av ${OKTER}` : "";
+      return manglerOkt(b) ? `Ta økt ${gjort(b.verden) + 1} av ${okter(b.verden)}` : "";
     };
-    const manglerOkt = (b) => !!VERDEN[b.verden].okter && gjort(b.verden) < Math.min(OKTER, i(b.verden).indexOf(b) + 1);
+    const manglerOkt = (b) => !!VERDEN[b.verden].okter && gjort(b.verden) < Math.min(okter(b.verden), i(b.verden).indexOf(b) + 1);
     // Verdenen har en økt eleven kan ta nå eller senere. Har læreren åpnet verdenen, trengs ingen.
-    R.harOkt = (v) => !!VERDEN[v]?.okter && gjort(v) < OKTER && !alt && !aapnet.includes(v);
+    R.harOkt = (v) => gjort(v) < okter(v) && !alt && !aapnet.includes(v);
     R.oktGir = (v) => { const b = i(v)[gjort(v)]; return b ? `«${b.navn}»` : "løftet i krana"; };   // det neste økta åpner
     // Utstyr eleven eier eller låner. Drivstoffstjerna på et slikt brett går ikke an å få uten, så den som har den, har brukt utstyret før det kostet noe.
     R.har = (id, b) => alt || !!b?.uke || !!b?.prove || !!b?.egen || h.kjopt.some((k) => k.startsWith(`utstyr.${id}.`) || k === `utstyr.${id}`) || (b && (aapnet.includes(b.verden) || aapnet.includes(b.id))) || BANER.some((q) => q.program === id && beste[q.id]?.st?.[1]);
@@ -190,7 +197,7 @@
     R.prove = (id) => !!beste["ny-" + id];   // regneprøven er bestått
     R.gull = (id) => R.solv(id) && R.prove(id);
     R.gullringer = () => BANER.filter((b) => R.gull(b.id)).length;
-    R.kranStengt = (k) => (alt || ["krana", k.id, k.verden].some((x) => aapnet.includes(x)) || beste[k.id] ? "" : !R.verdenKlar(k.verden) ? `Klar alle brettene først: ${VERDEN[k.verden].navn}` : VERDEN[k.verden].okter && gjort(k.verden) < OKTER ? `Ta økt ${gjort(k.verden) + 1} av ${OKTER} først: ${VERDEN[k.verden].navn}` : "");
+    R.kranStengt = (k) => (alt || ["krana", k.id, k.verden].some((x) => aapnet.includes(x)) || beste[k.id] ? "" : !R.verdenKlar(k.verden) ? `Klar alle brettene først: ${VERDEN[k.verden].navn}` : VERDEN[k.verden].okter && gjort(k.verden) < okter(k.verden) ? `Ta økt ${gjort(k.verden) + 1} av ${okter(k.verden)} først: ${VERDEN[k.verden].navn}` : "");
     // Lasta kom fram. avvik ≤ 1 er en presis levering, og rekke er antall presise leveringer på rad med denne
     R.levert = (id, avvik, rekke) => { const g = beste[id] || { t: 1, brukt: 99, kry: 0 }; g.brukt = Math.min(g.brukt, avvik); g.t = Math.min(g.t, 1 / Math.max(1, rekke)); g.st = stjerner(KRAN[0], g); beste[id] = g; };
     R.oktIdag = (v) => h.dag === idag() && !(v && API.testfase);   // v er verdenen økta gjelder, tom for dagens trening
@@ -204,11 +211,11 @@
     };
     // Malene i neste økt: verdenens egne, eller en blanding fra det som er åpnet (trening)
     R.neste = (v, tilf = Math.random) => {
-      if (v) return VERDEN[v].okter[Math.min(OKTER - 1, h.okter[v] || 0)].slice();
+      if (v) return VERDEN[v].okter[Math.min(okter(v) - 1, gjort(v))].slice();
       const kilde = VERDENER.filter((q) => q.okter && egen(q.id)), alle = [...new Set((kilde.length ? kilde : [VERDEN.gruva]).flatMap((q) => q.okter.slice(0, gjort(q.id) || 1).flat()))], ut = [];
       while (ut.length < PER_OKT) ut.push(...alle.splice(Math.floor(tilf() * alle.length), 1)); return ut;
     };
-    R.fullfor = (v) => { if (v) h.okter[v] = Math.min(OKTER, (h.okter[v] || 0) + 1); else h.trening++; if (!v || !API.testfase) h.dag = idag(); h.okt = null; };
+    R.fullfor = (v) => { if (v) h.okter[v] = Math.min(okter(v), gjort(v) + 1); else h.trening++; if (!v || !API.testfase) h.dag = idag(); h.okt = null; };
     R.eier = (g, id) => (g === "utstyr" ? R.har(id) : g === "drakt" && !vare(g, id)?.gave ? R.gullringer() >= (vare(g, id)?.ringer ?? Infinity) : vare(g, id).gave ? R.gave(vare(g, id).gave) : !vare(g, id).pris || h.kjopt.includes(`${g}.${id}`));
     R.kjop = (g, id) => { if (R.eier(g, id)) return true; const v = vare(g, id); if (v.gave || !(v.pris <= R.saldo()) || R.prover() < (v.prover || 0)) return false; h.kjopt.push(`${g}.${id}${g === "utstyr" ? "." + v.pris : ""}`); return true; };
     R.utseende = () => ({ ...Object.fromEntries(VARER.map((g) => { const v = vare(g.id, h.valgt[g.id]); return [g.id, v && R.eier(g.id, v.id) ? v : g.valg[0]]; })), drakt: R.eier("drakt", h.valgt.drakt) ? vare("drakt", h.valgt.drakt) : null });
@@ -240,7 +247,7 @@
     const okter = par(o); for (const k in okter) okter[k] = +okter[k];
     return { ok: true, beste, h: rens({ okter, trening: +trening, dag, kjopt: kjopt.split(",").filter(Boolean), valgt: par(valgt) }) };
   }
-  const stjerner = (bane, g) => [true, g.brukt <= bane.krav.drivstoff + 1e-4, g.t <= bane.krav.tid + 1e-4];
+  const stjerner = (bane, g) => { const k = bane.krav0 || bane.krav; return [true, g.brukt <= k.drivstoff + 1e-4, g.t <= k.tid + 1e-4]; };   // krav0: se nyIs i draape-fysikk.js
   const bedre = (a, b, uke) => { const n = (x) => x.st.filter(Boolean).length; return !b || n(a) > n(b) || (n(a) === n(b) && (uke ? sumUke(a) < sumUke(b) : a.t < b.t - 1e-4)); };
   // Legger framgangen i koden sammen med den som er her. Det beste fra begge beholdes, så ingenting går tapt.
   function slaaSammen(beste, h, inn) {

@@ -1867,6 +1867,7 @@ body:has(.rs) :is(.topp, .bunn, .hopp) { display: none; }
 .rs-regn p { margin: .5em 0; } .rs-regn details { margin: .5em 0; }
 .rs-verdier { width: 100%; margin: .6em 0; border-collapse: collapse; font-size: .95em; }
 .rs-verdier th { text-align: left; font-weight: 400; color: var(--rs-svak); } .rs-verdier td { text-align: right; font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.rs-verdier.tett :is(th, td) { padding: .05em 0; line-height: 1.4; } .rs-verdier small { font-weight: 400; color: var(--rs-is); } .rs-verdier .rs-ukjent { color: var(--rs-gul); }
 .rs-verdier th, .rs-verdier td { padding: .22em 0; border-bottom: 1px solid rgb(140 165 220 / .2); }
 .rs-regn form { display: grid; gap: .5em; }
 .rs-regn form > label { color: var(--rs-svak); }
