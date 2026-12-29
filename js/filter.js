@@ -107,6 +107,8 @@
       // Merknader under kortene (forsøk og lenker) vises bare uten søk, siden de ikke er en del av søket
       for (const p of x.b.querySelectorAll(".tema-merknad")) p.hidden = ord.length > 0 || !!valgt.type;
     }
+    // Den kompakte oversikten (.kompakt på Simuleringer) viser hele kortene når et tema eller et søk er valgt
+    ramme.parentNode.classList.toggle("smalt", !!valgt.tema || ord.length > 0);
     const filtrert = valgt.fag || valgt.tema || valgt.type || ord.length;
     antall.textContent = filtrert ? `Viser ${vist} av ${kort.length}` : "";
     tom.hidden = vist > 0;

@@ -78,7 +78,8 @@ function slipp(n, medLuft) {
       s.data.forEach((d, k) => (k ? c.lineTo(px(d.t), py(d.v)) : c.moveTo(px(d.t), py(d.v)))); c.stroke();
       const sist = s.data[s.data.length - 1];
       c.globalAlpha = 1; c.fillStyle = c.strokeStyle; c.font = "11px " + Sim.MONO; c.textAlign = "left"; c.textBaseline = "middle";
-      c.fillText(s.medLuft ? "n = " + s.n : "uten luft", px(sist.t) + 4, py(sist.v));
+      const navn = s.medLuft ? "n = " + s.n : "uten luft", x = Math.min(px(sist.t) + 4, l.b - c.measureText(navn).width - 3);   // ikke utenfor høyrekanten
+      c.fillText(navn, x, py(sist.v));
     }
     c.globalAlpha = 1;
     if (sim.medLuft) { c.strokeStyle = f.f1; c.setLineDash([4, 4]); c.lineWidth = 1; c.beginPath(); c.moveTo(px(0), py(sim.vt)); c.lineTo(px(tMaks), py(sim.vt)); c.stroke(); c.setLineDash([]); }

@@ -154,7 +154,8 @@ function stegPendel(p, dt) {
     c.fillStyle = f.dempet; c.textAlign = "right"; c.textBaseline = "bottom";
     c.fillText("starthøyde", sx(1.18), sy(y0) - 3);
     c.textBaseline = "top";
-    c.fillText("laveste punkt", sx(1.18), sy(-SNOR_L) + 3);
+    c.textAlign = "left";   // til venstre, så teksten ikke havner under «høyest» når kula er lavt
+    c.fillText("laveste punkt", sx(-1.18), sy(-SNOR_L) + 3);
 
     // Taket og opphenget
     c.strokeStyle = f.blekk; c.lineWidth = 2;

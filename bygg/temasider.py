@@ -24,7 +24,7 @@ FAGSIDE = {"f1": "fysikk-1", "f2": "fysikk-2"}
 #          ogsaa: kort som står under et annet tema på oversiktssidene, eksternt: lenker til andre nettsteder
 TEMAER = [
     ("f1", "Introduksjon til fysikk", "Måling, enheter, usikkerhet og hvor stort og smått alt er.",
-     ["sim/maaleusikkerhet", "opplegg/reaksjonstid", "opplegg/begrep-maling"], dict(ogsaa=["programmering/python-ekte-data"])),
+     ["sim/maaleusikkerhet", "opplegg/reaksjonstid", "opplegg/begrep-maling"], dict(ogsaa=["programmering/python-ekte-data", "programmering/python-monte-carlo"])),
     ("f1", "Rettlinjet bevegelse", "Fart, akselerasjon, bevegelsesgrafer og bevegelseslikningene.",
      ["sim/bevegelsesgrafer", "opplegg/g-med-mobil", "oppgaver/bevegelsesgrafer"], dict(oppgaver=["Rettlinjet bevegelse"])),
     ("f1", "Krefter", "Newtons lover, friksjon, skråplan og luftmotstand.",
@@ -60,9 +60,9 @@ TEMAER = [
     ("f2", "Elektromagnetisk induksjon", "Fluks, Faradays og Lenz' lov, generatoren og transformatoren.",
      ["film:sim/generator", "sim/magnet-og-spole", "oppgaver/induksjon"], dict(oppgaver=["Elektromagnetisk induksjon"])),
     ("f2", "Gravitasjon", "Gravitasjonsloven, satellittbaner, Keplers lover og energi i gravitasjonsfeltet.",
-     ["film:sim/satellittbaner", "sim/satellittbaner", "oppgaver/gravitasjonsloven"], dict(oppgaver=["Gravitasjon"], uten=["generell-relativitet"])),
+     ["film:sim/satellittbaner", "sim/satellittbaner", "oppgaver/gravitasjonsloven"], dict(oppgaver=["Gravitasjon"], uten=["generell-relativitet"], ogsaa=["programmering/python-satellittbane", "sim/gps"])),
     ("f2", "Generell relativitetsteori", "Ekvivalensprinsippet, krumt tidrom, avbøyning av lys og klokker i gravitasjonsfelt.",
-     ["film:sim/ekvivalensprinsippet", "sim/lysavboyning", "oppgaver/generell-relativitet"], dict(oppgaver=["Gravitasjon"], bare=["generell-relativitet"])),
+     ["film:sim/ekvivalensprinsippet", "sim/lysavboyning", "oppgaver/generell-relativitet"], dict(oppgaver=["Gravitasjon"], bare=["generell-relativitet"], ogsaa=["sim/gps"])),
     ("f2", "Kvantefysikk", "Fotoelektrisk effekt, fotoner, materiebølger og uskarphet.",
      ["film:sim/fotoelektrisk", "sim/fotoelektrisk", "oppgaver/fotoelektrisk-effekt"], dict(oppgaver=["Kvantefysikk"])),
 ]
@@ -82,6 +82,16 @@ def slug(t):
 def les(ROT, sti):
     return open(os.path.join(ROT, sti + ".html"), encoding="utf-8").read()
 
+# Oversiktene kortene hentes fra
+OVERSIKTER = ("spill/index", "simuleringer", "undervisningsopplegg", "programmering")
+def oversikt(ROT, side):
+    """HTML-en til en oversikt, der hvert kort står i sitt eget <li>."""
+    if side == "spill/index":   # kilden, for den bygde siden kan være eldre. Temaene til spillene står i data-tema.
+        s = open(os.path.join(HER, "kilder/spill/index.html"), encoding="utf-8").read()
+        return s.replace('<a class="sim-kort" href="', '<a class="sim-kort" href="spill/').replace("<h2>Spillene</h2>", "<h2>Fysikkspill</h2>")
+    # En 3D-modell kan dele kort med simuleringen om det samme
+    return re.sub(r'</a><a class="sim-kort sim-3d" (href="[^"]+")[^>]*>', r'</a></li>\n<li><a class="sim-kort" \1>', les(ROT, side))
+
 def ren(t):
     return html.unescape(re.sub(r"<[^>]+>", "", t)).strip()
 
@@ -97,8 +107,8 @@ class Samling:
     def __init__(self, ROT):
         self.ROT, self.kort, self.typ, self.tema, self.eksternt = ROT, {}, {}, {}, {}
         lenker = {}
-        for side in ("simuleringer", "undervisningsopplegg", "programmering"):
-            for blokk in les(ROT, side).split('<div class="tema-blokk"')[1:]:
+        for side in OVERSIKTER:
+            for blokk in oversikt(ROT, side).split('<div class="tema-blokk"')[1:]:
                 h2 = re.search(r"<h2>(.*?)</h2>", blokk)
                 navn = ren(h2.group(1)).split(" · ")[-1] if h2 else ""
                 for attr, a, sti in KORT.findall(blokk):

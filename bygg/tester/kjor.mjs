@@ -47,6 +47,7 @@ if (!rask && chrome) steg.push(
   ["Oppdrag i Chrome", () => kjor("Oppdrag i Chrome", "node", ["oppdrag-nettleser.mjs"])],
   ["Temasidene, fagsidene og lenker rett til et oppdrag i Chrome", () => kjor("Temasidene, fagsidene og lenker rett til et oppdrag i Chrome", "node", ["temasider-nettleser.mjs"])],
   ["Menyen, bunnlenkene og forsiden i Chrome", () => kjor("Menyen, bunnlenkene og forsiden i Chrome", "node", ["meny-nettleser.mjs"])],
+  ["Oversikten over simuleringene i Chrome", () => kjor("Oversikten over simuleringene i Chrome", "node", ["simuleringer-nettleser.mjs"])],
   ["Fagfilteret i Chrome", () => kjor("Fagfilteret i Chrome", "node", ["filter-nettleser.mjs"])],
   ["Årsplanen i Chrome", () => kjor("Årsplanen i Chrome", "node", ["arsplan-nettleser.mjs"])],
   ["Avstemningen i Chrome", () => kjor("Avstemningen i Chrome", "node", ["avstemning-nettleser.mjs"])],

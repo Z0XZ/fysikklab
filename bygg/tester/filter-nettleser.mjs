@@ -1,4 +1,4 @@
-// Fagfilteret (Fysikk 1 / Fysikk 2) på Simuleringer, spilloversikten og Oppdrag, og at valget følger med mellom sidene.
+// Fagfilteret (Fysikk 1 / Fysikk 2) på spilloversikten og Oppdrag, og at valget følger med mellom sidene.
 // Det som skal vises, regnes ut fra data-fag i HTML-en og fra fag i oppdrag.js, så testen trenger ikke endres
 // når et spill eller oppdrag kommer til.
 import { lastOppdrag, sjekk, slutt, nettleser, rute, ADR } from "./felles.mjs";
@@ -28,9 +28,7 @@ async function sjekkSide(adr, sel, navn) {
   await p.click('.filter [data-fag=""]'); await p.waitForTimeout(80);
   return alle.length;
 }
-const nSim = await sjekkSide("/simuleringer", '.tema-blokk[data-kategori] .sim-kort-liste > li', "Simuleringer (spillblokken)");
 const nSpill = await sjekkSide("/spill/", ".sim-kort-liste > li", "Spilloversikten");
-sjekk(nSim === nSpill, `spillblokken på Simuleringer har ${nSim} kort, spilloversikten ${nSpill}`);
 
 // Oppdrag: kortene er knapper med faget som tekst
 const oppdrag = () => p.$$eval("#op-liste [data-id]", (k) => k.filter((x) => !x.hidden).map((x) => x.dataset.id));

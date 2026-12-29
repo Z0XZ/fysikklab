@@ -294,6 +294,35 @@ a.fag-kort:hover h2, a.fag-kort:hover h3 { color: var(--farge); }
 }
 .sim-kort:hover { border-color: var(--blekk); }
 .sim-kort-tekst { display: flex; flex-direction: column; gap: .25rem; color: var(--dempet); font-size: .9375rem; }
+
+/* Simuleringer: alle temaene som en kompakt oversikt. Med tema eller søk i filteret (.smalt, js/filter.js) vises hele kortene. */
+.kompakt h2 a { text-decoration: none; }
+.kompakt h2 a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.fagnavn.f1 { color: var(--f1); }
+.fagnavn.f2 { color: var(--f2); }
+.kompakt:not(.smalt) .tema-blokk { margin-top: 0; padding-block: .9rem; border-top: 1px solid var(--rute-sterk); }
+.kompakt:not(.smalt) .filter + .tema-blokk { margin-top: 1.5rem; }
+.kompakt:not(.smalt) .tema-blokk:not([hidden]) { display: grid; grid-template-columns: 13rem minmax(0, 1fr); gap: 0 1.5rem; }
+.kompakt:not(.smalt) h2 { font-size: 1.25rem; line-height: 1.25; padding-top: .35rem; hyphens: manual; }
+.kompakt:not(.smalt) .fagnavn { display: block; font-family: var(--mono); font-size: .8125rem; font-weight: 400; }
+.kompakt:not(.smalt) .sim-kort-liste { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 1rem; margin: 0; }
+.kompakt:not(.smalt) li:not([hidden]) { display: flex; align-items: center; }
+.kompakt:not(.smalt) .sim-kort { flex: 0 1 auto; display: flex; align-items: center; gap: .6rem; min-height: 2.75rem; padding: .3rem .4rem; background: none; border: 0; border-radius: 4px; }
+.kompakt:not(.smalt) .sim-kort:hover { background: var(--flate); }
+.kompakt:not(.smalt) .sim-kort:hover .sim-kort-tittel { text-decoration: underline; text-underline-offset: 3px; }
+.kompakt:not(.smalt) .sim-ikon { flex: none; width: 3rem; height: auto; }
+.kompakt:not(.smalt) .sim-kort-tittel { font-family: inherit; font-size: .9688rem; font-weight: 500; line-height: 1.25; hyphens: manual; }
+.kompakt:not(.smalt) .sim-kort-tittel ~ * { display: none; }
+.kompakt:not(.smalt) :is(.prikk, .ny-merke) { display: none; }
+.kompakt:not(.smalt) .sim-3d { position: relative; flex: none; height: auto; min-height: 1.75rem; margin-left: .25rem; padding: .05rem .45rem; border: 1px solid var(--rute-sterk); }
+.kompakt:not(.smalt) .sim-3d > * { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.kompakt:not(.smalt) .sim-3d::after { content: "3D" / ""; font-family: var(--mono); font-size: .8125rem; color: var(--blekk); }
+.kompakt.smalt li:not([hidden]):has(.sim-3d) { display: contents; }
+@media (max-width: 1050px) { .kompakt:not(.smalt) .sim-kort-liste { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 760px) {
+  .kompakt:not(.smalt) .tema-blokk:not([hidden]), .kompakt:not(.smalt) .sim-kort-liste { grid-template-columns: minmax(0, 1fr); }
+  .kompakt:not(.smalt) .tema-blokk { padding-block: .8rem; }
+}
 .sim-kort-tittel { font-family: var(--serif); font-size: 1.3rem; font-weight: 600; color: var(--blekk); }
 .sim-ikon { flex: none; width: 6.5rem; height: auto; fill: none; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
 .strek-f1 { stroke: var(--f1); }

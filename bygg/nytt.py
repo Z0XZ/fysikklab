@@ -26,6 +26,9 @@ DOMENE = "https://fysikklab.no/"
 DAGER_NY = 30   # brukes i js/tema.js (NY_DAGER) – endre begge steder
 
 NYTT = [
+    dict(dato="2026-12-29", type="Forbedret", fag="begge", tittel="Kortere og ryddigere oversikt over simuleringene",
+         tekst="Alle simuleringene står nå i en kompakt liste etter tema. Velger du et tema eller søker, ser du hva hver av dem handler om. 3D-modellene deler plass med simuleringen om det samme.",
+         sider=[("simuleringer", "Simuleringer")]),
     dict(dato="2026-12-28", type="Forbedret", fag="", tittel="Ny meny og ny forside",
          tekst="Menyen går nå rett til Fysikk 1, Fysikk 2, Oppgaver, Spill og Til læreren, og forsiden har lenke til hvert tema. Oversiktene over alle simuleringene, undervisningsoppleggene og programmeringsoppgavene står på forsiden og nederst på alle sidene. Alle gamle lenker virker som før.",
          sider=[("fysikk-1", "Fysikk 1"), ("fysikk-2", "Fysikk 2")]),

@@ -15,13 +15,14 @@ const { LISTE } = lastOppdrag();
 // 1. Kortene på oversiktssidene
 const iTema = {};
 for (const side of ["simuleringer", "undervisningsopplegg", "programmering"])
-  for (const blokk of les(side).split('<div class="tema-blokk"').slice(1)) {
+  for (const blokk of les(side).replace(/<\/a><a class="sim-kort sim-3d"/g, '</a></li><li><a class="sim-kort"').split('<div class="tema-blokk"').slice(1)) {
     const h2 = ren(blokk.match(/<h2>(.*?)<\/h2>/)[1]), navn = h2.includes(" · ") ? h2.split(" · ")[1] : null;
     for (const [, attr, sti] of blokk.matchAll(/<li([^>]*)><a class="sim-kort" href="([^"]+)"/g)) {
       const egne = attr.match(/data-tema="([^"]+)"/)?.[1].split("|").filter((t) => t !== "Fysikkspill") || [];
       for (const t of new Set([...(navn ? [navn] : []), ...egne])) if (sti !== "spill/oppdrag") (iTema[t] ||= new Set()).add(sti);
     }
   }
+for (const [, t, sti] of les("spill/index").matchAll(/<li[^>]*data-tema="([^"]+)"[^>]*><a class="sim-kort" href="([^"]+)"/g)) if (sti !== "oppdrag") for (const x of t.split("|")) (iTema[x] ||= new Set()).add("spill/" + sti);
 const filer = fs.readdirSync(path.join(ROT, "tema")).filter((f) => f.endsWith(".html")).map((f) => f.slice(0, -5));
 sjekk(JSON.stringify(Object.keys(iTema).map(slug).sort()) === JSON.stringify(filer.sort()), "temaene på oversiktssidene er ikke de samme som i tema/");
 for (const [tema, stier] of Object.entries(iTema)) {

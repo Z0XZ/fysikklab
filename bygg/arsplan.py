@@ -75,19 +75,18 @@ F2 = [
     {"navn": "Muntlig eksamen og avslutning", "type": "fyll", "uker": 3, "tekst": "Muntlig eksamen for dem som kommer opp, og avslutning av faget."},
 ]
 
-SIDER = ["simuleringer.html", "undervisningsopplegg.html", "programmering.html"]
 OPPLEGGTYPE = {"forsok": "Forsøk", "okt": "Økt", "repetisjon": "Repetisjon", "begrepstest": "Begrepstest"}
 
 def kort_i_blokker(ROT):
     """{("f1", "Krefter"): [(sti, tittel, type)], ("spill", ...)}: kortene på oversiktssidene, i rekkefølgen på sidene."""
     ut = {}
     oppdrag = temasider.oppdrag(ROT)
-    for side in SIDER:
-        s = open(os.path.join(ROT, side), encoding="utf-8").read()
+    for side in temasider.OVERSIKTER:
+        s = temasider.oversikt(ROT, side)
         for blokk in s.split('<div class="tema-blokk"')[1:]:
             h2 = re.search(r"<h2>(.*?)</h2>", blokk)
             if not h2: continue
-            overskrift = html.unescape(h2.group(1))
+            overskrift = temasider.ren(h2.group(1))
             for attr, sti, tittel in re.findall(r'<li([^>]*)><a class="sim-kort" href="([^"]+)">.*?<span class="sim-kort-tittel">(.*?)</span>', blokk, re.S):
                 tittel = html.unescape(re.sub(r"<[^>]+>", "", tittel)).strip()
                 sti = sti.replace(".html", "")
