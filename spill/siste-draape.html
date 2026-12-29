@@ -85,6 +85,7 @@
             <div class="rs-bunn">
               <label><input type="checkbox" id="rs-lyd"> Lyd</label>
               <label><input type="checkbox" id="rs-spok" checked> Fly mot spøkelset av ditt beste forsøk</label>
+              <button type="button" class="rs-lenke" id="rs-del">Del med læreren</button>
               <button type="button" class="rs-lenke" id="rs-full">Fullskjerm</button>
               <a class="rs-lenke" href="./">Tilbake til fysikklab.no</a>
             <details class="rs-om"><summary>Slik virker det</summary><div>
@@ -98,7 +99,9 @@
               <p>Hver mandag kommer det et nytt oppdrag under «Ukens oppdrag» nederst på kartet. Alle får de samme tallene, så dere kan sammenlikne. Resultatet er sekunder med gass pluss tida, og lavest er best. Hver stjerne gir ett krystall, men åpner ikke nye verdener. Når uka er over, kommer oppdraget ikke tilbake.</p>
               <p>Når Månen er klar, åpnes <b>frie oppdrag</b> nederst på kartet. De tar aldri slutt: Du får nye tall hver gang, fra brettene du har klart, og tastene er av. Hvert riktige oppdrag gir ett krystall. Jo flere du klarer på rad, jo vanskeligere blir de. Bommer du, begynner rekka på nytt.</p>
               <p>Når du har klart et brett, flyr du mot spøkelset av ditt beste forsøk. Øverst til venstre ser du hvor mange sekunder du er foran eller bak. I brettbyggeren lager du dine egne brett: Du former bakken og velger tyngdeakselerasjonen, starten og krystallene. Under «Elementer» legger du til luft, vind, elektrisk felt, magnetfelt, is eller last, og velger om brettet bare skal kunne løses med utregning. To til fire ferdige brett kan du sette sammen til en egen verden med én lenke. Et delt brett blir <strong>beryktet</strong> når minst 10 har prøvd det og under 30 % har klart det. Da får du en drakt og to krystaller, og de som klarer et slikt brett, får et eget merke. Tellingen er uten navn. Når du har klart brettet selv, kan du dele det med en lenke, og de andre flyr mot spøkelset ditt. Egne brett gir ikke stjerner eller krystaller i resten av spillet.</p>
-              <p>Alt lagres bare i denne nettleseren. Skal du fortsette på en annen maskin, finner du en lagringskode i loggboka om bord i Nordlys.</p>
+              <p>Bommer du flere ganger på rad, får du tips. De ligger også under «Hint» når du regner.</p>
+              <p>Framgangen lagres i denne nettleseren. Skal du fortsette på en annen maskin, finner du en lagringskode i loggboka om bord i Nordlys. Under «Del med læreren» kan du lage en kode som lar læreren se framgangen din.</p>
+              <p>Spillet teller hvor mange forsøk som gjøres på hvert brett av alle som spiller, så vi ser hvilke brett som er for vanskelige. Tallene er uten navn og legges rett til en sum.</p>
               <p>F eller mellomrom stopper tida. Da ser du kreftene, kan måle avstander med musa og kan regne ut når motoren må gå. Et brennprogram kjører svaret ditt nøyaktig, så du ser om fysikken stemmer. Du kan legge flere steg etter hverandre i en flyplan. Planen blir liggende når du krasjer, så du kan endre ett tall og prøve igjen. Kalkulatoren ligger i samme panel.</p>
               <p>Hver verden har sin egen fysikk: last i tau, luft og vind, støt mellom romskip, is som må smeltes, elektriske og magnetiske felt, induksjon, og gravitasjon fra en planet. I de verdenene kan målet være noe annet enn å lande. Det står nederst på skjermen når banen starter.</p>
               <p>Skipet følger de samme lovene som i virkeligheten, men noen tall er funnet på: Ladningene, feltene, varmeeffekten til motoren og den lille, tunge planeten er mye større eller tettere enn i naturen, så det skjer noe på skjermen. Massen til skipet regnes som konstant. En ekte rakett blir lettere når den bruker drivstoff.</p>
@@ -193,6 +196,13 @@
             </details>
           </div></section>
 
+          <section id="rs-deling" class="rs-skole" aria-labelledby="rs-deling-tittel" hidden>
+            <div class="rs-skole-inn rs-deling">
+              <div class="rs-rad rs-hode"><h2 id="rs-deling-tittel" tabindex="-1">Del med læreren</h2><button type="button" class="rs-lenke" id="rs-deling-meny">Lukk</button></div>
+              <div id="rs-deling-inn"></div>
+            </div>
+          </section>
+
           <section id="rs-skole" class="rs-skole" aria-labelledby="rs-skole-tittel" hidden>
             <div class="rs-skole-inn">
               <div class="rs-rad rs-hode"><h2 id="rs-skole-tittel" tabindex="-1"></h2><button type="button" class="rs-lenke" id="rs-skole-meny">Til kartet</button></div>
@@ -273,6 +283,8 @@
   <script src="../js/spill/draape-landskap.js"></script>
   <script src="../js/spill/draape-interior.js"></script>
   <script src="../js/spill/draape-tegning.js"></script>
+  <script src="../js/spill/draape-tips.js"></script>
+  <script src="../js/spill/draape-deling.js"></script>
   <script src="../js/spill/draape-hangar.js"></script>
   <script src="../js/spill/draape-intro.js"></script>
   <script src="../js/spill/draape-kart.js"></script>

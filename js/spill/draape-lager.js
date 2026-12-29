@@ -222,6 +222,14 @@
       const kilde = VERDENER.filter((q) => q.okter && egen(q.id)), alle = [...new Set((kilde.length ? kilde : [VERDEN.gruva]).flatMap((q) => q.okter.slice(0, gjort(q.id) || 1).flat()))], ut = [];
       while (ut.length < PER_OKT) ut.push(...alle.splice(Math.floor(tilf() * alle.length), 1)); return ut;
     };
+    // Det eleven bør gjøre nå, vist øverst på kartet. "" når det ikke er noe å si.
+    R.nesteMaal = () => {
+      const apne = VERDENER.filter((v) => v.id !== "ekstra" && egen(v.id)), b = apne.flatMap((v) => i(v.id)).find((q) => !R.stengt(q) && !beste[q.id] && !R.manglerUtstyr(q).length);
+      if (b) return `Neste: Klar «${b.navn}»`;
+      const o = apne.find((v) => v.okter && R.harOkt(v.id) && !R.oktHindring(v.id)); if (o) return `Neste: Ta økt ${gjort(o.id) + 1} på ${o.navn}, så åpner du ${R.oktGir(o.id)}`;
+      const ny = VERDENER.some((v) => v.okter && !egen(v.id)), n = R.stjernekrav() - R.stjerner(); if (ny) return n > 0 ? `${n} ${n > 1 ? "stjerner" : "stjerne"} til, så kan du åpne en ny verden. Fly et brett igjen, og regn ut når motoren må gå` : "Du kan åpne en ny verden. Velg en med hengelås";
+      const u = apne.flatMap((v) => i(v.id)).find((q) => !beste[q.id] && !R.stengt(q)); return u ? `«${u.navn}» krever utstyr fra hangaren` : "";
+    };
     R.fullfor = (v) => { if (v) h.okter[v] = Math.min(okter(v), gjort(v) + 1); else { h.trening++; h.dag = idag(); } h.okt = null; };
     R.eier = (g, id) => (g === "utstyr" ? R.har(id) : g === "drakt" && !vare(g, id)?.gave ? R.gullringer() >= (vare(g, id)?.ringer ?? Infinity) : vare(g, id).gave ? R.gave(vare(g, id).gave) : !vare(g, id).pris || h.kjopt.includes(`${g}.${id}`));
     R.kjop = (g, id) => { if (R.eier(g, id)) return true; const v = vare(g, id); if (v.gave || !(v.pris <= R.saldo()) || R.prover() < (v.prover || 0)) return false; h.kjopt.push(`${g}.${id}${g === "utstyr" ? "." + v.pris : ""}`); return true; };

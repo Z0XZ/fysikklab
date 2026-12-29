@@ -9,12 +9,13 @@
   for (const b of [...BANER, ...DRAAPE_LAGER.KRAN]) { const g = beste[b.id]; if (g) g.st = DRAAPE_LAGER.stjerner(b, g); }   // kravene kan ha endret seg siden sist
   let bane = BANER[0], s = D.ny(bane), modus = "meny";   // intro, meny (stjernekartet), skip (rommene i Nordlys), krana, hangar, logg, skole, laer (opplæringen, tida står), klar, kjorer, pause, slutt
   let spokT = 0, spokNr = 0;   // tida i spøkelsets tur da det var der skipet er nå
-  let spor = [], logg = null, linjal = null, akk = 0, slutttid = 0, krasjer = 0, tegnet = false;
+  let spor = [], logg = null, linjal = null, akk = 0, slutttid = 0, krasjer = 0, bom = 0, bomPaa = "", tegnet = false;
   let plan = [], valgt = 0, kjores = false, fri = 0, styrt = false;   // flyplanen (se under), og hvor lenge skipet har fløyet uten program siden forrige steg
   const trykk = { venstre: false, hoyre: false, gass: false }, slipp = () => { for (const k in trykk) trykk[k] = false; };
   // Lenken fra læreren: ?aapne=alt, eller id-ene til verdener og brett med komma mellom. Gjelder bare til siden lukkes.
   const aapnet = (new URLSearchParams(location.search).get("aapne") || "").toLowerCase().split(",").filter((x) => x === "alt" || x === "krana" || ["uke", "motor", "lab", "frie"].includes(x) || DRAAPE_LAGER.KRAN.some((k) => k.id === x) || DRAAPE_LAGER.VERDEN[x]?.okter || BANER.some((b) => b.id === x));
-  const H = DRAAPE_HANGAR.lag({ velg: (b) => velg(b), T, BANER, beste, aapnet, lagreBeste: () => lagre(LAGER, beste), sett: (m) => sett(m), meny: () => meny(), skip: () => gaa("skip"), intro: () => intro(), hjem: () => hjem(), sorlys: () => sorlys() }), R = H.regler;
+  const H = DRAAPE_HANGAR.lag({ velg: (b) => velg(b), T, BANER, beste, aapnet, lagreBeste: () => lagre(LAGER, beste), sett: (m) => sett(m), meny: () => meny(), skip: () => gaa("skip"), intro: () => intro(), hjem: () => hjem(), sorlys: () => sorlys(), oppgave: (mal, hva) => DE.oppgave(mal, hva) }), R = H.regler;
+  const DE = DRAAPE_DELING.lag({ R, beste, h: H.h, BANER, KRAN: DRAAPE_LAGER.KRAN, aapnet, idag: () => DRAAPE_LAGER.idag(), sett: (m) => sett(m), ut: (forste) => (forste ? begynn() : meny()) });   // tellingen, og koden til læreren
   const radius = () => Math.hypot(s.x, s.y + D.TYNGDEPUNKT);   // avstanden til sentrum av planeten
   const antall = (st) => (st || []).filter(Boolean).length;
 
@@ -47,7 +48,7 @@
   function sett(m) {
     modus = m; app.dataset.modus = m; if (m === "klar" || m === "meny") nytt = false;
     if (m === "kjorer" && bane.fritt) { const g = DRAAPE_FRIE.rens(hent(FRIE, {})); if (!g.paa) lagre(FRIE, { ...g, paa: true }); }
-    $("rs-intro").hidden = m !== "intro"; $("rs-meny").hidden = m !== "meny"; $("rs-skip").hidden = m !== "skip"; $("rs-topp").hidden = m !== "meny" && m !== "skip"; $("rs-logg").hidden = m !== "logg"; $("rs-hangar").hidden = m !== "hangar"; $("rs-krana").hidden = m !== "krana"; $("rs-bygg").hidden = m !== "bygg"; $("rs-motor").hidden = m !== "motor"; $("rs-lab").hidden = m !== "lab"; $("rs-motor-vekk").hidden = true; $("rs-bygg-knapp").hidden = !bane.egen || (m !== "klar" && m !== "kjorer"); if (m !== "bygg") el.style.cursor = ""; $("rs-skole").hidden = m !== "skole"; $("rs-regn").hidden = m !== "pause"; if (m !== "slutt") $("rs-slutt").hidden = true; $("rs-regn-knapp").hidden = $("rs-kart-knapp").hidden = m !== "klar" && m !== "kjorer"; $("rs-nytt-knapp").hidden = m !== "kjorer"; $("rs-prove-knapp").hidden = m !== "klar" || !kanProves(); if (!$("rs-prove-knapp").hidden) $("rs-prove-knapp").firstChild.textContent = R.prove(bane.id) ? "Regneprøve ✓ " : "Regneprøve ";
+    $("rs-intro").hidden = m !== "intro"; $("rs-meny").hidden = m !== "meny"; $("rs-skip").hidden = m !== "skip"; $("rs-topp").hidden = m !== "meny" && m !== "skip"; $("rs-logg").hidden = m !== "logg"; $("rs-hangar").hidden = m !== "hangar"; $("rs-krana").hidden = m !== "krana"; $("rs-bygg").hidden = m !== "bygg"; $("rs-motor").hidden = m !== "motor"; $("rs-lab").hidden = m !== "lab"; $("rs-motor-vekk").hidden = true; $("rs-bygg-knapp").hidden = !bane.egen || (m !== "klar" && m !== "kjorer"); if (m !== "bygg") el.style.cursor = ""; $("rs-skole").hidden = m !== "skole"; $("rs-deling").hidden = m !== "deling"; $("rs-regn").hidden = m !== "pause"; if (m !== "slutt") $("rs-slutt").hidden = true; $("rs-regn-knapp").hidden = $("rs-kart-knapp").hidden = m !== "klar" && m !== "kjorer"; $("rs-nytt-knapp").hidden = m !== "kjorer"; $("rs-prove-knapp").hidden = m !== "klar" || !kanProves(); if (!$("rs-prove-knapp").hidden) $("rs-prove-knapp").firstChild.textContent = R.prove(bane.id) ? "Regneprøve ✓ " : "Regneprøve ";
     if (m !== "intro") I.stopp();
     T.forskyv = bredde();
     if (m !== "kjorer") { slipp(); medLyd((x) => x.motor(false)); }
@@ -64,7 +65,7 @@
   function intro() { bane = BANER[0]; T.settBane(bane); nullstill(); lagre("fl-draape-intro", 1); sett("intro"); I.begynn(rolig); }
   // Avslutningen på første del, når Nordlys er reparert. Vises av seg selv neste gang eleven kommer til kartet, og fra loggboka.
   function hjem() { nullstill(); lagre("fl-draape-hjem", 1); lagre("fl-draape-sted", "nordlys"); sett("intro"); I.begynn(rolig, "hjem"); }
-  const K = DRAAPE_KART.lag({ T, BANER, beste, aapnet, H, sist: () => hent("fl-draape-sted", ""), husk: (v) => lagre("fl-draape-sted", v), gaa: (m) => gaa(m), krana: () => { nullstill(); KR.apne(); }, motor: () => { nullstill(); RO.apneMotor(); }, lab: () => { nullstill(); RO.apneLab(); }, motorPaa: () => hent("fl-draape-motor", 0), bygg: () => bygg(), fritt: () => { full(); fritt(); }, beryktet: () => !!BR.nytt, egne: () => BY.antall(), velg: (b) => { full(); velg(b); } }), KART = ["meny", "skip", "logg", "skole"];
+  const K = DRAAPE_KART.lag({ T, BANER, beste, aapnet, H, sist: () => hent("fl-draape-sted", ""), husk: (v) => lagre("fl-draape-sted", v), gaa: (m) => gaa(m), krana: () => { nullstill(); KR.apne(); }, motor: () => { nullstill(); RO.apneMotor(); }, lab: () => { nullstill(); RO.apneLab(); }, motorPaa: () => hent("fl-draape-motor", 0), bygg: () => bygg(), fritt: () => { full(); fritt(); }, beryktet: () => !!BR.nytt, egne: () => BY.antall(), velg: (b) => { full(); velg(b); } }), KART = ["meny", "skip", "logg", "skole", "deling"];
   const KR = DRAAPE_KRANA.lag({ T, R, beste, regn, rolig, lagreBeste: () => lagre(LAGER, beste), sett: (m) => sett(m), ut: () => gaa("skip"), medLyd });
   const RO = DRAAPE_ROM.lag({ T, R, beste, regn, rolig, lagreBeste: () => lagre(LAGER, beste), lagreH: H.lagre, sett: (m) => sett(m), ut: () => gaa("skip"), vekk: () => { K.vekk(rolig); gaa("skip"); }, skole: () => H.skole(""), deler: () => H.logg("deler"), medLyd, motor: () => hent("fl-draape-motor", 0), settMotor: (n) => lagre("fl-draape-motor", n) });   // motorrommet og laboratoriet
   const BR = DRAAPE_BERYKTET.lag({ R, lagreBeste: () => lagre(LAGER, beste), endret: () => { if (modus === "bygg") BY.oppdatert(); else if (modus === "meny" && BR.nytt) K.visKart(); } });   // tellingen av brettene elevene deler
@@ -136,8 +137,15 @@
   const draktKort = (d) => `<div class="rs-ny-logg"><h3>Ny drakt til Dråpen: ${d.navn}</h3><button type="button" class="rs-knapp" id="rs-ta-drakt" data-id="${d.id}">Ta den på</button></div>`;
 
   const nyDrakt = (for_) => { const d = DRAAPE_LAGER.DRAKTER.filter((q) => q.ringer > for_ && q.ringer <= R.gullringer()).pop(); return d ? draktKort(d) : ""; };
+  // Tips etter flere bom på rad. En regneprøve får nye tall hver gang, så der hjelper hintet og grafen mer.
+  const bomNokkel = () => (bane.fritt ? "fritt" : bane.id), tipsNaa = () => (bane.prove || bomPaa !== bomNokkel() ? [] : (DRAAPE_TIPS.TIPS[bane.id] || []).slice(0, DRAAPE_TIPS.antall(bom)));
+  function tipsKort() {
+    if (bom < 2 || bane.uke || bane.egen) return ""; if (bane.prove) return `<p class="rs-tips"><b>Tips:</b> Hintet i regnepanelet er åpnet for deg. Sammenlikn også svaret ditt med grafen under.</p>`;
+    const t = tipsNaa(); return t.length ? `<p class="rs-tips"><b>Tips ${t.length} av 3:</b> ${t.at(-1)}${bom >= 6 ? " Du kan også ta et annet brett og komme tilbake senere." : ""}</p>` : "";
+  }
   function slutt() {
-    const ringer = R.gullringer(), sider = R.logg().map((l) => l.id), landet = s.status === "landet", st = D.stjerner(bane, s), kry = s.krystaller.filter(Boolean).length, g = beste[bane.id], dt = bane.tillegg || 0, tid = s.t - dt; let topp = "";
+    const ringer = R.gullringer(), sider = R.logg().map((l) => l.id), landet = s.status === "landet", st = D.stjerner(bane, s), kry = s.krystaller.filter(Boolean).length, g = beste[bane.id], dt = bane.tillegg || 0, tid = s.t - dt, greidd = landet && (!bane.prove || DRAAPE_PROVE.bestaar(bane, s)); let topp = "";
+    if (bomPaa !== bomNokkel()) { bomPaa = bomNokkel(); bom = 0; } bom = greidd ? 0 : bom + 1; DE.resultat(bane, greidd);
     spor.push(+s.t.toFixed(3), +s.x.toFixed(2), +s.y.toFixed(2), +s.vinkel.toFixed(1));
     if (landet && bane.fritt) { krasjer = 0; T.jubel(s); topp = frittSvar(true); medLyd((x) => x.landet(DRAAPE_PROVE.bestaar(bane, s) ? 3 : 0)); }
     else if (landet && bane.prove) { krasjer = 0; T.jubel(s); topp = proveSvar(ringer); medLyd((x) => x.landet(DRAAPE_PROVE.bestaar(bane, s) ? 3 : 0)); }
@@ -151,7 +159,7 @@
       topp = `<div class="rs-stjerner" role="img" aria-label="${antall(st)} av 3 stjerner">${st.map((x, i) => `<span class="${x ? "paa" : ""}" style="animation-delay:${0.15 + 0.22 * i}s">★</span>`).join("")}</div><h2>${ny && g ? "Ny rekord!" : antall(st) === 3 ? (bane.maal === "land" ? "Perfekt landing!" : "Perfekt!") : { land: "Landet!", lever: "Levert!", koble: "Koblet på!", ring: "Framme!", runde: "Én runde!", strom: "Sørlys har strøm!" }[bane.maal]}</h2>`
         + `<div class="rs-krav"><span>Drivstoff</span><b>${komma(s.brukt, n)} s</b><span>${ok(st[1])} høyst ${komma(bane.krav.drivstoff, n)} s</span><span>Tid</span><b>${komma(s.t, n)} s</b><span>${ok(st[2])} høyst ${komma(bane.krav.tid, n)} s</span>${bane.uke ? `<span>Resultat</span><b>${komma(DRAAPE_LAGER.sumUke(s), 2)} s</b><span>${ny ? "gass + tid" : `best: ${komma(DRAAPE_LAGER.sumUke(g), 2)} s`}</span>` : `<span>Krystaller</span><b>${kry} av 3</b><span>${kry === 3 ? "✓ alle" : beste[bane.id].kry > kry ? `best: ${beste[bane.id].kry}` : "– høyst 3"}</span>`}</div>${bane.uke ? "" : gullring() + nyDrakt(ringer)}${bane.uke ? `<p>Lavest resultat er best. Alle har de samme tallene denne uka.</p><button type="button" class="rs-knapp lys" id="rs-del-uke">Kopier resultatet</button>` : ""}` + R.logg().filter((l) => !sider.includes(l.id)).map((l) => `<div class="rs-ny-logg"><h3>Ny side i loggboka: ${l.tittel}</h3><p>${l.tekst}</p>${l.id === "hjem" || l.id === "sorlys" ? `<button type="button" class="rs-knapp" id="rs-se-slutt">${l.id === "hjem" ? "Se Nordlys fly" : "Se sluttfilmen"}</button>` : ""}</div>`).join("");
     } else { if (bane.egen) BY.krasj(bane.id); krasjer++; if (s.grunn !== "startplass") { T.smell(s); medLyd((x) => x.smell()); } topp = `<h2>${s.grunn === "strom" ? "For lite energi" : s.grunn === "startplass" ? "For kort" : "Krasj!"}</h2><p>${GRUNN[s.grunn](s.nedslag || {})}</p>${bane.fritt ? frittSvar(false) : bane.prove ? "<p>Neste forsøk får nye tall.</p>" : ""}`; }
-    $("rs-slutt-innhold").innerHTML = topp; if ($("rs-del-uke")) $("rs-del-uke").onclick = () => { const g = beste[bane.id], t = `Siste dråpe, uke ${bane.uke}: ${[0, 1, 2].map((i) => (g.st[i] ? "★" : "☆")).join("")} ${komma(DRAAPE_LAGER.sumUke(g), 2)} s`; (navigator.clipboard?.writeText(t) || Promise.reject()).then(() => { $("rs-del-uke").textContent = "Kopiert"; }, () => { $("rs-del-uke").textContent = t; }); };
+    $("rs-slutt-innhold").innerHTML = topp + (greidd ? "" : tipsKort()); if ($("rs-del-uke")) $("rs-del-uke").onclick = () => { const g = beste[bane.id], t = `Siste dråpe, uke ${bane.uke}: ${[0, 1, 2].map((i) => (g.st[i] ? "★" : "☆")).join("")} ${komma(DRAAPE_LAGER.sumUke(g), 2)} s`; (navigator.clipboard?.writeText(t) || Promise.reject()).then(() => { $("rs-del-uke").textContent = "Kopiert"; }, () => { $("rs-del-uke").textContent = t; }); };
     if ($("rs-til-prove")) $("rs-til-prove").onclick = () => prov(bane.id);
     if ($("rs-til-bygg")) $("rs-til-bygg").onclick = () => bygg(bane.id);
     if ($("rs-ta-drakt")) $("rs-ta-drakt").onclick = (e) => { H.taPaa(e.target.dataset.id); e.target.textContent = "Dråpen har den på"; e.target.disabled = true; };
@@ -180,6 +188,7 @@
     requestAnimationFrame(bilde);
     const ekte = forrige ? (naa - forrige) / 1000 : 0, dt = Math.min(ekte, 0.05); forrige = naa;
     if (document.hidden || !T.b) return;
+    DE.tikk(ekte, ["klar", "kjorer", "pause", "slutt"].includes(modus) ? bane : null);
     if (modus === "kjorer" && ekte < 0.3) passFarten(ekte);
     if (modus === "kjorer") {
       if (trykk.venstre || trykk.hoyre || trykk.gass) styrt = true;
@@ -318,6 +327,7 @@
     if (type === "landing" && D.hoyde(s) <= 0) return "Skipet er lavere enn landingsplassen.";
     return "";
   }
+  let hintet = "";   // hintet åpnes av seg selv én gang etter hver bom
   function visPanel() {
     const type = $("rs-program").value, mal = bane.plasser.find((p) => p.mal);
     $("rs-sporsmal").textContent = s.t === 0 || (["skjerm", "ladning", "fart"].includes(type) && !hindring(type)) ? bane.sporsmal : "Hva må motoren gjøre nå? Dra på bildet for å måle avstander.";
@@ -348,7 +358,7 @@
       $("rs-til-prove-lab").onclick = () => { const id = D.stoff(bane, w.is).prove; nullstill(); RO.apneLab(); if (!R.romStengt(DRAAPE_LAGER.PROVER.find((q) => q.id === id))) RO.velgProve(id); };
     }
     if (uten) $("rs-kjop-utstyr").onclick = () => { nullstill(); H.hangar(); };
-    visPlan(); $("rs-phi-felt").hidden = type !== "skra"; if (bane.prove) $("rs-auto").checked = true; $("rs-auto").parentElement.hidden = !(AUTO.includes(type) || ventende().some((q) => AUTO.includes(q.type))) || !!bane.prove; $("rs-enhet").textContent = ENHET[type]; $("rs-om-program").textContent = OM[type]; $("rs-hint").innerHTML = hint(type); tegnet = false;
+    visPlan(); $("rs-phi-felt").hidden = type !== "skra"; if (bane.prove) $("rs-auto").checked = true; $("rs-auto").parentElement.hidden = !(AUTO.includes(type) || ventende().some((q) => AUTO.includes(q.type))) || !!bane.prove; $("rs-enhet").textContent = ENHET[type]; $("rs-om-program").textContent = OM[type]; $("rs-hint").innerHTML = tipsNaa().map((t, i) => `<p><b>Tips ${i + 1}:</b> ${t}</p>`).join("") + hint(type); if (bom >= 2 && bomPaa === bomNokkel() && s.t === 0 && hintet !== bomPaa + bom) { hintet = bomPaa + bom; $("rs-hint").parentElement.open = true; } tegnet = false;
   }
   const MAKS = { landing: 1000, tid: 60, skra: 60, vent: 60, skjerm: 3000, fart: 60, ladning: 60, banefart: 60, motstand: 1000, varm: 60 };
   const maks = (type) => (type === "ladning" && bane.maksQ) || MAKS[type];
@@ -448,7 +458,7 @@
   document.addEventListener("keydown", (e) => {
     if (e.ctrlKey || e.metaKey || e.altKey) return;
     const k = navn(e), t = TAST[k], felt = e.target.closest?.("input:not([type=checkbox]), select"), paaKnapp = e.target.closest?.("button, a, summary, input");
-    if (k === "Escape") { if (modus === "kjorer") pause(); else if (modus === "pause") veksle(); else if (modus === "krana") KR.ut(); else if (modus === "motor" || modus === "lab") RO.tilbake(); else if (modus === "hangar" || modus === "logg") H.ut(); else if (["intro", "skip", "skole", "bygg"].includes(modus)) meny(); return; }
+    if (k === "Escape") { if (modus === "kjorer") pause(); else if (modus === "pause") veksle(); else if (modus === "krana") KR.ut(); else if (modus === "motor" || modus === "lab") RO.tilbake(); else if (modus === "hangar" || modus === "logg") H.ut(); else if (["intro", "skip", "skole", "bygg", "deling"].includes(modus)) meny(); return; }
     if (modus === "intro") { if ((k === " " || k === "Enter" || k === "ArrowRight") && !e.repeat && !(paaKnapp && k !== "ArrowRight")) { e.preventDefault(); I.videre(k); } return; }
     if (modus === "krana") { KR.tast(e, k, felt, paaKnapp); return; }
     if (modus === "meny" && !felt && (k === "ArrowRight" || k === "ArrowLeft")) { e.preventDefault(); if (!e.repeat) K.steg(k === "ArrowRight" ? 1 : -1); return; }
@@ -484,9 +494,11 @@
   for (const n of ["pointerup", "pointercancel"]) el.addEventListener(n, () => { drar = false; });
 
   new ResizeObserver(() => { T.tilpass(); T.forskyv = bredde(); tegnet = false; }).observe(el);
-  window.DRAAPE_SPILL = { get kvalitet() { return T.kvalitet; }, LA, get bane() { return bane; }, get s() { return s; }, get modus() { return modus; }, get T() { return T; }, get plan() { return plan; }, regn, H, I, K, KR, BY, BR, RO };   // brukes av testen
+  window.DRAAPE_SPILL = { get kvalitet() { return T.kvalitet; }, LA, get bane() { return bane; }, get s() { return s; }, get modus() { return modus; }, get T() { return T; }, get plan() { return plan; }, regn, H, I, K, KR, BY, BR, RO, DE };   // brukes av testen
   T.settBane(bane); T.tilpass(); const delt = new URLSearchParams(location.search).get("brett"), deltBane = delt && BY.hentLenke(delt), deltV = new URLSearchParams(location.search).get("verden"), nyVerden = deltV && BY.hentVerden(deltV);   // et brett eller en verden noen har delt
-  if (deltBane) velg(deltBane); else if (nyVerden) { nullstill(); BY.apneVerden(nyVerden); } else if (hent("fl-draape-intro", 0) || R.stjerner() || aapnet.length) meny(); else intro();
+  const begynn = () => (hent("fl-draape-intro", 0) || R.stjerner() || aapnet.length ? meny() : intro()), del = new URLSearchParams(location.search).has("del");   // ?del=1 er lenken læreren gir når elevene skal dele
+  $("rs-del").onclick = () => DE.apne(); $("rs-deling-meny").onclick = () => begynn();
+  if (deltBane) velg(deltBane); else if (nyVerden) { nullstill(); BY.apneVerden(nyVerden); } else if (del) DE.apne(!hent("fl-draape-intro", 0) && !R.stjerner()); else begynn();
   if ((delt && !deltBane) || (deltV && !nyVerden)) { $("rs-status").insertAdjacentHTML("beforeend", `<span class="rs-aapnet" id="rs-delt-feil">Lenken er ødelagt. Be om å få den på nytt.</span>`); }
   if (Object.keys(BR.M).length) setTimeout(() => BR.oppdater(), 1500);   // er noen av brettene til eleven blitt beryktet siden sist?
   requestAnimationFrame(bilde);

@@ -6,9 +6,9 @@ import fs from "fs";
 import path from "path";
 import { ROT, database, sjekk, slutt } from "./felles.mjs";
 
-const FILER = ["avstemning.sql", "meldinger.sql", "arsplan.sql", "spill.sql", "draape.sql"];
+const FILER = ["avstemning.sql", "meldinger.sql", "arsplan.sql", "spill.sql", "draape.sql", "draape-klasse.sql"];
 const STI = path.join(ROT, "bygg/supabase/sjekk.sql");
-const HVA = { "avstemning.sql": "Avstemning i klassen", "meldinger.sql": "Meld fra om feil", "arsplan.sql": "Lagrede årsplaner", "spill.sql": "Konkurranser og topplister", "draape.sql": "Beryktede brett i Siste dråpe" };
+const HVA = { "avstemning.sql": "Avstemning i klassen", "meldinger.sql": "Meld fra om feil", "arsplan.sql": "Lagrede årsplaner", "spill.sql": "Konkurranser og topplister", "draape.sql": "Beryktede brett i Siste dråpe", "draape-klasse.sql": "Klasseoversikten i Siste dråpe" };
 const s = (x) => `'${x.replace(/'/g, "''")}'`;
 
 const funk = [], ting = [];

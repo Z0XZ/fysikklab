@@ -1,0 +1,115 @@
+tittel: Siste dråpe for læreren – fysikklab.no
+beskrivelse: Se hvor langt klassen har kommet i spillet Siste dråpe, hvilke brett som er vanskelige, og lag lenker som åpner brettene du vil bruke i timen.
+fagside: laerer/index.html
+fag: Til læreren
+tema: Siste dråpe
+script: oppgaver/motor.js,oppgaver/figurer.js,oppgaver/temaer.js,oppgaver/f1-bevegelse.js,oppgaver/f1-krefter.js,oppgaver/f1-energi.js,oppgaver/f1-bevegelsesmengde.js,oppgaver/f1-termofysikk.js,oppgaver/f2-gravitasjon.js,oppgaver/f2-elektromagnetisme.js,spill/draape-fysikk.js,spill/draape-lager.js,jk-api.js,draape-klasse.js
+robots: noindex
+---
+<h1>Siste dråpe for læreren</h1>
+<p class="ingress">I <a href="../spill/siste-draape">Siste dråpe</a> flyr elevene et romskip med lite drivstoff. De kan fly på følelsen, men for å få alle stjernene må de regne. Her ser du hvor langt klassen har kommet og hva som er vanskelig, og du kan åpne brettene du vil bruke i timen.</p>
+
+<div class="tekst opplegg dk-bred">
+  <h2>Klasseoversikt</h2>
+  <noscript><p class="jk-merknad">Klasseoversikten trenger JavaScript.</p></noscript>
+  <div class="dk-rad">
+    <label for="dk-klasse">Klasse <select id="dk-klasse"></select></label>
+    <button type="button" class="knapp lys liten" id="dk-ny">Ny klasse</button>
+    <button type="button" class="knapp liten" id="dk-hent">Hent nye tall</button>
+    <label><input type="checkbox" id="dk-skjul"> Skjul navnene</label>
+    <span id="dk-tid" class="dempet"></span>
+  </div>
+  <p id="dk-melding" class="jk-melding" role="status" hidden></p>
+
+  <div id="dk-tom">
+    <h3>Slik kommer du i gang</h3>
+    <ol>
+      <li>Gi elevene lenken under. De trykker «Lag en kode» og får en kode på åtte tegn.</li>
+      <li>Elevene sender deg koden, for eksempel i en melding eller på et ark som går rundt.</li>
+      <li>Lim inn kodene her, én elev på hver linje. Du trenger bare å gjøre det én gang, for tallene oppdateres når elevene spiller.</li>
+    </ol>
+  </div>
+  <p class="dk-rad"><label for="dk-dele-lenke">Lenke til elevene</label> <input id="dk-dele-lenke" class="dk-adresse" readonly> <button type="button" class="knapp lys liten" id="dk-kopi-dele">Kopier</button></p>
+  <form id="dk-skjema">
+    <label for="dk-koder">Legg til elever: navn og kode, én elev på hver linje</label>
+    <textarea id="dk-koder" rows="4" spellcheck="false" placeholder="Kari KTRW-8PQ4&#10;Ola M7XH-22DB"></textarea>
+    <button type="submit" class="knapp">Legg til</button> <span id="dk-koder-svar" role="status"></span>
+  </form>
+
+  <div id="dk-oversikt" hidden>
+    <div id="dk-tall" class="dk-tall"></div>
+    <h3>Vanskeligst for klassen nå</h3>
+    <ul id="dk-vansker"></ul>
+
+    <h3>Elevene</h3>
+    <div class="dk-rad"><label for="dk-sorter">Sorter etter <select id="dk-sorter"><option value="navn">navn</option><option value="klart">brett klart</option><option value="tid">spilletid</option><option value="sist">sist spilt</option></select></label> <button type="button" class="knapp lys liten" id="dk-kopi-tabell">Kopier til Excel</button></div>
+    <div class="tabell-ramme" tabindex="0" role="region" aria-label="Elevene"><table class="dk-tabell"><thead><tr><th scope="col">Elev</th><th scope="col">Sist spilt</th><th scope="col">Spilletid</th><th scope="col">Siste 7 dager</th><th scope="col">Brett klart</th><th scope="col">Stjerner</th><th scope="col">Regneprøver</th><th scope="col">Økter</th><th scope="col">Står fast på</th></tr></thead><tbody id="dk-elever"></tbody></table></div>
+
+    <h3>Elev for elev, brett for brett</h3>
+    <p class="dk-forklaring"><span class="klart">2★</span> klart, med antall stjerner (✓ betyr at regneprøven også er bestått) <span class="provd">3</span> antall forsøk, ikke klart <span class="fast">7</span> fem forsøk eller mer, ikke klart</p>
+    <div class="tabell-ramme" tabindex="0" role="region" aria-label="Elever og brett"><table id="dk-rute" class="dk-rute"></table></div>
+
+    <h3>Brettene</h3>
+    <div class="tabell-ramme" tabindex="0" role="region" aria-label="Brettene"><table id="dk-brett" class="dk-tabell"></table></div>
+
+    <h3>Oppgavene i øktene</h3>
+    <p>For å åpne nye verdener løser elevene vanlige regneoppgaver. Her står de typene klassen oftest gjør feil i, øverst.</p>
+    <div class="tabell-ramme" tabindex="0" role="region" aria-label="Oppgavene"><table id="dk-maler" class="dk-tabell"></table></div>
+  </div>
+
+  <details id="dk-rediger"><summary>Rediger klassen</summary>
+    <p><label for="dk-klassenavn">Navn på klassen</label> <input id="dk-klassenavn" maxlength="40"></p>
+    <ul id="dk-liste" class="dk-liste"></ul>
+    <p class="dk-rad"><button type="button" class="knapp lys liten" id="dk-kopi-liste">Kopier navn og koder</button> <button type="button" class="knapp lys liten" id="dk-slett">Fjern klassen</button></p>
+    <p class="dempet">Skal du bruke oversikten på en annen maskin, kopierer du navn og koder og limer dem inn der.</p>
+  </details>
+  <details><summary>Personvern, og hva tallene kan brukes til</summary>
+    <ul>
+      <li>Elevene velger selv om de vil dele. Spillet sender ingen navn, og navnene du skriver her, lagres bare i denne nettleseren.</li>
+      <li>På serveren ligger bare koden, tallene og tidspunktet. Den som har en kode, kan lese tallene til eleven, så ikke del lista med andre.</li>
+      <li>Eleven kan slette tallene sine i spillet. Ellers slettes de når eleven ikke har spilt på 200 dager.</li>
+      <li>Tallene kommer fra nettleseren til eleven og kan endres av den som vil jukse. Bruk dem til å se hva dere bør jobbe med, ikke til vurdering.</li>
+      <li>En elev som bytter maskin, lager en ny kode der.</li>
+    </ul>
+  </details>
+</div>
+
+<div class="tekst opplegg dk-bred">
+  <h2>Brett og tema</h2>
+  <p>Vanligvis åpner elevene verdenene selv, ved å samle stjerner og løse oppgaver. Vil du bruke et bestemt brett i timen, krysser du av her og gir elevene lenken. Brettene er da åpne til de lukker siden, og de trenger ikke å kjøpe utstyr. Det de klarer, blir lagret.</p>
+  <p class="dk-rad dk-lenkerad"><label for="dk-lenke">Lenke</label> <input id="dk-lenke" class="dk-adresse" readonly placeholder="Kryss av for brett i tabellen"> <button type="button" class="knapp liten" id="dk-kopi-lenke">Kopier</button></p>
+  <div class="tabell-ramme" tabindex="0" role="region" aria-label="Brett og tema"><table id="dk-verdener" class="dk-tabell"><thead><tr><th scope="col">Brett</th><th scope="col">Fysikken</th><th scope="col">Temaside</th><th scope="col">Utstyr</th></tr></thead></table></div>
+  <p>Andre lenker: <code>?aapne=alt</code> åpner alt, <code>?aapne=krana</code> åpner løftene i krana, <code>?aapne=motor</code> motorrommet, <code>?aapne=lab</code> laboratoriet, <code>?aapne=frie</code> frie oppdrag og <code>?aapne=uke</code> ukens oppdrag. Flere kan stå etter hverandre med komma mellom.</p>
+</div>
+
+<div class="tekst opplegg">
+  <h2>Forslag til økter</h2>
+  <h3>15 minutter: Hvor sent kan du bremse?</h3>
+  <ol>
+    <li>Alle åpner spillet og tar opplæringen på «Rett ned». Den tar noen minutter.</li>
+    <li>La elevene fly på følelsen et par ganger, og spør hvem som brukte minst drivstoff.</li>
+    <li>Be dem stoppe tida med <kbd>F</kbd> og regne ut når motoren må starte. To og to regner sammen og kjører svaret.</li>
+    <li>Sammenlikn med grafen på resultatkortet. Hvorfor lønner det seg å vente med å bremse?</li>
+  </ol>
+  <h3>45 minutter: Ett tema, ett brett</h3>
+  <ol>
+    <li>Velg et brett som passer til temaet, og lag en lenke i tabellen over.</li>
+    <li>5 minutter: Vis brettet på tavla. Hvilke krefter virker, og hva er bevart? La elevene diskutere før noen flyr.</li>
+    <li>20 minutter: Elevene løser brettet i par. De som blir ferdige, tar regneprøven, som får nye tall i hvert forsøk.</li>
+    <li>10 minutter: To par viser hvordan de regnet. Se i klasseoversikten hvilke steg som var vanskelige.</li>
+    <li>10 minutter: Alle prøver <strong>frie oppdrag</strong>, og ser hvor mange de klarer på rad. De åpnes når Månen er klar, eller når du legger til <code>,frie</code> i lenken.</li>
+  </ol>
+  <h3>Over tid</h3>
+  <ul>
+    <li><strong>Ukens oppdrag</strong> har de samme tallene for alle. Det passer som en fast start på uka, der elevene sammenlikner resultatene.</li>
+    <li><strong>Dagens trening</strong> er tre korte oppgaver fra temaene eleven har åpnet. Det er grei repetisjon når noen er tidlig ferdig.</li>
+    <li>I <strong>brettbyggeren</strong> lager elevene egne brett til hverandre. Be dem regne ut løsningen før de deler lenken.</li>
+  </ul>
+  <h2>Greit å vite</h2>
+  <ul>
+    <li>Spillet er laget for PC med tastatur. Det virker på mobil, men er mye vanskeligere å styre der.</li>
+    <li>Ingen trenger å logge inn. Framgangen ligger i nettleseren, og elevene kan flytte den med en kode i loggboka om bord i Nordlys.</li>
+    <li>Etter to bom på rad får elevene et tips. De får flere hvis de fortsetter å bomme, men aldri tall eller en ferdig løsning.</li>
+    <li>Kalkulatoren ligger i spillet. Noen brett er enklere med penn og papir ved siden av.</li>
+  </ul>
+</div>

@@ -33,7 +33,12 @@ with
     ('draape.sql', 'fl_draape_del(text,uuid)', '12af604c9ab1f454170a89970301d167', true),
     ('draape.sql', 'fl_draape_forsok(text,uuid,boolean)', '4e44a274180a81a460870e1e969cf1df', true),
     ('draape.sql', 'fl_draape_status(text[])', '2870f0afff857202f59b1a5dde376156', true),
-    ('draape.sql', 'fl_draape_tall(text)', '49ec9ecbbc85fbc4a987e0609b12e8ed', false)
+    ('draape.sql', 'fl_draape_tall(text)', '49ec9ecbbc85fbc4a987e0609b12e8ed', false),
+    ('draape-klasse.sql', 'fl_draape_klasse(text[])', '5146767c01081ffb46f61b8887332eeb', true),
+    ('draape-klasse.sql', 'fl_draape_send(text,uuid,jsonb)', 'da5ab10ae1c4989ece95125c025d0d2a', true),
+    ('draape-klasse.sql', 'fl_draape_slett(text,uuid)', '0f069c08d253ef938bfb0e941cbe3875', true),
+    ('draape-klasse.sql', 'fl_draape_tell(jsonb)', 'f8b7ede66aacc4d0c3f6f18be7d8bbd3', true),
+    ('draape-klasse.sql', 'fl_draape_vansker()', '032d20d70c0022feeb8ff21260f34c22', true)
   ),
   tabeller(fil, tabell, kolonner) as (values
     ('avstemning.sql', 'fl_deltakere', 'elev,kom,okt_id'),
@@ -43,7 +48,9 @@ with
     ('arsplan.sql', 'fl_arsplaner', 'endret,fag,hentet,innst,kode,laget,navn,nokkel_hash,notater'),
     ('spill.sql', 'fl_treff_runder', 'bane,brett,ferdig,gruppe,id,lagret,navn,poeng,skjult,skole,startet,svar'),
     ('draape.sql', 'fl_draape_brett', 'beryktet,hemmelig,id,laget'),
-    ('draape.sql', 'fl_draape_forsok', 'brett,elev,klart,sist')
+    ('draape.sql', 'fl_draape_forsok', 'brett,elev,klart,sist'),
+    ('draape-klasse.sql', 'fl_draape_elever', 'data,hemmelig,kode,laget,sist'),
+    ('draape-klasse.sql', 'fl_draape_vanskegrad', 'brett,elever,elever_klart,forsok,klart')
   ),
   funn as (
     select f.fil, f.signatur as navn, p.oid is not null as finnes,
@@ -61,7 +68,7 @@ with
     where to_regclass('public.fl_treff_runder') is not null and not exists (select 1 from pg_constraint
       where conrelid = to_regclass('public.fl_treff_runder') and conname = 'fl_treff_runder_bane_check' and pg_get_constraintdef(oid) like '%straling%')
   )
-select fil, case fil when 'avstemning.sql' then 'Avstemning i klassen' when 'meldinger.sql' then 'Meld fra om feil' when 'arsplan.sql' then 'Lagrede årsplaner' when 'spill.sql' then 'Konkurranser og topplister' when 'draape.sql' then 'Beryktede brett i Siste dråpe' end as brukes_til,
+select fil, case fil when 'avstemning.sql' then 'Avstemning i klassen' when 'meldinger.sql' then 'Meld fra om feil' when 'arsplan.sql' then 'Lagrede årsplaner' when 'spill.sql' then 'Konkurranser og topplister' when 'draape.sql' then 'Beryktede brett i Siste dråpe' when 'draape-klasse.sql' then 'Klasseoversikten i Siste dråpe' end as brukes_til,
   case when count(feil) = 0 then 'OK' when not bool_or(finnes) then 'MANGLER' else 'KJØR PÅ NYTT' end as status,
   case when bool_or(finnes) then coalesce(string_agg(feil, '; ' order by feil), '') else 'fila er ikke kjørt' end as detaljer
 from funn group by fil order by fil;

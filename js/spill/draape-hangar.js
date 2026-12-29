@@ -21,7 +21,7 @@
     function visStatus() {
       const navn = o.aapnet.includes("alt") ? "alle brettene" : o.aapnet.map((x) => (x === "krana" ? "krana" : x === "uke" ? "ukens oppdrag" : x === "frie" ? "frie oppdrag" : x === "motor" ? "motorrommet" : x === "lab" ? "laboratoriet" : L.VERDEN[x]?.navn || L.KRAN.find((k) => k.id === x)?.navn) || o.BANER.find((b) => b.id === x).navn).join(", ");
       $("rs-status").innerHTML = `<span class="rs-tall"><b>★ ${R.stjerner()}</b>/${3 * o.BANER.length} stjerner</span><span class="rs-tall is"><b>◆ ${R.funnet()}</b>/${3 * o.BANER.length} krystaller</span><span class="rs-tall" title="Gullringer"><b>◎ ${R.gullringer()}</b>/${o.BANER.length}</span><button type="button" class="rs-knapp" id="rs-til-hangar">Hangaren ${krystall(`${R.saldo()} å bruke`)}</button>`
-        + `<button type="button" class="rs-knapp lys" id="rs-til-trening"${R.oktIdag() ? " disabled" : ""}>${R.oktIdag() ? R.gjort() : `Dagens trening ${krystall("+" + L.LONN)}`}</button>${navn ? `<span class="rs-aapnet">Læreren har åpnet ${navn}. Det gjelder til du lukker siden.</span>` : ""}`;
+        + `<button type="button" class="rs-knapp lys" id="rs-til-trening"${R.oktIdag() ? " disabled" : ""}>${R.oktIdag() ? R.gjort() : `Dagens trening ${krystall("+" + L.LONN)}`}</button>${navn ? `<span class="rs-aapnet">Læreren har åpnet ${navn}. Det gjelder til du lukker siden.</span>` : R.nesteMaal() ? `<span class="rs-aapnet maal">${R.nesteMaal()}</span>` : ""}`;
       $("rs-til-hangar").onclick = hangar; $("rs-til-trening").onclick = () => skole("");
     }
 
@@ -81,13 +81,15 @@
     const steg = () => { $("rs-steg").innerHTML = h.okt.oppg.map((q, i) => `<i class="${q.ok ? "paa" : i === nr() ? "naa" : ""}"></i>`).join("") + `<span>${h.okt.oppg.filter((q) => q.ok).length} av ${h.okt.oppg.length} oppgaver er løst</span>`; };
     const knapper = (...k) => { $("rs-skole-knapper").innerHTML = ""; for (const [tekst, f, lys] of k) { const b = document.createElement("button"); b.type = "button"; b.className = "rs-knapp" + (lys ? " lys" : ""); b.textContent = tekst; b.onclick = f; $("rs-skole-knapper").append(b); } };
     function oppgave() {
-      const i = nr(), q = h.okt.oppg[i], opg = OPPG.lag(q.id, q.fro), riktige = new Set(); let teller = true; steg();
+      const i = nr(), q = h.okt.oppg[i], opg = OPPG.lag(q.id, q.fro), riktige = new Set(); let teller = true, provd = false, bommet = false; steg();
+      const tell = (bom) => { if (!provd) { provd = true; o.oppgave(q.id, 0); } if (bom && !bommet) { bommet = true; o.oppgave(q.id, 1); } };   // én gang per oppgave, uansett antall forsøk
       const nyeTall = () => { q.fro = OPPG.nyttFro(); lagreH(); oppgave(); };
-      const stopp = (hvorfor) => { if (!teller || q.ok) return; teller = false; knapper([`${hvorfor} Prøv med nye tall`, nyeTall]); };
+      const stopp = (hvorfor) => { if (!teller || q.ok) return; tell(true); teller = false; knapper([`${hvorfor} Prøv med nye tall`, nyeTall]); };
       const kort = OPPG_SIDE.visOppgave(opg, { nr: i + 1, losning: true, endret(j, t) {
+        if (t.status && teller && !q.ok) tell(t.status === "feil");
         if (t.status === "riktig") riktige.add(j); else if (opg.deler[j].valg) stopp("Feil valg.");
         if (!teller || q.ok || riktige.size < opg.deler.length) return;
-        q.ok = true; lagreH(); steg(); if (nr() >= 0) knapper(["Neste oppgave", oppgave]); else knapper(["Fullfør økta", ferdig]);
+        q.ok = true; lagreH(); steg(); o.oppgave(q.id, 2); if (nr() >= 0) knapper(["Neste oppgave", oppgave]); else knapper(["Fullfør økta", ferdig]);
         $("rs-skole-knapper").firstChild.focus();
       } });
       kort.addEventListener("click", (e) => { const li = e.target.closest('[data-g="losning"]')?.closest(".opg-del"); if (li && !riktige.has([...li.parentNode.children].indexOf(li))) stopp("Du har sett løsningen."); });
