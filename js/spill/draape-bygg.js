@@ -4,9 +4,9 @@
 (function () {
   "use strict";
   const E = window.DRAAPE_EGNE, D = window.DRAAPE, LAGER = "fl-draape-egne", MAKS_MINE = 12, MAKS_HENTET = 20, MAKS_VERDENER = 8;
-  // o: { T, el, modus(), sett(modus), velg(bane), meny() }
+  // o: { BR (tellingen, draape-beryktet.js), T, el, modus(), sett(modus), velg(bane), meny() }
   function lag(o) {
-    const { $, komma, hent, lagre } = Sim, { T } = o, G = T.tegner, lag_ = hent(LAGER, null) || {}, ok = (e) => e && typeof e.id === "string" && e.brett;
+    const { $, komma, hent, lagre } = Sim, { T, BR } = o, G = T.tegner, lag_ = hent(LAGER, null) || {}, ok = (e) => e && typeof e.id === "string" && e.brett;
     // mine: { id, brett, beste: { t, brukt, spor }, tatt: [bool × 3] }. hentet: { id, brett, krav, beste (byggerens tur), min: { st, t, brukt, kry, spor } }
     const L = { mine: (Array.isArray(lag_.mine) ? lag_.mine : []).filter(ok), hentet: (Array.isArray(lag_.hentet) ? lag_.hentet : []).filter(ok) }; for (const e of [...L.mine, ...L.hentet]) e.brett = E.rett(e.brett);
     // Verdener. mine: { id, navn: [i, j], brett: [id-er fra mine] }. Hentede: brettene ligger i hentet med feltet verden, så de ikke ryddes bort.
@@ -14,7 +14,8 @@
     L.verdener = lister(lag_.verdener, L.mine); L.hentetV = lister(lag_.hentetV, L.hentet).filter((v) => v.brett.length);
     const lagreL = () => lagre(LAGER, L), finn = (id) => L.mine.find((e) => e.id === id) || L.hentet.find((e) => e.id === id), erMin = (e) => L.mine.includes(e), sumT = (f) => f.t + f.brukt;
     let verden = null, flyr = null, fane = "bakke", valgt = null, vist = null, s = null, drar = null, over = null, angre = [], slett = false;
-    const bane = (e) => E.bane(e.brett, e.krav || (e.beste && E.kravFra(e.beste)), e.id);
+    const nk = (e) => E.nokkel(e.brett), ryktet = (e) => (BR.beryktet(nk(e)) ? ' <b class="rs-skalle" title="Beryktet" aria-label="Beryktet">☠︎</b>' : "");
+    const bane = (e) => { const b = E.bane(e.brett, e.krav || (e.beste && E.kravFra(e.beste)), e.id), k = nk(e); if (!erMin(e) && BR.beryktet(k)) b.intro += ` Brettet er beryktet: Bare ${BR.M[k].tall.klart} av ${BR.M[k].tall.provd} har klart det.`; return b; };
     const vis = (lett) => { vist = bane(valgt); s = D.ny(vist); T.settBane(vist, lett); };
 
     // ---------- Endringer. Endres noe annet enn navnet og fargene, må brettet klares på nytt. ----------
@@ -42,7 +43,7 @@
     function verdenPanel() {
       const v = verden, min = minV(v), alle = iVerden(v), klare = L.mine.filter((e) => delbar(e) && !v.brett.includes(e.id)), uferdig = min && alle.filter((e) => !delbar(e)), nok = alle.length >= E.MIN_V;
       let ut = `<div class="rs-rad rs-hode"><h3 class="rs-bygg-navn">${E.vnavn(v)}</h3>${min ? '<button type="button" class="rs-lenke" data-b="vnavn">Bytt navn</button>' : ""}</div><p class="rs-dempet">${min ? `En verden har ${E.MIN_V} til ${E.MAKS_V} av dine ferdige brett. Den som får lenken, flyr dem i denne rekkefølgen.` : "Brettene åpnes ett for ett. Du flyr mot spøkelset til den som laget dem."}</p>
-        <ol class="rs-vliste">${alle.map((e, i) => `<li><button type="button" data-vfly="${i}"${apentI(v, i) ? "" : " disabled"}><b>${E.navn(e.brett)}</b> <small>${min ? (delbar(e) ? "✓ klart" : `mangler ${E.mangler(e)}`) : e.min ? `<span class="rs-st">${"★".repeat(antS(e))}</span>` : apentI(v, i) ? "Fly" : "Klar brettet før først"}</small></button>${min ? `<button type="button" data-vopp="${i}" aria-label="Flytt ${E.navn(e.brett)} opp"${i ? "" : " disabled"}>↑</button><button type="button" data-vut="${i}" aria-label="Ta ut ${E.navn(e.brett)}">×</button>` : ""}</li>`).join("")}</ol>`;
+        <ol class="rs-vliste">${alle.map((e, i) => `<li><button type="button" data-vfly="${i}"${apentI(v, i) ? "" : " disabled"}><b>${E.navn(e.brett)}${ryktet(e)}</b> <small>${min ? (delbar(e) ? "✓ klart" : `mangler ${E.mangler(e)}`) : e.min ? `<span class="rs-st">${"★".repeat(antS(e))}</span>` : apentI(v, i) ? "Fly" : "Klar brettet før først"}</small></button>${min ? `<button type="button" data-vopp="${i}" aria-label="Flytt ${E.navn(e.brett)} opp"${i ? "" : " disabled"}>↑</button><button type="button" data-vut="${i}" aria-label="Ta ut ${E.navn(e.brett)}">×</button>` : ""}</li>`).join("")}</ol>`;
       if (min) ut += `${alle.length < E.MAKS_V ? `<h3>Legg til brett</h3>${klare.length ? `<div class="rs-valg">${klare.map((e) => `<button type="button" data-vinn="${e.id}">+ ${E.navn(e.brett)}</button>`).join("")}</div>` : '<p class="rs-dempet">Du har ingen flere ferdige brett. Et brett er ferdig når du har landet og tatt alle krystallene.</p>'}` : ""}
         <div class="rs-rad">${knapp("vdel", "Kopier lenken", false, !nok || uferdig.length)}</div>`;
       return `${ut}<p id="rs-bygg-svar" class="rs-dempet" aria-live="polite">${!min ? "" : !nok ? `Legg til minst ${E.MIN_V} brett før du deler verdenen.` : uferdig.length ? "Alle brettene må være klart før verdenen kan deles." : "Verdenen kan deles!"}</p>`;
@@ -66,14 +67,17 @@
     }
     const knapp = (id, tekst, lys, av) => `<button type="button" class="rs-knapp${lys ? " lys" : ""}" data-b="${id}"${av ? " disabled" : ""}>${tekst}</button>`;
     const skyver = (id, navn, v, a, b, steg, enhet, n = 0) => `<label class="rs-skyver"><span>${navn}</span><b>${komma(v, n)} ${enhet}</b><input type="range" data-s="${id}" data-n="${n}" data-e="${enhet}" min="${a}" max="${b}" step="${steg}" value="${v}"></label>`;
-    const brikke = (e) => `<button type="button" data-id="${e.id}" aria-pressed="${e === valgt && !verden}">${E.navn(e.brett)}${erMin(e) ? (e.beste && !E.mangler(e) ? " <b>✓</b>" : "") : e.min ? ` <b class="rs-st">${"★".repeat(e.min.st.filter(Boolean).length)}</b>` : ""}</button>`;
+    const brikke = (e) => `<button type="button" data-id="${e.id}" aria-pressed="${e === valgt && !verden}">${E.navn(e.brett)}${ryktet(e)}${erMin(e) ? (e.beste && !E.mangler(e) ? " <b>✓</b>" : "") : e.min ? ` <b class="rs-st">${"★".repeat(e.min.st.filter(Boolean).length)}</b>` : ""}</button>`;
     const lose = () => L.hentet.filter((e) => !e.verden), valgV = (l, navn, mer = "") => (l.length || mer ? `<h3>${navn}</h3><div class="rs-valg">${l.map((v) => `<button type="button" data-verden="${v.id}" aria-pressed="${v === verden}">${E.vnavn(v)}</button>`).join("")}${mer}</div>` : "");
     const kravTekst = (k) => `høyst ${komma(k.drivstoff, 1)} s med gass og høyst ${komma(k.tid, 1)} s i alt`;
+    const telling = (e, mitt) => { const t = BR.tekst(nk(e), mitt); return t ? `<p class="rs-telling">${t}</p>` : ""; };
     const antEl = (b) => EL.filter(([, , paa]) => paa(b)).length;
+    let lenkefelt = null, iSkyver = false;
     function panel() {
+      lenkefelt = null;
       const e = valgt, b = e.brett, min = erMin(e), m = min ? E.mangler(e) : "", fokus = document.activeElement?.dataset?.b;
       let ut = `<div class="rs-rad rs-hode"><h2 id="rs-bygg-tittel" tabindex="-1">Brettbyggeren</h2><button type="button" class="rs-lenke" data-b="ut">Til kartet</button></div>
-        <h3>Mine brett</h3><div class="rs-valg">${L.mine.map(brikke).join("")}<button type="button" data-b="nytt"${L.mine.length >= MAKS_MINE ? " disabled" : ""}>+ Nytt brett</button></div>${lose().length ? `<h3>Brett fra andre</h3><div class="rs-valg">${lose().map(brikke).join("")}</div>` : ""}${valgV(L.hentetV, "Verdener fra andre")}${L.verdener.length || L.mine.some(delbar) ? valgV(L.verdener, "Mine verdener", `<button type="button" data-b="nyv"${L.verdener.length >= MAKS_VERDENER ? " disabled" : ""}>+ Ny verden</button>`) : ""}<hr>`;
+        ${BR.nytt ? `<p class="rs-gull" id="rs-belonning">${BR.nytt}</p>` : ""}<h3>Mine brett</h3><div class="rs-valg">${L.mine.map(brikke).join("")}<button type="button" data-b="nytt"${L.mine.length >= MAKS_MINE ? " disabled" : ""}>+ Nytt brett</button></div>${lose().length ? `<h3>Brett fra andre</h3><div class="rs-valg">${lose().map(brikke).join("")}</div>` : ""}${valgV(L.hentetV, "Verdener fra andre")}${L.verdener.length || L.mine.some(delbar) ? valgV(L.verdener, "Mine verdener", `<button type="button" data-b="nyv"${L.verdener.length >= MAKS_VERDENER ? " disabled" : ""}>+ Ny verden</button>`) : ""}<hr>`;
       if (verden) ut += verdenPanel(); else if (min) ut += `<div class="rs-rad rs-hode"><h3 class="rs-bygg-navn">${E.navn(b)}</h3><button type="button" class="rs-lenke" data-b="navn">Bytt navn</button><button type="button" class="rs-lenke" data-b="angre"${angre.length ? "" : " disabled"}>Angre</button></div>
         <div class="rs-faner" role="group" aria-label="Verktøy">${[["bakke", "Bakken"], ["el", `Elementer${antEl(b) ? ` (${antEl(b)})` : ""}`]].map(([id, n]) => `<button type="button" data-fane="${id}" aria-pressed="${fane === id}">${n}</button>`).join("")}</div>
         ${fane === "el" ? elementer(b) : `<p class="rs-dempet">Dra i bakken for å forme den. Skipet, plassen med gule lys og krystallene kan også dras.</p>
@@ -82,19 +86,25 @@
         ${b.staar ? "" : skyver("vx", "Startfart mot høyre", b.v[0], -40, 40, 1, "m/s") + skyver("vy", "Startfart oppover", b.v[1], -40, 20, 1, "m/s")}
         <label class="rs-farger">Farger <select data-s="farge">${E.FARGER.map(([n], i) => `<option value="${i}"${i === b.farge ? " selected" : ""}>${n}</option>`).join("")}</select></label>`}
         <div class="rs-rad">${knapp("fly", "Prøv brettet")}${m ? "" : knapp("del", "Kopier lenken", true)}</div>
-        <p id="rs-bygg-svar" class="rs-dempet" aria-live="polite">${m ? `Før du kan dele brettet, må du klare det selv. Du mangler ${m}. Krystallene kan tas i flere turer.` : `Brettet kan deles! Stjernene krever ${kravTekst(E.kravFra(e.beste))}. Flyr du bedre, blir kravene strengere.`}</p>`;
-      else ut += `<h3 class="rs-bygg-navn">${E.navn(b)}</h3><p>${vist.intro}</p><p class="rs-dempet">Stjernene krever ${kravTekst(e.krav)}. ${e.min ? `Ditt beste er ${komma(e.min.brukt, 1)} s med gass og ${komma(e.min.t, 1)} s i alt.` : "Du flyr mot spøkelset til den som laget brettet."}</p>
+        <p id="rs-bygg-svar" class="rs-dempet" aria-live="polite">${m ? `Før du kan dele brettet, må du klare det selv. Du mangler ${m}. Krystallene kan tas i flere turer.` : `Brettet kan deles! Stjernene krever ${kravTekst(E.kravFra(e.beste))}. Flyr du bedre, blir kravene strengere.`}</p>${telling(e, true)}`;
+      else ut += `<h3 class="rs-bygg-navn">${E.navn(b)}</h3><p>${vist.intro}</p><p class="rs-dempet">Stjernene krever ${kravTekst(e.krav)}. ${e.min ? `Ditt beste er ${komma(e.min.brukt, 1)} s med gass og ${komma(e.min.t, 1)} s i alt.` : "Du flyr mot spøkelset til den som laget brettet."}</p>${telling(e, false)}
         <div class="rs-rad">${knapp("fly", "Fly brettet")}${knapp("kopi", "Lag din egen versjon", true, L.mine.length >= MAKS_MINE)}</div><p id="rs-bygg-svar" class="rs-dempet" aria-live="polite"></p>`;
       ut += `<button type="button" class="rs-lenke" data-b="slett">${slett ? "Trykk en gang til for å slette" : verden ? "Slett verdenen" : "Slett brettet"}</button><p class="rs-dempet">Alt ligger bare i denne nettleseren. Lenken inneholder hele brettet eller verdenen, så ta vare på den hvis du skal bytte maskin.</p>`;
       $("rs-bygg").innerHTML = ut; if (fokus) $("rs-bygg").querySelector(`[data-b="${fokus}"]`)?.focus({ preventScroll: true });
     }
-    function apne(id) { const q = iFlyr(id); if (q && [...L.verdener, ...L.hentetV].includes(q.v)) { apneVerden(q.v); return; } const e = finn(id) || (valgt && finn(valgt.id)) || L.mine[0] || L.hentet[0]; o.sett("bygg"); if (e) velgBrett(e); else nyttBrett(E.nytt()); $("rs-bygg").scrollTop = 0; $("rs-bygg-tittel").focus({ preventScroll: true }); }
-    function apneVerden(v) { o.sett("bygg"); velgVerden(v); $("rs-bygg").scrollTop = 0; $("rs-bygg-tittel").focus({ preventScroll: true }); }
+    function apne(id) { const q = iFlyr(id); if (q && [...L.verdener, ...L.hentetV].includes(q.v)) { apneVerden(q.v); return; } const e = finn(id) || (valgt && finn(valgt.id)) || L.mine[0] || L.hentet[0]; o.sett("bygg"); if (e) velgBrett(e); else nyttBrett(E.nytt()); $("rs-bygg").scrollTop = 0; $("rs-bygg-tittel").focus({ preventScroll: true }); hentTall(); }
+    function apneVerden(v) { o.sett("bygg"); velgVerden(v); hentTall(); $("rs-bygg").scrollTop = 0; $("rs-bygg-tittel").focus({ preventScroll: true }); }
+    // Tallene fra serveren tegner panelet på nytt. Feltet med lenken må stå, så eleven rekker å kopiere den.
+    function oppdatert() {
+      if (drar || iSkyver || !valgt) return; const l = lenkefelt, d = document.activeElement?.closest?.("#rs-bygg") && document.activeElement.dataset, f = d && Object.keys(d).map((k) => `[data-${k}="${d[k]}"]`).join(""); panel();
+      if (l) { lenkefelt = l; $("rs-bygg-svar").replaceChildren(...l); } if (f) $("rs-bygg").querySelector(f)?.focus({ preventScroll: true });
+    }
+    function hentTall() { BR.oppdater([...L.mine.filter(delbar), ...L.hentet].map(nk)); }
     function del(sporr = `brett=${E.lenke(valgt)}`, hva = "brettet") {
       const l = `${location.origin}${location.pathname.replace(/\.html$/, "")}?${sporr}`, svar = $("rs-bygg-svar"), vis_ = (t) => { svar.innerHTML = `${t}<textarea rows="3" readonly aria-label="Lenken til ${hva}"></textarea>`; const f = svar.querySelector("textarea"); f.value = l; return f; };
-      const f = vis_("Lenken er kopiert. Lim den inn i en melding til noen i klassen."); (navigator.clipboard?.writeText(l) || Promise.reject()).catch(() => { svar.firstChild.textContent = "Merk lenken og trykk Ctrl + C for å kopiere den."; f.select(); });
+      const f = vis_("Lenken er kopiert. Lim den inn i en melding til noen i klassen."); (navigator.clipboard?.writeText(l) || Promise.reject()).catch(() => { svar.firstChild.textContent = "Merk lenken og trykk Ctrl + C for å kopiere den."; f.select(); }); lenkefelt = [...svar.childNodes];
     }
-    const GJOR = { ut: () => o.meny(), nytt: () => nyttBrett(E.nytt()), angre: angreEn, fly: () => { flyr = null; o.velg(bane(valgt)); }, del: () => del(), nyv: nyVerden, vnavn() { verden.navn = E.nyttVnavn(); lagreL(); panel(); }, vdel: () => del(`verden=${E.vlenke(verden, iVerden(verden))}`, "verdenen"), kopi: () => nyttBrett(E.rett(valgt.brett)),
+    const GJOR = { ut: () => { BR.sett(); o.meny(); }, nytt: () => nyttBrett(E.nytt()), angre: angreEn, fly: () => { BR.sett(); flyr = null; o.velg(bane(valgt)); }, del: () => { del(); BR.del([nk(valgt)]); }, nyv: nyVerden, vnavn() { verden.navn = E.nyttVnavn(); lagreL(); panel(); }, vdel: () => { del(`verden=${E.vlenke(verden, iVerden(verden))}`, "verdenen"); BR.del(iVerden(verden).map(nk)); }, kopi: () => nyttBrett(E.rett(valgt.brett)),
       navn() { husk(); const n = E.nytt(); endre((b) => { b.navn = n.navn; }); },
       slett() { if (!slett) { slett = true; panel(); return; } if (verden) { const v = verden; for (const k of ["verdener", "hentetV"]) L[k] = L[k].filter((x) => x !== v); if (!L.verdener.includes(v)) L.hentet = L.hentet.filter((e) => e.verden !== v.id); } else for (const k of ["mine", "hentet"]) L[k] = L[k].filter((e) => e !== valgt); if (!verden) for (const v of L.verdener) v.brett = v.brett.filter((id) => id !== valgt.id); lagreL(); const e = L.mine[0] || lose()[0]; if (e) velgBrett(e); else nyttBrett(E.nytt()); } };
     const GJORV = { vfly(i) { const b = flyI(verden, +i); if (b) o.velg(b); }, vopp(i) { const l = verden.brett; l.splice(i - 1, 0, ...l.splice(i, 1)); }, vut(i) { verden.brett.splice(i, 1); }, vinn(id) { if (verden.brett.length < E.MAKS_V) verden.brett.push(id); } };
@@ -108,7 +118,6 @@
     // Skyverne: verdien følger med mens eleven drar, og brettet tegnes på nytt når hen slipper
     const settVerdi = { g: (b, v) => { b.g = v; }, tank: (b, v) => { b.tank = v; }, vx: (b, v) => { b.v[0] = v; }, vy: (b, v) => { b.v[1] = v; }, staar: (b, v) => { b.staar = v; if (!v) b.start[1] += 45; },
       farge: (b, v) => { b.farge = v; }, luft: (b, v) => { b.luft = v; }, vind: (b, v) => { b.vind[0] = v; }, felt: (b, v) => { b.felt[3] = v; }, ism: (b, v) => { b.is[0] = v; }, isT: (b, v) => { b.is[1] = v; }, isd: (b, v) => { b.is[2] = v; }, last: (b, v) => { b.last[0] = v; }, skjerm: (b, v) => { b.skjerm = v; }, kun: (b, v) => { b.kun = v; } };
-    let iSkyver = false;
     $("rs-bygg").addEventListener("input", (h) => { const f = h.target, k = f.dataset.s; if (!k || f.type !== "range") return; if (!iSkyver) { husk(); iSkyver = true; } f.parentElement.querySelector("b").textContent = `${komma(+f.value, +f.dataset.n)} ${f.dataset.e}`; if (k === "vx" || k === "vy") { valgt.brett.v[k === "vx" ? 0 : 1] = +f.value; s.vx = valgt.brett.v[0]; s.vy = valgt.brett.v[1]; } });
     $("rs-bygg").addEventListener("change", (h) => { const f = h.target, k = f.dataset.s; if (!k) return; if (!iSkyver) husk(); iSkyver = false; if (k === "vx" || k === "vy") { delete valgt.beste; valgt.tatt = [false, false, false]; } endre((b) => settVerdi[k](b, f.type === "checkbox" ? f.checked : +f.value)); $("rs-bygg").querySelector(`[data-s="${k}"]`)?.focus({ preventScroll: true }); });
 
@@ -151,9 +160,11 @@
         return `<h2>${forst ? "Brettet kan klares!" : bedre ? "Ny rekord!" : "Landet!"}</h2><div class="rs-krav">${rad("Drivstoff", `${komma(s.brukt, 1)} s`, `kravet er ${komma(k.drivstoff, 1)} s`)}${rad("Tid", `${komma(s.t, 1)} s`, `kravet er ${komma(k.tid, 1)} s`)}${rad("Krystaller", `${kry} av 3`, e.tatt.every(Boolean) ? "✓ alle er tatt" : `${e.tatt.filter(Boolean).length} er tatt til sammen`)}</div>`
           + `<p>${m ? `Du mangler ${m} før brettet kan deles.` : "Brettet kan deles. Du finner lenken i brettbyggeren."}</p>${verdenTekst(ba.id)}${bedre ? "<p>Kravene til stjernene er satt litt over denne turen.</p>" : ""}<button type="button" class="rs-knapp${m ? " lys" : ""}" id="rs-til-bygg">Til brettbyggeren</button>`;
       }
-      const g = e.min, n = st.filter(Boolean).length, gn = g ? g.st.filter(Boolean).length : -1, ny = n > gn || (n === gn && s.t < g.t); if (ny) e.min = { ...tur, st, kry: Math.max(kry, g?.kry || 0) }; else g.kry = Math.max(kry, g.kry); lagreL();
-      return `${stjerner(st)}<h2>${s.t < e.beste.t ? "Raskere enn byggeren!" : ny && g ? "Ny rekord!" : "Landet!"}</h2><div class="rs-krav">${rad("Drivstoff", `${komma(s.brukt, 1)} s`, `${ja(st[1])} høyst ${komma(ba.krav.drivstoff, 1)} s`)}${rad("Tid", `${komma(s.t, 1)} s`, `${ja(st[2])} høyst ${komma(ba.krav.tid, 1)} s`)}${rad("Krystaller", `${kry} av 3`, kry === 3 ? "✓ alle" : `best: ${e.min.kry}`)}</div>${verdenTekst(ba.id)}<button type="button" class="rs-knapp lys" id="rs-til-bygg">Til brettbyggeren</button>`;
+      const g = e.min, n = st.filter(Boolean).length, gn = g ? g.st.filter(Boolean).length : -1, ny = n > gn || (n === gn && s.t < g.t); if (ny) e.min = { ...tur, st, kry: Math.max(kry, g?.kry || 0) }; else g.kry = Math.max(kry, g.kry); lagreL(); const k = nk(e), svar = () => { const p = $("rs-telling"); return p?.dataset.k === k ? p : null; };
+      BR.forsok(k, true).then((nytt) => { const p = svar(), t = BR.tekst(k, false); if (p) p.innerHTML = (t ? `<p class="rs-telling">${t}</p>` : "") + (nytt ? `<p class="rs-gull">${nytt}</p>` : ""); });
+      return `${stjerner(st)}<h2>${s.t < e.beste.t ? "Raskere enn byggeren!" : ny && g ? "Ny rekord!" : "Landet!"}</h2><div class="rs-krav">${rad("Drivstoff", `${komma(s.brukt, 1)} s`, `${ja(st[1])} høyst ${komma(ba.krav.drivstoff, 1)} s`)}${rad("Tid", `${komma(s.t, 1)} s`, `${ja(st[2])} høyst ${komma(ba.krav.tid, 1)} s`)}${rad("Krystaller", `${kry} av 3`, kry === 3 ? "✓ alle" : `best: ${e.min.kry}`)}</div><div id="rs-telling" data-k="${k}" aria-live="polite"></div>${verdenTekst(ba.id)}<button type="button" class="rs-knapp lys" id="rs-til-bygg">Til brettbyggeren</button>`;
     }
+    const krasj = (id) => { const e = finn(id); if (e && !erMin(e)) BR.forsok(nk(e), false); };
     // Et brett fra en lenke. Gir banen, eller null når lenken er ødelagt.
     function hentLenke(tekst) {
       const q = E.lesLenke(tekst); if (!q) return null; const id = "egen-" + q.nokkel; let e = L.hentet.find((x) => x.id === id) || L.mine.find((x) => x.beste && JSON.stringify(x.brett) === JSON.stringify(q.brett));
@@ -164,7 +175,7 @@
       const q = E.lesVlenke(tekst); if (!q) return null; const id = "v-" + q.nokkel; let v = L.hentetV.find((x) => x.id === id); if (v) return v;
       v = { id, navn: q.navn, brett: q.brett.map((e, i) => { const n = `egen-${q.nokkel}-${i}`; L.hentet.push({ id: n, verden: id, ...e }); return n; }) }; L.hentetV.push(v); if (L.hentetV.length > MAKS_VERDENER) { const ut = L.hentetV.shift(); L.hentet = L.hentet.filter((e) => e.verden !== ut.id); } lagreL(); return v;
     }
-    return { apne, apneVerden, neste, gaaTil, bilde, spokelse, resultat, hentLenke, hentVerden, L, antall: () => L.mine.length + L.hentet.length, get valgt() { return valgt; } };
+    return { apne, apneVerden, krasj, oppdatert, hentTall, neste, gaaTil, bilde, spokelse, resultat, hentLenke, hentVerden, L, antall: () => L.mine.length + L.hentet.length, get valgt() { return valgt; } };
   }
   window.DRAAPE_BYGG = { lag };
 })();

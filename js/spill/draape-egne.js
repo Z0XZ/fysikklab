@@ -130,7 +130,13 @@
 
   // Gjelder en endring bare utseendet, er flygingen fortsatt gyldig
   const kjerne = (b) => JSON.stringify({ ...b, navn: 0, farge: 0 });
+  // Nøkkelen til brettet i tellingen av beryktede brett (draape-beryktet.js): den samme for alle som har brettet, uansett navn, farger og krav.
+  // Rekkefølgen må aldri endres. Et nytt element legges til på slutten, og bare når det er i bruk.
+  function nokkel(brett) {
+    const b = rett(brett), t = JSON.stringify([Math.round(b.g * 10), b.tank, b.staar ? 1 : 0, b.start, b.v, b.mal, b.h, b.kry, Math.round(b.luft * 10), b.vind, b.felt, b.is, b.last, b.skjerm ? 1 : 0, b.kun ? 1 : 0]);
+    return [0, 1, 2, 3].map((n) => { let h = 2166136261; for (const c of `${n}|${t}|${n * 7919}`) h = Math.imul(h ^ c.charCodeAt(0), 16777619) >>> 0; h ^= h >>> 15; h = Math.imul(h, 2246822519) >>> 0; h ^= h >>> 13; return (h >>> 0).toString(16).padStart(8, "0"); }).join("");
+  }
   const nyttVnavn = (r = Math.random) => [Math.floor(r() * FORST.length), Math.floor(r() * VSIST.length)];
-  const API = { BREDDE, STEG, N, HALV, MAKS_H, TOPP, FORST, SIST, VSIST, FARGER, MIN_V, MAKS_V, navn, vnavn, nyttVnavn, hoyde, bunn, rett, bane, kravFra, mangler, enkelt, lenke, lesLenke, vlenke, lesVlenke, nytt, form, kjerne };
+  const API = { BREDDE, STEG, N, HALV, MAKS_H, TOPP, FORST, SIST, VSIST, FARGER, MIN_V, MAKS_V, navn, vnavn, nyttVnavn, hoyde, bunn, rett, bane, kravFra, mangler, enkelt, lenke, lesLenke, vlenke, lesVlenke, nytt, form, kjerne, nokkel };
   if (typeof module !== "undefined" && module.exports) module.exports = API; else window.DRAAPE_EGNE = API;
 })();

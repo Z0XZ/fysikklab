@@ -71,7 +71,7 @@ export async function rute(ctx, db, valg = {}) {
     const typer = { html: "text/html", js: "text/javascript", css: "text/css", svg: "image/svg+xml", json: "application/json", png: "image/png", xml: "text/xml", csv: "text/csv" };
     await route.fulfill({ status: 200, contentType: (typer[sti.split(".").pop()] || "application/octet-stream") + "; charset=utf-8", body: fs.readFileSync(sti) });
   });
-  if (!db) return;
+  if (!db) { await ctx.route("https://*.supabase.co/**", (route) => route.abort()); return; }   // testene skal aldri nå den ekte databasen
   await ctx.route("https://*.supabase.co/rest/v1/rpc/**", async (route) => {
     const navn = route.request().url().split("/rpc/")[1], data = JSON.parse(route.request().postData() || "{}");
     if (valg.mangler && valg.mangler()) return route.fulfill({ status: 404, contentType: "application/json", body: JSON.stringify({ message: `Could not find the function public.${navn} in the schema cache` }) });

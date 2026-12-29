@@ -56,7 +56,7 @@
       { id: "vesen", navn: "Romvesen", pris: 7 }, { id: "robot", navn: "Robot", pris: 7 } ] },
     { id: "pynt", navn: "Pynt", valg: [
       { id: "ingen", navn: "Ingen", pris: 0 }, { id: "flagg", navn: "Norsk flagg", pris: 3 }, { id: "stjerne", navn: "Stjerne", pris: 3 }, { id: "lyn", navn: "Lyn", pris: 4 },
-      { id: "tenner", navn: "Haitenner", pris: 6 }, { id: "krone", navn: "Krone", pris: 12 }, { id: "atom", navn: "Atom", pris: 0, gave: "lab" } ] },
+      { id: "tenner", navn: "Haitenner", pris: 6 }, { id: "krone", navn: "Krone", pris: 12 }, { id: "atom", navn: "Atom", pris: 0, gave: "lab" }, { id: "skalle", navn: "Hodeskalle", pris: 0, gave: "beryktet" } ] },
   ];
   // Utstyr: id er programmet i regnepanelet (se draape.js), og prover er antall beståtte regneprøver som trengs. Brettene i maa kan ikke klares uten.
   // De andre kan klares, men ikke med alle stjernene. Læreren åpner utstyret sammen med verdenen, og ukens oppdrag regneprøvene og egne brett har alltid
@@ -79,7 +79,7 @@
   const DRAKTER = [
     { id: "tavla", navn: "Tavla", ringer: 1 }, { id: "frost", navn: "Frost", ringer: 2 }, { id: "lava", navn: "Lava", ringer: 4 }, { id: "krets", navn: "Kretskort", ringer: 6 },
     { id: "nordlys", navn: "Nordlys", ringer: 8 }, { id: "galakse", navn: "Galakse", ringer: 11 }, { id: "supernova", navn: "Supernova", ringer: 14 }, { id: "hull", navn: "Svart hull", ringer: 17 },
-    { id: "sorlys", navn: "Sørlys", ringer: 21 },
+    { id: "sorlys", navn: "Sørlys", ringer: 21 }, { id: "lovlos", navn: "Lovløs", gave: "bygger" },
   ];
   const vare = (gruppe, id) => (gruppe === "utstyr" ? UTSTYR : gruppe === "drakt" ? DRAKTER : VARER.find((g) => g.id === gruppe)?.valg)?.find((v) => v.id === id);
 
@@ -117,7 +117,9 @@
   const uten = { drivstoff: 1e9, tid: 1e9 };   // ingen krav, for det finnes bare ett resultat
   const MOTOR = ["gruva", "stormen", "rommet", "magnet", "planet", "vrak"].map((verden, i) => ({ id: `mot${i + 1}`, verden, krav: uten }));
   const PROVER = ["maanen", "gruva", "stormen", "rommet", "isen", "ekstra", "magnet", "planet", "vrak"].map((verden) => ({ id: `lab-${verden}`, verden, krav: uten }));
-  const GAVER = { motor: "Start motoren i motorrommet", lab: "Undersøk seks prøver i laboratoriet" };
+  const GAVER = { motor: "Start motoren i motorrommet", lab: "Undersøk seks prøver i laboratoriet", beryktet: "Klar et beryktet brett som noen andre har laget", bygger: "Lag et brett i brettbyggeren som blir beryktet" };
+  // Beryktede brett (draape-beryktet.js) ligger sammen med brettene: by-<nøkkel> er et eleven har laget, og bk-<nøkkel> et hen har klart. nøkkel er de åtte første tegnene.
+  const erBeryktet = (id) => /^b[yk]-[0-9a-f]{8}$/.test(id), BERYKTET_LONN = 2, BERYKTET_MAKS = 3;   // krystaller per brett, og hvor mange brett som gir krystaller
 
   // Ukene: kry er antall stjerner den uka, for kravene regnes ikke ut på nytt senere. Resultatet er gass + tid, og lavest er best.
   const erUke = (id) => /^u\d\d-\d\d$/.test(id), sumUke = (g) => (Math.round(100 * g.t) + Math.round(100 * g.brukt)) / 100;
@@ -156,9 +158,12 @@
     R.stiltInn = (id) => { beste[id] = beste[id] || { st: [true, true, true], t: 1, brukt: 1, kry: 0 }; };
     // Gir sann når forsøket telte som dagens trening
     R.undersok = (id, v) => { beste[id] = { st: [true, true, true], t: 1, brukt: v, kry: 0 }; if (R.oktIdag()) return false; h.trening++; h.dag = idag(); return true; };
-    R.gave = (g) => (g === "motor" ? R.motorKlar() > 0 : R.undersokt() >= 6);
+    R.gave = (g) => (g === "motor" ? R.motorKlar() > 0 : g === "lab" ? R.undersokt() >= 6 : R.beryktet()[g === "bygger" ? "laget" : "klart"] > 0);
+    R.beryktet = () => { const n = (x) => Object.keys(beste).filter((id) => erBeryktet(id) && id.startsWith(x)).length; return { laget: n("by-"), klart: n("bk-") }; };
+    const nyB = (id) => { if (beste[id]) return false; beste[id] = { st: [true, true, true], t: 1, brukt: 1, kry: 0 }; return true; };
+    R.beryktetLaget = (k) => nyB("by-" + k.slice(0, 8)); R.beryktetKlart = (k) => nyB("bk-" + k.slice(0, 8)); Object.assign(R, { BERYKTET_LONN, BERYKTET_MAKS });
     R.ukeStengt = () => (alt || aapnet.includes("uke") || beste.ned ? "" : "Klar «Rett ned» først");
-    R.saldo = () => Math.max(0, R.funnet() + R.kranstjerner() + R.ukestjerner() + R.innstilt() + LONN * R.antallOkter() - R.brukt());
+    R.saldo = () => Math.max(0, R.funnet() + R.kranstjerner() + R.ukestjerner() + R.innstilt() + BERYKTET_LONN * Math.min(BERYKTET_MAKS, R.beryktet().laget) + LONN * R.antallOkter() - R.brukt());
     const gjort = (v) => h.okter[v] || 0;
     const egen = (v) => v === "maanen" || v === "ekstra" || gjort(v) > 0;   // åpnet av eleven selv
     R.verdenApen = (v) => alt || aapnet.includes(v) || egen(v);
@@ -204,7 +209,7 @@
       while (ut.length < PER_OKT) ut.push(...alle.splice(Math.floor(tilf() * alle.length), 1)); return ut;
     };
     R.fullfor = (v) => { if (v) h.okter[v] = Math.min(OKTER, (h.okter[v] || 0) + 1); else h.trening++; if (!v || !API.testfase) h.dag = idag(); h.okt = null; };
-    R.eier = (g, id) => (g === "utstyr" ? R.har(id) : g === "drakt" ? R.gullringer() >= (vare(g, id)?.ringer ?? Infinity) : vare(g, id).gave ? R.gave(vare(g, id).gave) : !vare(g, id).pris || h.kjopt.includes(`${g}.${id}`));
+    R.eier = (g, id) => (g === "utstyr" ? R.har(id) : g === "drakt" && !vare(g, id)?.gave ? R.gullringer() >= (vare(g, id)?.ringer ?? Infinity) : vare(g, id).gave ? R.gave(vare(g, id).gave) : !vare(g, id).pris || h.kjopt.includes(`${g}.${id}`));
     R.kjop = (g, id) => { if (R.eier(g, id)) return true; const v = vare(g, id); if (v.gave || !(v.pris <= R.saldo()) || R.prover() < (v.prover || 0)) return false; h.kjopt.push(`${g}.${id}${g === "utstyr" ? "." + v.pris : ""}`); return true; };
     R.utseende = () => ({ ...Object.fromEntries(VARER.map((g) => { const v = vare(g.id, h.valgt[g.id]); return [g.id, v && R.eier(g.id, v.id) ? v : g.valg[0]]; })), drakt: R.eier("drakt", h.valgt.drakt) ? vare("drakt", h.valgt.drakt) : null });
     R.flyr = () => FORSTE.every(R.verdenKlar);   // Nordlys er reparert
@@ -230,7 +235,7 @@
     const [b, o, trening, dag, kjopt, valgt] = s.split("~"), par = (x) => Object.fromEntries((x || "").split(",").filter(Boolean).map((q) => q.split("."))), beste = {};
     for (const x of b.split(",").filter(Boolean)) {
       const [id, t, brukt, kry] = x.split("."), uke = erUke(id), prove = id.startsWith("ny-") && BANER.some((q) => "ny-" + q.id === id), bane = [...BANER, ...KRAN, ...MOTOR, ...PROVER].find((q) => q.id === id), g = { t: t / 1e4, brukt: brukt / 1e4, kry: Math.min(3, heltall(+kry, 3)) };
-      if ((bane || prove || (uke && g.kry)) && g.t > 0 && g.brukt >= 0) beste[id] = { ...g, st: prove ? [true, true, true] : uke ? [true, g.kry > 1, g.kry > 2] : stjerner(bane, g) };
+      if ((bane || prove || erBeryktet(id) || (uke && g.kry)) && g.t > 0 && g.brukt >= 0) beste[id] = { ...g, st: prove || erBeryktet(id) ? [true, true, true] : uke ? [true, g.kry > 1, g.kry > 2] : stjerner(bane, g) };
     }
     const okter = par(o); for (const k in okter) okter[k] = +okter[k];
     return { ok: true, beste, h: rens({ okter, trening: +trening, dag, kjopt: kjopt.split(",").filter(Boolean), valgt: par(valgt) }) };
