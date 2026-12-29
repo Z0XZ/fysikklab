@@ -13,7 +13,7 @@
   let plan = [], valgt = 0, kjores = false, fri = 0, styrt = false;   // flyplanen (se under), og hvor lenge skipet har fløyet uten program siden forrige steg
   const trykk = { venstre: false, hoyre: false, gass: false }, slipp = () => { for (const k in trykk) trykk[k] = false; };
   // Lenken fra læreren: ?aapne=alt, eller id-ene til verdener og brett med komma mellom. Gjelder bare til siden lukkes.
-  const aapnet = (new URLSearchParams(location.search).get("aapne") || "").toLowerCase().split(",").filter((x) => x === "alt" || x === "krana" || x === "uke" || DRAAPE_LAGER.KRAN.some((k) => k.id === x) || DRAAPE_LAGER.VERDEN[x]?.okter || BANER.some((b) => b.id === x));
+  const aapnet = (new URLSearchParams(location.search).get("aapne") || "").toLowerCase().split(",").filter((x) => x === "alt" || x === "krana" || ["uke", "motor", "lab"].includes(x) || DRAAPE_LAGER.KRAN.some((k) => k.id === x) || DRAAPE_LAGER.VERDEN[x]?.okter || BANER.some((b) => b.id === x));
   const H = DRAAPE_HANGAR.lag({ velg: (b) => velg(b), T, BANER, beste, aapnet, lagreBeste: () => lagre(LAGER, beste), sett: (m) => sett(m), meny: () => meny(), skip: () => gaa("skip"), intro: () => intro(), hjem: () => hjem(), sorlys: () => sorlys() }), R = H.regler;
   const radius = () => Math.hypot(s.x, s.y + D.TYNGDEPUNKT);   // avstanden til sentrum av planeten
   const antall = (st) => (st || []).filter(Boolean).length;
@@ -46,7 +46,7 @@
   const fokus = () => el.focus({ preventScroll: true });
   function sett(m) {
     modus = m; app.dataset.modus = m; if (m === "klar" || m === "meny") nytt = false;
-    $("rs-intro").hidden = m !== "intro"; $("rs-meny").hidden = m !== "meny"; $("rs-skip").hidden = m !== "skip"; $("rs-topp").hidden = m !== "meny" && m !== "skip"; $("rs-logg").hidden = m !== "logg"; $("rs-hangar").hidden = m !== "hangar"; $("rs-krana").hidden = m !== "krana"; $("rs-bygg").hidden = m !== "bygg"; $("rs-bygg-knapp").hidden = !bane.egen || (m !== "klar" && m !== "kjorer"); if (m !== "bygg") el.style.cursor = ""; $("rs-skole").hidden = m !== "skole"; $("rs-regn").hidden = m !== "pause"; if (m !== "slutt") $("rs-slutt").hidden = true; $("rs-regn-knapp").hidden = $("rs-kart-knapp").hidden = m !== "klar" && m !== "kjorer"; $("rs-nytt-knapp").hidden = m !== "kjorer"; $("rs-prove-knapp").hidden = m !== "klar" || !kanProves(); if (!$("rs-prove-knapp").hidden) $("rs-prove-knapp").firstChild.textContent = R.prove(bane.id) ? "Regneprøve ✓ " : "Regneprøve ";
+    $("rs-intro").hidden = m !== "intro"; $("rs-meny").hidden = m !== "meny"; $("rs-skip").hidden = m !== "skip"; $("rs-topp").hidden = m !== "meny" && m !== "skip"; $("rs-logg").hidden = m !== "logg"; $("rs-hangar").hidden = m !== "hangar"; $("rs-krana").hidden = m !== "krana"; $("rs-bygg").hidden = m !== "bygg"; $("rs-motor").hidden = m !== "motor"; $("rs-lab").hidden = m !== "lab"; $("rs-motor-vekk").hidden = true; $("rs-bygg-knapp").hidden = !bane.egen || (m !== "klar" && m !== "kjorer"); if (m !== "bygg") el.style.cursor = ""; $("rs-skole").hidden = m !== "skole"; $("rs-regn").hidden = m !== "pause"; if (m !== "slutt") $("rs-slutt").hidden = true; $("rs-regn-knapp").hidden = $("rs-kart-knapp").hidden = m !== "klar" && m !== "kjorer"; $("rs-nytt-knapp").hidden = m !== "kjorer"; $("rs-prove-knapp").hidden = m !== "klar" || !kanProves(); if (!$("rs-prove-knapp").hidden) $("rs-prove-knapp").firstChild.textContent = R.prove(bane.id) ? "Regneprøve ✓ " : "Regneprøve ";
     if (m !== "intro") I.stopp();
     T.forskyv = bredde();
     if (m !== "kjorer") { slipp(); medLyd((x) => x.motor(false)); }
@@ -63,13 +63,14 @@
   function intro() { bane = BANER[0]; T.settBane(bane); nullstill(); lagre("fl-draape-intro", 1); sett("intro"); I.begynn(rolig); }
   // Avslutningen på første del, når Nordlys er reparert. Vises av seg selv neste gang eleven kommer til kartet, og fra loggboka.
   function hjem() { nullstill(); lagre("fl-draape-hjem", 1); sett("intro"); I.begynn(rolig, "hjem"); }
-  const K = DRAAPE_KART.lag({ T, BANER, beste, aapnet, H, bane: () => bane, gaa: (m) => gaa(m), krana: () => { nullstill(); KR.apne(); }, bygg: () => bygg(), egne: () => BY.antall(), velg: (b) => { full(); velg(b); } }), KART = ["meny", "skip", "logg", "skole"];
+  const K = DRAAPE_KART.lag({ T, BANER, beste, aapnet, H, bane: () => bane, gaa: (m) => gaa(m), krana: () => { nullstill(); KR.apne(); }, motor: () => { nullstill(); RO.apneMotor(); }, lab: () => { nullstill(); RO.apneLab(); }, motorPaa: () => hent("fl-draape-motor", 0), bygg: () => bygg(), egne: () => BY.antall(), velg: (b) => { full(); velg(b); } }), KART = ["meny", "skip", "logg", "skole"];
   const KR = DRAAPE_KRANA.lag({ T, R, beste, regn, rolig, lagreBeste: () => lagre(LAGER, beste), sett: (m) => sett(m), ut: () => gaa("skip"), medLyd });
+  const RO = DRAAPE_ROM.lag({ T, R, beste, regn, rolig, lagreBeste: () => lagre(LAGER, beste), lagreH: H.lagre, sett: (m) => sett(m), ut: () => gaa("skip"), vekk: () => { K.vekk(rolig); gaa("skip"); }, skole: () => H.skole(""), deler: () => H.logg("deler"), medLyd, motor: () => hent("fl-draape-motor", 0), settMotor: (n) => lagre("fl-draape-motor", n) });   // motorrommet og laboratoriet
   const BY = DRAAPE_BYGG.lag({ T, el, modus: () => modus, sett: (m) => sett(m), velg: (b) => { full(); velg(b); }, meny: () => gaa("meny") });   // brettbyggeren
   function bygg(id) { LA.avbryt(); nullstill(); BY.apne(id); }
   // Til stjernekartet eller rommene i Nordlys
   function gaa(m) { LA.avbryt(); nullstill(); if (m === "skip") K.visSkip(); else K.visKart(); sett(m); if (m === "meny") K.finnFram(); (m === "skip" ? $("rs-rom").querySelector("[data-rom=hangar]") : $("rs-baner").querySelector(".neste button, [data-i]")).focus({ preventScroll: true, focusVisible: false }); }
-  const PANEL = { pause: "rs-regn", hangar: "rs-hangar", krana: "rs-krana", bygg: "rs-bygg" };
+  const PANEL = { pause: "rs-regn", hangar: "rs-hangar", krana: "rs-krana", bygg: "rs-bygg", motor: "rs-motor-panel", lab: "rs-lab-panel" };
   function sorlys() { nullstill(); lagre("fl-draape-sorlys", 1); sett("intro"); I.begynn(rolig, "sorlys"); }   // slutten på Fysikk 2: Sørlys er funnet
   const meny = () => (R.motte() && !hent("fl-draape-sorlys", 0) ? sorlys() : R.flyr() && !hent("fl-draape-hjem", 0) ? hjem() : gaa("meny"));
   const bredde = () => (T.b > 700 && PANEL[modus] ? $(PANEL[modus]).offsetWidth : 0);   // plassen panelet tar
@@ -191,6 +192,7 @@
     if (KART.includes(modus)) { K.tegn(dt, modus, rolig); return; }
     if (modus === "hangar") { T.forskyv = bredde(); T.hangar(H.brenner()); return; }
     if (modus === "krana") { T.forskyv = bredde(); KR.bilde(dt); return; }
+    if (modus === "motor" || modus === "lab") { T.forskyv = 0; RO.tegn(dt); return; }
     if (modus === "bygg") { T.forskyv = bredde(); BY.bilde(rolig); return; }
     const ro = kamera(dt);
     if (modus === "pause" && ro && tegnet) return;   // tida står stille, og ingenting har endret seg
@@ -379,6 +381,7 @@
   DRAAPE_KALK.lag($("rs-kalk"), { regn, sett: (t) => { $("rs-verdi").value = t; endret(); visPlan(); $("rs-verdi").focus(); } });
   DRAAPE_KALK.lag($("rs-krana-kalk"), { regn, sett: (t) => { $("rs-krana-verdi").value = t; $("rs-krana-verdi").dispatchEvent(new Event("input")); $("rs-krana-verdi").focus(); } });
   DRAAPE_KALK.lag($("rs-skole-kalk"), { regn });
+  for (const [k, f] of [["rs-motor-kalk", "rs-motor-verdi"], ["rs-lab-kalk", "rs-lab-svar-inn"]]) DRAAPE_KALK.lag($(k), { regn, sett: (t) => { $(f).value = t; $(f).dispatchEvent(new Event("input")); $(f).focus(); } });
   // Beregnet og faktisk bevegelse i samme graf
   function graf() {
     if (!logg || !logg.ferdig || logg.avbrutt || (logg.b.deler && !logg.b.deler.length)) return "";
@@ -416,10 +419,10 @@
   document.addEventListener("keydown", (e) => {
     if (e.ctrlKey || e.metaKey || e.altKey) return;
     const k = navn(e), t = TAST[k], felt = e.target.closest?.("input:not([type=checkbox]), select"), paaKnapp = e.target.closest?.("button, a, summary, input");
-    if (k === "Escape") { if (modus === "kjorer") pause(); else if (modus === "pause") veksle(); else if (modus === "krana") KR.ut(); else if (modus === "hangar" || modus === "logg") H.ut(); else if (["intro", "skip", "skole", "bygg"].includes(modus)) meny(); return; }
+    if (k === "Escape") { if (modus === "kjorer") pause(); else if (modus === "pause") veksle(); else if (modus === "krana") KR.ut(); else if (modus === "motor" || modus === "lab") RO.tilbake(); else if (modus === "hangar" || modus === "logg") H.ut(); else if (["intro", "skip", "skole", "bygg"].includes(modus)) meny(); return; }
     if (modus === "intro") { if ((k === " " || k === "Enter" || k === "ArrowRight") && !e.repeat && !(paaKnapp && k !== "ArrowRight")) { e.preventDefault(); I.videre(k); } return; }
     if (modus === "krana") { KR.tast(e, k, felt, paaKnapp); return; }
-    if (felt || modus === "hangar" || modus === "bygg" || KART.includes(modus)) return;
+    if (felt || modus === "hangar" || ["bygg", "motor", "lab"].includes(modus) || KART.includes(modus)) return;
     if (t) { e.preventDefault(); if (!e.repeat) bruk(t, true); }
     else if (k === " ") { if (paaKnapp && modus !== "kjorer") return; e.preventDefault(); if (!e.repeat) veksle(); }
     else if (e.repeat) return;
@@ -451,7 +454,7 @@
   for (const n of ["pointerup", "pointercancel"]) el.addEventListener(n, () => { drar = false; });
 
   new ResizeObserver(() => { T.tilpass(); T.forskyv = bredde(); tegnet = false; }).observe(el);
-  window.DRAAPE_SPILL = { get kvalitet() { return T.kvalitet; }, LA, get bane() { return bane; }, get s() { return s; }, get modus() { return modus; }, get T() { return T; }, get plan() { return plan; }, regn, H, I, K, KR, BY };   // brukes av testen
+  window.DRAAPE_SPILL = { get kvalitet() { return T.kvalitet; }, LA, get bane() { return bane; }, get s() { return s; }, get modus() { return modus; }, get T() { return T; }, get plan() { return plan; }, regn, H, I, K, KR, BY, RO };   // brukes av testen
   T.settBane(bane); T.tilpass(); const delt = new URLSearchParams(location.search).get("brett"), deltBane = delt && BY.hentLenke(delt), deltV = new URLSearchParams(location.search).get("verden"), nyVerden = deltV && BY.hentVerden(deltV);   // et brett eller en verden noen har delt
   if (deltBane) velg(deltBane); else if (nyVerden) { nullstill(); BY.apneVerden(nyVerden); } else if (hent("fl-draape-intro", 0) || R.stjerner() || aapnet.length) meny(); else intro();
   if ((delt && !deltBane) || (deltV && !nyVerden)) { $("rs-status").insertAdjacentHTML("beforeend", `<span class="rs-aapnet" id="rs-delt-feil">Lenken er ødelagt. Be om å få den på nytt.</span>`); }

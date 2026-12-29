@@ -34,6 +34,8 @@ Chrome ligger på standardplassen på Mac. På en annen maskin setter du stien m
 | `sql-sjekk.mjs` | Spørringen `bygg/supabase/sjekk.sql` (viser i Supabase hvilke SQL-filer som er kjørt) passer til SQL-filene, og oppdager manglende og gamle versjoner. Har du endret en SQL-fil: `node sql-sjekk.mjs --skriv`. |
 | `draape.mjs` | Siste dråpe: formlene i grafen følger skipet, energien er bevart, og alle krystallene kan tas (`draape-flyginger.json`). Med den lokale fila `draape-fasit.json` sjekkes også at riktig regning gir tre stjerner. Den ligger i .gitignore, fordi repoet er offentlig. |
 | `draape-krana.mjs` | Krana i Siste dråpe: riktig regning gir presis levering med alle tall som kan trekkes, og vanlige feil gjør det ikke. Formlene ligger i den lokale fila `draape-krana-fasit.mjs` (.gitignore). Uten den sjekkes bare åpning, stjerner og lagringskode. |
+| `draape-rom.mjs` | Motorrommet og laboratoriet i Siste dråpe: tabeller og grafer er hele, riktig metode gir riktig svar med alle tall som trekkes, og vanlige feil gjør det ikke. Formlene ligger i den lokale fila `draape-rom-fasit.mjs` (.gitignore). |
+| `draape-rom-nettleser.mjs` | De to rommene i Chrome: delene stilles inn, motoren starter og skipet våkner, og prøvene måles, avleses med linja i grafen og kommer på hylla. |
 | `draape-krana-nettleser.mjs` | Krana i Chrome: stengte løft, å styre for hånd, regnestykker, stjerner, krystaller og plass på skjermen. |
 | `draape-uke.mjs` | Ukens oppdrag i Siste dråpe: riktig ukenummer, samme tall for alle, og at hver uke de neste to årene kan løses med tre stjerner (et halvt minutt). |
 | `draape-uke-nettleser.mjs` | Ukens oppdrag i Chrome: kometen på kartet, de fem typene, resultatet, krystallene og loggboka. |

@@ -111,10 +111,18 @@ if (type === "rust") bane(x, y, r, dim);
 
     // ---------- Rommene i Nordlys. inn() er det som skjer når eleven går inn. Uten inn er rommet stengt. ----------
     const deler = () => { const d = R.deler().filter((q) => q.kapittel === (R.flyr() ? 2 : 1)), n = d.filter((q) => q.funnet).length; return !R.flyr() ? `${n} av ${d.length} deler er funnet` : R.motte() ? "Sørlys er funnet" : ["magnet", "planet"].every(R.verdenKlar) ? "Klar for å finne Sørlys" : "Nordlys kan fly!"; };
+    const motortekst = () => { const paa = o.motorPaa(), k = R.motorKlar(), n = L.MOTOR.filter((m) => !R.romStengt(m) && !o.beste[m.id]).length; return k > paa ? "Motoren kan startes!" : n ? `${n} ${n > 1 ? "deler" : "del"} kan stilles inn` : paa ? (paa > 1 ? "Full kraft" : "Motoren går") : deler(); };
+    // Før motoren er startet, er det bare nødlys i skipet. Etterpå kommer lysene på, ett rom om gangen.
+    let vekket = null; const VEKK = ["motor", "lab", "hangar", "krana", "logg", "broa"], vekk = (rolig) => { vekket = rolig ? null : tid + 0.6; };
+    function morke(rolig) {
+      const paa = o.motorPaa() > 0; if (paa && vekket === null) return; let igjen = 0;
+      for (const r of ROM) { const u = paa ? tid - vekket - VEKK.indexOf(r.id) * 0.55 : -1, m = u < 0 ? 1 : u < 0.35 ? (Math.sin(u * 60) > 0 ? 0.7 : 0.15) : Math.max(0, 0.3 - (u - 0.35) * 1.2); igjen += m; if (!m) continue; c.save(); (r.form || (() => { c.beginPath(); c.roundRect(r.x, r.y, r.b, r.h, 14); }))(); c.clip(); c.fillStyle = `rgb(5 8 26 / ${0.46 * m})`; c.fillRect(r.x, r.y, r.b, r.h); const x = r.x + 22, y = r.y + 58; lys(x, y, 60, "255 70 40", 0.55 * m * (rolig ? 1 : 0.8 + 0.2 * Math.sin(tid * 1.8 + r.x))); boks(x - 7, y - 4, 14, 8, 3, "#ff8a6a"); c.restore(); }
+      if (paa && !igjen) vekket = null;
+    }
     const ROM = [
-      { id: "motor", navn: "Motorrommet", x: 92, y: 200, b: 250, h: 175, under: deler, inn: () => H.logg("deler"), tegn(x, y) {
-        IN.motor(c, flekk, x, y, R.deler().map((d) => d.funnet), R.flyr()); } },
-      { id: "lab", navn: "Laboratoriet", x: 92, y: 392, b: 250, h: 180, under: () => (R.oktIdag() ? R.gjort() : `Dagens trening: ◆ +${L.LONN}`), inn: () => H.skole(""), tegn(x, y) { IN.lab(c, flekk, x, y); } },
+      { id: "motor", navn: "Motorrommet", x: 92, y: 200, b: 250, h: 175, under: motortekst, inn: () => o.motor(), tegn(x, y) {
+        IN.motor(c, flekk, x, y, R.deler().map((d) => d.funnet), o.motorPaa() > 0); } },
+      { id: "lab", navn: "Laboratoriet", x: 92, y: 392, b: 250, h: 180, under: () => `${R.undersokt()} av ${L.PROVER.length} prøver${R.oktIdag() ? "" : ` · trening ◆ +${L.LONN}`}`, inn: () => o.lab(), tegn(x, y) { IN.lab(c, flekk, x, y); } },
       { id: "hangar", navn: "Hangaren", x: 360, y: 185, b: 330, h: 395, under: () => `◆ ${R.saldo()} å bruke`, inn: () => H.hangar(), tegn(x, y, b, h) { IN.verksted(c, flekk, x, y, b, h, (u, v, r) => klode(u, v, r, "maane")); }, etter: () => draapen(525, 432, 24, 0, false) },
       { id: "krana", navn: "Krana", x: 708, y: 178, b: 235, h: 190, under: () => (L.KRAN.every((k) => R.kranStengt(k)) ? "Klar Månen først" : `★ ${R.kranstjerner()}/${3 * L.KRAN.length}`), inn: () => o.krana(), tegn(x, y) { IN.kran(c, x, y); } },
       { id: "logg", navn: "Loggboka", x: 708, y: 386, b: 235, h: 190, under: () => `${R.logg().length} av ${L.LOGG.length} sider`, inn: () => H.logg(), tegn(x, y) { IN.bibliotek(c, flekk, x, y); } },
@@ -147,11 +155,11 @@ if (type === "rust") bane(x, y, r, dim);
     function tegn(dt, modus, rolig) {
       const kart = modus === "meny" || modus === "skole"; tid += dt; if (modus === "meny" || modus === "skip") maal(kart ? "kart" : "skip", kart ? "rs-baner" : "rs-rom");
       const ny = venter.shift(); if (ny) { malte[ny.id] = LA.klode(ny.type, KLODE[ny.type][3].split(" ").map(Number), ny.N); nokkel = ""; }
-      const n = [kart, k, ox, oy, T.b, T.h, T.px, BANER.map((b) => (R.stengt(b) ? 0 : beste[b.id] ? 2 : 1)).join(""), R.deler().map((d) => +d.funnet).join(""), R.ukeStengt(), byggStengt(), !!LA.foto("vrakplanet"), !!LA.foto("sorlys-mork"), !!LA.foto("sorlys-lys")].join();
+      const n = [kart, k, ox, oy, T.b, T.h, T.px, BANER.map((b) => (R.stengt(b) ? 0 : beste[b.id] ? 2 : 1)).join(""), R.deler().map((d) => +d.funnet).join(""), o.motorPaa(), R.ukeStengt(), byggStengt(), !!LA.foto("vrakplanet"), !!LA.foto("sorlys-mork"), !!LA.foto("sorlys-lys")].join();
       if (n !== nokkel) { nokkel = n; lerret.width = T.lerret.width; lerret.height = T.lerret.height; c = lerret.getContext("2d"); (kart ? tegnKart : tegnSkip)(); c = G.c; }
       c.setTransform(1, 0, 0, 1, 0, 0); c.globalAlpha = 1; c.globalCompositeOperation = "source-over"; c.drawImage(lerret, 0, 0); enhet();
       if (kart) { flytt(dt, rolig); const p = STEDER[mot]; if (p && !p.punkter && mot !== "uke" && mot !== "egen" && !rolig) rute(p, "rgb(255 236 170 / .9)", 3, -tid * 30); draapen(skip.x, skip.y + (rolig ? 0 : 3 * Math.sin(tid * 1.7)), 4.6, skip.v, skip.fart > 45); }
-      else for (const r of ROM) r.etter?.();
+      else { for (const r of ROM) r.etter?.(); morke(rolig); }
       const v = c.createRadialGradient(FLATE.kart.b / 2, 384, 420, FLATE.kart.b / 2, 384, 900); v.addColorStop(0, "rgb(2 4 14 / 0)"); v.addColorStop(1, "rgb(2 4 14 / .6)"); c.setTransform(T.px * k, 0, 0, T.px * k, ox * T.px, oy * T.px); c.fillStyle = v; c.fillRect(-ox / k, -oy / k, T.b / k, T.h / k);
     }
 
@@ -185,7 +193,7 @@ if (type === "rust") bane(x, y, r, dim);
     $("rs-baner").addEventListener("pointerover", hvor); $("rs-baner").addEventListener("focusin", hvor);
     $("rs-baner").addEventListener("click", (e) => { const b = e.target.closest("button"); if (b?.dataset.uke) o.velg(DRAAPE_UKE.bane()); else if (b?.dataset.bygg) o.bygg(); else if (b?.dataset.verden || b?.dataset.okt) H.skole(b.dataset.verden || b.dataset.okt); else if (b?.dataset.i) o.velg(BANER[+b.dataset.i]); });
     $("rs-rom").addEventListener("click", (e) => { const r = ROM.find((q) => q.id === e.target.closest("button")?.dataset.rom); r?.inn?.(); });
-    return { tegn, visKart, visSkip, finnFram, ROM };
+    return { tegn, visKart, visSkip, finnFram, vekk, ROM };
   }
   window.DRAAPE_KART = { lag, STEDER, FLATE };
 })();

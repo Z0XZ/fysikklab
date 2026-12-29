@@ -353,6 +353,7 @@
     function pynt2(id) {
       if (id === "flagg") { const x = -0.95, y = -0.62, b = 1.9, h = 0.72; for (const [f, d] of [["#ba0c2f", 0], ["#ffffff", 0.24], ["#00205b", 0.12]]) { c.fillStyle = f; if (!d) c.fillRect(x, y, b, h); else { c.fillRect(x, y + h / 2 - d / 2, b, d); c.fillRect(x + 0.7 - d / 2, y, d, h); } } }
       else if (id === "stjerne") for (const m of [-1.45, 0, 1.45]) { const r = m ? 0.3 : 0.42; mangekant("#ffd23f", ...Array.from({ length: 10 }, (_, i) => { const a = Math.PI / 2 + (i * Math.PI) / 5, q = i % 2 ? r * 0.42 : r; return [m + q * Math.cos(a), -0.26 + q * Math.sin(a)]; })); }
+      else if (id === "atom") { c.lineWidth = 0.1; for (const [i, f] of ["#7fe7ff", "#ffd166", "#ff9be8"].entries()) { c.save(); c.translate(0, -0.28); c.rotate((i * Math.PI) / 3); c.strokeStyle = f; c.beginPath(); c.ellipse(0, 0, 0.95, 0.33, 0, 0, TAU); c.stroke(); rund("#ffffff", 0.95 * Math.cos(t.tid * 1.5 + i * 2), 0.33 * Math.sin(t.tid * 1.5 + i * 2), 0.1); c.restore(); } rund("#ff7a3d", 0, -0.28, 0.17); }
       else if (id === "lyn") for (const m of [-1, 1]) mangekant("#ffe03a", [m * 1.75, 2], [m * 1.2, 0.35], [m * 1.6, 0.4], [m * 1.25, -0.65], [m * 2.15, 0.75], [m * 1.75, 0.7], [m * 2.05, 1.9]);
       else if (id === "tenner") { mangekant("#7a1022", [-1.9, -0.55], [1.9, -0.55], [1.5, -1.8], [-1.5, -1.8]); for (let i = 0; i < 6; i++) { const x = -1.8 + i * 0.6; mangekant("#ffffff", [x, -0.55], [x + 0.6, -0.55], [x + 0.3, -1.1]); mangekant("#ffffff", [x * 0.82, -1.8], [(x + 0.6) * 0.82, -1.8], [(x + 0.3) * 0.82, -1.3]); } }
     }

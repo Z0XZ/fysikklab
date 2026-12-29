@@ -19,7 +19,7 @@
     // Under en åpen verden: den neste økta og hva den åpner. Tom når brettet før ikke er klart, og når alle øktene er tatt.
     const nesteOkt = (v) => (!R.harOkt(v.id) || (R.oktHindring(v.id) && !R.oktIdag(v.id)) ? "" : R.oktIdag(v.id) ? "Ny økt i morgen" : `Økt ${(h.okter[v.id] || 0) + 1} åpner ${R.oktGir(v.id)}`);
     function visStatus() {
-      const navn = o.aapnet.includes("alt") ? "alle brettene" : o.aapnet.map((x) => (x === "krana" ? "krana" : x === "uke" ? "ukens oppdrag" : L.VERDEN[x]?.navn || L.KRAN.find((k) => k.id === x)?.navn) || o.BANER.find((b) => b.id === x).navn).join(", ");
+      const navn = o.aapnet.includes("alt") ? "alle brettene" : o.aapnet.map((x) => (x === "krana" ? "krana" : x === "uke" ? "ukens oppdrag" : x === "motor" ? "motorrommet" : x === "lab" ? "laboratoriet" : L.VERDEN[x]?.navn || L.KRAN.find((k) => k.id === x)?.navn) || o.BANER.find((b) => b.id === x).navn).join(", ");
       $("rs-status").innerHTML = `<span class="rs-tall"><b>★ ${R.stjerner()}</b>/${3 * o.BANER.length} stjerner</span><span class="rs-tall is"><b>◆ ${R.funnet()}</b>/${3 * o.BANER.length} krystaller</span><span class="rs-tall" title="Gullringer"><b>◎ ${R.gullringer()}</b>/${o.BANER.length}</span><button type="button" class="rs-knapp" id="rs-til-hangar">Hangaren ${krystall(`${R.saldo()} å bruke`)}</button>`
         + `<button type="button" class="rs-knapp lys" id="rs-til-trening"${R.oktIdag() ? " disabled" : ""}>${R.oktIdag() ? R.gjort() : `Dagens trening ${krystall("+" + L.LONN)}`}</button>${navn ? `<span class="rs-aapnet">Læreren har åpnet ${navn}. Det gjelder til du lukker siden.</span>` : ""}`;
       $("rs-til-hangar").onclick = hangar; $("rs-til-trening").onclick = () => skole("");
@@ -36,10 +36,10 @@
       const ringer = R.gullringer(); $("rs-drakter").innerHTML = `<h3>Drakter <span class="rs-ringtall">◎ ${ringer} ${ringer === 1 ? "gullring" : "gullringer"}</span></h3><div class="rs-valg">${L.DRAKTER.map((d) => `<button type="button" data-g="drakt" data-v="${d.id}" aria-pressed="${prov?.gruppe === "drakt" ? prov.id === d.id : !prov && na.drakt?.id === d.id}">${d.navn}${d.ringer <= ringer ? "" : ` <span class="rs-ringtall">◎ ${d.ringer}</span>`}</button>`).join("")}</div>`;
       $("rs-varer").innerHTML = L.VARER.map((g) => `<div role="group" aria-label="${g.navn}"><h3>${g.navn}</h3><div class="rs-valg">${g.valg.map((v) => {
         const eier = R.eier(g.id, v.id), paa = prov?.gruppe === g.id ? prov.id === v.id : na[g.id].id === v.id;
-        return `<button type="button" data-g="${g.id}" data-v="${v.id}" aria-pressed="${paa}">${"f" in v ? prove(v.f, v.id) : ""}${v.navn}${eier ? "" : ` <span class="rs-kr">◆ ${v.pris}</span>`}</button>`;
+        return `<button type="button" data-g="${g.id}" data-v="${v.id}" aria-pressed="${paa}">${"f" in v ? prove(v.f, v.id) : ""}${v.navn}${eier ? "" : v.gave ? ` <span class="rs-ringtall">${v.gave === "motor" ? "Motorrommet" : "Laboratoriet"}</span>` : ` <span class="rs-kr">◆ ${v.pris}</span>`}</button>`;
       }).join("")}</div></div>`).join("");
       const v = prov && L.vare(prov.gruppe, prov.id), drakt = prov?.gruppe === "drakt", mangler = v && !drakt ? v.pris - R.saldo() : 0;
-      $("rs-kjop").innerHTML = (v?.om ? `<p>${v.om}</p>` : "") + (drakt ? `<p>«${v.navn}» får du når du har ${v.ringer} ${v.ringer === 1 ? "gullring" : "gullringer"}. Et brett får gullring når du har alle stjernene og krystallene og har bestått regneprøven.</p>` : !v || R.eier(prov.gruppe, prov.id) ? "" : v.prover && (mangler > 0 || R.prover() < v.prover) ? `<p>Pris: ${v.pris} krystaller. Du må også ha bestått ${v.prover} ${v.prover > 1 ? "regneprøver" : "regneprøve"}.</p><p>Du har ${R.saldo()} krystaller og har bestått ${R.prover()}.${R.prover() < v.prover ? " Regneprøven til et brett åpnes når du har klart brettet." : ""}</p>` : mangler > 0 ? `<p>${v.navn} koster ${v.pris} krystaller. Du mangler ${mangler}.</p>` : `<button type="button" class="rs-knapp" id="rs-kjop-knapp">Kjøp «${v.navn}» for ${v.pris} krystaller</button>`);
+      $("rs-kjop").innerHTML = (v?.om ? `<p>${v.om}</p>` : "") + (drakt ? `<p>«${v.navn}» får du når du har ${v.ringer} ${v.ringer === 1 ? "gullring" : "gullringer"}. Et brett får gullring når du har alle stjernene og krystallene og har bestått regneprøven.</p>` : !v || R.eier(prov.gruppe, prov.id) ? "" : v.gave ? `<p>${L.GAVER[v.gave]}, så får du «${v.navn}».</p>` : v.prover && (mangler > 0 || R.prover() < v.prover) ? `<p>Pris: ${v.pris} krystaller. Du må også ha bestått ${v.prover} ${v.prover > 1 ? "regneprøver" : "regneprøve"}.</p><p>Du har ${R.saldo()} krystaller og har bestått ${R.prover()}.${R.prover() < v.prover ? " Regneprøven til et brett åpnes når du har klart brettet." : ""}</p>` : mangler > 0 ? `<p>${v.navn} koster ${v.pris} krystaller. Du mangler ${mangler}.</p>` : `<button type="button" class="rs-knapp" id="rs-kjop-knapp">Kjøp «${v.navn}» for ${v.pris} krystaller</button>`);
       if ($("rs-kjop-knapp")) $("rs-kjop-knapp").onclick = () => { if (R.kjop(prov.gruppe, prov.id)) { if (prov.gruppe !== "utstyr") h.valgt[prov.gruppe] = prov.id; if (["skrog", "stripe"].includes(prov.gruppe)) delete h.valgt.drakt; prov = null; lagreH(); kle(); visHangar(); } };
     }
     // Loggboka. hvor = "deler" går rett til lista over delene.
@@ -101,7 +101,7 @@
     }
     $("rs-se-intro").onclick = o.intro; $("rs-se-hjem").onclick = o.hjem; $("rs-se-sorlys").onclick = o.sorlys; if (L.testfase) $("rs-takt").textContent = "så mange økter du vil mens spillet testes";
     $("rs-skole-meny").onclick = o.meny;
-    return { taPaa(id) { h.valgt.drakt = id; lagreH(); kle(); }, regler: R, h, laas, nesteOkt, visStatus, hangar, logg, skole, ut, brenner: () => prov?.gruppe === "flamme" || Math.sin(o.T.tid * 0.9) > 0.1 };
+    return { taPaa(id) { h.valgt.drakt = id; lagreH(); kle(); }, regler: R, h, lagre: lagreH, laas, nesteOkt, visStatus, hangar, logg, skole, ut, brenner: () => prov?.gruppe === "flamme" || Math.sin(o.T.tid * 0.9) > 0.1 };
   }
   window.DRAAPE_HANGAR = { lag };
 })();
