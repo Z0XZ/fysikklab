@@ -3,26 +3,27 @@
 //
 // Verdener: Månen er åpen fra start. De andre åpnes i valgfri rekkefølge når eleven har nok stjerner. Oppgavene er fordelt mellom brettene: Økt 1 med
 // oppgaver fra oppgavegeneratoren åpner det første brettet, økt 2 det andre og økt 3 løftet i krana, og brettet må være klart før neste økt.
-// Bare én økt teller per dag, så spillet varer og øvingen blir spredt ut over tid.
-// I testfasen kan eleven ta så mange økter hen vil for å åpne verdener, men treningen går fortsatt bare én gang per dag. Sett TESTFASE til false når spillet publiseres.
+// Eleven kan ta så mange økter hen vil for å åpne verdener, så ingen må vente med å spille. Bare dagens trening går én gang per dag.
+// bygg/tester/draape-skoleaar.mjs viser hvor lenge innholdet varer for ulike elever, og om noen må vente. Kjør den når kravene eller prisene endres.
 // Krystaller: 3 på hvert brett (høyeste antall i én landing teller) og 2 for hver økt. De brukes i hangaren, til utseende og til utstyr (UTSTYR), som også krever beståtte regneprøver. Bonusbrettene åpnes av
 // krystallene som er funnet på brettene, og de blir ikke stengt når krystallene brukes opp.
 // Krana: ett løft for hver verden, som åpnes når alle brettene i verdenen er klart. Stjernene fra krana gir ett krystall hver, men teller ikke når
 // verdener og bonusbrett åpnes.
 // Ukens oppdrag (draape-uke.js): åpnes når det første brettet er klart. Én stjerne gir ett krystall. Resultatet for uke 52 i 2026 har id-en u26-52.
+// Frie oppdrag (draape-frie.js): åpnes når Månen er klar, og tar aldri slutt. Hvert riktige oppdrag gir ett krystall. De ligger samlet som «frie» sammen med
+// brettene: brukt er antallet som er klart, og t er den beste rekka.
 // Sølvring: alle tre stjernene og alle tre krystallene på et brett. De kan tas i hver sin runde.
 // Gullring: sølvring og bestått regneprøve (draape-prove.js). Prøven åpnes når brettet er klart, og ligger som et eget brett med id-en ny-<id>.
 // Drakter: hele utseendet til skipet. De kan ikke kjøpes, men åpnes av antall gullringer (DRAKTER).
 // Motorrommet (MOTOR): hver skipsdel som er funnet, kan stilles inn og gir ett krystall. De tre fra Fysikk 1 starter motoren, og alle seks gir full kraft.
 // Laboratoriet (PROVER): hver verden som er klar, gir en prøve å undersøke. Et riktig forsøk teller som dagens trening. Resultatene ligger sammen med brettene:
 // brukt er det eleven målte, og resten er 1. Noen varer i hangaren er gaver fra rommene (gave).
-// Læreren kan åpne alt eller noe med en lenke: ?aapne=alt, ?aapne=rommet, ?aapne=krana, ?aapne=motor, ?aapne=lab, ?aapne=uke eller ?aapne=rom1,gruva. Det gjelder til siden lukkes.
+// Læreren kan åpne alt eller noe med en lenke: ?aapne=alt, ?aapne=rommet, ?aapne=krana, ?aapne=motor, ?aapne=lab, ?aapne=uke, ?aapne=frie eller ?aapne=rom1,gruva. Det gjelder til siden lukkes.
 (function () {
   "use strict";
-  const TESTFASE = true;
   const OKTER = 3, PER_OKT = 3, LONN = 2;
   const STJERNEKRAV = [7, 11, 15, 20, 25, 30, 35, 39];   // stjerner for å åpne den første, andre, tredje … verdenen, 58–73 % av det som kan være samlet da
-  const BONUSKRAV = { ekstra1: 18, ekstra2: 30, ekstra3: 42 };   // krystaller funnet på brettene
+  const BONUSKRAV = { ekstra1: 18, ekstra2: 30, ekstra3: 36 };   // krystaller funnet på brettene
   // Malene fra oppgavegeneratoren i hver økt. Endres en mal-id her, må den finnes i js/oppgaver/f1-*.js eller f2-*.js.
   const VERDENER = [
     { id: "maanen", navn: "Månen", om: "Newtons 2. lov og energi", fag: "f1" },
@@ -169,7 +170,13 @@
     const nyB = (id) => { if (beste[id]) return false; beste[id] = { st: [true, true, true], t: 1, brukt: 1, kry: 0 }; return true; };
     R.beryktetLaget = (k) => nyB("by-" + k.slice(0, 8)); R.beryktetKlart = (k) => nyB("bk-" + k.slice(0, 8)); Object.assign(R, { BERYKTET_LONN, BERYKTET_MAKS });
     R.ukeStengt = () => (alt || aapnet.includes("uke") || beste.ned ? "" : "Klar «Rett ned» først");
-    R.saldo = () => Math.max(0, R.funnet() + R.kranstjerner() + R.ukestjerner() + R.innstilt() + BERYKTET_LONN * Math.min(BERYKTET_MAKS, R.beryktet().laget) + LONN * R.antallOkter() - R.brukt());
+    // Frie oppdrag. rekke er antallet på rad med dette.
+    R.frie = () => ({ klart: beste.frie?.brukt || 0, best: beste.frie ? beste.frie.t : 0 });
+    R.frittKlart = (rekke) => { const g = R.frie(); beste.frie = { st: [true, true, true], t: Math.max(1, g.best, rekke), brukt: g.klart + 1, kry: 0 }; };
+    R.frieStengt = () => (alt || aapnet.includes("frie") || R.verdenKlar("maanen") ? "" : "Klar Månen først");
+    // Brettene oppdragene kan hentes fra. Isen på Frostmånen må være målt.
+    R.frieBrett = () => BANER.filter((b) => (alt || beste[b.id] || aapnet.includes(b.id) || aapnet.includes(b.verden) || (aapnet.includes("frie") && b.verden === "maanen")) && (b.verden !== "frost" || R.maalt(b.id === "kald1" ? "lab-gul" : "lab-blaa"))).map((b) => b.id);
+    R.saldo = () => Math.max(0, R.frie().klart + R.funnet() + R.kranstjerner() + R.ukestjerner() + R.innstilt() + BERYKTET_LONN * Math.min(BERYKTET_MAKS, R.beryktet().laget) + LONN * R.antallOkter() - R.brukt());
     const gjort = (v) => h.okter[v] || 0, okter = (v) => VERDEN[v]?.okter?.length || 0;
     R.okter = okter;
     const egen = (v) => v === "maanen" || v === "ekstra" || gjort(v) > 0;   // åpnet av eleven selv
@@ -200,8 +207,8 @@
     R.kranStengt = (k) => (alt || ["krana", k.id, k.verden].some((x) => aapnet.includes(x)) || beste[k.id] ? "" : !R.verdenKlar(k.verden) ? `Klar alle brettene først: ${VERDEN[k.verden].navn}` : VERDEN[k.verden].okter && gjort(k.verden) < okter(k.verden) ? `Ta økt ${gjort(k.verden) + 1} av ${okter(k.verden)} først: ${VERDEN[k.verden].navn}` : "");
     // Lasta kom fram. avvik ≤ 1 er en presis levering, og rekke er antall presise leveringer på rad med denne
     R.levert = (id, avvik, rekke) => { const g = beste[id] || { t: 1, brukt: 99, kry: 0 }; g.brukt = Math.min(g.brukt, avvik); g.t = Math.min(g.t, 1 / Math.max(1, rekke)); g.st = stjerner(KRAN[0], g); beste[id] = g; };
-    R.oktIdag = (v) => h.dag === idag() && !(v && API.testfase);   // v er verdenen økta gjelder, tom for dagens trening
-    R.gjort = () => (API.testfase ? "Dagens trening er gjort" : "Dagens økt er gjort");
+    R.oktIdag = (v) => !v && h.dag === idag();   // v er verdenen økta gjelder, tom for dagens trening
+    R.gjort = () => "Dagens trening er gjort";
     // Hvorfor en økt ikke kan startes nå, eller ""
     R.oktHindring = (v) => {
       if (R.oktIdag(v)) return `${R.gjort()}. Du kan ta en ny i morgen.`;
@@ -215,7 +222,7 @@
       const kilde = VERDENER.filter((q) => q.okter && egen(q.id)), alle = [...new Set((kilde.length ? kilde : [VERDEN.gruva]).flatMap((q) => q.okter.slice(0, gjort(q.id) || 1).flat()))], ut = [];
       while (ut.length < PER_OKT) ut.push(...alle.splice(Math.floor(tilf() * alle.length), 1)); return ut;
     };
-    R.fullfor = (v) => { if (v) h.okter[v] = Math.min(okter(v), gjort(v) + 1); else h.trening++; if (!v || !API.testfase) h.dag = idag(); h.okt = null; };
+    R.fullfor = (v) => { if (v) h.okter[v] = Math.min(okter(v), gjort(v) + 1); else { h.trening++; h.dag = idag(); } h.okt = null; };
     R.eier = (g, id) => (g === "utstyr" ? R.har(id) : g === "drakt" && !vare(g, id)?.gave ? R.gullringer() >= (vare(g, id)?.ringer ?? Infinity) : vare(g, id).gave ? R.gave(vare(g, id).gave) : !vare(g, id).pris || h.kjopt.includes(`${g}.${id}`));
     R.kjop = (g, id) => { if (R.eier(g, id)) return true; const v = vare(g, id); if (v.gave || !(v.pris <= R.saldo()) || R.prover() < (v.prover || 0)) return false; h.kjopt.push(`${g}.${id}${g === "utstyr" ? "." + v.pris : ""}`); return true; };
     R.utseende = () => ({ ...Object.fromEntries(VARER.map((g) => { const v = vare(g.id, h.valgt[g.id]); return [g.id, v && R.eier(g.id, v.id) ? v : g.valg[0]]; })), drakt: R.eier("drakt", h.valgt.drakt) ? vare("drakt", h.valgt.drakt) : null });
@@ -242,6 +249,7 @@
     const [b, o, trening, dag, kjopt, valgt] = s.split("~"), par = (x) => Object.fromEntries((x || "").split(",").filter(Boolean).map((q) => q.split("."))), beste = {};
     for (const x of b.split(",").filter(Boolean)) {
       const [id, t, brukt, kry] = x.split("."), uke = erUke(id), prove = id.startsWith("ny-") && BANER.some((q) => "ny-" + q.id === id), bane = [...BANER, ...KRAN, ...MOTOR, ...PROVER].find((q) => q.id === id), g = { t: t / 1e4, brukt: brukt / 1e4, kry: Math.min(3, heltall(+kry, 3)) };
+      if (id === "frie") { if (g.t >= 1 && g.brukt >= 1) beste.frie = { st: [true, true, true], t: Math.floor(g.t), brukt: Math.floor(g.brukt), kry: 0 }; continue; }
       if ((bane || prove || erBeryktet(id) || (uke && g.kry)) && g.t > 0 && g.brukt >= 0) beste[id] = { ...g, st: prove || erBeryktet(id) ? [true, true, true] : uke ? [true, g.kry > 1, g.kry > 2] : stjerner(bane, g) };
     }
     const okter = par(o); for (const k in okter) okter[k] = +okter[k];
@@ -251,12 +259,12 @@
   const bedre = (a, b, uke) => { const n = (x) => x.st.filter(Boolean).length; return !b || n(a) > n(b) || (n(a) === n(b) && (uke ? sumUke(a) < sumUke(b) : a.t < b.t - 1e-4)); };
   // Legger framgangen i koden sammen med den som er her. Det beste fra begge beholdes, så ingenting går tapt.
   function slaaSammen(beste, h, inn) {
-    for (const [id, g] of Object.entries(inn.beste)) { const e = beste[id], kry = Math.max(g.kry, e?.kry || 0); if (bedre(g, e, erUke(id))) beste[id] = { ...g, kry }; else e.kry = kry; }
+    for (const [id, g] of Object.entries(inn.beste)) { const e = beste[id]; if (id === "frie" && e) { e.t = Math.max(e.t, g.t); e.brukt = Math.max(e.brukt, g.brukt); continue; } const kry = Math.max(g.kry, e?.kry || 0); if (bedre(g, e, erUke(id))) beste[id] = { ...g, kry }; else e.kry = kry; }
     for (const [v, n] of Object.entries(inn.h.okter)) h.okter[v] = Math.max(n, h.okter[v] || 0);
     h.trening = Math.max(h.trening, inn.h.trening); if (inn.h.dag > h.dag) h.dag = inn.h.dag;
     h.kjopt = ryddKjop([...h.kjopt, ...inn.h.kjopt]); Object.assign(h.valgt, inn.h.valgt);
   }
 
-  const API = { testfase: TESTFASE, OKTER, PER_OKT, LONN, STJERNEKRAV, BONUSKRAV, VERDENER, VERDEN, VARER, UTSTYR, DRAKTER, LOGG, DELER, KRAN, MOTOR, PROVER, GAVER, erUke, sumUke, vare, tom, rens, idag, lag, kode, lesKode, stjerner, bedre, slaaSammen };
+  const API = { OKTER, PER_OKT, LONN, STJERNEKRAV, BONUSKRAV, VERDENER, VERDEN, VARER, UTSTYR, DRAKTER, LOGG, DELER, KRAN, MOTOR, PROVER, GAVER, erUke, sumUke, vare, tom, rens, idag, lag, kode, lesKode, stjerner, bedre, slaaSammen };
   if (typeof module !== "undefined" && module.exports) module.exports = API; else window.DRAAPE_LAGER = API;
 })();

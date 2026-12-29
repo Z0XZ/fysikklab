@@ -18,18 +18,18 @@ for (const v of L.VERDENER) if (v.okter) {
 for (const id of Object.keys(L.BONUSKRAV)) sjekk(nr(id)?.verden === "ekstra", `bonuskravet ${id} hører ikke til et bonusbrett`);
 for (const b of BANER) if (b.verden === "ekstra") sjekk(L.BONUSKRAV[b.id], `${b.id} mangler krav`);
 
-sjekk(typeof L.testfase === "boolean", "testfase mangler"); if (L.testfase) console.log("draape-lager: MERK: TESTFASE er på, så det er ingen grense på én økt per dag");
-L.testfase = true; { const t = L.tom(), q = L.lag(BANER, maaned, t); q.fullfor("gruva"); sjekk(/Ned i gruva/.test(q.oktHindring("gruva")) && !q.oktHindring(""), "i testfasen skal det gå an å ta flere økter samme dag"); q.fullfor(""); sjekk(/i morgen/.test(q.oktHindring("")) && !/i morgen/.test(q.oktHindring("gruva")), "i testfasen skal treningen gå én gang per dag, uten å stenge øktene"); } L.testfase = false;   // resten prøver reglene som gjelder etter testfasen
+// Øktene stopper aldri på grunn av datoen, men treningen går én gang per dag
+{ const t = L.tom(), q = L.lag(BANER, maaned, t); q.fullfor("gruva"); sjekk(/Ned i gruva/.test(q.oktHindring("gruva")) && !q.oktHindring(""), "det skal gå an å ta flere økter samme dag"); q.fullfor(""); sjekk(/i morgen/.test(q.oktHindring("")) && !/i morgen/.test(q.oktHindring("gruva")), "treningen skal gå én gang per dag, uten å stenge øktene"); }
 // En ny elev: bare det første brettet er åpent. Brettene på Månen åpnes ett for ett.
 let h = L.tom(), r = L.lag(BANER, {}, h);
 sjekk(BANER.filter((b) => !r.stengt(b)).map((b) => b.id).join() === "ned", "en ny elev skal bare ha det første brettet");
 r = L.lag(BANER, klar("ned"), h); sjekk(!r.stengt(nr("fjell")) && r.stengt(nr("sjakt")), "«Over fjellet» skal åpnes etter «Rett ned»");
 sjekk(/stjerner/.test(r.oktHindring("gruva")), "med én stjerne skal ikke økta kunne startes");
-// Å lande på alle brettene på Månen er ikke nok til den første verdenen. Med to stjerner på tre av dem går det, og én økt teller per dag
+// Å lande på alle brettene på Månen er ikke nok til den første verdenen. Med to stjerner på tre av dem går det, og alle øktene kan tas samme dag
 { sjekk(/7 stjerner og har 4/.test(L.lag(BANER, maaned, h).oktHindring("stormen")), "fire stjerner skal ikke være nok"); const to = [true, true, false], b = { ...klar("ned", 0, to), ...klar("fjell", 0, to), ...klar("sjakt", 0, to), ...klar("grotte") }; r = L.lag(BANER, b, h); sjekk(r.stjerner() === 7 && !r.oktHindring("stormen"), "sju stjerner skal være nok til den første verdenen");
 const kran3 = L.KRAN.find((k) => k.verden === "stormen"), trinn = [["storm1"], ["storm2"], []];   // økt, brett, økt, brett, økt, kran
 for (let i = 0; i < L.OKTER; i++) {
-  sjekk(r.verdenApen("stormen") === i > 0 && !r.oktHindring("stormen") && r.kranStengt(kran3), `økt ${i + 1} går ikke an`); sjekk(trinn[i].every((id) => r.stengt(nr(id))), `økt ${i + 1}: brettet er åpent for tidlig`); r.fullfor("stormen"); sjekk(/i morgen/.test(r.oktHindring("gruva")) && /i morgen/.test(r.oktHindring("")), "to økter samme dag"); h.dag = "2026-01-01";
+  sjekk(r.verdenApen("stormen") === i > 0 && !r.oktHindring("stormen") && r.kranStengt(kran3), `økt ${i + 1} går ikke an`); sjekk(trinn[i].every((id) => r.stengt(nr(id))), `økt ${i + 1}: brettet er åpent for tidlig`); r.fullfor("stormen"); sjekk(!/i morgen/.test(r.oktHindring("gruva") + r.oktHindring("")), "økta stenger resten av dagen");
   for (const id of trinn[i]) { sjekk(!r.stengt(nr(id)) && /først/.test(r.oktHindring("stormen")), `økt ${i + 1} skal åpne ${id}, og neste økt skal vente på brettet`); Object.assign(b, klar(id)); }
 }
 sjekk(!r.kranStengt(kran3) && !r.verdenApen("gruva") && !r.harOkt("stormen"), "tre økter og to brett skal åpne krana, og ikke en annen verden"); for (const id of ["storm1", "storm2"]) delete b[id]; }
@@ -38,7 +38,7 @@ sjekk(r.saldo() === 6, `tre økter ga ${r.saldo()} krystaller`);
 // Kravet går alltid an å nå: mellom 55 og 75 % av stjernene på Månen og i de åpne verdenene, også når drivstoffstjernene i den siste mangler fordi utstyret ikke er kjøpt
 for (let n = 0; n < L.STJERNEKRAV.length; n++) sjekk(L.STJERNEKRAV[n] >= 0.55 * 3 * (4 + 2 * n) && L.STJERNEKRAV[n] <= 0.75 * 3 * (4 + 2 * n) && (!n || L.STJERNEKRAV[n] <= 3 * (4 + 2 * n) - 2), `stjernekravet ${L.STJERNEKRAV[n]} er for høyt`);
 // Bonusbrettene kan åpnes uten Fysikk 2-verdenene: Månen, fire verdener i Fysikk 1 og de første bonusbrettene
-sjekk(L.BONUSKRAV.ekstra1 <= 36 && L.BONUSKRAV.ekstra2 <= 39 && L.BONUSKRAV.ekstra3 <= 42, "bonuskravene er for høye");
+sjekk(L.BONUSKRAV.ekstra1 <= 36 && L.BONUSKRAV.ekstra2 <= 39 && L.BONUSKRAV.ekstra3 <= 36, "bonuskravene er for høye");
 // Treningen bruker bare oppgaver fra åpne verdener
 for (let i = 0; i < 50; i++) { const o = r.neste(""); sjekk(o.length === 3 && new Set(o).size === 3 && o.every((id) => L.VERDEN.stormen.okter.flat().includes(id)), `treningen ga ${o}`); }
 

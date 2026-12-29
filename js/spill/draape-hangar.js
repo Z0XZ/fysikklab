@@ -14,12 +14,12 @@
     // ---------- Kartet: det som står under en stengt verden, og linja øverst ----------
     function laas(v) {
       const n = h.okter[v.id] || 0, m = R.okter(v.id), krav = R.stjernekrav(), har = R.stjerner();
-      return har < krav && !n ? `<small class="gul">Krever ${krav} stjerner</small>` : `<span class="rs-prikker" role="img" aria-label="${n} av ${m} økter er gjort">${Array.from({ length: m }, (_, i) => `<i${i < n ? ' class="paa"' : ""}></i>`).join("")}</span><small class="gul">${har < krav && !n ? `Krever ${krav} stjerner` : R.oktIdag(v.id) ? "Ny økt i morgen" : `Ta økt ${n + 1} av ${m}`}</small>`;
+      return har < krav && !n ? `<small class="gul">Krever ${krav} stjerner</small>` : `<span class="rs-prikker" role="img" aria-label="${n} av ${m} økter er gjort">${Array.from({ length: m }, (_, i) => `<i${i < n ? ' class="paa"' : ""}></i>`).join("")}</span><small class="gul">Ta økt ${n + 1} av ${m}</small>`;
     }
     // Under en åpen verden: den neste økta og hva den åpner. Tom når brettet før ikke er klart, og når alle øktene er tatt.
-    const nesteOkt = (v) => (!R.harOkt(v.id) || (R.oktHindring(v.id) && !R.oktIdag(v.id)) ? "" : R.oktIdag(v.id) ? "Ny økt i morgen" : `Økt ${(h.okter[v.id] || 0) + 1} åpner ${R.oktGir(v.id)}`);
+    const nesteOkt = (v) => (!R.harOkt(v.id) || R.oktHindring(v.id) ? "" : `Økt ${(h.okter[v.id] || 0) + 1} åpner ${R.oktGir(v.id)}`);
     function visStatus() {
-      const navn = o.aapnet.includes("alt") ? "alle brettene" : o.aapnet.map((x) => (x === "krana" ? "krana" : x === "uke" ? "ukens oppdrag" : x === "motor" ? "motorrommet" : x === "lab" ? "laboratoriet" : L.VERDEN[x]?.navn || L.KRAN.find((k) => k.id === x)?.navn) || o.BANER.find((b) => b.id === x).navn).join(", ");
+      const navn = o.aapnet.includes("alt") ? "alle brettene" : o.aapnet.map((x) => (x === "krana" ? "krana" : x === "uke" ? "ukens oppdrag" : x === "frie" ? "frie oppdrag" : x === "motor" ? "motorrommet" : x === "lab" ? "laboratoriet" : L.VERDEN[x]?.navn || L.KRAN.find((k) => k.id === x)?.navn) || o.BANER.find((b) => b.id === x).navn).join(", ");
       $("rs-status").innerHTML = `<span class="rs-tall"><b>★ ${R.stjerner()}</b>/${3 * o.BANER.length} stjerner</span><span class="rs-tall is"><b>◆ ${R.funnet()}</b>/${3 * o.BANER.length} krystaller</span><span class="rs-tall" title="Gullringer"><b>◎ ${R.gullringer()}</b>/${o.BANER.length}</span><button type="button" class="rs-knapp" id="rs-til-hangar">Hangaren ${krystall(`${R.saldo()} å bruke`)}</button>`
         + `<button type="button" class="rs-knapp lys" id="rs-til-trening"${R.oktIdag() ? " disabled" : ""}>${R.oktIdag() ? R.gjort() : `Dagens trening ${krystall("+" + L.LONN)}`}</button>${navn ? `<span class="rs-aapnet">Læreren har åpnet ${navn}. Det gjelder til du lukker siden.</span>` : ""}`;
       $("rs-til-hangar").onclick = hangar; $("rs-til-trening").onclick = () => skole("");
@@ -47,7 +47,7 @@
       $("rs-sider").innerHTML = R.logg().map((l) => `<h3>${l.tittel}</h3><p>${l.tekst}</p>`).join("");
       const punkt = (d) => `<li class="${d.funnet ? "paa" : ""}"><b>${d.navn}</b> <small>${d.ombord ? "Løftet om bord med krana" : d.funnet ? "Funnet. Løft den om bord med krana." : `Klar alle brettene: ${L.VERDEN[d.verden].navn}`}</small></li>`, del = (n) => R.deler().filter((d) => d.kapittel === n).map(punkt).join("");
       $("rs-deler").innerHTML = del(1); $("rs-deler2").innerHTML = del(2); $("rs-se-hjem").hidden = !R.flyr(); $("rs-se-sorlys").hidden = !R.motte();
-      const uker = R.uker(); $("rs-uker").innerHTML = uker.length ? `<h3>Ukens oppdrag</h3><ul>${uker.map((id) => `<li>Uke ${+id.slice(4)} (20${id.slice(1, 3)}): <b>${"★".repeat(o.beste[id].kry)}</b> ${Sim.komma(L.sumUke(o.beste[id]), 2)} s</li>`).join("")}</ul>` : "";
+      const uker = R.uker(), fri = R.frie(); $("rs-uker").innerHTML = (fri.klart ? `<h3>Frie oppdrag</h3><p>${fri.klart} klart. Beste rekke: ${fri.best}.</p>` : "") + (uker.length ? `<h3>Ukens oppdrag</h3><ul>${uker.map((id) => `<li>Uke ${+id.slice(4)} (20${id.slice(1, 3)}): <b>${"★".repeat(o.beste[id].kry)}</b> ${Sim.komma(L.sumUke(o.beste[id]), 2)} s</li>`).join("")}</ul>` : "");
       $("rs-kode").value = L.kode(o.beste, h); $("rs-kode-svar").textContent = "";
     }
     function logg(hvor) { visLogg(); o.sett("logg"); $("rs-logg").scrollTop = 0; (hvor === "deler" ? $("rs-deler-tittel") : $("rs-logg-tittel")).focus({ preventScroll: hvor !== "deler" }); }
@@ -74,7 +74,7 @@
       verden = v; $("rs-skole-tittel").textContent = v ? `${L.VERDEN[v].navn}: økt ${Math.min(R.okter(v), (h.okter[v] || 0) + 1)} av ${R.okter(v)}` : "Dagens trening";
       const hinder = R.oktHindring(v); o.sett("skole"); $("rs-skole").scrollTop = 0; $("rs-skole-tittel").focus({ preventScroll: true });
       if (hinder) { $("rs-skole-om").textContent = `${hinder}${R.oktIdag(v) ? "" : " Fly flere brett, eller slå dine egne tider."}`; $("rs-steg").innerHTML = $("opg-app").innerHTML = $("rs-skole-knapper").innerHTML = ""; return; }
-      $("rs-skole-om").textContent = `${v ? `Løs ${L.PER_OKT} oppgaver, så åpner du ${R.oktGir(v)}.` : `Løs ${L.PER_OKT} oppgaver.`} Du får ${L.LONN} krystaller når økta er ferdig. ${v ? utstyrTekst(v) : ""}Se gjerne på hint. Ser du på løsningsforslaget, får du samme oppgave med nye tall.${v || L.testfase ? "" : " Treningen teller som dagens økt. Vil du heller åpne en ny verden, velger du den på kartet."}`;
+      $("rs-skole-om").textContent = `${v ? `Løs ${L.PER_OKT} oppgaver, så åpner du ${R.oktGir(v)}.` : `Løs ${L.PER_OKT} oppgaver.`} Du får ${L.LONN} krystaller når økta er ferdig. ${v ? utstyrTekst(v) : ""}Se gjerne på hint. Ser du på løsningsforslaget, får du samme oppgave med nye tall.`;
       if (!h.okt || h.okt.verden !== v || h.okt.oppg.some((q) => !OPPG.hentMal(q.id)) || nr() < 0) { h.okt = { verden: v, oppg: R.neste(v).map((id) => ({ id, fro: OPPG.nyttFro(), ok: false })) }; lagreH(); }
       oppgave();
     }
@@ -99,7 +99,7 @@
       $("rs-skole-om").textContent = `Du fikk ${L.LONN} krystaller.${n === 1 ? ` Første brett er ${gir}. Når du har klart det, åpner tre nye oppgaver ${R.oktGir(v)}.` : v && n < R.okter(v) ? ` Når du har klart brettet, åpner tre nye oppgaver ${R.oktGir(v)}.` : v ? R.okter(v) < L.OKTER ? "" : " Du finner krana om bord i Nordlys." : " I morgen kan du ta en ny."}`;
       $("opg-app").innerHTML = ""; knapper(["Til kartet", o.meny], klar ? [`Fly «${b.navn}»`, () => o.velg(b), true] : ["Til hangaren", hangar, true]); $("rs-skole-tittel").focus();
     }
-    $("rs-se-intro").onclick = o.intro; $("rs-se-hjem").onclick = o.hjem; $("rs-se-sorlys").onclick = o.sorlys; if (L.testfase) $("rs-takt").textContent = "så mange økter du vil mens spillet testes";
+    $("rs-se-intro").onclick = o.intro; $("rs-se-hjem").onclick = o.hjem; $("rs-se-sorlys").onclick = o.sorlys;
     $("rs-skole-meny").onclick = o.meny;
     return { taPaa(id) { h.valgt.drakt = id; lagreH(); kle(); }, regler: R, h, lagre: lagreH, laas, nesteOkt, visStatus, hangar, logg, skole, ut, brenner: () => prov?.gruppe === "flamme" || Math.sin(o.T.tid * 0.9) > 0.1 };
   }
