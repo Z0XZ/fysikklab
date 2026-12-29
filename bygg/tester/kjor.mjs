@@ -40,6 +40,7 @@ if (!rask && chrome) steg.push(
   ["Spillsidene i Chrome", () => kjor("Spillsidene i Chrome", "node", ["spill-nettleser.mjs"])],
   ["Siste dråpe i Chrome", () => kjor("Siste dråpe i Chrome", "node", ["draape-nettleser.mjs"])],
   ["Siste dråpe: hangaren og øktene i Chrome", () => kjor("Siste dråpe: hangaren og øktene i Chrome", "node", ["draape-hangar-nettleser.mjs"])],
+  ["Siste dråpe: stjernekartet i Chrome", () => kjor("Siste dråpe: stjernekartet i Chrome", "node", ["draape-kart-nettleser.mjs"])],
   ["Siste dråpe: krana i Chrome", () => kjor("Siste dråpe: krana i Chrome", "node", ["draape-krana-nettleser.mjs"])],
   ["Siste dråpe: ukens oppdrag i Chrome", () => kjor("Siste dråpe: ukens oppdrag i Chrome", "node", ["draape-uke-nettleser.mjs"])],
   ["Siste dråpe: flyplanen og kalkulatoren i Chrome", () => kjor("Siste dråpe: flyplanen og kalkulatoren i Chrome", "node", ["draape-plan-nettleser.mjs"])],

@@ -1,26 +1,31 @@
 // Siste dråpe: stjernekartet (der brettene velges) og rommene i Nordlys.
 //
 // Slik utvides spillet:
-//   Ny verden:  én linje i VERDENER i draape-lager.js, brettene i draape-fysikk.js og én linje i STEDER her. Trengs det mer plass, økes FLATE.kart.b.
-//   Nytt rom:   én linje i ROM her, med en tegning og hva som skjer når eleven går inn. Er skipet fullt, økes FLATE.skip.b.
-// Alle mål er i en flate på 1366 × 768 som skaleres til skjermen. Er skjermen for liten, kan flaten rulles. Lerretet tegner bildene, og knappene
-// og navnene er vanlig HTML oppå, så kartet virker med tastatur og skjermleser.
+//   Ny verden:   én linje i VERDENER i draape-lager.js, brettene i draape-fysikk.js og én linje i STEDER her.
+//   Nytt kapittel: én linje i KAPITLER her. Kartet blir så bredt som kapitlene krever.
+//   Nytt rom:    én linje i ROM her, med en tegning og hva som skjer når eleven går inn. Er skipet fullt, økes FLATE.skip.b.
+// Kartet er 768 enheter høyt og fyller høyden på skjermen. Det rulles mot høyre, ett kapittel om gangen. Rommene er i en flate på 1366 × 768.
+// Lerretet tegner bildene, og knappene og navnene er vanlig HTML oppå, så kartet virker med tastatur og skjermleser.
 (function () {
   "use strict";
-  const TAU = Math.PI * 2, L = window.DRAAPE_LAGER, FLATE = { kart: { b: 1366, h: 768 }, skip: { b: 1366, h: 768 } };
-  const NORDLYS = { x: 560, y: 392 };
+  const TAU = Math.PI * 2, L = window.DRAAPE_LAGER, FLATE = { kart: { h: 768 }, skip: { b: 1366, h: 768 } };
 
-  // type er tegningen (se KLODE og stasjon). I verdener med krav til hvert brett (bonus) står brettene på hver sin klode i punkter.
+  // x er der kapitlet begynner. ukjent er plassen til verdener som ikke er laget ennå: [x, y, r].
+  const KAPITLER = [
+    { navn: "Få Nordlys til å fly", under: "Fysikk 1", x: 0 },
+    { navn: "Leter etter Sørlys", under: "Fysikk 2", x: 1250 },
+    { navn: "Videre utover", under: "Nye verdener", x: 2500, ukjent: [[2760, 300, 60], [3060, 440, 52], [3330, 300, 56]] },
+  ];
+  const NORDLYS = [{ x: 300, y: 205 }, { x: 1395, y: 210 }];   // før og etter at skipet er reparert
+
+  // type er tegningen (se KLODE og stasjon). Bonusbrettene er ikke en verden på kartet: Hvert av dem har sin egen plass, med id-en til brettet.
   const STEDER = {
-    maanen: { x: 225, y: 535, r: 74, type: "maane" }, gruva: { x: 250, y: 215, r: 58, type: "gruve" }, rommet: { x: 655, y: 145, r: 54, type: "stasjon" },
-    stormen: { x: 905, y: 285, r: 64, type: "storm" }, magnet: { x: 680, y: 572, r: 50, type: "magnet" }, planet: { x: 965, y: 556, r: 60, type: "rust" },
-    isen: { x: 450, y: 588, r: 46, type: "isen" }, vrak: { x: 1045, y: 126, r: 52, type: "vrak" },
-    frost: { x: 372, y: 300, r: 46, type: "frost" },
-    egen: { x: 98, y: 376, r: 34, type: "egen" },   // brettbyggeren
-    frie: { x: 104, y: 126, r: 34, type: "radar" },   // frie oppdrag
-    uke: { x: 440, y: 92, r: 34, type: "komet" },   // ukens oppdrag er ikke en verden, men har sin plass på kartet
-    ekstra: { x: 1220, y: 300, r: 40, punkter: { ekstra1: [1195, 205, 40, "maane"], ekstra2: [1262, 420, 46, "nordlys"], ekstra3: [1185, 600, 38, "is"] } },
+    maanen: { x: 250, y: 430, r: 80, type: "maane" }, gruva: { x: 500, y: 250, r: 60, type: "gruve" }, stormen: { x: 745, y: 430, r: 66, type: "storm" },
+    rommet: { x: 870, y: 215, r: 54, type: "stasjon" }, isen: { x: 985, y: 455, r: 52, type: "isen" }, frost: { x: 1130, y: 270, r: 48, type: "frost" },
+    magnet: { x: 1530, y: 430, r: 58, type: "magnet" }, planet: { x: 1935, y: 440, r: 62, type: "rust" }, vrak: { x: 2340, y: 410, r: 60, type: "vrak" },
+    ekstra1: { x: 512, y: 500, r: 36, type: "maane", bonus: true }, ekstra2: { x: 1740, y: 235, r: 38, type: "nordlys", bonus: true }, ekstra3: { x: 2130, y: 225, r: 38, type: "is", bonus: true },
   };
+  const VEI = ["maanen", "gruva", "stormen", "rommet", "isen", "frost", "magnet", "ekstra2", "planet", "ekstra3", "vrak"];   // ruta er bare pynt. Eleven velger rekkefølgen selv.
   // Fargene til klodene: lys side, midten, skyggesiden og gløden. Overflata males av klode() i draape-landskap.js, og fargene her vises til den er klar.
   const KLODE = {
     maane: ["#e6eafc", "#8d94bd", "#1f2447", "150 170 230"], gruve: ["#e8b074", "#8a5428", "#26120a", "255 160 80"], storm: ["#ffeaa8", "#c39a3e", "#3d2c10", "255 220 110"],
@@ -31,9 +36,11 @@
 
   function lag(o) {   // o: { T, BANER, beste, aapnet, H (hangaren), krana(), velg(bane), gaa(modus), bane() }
     const { T, BANER, beste, H } = o, R = H.regler, G = T.tegner, { flekk, tilf } = G, $ = (id) => document.getElementById(id), brett = (v) => BANER.filter((b) => b.verden === v);
-    const lerret = document.createElement("canvas"); let c = G.c, k = 1, ox = 0, oy = 0, nokkel = "", mot = null, tid = 0, himmel = null;
+    const lerret = document.createElement("canvas"); let c = G.c, k = 1, ox = 0, oy = 0, nokkel = "", mot = null, tid = 0, himmel = null, forst = true;
     const LA = window.DRAAPE_LANDSKAP, IN = window.DRAAPE_INTERIOR, malte = {}, venter = [];   // malte: bildene av klodene. venter: de som skal males, én i hvert bilde, så kartet vises med en gang
-    const skip = { x: NORDLYS.x - 60, y: NORDLYS.y + 112, v: 0, fart: 0 };
+    const skip = { x: 0, y: 0, v: 0, fart: 0 }, flate = $("rs-meny"), nl = () => NORDLYS[R.flyr() ? 1 : 0];
+    const stedAv = (b) => { const id = String(b.id).replace(/^ny-/, ""); return b.uke || b.fritt || b.egen ? null : STEDER[b.verden] ? b.verden : STEDER[id] ? id : null; };
+    const kapAv = (x) => KAPITLER.reduce((a, q, i) => (q.x <= x ? i : a), 0), apent = (id) => (STEDER[id].bonus ? !R.stengt(BANER.find((b) => b.id === id)) : R.verdenApen(id));
 
     // ---------- Tegnehjelp (i enheter på flaten, y nedover) ----------
     const enhet = () => c.setTransform(T.px * k, 0, 0, T.px * k, ox * T.px, oy * T.px);
@@ -65,57 +72,39 @@ if (type === "rust") bane(x, y, r, dim);
       for (const s of [1, -1]) { c.save(); c.scale(s, 1); c.beginPath(); c.rect(-61, -60, 61.5, 120); c.clip(); c.drawImage(q.k, -56 + q.u[0], -q.u[3], q.u[1] - q.u[0], q.u[3] - q.u[2]); c.restore(); }
       const g = c.createLinearGradient(-50, -48, 50, 48); g.addColorStop(0.3, "rgb(6 10 32 / 0)"); g.addColorStop(1, "rgb(6 10 32 / .6)"); boks(-56, -48, 112, 96, 6, g); if (dim) for (const [a, d, e, h] of [[-56, -48, 112, 96], [-126, -45, 60, 30], [-126, 15, 60, 30], [66, -45, 60, 30], [66, 15, 60, 30]]) boks(a, d, e, h, 4, "rgb(8 12 30 / .45)"); c.restore();
     }
-    function komet(x, y, r, dim) {
-      c.save(); if (dim) c.globalAlpha = 0.45; c.globalCompositeOperation = "lighter"; for (const [b, l, f] of [[1, 4.6, "90 190 255"], [0.6, 3.6, "190 235 255"]]) { const g = c.createLinearGradient(x, y, x + l * r, y - l * r * 0.32); g.addColorStop(0, `rgb(${f} / .6)`); g.addColorStop(1, `rgb(${f} / 0)`); c.fillStyle = g; c.beginPath(); c.moveTo(x - 0.2 * r, y - b * r * 0.7); c.lineTo(x + l * r, y - l * r * 0.32); c.lineTo(x + 0.2 * r, y + b * r * 0.7); c.fill(); }
-      c.restore(); klode(x, y, r * 0.72, "is", dim);
-    }
     // Planeten med sørlys rundt polen og Sørlys foran, begge fra Blender. Skipet er mørkt til verdenen er klar.
     function vrak(x, y, r, dim) {
       const f = LA.foto("vrakplanet"), s = LA.foto(R.verdenKlar("vrak") ? "sorlys-lys" : "sorlys-mork"), q = r * 1.16; if (!f) { klode(x, y, r, "vrak", dim); return; } lys(x, y, r * 1.9, KLODE.vrak[3], dim ? 0.18 : 0.42); c.save(); c.imageSmoothingQuality = "high"; c.drawImage(f, x - q, y - q, 2 * q, 2 * q); if (dim) { c.fillStyle = "rgb(8 12 30 / .5)"; c.beginPath(); c.arc(x, y, r, 0, TAU); c.fill(); }
       if (s) { const h = r * 1.5; c.translate(x + r * 0.72, y + r * 0.42); c.rotate(0.95); if (dim) c.globalAlpha = 0.6; c.drawImage(s, -h / 4, -h / 2, h / 2, h); } c.restore();
     }
     const sted = (p, dim) => (p.type === "vrak" ? vrak(p.x, p.y, p.r, dim) : p.type === "stasjon" ? stasjon(p.x, p.y, p.r, dim) : klode(p.x, p.y, p.r, p.type, dim));
-    const kurve = (p) => [(NORDLYS.x + p.x) / 2 + (p.y - NORDLYS.y) * 0.25, (NORDLYS.y + p.y) / 2 - (p.x - NORDLYS.x) * 0.15];
-    function rute(p, farge, l, forskyv = 0) { c.strokeStyle = farge; c.lineWidth = l; c.setLineDash([3, 9]); c.lineDashOffset = forskyv; c.lineCap = "round"; c.beginPath(); c.moveTo(NORDLYS.x, NORDLYS.y); c.quadraticCurveTo(...kurve(p), p.x, p.y); c.stroke(); c.setLineDash([]); c.lineDashOffset = 0; c.lineCap = "butt"; }
-
     // ---------- Stjernekartet ----------
-    function stjernehimmel() {   // samme himmel som på Romstasjonen
+    function stjernehimmel(u = 0.5) {   // samme himmel som på Romstasjonen. u er hvor langt kartet er rullet (0–1), og himmelen flytter seg litt med.
       if (himmel?.b !== T.b || himmel.h !== T.h) himmel = { b: T.b, h: T.h, k: LA.himmel({ rom: true, topp: "#050a1c", midt: "#0b1738", bunn: "#1a1440", sky: "#3f62d0", taake: "#8a5ad0" }, T.b, T.h, flekk) };
-      c.setTransform(T.px, 0, 0, T.px, 0, 0); c.drawImage(himmel.k, -T.b * 0.125, 0, T.b * 1.25, T.h); c.fillStyle = "#fff"; for (let i = 0; i < 90; i++) { c.globalAlpha = 0.4 + 0.6 * tilf(i + 4); c.beginPath(); c.arc(tilf(i) * T.b, tilf(i + 500) * T.h, 0.5 + 1.1 * tilf(i + 900) ** 3, 0, TAU); c.fill(); } c.globalAlpha = 1; enhet();
+      c.setTransform(T.px, 0, 0, T.px, 0, 0); c.drawImage(himmel.k, -T.b * 0.25 * u, 0, T.b * 1.25, T.h); c.fillStyle = "#fff"; for (let i = 0; i < 90; i++) { c.globalAlpha = 0.4 + 0.6 * tilf(i + 4); c.beginPath(); c.arc((((tilf(i) - (u - 0.5) * (0.5 + tilf(i + 60))) % 1) + 1) % 1 * T.b, tilf(i + 500) * T.h, 0.5 + 1.1 * tilf(i + 900) ** 3, 0, TAU); c.fill(); } c.globalAlpha = 1; enhet();
     }
+    // Ruta er en myk linje gjennom stedene. Den er gul mellom to åpne steder.
+    function vei() {
+      const P = [...VEI.map((id) => [STEDER[id].x, STEDER[id].y, apent(id)]), ...KAPITLER.flatMap((q) => (q.ukjent || []).map(([x, y]) => [x, y, false]))];
+      c.lineWidth = 2.5; c.setLineDash([3, 9]); c.lineCap = "round";
+      P.forEach(([x, y, apen], i) => { if (!i) return; const [a, b, for_] = P[i - 1], m = (a + x) / 2; if (!synlig(a, x)) return; c.strokeStyle = apen && for_ ? "rgb(255 209 102 / .9)" : "rgb(150 170 220 / .42)"; c.beginPath(); c.moveTo(a, b); c.bezierCurveTo(m, b, m, y, x, y); c.stroke(); });
+      c.setLineDash([]); c.lineCap = "butt";
+    }
+    const synlig = (a, b) => (b + 160) * k + ox > 0 && (a - 160) * k + ox < T.b;
     function tegnKart() {
-      stjernehimmel(); lys(340, 270, 430, "40 190 160", 0.16); lys(850, 190, 480, "70 110 255", 0.2); lys(1090, 610, 420, "170 70 220", 0.2);
-      c.strokeStyle = "rgb(127 231 255 / .07)"; c.lineWidth = 1; for (let r = 170; r < FLATE.kart.b * 0.65; r += 130) { c.beginPath(); c.ellipse(NORDLYS.x, NORDLYS.y, r, r * 0.6, 0, 0, TAU); c.stroke(); }
-      for (const v of L.VERDENER) { const p = STEDER[v.id]; if (!p.punkter) rute(p, R.verdenApen(v.id) ? "rgb(255 209 102 / .9)" : "rgb(150 170 220 / .4)", 2.5); }
-      lys(NORDLYS.x, NORDLYS.y, 200, "90 160 255", 0.45); c.save(); c.translate(NORDLYS.x, NORDLYS.y); c.scale(1.75, -1.75); window.DRAAPE_INTRO.nordlys({ c, flekk }, 0, 0, 0.08, { tid: 1, motor: R.flyr() ? 1 : 0, lys: 0.9, hull: !R.verdenKlar("gruva"), luke: 1 }); c.restore();
-      { const p = STEDER.uke; komet(p.x, p.y, p.r, !!R.ukeStengt()); }
-      tegnebrett(STEDER.egen, byggStengt());
-      for (const v of L.VERDENER) {
-        const p = STEDER[v.id]; if (!p.punkter) { const apen = R.verdenApen(v.id); sted(p, !apen); if (!apen && !brett(v.id).some((b) => !R.stengt(b))) laas(p.x, p.y, 20); continue; }
-        for (const b of brett(v.id)) { const [x, y, r, type] = p.punkter[b.id]; if (!R.stengt(b)) { klode(x, y, r, type); continue; } c.setLineDash([5, 7]); c.strokeStyle = "rgb(150 170 220 / .55)"; c.lineWidth = 2; c.fillStyle = "rgb(20 28 60 / .6)"; c.beginPath(); c.arc(x, y, r, 0, TAU); c.fill(); c.stroke(); c.setLineDash([]); }
-      }
+      stjernehimmel(Math.min(1, Math.max(0, -ox / Math.max(1, bredde * k - T.b))));
+      for (const [x, y, r, f, a] of [[340, 270, 430, "40 190 160", 0.16], [900, 190, 480, "70 110 255", 0.18], [1560, 560, 480, "60 220 170", 0.13], [2020, 230, 460, "210 90 110", 0.14], [2400, 520, 420, "60 170 200", 0.16], [3060, 330, 560, "170 70 220", 0.2]]) if (synlig(x - r, x + r)) lys(x, y, r, f, a);
+      vei();
+      const N = nl(); if (synlig(N.x, N.x)) { lys(N.x, N.y, 190, "90 160 255", 0.45); c.save(); c.translate(N.x, N.y); c.scale(1.75, -1.75); window.DRAAPE_INTRO.nordlys({ c, flekk }, 0, 0, 0.08, { tid: 1, motor: R.flyr() ? 1 : 0, lys: 0.9, hull: !R.verdenKlar("gruva"), luke: 1 }); c.restore(); }
+      for (const [id, p] of Object.entries(STEDER)) { if (!synlig(p.x, p.x)) continue; const apen = apent(id); sted(p, !apen); if (!apen && (p.bonus || !brett(id).some((b) => !R.stengt(b)))) laas(p.x, p.y, p.bonus ? 14 : 20); }
+      for (const [x, y, r] of KAPITLER.flatMap((q) => q.ukjent || [])) { if (!synlig(x, x)) continue; c.setLineDash([5, 7]); c.strokeStyle = "rgb(150 170 220 / .55)"; c.lineWidth = 2; c.fillStyle = "rgb(20 28 60 / .6)"; c.beginPath(); c.arc(x, y, r, 0, TAU); c.fill(); c.stroke(); c.setLineDash([]); c.fillStyle = "#aebce6"; c.font = "700 30px system-ui, sans-serif"; c.textAlign = "center"; c.textBaseline = "middle"; c.fillText("?", x, y + 2); }
     }
-    // Brettbyggeren: et landskap av lys, som en arbeidstegning
     const byggStengt = () => (R.ukeStengt() && !o.egne() && !o.aapnet.includes("alt") ? "Klar «Rett ned» først" : "");
-    function tegnebrett({ x, y, r }, stengt) {
-      c.save(); c.translate(x, y); c.globalAlpha = stengt ? 0.45 : 1; if (!stengt) lys(0, 0, r * 2, "90 200 255", 0.35); c.beginPath(); c.arc(0, 0, r, 0, TAU); c.fillStyle = "rgb(10 34 74 / .92)"; c.fill(); c.save(); c.clip();
-      c.strokeStyle = "rgb(127 231 255 / .28)"; c.lineWidth = 1; for (let i = -30; i <= 30; i += 10) { c.beginPath(); c.moveTo(i, -r); c.lineTo(i, r); c.moveTo(-r, i); c.lineTo(r, i); c.stroke(); }
-      c.beginPath(); [[-36, 6], [-26, 14], [-18, 14], [-9, -2], [-2, -8], [6, 4], [11, 16], [26, 16], [36, 2], [36, 40], [-36, 40]].forEach(([a, b], i) => (i ? c.lineTo(a, b) : c.moveTo(a, b))); c.closePath(); c.fillStyle = "rgb(127 231 255 / .22)"; c.fill(); c.strokeStyle = "#9bf0ff"; c.lineWidth = 2; c.stroke(); c.fillStyle = "#ffcd5a"; c.fillRect(12, 14, 13, 3);
-      c.setLineDash([3, 3]); c.strokeStyle = "#ffd166"; c.lineWidth = 1.6; c.beginPath(); c.moveTo(-22, 8); c.quadraticCurveTo(-4, -40, 17, 11); c.stroke(); c.restore(); c.setLineDash([6, 4]); c.strokeStyle = "rgb(155 240 255 / .9)"; c.lineWidth = 2; c.beginPath(); c.arc(0, 0, r, 0, TAU); c.stroke(); c.setLineDash([]); c.restore();
-    }
-    // Frie oppdrag: en radar som finner nye mål hele tida
-    function radar({ x, y, r }, stengt, rolig) {
-      const v = stengt || rolig ? 0.6 : tid * 0.9; c.save(); c.translate(x, y); c.globalAlpha = stengt ? 0.45 : 1; if (!stengt) lys(0, 0, r * 2, "80 255 170", 0.3); c.beginPath(); c.arc(0, 0, r, 0, TAU); c.fillStyle = "rgb(6 40 34 / .94)"; c.fill(); c.save(); c.clip();
-      const g = c.createConicGradient(v, 0, 0); g.addColorStop(0, "rgb(110 255 190 / 0)"); g.addColorStop(0.78, "rgb(110 255 190 / 0)"); g.addColorStop(1, "rgb(110 255 190 / .6)"); c.fillStyle = g; c.fillRect(-r, -r, 2 * r, 2 * r);
-      c.strokeStyle = "rgb(120 255 200 / .32)"; c.lineWidth = 1; for (const q of [0.33, 0.66]) { c.beginPath(); c.arc(0, 0, r * q, 0, TAU); c.stroke(); } c.beginPath(); c.moveTo(-r, 0); c.lineTo(r, 0); c.moveTo(0, -r); c.lineTo(0, r); c.stroke();
-      for (const [a, d, s] of [[0.7, 0.5, 2.6], [2.5, 0.72, 2.2], [4.1, 0.42, 2], [5.3, 0.78, 2.8]]) { const siden = (((v - a) % TAU) + TAU) % TAU; c.fillStyle = `rgb(255 214 110 / ${stengt ? 0.5 : Math.max(0.15, 1 - siden / 5)})`; c.beginPath(); c.arc(Math.cos(a) * d * r, Math.sin(a) * d * r, s, 0, TAU); c.fill(); }
-      c.restore(); c.strokeStyle = "rgb(130 255 205 / .9)"; c.lineWidth = 2; c.beginPath(); c.arc(0, 0, r, 0, TAU); c.stroke(); c.restore();
-    }
     // Der Dråpen venter ved et sted
-    const ved = (v) => { const p = STEDER[v]; return p ? [p.x + p.r + 34, p.y - p.r * 0.75] : [NORDLYS.x - 60, NORDLYS.y + 112]; };
+    const ved = (v) => { const p = STEDER[v]; return p ? [p.x + p.r + 34, p.y - p.r * 0.75] : [nl().x + 128, nl().y - 26]; };
     function flytt(dt, rolig) {
       const [x, y] = ved(mot), dx = x - skip.x, dy = y - skip.y, d = Math.hypot(dx, dy);
-      if (rolig || d < 1) { skip.x = x; skip.y = y; skip.fart = 0; } else { const f = Math.min(d, Math.min(520, 60 + d * 3) * dt); skip.x += (dx / d) * f; skip.y += (dy / d) * f; skip.fart = d; }
+      if (rolig || d < 1 || forst) { forst = false; skip.x = x; skip.y = y; skip.fart = 0; } else { const f = Math.min(d, Math.min(520, 60 + d * 3) * dt); skip.x += (dx / d) * f; skip.y += (dy / d) * f; skip.fart = d; }
       const vil = skip.fart > 45 ? (Math.atan2(dx, -dy) * 180) / Math.PI : 0, a = ((vil - skip.v + 540) % 360) - 180; skip.v += a * Math.min(1, dt * 9);
     }
 
@@ -138,7 +127,7 @@ if (type === "rust") bane(x, y, r, dim);
       { id: "logg", navn: "Loggboka", x: 708, y: 386, b: 235, h: 190, under: () => `${R.logg().length} av ${L.LOGG.length} sider`, inn: () => H.logg(), tegn(x, y) { IN.bibliotek(c, flekk, x, y); } },
       { id: "broa", navn: "Broa", x: 962, y: 190, b: 320, h: 390, under: () => "Til stjernekartet", inn: () => o.gaa("meny"),
         form() { c.beginPath(); c.moveTo(962, 190); c.quadraticCurveTo(1180, 205, 1282, 382); c.quadraticCurveTo(1180, 565, 962, 580); c.closePath(); },
-        tegn() { c.fillStyle = "#0a1434"; c.fillRect(962, 190, 320, 390); for (let i = 0; i < 60; i++) { c.fillStyle = "rgb(255 255 255 / .7)"; c.fillRect(962 + 320 * tilf(i + 2), 190 + 390 * tilf(i + 99), 1.6, 1.6); } for (const v of L.VERDENER) { const p = STEDER[v.id]; if (!p.punkter) sted({ ...p, x: 975 + p.x * 0.235, y: 248 + p.y * 0.36, r: p.r * 0.36 }, !R.verdenApen(v.id)); } IN.bro(c, flekk); } },
+        tegn() { c.fillStyle = "#0a1434"; c.fillRect(962, 190, 320, 390); for (let i = 0; i < 60; i++) { c.fillStyle = "rgb(255 255 255 / .7)"; c.fillRect(962 + 320 * tilf(i + 2), 190 + 390 * tilf(i + 99), 1.6, 1.6); } const kap = KAPITLER[kapAv(nl().x)].x; for (const [id, p] of Object.entries(STEDER)) if (kapAv(p.x) === kapAv(kap) && !p.bonus) sted({ ...p, x: 975 + (p.x - kap) * 0.235, y: 248 + p.y * 0.36, r: p.r * 0.36 }, !R.verdenApen(id)); IN.bro(c, flekk); } },
     ];
     function tegnSkip() {
       stjernehimmel(); lys(1090, 150, 420, "70 110 255", 0.2); klode(1190, 700, 210, "maane"); c.lineJoin = "round"; const gr = (x0, y0, x1, y1, ...f) => { const g = c.createLinearGradient(x0, y0, x1, y1); f.forEach((q, i) => g.addColorStop(i / (f.length - 1), q)); return g; };
@@ -158,53 +147,96 @@ if (type === "rust") bane(x, y, r, dim);
     }
 
     // ---------- Bildet. Alt som står stille, tegnes én gang og kopieres. ----------
-    function maal(flate, id) {
-      const f = FLATE[flate], passer = Math.min(T.b / f.b, T.h / f.h); k = passer >= 0.7 ? passer : Math.max(0.75, Math.min(1, T.h / f.h));
-      const e = $(id); if (e.style.getPropertyValue("--k") !== String(k)) e.style.setProperty("--k", k); const r = e.getBoundingClientRect(), s = T.lerret.getBoundingClientRect(); ox = r.left - s.left; oy = r.top - s.top;
+    // Kartet fyller høyden og er så bredt at det siste kapitlet kan stå helt til venstre. Rommene skal få plass på skjermen.
+    let bredde = 0; const utsnitt = () => flate.clientWidth / k, maks = () => flate.scrollWidth - flate.clientWidth;
+    function maal(kart) {
+      const f = FLATE.skip, passer = Math.min(T.b / f.b, T.h / f.h), e = $(kart ? "rs-baner" : "rs-rom"), for_ = kart && +e.style.getPropertyValue("--k"), venstre = flate.scrollLeft;
+      k = kart ? Math.max(0.62, flate.clientHeight / FLATE.kart.h) : passer >= 0.7 ? passer : Math.max(0.75, Math.min(1, T.h / f.h)); if (e.style.getPropertyValue("--k") !== String(k)) e.style.setProperty("--k", k);
+      if (kart) { const siste = KAPITLER.at(-1), b = Math.round(Math.max(siste.x + T.b / k, ...(siste.ukjent || []).map(([x, , r]) => x + r + 90))); if (b !== bredde) { bredde = b; e.style.setProperty("--b", b); } if (for_ && for_ !== k) { flate.scrollLeft = (venstre * k) / for_; til = null; } }
+      const r = e.getBoundingClientRect(), s = T.lerret.getBoundingClientRect(); ox = r.left - s.left; oy = r.top - s.top;
+    }
+
+    // ---------- Rullingen. Den går i takt med tegningen, så klodene og knappene følger hverandre. ----------
+    let til = null, naa = 0, tempo = 7, vist = -1;   // til: dit kartet er på vei (piksler)
+    const rull = (x, t = 7) => { if (til === null) naa = flate.scrollLeft; til = Math.max(0, Math.min(x, maks())); tempo = t; };
+    function rullVidere(dt, rolig) {
+      if (til !== null) { naa += (til - naa) * (rolig ? 1 : 1 - Math.exp(-dt * tempo)); if (Math.abs(til - naa) < 0.6) { naa = til; til = null; } flate.scrollLeft = naa; }
+      const x = flate.scrollLeft, n = x >= maks() - 3 ? KAPITLER.length - 1 : kapAv(x / k + utsnitt() / 2); $("rs-kart-v").hidden = x < 4; $("rs-kart-h").hidden = x >= maks() - 3;
+      if (n !== vist) { vist = n; $("rs-kap").querySelectorAll("button").forEach((b, i) => b.setAttribute("aria-current", i === n)); }
+    }
+    // Ett steg: til resten av kapitlet hvis det ikke får plass på skjermen, ellers til neste kapittel
+    function steg(r) {
+      const p = (til ?? flate.scrollLeft) / k, b = utsnitt(), langt = Math.max(b - 100, b * 0.7);
+      if (r < 0) { rull(Math.max(KAPITLER.findLast((q) => q.x < p - 10)?.x ?? 0, p - langt) * k); return; }
+      const n = KAPITLER.find((q) => q.x > p + 10)?.x ?? bredde; rull((n - b > p + 60 ? Math.min(p + langt, n - b + (n < bredde ? 70 : 0)) : n) * k);
     }
     function tegn(dt, modus, rolig) {
-      const kart = modus === "meny" || modus === "skole"; tid += dt; if (modus === "meny" || modus === "skip") maal(kart ? "kart" : "skip", kart ? "rs-baner" : "rs-rom");
+      const kart = modus === "meny" || modus === "skole"; tid += dt; if (modus === "meny" || modus === "skip") maal(kart); if (modus === "meny") { rullVidere(dt, rolig); ox = -flate.scrollLeft; }
       const ny = venter.shift(); if (ny) { malte[ny.id] = LA.klode(ny.type, KLODE[ny.type][3].split(" ").map(Number), ny.N); nokkel = ""; }
-      const n = [kart, k, ox, oy, T.b, T.h, T.px, BANER.map((b) => (R.stengt(b) ? 0 : beste[b.id] ? 2 : 1)).join(""), R.deler().map((d) => +d.funnet).join(""), o.motorPaa(), R.ukeStengt(), byggStengt(), !!LA.foto("vrakplanet"), !!LA.foto("sorlys-mork"), !!LA.foto("sorlys-lys")].join();
+      const n = [kart, k, ox, oy, T.b, T.h, T.px, BANER.map((b) => (R.stengt(b) ? 0 : beste[b.id] ? 2 : 1)).join(""), R.deler().map((d) => +d.funnet).join(""), o.motorPaa(), R.flyr(), R.verdenKlar("vrak"), !!LA.foto("vrakplanet"), !!LA.foto("sorlys-mork"), !!LA.foto("sorlys-lys")].join();
       if (n !== nokkel) { nokkel = n; lerret.width = T.lerret.width; lerret.height = T.lerret.height; c = lerret.getContext("2d"); (kart ? tegnKart : tegnSkip)(); c = G.c; }
       c.setTransform(1, 0, 0, 1, 0, 0); c.globalAlpha = 1; c.globalCompositeOperation = "source-over"; c.drawImage(lerret, 0, 0); enhet();
-      if (kart) { flytt(dt, rolig); enhet(); radar(STEDER.frie, R.frieStengt(), rolig); const p = STEDER[mot]; if (p && !p.punkter && !["uke", "egen", "frie"].includes(mot) && !rolig) rute(p, "rgb(255 236 170 / .9)", 3, -tid * 30); draapen(skip.x, skip.y + (rolig ? 0 : 3 * Math.sin(tid * 1.7)), 4.6, skip.v, skip.fart > 45); }
+      if (kart) { flytt(dt, rolig); if (synlig(skip.x, skip.x)) draapen(skip.x, skip.y + (rolig ? 0 : 3 * Math.sin(tid * 1.7)), 4.6, skip.v, skip.fart > 45); }
       else { for (const r of ROM) r.etter?.(); morke(rolig); }
-      const v = c.createRadialGradient(FLATE.kart.b / 2, 384, 420, FLATE.kart.b / 2, 384, 900); v.addColorStop(0, "rgb(2 4 14 / 0)"); v.addColorStop(1, "rgb(2 4 14 / .6)"); c.setTransform(T.px * k, 0, 0, T.px * k, ox * T.px, oy * T.px); c.fillStyle = v; c.fillRect(-ox / k, -oy / k, T.b / k, T.h / k);
+      const m = kart ? T.b / 2 / k - ox / k : FLATE.skip.b / 2, v = c.createRadialGradient(m, 384, 420, m, 384, Math.max(900, T.b / k * 0.62)); v.addColorStop(0, "rgb(2 4 14 / 0)"); v.addColorStop(1, "rgb(2 4 14 / .6)"); c.setTransform(T.px * k, 0, 0, T.px * k, ox * T.px, oy * T.px); c.fillStyle = v; c.fillRect(-ox / k, -oy / k, T.b / k, T.h / k);
     }
 
     // ---------- Knappene og navnene ----------
     const antall = (st) => (st || []).filter(Boolean).length, pos = (x, y, r) => `style="--x:${Math.round(x)};--y:${Math.round(y)}${r ? `;--r:${r}` : ""}"`, tall = (x) => Sim.komma(x, 1);
     function node(b, x, y, neste) {
       const g = beste[b.id], st = R.stengt(b), i = BANER.indexOf(b), n = antall(g?.st), om = st || (g ? `${tall(g.t)} s · ${tall(g.brukt)} s gass · ${g.kry || 0}/3 krystaller${R.gull(b.id) ? " · Gullring!" : R.prove(b.id) ? " · regneprøven er bestått" : " · regneprøven gjenstår"}` : "Ikke klart ennå"), okt = st.startsWith("Ta økt") && !R.oktIdag(b.verden);
-      return `<div class="rs-node${neste || okt ? " neste" : ""}${R.gull(b.id) ? " gull" : R.solv(b.id) ? " solv" : ""}" ${pos(x, y)}><button type="button" ${okt ? `data-okt="${b.verden}"` : `data-i="${i}"`} aria-label="${i + 1}. ${b.navn}. ${g ? `${n} av 3 stjerner. ` : ""}${om}"${st && !okt ? " disabled" : ""}>${st && b.verden === "ekstra" ? "?" : i + 1}</button>${st ? "" : `<span class="rs-st" aria-hidden="true">${[0, 1, 2].map((q) => (g?.st[q] ? "★" : "<i>★</i>")).join("")}</span>${g ? `<span class="rs-kb${g.kry === 3 ? " alle" : ""}" aria-hidden="true">◆${g.kry || 0}</span>` : ""}`}<span class="rs-lapp" aria-hidden="true"><b>${b.navn}</b>${neste && !R.stjerner() && !o.aapnet.length && !i ? "Begynn her" : om}</span></div>`;
+      return `<div class="rs-node${neste || okt ? " neste" : ""}${R.gull(b.id) ? " gull" : R.solv(b.id) ? " solv" : ""}" ${pos(x, y)}><button type="button" ${okt ? `data-okt="${b.verden}"` : `data-i="${i}"`} aria-label="${i + 1}. ${b.navn}. ${g ? `${n} av 3 stjerner. ` : ""}${om}"${st && !okt ? " disabled" : ""}>${i + 1}</button>${st ? "" : `<span class="rs-st" aria-hidden="true">${[0, 1, 2].map((q) => (g?.st[q] ? "★" : "<i>★</i>")).join("")}</span>${g ? `<span class="rs-kb${g.kry === 3 ? " alle" : ""}" aria-hidden="true">◆${g.kry || 0}</span>` : ""}`}<span class="rs-lapp" aria-hidden="true"><b>${b.navn}</b>${neste && !R.stjerner() && !o.aapnet.length && !i ? "Begynn her" : om}</span></div>`;
     }
     function visKart() {
-      let ut = `<button type="button" class="rs-nordlys" id="rs-ombord" ${pos(NORDLYS.x, NORDLYS.y)}><span class="rs-navn"><b>Nordlys</b><small>Gå om bord</small></span></button>`;
-      { const u = DRAAPE_UKE.uke(), p = STEDER.uke, g = beste[u.id], las = R.ukeStengt(), under = las || (g ? `${[0, 1, 2].map((i) => (g.st[i] ? "★" : "☆")).join("")} ${Sim.komma(L.sumUke(g), 2)} s` : "Nytt: ◆ +3");
-        ut += `<div data-sted="uke"><button type="button" class="rs-klode rs-uke" data-uke="1" ${pos(p.x, p.y, p.r)}${las ? " disabled" : ""}><span class="rs-navn tett"><b>Ukens oppdrag</b><small>Uke ${u.nr}: ${DRAAPE_UKE.navn(u)}</small><small class="gul">${under}</small></span></button></div>`; }
-      { const p = STEDER.frie, las = R.frieStengt(), g = R.frie(); ut += `<div data-sted="frie"><button type="button" class="rs-klode rs-uke" data-fritt="1" ${pos(p.x, p.y, p.r)}${las ? " disabled" : ""}><span class="rs-navn tett"><b>Frie oppdrag</b><small>${g.klart ? `${g.klart} klart · beste rekke ${g.best}` : "Nye tall hver gang"}</small><small class="gul">${las || "Hvert oppdrag: ◆ +1"}</small></span></button></div>`; }
-      { const p = STEDER.egen, las = byggStengt(); ut += `<div data-sted="egen"><button type="button" class="rs-klode rs-uke" data-bygg="1" ${pos(p.x, p.y, p.r)}${las ? " disabled" : ""}><span class="rs-navn tett"><b>Brettbyggeren</b><small>${las || (o.beryktet() ? "Du har fått en belønning!" : "Lag brett og del dem")}</small></span></button></div>`; }
+      const N = nl(); let ut = `<button type="button" class="rs-nordlys" data-nordlys="1" ${pos(N.x, N.y)}><span class="rs-navn"><b>Nordlys</b><small>${deler()}</small></span></button>`;
+      const linje = (id, tekst, las) => { const q = $(id); q.querySelector("small").textContent = las || tekst; q.disabled = !!las; };
+      { const u = DRAAPE_UKE.uke(), g = beste[u.id], las = R.ukeStengt(); linje("rs-ukens", `Uke ${u.nr} · ${g ? `${[0, 1, 2].map((i) => (g.st[i] ? "★" : "☆")).join("")} ${Sim.komma(L.sumUke(g), 2)} s` : "Nytt: ◆ +3"}`, las); $("rs-ukens").title = `Uke ${u.nr}: ${DRAAPE_UKE.navn(u)}`; }
+      { const g = R.frie(); linje("rs-frie", g.klart ? `${g.klart} klart · beste rekke ${g.best}` : "◆ +1 for hvert", R.frieStengt()); }
+      linje("rs-egne", o.beryktet() ? "Du har fått en belønning!" : "Lag brett og del dem", byggStengt()); $("rs-egne").classList.toggle("nytt", !!o.beryktet());
+      const stjernerI = (alle) => alle.reduce((a, b) => a + antall(beste[b.id]?.st), 0);
+      $("rs-kap").innerHTML = KAPITLER.map((q, i) => { const alle = BANER.filter((b) => STEDER[stedAv(b)] && kapAv(STEDER[stedAv(b)].x) === i); return `<button type="button" data-kap="${i}"><b><i>${i + 1}</i> ${q.navn}</b><small>${q.under}${alle.length ? ` · ★ ${stjernerI(alle)}/${3 * alle.length}` : ""}</small></button>`; }).join(""); vist = -1;
       for (const v of L.VERDENER) {
         const p = STEDER[v.id], alle = brett(v.id), apen = R.verdenApen(v.id), synlige = apen ? alle : alle.filter((b) => !R.stengt(b)), neste = alle.find((b) => !R.stengt(b) && !beste[b.id]);
-        if (p.punkter) { ut += `<div role="group" aria-label="${v.navn}" data-sted="${v.id}"><div class="rs-navn fri" ${pos(1262, 305)}><b>${v.navn}</b><small>${v.om}</small></div>${alle.map((b) => node(b, p.punkter[b.id][0], p.punkter[b.id][1], b === neste)).join("")}</div>`; continue; }
-        const navn = `<b>${v.navn}</b><small>${v.om}${v.fag === "f2" ? " · Fysikk 2" : ""}</small>${apen ? `<small class="gul">★ ${alle.reduce((a, b) => a + antall(beste[b.id]?.st), 0)}/${3 * alle.length} <span class="rs-kr">◆ ${alle.reduce((a, b) => a + (beste[b.id]?.kry || 0), 0)}/${3 * alle.length}</span></small>` : H.laas(v)}${R.manglerUtstyr(v).map((u) => `<small>Utstyr: ${u.navn.toLowerCase()}</small>`).join("")}`;
+        if (!p) {   // bonusbrettene
+          for (const b of alle) { const q = STEDER[b.id], st = R.stengt(b), g = beste[b.id]; ut += `<div role="group" aria-label="${b.navn}, bonusbrett" data-sted="${b.id}"><div class="rs-klode" ${pos(q.x, q.y, q.r)}><span class="rs-navn${st ? " tett" : ""}"><b>${b.navn}</b><small>Bonusbrett</small><small class="gul">${st || `★ ${antall(g?.st)}/3 <span class="rs-kr">◆ ${g?.kry || 0}/3</span>`}</small></span></div>${st ? "" : node(b, q.x, q.y + q.r * 1.12, b === neste)}</div>`; }
+          continue;
+        }
+        const navn = `<b>${v.navn}</b><small>${v.om}</small>${apen ? `<small class="gul">★ ${stjernerI(alle)}/${3 * alle.length} <span class="rs-kr">◆ ${alle.reduce((a, b) => a + (beste[b.id]?.kry || 0), 0)}/${3 * alle.length}</span></small>` : H.laas(v)}${R.manglerUtstyr(v).map((u) => `<small>Utstyr: ${u.navn.toLowerCase()}</small>`).join("")}`;
         const nr = synlige.map((b, i) => { const a = Math.PI * (0.5 - 0.29 * (i - (synlige.length - 1) / 2)); return node(b, p.x + Math.cos(a) * p.r * 1.12, p.y + Math.sin(a) * p.r * 1.12, b === neste); }).join("");
         ut += `<div role="group" aria-label="${v.navn}" data-sted="${v.id}">${apen ? (H.nesteOkt(v) && !R.oktIdag(v.id) ? `<button type="button" class="rs-klode rs-laas" data-okt="${v.id}" ${pos(p.x, p.y, p.r)}><span class="rs-navn">${navn}<small class="gul">${H.nesteOkt(v)}</small></span></button>` : `<div class="rs-klode" ${pos(p.x, p.y, p.r)}><span class="rs-navn">${navn}${H.nesteOkt(v) ? `<small>${H.nesteOkt(v)}</small>` : ""}</span></div>`) : `<button type="button" class="rs-klode rs-laas" data-verden="${v.id}" ${pos(p.x, p.y, p.r)}><span class="rs-navn${synlige.length ? "" : " tett"}">${navn}</span></button>`}${nr}</div>`;
       }
-      $("rs-baner").innerHTML = ut; $("rs-ombord").onclick = () => o.gaa("skip"); H.visStatus();
-      mot = beste[o.bane().id] || o.bane() !== BANER[0] ? (o.bane().uke ? "uke" : o.bane().fritt ? "frie" : o.bane().verden) : null;
+      for (const [x, y, r] of KAPITLER.flatMap((q) => q.ukjent || [])) ut += `<div class="rs-klode" ${pos(x, y, r)}><span class="rs-navn tett"><b>Ukjent</b><small>Ikke kartlagt ennå</small></span></div>`;
+      $("rs-baner").innerHTML = ut; H.visStatus();
+      const lagret = o.sist(); mot = STEDER[lagret] ? lagret : lagret || !R.stjerner() ? null : stedAv(BANER.find((b) => !R.stengt(b) && !beste[b.id]) || BANER[0]);
     }
     function visSkip() {
       $("rs-rom").innerHTML = ROM.map((r) => `<button type="button" class="rs-ett-rom${r.form ? " broa" : ""}" data-rom="${r.id}" style="--x:${r.x};--y:${r.y};--b:${r.b};--h:${r.h}"${r.inn ? "" : " disabled"}><b>${r.navn}</b><small>${r.under()}</small></button>`).join(""); H.visStatus();
     }
-    // Er kartet større enn skjermen, rulles det til stedet der eleven var sist
-    function finnFram() { maal("kart", "rs-baner"); const m = $("rs-meny"), p = STEDER[mot] || NORDLYS; m.scrollLeft = p.x * k - m.clientWidth / 2; m.scrollTop = p.y * k - m.clientHeight / 2; }
+    // Kartet åpnes i kapitlet der eleven var sist. Gir knappen som skal ha fokus: neste brett i det kapitlet hvis det finnes.
+    function finnFram() {
+      maal(true); const p = STEDER[mot] || nl(), i = kapAv(p.x), x = KAPITLER[i].x, b = utsnitt(), n = KAPITLER[i + 1]?.x ?? bredde; til = null;
+      flate.scrollLeft = (p.x + 130 > x + b ? Math.max(x, Math.min(p.x - b / 2, n - b + 70)) : x) * k; flate.scrollTop = p.y * k - flate.clientHeight / 2;
+      const her = (e) => { const q = STEDER[e.closest("[data-sted]")?.dataset.sted]; return q && kapAv(q.x) === i; }, alle = (s) => [...$("rs-baner").querySelectorAll(s)]; return alle(".neste button").find(her) || alle("[data-i]:not(:disabled)").find(her) || alle("[data-i]")[0];
+    }
+    const husk = (b) => { const v = stedAv(b); if (v) o.husk(v); };
     const hvor = (e) => { const v = e.target.closest?.("[data-sted]")?.dataset.sted; if (v) mot = v; };
     $("rs-baner").addEventListener("pointerover", hvor); $("rs-baner").addEventListener("focusin", hvor);
-    $("rs-baner").addEventListener("click", (e) => { const b = e.target.closest("button"); if (b?.dataset.uke) o.velg(DRAAPE_UKE.bane()); else if (b?.dataset.bygg) o.bygg(); else if (b?.dataset.fritt) o.fritt(); else if (b?.dataset.verden || b?.dataset.okt) H.skole(b.dataset.verden || b.dataset.okt); else if (b?.dataset.i) o.velg(BANER[+b.dataset.i]); });
+    const trykk = (e) => { const b = e.target.closest("button"), d = b?.dataset; if (!d) return; if (d.nordlys) o.gaa("skip"); else if (d.uke) o.velg(DRAAPE_UKE.bane()); else if (d.bygg) o.bygg(); else if (d.fritt) o.fritt(); else if (d.verden || d.okt) H.skole(d.verden || d.okt); else if (d.i) o.velg(BANER[+d.i]); };
+    $("rs-baner").addEventListener("click", trykk); $("rs-rad").addEventListener("click", trykk);
+    $("rs-kap").addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) rull(KAPITLER[+b.dataset.kap].x * k); });
+    $("rs-kart-v").addEventListener("click", () => steg(-1)); $("rs-kart-h").addEventListener("click", () => steg(1));
+    // Hjulet ruller sidelengs. Er vinduet så lavt at kartet er høyere enn det, ruller hjulet opp og ned som vanlig.
+    flate.addEventListener("wheel", (e) => { if (e.ctrlKey) return; const ned = Math.abs(e.deltaY) > Math.abs(e.deltaX); if (ned && !e.shiftKey && flate.scrollHeight > flate.clientHeight + 2) return; e.preventDefault(); rull((til ?? flate.scrollLeft) + (ned ? e.deltaY : e.deltaX) * (e.deltaMode ? 32 : 1.3), 16); }, { passive: false });
+    // Kartet kan også dras med musa, og da skal ikke knappen under musa trykkes
+    let drag = null, dratt = false;
+    flate.addEventListener("pointerdown", (e) => { dratt = false; if (e.pointerType === "mouse" && e.button === 0) drag = [e.clientX, flate.scrollLeft, e.clientY, flate.scrollTop]; });
+    addEventListener("pointermove", (e) => { if (!drag) return; if (!e.buttons) { drag = null; flate.classList.remove("drar"); return; } if (!dratt && Math.abs(e.clientX - drag[0]) < 7) return; dratt = true; til = null; flate.classList.add("drar"); flate.scrollLeft = drag[1] - (e.clientX - drag[0]); flate.scrollTop = drag[3] - (e.clientY - drag[2]); });
+    addEventListener("pointerup", () => { drag = null; flate.classList.remove("drar"); });
+    flate.addEventListener("click", (e) => { if (dratt) { e.stopPropagation(); e.preventDefault(); dratt = false; } }, true);
+    flate.addEventListener("touchstart", () => { til = null; }, { passive: true });
+    { const q = $("rs-ikon").getContext("2d"); q.setTransform(1.36, 0, 0, -1.36, 80, 34); window.DRAAPE_INTRO.nordlys({ c: q, flekk }, 0, 0, 0.08, { tid: 1, motor: 0, lys: 0.9, hull: false, luke: 1 }); }
     $("rs-rom").addEventListener("click", (e) => { const r = ROM.find((q) => q.id === e.target.closest("button")?.dataset.rom); r?.inn?.(); });
-    return { tegn, visKart, visSkip, finnFram, vekk, ROM };
+    return { tegn, visKart, visSkip, finnFram, steg, husk, vekk, ROM };
   }
-  window.DRAAPE_KART = { lag, STEDER, FLATE };
+  window.DRAAPE_KART = { lag, STEDER, KAPITLER, FLATE };
 })();

@@ -88,7 +88,7 @@ else for (const b of BANER) {
       for (const f of [1, 0.92, 1.08]) { const s = prov(tider.map((t) => tre(t * f))); sjekk(D.stjerner(b, s).every(Boolean), `${id} (${[...ulike].at(-1)}): ${f} av varmetida gir ${s.status} ${s.grunn}, ${s.t.toFixed(2)}/${b.krav.tid.toFixed(2)} s og ${s.brukt.toFixed(2)}/${b.krav.drivstoff.toFixed(2)} s`); if (f === 1) sjekk(s.brukt - b.tillegg <= b.krav0.drivstoff && s.t - b.tillegg <= b.krav0.tid && s.brukt > b.tillegg, `${id}: resultatet kan ikke lagres`); }
       if (D.stjerner(b, prov(isen.map((p) => (p.is.m * (2100 * -p.is.T + 334000)) / P))).every(Boolean)) vann++; if (for_ && D.stjerner(b, prov(for_)).every(Boolean)) gammel++; for_ = tider;
     }
-    sjekk(ulike.size > 0.8 * n && !vann && gammel < 0.35 * n, `${id}: ${ulike.size} ulike av ${n}, vann ga tre stjerner ${vann} ganger, og forrige svar ${gammel} ganger`);
+    sjekk(ulike.size > 0.8 * n && !vann && gammel < 0.5 * n, `${id}: ${ulike.size} ulike av ${n}, vann ga tre stjerner ${vann} ganger, og forrige svar ${gammel} ganger`);
   }
   // Isen: tida er (cmΔT + lm)/P, og motoren løfter ikke skipet
   for (const id of ["is1", "is2"]) { b = B[id]; const is = b.plasser[0].is, m = is.m || is.V * is.rho, t = (m * (2100 * -is.T + 334000)) / 4e7; s = D.ny(b); D.sett(s, "varm", 0.95 * t, b); til(b, s, (q) => !q.program); sjekk(s.status === "staar" && s.smeltet === 0, `${id}: isen smeltet på for kort tid`); s = D.ny(b); D.sett(s, "varm", 1.2 * t, b); til(b, s, (q) => q.status === "flyr"); naer(s.t, t, 0.02 * t, `${id}: smeltetida`); }

@@ -98,17 +98,9 @@ await Promise.all([
   (async () => {   // resultatkortet: beste antall krystaller, hva som mangler, og gullringen på kartet
     const p = await maskin({ "fl-draape": { ned: { ...g(3), st: [true, true, false] }, fjell: { st: [true, true, true], t: 12, brukt: 11, kry: 3 }, "ny-fjell": g(0) } }); await p.waitForTimeout(300); sjekk(await p.locator(".rs-node.gull").count() === 1 && /◆ 6.*69/.test(await p.textContent("#rs-status")), "gullringen eller summen mangler på kartet"); await bilde(p, "gull-kart"); await p.locator('#rs-baner button[data-i="0"]').click(); await p.keyboard.press("f"); await p.fill("#rs-verdi", "88,5"); await p.locator("#rs-kjor").click(); await p.waitForSelector("#rs-slutt:not([hidden])", { timeout: 30000 }); const t = await p.textContent("#rs-slutt"); sjekk(/0 av 3.*best: 3/.test(t) && /Til gullringen mangler du|Gullring!/.test(t), "kortet viser ikke beste antall krystaller: " + t.slice(0, 200)); await p.waitForTimeout(900); await bilde(p, "kort");
   })(),
-  (async () => {   // lenken fra læreren, og den største menyen på en vanlig PC-skjerm
+  (async () => {   // lenken fra læreren. Resten av kartet testes i draape-kart-nettleser.mjs.
     const p = await maskin({}, "?aapne=rom1"); sjekk(await apne(p) === 2 && /Læreren har åpnet Dyttet/.test(await p.textContent("#rs-status")), "lærerlenken til ett brett virker ikke");
-    const q = await maskin({}, "?aapne=alt"); sjekk(await apne(q) === await q.evaluate(() => DRAAPE.BANER.length), "?aapne=alt åpner ikke alt"); await bilde(q, "alt"); const o = await q.evaluate(() => { const m = document.getElementById("rs-meny"); return [m.scrollWidth - m.clientWidth, m.scrollHeight - m.clientHeight]; });
-    sjekk(o[0] <= 0 && o[1] <= 0, `kartet er ${o} px større enn skjermen`);
-    // Kartet passer på PC-skjermer og projektorer, og navn og knapper ligger ikke oppå hverandre. På små skjermer rulles det.
-    for (const [w, h] of [[1920, 1080], [1366, 768], [1280, 720], [1280, 800], [1024, 768]]) {
-      await q.setViewportSize({ width: w, height: h }); await q.waitForTimeout(250); await bilde(q, `alt-${w}x${h}`);
-      const feil = await q.evaluate(() => { const E = [...document.querySelectorAll("#rs-baner .rs-node button, #rs-baner .rs-node .rs-st, #rs-baner .rs-navn, #rs-topp h1, .rs-status, .rs-bunn > *")].map((e) => [e, e.getBoundingClientRect()]), ut = [], m = document.getElementById("rs-meny"); if (m.scrollWidth > m.clientWidth || m.scrollHeight > m.clientHeight) ut.push("må rulles");
-        for (let i = 0; i < E.length; i++) { const [a, r] = E[i]; if (r.left < 0 || r.right > innerWidth || r.top < 0 || r.bottom > innerHeight) ut.push("utenfor: " + a.textContent.slice(0, 20)); for (let j = i + 1; j < E.length; j++) { const [b, s] = E[j]; if (Math.min(r.right, s.right) - Math.max(r.left, s.left) > 2 && Math.min(r.bottom, s.bottom) - Math.max(r.top, s.top) > 2) ut.push(`${a.textContent.slice(0, 14)} × ${b.textContent.slice(0, 14)}`); } } return ut; });
-      sjekk(!feil.length, `kartet på ${w} × ${h}: ${feil.slice(0, 6).join("; ")}`);
-    }
+    const q = await maskin({}, "?aapne=alt"); sjekk(await apne(q) === await q.evaluate(() => DRAAPE.BANER.length), "?aapne=alt åpner ikke alt"); await bilde(q, "alt");
     await q.setViewportSize({ width: 390, height: 844 }); await q.waitForTimeout(250); await bilde(q, "mobil"); await q.locator('#rs-baner button[data-i="13"]').click(); await q.waitForTimeout(200); sjekk(await modus(q) === "klar" && (await q.textContent("#rs-hud-bane")) === "Stevnemøtet", "kartet kan ikke rulles til et brett på mobil");
   })(),
   (async () => {   // alt er klart: Nordlys er reparert

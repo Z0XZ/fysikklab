@@ -35,7 +35,7 @@
     { id: "isen", navn: "Isplaneten", om: "Varme og smelting", fag: "f1", okter: [["vk1", "fa1", "vk2"], ["fa2", "vk3", "vk4"], ["fa1", "fa2", "tl1"]] },
     { id: "vrak", navn: "Vraket", om: "Induksjon", fag: "f2", okter: [["in1", "in2", "mk1"], ["in3", "in2", "in4"], ["in4", "in3", "in2"]] },
     { id: "frost", navn: "Frostmånen", om: "Smelting av ukjent is", fag: "f1", okter: [["fa1", "vk3", "vk2"], ["fa2", "fa1", "vk4"]] },   // to økter, for det er ikke noe løft her
-    { id: "ekstra", navn: "Ukjent område", om: "Finn krystaller på brettene" },
+    { id: "ekstra", navn: "Bonusbrettene", om: "Finn krystaller på brettene" },
   ];
   const VERDEN = Object.fromEntries(VERDENER.map((v) => [v.id, v]));
 
@@ -155,7 +155,7 @@
     R.ukestjerner = () => R.uker().reduce((a, id) => a + (beste[id].kry || 0), 0);
     // Motorrommet og laboratoriet
     const provIBruk = (v) => (v === "ekstra" ? !!beste.ekstra1 : R.verdenKlar(v)), rom = (hva, q) => alt || [hva, q.id, q.verden].some((x) => aapnet.includes(x)) || !!beste[q.id];
-    R.romStengt = (q) => (rom(q.id.startsWith("lab-") ? "lab" : "motor", q) || (q.forst ? R.verdenApen(q.verden) : provIBruk(q.verden)) ? "" : q.forst ? `Åpne ${VERDEN[q.verden].navn} først` : q.verden === "ekstra" ? "Klar det første brettet i Ukjent område" : `Klar alle brettene: ${VERDEN[q.verden].navn}`);
+    R.romStengt = (q) => (rom(q.id.startsWith("lab-") ? "lab" : "motor", q) || (q.forst ? R.verdenApen(q.verden) : provIBruk(q.verden)) ? "" : q.forst ? `Åpne ${VERDEN[q.verden].navn} først` : q.verden === "ekstra" ? "Klar «Månehoppet» først" : `Klar alle brettene: ${VERDEN[q.verden].navn}`);
     R.innstilt = (fag) => MOTOR.filter((q) => beste[q.id] && (!fag || VERDEN[q.verden].fag === fag)).length;
     R.motorKlar = () => (R.innstilt("f1") < 3 ? 0 : R.innstilt() < MOTOR.length ? 1 : 2);   // 1: kan startes, 2: full kraft
     R.undersokt = () => PROVER.filter((q) => beste[q.id]).length;

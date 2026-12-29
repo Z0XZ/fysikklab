@@ -63,22 +63,22 @@
   const LA = DRAAPE_LAER.lag({ sett: (m) => sett(m), omstart: () => omstart() });   // opplæringen på det første brettet
   function intro() { bane = BANER[0]; T.settBane(bane); nullstill(); lagre("fl-draape-intro", 1); sett("intro"); I.begynn(rolig); }
   // Avslutningen på første del, når Nordlys er reparert. Vises av seg selv neste gang eleven kommer til kartet, og fra loggboka.
-  function hjem() { nullstill(); lagre("fl-draape-hjem", 1); sett("intro"); I.begynn(rolig, "hjem"); }
-  const K = DRAAPE_KART.lag({ T, BANER, beste, aapnet, H, bane: () => bane, gaa: (m) => gaa(m), krana: () => { nullstill(); KR.apne(); }, motor: () => { nullstill(); RO.apneMotor(); }, lab: () => { nullstill(); RO.apneLab(); }, motorPaa: () => hent("fl-draape-motor", 0), bygg: () => bygg(), fritt: () => { full(); fritt(); }, beryktet: () => !!BR.nytt, egne: () => BY.antall(), velg: (b) => { full(); velg(b); } }), KART = ["meny", "skip", "logg", "skole"];
+  function hjem() { nullstill(); lagre("fl-draape-hjem", 1); lagre("fl-draape-sted", "nordlys"); sett("intro"); I.begynn(rolig, "hjem"); }
+  const K = DRAAPE_KART.lag({ T, BANER, beste, aapnet, H, sist: () => hent("fl-draape-sted", ""), husk: (v) => lagre("fl-draape-sted", v), gaa: (m) => gaa(m), krana: () => { nullstill(); KR.apne(); }, motor: () => { nullstill(); RO.apneMotor(); }, lab: () => { nullstill(); RO.apneLab(); }, motorPaa: () => hent("fl-draape-motor", 0), bygg: () => bygg(), fritt: () => { full(); fritt(); }, beryktet: () => !!BR.nytt, egne: () => BY.antall(), velg: (b) => { full(); velg(b); } }), KART = ["meny", "skip", "logg", "skole"];
   const KR = DRAAPE_KRANA.lag({ T, R, beste, regn, rolig, lagreBeste: () => lagre(LAGER, beste), sett: (m) => sett(m), ut: () => gaa("skip"), medLyd });
   const RO = DRAAPE_ROM.lag({ T, R, beste, regn, rolig, lagreBeste: () => lagre(LAGER, beste), lagreH: H.lagre, sett: (m) => sett(m), ut: () => gaa("skip"), vekk: () => { K.vekk(rolig); gaa("skip"); }, skole: () => H.skole(""), deler: () => H.logg("deler"), medLyd, motor: () => hent("fl-draape-motor", 0), settMotor: (n) => lagre("fl-draape-motor", n) });   // motorrommet og laboratoriet
   const BR = DRAAPE_BERYKTET.lag({ R, lagreBeste: () => lagre(LAGER, beste), endret: () => { if (modus === "bygg") BY.oppdatert(); else if (modus === "meny" && BR.nytt) K.visKart(); } });   // tellingen av brettene elevene deler
   const BY = DRAAPE_BYGG.lag({ BR, T, el, modus: () => modus, sett: (m) => sett(m), velg: (b) => { full(); velg(b); }, meny: () => gaa("meny") });   // brettbyggeren
   function bygg(id) { LA.avbryt(); nullstill(); BY.apne(id); }
   // Til stjernekartet eller rommene i Nordlys
-  function gaa(m) { LA.avbryt(); nullstill(); if (m === "skip") K.visSkip(); else K.visKart(); sett(m); if (m === "meny") K.finnFram(); (m === "skip" ? $("rs-rom").querySelector("[data-rom=hangar]") : $("rs-baner").querySelector(".neste button, [data-i]")).focus({ preventScroll: true, focusVisible: false }); }
+  function gaa(m) { LA.avbryt(); nullstill(); if (m === "skip") K.visSkip(); else K.visKart(); sett(m); (m === "meny" ? K.finnFram() : $("rs-rom").querySelector("[data-rom=hangar]")).focus({ preventScroll: true, focusVisible: false }); }
   const PANEL = { pause: "rs-regn", hangar: "rs-hangar", krana: "rs-krana", bygg: "rs-bygg", motor: "rs-motor-panel", lab: "rs-lab-panel" };
   function sorlys() { nullstill(); lagre("fl-draape-sorlys", 1); sett("intro"); I.begynn(rolig, "sorlys"); }   // slutten på Fysikk 2: Sørlys er funnet
   const meny = () => (R.motte() && !hent("fl-draape-sorlys", 0) ? sorlys() : R.flyr() && !hent("fl-draape-hjem", 0) ? hjem() : gaa("meny"));
   const bredde = () => (T.b > 700 && PANEL[modus] ? $(PANEL[modus]).offsetWidth : 0);   // plassen panelet tar
   const beskjed = (t) => { $("rs-beskjed").textContent = t; };
   function nullstill() { kjores = false; fri = 0; styrt = false; D.nyIs(bane); s = D.ny(bane); spor = []; logg = null; akk = 0; T.partikler = []; T.ringer = []; T.rist = 0; spokT = 0; $("rs-graf").innerHTML = ""; }
-  function velg(b) { if (b !== bane) { krasjer = 0; fart.tider = []; fart.for_ = 0; if (T.kvalitet < 1) { T.kvalitet = Math.min(1, T.kvalitet / 0.8); T.tilpass(); } } bane = b; T.settBane(b); nullstill(); $("rs-program").innerHTML = b.typer.map((x) => `<option value="${x}">${PROGRAM[x]}</option>`).join(""); hentPlan(); LA.avbryt(); omstart(); const [x0, x1, y0, y1] = b.felt; T.kam = { x: (x0 + x1) / 2, y: (y0 + y1) / 2, h: (y1 - y0) * 1.15 };
+  function velg(b) { if (b !== bane) { krasjer = 0; fart.tider = []; fart.for_ = 0; if (T.kvalitet < 1) { T.kvalitet = Math.min(1, T.kvalitet / 0.8); T.tilpass(); } } bane = b; K.husk(b); T.settBane(b); nullstill(); $("rs-program").innerHTML = b.typer.map((x) => `<option value="${x}">${PROGRAM[x]}</option>`).join(""); hentPlan(); LA.avbryt(); omstart(); const [x0, x1, y0, y1] = b.felt; T.kam = { x: (x0 + x1) / 2, y: (y0 + y1) / 2, h: (y1 - y0) * 1.15 };
     if (b === BANER[0] && !beste[b.id] && !aapnet.length && LA.trengs()) LA.begynn();
     else if ((NYTT[b.program] || ukjent(b)) && !b.prove) { const sett_ = hent("fl-draape-sett", {}) || {}, n = b.uke ? "uke" : b.id; if (!sett_[n] && !beste[b.id]) { sett_[n] = 1; lagre("fl-draape-sett", sett_); nytt = true; pause(); } }   // første gang åpnes panelet av seg selv
   }
@@ -99,6 +99,7 @@
   function veksle() { if (modus === "kjorer" || modus === "klar") pause(); else if (modus === "pause") { if (s.t === 0 && !s.program && !(logg && (bareRegning() || s.R))) { LA.panel(false); sett("klar"); } else kjor(); fokus(); } }
 
   const GRUNN = {
+    startplass: () => "Skipet kom ned på startplassen igjen uten å nå målet.",
     fart: (n) => `Du traff bakken i <b>${komma(n.vy, 1)} m/s</b>. Grensen er ${SKIP.maksFart} m/s.`, side: (n) => `Du gled <b>${komma(n.vx, 1)} m/s</b> sidelengs. Grensen er ${SKIP.maksSide} m/s.`,
     vinkel: (n) => `Skipet hellet <b>${komma(n.vinkel, 0)}°</b>. Grensen er ${SKIP.maksVinkel}°.`, fjell: () => (bane.planet ? "Du traff planeten." : bane.verden === "rommet" ? "Du traff en asteroide." : "Du traff fjellet."),
     lastfart: (n) => `Lasta traff plata i <b>${komma(n.vy, 1)} m/s</b>. Grensen er ${SKIP.maksFart} m/s.`, lastside: (n) => `Lasta svingte <b>${komma(n.vx, 1)} m/s</b> sidelengs. Grensen er ${SKIP.maksSide} m/s.`, last: () => "Lasta traff fjellet.",
@@ -149,7 +150,7 @@
       lagre(LAGER, beste); const n = bane.uke ? 2 : 1, ok = (x) => (x ? "✓" : "–");
       topp = `<div class="rs-stjerner" role="img" aria-label="${antall(st)} av 3 stjerner">${st.map((x, i) => `<span class="${x ? "paa" : ""}" style="animation-delay:${0.15 + 0.22 * i}s">★</span>`).join("")}</div><h2>${ny && g ? "Ny rekord!" : antall(st) === 3 ? (bane.maal === "land" ? "Perfekt landing!" : "Perfekt!") : { land: "Landet!", lever: "Levert!", koble: "Koblet på!", ring: "Framme!", runde: "Én runde!", strom: "Sørlys har strøm!" }[bane.maal]}</h2>`
         + `<div class="rs-krav"><span>Drivstoff</span><b>${komma(s.brukt, n)} s</b><span>${ok(st[1])} høyst ${komma(bane.krav.drivstoff, n)} s</span><span>Tid</span><b>${komma(s.t, n)} s</b><span>${ok(st[2])} høyst ${komma(bane.krav.tid, n)} s</span>${bane.uke ? `<span>Resultat</span><b>${komma(DRAAPE_LAGER.sumUke(s), 2)} s</b><span>${ny ? "gass + tid" : `best: ${komma(DRAAPE_LAGER.sumUke(g), 2)} s`}</span>` : `<span>Krystaller</span><b>${kry} av 3</b><span>${kry === 3 ? "✓ alle" : beste[bane.id].kry > kry ? `best: ${beste[bane.id].kry}` : "– høyst 3"}</span>`}</div>${bane.uke ? "" : gullring() + nyDrakt(ringer)}${bane.uke ? `<p>Lavest resultat er best. Alle har de samme tallene denne uka.</p><button type="button" class="rs-knapp lys" id="rs-del-uke">Kopier resultatet</button>` : ""}` + R.logg().filter((l) => !sider.includes(l.id)).map((l) => `<div class="rs-ny-logg"><h3>Ny side i loggboka: ${l.tittel}</h3><p>${l.tekst}</p>${l.id === "hjem" || l.id === "sorlys" ? `<button type="button" class="rs-knapp" id="rs-se-slutt">${l.id === "hjem" ? "Se Nordlys fly" : "Se sluttfilmen"}</button>` : ""}</div>`).join("");
-    } else { if (bane.egen) BY.krasj(bane.id); krasjer++; T.smell(s); medLyd((x) => x.smell()); topp = `<h2>${s.grunn === "strom" ? "For lite energi" : "Krasj!"}</h2><p>${GRUNN[s.grunn](s.nedslag || {})}</p>${bane.fritt ? frittSvar(false) : bane.prove ? "<p>Neste forsøk får nye tall.</p>" : ""}`; }
+    } else { if (bane.egen) BY.krasj(bane.id); krasjer++; if (s.grunn !== "startplass") { T.smell(s); medLyd((x) => x.smell()); } topp = `<h2>${s.grunn === "strom" ? "For lite energi" : s.grunn === "startplass" ? "For kort" : "Krasj!"}</h2><p>${GRUNN[s.grunn](s.nedslag || {})}</p>${bane.fritt ? frittSvar(false) : bane.prove ? "<p>Neste forsøk får nye tall.</p>" : ""}`; }
     $("rs-slutt-innhold").innerHTML = topp; if ($("rs-del-uke")) $("rs-del-uke").onclick = () => { const g = beste[bane.id], t = `Siste dråpe, uke ${bane.uke}: ${[0, 1, 2].map((i) => (g.st[i] ? "★" : "☆")).join("")} ${komma(DRAAPE_LAGER.sumUke(g), 2)} s`; (navigator.clipboard?.writeText(t) || Promise.reject()).then(() => { $("rs-del-uke").textContent = "Kopiert"; }, () => { $("rs-del-uke").textContent = t; }); };
     if ($("rs-til-prove")) $("rs-til-prove").onclick = () => prov(bane.id);
     if ($("rs-til-bygg")) $("rs-til-bygg").onclick = () => bygg(bane.id);
@@ -194,6 +195,8 @@
           // Etter «full gass i t sekunder» følges skipet til det snur
           if (over || (!s.program && (["landing", "skra", "vent"].includes(logg.type) || s.t - logg.t0 >= logg.b.slutt))) { logg.ferdig = true; logg.ende = { ...s }; $("rs-graf").innerHTML = graf(); }
         }
+        // I en regneprøve er tastene av. Står skipet på startplassen igjen etter at planen er brukt opp, er forsøket over.
+        if (bane.prove && !steg && s.status === "staar" && s.brukt > 0 && fri > 1.5) { s.status = "krasj"; s.grunn = "startplass"; }
         if (s.status === "landet" || s.status === "krasj") slutt();
         else if (steg && !s.program) {
           const h = kjores ? startNeste() : ""; if (h === true) continue;
@@ -448,6 +451,7 @@
     if (k === "Escape") { if (modus === "kjorer") pause(); else if (modus === "pause") veksle(); else if (modus === "krana") KR.ut(); else if (modus === "motor" || modus === "lab") RO.tilbake(); else if (modus === "hangar" || modus === "logg") H.ut(); else if (["intro", "skip", "skole", "bygg"].includes(modus)) meny(); return; }
     if (modus === "intro") { if ((k === " " || k === "Enter" || k === "ArrowRight") && !e.repeat && !(paaKnapp && k !== "ArrowRight")) { e.preventDefault(); I.videre(k); } return; }
     if (modus === "krana") { KR.tast(e, k, felt, paaKnapp); return; }
+    if (modus === "meny" && !felt && (k === "ArrowRight" || k === "ArrowLeft")) { e.preventDefault(); if (!e.repeat) K.steg(k === "ArrowRight" ? 1 : -1); return; }
     if (felt || modus === "hangar" || ["bygg", "motor", "lab"].includes(modus) || KART.includes(modus)) return;
     if (t) { e.preventDefault(); if (!e.repeat) bruk(t, true); }
     else if (k === " ") { if (paaKnapp && modus !== "kjorer") return; e.preventDefault(); if (!e.repeat) veksle(); }
