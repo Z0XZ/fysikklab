@@ -26,6 +26,9 @@ DOMENE = "https://fysikklab.no/"
 DAGER_NY = 30   # brukes i js/tema.js (NY_DAGER) – endre begge steder
 
 NYTT = [
+    dict(dato="2026-12-28", type="Forbedret", fag="", tittel="Ny meny og ny forside",
+         tekst="Menyen går nå rett til Fysikk 1, Fysikk 2, Oppgaver, Spill og Til læreren, og forsiden har lenke til hvert tema. Oversiktene over alle simuleringene, undervisningsoppleggene og programmeringsoppgavene står på forsiden og nederst på alle sidene. Alle gamle lenker virker som før.",
+         sider=[("fysikk-1", "Fysikk 1"), ("fysikk-2", "Fysikk 2")]),
     dict(dato="2026-12-28", type="Nytt", fag="begge", tittel="Alt om et tema samlet på én side",
          tekst="Hvert tema i Fysikk 1 og Fysikk 2 har fått sin egen side med tre steg å starte med, og så simuleringer, filmer, forsøk, oppgaver, repetisjon og spill. Velg tema på siden til faget. Oppdragene har også fått hver sin lenke, så du kan sende elevene rett til for eksempel «Mørkt på hytta».",
          sider=[("fysikk-1", "Fysikk 1"), ("fysikk-2", "Fysikk 2")]),
@@ -226,7 +229,6 @@ fagside: laerer/index.html
 fag: Til læreren
 tema: Nytt på fysikklab.no
 script: -
-meny: laerer/
 ---
 <h1>Nytt på fysikklab.no</h1>
 <p class="ingress">Nye og forbedrede ressurser, nyeste først. Du kan følge med i en RSS-leser med <a href="../nytt.xml">RSS-feeden</a>. Nye sider får også merket «Ny» på oversiktssidene i 30 dager.</p>
@@ -308,7 +310,7 @@ def sett_inn(s, sti):
         i = s.find("</head>")
         linje = s.rfind("\n", 0, i) + 1
         s = s[:linje] + "  " + RSS_TAG.format(prefiks) + "\n" + s[linje:]
-    nye = siste_per_side()
+    nye = siste_per_side() if norm(sti) else {}   # forsiden har Nytt-boksen, og kortene der peker til hele oversikter
     def merk(m):
         attr = re.sub(r'\s*data-ny="[^"]*"', "", m.group(1))
         h = m.group(3)

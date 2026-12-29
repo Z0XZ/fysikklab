@@ -548,7 +548,6 @@ fagside: undervisningsopplegg.html
 fag: Undervisningsopplegg
 tema: Formelsamling
 script: filter.js,periodesystem.js
-meny: undervisningsopplegg.html
 ---
 <div class="formelsamling" data-sokhint="For eksempel friksjon, fluks eller energi">
 <div class="fm-topp">

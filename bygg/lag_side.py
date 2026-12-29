@@ -1,11 +1,10 @@
 #!/usr/bin/env python3
 # Lager en side for fysikklab.no fra en kildefil med et lite hode, skilt fra innholdet med en linje med ---:
-#   tittel, beskrivelse, fagside (lenken i brødsmulene), fag, tema, script (kommaseparert, - for ingen) og meny (aktiv side i menyen).
+#   tittel, beskrivelse, fagside (lenken i brødsmulene), fag, tema, script (kommaseparert, - for ingen).
+#   Menyen og lenkene i bunnteksten settes inn av meny.py.
 #   Valgfritt: robots (for eksempel noindex, så søkemotorer ikke tar med siden) og bunn (teksten nederst til høyre).
 # Brukes av bygg.py, men kan også kjøres alene: python3 bygg/lag_side.py <kildemappe> <utmappe>
 import sys, os, html, re
-
-MENY = [("simuleringer.html", "Simuleringer"), ("undervisningsopplegg.html", "Undervisningsopplegg"), ("programmering.html", "Programmering"), ("laerer/", "Til læreren")]
 
 def oppgaveskript():
     """Skriptene til oppgavegeneratoren (fra SKRIPT i oppgaver.py, uten side.js), for avstemningen som laster dem ved behov."""
@@ -20,8 +19,6 @@ def lag(tekst):
     for linje in hode.splitlines():
         if ":" in linje:
             k, v = linje.split(":", 1); f[k.strip()] = v.strip()
-    meny = f.get("meny", "simuleringer.html")
-    menylinjer = "\n".join(f'        <li><a href="../{h}"{" aria-current=\"page\"" if h == meny else ""}>{n}</a></li>' for h, n in MENY)
     # Rykk inn kroppen med 8 mellomrom, men ikke linjer inne i <pre>
     ut, i_pre = [], False
     for linje in kropp.rstrip("\n").split("\n"):
@@ -52,9 +49,7 @@ def lag(tekst):
   <header class="topp">
     <div class="ramme">
       <a class="logo" href="../">fysikklab<span>.no</span></a>
-      <nav aria-label="Hovedmeny"><ul class="meny">
-{menylinjer}
-      </ul></nav>
+      <nav aria-label="Hovedmeny"></nav>
       <button id="tema-knapp" class="tema-knapp" type="button" aria-label="Bytt mellom lys og mørk modus">
         <svg class="ikon-sol" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9L7 7M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg>
         <svg class="ikon-mane" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg>

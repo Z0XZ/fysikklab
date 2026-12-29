@@ -8,6 +8,13 @@
     <language>nb</language>
     <lastBuildDate>Mon, 28 Dec 2026 12:00:00 +0100</lastBuildDate>
     <item>
+      <title>Forbedret: Ny meny og ny forside</title>
+      <link>https://fysikklab.no/fysikk-1</link>
+      <guid isPermaLink="false">fysikklab-nytt-2026-12-28-ny-meny-og-ny-forside</guid>
+      <pubDate>Mon, 28 Dec 2026 12:00:00 +0100</pubDate>
+      <description>&lt;p&gt;Menyen går nå rett til Fysikk 1, Fysikk 2, Oppgaver, Spill og Til læreren, og forsiden har lenke til hvert tema. Oversiktene over alle simuleringene, undervisningsoppleggene og programmeringsoppgavene står på forsiden og nederst på alle sidene. Alle gamle lenker virker som før.&lt;/p&gt;&lt;ul&gt;&lt;li&gt;&lt;a href=&quot;https://fysikklab.no/fysikk-1&quot;&gt;Fysikk 1&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href=&quot;https://fysikklab.no/fysikk-2&quot;&gt;Fysikk 2&lt;/a&gt;&lt;/li&gt;&lt;/ul&gt;</description>
+    </item>
+    <item>
       <title>Alt om et tema samlet på én side</title>
       <link>https://fysikklab.no/fysikk-1</link>
       <guid isPermaLink="false">fysikklab-nytt-2026-12-28-alt-om-et-tema-samlet-pa-n-side</guid>
@@ -209,13 +216,6 @@
       <guid isPermaLink="false">fysikklab-nytt-2026-12-11-dataverktoy-for-egne-maledata</guid>
       <pubDate>Fri, 11 Dec 2026 12:00:00 +0100</pubDate>
       <description>&lt;p&gt;Lim inn målinger, lineariser med ln- eller potensakser og få stigningstallet med standardusikkerhet, R² og residualplot. Del B regner gjennomsnitt og usikkerhet for gjentatte målinger. Alle forsøk med måletabell viser nå usikkerheten i stigningstallet, og kan sende punktene til verktøyet.&lt;/p&gt;&lt;ul&gt;&lt;li&gt;&lt;a href=&quot;https://fysikklab.no/sim/dataanalyse&quot;&gt;Analyser egne måledata&lt;/a&gt;&lt;/li&gt;&lt;/ul&gt;</description>
-    </item>
-    <item>
-      <title>Fem nye forsøk i Fysikk 1</title>
-      <link>https://fysikklab.no/opplegg/varmekapasitet-vannkoker</link>
-      <guid isPermaLink="false">fysikklab-nytt-2026-12-11-fem-nye-forsok-i-fysikk-1</guid>
-      <pubDate>Fri, 11 Dec 2026 12:00:00 +0100</pubDate>
-      <description>&lt;p&gt;Forsøk med måletabell, graf og eksempeldata i termofysikk, elektrisitet, atommodeller, stråling og kjernefysikk.&lt;/p&gt;&lt;ul&gt;&lt;li&gt;&lt;a href=&quot;https://fysikklab.no/opplegg/varmekapasitet-vannkoker&quot;&gt;Varmekapasitet med vannkoker&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href=&quot;https://fysikklab.no/opplegg/polspenning-batteri&quot;&gt;Polspenning og indre resistans&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href=&quot;https://fysikklab.no/opplegg/hydrogenspekteret&quot;&gt;Hydrogenspekteret&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href=&quot;https://fysikklab.no/opplegg/lys-avstand-mobil&quot;&gt;Lysstyrke og avstand med mobilen&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href=&quot;https://fysikklab.no/opplegg/terning-henfall&quot;&gt;Radioaktivt henfall med terninger&lt;/a&gt;&lt;/li&gt;&lt;/ul&gt;</description>
     </item>
   </channel>
 </rss>

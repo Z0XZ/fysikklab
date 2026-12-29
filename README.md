@@ -8,7 +8,6 @@ Ren HTML, CSS og JavaScript uten byggesteg. Se siden lokalt med `python3 bygg/vi
 |---|---|
 | `index.html` | Forsiden |
 | `simuleringer.html` | Alle simuleringene sortert etter fag og tema, med filter |
-| `fysikk-1.html`, `fysikk-2.html` | Gamle adresser. De sender videre til `simuleringer.html?fag=f1` og `?fag=f2` |
 | `sim/` | Én side per simulering, med oppgaver og løsningsforslag |
 | `undervisningsopplegg.html` | Undervisningsopplegg |
 | `programmering.html` | Python i fysikk |

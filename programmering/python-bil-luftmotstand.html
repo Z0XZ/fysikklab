@@ -19,9 +19,10 @@
     <div class="ramme">
       <a class="logo" href="../">fysikklab<span>.no</span></a>
       <nav aria-label="Hovedmeny"><ul class="meny">
-        <li><a href="../simuleringer">Simuleringer</a></li>
-        <li><a href="../undervisningsopplegg">Undervisningsopplegg</a></li>
-        <li><a href="../programmering" aria-current="page">Programmering</a></li>
+        <li><a href="../fysikk-1">Fysikk 1</a></li>
+        <li><a href="../fysikk-2" aria-current="true">Fysikk 2</a></li>
+        <li><a href="../oppgaver/">Oppgaver</a></li>
+        <li><a href="../spill/">Spill</a></li>
         <li><a href="../laerer/">Til læreren</a></li>
       </ul></nav>
       <button id="tema-knapp" class="tema-knapp" type="button" aria-label="Bytt mellom lys og mørk modus">
@@ -33,7 +34,7 @@
   <main id="innhold">
     <section class="side sim-side">
       <div class="ramme">
-        <p class="brodsmuler"><a href="../programmering">Programmering</a> / Fysikk 2 · Bevegelse og krefter i to dimensjoner</p>
+        <p class="brodsmuler"><a href="../fysikk-2">Fysikk 2</a> / <a href="../tema/bevegelse-og-krefter-i-to-dimensjoner">Bevegelse og krefter i to dimensjoner</a></p>
         <h1>Bil med luftmotstand – numerisk integrasjon</h1>
         <p class="ingress">En bil på 1500 kg starter fra ro, og motoren gir en konstant kraft på 1200 N. Luftmotstanden er L = kv² med k = 2,29 kg/m. Jo fortere bilen kjører, desto større blir luftmotstanden, og til slutt når bilen en toppfart.</p>
 
@@ -106,6 +107,7 @@ print(f"Største avvik fra eksakt løsning: {np.max(np.abs(v - v_eksakt)):.4f} m
   <footer class="bunn">
     <div class="ramme">
       <span>© 2026 fysikklab.no · <a href="../om-meg">Om fysikklab.no</a></span>
+      <nav class="bunn-lenker" aria-label="Alt av én type"><a href="../simuleringer">Simuleringer</a> · <a href="../undervisningsopplegg">Undervisningsopplegg</a> · <a href="../programmering">Programmering</a></nav>
       <span>Ingen innlogging, informasjonskapsler eller sporing.</span>
     </div>
   </footer>

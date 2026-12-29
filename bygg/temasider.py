@@ -223,7 +223,6 @@ fagside: {FAGSIDE[fag]}
 fag: {FAGNAVN[fag]}
 tema: {navn}
 script: -
-meny: -
 ---
 """ + "\n".join(ut) + "\n"
 
@@ -246,7 +245,6 @@ fagside: {FAGSIDE[fag]}
 fag: {navn}
 tema: Temaer
 script: -
-meny: -
 ---
 <div class="te {fag}" data-fagside="{fag}">
 <h1>{navn}</h1>
@@ -268,10 +266,22 @@ def til_rota(s, fag):
     s = re.sub(r'\n *<p class="brodsmuler">.*?</p>', "", s, count=1).replace('href="../"', 'href="./"')
     s = re.sub(r'(href|src)="\.\./', r'\1="', s)
     # fysikk-1.html og fysikk-2.html sendte tidligere videre til simuleringssiden. Lenker med et filter gjør det fortsatt.
-    videre = f"""  <script>if (/[?&](tema|sok|type)=/.test(location.search)) location.replace("simuleringer?fag={fag}" + location.search.replace(/^\\?/, "&").replace(/&fag=[^&]*/, "") + location.hash);
-    // Fagvalget i menyen øverst bytter mellom de to fagsidene
-    addEventListener("fagendring", () => {{ const f = window.Fag.hent(); if (f && f !== "{fag}") location.href = f === "f1" ? "fysikk-1" : "fysikk-2"; }});</script>\n"""
+    videre = f"""  <script>if (/[?&](tema|sok|type)=/.test(location.search)) location.replace("simuleringer?fag={fag}" + location.search.replace(/^\\?/, "&").replace(/&fag=[^&]*/, "") + location.hash);</script>\n"""
     return s.replace('  <script src="js/tema.js"></script>\n', videre + '  <script src="js/tema.js"></script>\n', 1)
+
+FORSIDE = re.compile(r"(<!-- fagkort -->).*?(<!-- /fagkort -->)", re.S)
+def forside(s):
+    """De to fagene på forsiden, med lenke til hvert tema."""
+    def ett(fag, niva):
+        temaer = "\n".join(f'              <li><a href="tema/{slug(t[1])}">{t[1]}</a></li>' for t in TEMAER if t[0] == fag)
+        return f"""          <div class="fag-kort {fag}">
+            <span class="niva">{niva}</span>
+            <h3><a href="{FAGSIDE[fag]}">{FAGNAVN[fag]} <span class="pil" aria-hidden="true">→</span></a></h3>
+            <ol class="fag-temaer">
+{temaer}
+            </ol>
+          </div>"""
+    return FORSIDE.sub(lambda m: "\n".join([m.group(1), '        <div class="fag">', ett("f1", "VG2"), ett("f2", "VG3"), "        </div>", "        " + m.group(2)]), s)
 
 def bygg(ROT, UT):
     """Skriver kildefilene til UT og gir [(mappe, navn)]. Mappa er tom for fagsidene."""

@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>fysikklab.no</title>
-  <meta name="description" content="Fysikksimuleringer og undervisningsopplegg til Fysikk 1 og Fysikk 2.">
+  <meta name="description" content="Simuleringer, filmer, forsøk, oppgaver og spill til hvert tema i Fysikk 1 og Fysikk 2.">
   <script src="js/tema.js"></script>
   <link rel="stylesheet" href="css/style.css">
   <link rel="icon" href="favicon.ico" sizes="32x32">
@@ -19,9 +19,10 @@
     <div class="ramme">
       <a class="logo" href="./">fysikklab<span>.no</span></a>
       <nav aria-label="Hovedmeny"><ul class="meny">
-        <li><a href="simuleringer">Simuleringer</a></li>
-        <li><a href="undervisningsopplegg">Undervisningsopplegg</a></li>
-        <li><a href="programmering">Programmering</a></li>
+        <li><a href="fysikk-1">Fysikk 1</a></li>
+        <li><a href="fysikk-2">Fysikk 2</a></li>
+        <li><a href="oppgaver/">Oppgaver</a></li>
+        <li><a href="spill/">Spill</a></li>
         <li><a href="laerer/">Til læreren</a></li>
       </ul></nav>
       <button id="tema-knapp" class="tema-knapp" type="button" aria-label="Bytt mellom lys og mørk modus">
@@ -45,10 +46,10 @@
       <div class="ramme">
         <div>
           <h1>Fysikk du kan utforske.</h1>
-          <p class="inngang">Simuleringer og undervisningsopplegg til Fysikk 1 og Fysikk 2, laget av en fysikklærer for bruk i klasserommet.</p>
+          <p class="inngang">Simuleringer, filmer, forsøk og oppgaver til hvert tema i Fysikk 1 og Fysikk 2, laget av en fysikklærer for bruk i klasserommet.</p>
           <div class="knapper">
-            <a class="knapp" href="simuleringer">Se simuleringene</a>
-            <a class="knapp lys" href="undervisningsopplegg">Undervisningsopplegg</a>
+            <a class="knapp" href="fysikk-1">Fysikk 1</a>
+            <a class="knapp" href="fysikk-2">Fysikk 2</a>
           </div>
         </div>
         <figure class="sim" aria-label="Simulering av skrått kast">
@@ -71,26 +72,60 @@
 
     <section class="del">
       <div class="ramme">
-        <h2>Velg fag</h2>
-        <p class="del-inngang">Simuleringene følger temaene i fagene. Til hver simulering kommer det oppgaver som kan brukes direkte i timen.</p>
+        <h2>Velg tema</h2>
+        <p class="del-inngang">Alt om et tema ligger på én side: tre steg å starte med, og så simuleringer, filmer, forsøk, oppgaver, repetisjon og spill.</p>
+        <!-- fagkort -->
         <div class="fag">
-          <a class="fag-kort f1" href="simuleringer?fag=f1">
+          <div class="fag-kort f1">
             <span class="niva">VG2</span>
-            <h3>Fysikk 1 <span class="pil" aria-hidden="true">→</span></h3>
-            <ul class="tema">
-              <li>Bevegelse</li><li>Krefter</li><li>Mekanisk energi</li><li>Bevegelsesmengde</li><li>Elektrisitet</li><li>Termofysikk</li><li>Stråling og klima</li><li>Atommodeller</li><li>Kjerner og stjerner</li>
-            </ul>
-            <p class="status">40 simuleringer om blant annet bevegelse, krefter, energi, kretser, varme, klima og stjerner</p>
-          </a>
-          <a class="fag-kort f2" href="simuleringer?fag=f2">
+            <h3><a href="fysikk-1">Fysikk 1 <span class="pil" aria-hidden="true">→</span></a></h3>
+            <ol class="fag-temaer">
+              <li><a href="tema/introduksjon-til-fysikk">Introduksjon til fysikk</a></li>
+              <li><a href="tema/rettlinjet-bevegelse">Rettlinjet bevegelse</a></li>
+              <li><a href="tema/krefter">Krefter</a></li>
+              <li><a href="tema/mekanisk-energi">Mekanisk energi</a></li>
+              <li><a href="tema/bevegelsesmengde-og-stot">Bevegelsesmengde og støt</a></li>
+              <li><a href="tema/termofysikk">Termofysikk</a></li>
+              <li><a href="tema/elektrisitet">Elektrisitet</a></li>
+              <li><a href="tema/atommodeller">Atommodeller</a></li>
+              <li><a href="tema/straling-og-klima">Stråling og klima</a></li>
+              <li><a href="tema/kjerner-og-stjerner">Kjerner og stjerner</a></li>
+            </ol>
+          </div>
+          <div class="fag-kort f2">
             <span class="niva">VG3</span>
-            <h3>Fysikk 2 <span class="pil" aria-hidden="true">→</span></h3>
-            <ul class="tema">
-              <li>Krefter og bevegelse</li><li>Sirkelbevegelse</li><li>Spesiell relativitet</li><li>Elektriske felt</li><li>Magnetiske felt</li><li>Induksjon</li><li>Gravitasjon</li><li>Kvantefysikk</li>
-            </ul>
-            <p class="status">41 simuleringer om blant annet kast, sirkelbevegelse, relativitetsteori, felt, induksjon og kvantefysikk</p>
-          </a>
+            <h3><a href="fysikk-2">Fysikk 2 <span class="pil" aria-hidden="true">→</span></a></h3>
+            <ol class="fag-temaer">
+              <li><a href="tema/tenke-og-gjore-fysikk">Tenke og gjøre fysikk</a></li>
+              <li><a href="tema/bevegelse-og-krefter-i-to-dimensjoner">Bevegelse og krefter i to dimensjoner</a></li>
+              <li><a href="tema/sirkelbevegelse">Sirkelbevegelse</a></li>
+              <li><a href="tema/spesiell-relativitetsteori">Spesiell relativitetsteori</a></li>
+              <li><a href="tema/elektriske-felt-og-krefter">Elektriske felt og krefter</a></li>
+              <li><a href="tema/magnetiske-felt-og-krefter">Magnetiske felt og krefter</a></li>
+              <li><a href="tema/elektromagnetisk-induksjon">Elektromagnetisk induksjon</a></li>
+              <li><a href="tema/gravitasjon">Gravitasjon</a></li>
+              <li><a href="tema/generell-relativitetsteori">Generell relativitetsteori</a></li>
+              <li><a href="tema/kvantefysikk">Kvantefysikk</a></li>
+            </ol>
+          </div>
         </div>
+        <!-- /fagkort -->
+      </div>
+    </section>
+
+    <section class="del">
+      <div class="ramme">
+        <h2>Eller finn det du trenger</h2>
+        <ul class="sim-kort-liste">
+          <li><a class="sim-kort" href="simuleringer"><svg class="sim-ikon" viewBox="0 0 120 72" aria-hidden="true"><path class="strek-dempet" d="M8 64H114"/><path class="strek-f1" d="M10 64Q50 -6 98 64" style="stroke-width:2.5;fill:none"/><path class="strek-blekk" d="M30 34H46M30 34V20" style="stroke-width:2"/></svg><span class="sim-kort-tekst"><span class="sim-kort-tittel">Simuleringer</span><span>Alle simuleringene, 3D-modellene og filmene.</span></span></a></li>
+          <li><a class="sim-kort" href="undervisningsopplegg"><svg class="sim-ikon" viewBox="0 0 120 72" aria-hidden="true"><rect class="strek-dempet" x="14" y="8" width="92" height="56" rx="4" style="fill:none"/><circle class="strek-dempet" cx="30" cy="24" r="5" style="fill:none"/><circle class="fyll-f2" cx="30" cy="40" r="5"/><circle class="strek-dempet" cx="30" cy="56" r="5" style="fill:none"/><path class="strek-blekk" d="M42 24H92M42 40H84M42 56H88" style="stroke-width:2"/></svg><span class="sim-kort-tekst"><span class="sim-kort-tittel">Undervisningsopplegg</span><span>Forsøk, ferdige økter, repetisjon og begrepstester.</span></span></a></li>
+          <li><a class="sim-kort" href="programmering"><svg class="sim-ikon" viewBox="0 0 120 72" aria-hidden="true"><rect class="strek-dempet" x="10" y="10" width="100" height="52" rx="4" style="fill:none"/><path class="strek-f1" d="M20 28L28 34L20 40" style="stroke-width:2.5"/><path class="strek-blekk" d="M36 30H70M36 40H86M36 50H62" style="stroke-width:2"/></svg><span class="sim-kort-tekst"><span class="sim-kort-tittel">Programmering</span><span>Python i fysikk, rett i nettleseren.</span></span></a></li>
+          <li><a class="sim-kort" href="oppgaver/"><svg class="sim-ikon" viewBox="0 0 120 72" aria-hidden="true"><rect class="strek-dempet" x="12" y="6" width="56" height="60" rx="3" style="fill:none"/><path class="strek-blekk" d="M20 18H58M20 28H52M20 38H56" style="stroke-width:2"/><path class="strek-f2" d="M20 52l4 4 8-9" style="stroke-width:2.5;fill:none"/><rect class="strek-dempet" x="78" y="14" width="30" height="30" rx="5" style="fill:none"/><circle class="fyll-f1" cx="86" cy="22" r="2.6"/><circle class="fyll-f1" cx="93" cy="29" r="2.6"/><circle class="fyll-f1" cx="100" cy="36" r="2.6"/><path class="strek-f1" d="M82 58H104M98 52l6 6-6 6" style="stroke-width:2;fill:none"/></svg><span class="sim-kort-tekst"><span class="sim-kort-tittel">Regneoppgaver</span><span>Nye tall hver gang, og svar med en gang.</span></span></a></li>
+          <li><a class="sim-kort" href="oppgaver/prove"><svg class="sim-ikon" viewBox="0 0 120 72" aria-hidden="true"><rect class="strek-dempet" x="30" y="6" width="60" height="60" rx="3" style="fill:none"/><path class="strek-blekk" d="M40 20H80M40 32H76M40 44H66" style="stroke-width:2"/><path class="strek-f2" d="M62 54l6 6 12-14" style="stroke-width:3;fill:none"/></svg><span class="sim-kort-tekst"><span class="sim-kort-tittel">Øv til prøve</span><span>Lag en øvingsprøve i kapitlene dere har hatt.</span></span></a></li>
+          <li><a class="sim-kort" href="oppgaver/eksamen"><svg class="sim-ikon" viewBox="0 0 120 72" aria-hidden="true"><rect class="strek-dempet" x="22" y="6" width="56" height="60" rx="3" style="fill:none"/><path class="strek-blekk" d="M32 20H68M32 32H64M32 44H66" style="stroke-width:2"/><circle class="strek-f2" cx="88" cy="46" r="15" style="fill:none;stroke-width:2.5"/><path class="strek-f2" d="M88 37V46L95 51" style="stroke-width:2.5;fill:none"/></svg><span class="sim-kort-tekst"><span class="sim-kort-tittel">Tidligere eksamener</span><span>Fysikk 2 fra V2023, med løsningsforslag.</span></span></a></li>
+          <li><a class="sim-kort" href="spill/"><svg class="sim-ikon" viewBox="0 0 120 72" aria-hidden="true"><path class="strek-dempet" d="M8 64H112" style="fill:none"/><path class="strek-dempet" d="M14 60Q52 -6 92 60" style="fill:none;stroke-dasharray:5 4"/><circle class="fyll-f1" cx="14" cy="58" r="5"/><path class="strek-blekk" d="M94 64V40" style="fill:none"/><path class="fyll-f2" d="M94 40l14 4-14 4z"/></svg><span class="sim-kort-tekst"><span class="sim-kort-tittel">Fysikkspill</span><span>Regn riktig for å vinne, alene eller mot klassen.</span></span></a></li>
+          <li><a class="sim-kort" href="opplegg/formelsamling"><svg class="sim-ikon" viewBox="0 0 120 72" aria-hidden="true"><rect class="strek-dempet" x="24" y="6" width="72" height="60" rx="3" style="fill:none"/><path class="strek-f1" d="M34 20H52M34 34H58M34 48H50" style="stroke-width:2"/><path class="strek-f2" d="M64 20H86M68 34H86M64 48H86" style="stroke-width:2"/></svg><span class="sim-kort-tekst"><span class="sim-kort-tittel">Formelsamling</span><span>Formler, symboler og konstanter etter tema.</span></span></a></li>
+        </ul>
       </div>
     </section>
 
@@ -107,49 +142,18 @@
     </section>
 
     <section class="del">
-      <div class="ramme delt">
-        <div>
-          <h2>Undervisningsopplegg</h2>
-          <p>Forsøk, oppgaver og opplegg som kan brukes slik de er eller tilpasses egen klasse.</p>
-          <a class="lenke" href="undervisningsopplegg">Til undervisningsopplegg</a>
-        </div>
-        <div>
-          <h2>Programmering</h2>
-          <p>Python i fysikkfaget: numeriske løsninger av bevegelse og symbolsk regning med sympy.</p>
-          <a class="lenke" href="programmering">Til programmering</a>
-        </div>
-      </div>
-    </section>
-
-    <section class="del">
-      <div class="ramme">
-        <h2>Oppgaver med nye tall hver gang</h2>
-        <p class="del-inngang">Regneoppgaver i hele Fysikk 1 (bevegelse, krefter, energi, termofysikk, elektrisitet, stråling og klima, atom- og kjernefysikk) og i hele Fysikk 2 (mekanikk, gravitasjon, relativitetsteori, elektriske og magnetiske felt, induksjon og kvantefysikk). Elevene skriver svaret med enhet og får beskjed med en gang, også om vanlige feil. Lærere kan lage oppgavesett, skrive dem ut med løsningsforslag eller dele dem med en lenke.</p>
-        <p class="del-lenker"><a class="lenke" href="oppgaver/">Til oppgavene</a> <a class="lenke" href="oppgaver/prove">Øv til heldagsprøve eller eksamen</a> <a class="lenke" href="oppgaver/eksamen">Tidligere eksamener i Fysikk 2</a></p>
-      </div>
-    </section>
-
-    <section class="del">
-      <div class="ramme">
-        <h2>Fysikkspill</h2>
-        <p class="del-inngang">Spill der elevene må regne riktig for å vinne. I «Treff målet» regner de ut farten, vinkelen eller kraften som trengs, og ser om de treffer. I «Feltlabyrinten» stiller de inn spenninger og magnetfelt, i «Rett i bane» sender de satellitter i bane, i «Berg-og-dal-banen» designer de en bane som er trygg å kjøre, i «La det bli lys» får de kretser til å virke, og i «Perfekt temperatur» treffer de måltemperaturen. I «Spektrallampa», «Stjerneovnen» og «Gullhårplaneten» regner de med spektrallinjer, fusjon og strålingsbalanse. «Oppdrag» er historier der hvert riktig svar åpner neste steg. De kan øve med nye tall hver gang, eller konkurrere med klassen og andre skoler om plassen på topplisten.</p>
-        <a class="lenke" href="spill/">Til spillene</a>
-      </div>
-    </section>
-
-    <section class="del">
       <div class="ramme">
         <h2>Til læreren</h2>
-        <p class="del-inngang">Avstemning i klassen, ressurser etter kompetansemål, formelsamling, begrepstester, figurgenerator og kretstegner, samlet på ett sted. Her står også hvordan siden er bygd opp, og hva knappene øverst gjør.</p>
+        <p class="del-inngang">Årsplan, avstemning i klassen, oppgavesett, ressurser etter kompetansemål, figurgenerator og kretstegner, samlet på ett sted. Her står også hvordan siden er bygd opp, og hva knappene øverst gjør.</p>
         <a class="lenke" href="laerer/">Til lærersiden</a>
         <!-- nytt -->
 <div class="nytt-boks">
   <h3>Nytt på fysikklab.no</h3>
   <ul>
+    <li><time datetime="2026-12-28">28. des.</time> <a href="laerer/nytt#2026-12-28-ny-meny-og-ny-forside">Ny meny og ny forside</a></li>
     <li><time datetime="2026-12-28">28. des.</time> <a href="laerer/nytt#2026-12-28-alt-om-et-tema-samlet-pa-n-side">Alt om et tema samlet på én side</a></li>
     <li><time datetime="2026-12-27">27. des.</time> <a href="laerer/nytt#2026-12-27-tre-nye-filmer-i-fysikk-2-sirkelbevegelse-gps-og-e">Tre nye filmer i Fysikk 2: sirkelbevegelse, GPS og ekvivalensprinsippet</a></li>
     <li><time datetime="2026-12-27">27. des.</time> <a href="laerer/nytt#2026-12-27-ny-film-i-fysikk-1-hvor-blir-energien-av-nar-vogna">Ny film i Fysikk 1: Hvor blir energien av når vogna stopper?</a></li>
-    <li><time datetime="2026-12-27">27. des.</time> <a href="laerer/nytt#2026-12-27-hva-skjer-na-fem-filmklipp-til-avstemning">Hva skjer nå? Fem filmklipp til avstemning</a></li>
   </ul>
   <p><a href="laerer/nytt">Alt som er nytt</a> · <a href="nytt.xml">RSS</a></p>
 </div>
@@ -168,6 +172,7 @@
   <footer class="bunn">
     <div class="ramme">
       <span>© 2026 fysikklab.no · <a href="om-meg">Om fysikklab.no</a></span>
+      <nav class="bunn-lenker" aria-label="Alt av én type"><a href="simuleringer">Simuleringer</a> · <a href="undervisningsopplegg">Undervisningsopplegg</a> · <a href="programmering">Programmering</a></nav>
       <span>Ingen innlogging, informasjonskapsler eller sporing.</span>
     </div>
   </footer>

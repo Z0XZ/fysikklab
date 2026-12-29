@@ -151,7 +151,6 @@ fagside: laerer/
 fag: Til læreren
 tema: Årsplan
 script: jk-api.js,arsplan.js
-meny: laerer/
 ---
 <h1>Årsplan</h1>
 <p class="ingress arsplan-laerer">En veiledende plan for skoleåret, med kompetansemål og ressurser fra fysikklab.no for hver uke. Tilpass startuka, feriene og antall uker per tema, og del ukens eller månedens plan med elevene.</p>

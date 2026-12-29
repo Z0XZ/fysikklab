@@ -21,7 +21,8 @@ Kjør `--sjekk` først. Hvis den viser endringer du ikke har gjort i kildene, er
 | `repetisjon.py` | Repetisjonssidene `opplegg/repetisjon-*.html` |
 | `kilder/utdanningsvalg/*.html` | Opplegget for 10. klasse på fysikklab.no/utdanningsvalg. Sidene er ikke lenket fra resten av nettstedet og har `robots: noindex`. Robotbilen ligger i `utdanningsvalg/robot.py` og redigeres direkte der. |
 | `kilder/joulekalender/*.html` | Joulekalenderen på fysikklab.no/joulekalender. Serverkallene står i `js/jk-api.js`. Påmeldinger, svar, oppgavebilder og fasit ligger i Supabase og aldri i repoet. |
-| `kilder/laerer/index.html` | Lærersiden fysikklab.no/laerer/ («Til læreren» i menyen). Menyen og bunnteksten står i `lag_side.py`. De håndskrevne sidene har samme meny og bunntekst, så endres de der, må de også endres på de håndskrevne sidene. |
+| `kilder/laerer/index.html` | Lærersiden fysikklab.no/laerer/ («Til læreren» i menyen). Bunnteksten står i `lag_side.py`, og de håndskrevne sidene har den samme. |
+| `meny.py` | Hovedmenyen, oversiktslenkene i bunnteksten og brødsmulene, for alle sidene, også de håndskrevne. Skal menyen endres, endres bare `MENY` her. Punktet som er uthevet, følger av mappa eller av faget i brødsmulene. |
 | `kilder/avstemning/*.html` | Avstemning i klassen: elevsiden (`index`) og lærersiden (`laerer`). Logikken står i `js/avstemning.js`, og serverfunksjonene i `supabase/avstemning.sql` (kjøres i SQL Editor i Supabase, samme prosjekt som joulekalenderen). |
 | `oppgaver.py` | Oppgavegeneratoren: temaene (fag, kapittel, navn, lenker) og sidene i `oppgaver/`, og `js/oppgaver/temaer.js`. Oppgavemalene skrives i `js/oppgaver/f1-*.js` og `f2-*.js` (se kommentaren øverst i `js/oppgaver/motor.js`). Endre aldri id-en til en mal eller et tema som er i bruk, den står i lenker. |
 | `indeks.py` | Søkeindeksen `sok.json`, `sitemap.xml` og `robots.txt` for hele nettstedet, også de håndskrevne sidene. Kjøres til slutt i `bygg.py`, eller alene med `python3 bygg/indeks.py`. Sider med `robots: noindex` og videresendinger tas ikke med. |
@@ -43,7 +44,6 @@ fagside: undervisningsopplegg.html
 fag: Undervisningsopplegg
 tema: Fysikk 1 · Krefter
 script: maaletabell.js,heismobil.js
-meny: undervisningsopplegg.html
 ---
 <h1>…</h1>
 ```

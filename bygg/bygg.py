@@ -128,7 +128,7 @@ def main():
         if not args or f"{mappe}/{navn}" in args:
             sider.append((mappe, navn, None))
     d = os.path.join(tmp, "temasider"); os.makedirs(d)
-    temasider = modul("temasider")
+    temasider, meny = modul("temasider"), modul("meny")
     sider += [(mappe, navn, os.path.join(d, navn + ".html")) for mappe, navn in temasider.bygg(ROT, d)
               if not args or os.path.join(mappe, navn) in args]
     endret = 0
@@ -146,6 +146,7 @@ def main():
         s = uten_html(s)
         mål = os.path.join(ROT, mappe, navn + ".html")
         rel = os.path.relpath(mål, ROT)
+        s = meny.sett(s, rel)
         s = modul("indeks").kanonisk(modul("nytt").sett_inn(modul("spilltips").sett_inn(s, rel), rel), rel)
         gammel = open(mål, encoding="utf-8").read() if os.path.exists(mål) else ""
         if s != gammel:
@@ -160,6 +161,10 @@ def main():
     if modul("oppgaver").skriv_js(sjekk): endret += 1
     # Nytt på fysikklab.no: RSS-feeden, og boksen og «Ny»-merkene på de håndskrevne sidene
     nytt = modul("nytt")
+    # Menyen, bunnlenkene og brødsmulene på de håndskrevne sidene, og temaene på forsiden (de bygde sidene har fått dem over)
+    menyer = meny.alle(ROT, not sjekk)
+    if menyer and sjekk: print("Menyen ville blitt endret i:", ", ".join(menyer))
+    endret += len(menyer)
     hand = nytt.handskrevne(not sjekk)
     if hand and sjekk: print("Nytt-boksen eller merkene ville blitt endret i:", ", ".join(hand))
     endret += len(hand) + (1 if nytt.rss(not sjekk) else 0)

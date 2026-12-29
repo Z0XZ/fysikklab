@@ -98,14 +98,13 @@ fagside: undervisningsopplegg.html
 fag: Undervisningsopplegg
 tema: Til læreren
 script: -
-meny: undervisningsopplegg.html
 ---
 <h1>Ressurser etter kompetansemål</h1>
 <p class="ingress">Her er alt på fysikklab.no sortert etter kompetansemålene i læreplanen i fysikk. Siden viser også hvilke mål som ikke har ressurser ennå. En ressurs kan passe til flere mål.</p>
 
 <div class="tekst opplegg km">
 <p>Ordlyden i målene er hentet fra Læreplan i fysikk (FYS01-02), fastsatt av Utdanningsdirektoratet og gjeldende fra 1.8.2021. Se <a href="https://www.udir.no/lk20/fys01-02">læreplanen hos Udir</a> for den offisielle versjonen. Koblingen mellom målene og ressursene er lærerens egen vurdering. Den er ikke laget av Udir.</p>
-<p><a href="#fysikk-1">Fysikk 1</a> · <a href="#fysikk-2">Fysikk 2</a>. Velger du et fag i menyen øverst, vises bare målene i det faget.</p>
+<p><a href="#fysikk-1">Fysikk 1</a> · <a href="#fysikk-2">Fysikk 2</a>. Velger du et fag i nedtrekkslista øverst til høyre, vises bare målene i det faget.</p>
 <div data-fagdel="f1">
 {b1}
 </div>

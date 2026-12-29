@@ -110,7 +110,7 @@ a { color: inherit; }
 .meny { display: flex; flex-wrap: wrap; gap: .25rem 1.5rem; margin: 0; padding: 0; list-style: none; font-size: 1rem; }
 .meny a { display: inline-block; padding: .35rem 0; text-decoration: none; border-bottom: 2px solid transparent; }
 .meny a:hover { border-color: var(--rute-sterk); }
-.meny a[aria-current="page"] { border-color: var(--f1); }
+.meny a[aria-current] { border-color: var(--f1); }
 
 .tema-knapp {
   display: inline-flex; align-items: center; justify-content: center; width: 2.5rem; height: 2.5rem; padding: 0;
@@ -233,6 +233,13 @@ figure.fs-enkel.fullskjerm { display: block; font-size: 1.35rem; }
 .fag-kort h2, .fag-kort h3 { font-size: clamp(1.9rem, 3.4vw, 2.6rem); margin-top: .15rem; }
 a.fag-kort:hover h2, a.fag-kort:hover h3 { color: var(--farge); }
 .fag-kort .pil { color: var(--farge); }
+.fag-kort h3 a { text-decoration: none; }
+.fag-kort h3 a:hover { color: var(--farge); }
+.fag-temaer { margin: 1rem 0 0; padding: 0; list-style: none; counter-reset: tema; border-top: 1px solid var(--rute); }
+.fag-temaer li { counter-increment: tema; }
+.fag-temaer a { display: flex; gap: .75rem; padding: .45rem .25rem; border-bottom: 1px solid var(--rute); text-decoration: none; }
+.fag-temaer a::before { content: counter(tema); flex: none; width: 1.5rem; text-align: right; font-family: var(--mono); font-size: .9375rem; line-height: inherit; color: var(--farge); }
+.fag-temaer a:hover { background: var(--flate); text-decoration: underline; text-underline-offset: 3px; }
 .tema { display: flex; flex-wrap: wrap; gap: .4rem; margin: 1rem 0 0; padding: 0; list-style: none; }
 .tema li { border: 1px solid var(--rute-sterk); border-radius: 3px; padding: .05rem .55rem; font-size: .9375rem; }
 .status { margin-top: 1rem; font-size: .9375rem; color: var(--dempet); }
@@ -255,6 +262,7 @@ a.fag-kort:hover h2, a.fag-kort:hover h3 { color: var(--farge); }
 /* Bunn */
 .bunn { border-top: 1px solid var(--rute-sterk); padding-block: 1.5rem; font-size: .9375rem; color: var(--dempet); }
 .bunn .ramme { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5rem 2rem; }
+@media print { .bunn-lenker { display: none; } }
 
 @media (max-width: 1150px) {
   .tema-knapp { order: 2; margin-left: auto; }
@@ -769,6 +777,7 @@ h1, h2 { overflow-wrap: break-word; hyphens: auto; }
 }
 @media (max-width: 480px) {
   .topp .ramme { column-gap: .75rem; }
+  .meny { column-gap: .95rem; font-size: .9375rem; }
 }
 @media (max-width: 400px) {
   .topp .ramme { column-gap: .6rem; }
@@ -784,8 +793,6 @@ h1, h2 { overflow-wrap: break-word; hyphens: auto; }
   .fag-valg + .verktoy-knapp, .verktoy-knapp + .verktoy-knapp, .verktoy-knapp + .tema-knapp { margin-left: 0; }
 }
 @media (max-width: 600px) { .vis-knapp, .tavle-knapp { display: none; } }
-.oppgaver-knapp { text-decoration: none; }
-.oppgaver-knapp[aria-current="page"] { border-color: var(--blekk); }
 .fl-dialog { padding: 0; border: 1px solid var(--rute-sterk); border-radius: 8px; background: var(--flate); color: var(--blekk); box-shadow: 0 1rem 3rem rgba(0, 0, 0, .25); }
 .fl-dialog::backdrop { background: rgba(10, 14, 24, .55); }
 .fl-lukk { position: absolute; top: .4rem; right: .5rem; width: 2.2rem; height: 2.2rem; font-size: 1.6rem; line-height: 1; color: var(--dempet); background: none; border: 0; border-radius: 4px; cursor: pointer; }

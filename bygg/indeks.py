@@ -105,6 +105,7 @@ def lag():
         rein = re.sub(r"\s+[–|-]\s+fysikklab\.no$", "", f["title"])
         tittel = rein if seksjon(sti) == "Oversikt" or not f["h1"] else f["h1"]
         brod = f["brod"].split("/", 1)[-1].strip() if "/" in f["brod"] else ""
+        if re.match(r"Fysikk [12] /", f["brod"]) and seksjon(sti) != "Tema": brod = f["brod"].replace(" / ", " · ", 1)   # vises i søket
         fag = "F1" if "Fysikk 1" in f["brod"] else "F2" if "Fysikk 2" in f["brod"] else ""
         overskrifter = [h for h in f["h"] if h and h not in ("Til læreren", "Oppgaver", "Løsningsforslag")]
         indeks.append({

@@ -5,9 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Fysikk 1 – temaer – fysikklab.no</title>
   <meta name="description" content="Alle temaene i Fysikk 1, i samme rekkefølge som i årsplanen: simuleringer, filmer, forsøk, oppgaver, repetisjon og spill samlet for hvert tema.">
-  <script>if (/[?&](tema|sok|type)=/.test(location.search)) location.replace("simuleringer?fag=f1" + location.search.replace(/^\?/, "&").replace(/&fag=[^&]*/, "") + location.hash);
-    // Fagvalget i menyen øverst bytter mellom de to fagsidene
-    addEventListener("fagendring", () => { const f = window.Fag.hent(); if (f && f !== "f1") location.href = f === "f1" ? "fysikk-1" : "fysikk-2"; });</script>
+  <script>if (/[?&](tema|sok|type)=/.test(location.search)) location.replace("simuleringer?fag=f1" + location.search.replace(/^\?/, "&").replace(/&fag=[^&]*/, "") + location.hash);</script>
   <script src="js/tema.js"></script>
   <link rel="stylesheet" href="css/style.css">
   <link rel="icon" href="favicon.ico" sizes="32x32">
@@ -21,9 +19,10 @@
     <div class="ramme">
       <a class="logo" href="./">fysikklab<span>.no</span></a>
       <nav aria-label="Hovedmeny"><ul class="meny">
-        <li><a href="simuleringer">Simuleringer</a></li>
-        <li><a href="undervisningsopplegg">Undervisningsopplegg</a></li>
-        <li><a href="programmering">Programmering</a></li>
+        <li><a href="fysikk-1" aria-current="page">Fysikk 1</a></li>
+        <li><a href="fysikk-2">Fysikk 2</a></li>
+        <li><a href="oppgaver/">Oppgaver</a></li>
+        <li><a href="spill/">Spill</a></li>
         <li><a href="laerer/">Til læreren</a></li>
       </ul></nav>
       <button id="tema-knapp" class="tema-knapp" type="button" aria-label="Bytt mellom lys og mørk modus">
@@ -67,6 +66,7 @@
   <footer class="bunn">
     <div class="ramme">
       <span>© 2026 fysikklab.no · <a href="om-meg">Om fysikklab.no</a></span>
+      <nav class="bunn-lenker" aria-label="Alt av én type"><a href="simuleringer">Simuleringer</a> · <a href="undervisningsopplegg">Undervisningsopplegg</a> · <a href="programmering">Programmering</a></nav>
       <span>Ingen innlogging, informasjonskapsler eller sporing.</span>
     </div>
   </footer>

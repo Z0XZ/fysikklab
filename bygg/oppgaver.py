@@ -237,7 +237,6 @@ fagside: oppgaver/index.html
 fag: Oppgaver
 tema: {tema}
 script: {ekstra_skript}{SKRIPT}
-meny: -
 {f"robots: {robots}" + chr(10) if robots else ""}---
 """
 

@@ -63,9 +63,8 @@ await p.click('#op-liste [data-id="hytta"]');
 sjekk(p.url().includes("oppdrag=hytta"), "adressen følger ikke oppdraget fra lista");
 await p.goto(`${ADR}/spill/oppdrag?oppdrag=finnesikke`);
 sjekk((await synlig("#op-liste-del")) && !(await synlig("#op-spill")), "en ukjent id skal gi lista");
-// 4. Gamle lenker, og fagvalget i menyen
+// 4. Gamle lenker
 await p.goto(`${ADR}/fysikk-1?tema=krefter`); await p.waitForURL(/simuleringer\?fag=f1&tema=krefter/, { timeout: 5000 }).catch(() => sjekk(false, `fysikk-1?tema=krefter endte på ${p.url()}`));
-await p.goto(`${ADR}/fysikk-1`); await p.selectOption("#fag-valg", "f2"); await p.waitForURL(/fysikk-2$/, { timeout: 5000 }).catch(() => sjekk(false, "fagvalget bytter ikke fagside"));
 // Bredden og bildene på alle sidene på PC
 for (const side of ["fysikk-1", "fysikk-2", ...filer.map((f) => "tema/" + f)]) {
   await p.goto(`${ADR}/${side}`);

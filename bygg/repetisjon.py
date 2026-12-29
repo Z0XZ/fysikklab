@@ -21,7 +21,6 @@ fagside: undervisningsopplegg.html
 fag: Undervisningsopplegg
 tema: {tema}
 script: -
-meny: undervisningsopplegg.html
 ---
 <h1>{tittel}</h1>
 <p class="ingress">{ingress}</p>

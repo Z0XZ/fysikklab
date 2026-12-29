@@ -1217,7 +1217,6 @@ fagside: undervisningsopplegg.html
 fag: Undervisningsopplegg
 tema: {d['tema']}
 script: {'klipp.js,' if 'klipp' in d else ''}begrepstest.js
-meny: undervisningsopplegg.html
 ---
 <h1>{d['tittel']}</h1>
 <p class="ingress">{d['ingress']}</p>

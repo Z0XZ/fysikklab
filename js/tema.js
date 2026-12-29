@@ -36,7 +36,7 @@
   systemMorkt.addEventListener("change", oppdaterKnapp);
 })();
 
-// Fagvalg: Alle, Fysikk 1 eller Fysikk 2. Valget står i nedfallsmenyen øverst, lagres i nettleseren og følger
+// Fagvalg: Alle, Fysikk 1 eller Fysikk 2. Valget står i nedfallsmenyen øverst på sidene det gjelder for, lagres i nettleseren og følger
 // med fra side til side. Oversiktssidene (simuleringer, undervisningsopplegg og programmering, se js/filter.js)
 // og kompetansemålsiden viser da bare det faget.
 // Lenker med ?fag=f1, ?fag=f2 eller ?fag=alle setter valget. Uten JavaScript vises alt som før.
@@ -71,8 +71,8 @@
 
   document.addEventListener("DOMContentLoaded", () => {
     const knapp = document.getElementById("tema-knapp");
-    // Ikke på utdanningsvalg-sidene for 10. klasse
-    if (knapp && !/\/utdanningsvalg\//.test(location.pathname)) {
+    // Bare på sidene der valget endrer det som vises. Ellers bytter man fag i menyen.
+    if (knapp && document.querySelector('script[src*="js/filter.js"], script[src*="js/arsplan.js"], script[src*="spill/oppdrag.js"], [data-fagdel]')) {
       const valg = document.createElement("select");
       valg.id = "fag-valg";
       valg.className = "fag-valg";
