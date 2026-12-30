@@ -1,5 +1,5 @@
 // Siste dråpe: brettbyggeren. Eleven drar i bakken, skipet, landingsplassen og krystallene, prøver brettet og deler det med en lenke.
-// Under «Elementer» legger hen til luft, vind, felt, is eller last, og velger hva skipet får bruke. To til fire ferdige brett kan settes sammen til en verden med én lenke.
+// Under «Elementer» legger hen til luft, vind, felt, is, last, lys eller en kjelke, og velger hva skipet får bruke. To til fire ferdige brett kan settes sammen til en verden med én lenke.
 // Formatet, grensene og lenken er i draape-egne.js. Alt lagres i fl-draape-egne i nettleseren, for seg selv: egne brett gir ikke stjerner eller krystaller i resten av spillet.
 (function () {
   "use strict";
@@ -52,10 +52,13 @@
     // ---------- Panelet ----------
     // Elementene: hva som skal til for å slå på, og skyverne som hører til
     const AV = [0], EL = [
-      ["luft", "Luft", (b) => b.luft, (b, p) => { b.luft = p ? 1.5 : 0; if (p) b.skjerm = true; }], ["vind", "Vind", (b) => b.vind[0], (b, p) => { if (p && !b.luft) b.luft = 1.5; b.vind = p ? [-6, Math.min(110, Math.max(...b.h) + 20)] : AV; }],
+      ["luft", "Luft", (b) => b.luft, (b, p) => { b.luft = p ? 1.5 : 0; if (p) { b.skjerm = true; b.kjelke = AV; } }], ["vind", "Vind", (b) => b.vind[0], (b, p) => { if (p) b.kjelke = AV; if (p && !b.luft) b.luft = 1.5; b.vind = p ? [-6, Math.min(110, Math.max(...b.h) + 20)] : AV; }],
       ["elek", "Elektrisk felt", (b) => b.felt[0] === 1, (b, p) => { b.felt = p ? [1, 80, 160, 400] : AV; }], ["mag", "Magnetfelt", (b) => b.felt[0] === 2, (b, p) => { b.felt = p ? [2, 80, 160, 50] : AV; }],
-      ["is", "Is over landingen", (b) => b.is[0], (b, p) => { b.is = p ? [600, -30, 30] : AV; if (p) b.last = AV; }], ["last", "Last i tau", (b) => b.last[0], (b, p) => { b.last = p ? [400, (b.start[0] + b.mal) / 2] : AV; if (p) b.is = AV; }]];
-    const utstyrListe = (b) => [b.skjerm && "fallskjerm", b.felt[0] && "batteri", b.is[0] && "smeltebrenner"].filter(Boolean);
+      ["is", "Is over landingen", (b) => b.is[0], (b, p) => { b.is = p ? [600, -30, 30] : AV; if (p) b.last = AV; }], ["last", "Last i tau", (b) => b.last[0], (b, p) => { b.last = p ? [400, (b.start[0] + b.mal) / 2] : AV; if (p) { b.is = AV; b.kjelke = AV; } }],
+      ["lys", "Lys fra en stjerne", (b) => b.lys.length > 1, (b, p) => { b.lys = p ? [100, 160, 250] : AV; }],
+      // Kjelken trenger en bakke. Er starten lav, løftes den så det går an å gli.
+      ["kjelke", "Kjelke på isbakke", (b) => b.kjelke[0], (b, p) => { if (!p) { b.kjelke = AV; return; } b.last = AV; b.luft = 0; b.vind = AV; const x = b.start[0], r = Math.sign(b.mal - x) || 1, q = E.rett({ ...b, kjelke: [0.1, x + 40 * r] }), i = q.start[0] / E.STEG, j = q.kjelke[1] / E.STEG; b.h = q.h.slice(); b.h[j] = Math.max(b.h[j], 45); b.h[i] = Math.max(b.h[i], b.h[j] + 25); b.kjelke = q.kjelke; }]];
+    const utstyrListe = (b) => [b.skjerm && "fallskjerm", b.felt[0] && "batteri", b.is[0] && "smeltebrenner", b.lys.length > 1 && "varmeskjold", b.kjelke[0] && "kjelke"].filter(Boolean);
     // Elementene åpnes etter hvert som eleven klarer brettene de hører til. Et element som alt er på brettet, kan endres og fjernes.
     const stengt = ([id, , paa], b) => (paa(b) ? "" : o.laast(id));
     const laaste = (b) => { const l = EL.filter((x) => stengt(x, b)); return l.length ? `<ul class="rs-laaste" aria-label="Elementer du ikke har åpnet">${l.map((x) => `<li data-laast="${x[0]}"><b><span aria-hidden="true">🔒</span> ${x[1]}</b> <small>${stengt(x, b)}</small></li>`).join("")}</ul>` : ""; };
@@ -63,8 +66,8 @@
       const f = b.felt, u = utstyrListe(b), tung = b.last[0] && (1000 + b.last[0]) * b.g > 0.93 * D.SKIP.F;
       return `<div class="rs-valg" role="group" aria-label="Elementer">${EL.filter((x) => !stengt(x, b)).map(([id, n, paa]) => `<button type="button" data-el="${id}" aria-pressed="${!!paa(b)}">${n}</button>`).join("")}</div>
         ${b.luft ? skyver("luft", "Tettheten til lufta", b.luft, 0.5, 3, 0.1, "kg/m³", 1) : ""}${b.vind[0] ? skyver("vind", "Vind mot høyre", b.vind[0], -20, 20, 1, "m/s") : ""}${f[0] ? (f[0] === 1 ? skyver("felt", "Elektrisk feltstyrke", f[3], 100, 800, 50, "N/C") : skyver("felt", "Magnetisk flukstetthet", f[3], 10, 100, 5, "T")) : ""}
-        ${b.is[0] ? skyver("ism", "Massen til isen", b.is[0], 200, 1200, 50, "kg") + skyver("isT", "Temperaturen i isen", b.is[1], -100, -5, 5, "°C") + skyver("isd", "Dybden under isen", b.is[2], 15, 40, 1, "m") : ""}${b.last[0] ? skyver("last", "Massen til lasta", b.last[0], 100, 800, 50, "kg") : ""}
-        ${tung ? '<p class="rs-leses">Motoren er for svak til å løfte så mye. Velg mindre masse eller mindre tyngdeakselerasjon.</p>' : ""}${b.vind[0] || f[0] || b.last[0] ? `<p class="rs-dempet">Dra i ${[b.vind[0] && "vindgrensa", f[0] && "kantene på feltet", b.last[0] && "lasta"].filter(Boolean).join(" og ")} på bildet.</p>` : ""}
+        ${b.is[0] ? skyver("ism", "Massen til isen", b.is[0], 200, 1200, 50, "kg") + skyver("isT", "Temperaturen i isen", b.is[1], -100, -5, 5, "°C") + skyver("isd", "Dybden under isen", b.is[2], 15, 40, 1, "m") : ""}${b.last[0] ? skyver("last", "Massen til lasta", b.last[0], 100, 800, 50, "kg") : ""}${b.lys.length > 1 ? skyver("lys", "Strålingstetthet", b.lys[2], 50, 500, 10, "kW/m²") : ""}${b.kjelke[0] ? skyver("kjelke", "Friksjonstall på isen", b.kjelke[0], 0.05, 0.4, 0.01, "", 2) : ""}
+        ${tung ? '<p class="rs-leses">Motoren er for svak til å løfte så mye. Velg mindre masse eller mindre tyngdeakselerasjon.</p>' : ""}${b.vind[0] || f[0] || b.last[0] || E.nyere(b) ? `<p class="rs-dempet">Dra i ${[b.vind[0] && "vindgrensa", f[0] && "kantene på feltet", b.last[0] && "lasta", b.lys.length > 1 && "kantene på lyset", b.kjelke[0] && "begge endene av isbakken"].filter(Boolean).join(" og ")} på bildet.</p>` : ""}
         ${laaste(b)}<h3>Slik skal brettet klares</h3>${b.luft ? `<label class="rs-auto"><input type="checkbox" data-s="skjerm"${b.skjerm ? " checked" : ""}> Skipet har fallskjerm</label>` : ""}<label class="rs-auto"><input type="checkbox" data-s="kun"${b.kun ? " checked" : ""}> Bare utregning: tastene er av</label>
         <p class="rs-dempet">${u.length ? `Utstyr på brettet: ${u.join(", ")}. Alle som flyr brettet, låner det.` : "Brettet trenger ikke utstyr fra hangaren."}</p>`;
     }
@@ -85,7 +88,7 @@
         <div class="rs-faner" role="group" aria-label="Verktøy">${[["bakke", "Bakken"], ["el", `Elementer${antEl(b) ? ` (${antEl(b)})` : ""}`]].map(([id, n]) => `<button type="button" data-fane="${id}" aria-pressed="${fane === id}">${n}</button>`).join("")}</div>
         ${fane === "el" ? elementer(b) : `<p class="rs-dempet">Dra i bakken for å forme den. Skipet, plassen med gule lys og krystallene kan også dras.</p>
         ${skyver("g", "Tyngdeakselerasjon", b.g, 0.8, 4, 0.1, "m/s²", 1)}${skyver("tank", "Drivstoff i tanken", b.tank, 5, 60, 1, "s")}
-        <label class="rs-auto"><input type="checkbox" data-s="staar"${b.staar ? " checked" : ""}> Skipet starter på bakken</label>
+        ${b.kjelke[0] ? "" : `<label class="rs-auto"><input type="checkbox" data-s="staar"${b.staar ? " checked" : ""}> Skipet starter på bakken</label>`}
         ${b.staar ? "" : skyver("vx", "Startfart mot høyre", b.v[0], -40, 40, 1, "m/s") + skyver("vy", "Startfart oppover", b.v[1], -40, 20, 1, "m/s")}
         <label class="rs-farger">Farger <select data-s="farge">${E.FARGER.map(([n], i) => `<option value="${i}"${i === b.farge ? " selected" : ""}>${n}</option>`).join("")}</select></label>`}
         <div class="rs-rad">${knapp("fly", "Prøv brettet")}${m ? "" : knapp("del", "Kopier lenken", true)}</div>
@@ -120,21 +123,21 @@
     });
     // Skyverne: verdien følger med mens eleven drar, og brettet tegnes på nytt når hen slipper
     const settVerdi = { g: (b, v) => { b.g = v; }, tank: (b, v) => { b.tank = v; }, vx: (b, v) => { b.v[0] = v; }, vy: (b, v) => { b.v[1] = v; }, staar: (b, v) => { b.staar = v; if (!v) b.start[1] += 45; },
-      farge: (b, v) => { b.farge = v; }, luft: (b, v) => { b.luft = v; }, vind: (b, v) => { b.vind[0] = v; }, felt: (b, v) => { b.felt[3] = v; }, ism: (b, v) => { b.is[0] = v; }, isT: (b, v) => { b.is[1] = v; }, isd: (b, v) => { b.is[2] = v; }, last: (b, v) => { b.last[0] = v; }, skjerm: (b, v) => { b.skjerm = v; }, kun: (b, v) => { b.kun = v; } };
+      farge: (b, v) => { b.farge = v; }, luft: (b, v) => { b.luft = v; }, vind: (b, v) => { b.vind[0] = v; }, felt: (b, v) => { b.felt[3] = v; }, ism: (b, v) => { b.is[0] = v; }, isT: (b, v) => { b.is[1] = v; }, isd: (b, v) => { b.is[2] = v; }, last: (b, v) => { b.last[0] = v; }, lys: (b, v) => { b.lys[2] = v; }, kjelke: (b, v) => { b.kjelke[0] = v; }, skjerm: (b, v) => { b.skjerm = v; }, kun: (b, v) => { b.kun = v; } };
     $("rs-bygg").addEventListener("input", (h) => { const f = h.target, k = f.dataset.s; if (!k || f.type !== "range") return; if (!iSkyver) { husk(); iSkyver = true; } f.parentElement.querySelector("b").textContent = `${komma(+f.value, +f.dataset.n)} ${f.dataset.e}`; if (k === "vx" || k === "vy") { valgt.brett.v[k === "vx" ? 0 : 1] = +f.value; s.vx = valgt.brett.v[0]; s.vy = valgt.brett.v[1]; } });
     $("rs-bygg").addEventListener("change", (h) => { const f = h.target, k = f.dataset.s; if (!k) return; if (!iSkyver) husk(); iSkyver = false; if (k === "vx" || k === "vy") { delete valgt.beste; valgt.tatt = [false, false, false]; } endre((b) => settVerdi[k](b, f.type === "checkbox" ? f.checked : +f.value)); $("rs-bygg").querySelector(`[data-s="${k}"]`)?.focus({ preventScroll: true }); });
 
     // ---------- Å dra i bildet ----------
     const h0 = () => E.bunn(valgt.brett);
     function kamera() { const b = T.b - T.forskyv, lav = Math.min(-17, h0() - 14), hele = 165 - lav, h = Math.max(hele, (E.BREDDE + 20) / (b / T.h)); T.kam = { x: E.BREDDE / 2, y: (165 + lav) / 2 + (h - hele) * 0.25 - h0(), h }; }
-    const haandtak = () => { const b = valgt.brett; return [["start", b.start[0], b.start[1] + 4, 8], ["mal", b.mal, b.h[b.mal / E.STEG] - 1, 9], ...b.kry.map(([x, y], i) => [`k${i}`, x, y, 6]), ...(b.last[0] ? [["last", b.last[1], b.h[b.last[1] / E.STEG] + 1.5, 7]] : []), ...(b.felt[0] ? [["f1", b.felt[1], 134, 6], ["f2", b.felt[2], 134, 6]] : []), ...(b.vind[0] ? [["vind", E.BREDDE - 12, b.vind[1], 6]] : [])]; };
+    const haandtak = () => { const b = valgt.brett; return [["start", b.start[0], b.start[1] + 4, 8], ["mal", b.mal, b.h[b.mal / E.STEG] - 1, 9], ...b.kry.map(([x, y], i) => [`k${i}`, x, y, 6]), ...(b.last[0] ? [["last", b.last[1], b.h[b.last[1] / E.STEG] + 1.5, 7]] : []), ...(b.felt[0] ? [["f1", b.felt[1], 134, 6], ["f2", b.felt[2], 134, 6]] : []), ...(b.lys.length > 1 ? [["l1", b.lys[0], 118, 6], ["l2", b.lys[1], 118, 6]] : []), ...(b.kjelke[0] ? [["ke", b.kjelke[1], b.h[b.kjelke[1] / E.STEG], 7]] : []), ...(b.vind[0] ? [["vind", E.BREDDE - 12, b.vind[1], 6]] : [])]; };
     const punkt = (e) => { const r = o.el.getBoundingClientRect(), [x, y] = T.tilBane(e.clientX - r.left, e.clientY - r.top); return [x, y + h0()]; };
     const treff = ([x, y]) => haandtak().map(([id, a, c, r]) => [id, Math.hypot(x - a, y - c) / r]).filter((q) => q[1] < 1).sort((a, b) => a[1] - b[1])[0]?.[0] || (x > -6 && x < E.BREDDE + 6 && Math.abs(y - E.hoyde(valgt.brett, x)) < 26 || (x > 0 && x < E.BREDDE && y < E.hoyde(valgt.brett, x)) ? "bakke" : null);
     const aktiv = () => o.modus() === "bygg" && !verden && valgt && erMin(valgt);
     function flytt(p) {
       const [x, y] = p, { hva, sist, dx, dy } = drar;
       if (hva === "bakke") { const n = Math.max(1, Math.ceil(Math.abs(x - sist[0]) / 4)); endre((b) => { for (let i = 1; i <= n; i++) E.form(b, sist[0] + ((x - sist[0]) * i) / n, sist[1] + ((y - sist[1]) * i) / n); }, true); drar.sist = p; return; }
-      endre((b) => { if (hva === "start") { b.start = [x - dx, y - dy]; } else if (hva === "mal") b.mal = x - dx; else if (hva === "last") b.last[1] = x - dx; else if (hva === "vind") b.vind[1] = y - dy; else if (hva === "f1") b.felt[1] = Math.min(x - dx, b.felt[2] - 30); else if (hva === "f2") b.felt[2] = Math.max(x - dx, b.felt[1] + 30); else b.kry[+hva[1]] = [x - dx, y - dy]; }, true);
+      endre((b) => { if (hva === "start") { b.start = [x - dx, y - dy]; if (b.kjelke[0]) b.h[Math.max(2, Math.min(E.N - 3, Math.round((x - dx) / E.STEG)))] = y - dy; } else if (hva === "ke") { b.kjelke[1] = x - dx; b.h[Math.max(0, Math.min(E.N - 1, Math.round((x - dx) / E.STEG)))] = y - dy; } else if (hva === "l1") b.lys[0] = Math.min(x - dx, b.lys[1] - 30); else if (hva === "l2") b.lys[1] = Math.max(x - dx, b.lys[0] + 30); else if (hva === "mal") b.mal = x - dx; else if (hva === "last") b.last[1] = x - dx; else if (hva === "vind") b.vind[1] = y - dy; else if (hva === "f1") b.felt[1] = Math.min(x - dx, b.felt[2] - 30); else if (hva === "f2") b.felt[2] = Math.max(x - dx, b.felt[1] + 30); else b.kry[+hva[1]] = [x - dx, y - dy]; }, true);
     }
     o.el.addEventListener("pointerdown", (e) => {
       if (!aktiv()) return; const p = punkt(e), hva = treff(p); if (!hva) return; e.preventDefault(); const h = haandtak().find((q) => q[0] === hva), b = valgt.brett, y = hva === "start" ? b.start[1] : h?.[2];
@@ -148,7 +151,7 @@
       if (!valgt) return; kamera(); T.tegn({ s, rolig }); if (!erMin(valgt) || verden) return; const { c, skjerm } = G, b = valgt.brett, h = h0(); skjerm(); c.lineWidth = 2; c.textAlign = "center"; c.textBaseline = "alphabetic";
       const skala = T.X(1) - T.X(0), tekst = (t, x, y) => { c.font = `700 ${Math.max(12, Math.min(17, T.h / 54))}px system-ui, sans-serif`; c.lineWidth = 4; c.lineJoin = "round"; c.strokeStyle = "rgb(5 8 22 / .85)"; c.strokeText(t, x, y); c.fillStyle = "#e8f4ff"; c.fillText(t, x, y); };
       for (const [id, x, y, r] of haandtak()) { const a = drar?.hva === id || (!drar && over === id); c.strokeStyle = a ? "#ffd166" : "rgb(127 231 255 / .55)"; c.lineWidth = a ? 3 : 1.6; c.setLineDash(a ? [] : [5, 5]); c.beginPath(); c.arc(T.X(x), T.Y(y - h), r * skala, 0, 7); c.stroke(); c.setLineDash([]); }
-      tekst("Start", T.X(b.start[0]), T.Y(b.start[1] - h + 14)); tekst("Landing", T.X(b.mal), T.Y(5)); if (b.last[0]) tekst("Last", T.X(b.last[1]), T.Y(b.h[b.last[1] / E.STEG] - h + 10)); if (b.vind[0]) tekst(`Vind ${b.vind[0] > 0 ? "→" : "←"}`, T.X(E.BREDDE - 16), T.Y(b.vind[1] - h + 9)); if (b.felt[0]) for (const x of [b.felt[1], b.felt[2]]) tekst("↔", T.X(x), T.Y(134 - h) + 5);
+      tekst("Start", T.X(b.start[0]), T.Y(b.start[1] - h + 14)); tekst("Landing", T.X(b.mal), T.Y(5)); if (b.last[0]) tekst("Last", T.X(b.last[1]), T.Y(b.h[b.last[1] / E.STEG] - h + 10)); if (b.vind[0]) tekst(`Vind ${b.vind[0] > 0 ? "→" : "←"}`, T.X(E.BREDDE - 16), T.Y(b.vind[1] - h + 9)); if (b.felt[0]) for (const x of [b.felt[1], b.felt[2]]) tekst("↔", T.X(x), T.Y(134 - h) + 5); if (b.lys.length > 1) for (const x of b.lys.slice(0, 2)) tekst("↔", T.X(x), T.Y(118 - h) + 5);
       const [vx, vy] = b.v, v = Math.hypot(vx, vy); if (v > 0.5) { const x = T.X(b.start[0]), y = T.Y(b.start[1] - h + 4), L_ = (8 + v * 0.9) * skala, ux = vx / v, uy = -vy / v, ex = x + ux * L_, ey = y + uy * L_; c.strokeStyle = c.fillStyle = "#7dffb2"; c.lineWidth = 3; c.beginPath(); c.moveTo(x, y); c.lineTo(ex - 8 * ux, ey - 8 * uy); c.stroke(); c.beginPath(); c.moveTo(ex, ey); c.lineTo(ex - 13 * ux - 7 * uy, ey - 13 * uy + 7 * ux); c.lineTo(ex - 13 * ux + 7 * uy, ey - 13 * uy - 7 * ux); c.fill(); tekst("v", ex + 14 * ux, ey + 14 * uy + 5); }
     }
 

@@ -84,3 +84,64 @@ def bland_hjem(tale, P, takt):
     a = tid(F("ordet", 3.2)); tale = tale.copy(); x = tale[a:]; f = np.fft.rfftfreq(len(x), 1 / takt); s = np.fft.rfft(x); tale[a:] = np.tanh(1.8 * np.fft.irfft(s * (f > 260) * (f < 3800), len(x))) * .8
     m = tid(2.4); legg(stoy(m, 700, 4000, 17) * ramme(m, .08, .5), F("ordet", 3.35), .016)
     e = np.abs(tale); v = tid(.18); e = np.convolve(np.pad(e, (v, v), mode="edge")[::16], np.ones(2 * v // 16) / (2 * v // 16), mode="same"); e = np.interp(np.arange(n), (np.arange(len(e)) * 16) - v, e); ut *= (1 - .5 * np.clip(e / .035, 0, 1))[:, None].astype(np.float32); x = ut * 1.3 + tale[:, None]; return np.tanh(x * 1.05) / 1.05
+
+class Miks:
+    """Det de to filmene under har felles: effekter i stereo, akkorder, klokketoner, og demping når noen snakker."""
+    def __init__(self, tale, P, takt): self.tale, self.takt, self.n = tale, takt, len(tale); self.S = {q["navn"]: q for q in P}; self.ut = np.zeros((self.n, 2), np.float32)
+    def tid(self, s): return round(s * self.takt)
+    def u(self, s): return np.arange(self.tid(s)) / self.takt
+    def F(self, navn, i=0.0): return self.S[navn]["fra"] + i
+    def V(self, navn): return self.S[navn]["varighet"]
+    def legg(self, x, fra, styrke, pan=0.0):
+        a = round(fra * self.takt); x = np.asarray(x)[: max(0, self.n - a)] * styrke; self.ut[a:a + len(x), 0] += x * np.sqrt((1 - pan) / 2) * 1.41; self.ut[a:a + len(x), 1] += x * np.sqrt((1 + pan) / 2) * 1.41
+    def ramme(self, s, inn, ute): u = self.u(s); return np.clip(u / inn, 0, 1) * np.clip((s - u) / ute, 0, 1)
+    def stoy(self, s, lav, hoy, fro): m = self.tid(s); f = np.fft.rfftfreq(m, 1 / self.takt); q = np.fft.rfft(np.random.default_rng(fro).normal(size=m)); q *= (f > lav) * (f < hoy) / np.maximum(f, lav) ** .5; x = np.fft.irfft(q, m); return (x / np.abs(x).max()).astype(np.float32)
+    def akkorder(self, A, styrke=.017):
+        slutt = self.n / self.takt
+        for k, (navn, toner) in enumerate(A):
+            a = max(0, self.F(navn) - .8); s = min(slutt, self.F(navn) + self.V(navn) + 1.4) - a; u = self.u(s); r = self.ramme(s, 2.0, 2.0)
+            for j, f in enumerate(toner):
+                for d, p in ((-.0016, -.5), (.0016, .5)): self.legg((np.sin(2 * np.pi * f * (1 + d) * u + .5 * np.sin(2 * np.pi * (.13 + .02 * j) * u)) + .22 * np.sin(4 * np.pi * f * (1 + d) * u)) * r / (1 + .35 * j), a, styrke if k else styrke * .7, p)
+    def klokke(self, f, fra, styrke=.03, pan=0.0): u = self.u(2.6); self.legg((np.sin(2 * np.pi * f * u) + .3 * np.sin(2 * np.pi * 2.76 * f * u) * np.exp(-6 * u)) * np.exp(-2.1 * u) * self.ramme(2.6, .006, .3), fra, styrke, pan)
+    def klikk(self, fra, styrke, tone=180, pan=0.0, fro=40): u = self.u(.22); self.legg(self.stoy(.22, 500, 5000, fro) * np.exp(-60 * u) + .5 * np.sin(2 * np.pi * tone * u) * np.exp(-22 * u), fra, styrke, pan)
+    def dunk(self, fra, styrke, tone=70, fro=5): u = self.u(.6); self.legg((self.stoy(.6, 60, 900, fro) + np.sin(2 * np.pi * tone * u)) * np.exp(-12 * u), fra, styrke)
+    def ferdig(self):
+        n = self.n; e = np.abs(self.tale); v = self.tid(.18); e = np.convolve(np.pad(e, (v, v), mode="edge")[::16], np.ones(2 * v // 16) / (2 * v // 16), mode="same"); e = np.interp(np.arange(n), (np.arange(len(e)) * 16) - v, e)
+        x = self.ut * (1 - .5 * np.clip(e / .035, 0, 1))[:, None].astype(np.float32) * 1.3 + self.tale[:, None]; return np.tanh(x * 1.05) / 1.05
+
+def bland_fyret(tale, P, takt):
+    """Lyden i «Fyret er tent»: vind på toppen, den tunge bryteren, ett klikk, og så en klang som åpner seg når strålen begynner å gå rundt. Tidene er de samme som i film_fyret.py."""
+    M = Miks(tale, P, takt); F, V = M.F, M.V
+    M.akkorder([("toppen", (110, 164.8, 261.6)), ("bryter", (98, 146.8, 233.1)), ("klikk", (87.3, 174.6, 261.6)), ("feier", (65.4, 130.8, 196, 329.6, 523.3)), ("utsikt", (87.3, 174.6, 261.6, 440, 659.3))])
+    s = F("utsikt") + .8; u = M.u(s); M.legg(M.stoy(s, 180, 1500, 2) * (.6 + .4 * np.sin(2 * np.pi * .11 * u) * np.sin(2 * np.pi * .07 * u + 1)) * M.ramme(s, 1.5, 1.2), 0, .055, .2)   # vinden
+    M.legg(M.stoy(5.5, 40, 600, 6) * M.ramme(5.5, .6, 2.5), 0, .13, -.3)   # Dråpen lander
+    for k in range(7): M.klikk(F("bryter", 1.0 + .2 * k), .05, 120 + 6 * k, fro=50 + k)   # spaken dras ned, hakk for hakk
+    T0 = F("bryter", V("bryter") - 1.5); M.dunk(T0, .34)
+    for k in range(6): M.klikk(T0 + .1 + .12 * k, .08, 260 + 25 * k, .6 - .24 * k, 60 + k)
+    T1 = F("klikk", .15); u = M.u(5.5); M.klikk(T1, .16, 150); M.legg((np.sin(2 * np.pi * (50 * u + 5 * u ** 2)) + .4 * np.sin(2 * np.pi * (100 * u + 10 * u ** 2))) * M.ramme(5.5, 3.2, 1.6), T1, .06); M.klikk(T1 + .9, .10, 200, fro=71)
+    s = F("utsikt") - T1 - 1.4; u = M.u(s); M.legg((.6 * M.stoy(s, 200, 1400, 9) * (.6 + .4 * np.sin(2 * np.pi * 3 * u)) + .3 * np.sin(2 * np.pi * 58 * u)) * M.ramme(s, 1.8, 1.5), T1 + 1.6, .035)   # linsene går rundt
+    for i in (.6, 3.9, 7.2): u = M.u(2.8); M.legg(M.stoy(2.8, 120, 900, 20 + int(i)) * np.sin(np.pi * u / 2.8) ** 3, F("feier", i), .09, .5 * (-1) ** int(i))   # strålen farer forbi
+    for navn, i, toner in (("klikk", 2.0, (523.3, 659.3, 784)), ("feier", 4.4, (659.3, 784, 1046.5)), ("utsikt", 4.6, (784, 1046.5, 1318.5, 1568))):
+        for k, f in enumerate(toner): M.klokke(f, F(navn, i + .42 * k), .030, .5 * (-1) ** k)
+    for k in range(4): M.klokke(1975.5, F("utsikt", 1.5 + 2.6 * k), .009)   # glimtet
+    s = V("utsikt"); M.legg(M.stoy(s, 35, 160, 10) * M.ramme(s, 1.5, 2.0), F("utsikt"), .05)
+    return M.ferdig()
+
+def bland_signalet(tale, P, takt):
+    """Lyden i «Noen svarer»: den samme beskjeden, tre korte og én lang, tett på, langt borte, og til slutt fra noen andre. Tidene er de samme som i film_signalet.py."""
+    M = Miks(tale, P, takt); F, V = M.F, M.V; SIGNAL = ((0, .28), (.62, .90), (1.24, 1.52), (1.90, 3.05))
+    M.akkorder([("vakt", (110, 164.8, 261.6, 329.6)), ("beskjed", (98, 196, 293.7)), ("reise", (82.4, 164.8, 246.9, 370)), ("svar", (87.3, 130.8, 261.6)), ("komme", (65.4, 130.8, 196, 329.6, 523.3, 659.3))])
+    def beskjed(T0, f, styrke, klang=0.0, pan=0.0):
+        for g, (a, b) in ((1, (0, 0)), (.45, (.31, 0)), (.2, (.62, 0))):   # to svake ekko når klang er på
+            if g < 1 and not klang: break
+            for p, q in SIGNAL: s = q - p; u = M.u(s); M.legg((np.sin(2 * np.pi * f * u) + .25 * np.sin(4 * np.pi * f * u)) * M.ramme(s, .012, .05), T0 + p + a, styrke * (g if g == 1 else g * klang), pan)
+    beskjed(F("vakt", .7), 880, .010); beskjed(F("vakt", 5.2), 880, .010); beskjed(F("beskjed", V("beskjed") - 4.0), 880, .042); beskjed(F("reise", .5), 880, .020, .8, -.2); beskjed(F("reise", 4.6), 880, .008, 1, .3)
+    beskjed(F("svar", V("svar") - 5.2), 1174.7, .040, .9, .35); beskjed(F("komme", .4), 1174.7, .028, .8, .2)
+    s = F("beskjed", 1.0); M.legg((.5 * M.stoy(s, 40, 170, 1) + .15 * np.sin(2 * np.pi * 55 * M.u(s))) * M.ramme(s, 1.5, 1.2), 0, .07)   # Ringen går rundt
+    s = V("beskjed"); M.legg(M.stoy(s, 180, 1400, 2) * M.ramme(s, 1.2, 1.4), F("beskjed"), .035)   # vinden ved Fyret
+    s = V("reise"); u = M.u(s); M.legg(M.stoy(s, 60, 700, 4) * np.sin(np.pi * u / s) ** 1.5, F("reise"), .07); s = V("svar"); M.legg(M.stoy(s, 180, 1200, 12) * M.ramme(s, 1.2, 1.5), F("svar"), .04)
+    s = V("komme"); u = M.u(s); M.legg((.7 * M.stoy(s, 30, 220, 6) + .3 * np.sin(2 * np.pi * 41.2 * u) + .2 * np.sin(2 * np.pi * 61.7 * u)) * M.ramme(s, 4.0, 2.4), F("komme"), .16)   # skipet kommer nærmere
+    for k, a in enumerate(np.linspace(1.6, 4.6, 14)): M.klikk(F("komme", a), .055, 300 + 14 * k, .7 - 1.4 * k / 14, 80 + k)   # vinduene tennes
+    for navn, i, toner in (("svar", V("svar") - 1.9, (587.3, 784, 987.8)), ("komme", 4.4, (659.3, 784, 1046.5)), ("komme", 6.4, (784, 1046.5, 1318.5, 1568))):
+        for k, f in enumerate(toner): M.klokke(f, F(navn, i + .42 * k), .030, .5 * (-1) ** k)
+    return M.ferdig()

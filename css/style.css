@@ -1884,7 +1884,7 @@ body:has(.rs) :is(.topp, .bunn, .hopp) { display: none; }
 .rs-regn p { margin: .5em 0; } .rs-regn details { margin: .5em 0; }
 .rs-verdier { width: 100%; margin: .6em 0; border-collapse: collapse; font-size: .95em; }
 .rs-verdier th { text-align: left; font-weight: 400; color: var(--rs-svak); } .rs-verdier td { text-align: right; font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; }
-.rs-verdier.tett :is(th, td) { padding: .05em 0; line-height: 1.4; } .rs-verdier small { font-weight: 400; color: var(--rs-is); } .rs-verdier .rs-ukjent { color: var(--rs-gul); }
+.rs-verdier.tett :is(th, td) { padding: .05em 0; line-height: 1.33; } .rs-verdier small { font-weight: 400; color: var(--rs-is); } .rs-verdier .rs-ukjent { color: var(--rs-gul); }
 .rs-verdier th, .rs-verdier td { padding: .22em 0; border-bottom: 1px solid rgb(140 165 220 / .2); }
 .rs-regn form { display: grid; gap: .5em; }
 .rs-regn form > label { color: var(--rs-svak); }
@@ -1931,7 +1931,7 @@ body:has(.rs) :is(.topp, .bunn, .hopp) { display: none; }
 .rs-valg button:hover { border-color: var(--rs-gul); } .rs-valg button[aria-pressed="true"] { border-color: var(--rs-gul); box-shadow: inset 0 0 0 1px var(--rs-gul); }
 .rs-prove { width: 1.1em; height: 1.1em; border-radius: 50%; border: 1px solid rgb(255 255 255 / .35); }
 .rs-kjop { position: sticky; bottom: -1.7em; margin: .6em -1.4em 0; padding: .7em 1.4em 1em; background: rgb(10 16 36 / .97); } .rs-kjop:empty { display: none; } .rs-kjop p { margin: 0; color: var(--rs-gul); }
-.rs-loft { display: flex; gap: .35em; margin: .7em 0; } .rs-loft button { flex: 1; min-width: 0; padding: .3em 0; font: 700 1.05em var(--sans); line-height: 1.2; color: var(--rs-tekst); background: rgb(30 42 82 / .7); border: 1px solid rgb(140 165 220 / .4); border-radius: .6em; cursor: pointer; }
+.rs-loft { display: grid; grid-template-columns: repeat(7, 1fr); gap: .3em; margin: .6em 0; } .rs-loft button { min-width: 0; padding: .16em 0; font: 700 1.05em var(--sans); line-height: 1.2; color: var(--rs-tekst); background: rgb(30 42 82 / .7); border: 1px solid rgb(140 165 220 / .4); border-radius: .6em; cursor: pointer; }
 .rs-loft button small { display: block; font-size: .72em; letter-spacing: 0; color: var(--rs-gul); } .rs-loft small i { font-style: normal; color: #6f7ba3; } .rs-loft button:hover { border-color: var(--rs-gul); } .rs-loft button[aria-pressed="true"] { border-color: var(--rs-gul); box-shadow: inset 0 0 0 1px var(--rs-gul); } .rs-loft .stengt { color: #8b98c4; background: rgb(20 28 58 / .5); }
 .rs-krana h3 { margin: 0 0 .2em; font: 700 1.2em var(--sans); color: var(--rs-gul); } .rs-krana form[hidden], .rs-krana .rs-knapp[hidden] { display: none; } .rs-hold { touch-action: none; } .rs-hold.nede { background: rgb(255 122 61 / .55); border-color: var(--rs-ild); }
 .rs-krana .rs-svar { margin: .8em 0; padding: .6em .9em; border-left: .25em solid var(--rs-ild); background: rgb(140 165 220 / .12); border-radius: 0 .6em .6em 0; } .rs-krana .rs-svar.ok { border-color: var(--rs-gul); } .rs-krana .rs-svar.presis { border-color: var(--rs-gr); } .rs-svar b { font-size: 1.15em; } .rs-svar p { margin: .2em 0 0; }

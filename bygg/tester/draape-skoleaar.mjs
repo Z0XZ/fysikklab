@@ -1,5 +1,5 @@
 // Siste dråpe: et skoleår med tenkte elever. Reglene er de ekte fra js/spill/draape-lager.js, men tidsbruken og hvor flinke elevene er, er anslag (MIN og ELEVER).
-// node draape-skoleaar.mjs [antall elever av hver type] [tidsfaktor] skriver ut tabellen. Det er ikke en test av spillet, men viser hvor lenge innholdet varer og hvor det stopper opp.
+// node draape-skoleaar.mjs [antall elever av hver type] [tidsfaktor] [f1 eller f2] [variant 0–2] skriver ut tabellen. Det er ikke en test av spillet, men viser hvor lenge innholdet varer og hvor det stopper opp.
 import path from "path";
 import { createRequire } from "module";
 import { ROT } from "./felles.mjs";
@@ -29,7 +29,7 @@ function elev(type, monster, fag, tilf, uendelig, enOkt) {
   const beste = {}, h = L.tom(), r = L.lag(BANER, beste, h), e = ELEVER[type], tatt = {}, sum = {}, dato = {}, minne = {};
   const mine = BANER.filter((b) => fag === "f2" || (L.VERDEN[b.verden].fag === "f1") || b.id === "ekstra1" || b.id === "ekstra3"), verdener = L.VERDENER.filter((v) => v.okter && (fag === "f2" || v.fag === "f1")), iFag = (q) => fag === "f2" || L.VERDEN[q.verden].fag !== "f2";
   const bryr = (id) => (minne[id] ??= tilf() < e.vil), tid = (n) => MIN[n] * FAKTOR * Math.exp(0.45 * (tilf() + tilf() + tilf() - 1.5) * 1.6);
-  const kanStjerner = (b) => (b.typer.some((t) => L.UTSTYR.some((u) => u.id === t && !r.har(t, b))) ? 2 : 3);
+  const bruker = (b, u) => b.typer.includes(u) || b.utstyr === u, kanStjerner = (b) => (L.UTSTYR.some((u) => bruker(b, u.id) && !r.har(u.id, b)) ? 2 : 3);
   if (enOkt) { const hindring = r.oktHindring, full = r.fullfor, i = () => h.dag === L.idag(); r.oktHindring = (v) => (i() ? "i morgen" : hindring(v)); r.fullfor = (v) => { full(v); h.dag = L.idag(); }; }   // regelen som var planlagt før 29.12.2026
   let rekke = 0, frie = 0;
   let brukt = 0, tomDag = null, ventDager = 0, dager = 0, sisteNytt = 0, ventMin = 0, tomMin = 0; const grunn = {};
@@ -38,7 +38,7 @@ function elev(type, monster, fag, tilf, uendelig, enOkt) {
     const ut = (navn, f) => ({ navn, f }), L1 = (b) => ut("brett", () => { beste[b.id] = { st: [true, tilf() < e.flink * 0.4 && kanStjerner(b) === 3, tilf() < e.flink * 0.6], t: 1, brukt: 1, kry: Math.floor(tilf() * 3) }; });
     const nytt = mine.find((b) => !beste[b.id] && !r.stengt(b) && !L.UTSTYR.some((u) => u.maa?.includes(b.id) && !r.har(u.id, b))); if (nytt) return L1(nytt);
     // Utstyr som et åpent brett trenger, kjøpes når det er råd
-    const trengs = L.UTSTYR.filter((u) => !r.har(u.id) && mine.some((b) => b.typer.includes(u.id) && r.verdenApen(b.verden))); for (const u of trengs) if (r.kjop("utstyr", u.id)) return ut("kjop", () => {});
+    const trengs = L.UTSTYR.filter((u) => !r.har(u.id) && mine.some((b) => bruker(b, u.id) && r.verdenApen(b.verden))); for (const u of trengs) if (r.kjop("utstyr", u.id)) return ut("kjop", () => {});
     const okt = verdener.filter((v) => r.harOkt(v.id) && !r.oktHindring(v.id)).sort((a, b) => r.verdenApen(b.id) - r.verdenApen(a.id))[0]; if (okt) return ut("okt", () => r.fullfor(okt.id));
     const k = L.KRAN.find((q) => iFag(q) && !beste[q.id] && !r.kranStengt(q)); if (k) return ut("loft", () => r.levert(k.id, tilf() < e.flink ? 0.8 : 3, 1));
     const m = L.MOTOR.find((q) => iFag(q) && !beste[q.id] && !r.romStengt(q)); if (m) return ut("motor", () => { if (tilf() < e.flink) r.stiltInn(m.id); });
@@ -54,7 +54,7 @@ function elev(type, monster, fag, tilf, uendelig, enOkt) {
     return null;
   }
   // Det finnes mer eleven vil ha, men bare en ny dag hjelper: en økt som er sperret av datoen, eller krystaller til utstyr når alt annet er gjort
-  const venter = () => (verdener.some((v) => r.harOkt(v.id) && /i morgen/.test(r.oktHindring(v.id))) ? "okt" : L.UTSTYR.find((u) => !r.har(u.id) && mine.some((b) => b.typer.includes(u.id) && r.verdenApen(b.verden)))?.id || "");
+  const venter = () => (verdener.some((v) => r.harOkt(v.id) && /i morgen/.test(r.oktHindring(v.id))) ? "okt" : L.UTSTYR.find((u) => !r.har(u.id) && mine.some((b) => bruker(b, u.id) && r.verdenApen(b.verden)))?.id || "");
   for (let d = 0; d < DAGER; d++) {
     const har = MONSTRE[monster](d); if (!har) continue; naa = START + d * DAG; dager++; let igjen = har, venta = false;
     while (igjen > 0) {
@@ -79,4 +79,4 @@ export function kjor(fag, enOkt, uendelig) {
   return ut;
 }
 const VARIANTER = [["én økt per dag i alt (forkastet)", true, false], ["så mange økter man vil, uten frie oppdrag", false, false], ["reglene i spillet, med frie oppdrag", false, true]];
-if (process.argv[1].endsWith("draape-skoleaar.mjs")) for (const fag of ["f1", "f2"]) for (const [navn, enOkt, u] of VARIANTER) { console.log(`\n${fag === "f1" ? "Bare Fysikk 1" : "Fysikk 1 og 2"}: ${navn}`); for (const x of kjor(fag, enOkt, u)) console.log(Object.entries(x).map(([k, v], i) => (i < 2 ? v : `${k}: ${v}`)).join(" | ")); }
+if (process.argv[1].endsWith("draape-skoleaar.mjs")) for (const fag of process.argv[4] ? [process.argv[4]] : ["f1", "f2"]) for (const [navn, enOkt, u] of process.argv[5] ? [VARIANTER[process.argv[5]]] : VARIANTER) { console.log(`\n${fag === "f1" ? "Bare Fysikk 1" : "Fysikk 1 og 2"}: ${navn}`); for (const x of kjor(fag, enOkt, u)) console.log(Object.entries(x).map(([k, v], i) => (i < 2 ? v : `${k}: ${v}`)).join(" | ")); }

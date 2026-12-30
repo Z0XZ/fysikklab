@@ -3,7 +3,7 @@ import { nettleser, rute, ADR, sjekk, slutt, puljer } from "./felles.mjs";
 const b = await nettleser(), S = process.env.S, g = { st: [true, false, false], t: 60, brukt: 60, kry: 0 }, M = { ned: g, fjell: g, sjakt: g, grotte: g }, K = "[data-fritt]", MAALT = { "lab-gul": { ...g, t: 75.5, brukt: 115.5 }, "lab-blaa": { ...g, t: 182.5, brukt: 59 } };
 async function maskin(beste, frie = {}, sok = "", viewport = { width: 1366, height: 768 }) {
   const ctx = await b.newContext({ viewport }); await rute(ctx); await ctx.route("https://**", (r) => r.abort()); const p = await ctx.newPage(); p.setDefaultTimeout(8000); p.on("pageerror", (e) => sjekk(false, "JavaScript-feil: " + e.message));
-  await p.goto(ADR + "/spill/siste-draape" + sok); await p.evaluate((l) => { for (const k in l) localStorage.setItem(k, JSON.stringify(l[k])); }, { "fl-draape-intro": 1, "fl-draape-laer": 1, "fl-draape-hjem": 1, "fl-draape-sorlys": 1, "fl-draape": beste, "fl-draape-frie": frie }); await p.reload(); await p.waitForFunction(() => window.DRAAPE_SPILL); return p;
+  await p.goto(ADR + "/spill/siste-draape" + sok); await p.evaluate((l) => { for (const k in l) localStorage.setItem(k, JSON.stringify(l[k])); }, { "fl-draape-intro": 1, "fl-draape-laer": 1, "fl-draape-hjem": 1, "fl-draape-fyret": 1, "fl-draape-signalet": 1, "fl-draape-sorlys": 1, "fl-draape": beste, "fl-draape-frie": frie }); await p.reload(); await p.waitForFunction(() => window.DRAAPE_SPILL); return p;
 }
 const bilde = (p, n) => S && p.screenshot({ path: `${S}/fri-${n}.png` }), modus = (p) => p.evaluate(() => DRAAPE_SPILL.modus), lagret = (p) => p.evaluate(() => JSON.parse(localStorage.getItem("fl-draape-frie"))), saldo = (p) => p.evaluate(() => DRAAPE_SPILL.H.regler.saldo());
 async function fly(p) {

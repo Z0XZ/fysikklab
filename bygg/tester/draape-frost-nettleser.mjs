@@ -3,7 +3,7 @@ import { nettleser, rute, ADR, sjekk, slutt } from "./felles.mjs";
 const b = await nettleser(), S = process.env.S, g = { st: [true, false, false], t: 50, brukt: 50, kry: 0 };
 async function maskin(sok, beste = {}, viewport = { width: 1366, height: 768 }, hangar) {
   const ctx = await b.newContext({ viewport }); await rute(ctx); const p = await ctx.newPage(); p.setDefaultTimeout(8000); p.on("pageerror", (e) => sjekk(false, "JavaScript-feil: " + e.message));
-  await p.addInitScript((l) => { for (const k in l) if (l[k] && !localStorage.getItem(k)) localStorage.setItem(k, JSON.stringify(l[k])); }, { "fl-draape-intro": 1, "fl-draape-laer": 1, "fl-draape-hjem": 1, "fl-draape": beste, "fl-draape-hangar": hangar });
+  await p.addInitScript((l) => { for (const k in l) if (l[k] && !localStorage.getItem(k)) localStorage.setItem(k, JSON.stringify(l[k])); }, { "fl-draape-intro": 1, "fl-draape-laer": 1, "fl-draape-hjem": 1, "fl-draape-fyret": 1, "fl-draape-signalet": 1, "fl-draape": beste, "fl-draape-hangar": hangar });
   await p.goto(`${ADR}/spill/siste-draape${sok}`); await p.waitForFunction(() => window.DRAAPE_SPILL); return p;
 }
 const modus = (p) => p.evaluate(() => DRAAPE_SPILL.modus), rad = (p, navn) => p.locator("#rs-verdier tr", { hasText: navn }).locator("td").textContent(), bilde = (p, n) => S && p.screenshot({ path: `${S}/frost-${n}.png` }), T = (x) => String(x).replace(".", ","), apne = (p, nr) => p.locator(`#rs-baner button[data-i="${nr}"]`).click();

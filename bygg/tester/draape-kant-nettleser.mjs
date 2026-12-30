@@ -1,11 +1,11 @@
 // Siste dråpe i Chrome: Brettene tåler at eleven flyr feil vei. Utenfor banen vises det at skipet beveger seg, berget slutter ikke, spillet sier fra, og tom tank får en beskjed.
 import { nettleser, rute, ADR, sjekk, slutt } from "./felles.mjs";
 const b = await nettleser(), S = process.env.S, x = await b.newContext({ viewport: { width: 1366, height: 768 } }); await rute(x); await x.route("https://**", (r) => r.abort());
-await x.addInitScript(() => { for (const k of ["fl-draape-laer", "fl-draape-intro", "fl-draape-hjem"]) localStorage.setItem(k, "1"); });
+await x.addInitScript(() => { for (const k of ["fl-draape-laer", "fl-draape-intro", "fl-draape-hjem", "fl-draape-fyret", "fl-draape-signalet"]) localStorage.setItem(k, "1"); });
 const ny = async () => { const p = await x.newPage(); p.setDefaultTimeout(9000); p.on("pageerror", (e) => sjekk(false, "JavaScript-feil: " + e.message)); await p.goto(`${ADR}/spill/siste-draape?aapne=alt`); await p.waitForFunction(() => window.DRAAPE_SPILL); return p; };
 const forste = await ny(), alle = await forste.evaluate(() => DRAAPE.BANER.map((q) => ({ id: q.id, hele: !!q.hele, planet: !!q.planet, tak: !!q.bakvegg && q.bakvegg[0][0] <= -200 && q.bakvegg[1][1] >= 200 }))), N = 4;
 await Promise.all(Array.from({ length: N }, async (_, w) => {
-  const p = w ? await ny() : forste, si = () => p.textContent("#rs-beskjed"), sett = (o) => p.evaluate((o) => { const { s, bane: { felt: f } } = DRAAPE_SPILL; Object.assign(s, { status: "flyr", vx: 0, vy: 0, program: null, x: (f[0] + f[1]) / 2, y: f[3] + (o.over || 0) }, o.s || {}); if (s.last?.festet) Object.assign(s.last, { x: s.x, y: s.y - 8, vx: s.vx, vy: s.vy }); }, o);
+  const p = w ? await ny() : forste, si = () => p.textContent("#rs-beskjed"), sett = (o) => p.evaluate((o) => { const { s, bane: { felt: f } } = DRAAPE_SPILL; Object.assign(s, { status: "flyr", vx: 0, vy: 0, program: null, x: (f[0] + f[1]) / 2, y: f[3] + (o.over || 0) }, o.s || {}); if (s.m?.fase === "venter") s.m.fase = "oppe"; if (s.last?.festet) Object.assign(s.last, { x: s.x, y: s.y - 8, vx: s.vx, vy: s.vy }); }, o);
   for (let i = w; i < alle.length; i += N) {
     const q = alle[i]; await p.evaluate((i) => document.querySelector(`#rs-baner button[data-i="${i}"]`).click(), i); await p.waitForTimeout(100); await p.keyboard.press("ArrowUp"); await p.waitForTimeout(150);
     if (!q.hele && !q.tak) {
@@ -32,7 +32,7 @@ await Promise.all(Array.from({ length: N }, async (_, w) => {
 }));
 // Resultatkortet står til høyre på PC, og skipet er synlig ved siden av det
 for (const [w, h] of [[1366, 768], [1024, 768]]) {
-  const x = await b.newContext({ viewport: { width: w, height: h } }); await rute(x); await x.route("https://**", (r) => r.abort()); await x.addInitScript(() => { for (const k of ["fl-draape-laer", "fl-draape-intro", "fl-draape-hjem"]) localStorage.setItem(k, "1"); });
+  const x = await b.newContext({ viewport: { width: w, height: h } }); await rute(x); await x.route("https://**", (r) => r.abort()); await x.addInitScript(() => { for (const k of ["fl-draape-laer", "fl-draape-intro", "fl-draape-hjem", "fl-draape-fyret", "fl-draape-signalet"]) localStorage.setItem(k, "1"); });
   const p = await x.newPage(); await p.goto(ADR + "/spill/siste-draape?aapne=alt"); await p.waitForFunction(() => window.DRAAPE_SPILL); await p.evaluate(() => document.querySelector(`#rs-baner button[data-i="${DRAAPE.BANER.findIndex((q) => q.id === "ned")}"]`).click());
   await p.keyboard.press("ArrowUp"); await p.waitForTimeout(200); await p.evaluate(() => Object.assign(DRAAPE_SPILL.s, { vx: 0, vy: -30 })); await p.waitForSelector("#rs-slutt:not([hidden])", { timeout: 30000 }); await p.waitForTimeout(1500);
   const [v, topp, bunn, X, Y] = await p.evaluate(() => { const r = document.querySelector("#rs-slutt").getBoundingClientRect(), { T, s } = DRAAPE_SPILL; return [r.left, r.top, r.bottom, T.X(s.x), T.Y(s.y)]; });

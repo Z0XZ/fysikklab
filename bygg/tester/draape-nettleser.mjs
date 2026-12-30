@@ -56,7 +56,7 @@ await p.keyboard.press("r"); await er("klar", "R etter krasj");
 await p.keyboard.press("Space"); const hoyde = await p.evaluate(() => { const e = document.getElementById("rs-regn"); return e.scrollHeight - e.clientHeight; });
 sjekk(hoyde <= 0, `panelet er ${hoyde} px for høyt på 1366 × 768`);
 // Alle banene, samtidig i hvert sitt vindu: hele planen fra den lokale fasiten kjøres steg for steg gjennom pausepanelet. Uten fasit testes bare pausen og gassen.
-const ID = await p.evaluate(() => DRAAPE.BANER.map((b) => b.id));
+const ID = await p.evaluate(() => DRAAPE.BANER.filter((b) => !b.mek).map((b) => b.id));   // brettene i kapittel 3 og 4 prøves i draape-verdener-nettleser.mjs
 const BARE = process.argv.slice(2);   // node draape-nettleser.mjs is1 vrak2 flyr bare de brettene
 await puljer(BARE.length ? BARE : ID, async (id) => {
   const nr = ID.indexOf(id);

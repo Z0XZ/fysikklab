@@ -67,6 +67,20 @@
     kald2: { fra: "kald1", lag: (r) => isen(r, false, "ch4"), fly: smelt, ogsaa: malt },
     ekstra3: { fra: "ekstra3", lag: (r) => mote(r(104, 120, 1), r(66, 82, 1)), fly: tilRadius },
   };
+  // Brettene i draape-verdener.js trekker tallene selv, med større sprik enn på brettet. Her står bare teksten.
+  const NYE = {
+    kraft1: { typer: ["heis"], intro: "En annen heis. Få den opp før porten stenger, uten at nødbremsen slår inn." },
+    kraft2: { intro: "En annen sjakt og et nytt batteri. Møt plattforma når den akkurat er oppe." },
+    stjerne1: { typer: ["fart", "vent"], intro: "En annen stjerne. Kom over lysfeltet før skjoldet blir for varmt. Du trenger ikke å bremse." },
+    stjerne2: { typer: ["fart", "vent"], intro: "En annen stjerne, med et annet spekter. Kom til den siste skyggen før skjoldet blir for varmt. Du trenger ikke å bremse." },
+    skred1: { intro: "Ny is og ny grus. Kjelken skal stoppe på merket." }, skred2: { intro: "Ny snø og ny last. Kjelken skal så vidt komme opp." },
+    ringen1: { intro: "En annen ring. Få samme fart som golvet, og land på plassen." }, ringen2: { intro: "En ny loop og ny last. Kom rundt uten å slippe skinna, og uten at den ryker." },
+    mork1: { intro: "Et nytt metall i låsen. Få opp døra før du er framme." }, mork2: { intro: "To nye metaller. Åpne låsen uten at alarmen går." },
+    rela1: { intro: "Et myon dannes høyt oppe i atmosfæren. Det lever 2,20 μs på sin egen klokke og skal så vidt nå bakken.", sporsmal: "Hvor stor fart må myonet ha? Skriv svaret med minst fem desimaler.", hint: "<p>Klokka til myonet går saktere enn klokkene på bakken. Uttrykk tida på bakken ved farten, og tida for myonet ved lorentzfaktoren.</p>" },
+    rela2: { intro: "Et nytt skip og en ny sluse. Skipet skal akkurat få plass." },
+  };
+  for (const id in NYE) PROVER[id] = { fra: id, mek: true };
+  function mekbane(id, tilf) { const org = brett(id), b = { ...org, ...NYE[id], krystaller: [], id: "ny-" + id, prove: id, navn: "Regneprøve: " + org.navn, laant: false, tall: null }; D.nyeTall(b, tilf); return b; }
   // Resistansen som gir den konstante farten v i magnetbremsen
   const R_ = (b, v) => ((b.skinner.B * b.skinner.L) ** 2 * v) / (D.SKIP.m * b.g);
   function malt(b, [[, t], h]) { return [0.92, 1.08].map((f) => [["varm", t * f], h]); }
@@ -82,6 +96,7 @@
   const bestaar = (b, s) => D.stjerner(b, s).every(Boolean) && (!b.minst || s.nedslag.vy >= b.minst - 0.02);   // minst: laveste fart ved landing
   // Nye tall til prøven for brettet id
   function bane(id, tilf = Math.random) {
+    if (PROVER[id].mek) return mekbane(id, tilf);
     const P = PROVER[id], fra = brett(P.fra), org = brett(id), r = (a, b, steg) => Number((a + steg * Math.floor(tilf() * (Math.round((b - a) / steg) + 1))).toFixed(4));
     for (let i = 0; i < 300; i++) {
       const tall = P.lag(r); if (!tall) continue; const b = { ...fra, palett: P.fra === id ? undefined : id, ...tall, hint: org.program === tall.program ? org.hint : undefined, tank: 60, krystaller: [], id: "ny-" + id, prove: id, navn: "Regneprøve: " + org.navn, verden: org.verden };

@@ -22,7 +22,7 @@
 (function () {
   "use strict";
   const OKTER = 3, PER_OKT = 3, LONN = 2;
-  const STJERNEKRAV = [7, 11, 15, 20, 25, 30, 35, 39];   // stjerner for å åpne den første, andre, tredje … verdenen, 58–73 % av det som kan være samlet da
+  const STJERNEKRAV = [7, 11, 15, 20, 25, 30, 35, 39, 42, 46, 50, 54, 58, 62];   // stjerner for å åpne den første, andre, tredje … verdenen, 58–73 % av det som kan være samlet da
   const BONUSKRAV = { ekstra1: 18, ekstra2: 30, ekstra3: 36 };   // krystaller funnet på brettene
   // Malene fra oppgavegeneratoren i hver økt. Endres en mal-id her, må den finnes i js/oppgaver/f1-*.js eller f2-*.js.
   const VERDENER = [
@@ -35,10 +35,17 @@
     { id: "isen", navn: "Isplaneten", om: "Varme og smelting", fag: "f1", okter: [["vk1", "fa1", "vk2"], ["fa2", "vk3", "vk4"], ["fa1", "fa2", "tl1"]] },
     { id: "vrak", navn: "Vraket", om: "Induksjon", fag: "f2", okter: [["in1", "in2", "mk1"], ["in3", "in2", "in4"], ["in4", "in3", "in2"]] },
     { id: "frost", navn: "Frostmånen", om: "Smelting av ukjent is", fag: "f1", okter: [["fa1", "vk3", "vk2"], ["fa2", "fa1", "vk4"]] },   // to økter, for det er ikke noe løft her
+    // Kapittel 3 (Fyret, Fysikk 1) og kapittel 4 (Signalet, Fysikk 2). Brettene er i draape-verdener.js. Den tredje økta i hver verden åpner løftet i krana.
+    { id: "kraft", navn: "Kraftstasjonen", om: "Elektriske kretser", fag: "f1", okter: [["oh1", "kr1", "ef1"], ["ps1", "kr4", "ef5"], ["kr2", "kr5", "ps4"]] },
+    { id: "skred", navn: "Skredfjellet", om: "Skråplan og friksjon", fag: "f1", okter: [["sk1", "sk3", "fr3"], ["sk4", "sk6", "fr7"], ["sk5", "sk7", "sk8"]] },
+    { id: "stjerna", navn: "Stjerna", om: "Stråling", fag: "f1", okter: [["sw1", "sw2", "vk1"], ["sw3", "sw4", "sw5"], ["sw6", "eb1", "eb2"]] },
+    { id: "ringen", navn: "Ringen", om: "Sirkelbevegelse", fag: "f2", okter: [["si1", "si2", "si3"], ["ls1", "ls3", "ls4"], ["ls5", "ls6", "sv4"]] },
+    { id: "mork", navn: "Mørkestasjonen", om: "Kvantefysikk", fag: "f2", okter: [["fo1", "fo2", "fo3"], ["fe1", "fe2", "fe4"], ["fe3", "db1", "db2"]] },
+    { id: "rela", navn: "Nær lysfarten", om: "Relativitet", fag: "f2", okter: [["sr1", "sr3", "sr4"], ["sr2", "sr1", "re5"], ["re2", "re1", "re4"]] },
     { id: "ekstra", navn: "Bonusbrettene", om: "Finn krystaller på brettene" },
   ];
   // Elementene i brettbyggeren, og brettet som åpner hvert av dem. Bakken, tyngden og starten er alltid med.
-  const BYGG_AAPNES = { luft: "storm1", vind: "storm2", elek: "magnet1", mag: "magnet2", is: "is1", last: "gruve2" };
+  const BYGG_AAPNES = { luft: "storm1", vind: "storm2", elek: "magnet1", mag: "magnet2", is: "is1", last: "gruve2", lys: "stjerne1", kjelke: "skred1" };
   const VERDEN = Object.fromEntries(VERDENER.map((v) => [v.id, v]));
 
   // ---------- Varene i hangaren. VARER er bare utseende og endrer ikke fysikken. Første valg i hver gruppe er gratis. ----------
@@ -71,6 +78,11 @@
     { id: "varm", navn: "Smeltebrenner", pris: 40, prover: 2, maa: ["is1", "is2", "kald1", "kald2"], om: "Retter varmen fra motoren mot isen. Uten den kommer du ikke gjennom isen på Isplaneten og Frostmånen." },
     { id: "ladning", navn: "Batteri", pris: 50, prover: 3, for_: 10, om: "Endrer ladningen til skipet. Trengs for alle stjernene i Magnethula og på «Uten motor»." },
     { id: "motstand", navn: "Bremsespole", pris: 60, prover: 4, maa: ["vrak2"], om: "Gjør fart om til strøm i et magnetfelt. Trengs for alle stjernene i Vraket, og for å gi Sørlys strøm." },
+    // Utstyret i kapittel 3 og 4 er knyttet til brettene (bane.utstyr) og ikke til et program. Brettene som ikke står i maa, gir skipet et enklere lån.
+    { id: "kobling", navn: "Koblingsboks", pris: 45, prover: 4, maa: ["kraft2"], om: "Gir fri resistans i kretsene på Kraftstasjonen. Uten den får du bare låne én fast motstand." },
+    { id: "kjelke", navn: "Kjelke", pris: 50, prover: 5, maa: ["skred2"], om: "Lar motoren skyve langs bakken på Skredfjellet. Trengs for å komme helt opp." },
+    { id: "skjold", navn: "Varmeskjold", pris: 50, prover: 5, maa: ["stjerne2"], om: "Beskytter skipet mot strålingen fra Stjerna. Skjoldet du får låne, er tynnere." },
+    { id: "uv", navn: "UV-lampe", pris: 60, prover: 5, maa: ["mork2"], om: "Lyser med den bølgelengden du velger. Trengs på Mørkestasjonen. Lampa du får låne, har bare tre bølgelengder." },
   ];
   const betalt = (k) => { const [g, id, pris] = k.split("."), v = vare(g, id); return +pris || v?.for_ || v?.pris || 0; };
   // Fjerner ugyldige kjøp og kjøp som står to ganger. Er utstyret kjøpt til to priser (på to maskiner), gjelder den laveste.
@@ -79,11 +91,11 @@
     for (const k of liste) { if (typeof k !== "string") continue; const [g, id, pris, mer] = k.split("."), n = `${g}.${id}`; if (!(vare(g, id)?.pris > 0) || mer !== undefined || (pris !== undefined && (g !== "utstyr" || !/^[1-9]\d{0,2}$/.test(pris)))) continue; if (!ut.has(n) || betalt(k) < betalt(ut.get(n))) ut.set(n, k); }
     return [...ut.values()];
   }
-  // Drakter: ringer er antall gullringer som trengs. Tegningene er i draape-drakter.js. Fjorten brett og to bonusbrett er Fysikk 1, så 16 kan nås uten Fysikk 2.
+  // Drakter: ringer er antall gullringer som trengs. Tegningene er i draape-drakter.js. Tjue brett og to bonusbrett er Fysikk 1, så 22 kan nås uten Fysikk 2.
   const DRAKTER = [
     { id: "tavla", navn: "Tavla", ringer: 1 }, { id: "frost", navn: "Frost", ringer: 2 }, { id: "lava", navn: "Lava", ringer: 4 }, { id: "krets", navn: "Kretskort", ringer: 6 },
     { id: "nordlys", navn: "Nordlys", ringer: 8 }, { id: "galakse", navn: "Galakse", ringer: 11 }, { id: "supernova", navn: "Supernova", ringer: 14 }, { id: "hull", navn: "Svart hull", ringer: 17 },
-    { id: "sorlys", navn: "Sørlys", ringer: 21 }, { id: "svovel", navn: "Svovelis", ringer: 23 }, { id: "lovlos", navn: "Lovløs", gave: "bygger" },
+    { id: "sorlys", navn: "Sørlys", ringer: 21 }, { id: "svovel", navn: "Svovelis", ringer: 23 }, { id: "fyrlys", navn: "Fyrlys", ringer: 27 }, { id: "spekter", navn: "Spekter", ringer: 31 }, { id: "rutenett", navn: "Romtid", ringer: 35 }, { id: "lovlos", navn: "Lovløs", gave: "bygger" },
   ];
   const vare = (gruppe, id) => (gruppe === "utstyr" ? UTSTYR : gruppe === "drakt" ? DRAKTER : VARER.find((g) => g.id === gruppe)?.valg)?.find((v) => v.id === id);
 
@@ -102,11 +114,21 @@
     { id: "slutt", tittel: "På sporet av Sørlys", tekst: "Motoren tåler å gå for fullt, tanken er full, og vi vet hvilken bane Sørlys fulgte. Vi stemte over det ved frokosten, og alle rakte opp hånda. I kveld svarte radioen for første gang på anropet vårt: «Hører dere. Vi venter.» Mannskapet ser på deg." },
     { id: "vrak", tittel: "Vraket", tekst: "Vi fant Sørlys i en stille bane rundt den magnetiske planeten. Alt var mørkt. En storm på stjernen hadde slått ut strømmen, og de har klart seg med stearinlys og én radio på batteri. Med generatoren fra sjakta og energien fra farten din tentes lysene, ett etter ett. Seks mennesker sto i luka og vinket." },
     { id: "sorlys", tittel: "Sørlys svarer", tekst: "Vi spiste middag sammen i kveld, begge mannskapene rundt samme bord. De har vært ute i fjorten år. Kapteinen på Sørlys strøk hånda over plata du fant i Gruva, den som nå sitter i skroget vårt: «Jeg risset inn den pila. Jeg håpet at noen skulle følge den.» I morgen setter vi kursen hjem, to skip side om side. Dråpen flyr først." },
+    // Kapittel 3 og 4. Den som bare har Fysikk 1, har ikke funnet Sørlys, så kapittel 3 kan ikke si at de er funnet.
+    { id: "kraft", tittel: "Kraftstasjonen", tekst: "Skip blir borte her ute fordi ingen vet hvor de er. Derfor vil vi bygge Fyret: et lys som kan ses fra alle kanter. Det trenger strøm, og kraftstasjonen virker ennå. Batteriene var gamle, men heisen gikk, og i hallen lå kabelen ferdig kveilet." },
+    { id: "skred", tittel: "Skredfjellet", tekst: "Fyret må stå på fast fjell med fri sikt til alle sider. Toppen er liten og vindfull, men berget holder. Vi boret det første festet i dag. Kjelken står igjen der oppe, for den som vil ha en fin tur ned." },
+    { id: "stjerna", tittel: "Stjerna", tekst: "Målestasjonen er satt ut i skyggen av den siste asteroiden. Når det kommer en storm fra stjernen, får vi vite det flere timer før. Da kan alle skip i nærheten finne ly i tide. Skjoldet lukter fortsatt svidd." },
+    { id: "fyret", tittel: "Fyret er tent", tekst: "Kabelen er trukket, festene er boret, og varselet virker. Klokka ni i kveld slo kokken på bryteren, for det var kokkens tur til å bestemme. Først et klikk, så en lang stripe av lys som feide over isen, over fjellet og ut mellom stjernene. Ingen sa noe på en stund. Nå kan alle som er der ute, finne en vei." },
+    { id: "ringen", tittel: "Ringen", tekst: "Noen må passe på Fyret, og de må ha tyngde for å holde seg friske. Den gamle ringen går rundt igjen, og golvet kjennes som et golv. I lugarene lå madrassene fortsatt på plass. Vi hengte opp et bilde av hjemplaneten, og det henger rett." },
+    { id: "mork", tittel: "Mørkestasjonen", tekst: "Bak den siste døra sto laseren, akkurat der tegningene viste. Med den kan Fyret gjøre mer enn å lyse: Det kan sende beskjeder. Vi skrudde på lyset i gangen før vi dro, så det ikke er mørkt for den neste som kommer." },
+    { id: "rela", tittel: "Nær lysfarten", tekst: "Et signal fra Fyret bruker lang tid på å komme fram, og klokker som flyr fort, går saktere. Mannskapet har øvd i simulatoren til alle fikk det til. Nå sender Fyret riktig tid sammen med lyset, så skipene kan regne ut hvor de er." },
+    { id: "signal", tittel: "Det første svaret", tekst: "I natt blinket Fyret som det pleier: tre korte, én lang. Klokka 04.12 kom det et svar. Det var ikke fra Nordlys og ikke fra noe skip vi har på lista. Tre korte, én lang, og så et navn ingen av oss har hørt før. De har sett lyset, og de er på vei hit. Kokken setter på en ekstra gryte." },
   ];
 
   // Det Nordlys trenger. Verdenene i Fysikk 1 gir det som må til for å fly (første del av historien), og de i Fysikk 2 det som må til for å lete etter
   // Sørlys (andre del). En elev som bare har Fysikk 1, får altså en hel historie. Hver del er funnet når alle brettene i verdenen er klart.
-  const DELER = [["gruva", "Titanplate til hullet i skroget"], ["stormen", "Pumpe til drivstoffet"], ["rommet", "Ny tank"], ["magnet", "Spole til motoren"], ["planet", "Full tank med drivstoff"], ["vrak", "Generator til Sørlys"]];
+  const DELER = [["gruva", "Titanplate til hullet i skroget"], ["stormen", "Pumpe til drivstoffet"], ["rommet", "Ny tank"], ["magnet", "Spole til motoren"], ["planet", "Full tank med drivstoff"], ["vrak", "Generator til Sørlys"],
+    ["kraft", "Strøm til Fyret", 3], ["skred", "Et trygt sted å stå", 3], ["stjerna", "Varsel om stormer", 3], ["ringen", "Et sted å bo", 4], ["mork", "Laser til signalene", 4], ["rela", "Riktig tid", 4]];   // det tredje er kapitlet, når det ikke er 1 (Fysikk 1) eller 2 (Fysikk 2)
 
   // Verdenene som reparerer Nordlys. Isplaneten og Frostmånen kom til senere og er frivillige, så ingen som har sett Nordlys fly, mister noe.
   const FORSTE = ["maanen", "gruva", "stormen", "rommet"];
@@ -117,12 +139,15 @@
     { id: "kran1", verden: "maanen", navn: "Tungt løft" }, { id: "kran2", verden: "gruva", navn: "Opp på hylla" }, { id: "kran3", verden: "stormen", navn: "Under taket" },
     { id: "kran4", verden: "rommet", navn: "Rivningskula" }, { id: "kran5", verden: "magnet", navn: "Feltsjakta" }, { id: "kran6", verden: "planet", navn: "Over avgrunnen" },
     { id: "kran7", verden: "vrak", navn: "Fallprøven" }, { id: "kran8", verden: "isen", navn: "Varmt lodd" },
+    { id: "kran9", verden: "kraft", navn: "Motorvinsjen" }, { id: "kran10", verden: "skred", navn: "Rampa" }, { id: "kran11", verden: "stjerna", navn: "Glødetråden" },
+    { id: "kran12", verden: "ringen", navn: "Karusellen" }, { id: "kran13", verden: "mork", navn: "Elektronrøret" }, { id: "kran14", verden: "rela", navn: "Partikkelstrålen" },
   ].map((k) => ({ ...k, krav: { drivstoff: 1, tid: 0.5 } }));
 
   const uten = { drivstoff: 1e9, tid: 1e9 };   // ingen krav, for det finnes bare ett resultat
   const MOTOR = ["gruva", "stormen", "rommet", "magnet", "planet", "vrak"].map((verden, i) => ({ id: `mot${i + 1}`, verden, krav: uten }));
   const PROVER = ["maanen", "gruva", "stormen", "rommet", "isen", "ekstra", "magnet", "planet", "vrak"].map((verden) => ({ id: `lab-${verden}`, verden, krav: uten }))
-    .concat(["gul", "blaa"].map((x) => ({ id: `lab-${x}`, verden: "frost", krav: uten, forst: true })));   // forst: kan undersøkes med en gang verdenen er åpen, for tallene trengs på brettene
+    .concat(["gul", "blaa"].map((x) => ({ id: `lab-${x}`, verden: "frost", krav: uten, forst: true })))
+    .concat(["kraft", "skred", "stjerna", "ringen", "mork", "rela"].map((verden) => ({ id: `lab-${verden}`, verden, krav: uten })));   // forst: kan undersøkes med en gang verdenen er åpen, for tallene trengs på brettene
   const GAVER = { motor: "Start motoren i motorrommet", lab: "Undersøk seks prøver i laboratoriet", beryktet: "Klar et beryktet brett som noen andre har laget", bygger: "Lag et brett i brettbyggeren som blir beryktet" };
   // Beryktede brett (draape-beryktet.js) ligger sammen med brettene: by-<nøkkel> er et eleven har laget, og bk-<nøkkel> et hen har klart. nøkkel er de åtte første tegnene.
   const erBeryktet = (id) => /^b[yk]-[0-9a-f]{8}$/.test(id), BERYKTET_LONN = 2, BERYKTET_MAKS = 3;   // krystaller per brett, og hvor mange brett som gir krystaller
@@ -157,7 +182,8 @@
     R.ukestjerner = () => R.uker().reduce((a, id) => a + (beste[id].kry || 0), 0);
     // Motorrommet og laboratoriet
     const provIBruk = (v) => (v === "ekstra" ? !!beste.ekstra1 : R.verdenKlar(v)), rom = (hva, q) => alt || [hva, q.id, q.verden].some((x) => aapnet.includes(x)) || !!beste[q.id];
-    R.romStengt = (q) => (rom(q.id.startsWith("lab-") ? "lab" : "motor", q) || (q.forst ? R.verdenApen(q.verden) : provIBruk(q.verden)) ? "" : q.forst ? `Åpne ${VERDEN[q.verden].navn} først` : q.verden === "ekstra" ? "Klar «Månehoppet» først" : `Klar alle brettene: ${VERDEN[q.verden].navn}`);
+    const labOkt = (q) => q.id.startsWith("lab-") && !q.forst && okter(q.verden) && !KRAN.some((k) => k.verden === q.verden) && gjort(q.verden) < okter(q.verden) ? `Ta økt ${okter(q.verden)} først: ${VERDEN[q.verden].navn}` : "";   // der det ikke er noe løft, åpner den siste økta prøven
+    R.romStengt = (q) => (!rom(q.id.startsWith("lab-") ? "lab" : "motor", q) && !q.forst && provIBruk(q.verden) && labOkt(q) ? labOkt(q) : rom(q.id.startsWith("lab-") ? "lab" : "motor", q) || (q.forst ? R.verdenApen(q.verden) : provIBruk(q.verden)) ? "" : q.forst ? `Åpne ${VERDEN[q.verden].navn} først` : q.verden === "ekstra" ? "Klar «Månehoppet» først" : `Klar alle brettene: ${VERDEN[q.verden].navn}`);
     R.innstilt = (fag) => MOTOR.filter((q) => beste[q.id] && (!fag || VERDEN[q.verden].fag === fag)).length;
     R.motorKlar = () => (R.innstilt("f1") < 3 ? 0 : R.innstilt() < MOTOR.length ? 1 : 2);   // 1: kan startes, 2: full kraft
     R.undersokt = () => PROVER.filter((q) => beste[q.id]).length;
@@ -197,12 +223,12 @@
     const manglerOkt = (b) => !!VERDEN[b.verden].okter && gjort(b.verden) < Math.min(okter(b.verden), i(b.verden).indexOf(b) + 1);
     // Verdenen har en økt eleven kan ta nå eller senere. Har læreren åpnet verdenen, trengs ingen.
     R.harOkt = (v) => gjort(v) < okter(v) && !alt && !aapnet.includes(v);
-    R.oktGir = (v) => { const b = i(v)[gjort(v)]; return b ? `«${b.navn}»` : "løftet i krana"; };   // det neste økta åpner
+    R.oktGir = (v) => { const b = i(v)[gjort(v)]; return b ? `«${b.navn}»` : KRAN.some((k) => k.verden === v) ? "løftet i krana" : "prøven i laboratoriet"; };   // det neste økta åpner
     // Utstyr eleven eier eller låner. Drivstoffstjerna på et slikt brett går ikke an å få uten, så den som har den, har brukt utstyret før det kostet noe.
     R.har = (id, b) => alt || !!b?.uke || !!b?.prove || !!b?.egen || h.kjopt.some((k) => k.startsWith(`utstyr.${id}.`) || k === `utstyr.${id}`) || (b && (aapnet.includes(b.verden) || aapnet.includes(b.id))) || BANER.some((q) => q.program === id && beste[q.id]?.st?.[1]);
     R.prover = () => BANER.filter((b) => R.prove(b.id)).length;
     // Utstyret eleven mangler på et brett eller i en verden
-    R.manglerUtstyr = (q) => UTSTYR.filter((u) => (q.typer ? [q] : i(q.id)).some((b) => b.typer.includes(u.id) && !R.har(u.id, b)));
+    R.manglerUtstyr = (q) => UTSTYR.filter((u) => (q.typer ? [q] : i(q.id)).some((b) => (b.typer.includes(u.id) || b.utstyr === u.id) && !R.har(u.id, b)));
     R.solv = (id) => (beste[id]?.st || []).filter(Boolean).length === 3 && beste[id].kry === 3;
     R.prove = (id) => !!beste["ny-" + id];   // regneprøven er bestått
     R.gull = (id) => R.solv(id) && R.prove(id);
@@ -239,8 +265,10 @@
     R.utseende = () => ({ ...Object.fromEntries(VARER.map((g) => { const v = vare(g.id, h.valgt[g.id]); return [g.id, v && R.eier(g.id, v.id) ? v : g.valg[0]]; })), drakt: R.eier("drakt", h.valgt.drakt) ? vare("drakt", h.valgt.drakt) : null });
     R.flyr = () => FORSTE.every(R.verdenKlar);   // Nordlys er reparert
     R.motte = () => R.flyr() && ["magnet", "planet", "vrak"].every(R.verdenKlar);   // Sørlys er funnet, og Nordlys kan fly dit
-    R.deler = () => DELER.map(([v, navn]) => ({ verden: v, navn, kapittel: VERDEN[v].fag === "f1" ? 1 : 2, funnet: R.verdenKlar(v), ombord: !!beste[KRAN.find((k) => k.verden === v).id] }));
-    R.logg = () => LOGG.filter((l) => l.id === "start" || (l.id === "hjem" ? R.flyr() : l.id === "slutt" ? R.flyr() && R.verdenKlar("magnet") && R.verdenKlar("planet") : l.id === "sorlys" ? R.motte() : R.verdenKlar(l.id)));
+    const klare = (...v) => v.every(R.verdenKlar);
+    R.fyret = () => klare("kraft", "skred", "stjerna"); R.signal = () => R.fyret() && klare("ringen", "mork", "rela");   // Fyret er tent, og det første svaret har kommet
+    R.deler = () => DELER.map(([v, navn, kap]) => { const loft = KRAN.find((k) => k.verden === v); return { verden: v, navn, kapittel: kap || (VERDEN[v].fag === "f1" ? 1 : 2), funnet: R.verdenKlar(v), ombord: loft ? !!beste[loft.id] : null }; });   // ombord er null når delen ikke skal løftes med krana
+    R.logg = () => LOGG.filter((l) => l.id === "start" || (l.id === "hjem" ? R.flyr() : l.id === "slutt" ? R.flyr() && R.verdenKlar("magnet") && R.verdenKlar("planet") : l.id === "sorlys" ? R.motte() : l.id === "fyret" ? R.fyret() : l.id === "signal" ? R.signal() : R.verdenKlar(l.id)));
     return R;
   }
 

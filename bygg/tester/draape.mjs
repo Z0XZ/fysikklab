@@ -1,10 +1,11 @@
+// Brettene i kapittel 3 og 4 (mek) har egne regler og testes i draape-verdener.mjs.
 // Siste dråpe (js/spill/draape-fysikk.js): formlene i grafen stemmer med spillet, og stjernene og krystallene er mulige å få.
 import fs from "fs";
 import path from "path";
 import { createRequire } from "module";
 import { ROT, sjekk, slutt } from "./felles.mjs";
 const D = createRequire(import.meta.url)(path.join(ROT, "js/spill/draape-fysikk.js"));
-const { BANER, SKIP, DT } = D, [ned, fjell, sjakt, grotte] = BANER, VIS = !!process.env.VIS;
+const { SKIP, DT } = D, BANER = D.BANER.filter((b) => !b.mek), [ned, fjell, sjakt, grotte] = BANER, VIS = !!process.env.VIS;
 const naer = (a, b, tol, hva) => sjekk(Math.abs(a - b) <= tol, `${hva}: ${a}, ventet ${b} (± ${tol})`);
 const ro = { venstre: false, hoyre: false, gass: false };
 // Flyr til styr(s) gir null, eller til skipet har landet eller krasjet

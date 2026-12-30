@@ -1,7 +1,7 @@
 // Siste dråpe: introen som spilles første gang noen åpner spillet, avslutningen når Nordlys er reparert (HJEM), og tegningen av moderskipet Nordlys.
 // Fire scener på én tidslinje: reisen, treffet, Dråpen kobler fra, og månen. Den siste scenen er det første brettet, så spillet begynner der introen slutter.
-// En ny scene er en ny linje i SCENER og en gren i tegn(). HJEM er slutten på Fysikk 1 og SORLYS slutten på Fysikk 2.
-// Introfilmen (film/draape-intro.mp4, laget med bygg/blender/film_intro.py) vises i stedet for de tre første scenene, «Nordlys flyr» (film/draape-hjem.mp4, film_hjem.py) i stedet for scenene i HJEM, og sluttfilmen (film/draape-sorlys.mp4, film_sorlys.py) i stedet for scenene i SORLYS. Kommer den ikke fram, eller vil eleven ha lite bevegelse, brukes scenene her.
+// En ny scene er en ny linje i SCENER og en gren i tegn(). HJEM er slutten på Fysikk 1 og SORLYS slutten på Fysikk 2. FYRET og SIGNALET er sluttene på kapittel 3 og 4.
+// Introfilmen (film/draape-intro.mp4, laget med bygg/blender/film_intro.py) vises i stedet for de tre første scenene, «Nordlys flyr» (film/draape-hjem.mp4, film_hjem.py) i stedet for scenene i HJEM, og sluttfilmen (film/draape-sorlys.mp4, film_sorlys.py) i stedet for scenene i SORLYS. Sluttene på kapittel 3 og 4 er film/draape-fyret.mp4 (film_fyret.py) og film/draape-signalet.mp4 (film_signalet.py). Kommer filmen ikke fram, eller vil eleven ha lite bevegelse, brukes scenene her.
 (function () {
   "use strict";
   const TAU = Math.PI * 2;
@@ -21,8 +21,18 @@
     { fra: 6.5, tekst: "Nordlys legger seg ved siden av. Mannskapet på Sørlys har ikke sett et annet skip på fjorten år." },
     { fra: 14.5, tekst: "Nå setter vi kursen hjem, to skip side om side. Dråpen flyr først. Takk for turen, pilot." },
   ];
-  const TITTEL = new Map([[SCENER, "Siste <span>dråpe</span>"], [HJEM, "Nordlys <span>flyr!</span>"], [SORLYS, "Sørlys <span>svarer</span>"]]);
-  const VIDEO = new Map([[SCENER, ["draape-intro", "Animasjon: Romskipet Nordlys blir truffet av en meteoritt, og det lille landingsfartøyet Dråpen flyr mot månen. Teksten som leses, står i bildet."],], [HJEM, ["draape-hjem", "Animasjon: Titanplata sveises fast på Nordlys, og Dråpen kommer om bord med det siste drivstoffet. Motoren tenner, og Nordlys flyr. Til slutt fanger radioen opp tre pip og ordet Sørlys. Teksten som leses, står i bildet."]], [SORLYS, ["draape-sorlys", "Animasjon: Lysene tennes i romskipet Sørlys. Mannskapene fra Sørlys og Nordlys møtes i rommet, og de to skipene flyr hjem sammen med Dråpen først. Teksten som leses, står i bildet."]]]);
+  const FYRET = [
+    { fra: 0, tekst: "Kabelen er trukket, og festene er boret. Fyret står klart på toppen av fjellet." },
+    { fra: 6, tekst: "I kveld er det kokkens tur til å bestemme. Først et klikk. Så feier en lang stripe av lys ut mellom stjernene." },
+    { fra: 14, tekst: "Nå kan alle som er der ute, finne en vei." },
+  ];
+  const SIGNALET = [
+    { fra: 0, tekst: "Fyret sender alltid den samme beskjeden. Tre korte, én lang." },
+    { fra: 7, tekst: "Selv lyset bruker lang tid der ute. Så, tidlig en morgen, kommer det et svar." },
+    { fra: 14.5, tekst: "Det er ikke et skip vi kjenner. Men de har sett lyset, og de er på vei hit." },
+  ];
+  const TITTEL = new Map([[FYRET, "Fyret <span>er tent</span>"], [SIGNALET, "Noen <span>svarer</span>"], [SCENER, "Siste <span>dråpe</span>"], [HJEM, "Nordlys <span>flyr!</span>"], [SORLYS, "Sørlys <span>svarer</span>"]]);
+  const VIDEO = new Map([[FYRET, ["draape-fyret", "Animasjon: Dråpen lander ved et mørkt fyrtårn på en fjelltopp. En astronaut med kokkelue drar ned en stor bryter. Lykta tennes, og lysstrålen feier over fjellene og ut i rommet. Teksten som leses, står i bildet."]], [SIGNALET, ["draape-signalet", "Animasjon: Fyret blinker tre korte og én lang ut i rommet. Langt borte svarer et grønnblått lys med det samme signalet, og et rundt, ukjent skip kommer fram fra mørket. Teksten som leses, står i bildet."]], [SCENER, ["draape-intro", "Animasjon: Romskipet Nordlys blir truffet av en meteoritt, og det lille landingsfartøyet Dråpen flyr mot månen. Teksten som leses, står i bildet."],], [HJEM, ["draape-hjem", "Animasjon: Titanplata sveises fast på Nordlys, og Dråpen kommer om bord med det siste drivstoffet. Motoren tenner, og Nordlys flyr. Til slutt fanger radioen opp tre pip og ordet Sørlys. Teksten som leses, står i bildet."]], [SORLYS, ["draape-sorlys", "Animasjon: Lysene tennes i romskipet Sørlys. Mannskapene fra Sørlys og Nordlys møtes i rommet, og de to skipene flyr hjem sammen med Dråpen først. Teksten som leses, står i bildet."]]]);
   const mykt = (a, b, t) => { const u = Math.max(0, Math.min(1, (t - a) / (b - a))); return u * u * (3 - 2 * u); };
 
   // Nordlys sett fra siden, 100 m langt med nesa mot høyre og sentrum i (0, 0). Tegnes i meter med y oppover.
@@ -53,7 +63,7 @@
     const { T } = o, G = T.tegner, { c, flekk } = G, $ = (id) => document.getElementById(id); let t = 0, vist = -1, truffet = false, rolig = false, film = SCENER;
     const scene = () => film.reduce((n, s, i) => (t >= s.fra ? i : n), 0);
     function vis() { const n = scene(), siste = film.length - 1, slutt = film !== SCENER; if (n === vist) return; vist = n; const e = $("rs-intro-tekst"); e.textContent = film[n].tekst; e.style.animation = "none"; void e.offsetWidth; e.style.animation = ""; $("rs-intro-tittel").hidden = n < siste; $("rs-intro-tittel").innerHTML = TITTEL.get(film); $("rs-intro-videre").innerHTML = n < siste ? "Videre <kbd>mellomrom</kbd>" : `${slutt ? "Til stjernekartet" : "Start oppdraget"} <kbd>mellomrom</kbd>`; $("rs-intro-hopp").hidden = slutt && n === siste; $("rs-intro-hopp").textContent = n < siste ? "Hopp over" : "Til menyen"; }
-    function begynn(r, navn) { film = { hjem: HJEM, sorlys: SORLYS }[navn] || SCENER; t = 0; vist = -1; truffet = false; rolig = r; velgVideo(); visFilm(!r && VIDEO.has(film) && !virkerIkke[VIDEO.get(film)[0]]); T.partikler = []; T.ringer = []; T.rist = T.glimt = 0; T.forskyv = 0; vis(); if (iFilm) { $("rs-film-spill").focus({ preventScroll: true }); spill(); } else $("rs-intro-videre").focus({ preventScroll: true }); }
+    function begynn(r, navn) { film = { hjem: HJEM, sorlys: SORLYS, fyret: FYRET, signalet: SIGNALET }[navn] || SCENER; t = 0; vist = -1; truffet = false; rolig = r; velgVideo(); visFilm(!r && VIDEO.has(film) && !virkerIkke[VIDEO.get(film)[0]]); T.partikler = []; T.ringer = []; T.rist = T.glimt = 0; T.forskyv = 0; vis(); if (iFilm) { $("rs-film-spill").focus({ preventScroll: true }); spill(); } else $("rs-intro-videre").focus({ preventScroll: true }); }
     // Filmen. Nettleseren lar den ofte ikke starte med lyd før eleven har trykket. Da står plakaten og venter på knappen.
     const video = $("rs-film-video"); let iFilm = false, lastet = "draape-intro"; const virkerIkke = {};
     function velgVideo() { const [id, om] = VIDEO.get(film) || []; if (!id || id === lastet) return; lastet = id; const q = video.querySelector("source"), sti = q.src.replace(/[^/]*$/, ""); q.src = `${sti}${id}.mp4`; video.poster = `${sti}${id}.webp`; video.setAttribute("aria-label", om); video.load(); }
@@ -71,7 +81,7 @@
 
     function tegn(dt, s) {
       if (iFilm) return;
-      if (film === HJEM) { tegnHjem(dt); return; } if (film === SORLYS) { tegnSorlys(dt); return; }
+      if (film === HJEM) { tegnHjem(dt); return; } if (film === SORLYS) { tegnSorlys(dt); return; } if (film === FYRET || film === SIGNALET) { tegnFyret(dt); return; }
       // Med redusert bevegelse står bildene stille, og eleven går videre selv
       if (!rolig) t = Math.min(t + dt, 60); vis(); const n = scene(), q = rolig ? [3, 9, 17, 30][n] : t;
       if (n === SCENER.length - 1) {   // det første brettet, med kameraet på vei ned mot skipet
@@ -117,6 +127,18 @@
       nordlys(G, 6 - 4 * ut, 18 * inn, 0, { tid: q, motor: ut, lys: Math.min(1, mykt(0.8, 5.5, q) * (q < 5 && Math.sin(q * 23) > 0.6 ? 0.5 : 1)), luke: 0, sorlys: true }); G.iMeter(); if (inn > 0) nordlys(G, -150 + 142 * inn, -27, 0, { tid: q + 2, motor: inn < 1 ? 1 - inn : ut, lys: 1, luke: 0 });
       if (ut > 0) { G.iMeter(); G.skip(-20 + 92 * ut, -4, 90, "vis"); } svart(1 - mykt(0, 1.2, q));
     }
+    // Fyret: mørkt, så tent med to stråler som går rundt. I SIGNALET blinker det tre korte og én lang, og så kommer svaret og skipet.
+    const SIGNAL = [[0, 0.28], [0.62, 0.9], [1.24, 1.52], [1.9, 3.05]], paaNaa = (u) => u >= 0 && SIGNAL.some(([a, b]) => u % 4.4 >= a && u % 4.4 < b);
+    function tegnFyret(dt) {
+      if (!rolig) t = Math.min(t + dt, 60); vis(); const n = scene(), S = film === SIGNALET, q = rolig ? (S ? [2, 10, 22] : [3, 12, 18])[n] : t, fjern = S ? mykt(7, 9.5, q) : mykt(14, 17, q), tent = S ? rolig || paaNaa(q - 1) : q > 8, glo = S ? +tent : mykt(8, 10, q);
+      G.skjerm(); const g = c.createLinearGradient(0, 0, 0, T.h); g.addColorStop(0, "#03060f"); g.addColorStop(1, "#101c40"); c.fillStyle = g; c.fillRect(0, 0, T.b, T.h); c.fillStyle = "#fff"; for (let i = 0; i < 170; i++) { c.globalAlpha = 0.3 + 0.6 * G.tilf(i + 7); c.fillRect(G.tilf(i) * T.b, G.tilf(i + 300) * T.h, 1.7, 1.7); } c.globalAlpha = 1;
+      const H = T.h * (0.8 - 0.62 * fjern), x = T.b * (0.5 - 0.22 * fjern), y = T.h * (0.5 - 0.14 * fjern), ly = y - 0.265 * H, glod = (a, b, r, f, s) => { c.globalAlpha = s; c.drawImage(flekk(f), a - r, b - r, 2 * r, 2 * r); c.globalAlpha = 1; };
+      c.save(); c.globalCompositeOperation = "lighter"; if (glo > 0) for (const m of [0, Math.PI]) { const v = (S ? -0.12 : 0.5 * (q - 8)) + m, z = Math.cos(v), l = T.b * Math.abs(z) + 1, r = Math.sign(z) * l, h = l * 0.09 + 6, k = c.createLinearGradient(x, 0, x + r, 0); k.addColorStop(0, `rgb(255 236 170 / ${0.55 * glo})`); k.addColorStop(1, "rgb(255 236 170 / 0)"); c.fillStyle = k; c.beginPath(); c.moveTo(x, ly - 4); c.lineTo(x + r, ly - h - l * 0.05); c.lineTo(x + r, ly + h - l * 0.05); c.lineTo(x, ly + 4); c.fill(); } c.restore();
+      const f = DRAAPE_LANDSKAP.foto(tent ? "fyret-lys" : "fyret-mork"); if (f) c.drawImage(f, x - H / 2, y - H / 2, H, H); c.save(); c.globalCompositeOperation = "lighter"; if (glo > 0) { glod(x, ly, H * 0.36, "255 226 150", 0.9 * glo); glod(x, ly, H * 0.13, "255 250 230", glo); }
+      if (S && q > 8) { const sx = T.b * 0.8, sy = T.h * 0.3, naer = mykt(14.5, 21, q), r = T.h * (0.004 + 0.13 * naer); if (rolig || paaNaa(q - 10) || naer > 0.3) glod(sx, sy, T.h * (0.07 + 0.2 * naer), "120 235 225", 0.95); c.globalCompositeOperation = "source-over";
+        if (naer > 0) { c.globalAlpha = Math.min(1, 3 * naer); c.translate(sx, sy); ukjent(c, r * 2, mykt(16, 21, q)); c.globalAlpha = 1; } }
+      c.restore(); svart(1 - mykt(0, 1.2, q));
+    }
     const svart = (a) => { if (a > 0.003 && !rolig) { G.skjerm(); c.fillStyle = `rgb(2 4 12 / ${a})`; c.fillRect(0, 0, T.b, T.h); } };
     function maane(x, y, r) {
       c.save(); c.beginPath(); c.arc(x, y, r, 0, TAU); c.clip(); const g = c.createRadialGradient(x - r * 0.45, y - r * 0.5, r * 0.1, x, y, r * 1.15); g.addColorStop(0, "#e2e6fa"); g.addColorStop(0.5, "#8d94bd"); g.addColorStop(1, "#1f2447"); c.fillStyle = g; c.fillRect(x - r, y - r, 2 * r, 2 * r);
@@ -124,5 +146,16 @@
     }
     return { begynn, videre, tegn, stopp, get iFilm() { return iFilm; }, get scene() { return scene(); } };
   }
-  window.DRAAPE_INTRO = { lag, nordlys, SCENER, HJEM, SORLYS };
+  // Skipet ingen kjenner, slik det er i filmen «signalet»: eggformet, med løse buer rundt skroget. Baugen peker mot venstre. r er halve lengden, og lys går fra 0 til 1.
+  function ukjent(c, r, lys = 1) {
+    const s = r / 30, bue = (m) => { c.beginPath(); c.moveTo(-17 * s, m * 9.2 * s); c.bezierCurveTo(-9 * s, m * 15.5 * s, 18 * s, m * 15.5 * s, 27 * s, m * 9.2 * s); c.lineCap = "round"; c.lineWidth = 2.6 * s; c.strokeStyle = "#0b1024"; c.stroke(); c.lineWidth = 1.8 * s; c.strokeStyle = "#1c7f8c"; c.stroke(); };
+    c.save(); bue(-1); bue(1);
+    const skrog = new Path2D(); skrog.moveTo(-30 * s, 0); skrog.bezierCurveTo(-29 * s, -7 * s, -14 * s, -9.8 * s, -2 * s, -9.8 * s); skrog.bezierCurveTo(12 * s, -9.8 * s, 26 * s, -7 * s, 28 * s, 0); skrog.bezierCurveTo(26 * s, 7 * s, 12 * s, 9.8 * s, -2 * s, 9.8 * s); skrog.bezierCurveTo(-14 * s, 9.8 * s, -29 * s, 7 * s, -30 * s, 0);
+    const g = c.createLinearGradient(0, -10 * s, 0, 10 * s); g.addColorStop(0, "#e4f3f5"); g.addColorStop(0.5, "#9fbcc4"); g.addColorStop(1, "#2b4854"); c.fillStyle = g; c.fill(skrog);
+    c.save(); c.clip(skrog); c.strokeStyle = "#14606c"; c.lineWidth = 0.9 * s; for (const x of [-15, -5, 9]) { c.beginPath(); c.ellipse(x * s, 0, 2.4 * s, 10 * s, 0, Math.PI / 2, 1.5 * Math.PI); c.stroke(); } c.restore();
+    c.strokeStyle = "#0b1024"; c.lineWidth = Math.max(0.8, 0.7 * s); c.stroke(skrog);
+    for (let i = 0; i < 9; i++) { c.fillStyle = i >= 9 * (1 - lys) ? "#d8fff2" : "#1b3440"; c.beginPath(); c.arc((-11 + 3.4 * i) * s, 0.5 * s, 1.05 * s, 0, TAU); c.fill(); }
+    c.fillStyle = lys > 0.5 ? "#e8fffa" : "#5f8f96"; c.beginPath(); c.arc(-28.5 * s, 0, 2.4 * s, 0, TAU); c.fill(); c.restore();
+  }
+  window.DRAAPE_INTRO = { lag, nordlys, ukjent, SCENER, HJEM, SORLYS, FYRET, SIGNALET };
 })();

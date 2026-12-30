@@ -8,9 +8,9 @@
   "use strict";
   const node = typeof module !== "undefined" && module.exports, P = node ? require("./draape-prove.js") : window.DRAAPE_PROVE;
   const NIVA = [
-    ["ned", "sjakt", "gruve1", "storm1", "rom1", "magnet1", "bane1", "vrak1", "is1"],            // ett steg
-    ["fjell", "gruve2", "storm2", "rom2", "magnet2", "ekstra1", "is2", "kald1"],                  // flere steg, eller en formel mer
-    ["grotte", "ekstra2", "bane2", "ekstra3", "vrak2", "kald2"],                                 // det vanskeligste
+    ["ned", "sjakt", "gruve1", "storm1", "rom1", "magnet1", "bane1", "vrak1", "is1", "skred1", "mork1", "rela1"],            // ett steg
+    ["fjell", "gruve2", "storm2", "rom2", "magnet2", "ekstra1", "is2", "kald1", "kraft1", "skred2", "ringen2", "mork2", "rela2"],                  // flere steg, eller en formel mer
+    ["grotte", "ekstra2", "bane2", "ekstra3", "vrak2", "kald2", "kraft2", "stjerne1", "stjerne2", "ringen1"],                                 // det vanskeligste
   ];
   const KRAV = [0, 2, 5];   // så mange på rad før hvert nivå
   const FARGER = { ned: ["ned", "sjakt", "ekstra2", "fjell"], fjell: ["fjell", "ekstra1", "ned"], sjakt: ["sjakt", "ned"] };

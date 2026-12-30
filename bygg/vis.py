@@ -58,6 +58,7 @@ class Handler(http.server.SimpleHTTPRequestHandler):
 
 if __name__ == "__main__":
     port = int(sys.argv[1]) if len(sys.argv) > 1 else 8000
+    http.server.ThreadingHTTPServer.request_queue_size = 128   # en side henter over 60 filer. Med 5 i kø mistes noen av dem
     server = http.server.ThreadingHTTPServer(("localhost", port), Handler)
     print(f"Viser {ROT} på http://localhost:{port}  (Ctrl+C for å stoppe)")
     if os.path.isfile(os.path.join(FASIT, "spillfasit.mjs")):

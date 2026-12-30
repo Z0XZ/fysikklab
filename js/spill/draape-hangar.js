@@ -51,8 +51,8 @@
     // Loggboka. hvor = "deler" går rett til lista over delene.
     function visLogg() {
       $("rs-sider").innerHTML = R.logg().map((l) => `<h3>${l.tittel}</h3><p>${l.tekst}</p>`).join("");
-      const punkt = (d) => `<li class="${d.funnet ? "paa" : ""}"><b>${d.navn}</b> <small>${d.ombord ? "Løftet om bord med krana" : d.funnet ? "Funnet. Løft den om bord med krana." : `Klar alle brettene: ${L.VERDEN[d.verden].navn}`}</small></li>`, del = (n) => R.deler().filter((d) => d.kapittel === n).map(punkt).join("");
-      $("rs-deler").innerHTML = del(1); $("rs-deler2").innerHTML = del(2); $("rs-se-hjem").hidden = !R.flyr(); $("rs-se-sorlys").hidden = !R.motte();
+      const punkt = (d) => `<li class="${d.funnet ? "paa" : ""}"><b>${d.navn}</b> <small>${d.ombord ? (d.kapittel > 2 ? "Ferdig. Delen er prøvd i krana" : "Løftet om bord med krana") : d.ombord === null && d.funnet ? "På plass" : d.funnet ? (d.kapittel > 2 ? "På plass. Prøv delen i krana" : "Funnet. Løft den om bord med krana.") : `Klar alle brettene: ${L.VERDEN[d.verden].navn}`}</small></li>`, del = (n) => R.deler().filter((d) => d.kapittel === n).map(punkt).join("");
+      $("rs-deler").innerHTML = del(1); $("rs-deler2").innerHTML = del(2); $("rs-deler3").innerHTML = del(3); $("rs-deler4").innerHTML = del(4); $("rs-se-hjem").hidden = !R.flyr(); $("rs-se-sorlys").hidden = !R.motte(); $("rs-se-fyret").hidden = !R.fyret(); $("rs-se-signalet").hidden = !R.signal();
       const uker = R.uker(), fri = R.frie(); $("rs-uker").innerHTML = (fri.klart ? `<h3>Frie oppdrag</h3><p>${fri.klart} klart. Beste rekke: ${fri.best}.</p>` : "") + (uker.length ? `<h3>Ukens oppdrag</h3><ul>${uker.map((id) => `<li>Uke ${+id.slice(4)} (20${id.slice(1, 3)}): <b>${"★".repeat(o.beste[id].kry)}</b> ${Sim.komma(L.sumUke(o.beste[id]), 2)} s</li>`).join("")}</ul>` : "");
       $("rs-kode").value = L.kode(o.beste, h); $("rs-kode-svar").textContent = "";
     }
@@ -104,10 +104,10 @@
     function ferdig() {
       const v = verden, gir = v && R.oktGir(v); R.fullfor(v); lagreH(); const n = v && h.okter[v], b = v && o.BANER.filter((q) => q.verden === v)[n - 1], klar = b && !R.stengt(b);
       $("rs-skole-tittel").textContent = v ? (n === 1 ? `«${L.VERDEN[v].navn}» er åpen!` : `${gir[0].toUpperCase()}${gir.slice(1)} er åpent!`) : "Økta er ferdig!"; $("rs-steg").innerHTML = "";
-      $("rs-skole-om").textContent = `Du fikk ${L.LONN} krystaller.${n === 1 ? ` Første brett er ${gir}. Når du har klart det, åpner tre nye oppgaver ${R.oktGir(v)}.` : v && n < R.okter(v) ? ` Når du har klart brettet, åpner tre nye oppgaver ${R.oktGir(v)}.` : v ? R.okter(v) < L.OKTER ? "" : " Du finner krana om bord i Nordlys." : " I morgen kan du ta en ny."}`;
+      $("rs-skole-om").textContent = `Du fikk ${L.LONN} krystaller.${n === 1 ? ` Første brett er ${gir}. Når du har klart det, åpner tre nye oppgaver ${R.oktGir(v)}.` : v && n < R.okter(v) ? ` Når du har klart brettet, åpner tre nye oppgaver ${R.oktGir(v)}.` : v ? R.okter(v) < L.OKTER ? "" : L.KRAN.some((k) => k.verden === v) ? " Du finner krana om bord i Nordlys." : " Du finner laboratoriet om bord i Nordlys." : " I morgen kan du ta en ny."}`;
       $("opg-app").innerHTML = ""; knapper(["Til kartet", o.meny], klar ? [`Fly «${b.navn}»`, () => o.velg(b), true] : ["Til hangaren", hangar, true]); $("rs-skole-tittel").focus();
     }
-    $("rs-se-intro").onclick = o.intro; $("rs-se-hjem").onclick = o.hjem; $("rs-se-sorlys").onclick = o.sorlys;
+    $("rs-se-intro").onclick = o.intro; for (const n of ["hjem", "sorlys", "fyret", "signalet"]) $("rs-se-" + n).onclick = () => o.film(n);
     $("rs-skole-meny").onclick = o.meny;
     return { taPaa(id) { h.valgt.drakt = id; lagreH(); kle(); }, regler: R, h, lagre: lagreH, laas, nesteOkt, visStatus, visAntall, hangar, logg, skole, ut, brenner: () => prov?.gruppe === "flamme" || Math.sin(o.T.tid * 0.9) > 0.1 };
   }

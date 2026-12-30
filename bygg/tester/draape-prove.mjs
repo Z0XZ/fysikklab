@@ -7,7 +7,7 @@ let fro = 3; const tilf = () => { fro = (Math.imul(fro, 1664525) + 1013904223) >
 sjekk(D.BANER.every((b) => P.PROVER[b.id]) && Object.keys(P.PROVER).length === D.BANER.length, "ikke alle brettene har en regneprøve");
 const BARE = process.argv.slice(2);   // node draape-prove.mjs ned fjell prøver bare de brettene
 for (const org of D.BANER) {
-  if (BARE.length && !BARE.includes(org.id)) continue;
+  if (org.mek || BARE.length && !BARE.includes(org.id)) continue;   // mek: draape-verdener.mjs
   const tider = []; let feil = 0, for_ = null, gjettet = 0; const ulike = new Set();
   for (let i = 0; i < N; i++) {
     const t0 = performance.now(), b = P.bane(org.id, tilf); tider.push(performance.now() - t0); const T = P.PROVER[org.id], plan = P.avrund(T.fly({ ...b, terreng: [] })), s = P.fly(b, plan), hva = `${org.id} (${b.intro})`;

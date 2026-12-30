@@ -117,7 +117,7 @@
       trekk: (r) => ({ B: r(0.12, 0.45, 0.001), L: r(5, 12, 0.1), G: r(3.2, 6.4, 0.01) }), punkt: (p, I) => [I, p.G + (p.B * I * p.L) / 100], svar: (p) => p.B,
     },
     "lab-planet": {
-      navn: "Metall fra banen", finn: "Løsrivingsarbeidet", enhet: "eV", n: 2, type: "punkt", linje: true, om: "Lys treffer metallet i et vakuumrør. Velg frekvensen til lyset, og mål den største kinetiske energien til elektronene.",
+      navn: "Metall fra banen", finn: "Løsrivningsarbeidet", enhet: "eV", n: 2, type: "punkt", linje: true, om: "Lys treffer metallet i et vakuumrør. Velg frekvensen til lyset, og mål den største kinetiske energien til elektronene.",
       hint: "Energien til et foton deles mellom å løsrive elektronet og å gi det kinetisk energi. Hvor skjærer linja aksene, og hva betyr det?", bryter: { navn: "Frekvensen til lyset", enhet: "· 10¹⁴ Hz", min: 4, maks: 14, steg: 0.2, start: 4, n: 1 },
       tabell: () => [["Plancks konstant, h", "4,14 · 10⁻¹⁵ eVs"]], akser: () => [akse("Frekvens, f", "10¹⁴ Hz", 0, 14, 2, 1), akse("Største kinetiske energi", "eV", -4, 5, 1, 2)],
       trekk: (r) => ({ W: r(1.9, 3.8, 0.01) }), punkt: (p, f) => (HEV * f - p.W > 0.02 ? [f, HEV * f - p.W] : null), tomt: "Ingen elektroner blir løsrevet med denne frekvensen.", svar: (p) => p.W,
@@ -130,6 +130,43 @@
     },
     "lab-gul": frossen(STOFF.so2, "Gul is", 1360, -25, [-120, -20, 20], [0.15, 0.3], [-112, -95]),
     "lab-blaa": frossen(STOFF.ch4, "Blå is", 3400, -165, [-210, -160, 10], [0.25, 0.45], [-203, -194]),
+    "lab-kraft": {
+      navn: "Batteri fra Kraftstasjonen", finn: "Den indre resistansen i batteriet", enhet: "Ω", n: 2, type: "punkt", linje: true, om: "Batteriet er koblet til en motstand du kan endre. Mål strømmen i kretsen og spenningen over polene på batteriet.",
+      hint: "Noe av spenningen går tapt inne i batteriet når det går strøm: U = ε − Rᵢ · I. Hvor i grafen finner du Rᵢ?", bryter: { navn: "Resistansen i den ytre kretsen", enhet: "Ω", min: 2, maks: 20, steg: 0.5, start: 20, n: 1 },
+      tabell: () => [], akser(p) { const [x, dx] = pen(this.punkt(p, 2)[0]), [y, dy] = pen(p.E); return [akse("Strøm, I", "A", 0, x, dx, 2), akse("Polspenning, U", "V", 0, y, dy, 2)]; },
+      trekk(r) { const p = { E: r(9, 18, 0.1), Ri: r(1.2, 4, 0.01) }; return Math.abs(p.Ri - 2) > 0.15 ? p : null; }, punkt: (p, R) => { const I = p.E / (R + p.Ri); return [I, p.E - p.Ri * I]; }, svar: (p) => p.Ri,
+    },
+    "lab-skred": {
+      navn: "Snø fra Skredfjellet", finn: "Friksjonstallet mellom kjelken og snøen", enhet: "", n: 3, type: "punkt", linje: true, om: "Vinsjen drar kjelken bortover snøen med konstant fart. Legg lodd på kjelken, og mål kraften i snora. Du vet ikke massen til kjelken.",
+      hint: "Når farten er konstant, er kraften i snora like stor som friksjonen. Kjelken har også masse. Hva er stigningstallet i grafen et uttrykk for?", bryter: { navn: "Massen til loddene", enhet: "kg", min: 0, maks: 10, steg: 0.5, start: 0, n: 1 },
+      tabell: (p, k) => [["Tyngdeakselerasjon, g", `${k(p.g, 2)} m/s²`]], akser(p) { const [y, dy] = pen(this.punkt(p, 10)[1]); return [akse("Massen til loddene", "kg", 0, 10, 2, 1), akse("Kraften i snora", "N", 0, y, dy, 2)]; },
+      trekk: (r) => ({ my: r(0.03, 0.12, 0.001), g: r(3.2, 9, 0.05), M: r(2.5, 6, 0.1) }), punkt: (p, m) => [m, p.my * (p.M + m) * p.g], svar: (p) => p.my,
+    },
+    "lab-stjerna": {
+      navn: "Skjoldplate fra Stjerna", finn: "Andel av strålingen plata absorberer", enhet: "%", n: 0, type: "kurve", linje: true, om: "Pæra stråler likt i alle retninger. Skjermen reflekterer ikke, og plata er isolert.",
+      hint: "Hvor stor effekt treffer hver kvadratmeter i denne avstanden fra lampa? Hvor mye energi tar plata imot hvert sekund når temperaturen øker som i grafen?", bryter: { navn: "Avstand fra pæra til plata", enhet: "cm", min: 20, maks: 60, steg: 2, start: 60, n: 0 },
+      tabell: (p, k) => [["Utstrålt effekt, P", `${p.P} W`], ["Plata, A og m", `${k(p.A, 0)} cm² og ${k(p.m, 3)} kg`], ["Varmekapasitet, c", `${p.c} J/(kg·K)`]],
+      akser(p, d) { const [y, dy] = pen(this.kurve(p, d).y(200) - 20); return [akse("Tid", "s", 0, 200, 40, 0), akse("Temperatur", "°C", 20, 20 + y, dy, dy < 2 ? 2 : 1)]; },
+      trekk: (r) => ({ a: r(35, 95, 1), P: r(400, 900, 10), A: r(80, 160, 5), m: r(0.04, 0.09, 0.005), c: r(450, 950, 10) }), kurve: (p, d) => ({ T: 200, y: (t) => 20 + ((p.a / 100) * p.P * p.A * 1e-4 * t) / (4 * PI * (d / 100) ** 2 * p.m * p.c) }), svar: (p) => p.a,
+    },
+    "lab-ringen": {
+      navn: "Lodd fra Ringen", finn: "Massen til loddet", enhet: "kg", n: 3, type: "punkt", linje: true, om: "Loddet går i sirkel i sentrifugen, uten friksjon mot armen. En kraftmåler holder det på plass. Måleren er gammel og viser ikke 0 når loddet står stille.",
+      hint: "Hvilken kraft må til for å holde loddet i sirkelbanen? Hva er stigningstallet i grafen et uttrykk for?", bryter: { navn: "Omdreininger per sekund", enhet: "Hz", min: 0.2, maks: 2, steg: 0.1, start: 0.2, n: 1 },
+      tabell: (p, k) => [["Radien i sirkelen, r", `${k(p.r, 1)} cm`]], akser(p) { const q = this.punkt(p, 2), [x, dx] = pen(q[0]), [y, dy] = pen(q[1]); return [akse("Fart i andre, v²", "m²/s²", 0, x, dx, 1), akse("Kraftmåleren viser", "N", 0, y, dy, 2)]; },
+      trekk(r) { const p = { m: r(0.15, 0.6, 0.001), r: r(40, 85, 0.5), S: 0 }; p.S = Number((r(0.18, 0.35, 0.01) * p.m * (4 * PI) ** 2 * (p.r / 100)).toFixed(2)); return p; }, punkt: (p, f) => { const v2 = (2 * PI * f * (p.r / 100)) ** 2; return [v2, p.S + (p.m * v2) / (p.r / 100)]; }, svar: (p) => p.m,
+    },
+    "lab-mork": {
+      navn: "Krystall fra Mørkestasjonen", finn: "Avstanden mellom atomlagene", enhet: "pm", n: 0, type: "punkt", linje: true, om: "Elektroner blir akselerert og sendt gjennom krystallen. De treffer ett og ett, men til sammen lager de en ring på skjermen, som bølger gjør. Måleren regner ut bølgelengden λ = h/p.",
+      hint: "Krystallen virker som et gitter, og ringen er maksimum av første orden. Hva er vinkelen til ringen når du vet radien og avstanden til skjermen? For små vinkler er sin θ ≈ tan θ.", bryter: { navn: "Spenningen som akselererer elektronene", enhet: "kV", min: 2, maks: 8, steg: 0.25, start: 8, n: 2 },
+      tabell: () => [["Avstand fra krystallen til skjermen, L", "135 mm"]], akser: () => [akse("Bølgelengden til elektronene, λ", "pm", 0, 30, 5, 1), akse("Radien til ringen, r", "mm", 0, 35, 5, 1)],
+      trekk: (r) => ({ d: r(112, 230, 1) }), punkt: (p, U) => { const l = (6.63e-34 / Math.sqrt(2 * 9.11e-31 * QE * U * 1000)) * 1e12; return [l, (135 * l) / p.d]; }, svar: (p) => p.d,
+    },
+    "lab-rela": {
+      navn: "Lysklokke", finn: "Avstanden mellom speilene i klokka", enhet: "m", n: 2, type: "punkt", linje: true, om: "Dette er en simulering, for ingen kan kjøre en klokke så fort. I klokka går en lyspuls fra det nederste speilet til det øverste og ned igjen. Klokka kjører forbi deg, og du måler hvor lang tid turen opp og ned tar.",
+      hint: "Lysfarten er den samme for alle. Hvor lang tid bruker lyset opp og ned for en som følger med klokka? Hva er γ da?", bryter: { navn: "Farten til klokka", enhet: "· c", min: 0.1, maks: 0.95, steg: 0.05, start: 0.1, n: 2 },
+      tabell: () => [["Lysfarten, c", "3,00 · 10⁸ m/s"]], akser(p) { const [y, dy] = pen(this.punkt(p, 0.95)[1]); return [akse("Lorentzfaktoren, γ", "", 0, 3.5, 0.5, 2), akse("Tida opp og ned", "ns", 0, y, dy, 1)]; },
+      trekk: (r) => ({ L: r(0.9, 3.2, 0.01) }), punkt: (p, b) => { const g = 1 / Math.sqrt(1 - b * b); return [g, (g * 2 * p.L) / 0.3]; }, svar: (p) => p.L,
+    },
   };
   // En måling med litt støy: opptil 0,5 % av aksen
   function maal(id, p, x, tilf = Math.random) { const L = LAB[id], q = L.punkt(p, x); if (!q) return null; const [, ay] = L.akser(p, x); return [q[0], q[1] + (tilf() - 0.5) * 0.01 * (ay.maks - ay.min)]; }

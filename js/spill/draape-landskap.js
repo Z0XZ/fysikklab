@@ -131,7 +131,7 @@
   }
   // Asteroidene på Romstasjonen: runde av lyset, med kratere
   function steinbrett(b, P, stier) {
-    const f = b.felt, u = [f[0] - 8, f[1] + 8, f[2] - 14, f[3] + 14], r = Math.min(9, Math.sqrt(4e6 / ((u[1] - u[0]) * (u[3] - u[2])))), k = lerret((u[1] - u[0]) * r, (u[3] - u[2]) * r), kr = [];
+    const f = b.felt, xs = b.mek ? b.terreng.flat().map((q) => q[0]) : [], u = [Math.min(f[0] - 8, ...xs.map((x) => x - 2)), Math.max(f[1] + 8, ...xs.map((x) => x + 2)), f[2] - 14, f[3] + 14], r = Math.min(9, Math.sqrt(4e6 / ((u[1] - u[0]) * (u[3] - u[2])))), k = lerret((u[1] - u[0]) * r, (u[3] - u[2]) * r), kr = [];
     const flater = b.terreng.map((p) => { const x = p.map((q) => q[0]), y = p.map((q) => q[1]), a = [Math.min(...x), Math.max(...x), Math.min(...y), Math.max(...y)]; return { p, a, x: (a[0] + a[1]) / 2, y: (a[2] + a[3]) / 2, R: Math.max(a[1] - a[0], a[3] - a[2]) / 2 }; });
     flater.forEach((q, n) => { let ant = 0; for (let i = 0; i < 120 && ant < 9; i++) {
       const x = q.a[0] + (q.a[1] - q.a[0]) * tilf(i + 31 + n * 200), y = q.a[2] + (q.a[3] - q.a[2]) * tilf(i + 77 + n * 200), s = 0.7 + 2.7 * tilf(i + 5 + n * 50) ** 1.6;
@@ -169,6 +169,9 @@
     storm: { farger: [[0.2, 92, 60, 26], [0.4, 158, 112, 52], [0.55, 214, 166, 86], [0.75, 255, 236, 186]], f: 2, kr: 0, dyp: 0, rel: 2.2,
       form: (h, x, y, z, v) => { const a = (x - 0.3) / 0.3, b = (y + 0.3) / 0.16, q = Math.hypot(a, b), m = 0.48 + 0.15 * Math.sin(y * 13 + v * 5) + 0.75 * (fler(x * 1.7 + v * 1.4 + 30, y * 8 + v * 3 + 40, 5) - 0.48); return q < 1.25 ? m + (0.34 + 0.13 * Math.sin(q * 9 - 2 * Math.atan2(b, a)) - m) * (1 - glatt(0.75, 1.25, q)) : m; } },
     magnet: { farger: [[0.32, 8, 40, 32], [0.45, 22, 92, 70], [0.56, 56, 158, 120], [0.7, 176, 244, 212]], f: 3.2, kr: 16, dyp: 0.45, rel: 7, sprekk: (x, y, z, v) => glatt(0.95, 0.99, aas(x + v * 0.3, y, z, 3.6, 3, 21, 0.47)), spdyp: 0.03, spfarge: [150, 255, 215, 0.6], glo: [70, 235, 170], alltid: 0.35 },
+    // Lysene på Kraftstasjonen ligger i klynger på nattsida. Skredfjellet har høye rygger med snø øverst.
+    kraft: { farger: [[0.3, 34, 32, 50], [0.45, 74, 68, 88], [0.56, 124, 110, 112], [0.7, 196, 176, 156]], f: 2.6, kr: 26, dyp: 0.5, rel: 7, sprekk: (x, y, z, v) => glatt(0.975, 0.996, aas(x + v * 0.2, y, z, 5.4, 3, 61, 0.47)), spdyp: 0.02, spfarge: [255, 190, 100, 0.5], glo: [255, 176, 80], alltid: 0.5, lys: (x, y, z) => [255, 196, 110, 1.5 * glatt(0.62, 0.72, kule(x, y, z, 22, 2, 400)) * glatt(0.46, 0.6, kule(x, y, z, 3, 3, 410))] },
+    skred: { farger: [[0.3, 74, 34, 44], [0.44, 142, 78, 70], [0.52, 206, 140, 116], [0.545, 250, 240, 238], [0.72, 255, 255, 255]], f: 3.4, kr: 6, dyp: 0.3, rel: 11, hvit: [255, 255, 255] },
     nordlys: { farger: [[0.32, 26, 66, 58], [0.45, 52, 112, 94], [0.56, 104, 168, 142], [0.7, 190, 236, 214]], f: 1.9, kr: 60, dyp: 1.3, rel: 5, lys: (x, y, z, v) => { const p = 0.86 * y + 0.51 * z + v * 0.16; return [90, 255, 170, 0.8 * glatt(0.74, 0.83, p) * (1 - glatt(0.84, 0.93, p)) * (0.45 + 0.9 * stoy(Math.atan2(x, z) * 9 + 60, 3.5, 255))]; } },
   };
   function klode(type, luft, N = 540) {

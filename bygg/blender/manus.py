@@ -121,8 +121,8 @@ FILMER = {
  ("hjemover", "Skipene blir små og flyr mot en liten, blå prikk. Tittelen kommer fram.", "", "Takk for turen, pilot.", "Thank you for the journey, pilot."),
  ]),
 }
-import manus_f1, manus_ekstra, manus_f2, manus_f3
-FILMER.update(manus_f1.FILMER); FILMER.update(manus_ekstra.FILMER); FILMER.update(manus_f2.FILMER); FILMER.update(manus_f3.FILMER)   # filmene fra Fysikk 1 står i en egen fil
+import manus_f1, manus_ekstra, manus_f2, manus_f3, manus_spill
+FILMER.update(manus_f1.FILMER); FILMER.update(manus_ekstra.FILMER); FILMER.update(manus_f2.FILMER); FILMER.update(manus_f3.FILMER); FILMER.update(manus_spill.FILMER)   # filmene fra Fysikk 1 står i en egen fil
 TEGN_PER_S = 16.3   # målt på den norske talen i spolefilmen
 def lengde(film): return sum(len(s[3]) / TEGN_PER_S + (1.1 if film != "intro" else 2.6) for s in FILMER[film]["scener"])
 if __name__ == "__main__":

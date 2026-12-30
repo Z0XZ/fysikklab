@@ -1,4 +1,4 @@
-// Siste dråpe, krana: fysikken i de åtte løftene. Ingen tegning og ingen DOM. Kjøres også i Node av bygg/tester/draape-krana.mjs.
+// Siste dråpe, krana: fysikken i løftene. Ingen tegning og ingen DOM. Kjøres også i Node av bygg/tester/draape-krana.mjs.
 //
 // Hvert løft har én størrelse eleven bestemmer: ved å holde inne og slippe, eller ved å skrive inn det som er regnet ut. Tallene er nye hver gang,
 // så et svar som virket sist, virker ikke nå. Bevegelsen regnes steg for steg. Ingen formel for svaret avgjør om lasta kommer fram.
@@ -120,14 +120,78 @@
       },
     },
   });
+  // Løftene fra kapittel 3 og 4
+  const SIGMA = 5.67e-8, H_P = 6.63e-34, M_E = 9.11e-31, Q_E = 1.6e-19, C_NS = 0.3, NS = 9;   // C_NS er lysfarten i meter per nanosekund, og NS er hvor mange nanosekunder det går per sekund i løftet med pionene
+  const still = (fart) => ({ hold(s, dt) { s.verdi = Math.min(maks(s), s.verdi + fart * dt); }, slipp(s) { s.fase = "gaar"; }, sett(s, v) { s.maal = v; s.fase = "opp"; } });
+  // Den innskrevne verdien stilles inn raskt først. Gir sann så lenge det pågår.
+  const stiller = (s, dt, fart) => { if (s.fase !== "opp") return false; s.verdi = Math.min(s.maal, s.verdi + fart * dt); if (s.verdi >= s.maal) s.fase = "gaar"; return true; };
+  Object.assign(LOFT, {
+    kran9: {   // ηUI = mgv, og v = h/t der t er tiden vogna bruker
+      enhet: "A", maks: 90, ...still(11),
+      trekk(r) { const p = { m: r(200, 600, 10), g: r(3, 9, 0.1), h: r(8, 11, 0.5), U: r(110, 400, 10), eta: r(0.55, 0.88, 0.01), d: r(7, 12, 0.5), u: r(1.1, 2.4, 0.1) }, I = (p.m * p.g * p.h * p.u) / (p.d * p.eta * p.U); return I > 6 && I < 75 && Math.abs(p.d - p.h) > 0.9 ? p : null; },
+      start(s) { s.ly = 0; s.x = -s.p.d; },
+      steg(s, dt) {
+        if (stiller(s, dt, 45)) return; if (s.verdi <= 0) { ferdig(s, "stille"); return; } const { m, g, h, U, eta, u } = s.p;
+        s.v = (eta * U * s.verdi) / (m * g); s.ly += s.v * dt; s.x += u * dt; if (s.ly > h + 2.4) ferdig(s, "tak"); else if (s.x >= 0) { s.x = 0; ferdig(s, "", 100 * (s.ly / h - 1), 4, 12); }
+      },
+    },
+    kran10: {   // ½v² = gs(sin α + μ cos α)
+      enhet: "m/s", maks: 30, ...kjorVogn,
+      trekk(r) { const p = { m: r(150, 600, 10), g: r(3, 9, 0.1), al: r(10, 28, 1), mu: r(0.12, 0.38, 0.01), s: r(4, 9, 0.1) }, a = (p.al * Math.PI) / 180, v = Math.sqrt(2 * p.g * p.s * (Math.sin(a) + p.mu * Math.cos(a))); return v > 2.8 && v < 7.4 ? p : null; },
+      start(s) { s.x = s.lx = -BANE; s.ly = 0; s.l = 0; },
+      langs(s) { const al = (s.p.al * Math.PI) / 180; s.a = al * Math.min(1, s.l / 1.2); s.lx = s.l * Math.cos(al) - 0.8 * Math.sin(s.a); s.ly = s.l * Math.sin(al) - 0.8 + 0.8 * Math.cos(s.a); },
+      steg(s, dt) {
+        if (!s.sluppet) { vogn(s, dt); if (s.x >= 0) { s.x = s.lx = 0; s.sluppet = true; } if (s.v <= 0) ferdig(s, "stille"); return; }
+        s.x = Math.min(0, s.x); const al = (s.p.al * Math.PI) / 180, a = s.p.g * (Math.sin(al) + s.p.mu * Math.cos(al)), stopp = s.v <= a * dt; if (stopp) { s.l += (s.v * s.v) / (2 * a); s.v = 0; } else { s.l += s.v * dt - (a * dt * dt) / 2; s.v -= a * dt; }
+        this.langs(s); if (s.l > 1.3 * s.p.s + 0.6) ferdig(s, "topp"); else if (stopp) ferdig(s, "", 100 * (s.l / s.p.s - 1), 4.5, 13);
+      },
+    },
+    kran11: {   // P = σAT⁴, der A er overflaten av tråden, πdl
+      enhet: "K", maks: 3600, ...still(420),
+      trekk(r) { const p = { P: r(300, 2500, 10), l: r(20, 90, 1), d: r(0.2, 1.2, 0.05) }, T = (p.P / (SIGMA * Math.PI * p.d * 1e-3 * p.l * 1e-2)) ** 0.25; return T > 1700 && T < 3100 ? p : null; },
+      start(s) { s.ly = 5; s.P = 0; },
+      steg(s, dt) {   // tråden varmes opp og senkes ned i lykta, der effekten måles
+        if (stiller(s, dt, 1100)) return; if (s.verdi < 400) { ferdig(s, "stille"); return; } if (s.ly > 0) { s.ly = Math.max(0, s.ly - 2.6 * dt); return; }
+        const P = SIGMA * Math.PI * s.p.d * 1e-3 * s.p.l * 1e-2 * s.verdi ** 4; s.maalt = (s.maalt || 0) + dt; s.P = P * Math.min(1, s.maalt / 0.7); if (s.maalt > 1.1) ferdig(s, "", 100 * (P / s.p.P - 1), 5, 15);
+      },
+    },
+    kran12: {   // vaieren står skrått: S cos θ = mg og S sin θ = mω²r
+      enhet: "runder/min", maks: 25, ...still(1.5),
+      trekk(r) { const p = { m: r(150, 600, 10), g: r(3, 9, 0.1), L: r(6, 9, 0.5), r: r(3.6, 7.5, 0.1) }, q = p.r / p.L, h = Math.sqrt(Math.max(0, p.L ** 2 - p.r ** 2)); return q > 0.6 && q < 0.86 && Math.abs(h / p.r - 1) > 0.08 ? p : null; },
+      start(s) { s.vy0 = s.p.L; s.a = 0.2; s.fi = 0; this.sted(s); }, sted(s) { s.r = s.p.L * Math.sin(s.a); s.lx = s.r * Math.cos(s.fi); s.ly = s.vy0 - s.p.L * Math.cos(s.a); },
+      hold(s, dt) { s.verdi = Math.min(25, s.verdi + 1.5 * dt); s.fi += ((s.verdi * Math.PI) / 30) * dt; this.sted(s); },
+      steg(s, dt) {   // vinkelen til vaieren følger av kreftene på lasta. En demper roer den ned.
+        const inn = stiller(s, dt, 7), om = (s.verdi * Math.PI) / 30, { g, L } = s.p; s.fi += om * dt; const aks = om * om * Math.sin(s.a) * Math.cos(s.a) - (g / L) * Math.sin(s.a) - 1.7 * Math.max(0.5, om * Math.sin(s.a)) * s.w; s.w += aks * dt; s.a += s.w * dt; const lav = s.a <= 0.06; if (lav) { s.a = 0.06; s.w = 0; } this.sted(s); if (inn) return;   // litt skeivt henger den alltid, så den kan svinge ut
+        s.ro = lav || (Math.abs(s.w) < 0.005 && Math.abs(aks) < 0.005) ? (s.ro || 0) + dt : 0; if (s.verdi <= 0) { ferdig(s, "stille"); return; }
+        if ((s.ro > 0.8 || s.t > 40) && Math.cos(s.fi) > 0.9998) { s.r = L * Math.sin(s.a); ferdig(s, "", 100 * (s.r / s.p.r - 1), 4, 12); }
+      },
+    },
+    kran13: {   // eU = p²/2m og λ = h/p, og så d sin α = λ
+      enhet: "V", maks: 9900, ...still(1100),
+      trekk(r) { const p = { d: r(120, 240, 1), D: r(20, 40, 1), y: r(2, 7, 0.1) }, l = p.d * 1e-12 * Math.sin(Math.atan(p.y / p.D)), U = H_P ** 2 / (2 * M_E * Q_E * l * l); return U > 1500 && U < 8500 ? p : null; },
+      start(s) { s.ly = 0; s.r = 0; },
+      steg(s, dt) {
+        if (stiller(s, dt, 3800)) return; if (s.verdi < 200) { ferdig(s, "stille"); return; }
+        const fart = Math.sqrt((2 * Q_E * s.verdi) / M_E), bolge = H_P / (M_E * fart), sin = bolge / (s.p.d * 1e-12); s.bolge = bolge; s.r = sin < 1 ? s.p.D * Math.tan(Math.asin(sin)) : 99; s.skutt = (s.skutt || 0) + dt; if (s.skutt > 2.2) ferdig(s, "", 100 * (s.r / s.p.y - 1), 2.2, 8);
+      },
+    },
+    kran14: {   // v · t = s, der t = t₀/√(1 − v²/c²)
+      enhet: "c", maks: 0.99, hold(s, dt) { s.verdi = Math.min(0.985, s.verdi + (s.verdi < 0.6 ? 0.3 : 0.05) * dt); }, slipp(s) { s.fase = "gaar"; }, sett(s, v) { s.verdi = v; s.fase = "gaar"; },
+      trekk(r) { const pi = r(0, 1, 1), p = { pi, t0: pi ? 26 : 12.4, s: pi ? r(7, 19, 0.1) : r(3.6, 9, 0.1) }, b = 1 / Math.sqrt(1 + ((C_NS * p.t0) / p.s) ** 2); return b > 0.66 && b < 0.93 ? p : null; },
+      start(s) { s.lx = 0; s.ly = 0; s.lab = 0; s.egen = 0; },
+      steg(s, dt) {   // to klokker: den i hallen og den som følger partikkelen
+        const d = NS * dt; s.lab += d; s.egen += d * Math.sqrt(1 - s.verdi ** 2); s.lx += s.verdi * C_NS * d; if (s.verdi < 0.02) ferdig(s, "stille"); else if (s.egen >= s.p.t0 || s.lx > 1.7 * s.p.s) ferdig(s, "", 100 * (s.lx / s.p.s - 1), 3.5, 11);
+      },
+    },
+  });
   function trekk(id, tilf = Math.random) { const r = (a, b, steg) => Number((a + steg * Math.floor(tilf() * (Math.round((b - a) / steg) + 1))).toFixed(4)); for (;;) { const p = LOFT[id].trekk(r); if (p) return p; } }
   // fase: klar, hold (eleven holder inne), opp (vinsjen går), gaar og ferdig. verdi er det eleven bestemmer. (lx, ly) er lasta, x er vogna.
   function ny(id, p) { const s = { id, p, fase: "klar", t: 0, x: 0, v: 0, a: 0, w: 0, lx: 0, ly: 0, verdi: 0, maal: 0, svar: null }; LOFT[id].start(s); return s; }
-  function steg(s, dt = DT) { if (s.fase === "klar" || s.fase === "ferdig") return; s.t += dt; if (s.fase === "hold" && !LOFT[s.id].hold(s, dt)) { if (s.x >= 0 && (s.id === "kran2" || s.id === "kran3")) { s.x -= s.v * dt; s.lx = s.x; s.fase = "gaar"; } } else if (s.fase !== "hold") LOFT[s.id].steg(s, dt); }
+  function steg(s, dt = DT) { if (s.fase === "klar" || s.fase === "ferdig") return; s.t += dt; if (s.fase === "hold" && !LOFT[s.id].hold(s, dt)) { if (s.x >= 0 && ["kran2", "kran3", "kran10"].includes(s.id)) { s.x -= s.v * dt; s.lx = s.x; s.fase = "gaar"; } } else if (s.fase !== "hold") LOFT[s.id].steg(s, dt); }
   const hold = (s) => { if (s.fase === "klar") s.fase = "hold"; }, slipp = (s) => { if (s.fase === "hold") LOFT[s.id].slipp(s); }, sett = (s, v) => { if (s.fase === "klar") LOFT[s.id].sett(s, v); };
   const maks = (s) => s.p.maks || LOFT[s.id].maks;
   // Etter en bom: kassa spretter litt på gulvet, lasta svinger videre til den faller til ro, eller faller ned i avgrunnen
-  function etter(s, dt) { if (s.id === "kran1" && s.svar.grunn && s.svar.grunn !== "stengt") { if (s.ly <= 0 && s.v < 0) s.v = s.v < -0.6 ? -0.28 * s.v : 0; if (s.v || s.ly > 0) { s.v -= s.p.g * dt; s.ly = Math.max(0, s.ly + s.v * dt); } } else if (s.id === "kran2" && !s.svar.ok && s.x >= 0) { pendel(s, dt); s.w *= 1 - 0.25 * dt; } else if (s.id === "kran6" && !s.svar.ok && s.sluppet && s.ly > -30) { s.lx += s.v * dt; s.w -= s.p.g * dt; s.ly += s.w * dt; } }
+  function etter(s, dt) { if (s.id === "kran1" && s.svar.grunn && s.svar.grunn !== "stengt") { if (s.ly <= 0 && s.v < 0) s.v = s.v < -0.6 ? -0.28 * s.v : 0; if (s.v || s.ly > 0) { s.v -= s.p.g * dt; s.ly = Math.max(0, s.ly + s.v * dt); } } else if (s.id === "kran2" && !s.svar.ok && s.x >= 0) { pendel(s, dt); s.w *= 1 - 0.25 * dt; } else if (s.id === "kran6" && !s.svar.ok && s.sluppet && s.ly > -30) { s.lx += s.v * dt; s.w -= s.p.g * dt; s.ly += s.w * dt; } else if (s.id === "kran10" && !s.svar.ok && s.l > 0 && s.svar.grunn !== "stille") { const al = (s.p.al * Math.PI) / 180, a = s.p.g * (Math.sin(al) - s.p.mu * Math.cos(al)); if (a > 0) { s.v -= a * dt; s.l = Math.max(0, s.l + s.v * dt); LOFT.kran10.langs(s); } } else if (s.id === "kran12" && !s.svar.ok) { s.fi += ((s.verdi * Math.PI) / 30) * dt; LOFT.kran12.sted(s); } }
   const API = { DT, BANE, etter, LOFT, trekk, ny, steg, hold, slipp, sett, maks };
   if (typeof module !== "undefined" && module.exports) module.exports = API; else window.DRAAPE_KRAN = API;
 })();

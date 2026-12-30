@@ -235,8 +235,9 @@
   const ismasse = (is) => is.m || is.V * is.rho, smeltevarme = (bane, is) => { const q = stoff(bane, is); return ismasse(is) * (q.c * (q.Ts - is.T) + q.l); };
   // Ny is til et nytt forsøk. Grensene for drivstoff, tid og tanken følger med energien som trengs. tillegg er sekundene de har flyttet seg, og det trekkes
   // fra før resultatet lagres, så det alltid kan sammenliknes med krav0.
-  const harTrekk = (bane) => bane.plasser.some((p) => p.is?.trekk);
+  const harTrekk = (bane) => !!bane.mek || bane.plasser.some((p) => p.is?.trekk);
   function nyIs(bane, tilf = Math.random) {
+    if (bane.mek) { if (!bane.prove || !bane.tall) API.nyeTall(bane, tilf); return; }
     if (!harTrekk(bane)) return; bane.krav0 = bane.krav0 || bane.krav; bane.tank0 = bane.tank0 || bane.tank; bane.tillegg = 0; const velg = ([a, b, steg]) => a + steg * Math.floor(tilf() * (Math.round((b - a) / steg) + 1));
     for (const { is } of bane.plasser) if (is?.trekk) { is.fra = is.fra || { ...is }; is.m = velg(is.trekk.m); is.T = velg(is.trekk.T); bane.tillegg += (smeltevarme(bane, is) - smeltevarme(bane, is.fra)) / bane.varme.P; }
     bane.krav = { drivstoff: bane.krav0.drivstoff + bane.tillegg, tid: bane.krav0.tid + bane.tillegg }; bane.tank = bane.tank0 + bane.tillegg;
@@ -283,6 +284,7 @@
     if (bane.varme) { s.hull = []; s.smeltet = 0; }   // plasser som er smeltet bort, og energien isen har fått nå
     if (bane.skinner?.E) { s.strom = 0; s.paa = false; }   // energien Sørlys har fått, og om skipet er på skinnene
     if (bane.planet) s.runde = 0;   // grader rundt planeten, med klokka
+    MEK(bane)?.ny(bane, s);
     return s;
   }
   // Massen motoren skyver på, og høyden til det som skal settes ned
@@ -291,7 +293,8 @@
   const grenser = ({ felt: [x0, x1, y0, y1] }) => [x0 - 130, x1 + 130, y0 - 130, y1 + 160];
   const hoyde = (s) => (s.last?.festet ? s.last.y - LAST : s.y);
   const vind = (bane, y) => (bane.vind || []).reduce((v, w) => (y >= w.y ? w.vx : v), 0);
-  const plasser = (bane, s) => (s.hull?.length ? bane.plasser.filter((p) => !s.hull.includes(p)) : bane.plasser);
+  const MEK = (bane) => (bane.mek ? API.MEK[bane.mek] : bane.tillegg ? API.TILLEGG : null);   // mekanismen på brettene i draape-verdener.js, eller lyset og kjelken på et eget brett
+  const plasser = (bane, s) => (bane.mek && MEK(bane).plasser ? MEK(bane).plasser(bane, s) : s.hull?.length ? bane.plasser.filter((p) => !s.hull.includes(p)) : bane.plasser);
   // Ledningen på skinnene: k er B²L²/R, så bremsekraften er kv, og spenningen er vBL
   const iFelt = (bane, s) => !!bane.skinner && (bane.skinner.E ? s.paa : s.y <= bane.skinner.y1), demp = (bane, s) => (s.R && iFelt(bane, s) ? (bane.skinner.B * bane.skinner.L) ** 2 / Math.max(s.R, 0.02) : 0);
   const spenning = (bane, s) => (iFelt(bane, s) ? bane.skinner.B * bane.skinner.L * Math.abs(bane.skinner.E ? s.vx : s.vy) : 0);
@@ -396,6 +399,7 @@
   // "skjerm" (areal) faller med fallskjerm til skipet lander eller noen styrer, "ladning" (C) setter bare ladningen, og "fart" og "banefart" (m/s) gir skipet den farten.
   // "skra" gir full gass med hellingen phi i verdi sekunder, og "vent" lar skipet fly uten motor i verdi sekunder.
   function sett(s, type, verdi, bane, phi = 0) {
+    if (bane && MEK(bane)?.sett?.(bane, s, type, verdi, phi)) return;
     if (type === "skra") { s.program = { type, verdi, fase: "brenn", igjen: verdi, phi }; s.vinkel = phi; return; }
     if (type === "vent") { s.program = { type, verdi, fase: "fri", igjen: verdi }; return; }
     if (type === "ladning") { s.q = verdi; s.program = null; return; }
@@ -415,6 +419,11 @@
   // Ett steg på DT sekunder. styring: { venstre, hoyre, gass }
   function steg(bane, s, styring) {
     if (s.status === "landet" || s.status === "krasj") return s;
+    const m = MEK(bane); if (!m) return flySteg(bane, s, styring);
+    if (m.steg?.(bane, s, styring)) return s;
+    flySteg(bane, s, styring); m.etter?.(bane, s); return s;
+  }
+  function flySteg(bane, s, styring) {
     let gass = !!styring.gass && igjen(bane, s) > 0, rest = DT;
     const p = s.program, full = igjen(bane, s) > 0;
     if (p?.type === "varm") {   // motoren varmer nedover uten å løfte. Smelter ikke hele rilla, fryser den igjen.
@@ -527,8 +536,9 @@
     const k = punkter(s), [v, h] = k;
     for (const p of plasser(bane, s)) {
       if (Math.min(v[1], h[1]) > p.y || Math.min(v[1], h[1]) < p.y - 3 || v[0] < p.x0 || h[0] > p.x1) continue;
-      if (s.vy > 0) return;   // letter: en fot kan være litt under kanten når skipet heller
-      s.nedslag = { vy: -s.vy, vx: Math.abs(s.vx), vinkel: Math.abs(s.vinkel) };
+      const ned = (p.vy || 0) - s.vy;   // farten mot plassen, som kan være på vei opp (plattforma)
+      if (ned < 0) return;   // letter: en fot kan være litt under kanten når skipet heller
+      s.nedslag = { vy: ned, vx: Math.abs(s.vx), vinkel: Math.abs(s.vinkel) };
       if (-s.vy > SKIP.maksFart) return krasj(s, "fart");
       if (Math.abs(s.vx) > SKIP.maksSide) return krasj(s, "side");
       if (Math.abs(s.vinkel) > SKIP.maksVinkel) return krasj(s, "vinkel");
@@ -547,7 +557,7 @@
   function krasj(s, grunn) { s.status = "krasj"; s.grunn = grunn; s.gass = false; if (s.program) ferdig(s); }
 
   // Stjernene: landet, lite drivstoff og kort tid
-  const stjerner = (bane, s) => (s.status === "landet" ? [true, s.brukt <= bane.krav.drivstoff, s.t <= bane.krav.tid] : [false, false, false]);
+  const stjerner = (bane, s) => (s.status === "landet" && bane.mek ? [true, ...MEK(bane).resultat(bane, s).map((r) => r.ok)] : s.status === "landet" ? [true, s.brukt <= bane.krav.drivstoff, s.t <= bane.krav.tid] : [false, false, false]);
 
   // --- Det eleven regner ut for hånd ---
   // Bevegelsen formlene gir med verdien eleven har satt inn: [{ til, x0, y0, vx, vy, ax, ay }, ...] der til er sluttiden til hver del
@@ -575,7 +585,7 @@
       // Keplers likning gir avstanden mot tid. For svært store farter (ingen lukket bane) brukes energien steg for steg.
       const e = 1 - r / A, w = Math.sqrt(k / Math.abs(A) ** 3), radius = A > 0 ? (t) => { let E = w * t; for (let i = 0; i < 40; i++) E -= (E - e * Math.sin(E) - w * t) / (1 - e * Math.cos(E)); return A * (1 - e * Math.cos(E)); } : (t) => { let q = r, n = 400, d = t / n, u = 0; for (let i = 0; i < n; i++) { u += ((r * verdi) ** 2 / q ** 3 - k / q ** 2) * d; q += u * d; } return q; };
       return { slutt: Math.min(40, A > 0 ? 2 * Math.PI * Math.sqrt(A ** 3 / k) : 40), r, andre: A > 0 ? 2 * A - r : Infinity, radius }; }
-    if (type === "varm") return { deler: [], slutt: verdi };
+    if (type === "varm" || type === "slipp" || bane.mek && !["skra", "vent", "landing"].includes(type)) return { deler: [], slutt: verdi };
     if (type === "motstand") {   // bremsing med kraften kv: farten går mot mg/k (eller mot null uten tyngde)
       const k = (bane.skinner.B * bane.skinner.L) ** 2 / verdi / m, u = bane.skinner.E ? 0 : g / k, { x0, x1, y1 } = bane.skinner;
       if (bane.skinner.E) { const v = s.vx, fra = s.paa ? s.x : x0, n = Math.max(0, v - k * (x1 - fra)); return { slutt: 60, fart: n, k }; }
@@ -602,6 +612,7 @@
     return { x: d.x + d.vx * u + 0.5 * d.ax * u * u, y: d.y + d.vy * u + 0.5 * d.ay * u * u, vx: d.vx + d.ax * u, vy: d.vy + d.ay * u };
   }
 
-  const API = { grenser, SKIP, BANER, DT, TYNGDEPUNKT, TAU_LENGDE, LAST, LUFT, MODUL, KOBLING, GAMMA, masse, hoyde, vind, iSone, stasjon, krefter, snordrag, plasser, spenning, demp, iFelt, STOFF, stoff, harTrekk, nyIs, ismasse, smeltevarme, aks, ny, steg, sett, igjen, stjerner, beregn, ved, punkter, inni };
+  const API = { grenser, SKIP, BANER, DT, TYNGDEPUNKT, TAU_LENGDE, LAST, LUFT, MODUL, KOBLING, GAMMA, masse, hoyde, vind, iSone, stasjon, krefter, snordrag, plasser, spenning, demp, iFelt, STOFF, stoff, harTrekk, nyIs, ismasse, smeltevarme, aks, ny, steg, sett, igjen, stjerner, beregn, ved, punkter, inni, krystallene };
+  (typeof module !== "undefined" && module.exports ? require("./draape-verdener.js") : window.DRAAPE_VERDENER)(API, { krasj, ferdig });   // kapittel 3 og 4
   if (typeof module !== "undefined" && module.exports) module.exports = API; else window.DRAAPE = API;
 })();
