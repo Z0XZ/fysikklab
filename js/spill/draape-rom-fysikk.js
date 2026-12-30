@@ -23,14 +23,14 @@
       trekk: (r) => ({ p: r(70, 101, 0.5), d: r(42, 95, 0.5), n: r(6, 16, 2) }), maal: (p, v) => (p.n * v) / (p.p * 1000 * PI * (p.d / 200) ** 2),
     },
     mot2: {
-      navn: "Pumpa", kort: "Drivstoff per minutt", sym: "P", hva: "effekten pumpa får tilført", enhet: "W", sporsmal: "Pumpa løfter drivstoffet opp til motoren, men en del av energien går tapt. Hvor stor effekt må pumpa få tilført?",
-      hint: "Hvor mye energi trengs for å løfte det som pumpes på ett minutt? Bare en del av energien pumpa får, går til å løfte.", lav: "Det kommer for lite drivstoff fram.", hoy: "Det kommer for mye drivstoff, og ventilen slår ut.", ok: "Drivstoffet strømmer jevnt.",
-      tabell: (p, k) => [["Drivstoff per minutt", `${p.m} kg`], ["Høyden, h", `${k(p.h, 2)} m`], ["Tyngdeakselerasjon om bord, g", `${k(p.g, 2)} m/s²`], ["Virkningsgrad", `${p.n} %`]],
+      navn: "Pumpa", kort: "Hydrogen per minutt", sym: "P", hva: "effekten pumpa får tilført", enhet: "W", sporsmal: "Motoren varmer opp hydrogen og sender det ut bak. Pumpa løfter hydrogenet opp til motoren, men en del av energien går tapt. Hvor stor effekt må pumpa få tilført?",
+      hint: "Hvor mye energi trengs for å løfte det som pumpes på ett minutt? Bare en del av energien pumpa får, går til å løfte.", lav: "Det kommer for lite hydrogen fram.", hoy: "Det kommer for mye hydrogen, og ventilen slår ut.", ok: "Hydrogenet strømmer jevnt.",
+      tabell: (p, k) => [["Hydrogen per minutt", `${p.m} kg`], ["Høyden, h", `${k(p.h, 2)} m`], ["Tyngdeakselerasjon om bord, g", `${k(p.g, 2)} m/s²`], ["Virkningsgrad", `${p.n} %`]],
       trekk: (r) => ({ m: r(300, 900, 10), h: r(2.5, 6, 0.05), g: r(3, 9, 0.05), n: r(41, 79, 1) }), maal: (p, v) => ((p.n / 100) * v * 60) / (p.g * p.h) / p.m,
     },
     mot3: {
-      navn: "Tanken", kort: "Fart", sym: "m", hva: "massen til drivstoffet", enhet: "kg", sporsmal: "Nordlys skal fra ro opp i farten du ser under. Hvor mye drivstoff må motoren brenne?",
-      hint: "Hvor stor kinetisk energi skal skipet få? Bare en del av energien i drivstoffet blir til kinetisk energi i skipet.", lav: "Motoren slukner før Nordlys har nok fart.", hoy: "Nordlys får for stor fart.", ok: "Mengden er riktig, og ventilen er åpen.",
+      navn: "Tanken", kort: "Fart", sym: "m", hva: "massen til drivstoffet", enhet: "kg", sporsmal: "Når Nordlys skal manøvrere, brukes små hjelpemotorer som brenner vanlig drivstoff. Skipet skal fra ro opp i farten du ser under. Hvor mye drivstoff må hjelpemotorene brenne?",
+      hint: "Hvor stor kinetisk energi skal skipet få? Bare en del av energien i drivstoffet blir til kinetisk energi i skipet.", lav: "Hjelpemotorene slukner før Nordlys har nok fart.", hoy: "Nordlys får for stor fart.", ok: "Mengden er riktig, og ventilen er åpen.",
       tabell: (p, k) => [["Massen til Nordlys", `${p.M} tonn`], ["Farten, v", `${k(p.v, 1)} m/s`], ["Energi i drivstoffet", `${k(p.H, 1)} MJ/kg`], ["Virkningsgrad", `${k(p.n, 1)} %`]],
       trekk: (r) => ({ M: r(410, 890, 10), v: r(25, 60, 0.5), H: r(38, 46, 0.5), n: r(12, 28, 0.5) }), maal: (p, v) => (Math.sqrt((2 * (p.n / 100) * p.H * 1e6 * v) / (p.M * 1000)) / p.v) ** 2,
     },
@@ -41,9 +41,9 @@
       trekk: (r) => ({ m: r(2, 7, 0.01), v: r(1.2, 4, 0.01), r: r(12, 30, 0.1) }), maal: (p, v) => p.r / 100 / ((p.m * 1e-26 * p.v * 1e5) / (QE * v)),
     },
     mot5: {   // fra sirkelbanen til den totale energien 0
-      navn: "Drivstoffet", kort: "Energien skipet får", sym: "m", hva: "massen til drivstoffet", enhet: "g", sporsmal: "Flaskene har drivstoff til fusjonsmotoren. Nordlys går i sirkelbane rundt planeten og skal helt ut av gravitasjonsfeltet. Hvor mye drivstoff trengs det minst?",
-      hint: "I sirkelbanen har skipet både kinetisk og potensiell energi. Hvor stor er den totale energien der, og hvor stor må den minst være for at skipet skal slippe helt unna?", lav: "Banen blir lengre, men Nordlys kommer tilbake til planeten.", hoy: "Nordlys slipper unna, men bruker for mye drivstoff.", ok: "Nordlys slipper akkurat unna.",
-      tabell: (p, k) => [["Massen til planeten, M", `${k(p.M, 2)} · 10²³ kg`], ["Radien til banen, r", `${k(p.r, 2)} · 10⁶ m`], ["Massen til Nordlys", `${p.m} tonn`], ["Energi til skipet fra 1 g drivstoff", `${k(p.H, 1)} GJ`], ["Gravitasjonskonstanten, γ", "6,67 · 10⁻¹¹ Nm²/kg²"]],
+      navn: "Drivstoffet", kort: "Energien skipet får", sym: "m", hva: "massen til fusjonsdrivstoffet", enhet: "g", sporsmal: "Nordlys går i sirkelbane rundt planeten og skal helt ut av gravitasjonsfeltet. Fusjonen i motoren gir energien, og hydrogen sendes ut bak og gir skyvkraften. Hvor mange gram fusjonsdrivstoff trengs det minst?",
+      hint: "I sirkelbanen har skipet både kinetisk og potensiell energi. Hvor stor er den totale energien der, og hvor stor må den minst være for at skipet skal slippe helt unna?", lav: "Banen blir lengre, men Nordlys kommer tilbake til planeten.", hoy: "Nordlys slipper unna, men bruker for mye drivstoff.", ok: (p) => `Nordlys slipper akkurat unna. Med hydrogen og oksygen måtte du hatt omtrent ${Number(((G * p.M * 1e23 * p.m * 1000) / (2 * p.r * 1e6) / 13e6 / 1000).toPrecision(2))} tonn for å få like mye energi.`,
+      tabell: (p, k) => [["Massen til planeten, M", `${k(p.M, 2)} · 10²³ kg`], ["Radien til banen, r", `${k(p.r, 2)} · 10⁶ m`], ["Massen til Nordlys", `${p.m} tonn`], ["Energi til skipet fra 1 g fusjonsdrivstoff", `${k(p.H, 1)} GJ`], ["Gravitasjonskonstanten, γ", "6,67 · 10⁻¹¹ Nm²/kg²"]],
       trekk: (r) => ({ M: r(1.2, 8, 0.01), r: r(3, 8, 0.01), m: r(410, 890, 10), H: r(12, 38, 0.5) }), maal: (p, v) => (v * p.H * 1e9) / ((G * p.M * 1e23 * p.m * 1000) / (2 * p.r * 1e6)),
     },
     mot6: {
