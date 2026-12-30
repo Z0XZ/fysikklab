@@ -11,7 +11,7 @@
     kran1: { last: "kassa", om: "Lagerkassa fra Månen skal opp på dekket. Luka lukker seg, så løft fort. Men trekker du for hardt, ryker vaieren.", hva: "Akselerasjonen oppover", hold: "Hold inne: trekk hardere og hardere", vis: (v) => `Akselerasjon ${T_(v)} m/s²`,
       tabell: (p) => [["Massen til kassa, m", KG(p.m)], G(p), ["Vaieren tåler, S", `${Sim.tall(p.S, 3)} N`], ["Høyden, h", `${T_(p.h)} m`], ["Luka lukkes etter", `${T_(p.T)} s`]],
       hint: "Hvilke krefter virker på kassa? Kraftsummen er S − mg. Bruk Newtons 2. lov, og finn akselerasjonen når snordraget er så stort som vaieren tåler.",
-      svar: { roket: "Vaieren røk. Snordraget ble større enn den tåler.", stengt: "Luka lukket seg før kassa var oppe.", ok: "Kassa er oppe, men vaieren tåler mer. Løftet kan gå fortere." }, felt: () => [-11, 11, -2.4, 17.5] },
+      svar: { roket: "Vaieren røk. Snordraget ble større enn den tåler.", slo: "Luka lukket seg før kassa var oppe. Kassa slo i luka og løsnet fra vaieren.", stengt: "Luka lukket seg lenge før kassa var oppe.", ok: "Kassa er oppe, men vaieren tåler mer. Løftet kan gå fortere." }, felt: () => [-11, 11, -2.4, 17.5] },
     kran2: { last: "plata", om: "Titanplata skal opp på hylla. Vogna stopper brått mot bufferen, og plata svinger opp. Griperen tar den der den snur, hvis høyden er riktig.", hva: "Farten til vogna", hold: "Hold inne: gi vogna fart. Slipp når farten er riktig", vis: (v) => `Fart ${T_(v)} m/s`,
       tabell: (p) => [["Massen til plata, m", KG(p.m)], G(p), ["Høyden opp til hylla, h", `${T_(p.h)} m`], ["Lengden på vaieren, L", `${T_(p.L)} m`]],
       hint: "Når vogna stopper, har plata fortsatt farten sin. Den mekaniske energien er bevart mens den svinger. Hvor er farten null?",
@@ -44,7 +44,7 @@
 
   function lag(o) {   // o: { T, R, beste, regn, rolig, lagreBeste(), sett(modus), ut(), medLyd(f) }
     const { T, R, beste } = o, { c, flekk, iMeter, skjerm, partikler, tilf } = T.tegner, $ = (id) => document.getElementById(id), rekke = {};
-    let id = "kran1", s = K.ny(id, K.trekk(id)), igjen = 0, vist = false, etterpaa = 0;
+    let id = "kran1", s = K.ny(id, K.trekk(id)), igjen = 0, vist = false, etterpaa = 0, luke = 4, slo = false, stov = false;   // luke: halve åpningen i luka i det første løftet
     const kran = () => L.KRAN.find((k) => k.id === id), stengt = () => R.kranStengt(kran());
 
     // ---------- Panelet ----------
@@ -65,7 +65,7 @@
       return `<div class="rs-svar ${presis ? "presis" : ok ? "ok" : ""}"><b>${presis ? "Presist!" : ok ? "Levert!" : "Ikke levert"}</b><p>${presis ? (n > 1 ? `${n} presise leveringer på rad.` : "Én til på rad gir tre stjerner.") : ok ? X.svar.ok : hvorfor}</p></div>`;
     }
     function ny() {
-      s = K.ny(id, K.trekk(id)); igjen = 0; vist = false; T.partikler = []; T.ringer = []; $("rs-krana-verdi").value = ""; $("rs-krana-leses").textContent = ""; $("rs-krana-hold").classList.remove("nede"); visPanel();
+      s = K.ny(id, K.trekk(id)); igjen = 0; vist = false; luke = 4; slo = stov = false; T.partikler = []; T.ringer = []; $("rs-krana-verdi").value = ""; $("rs-krana-leses").textContent = ""; $("rs-krana-hold").classList.remove("nede"); visPanel();
     }
     const fokus = () => ($("rs-krana-skjema").hidden ? $("rs-krana-tittel") : $("rs-krana-verdi")).focus({ preventScroll: true });
     const bryt = () => { if (s.fase !== "klar" && s.fase !== "ferdig") rekke[id] = 0; };   // den som avbryter et løft, begynner på nytt med å få to på rad
@@ -126,11 +126,15 @@
       kran6(d, p, [x0]) { I.gulv(d, x0 - 20, 0.8, p.H - N, 60); I.gulv(d, p.x - Math.max(1.2, p.x * 0.1) - 0.4, p.x + 60, -N); },
     };
     const SCENE = {
-      kran1(s, [x0, x1]) {
-        const { h, S, T: Tl } = s.p, dekk = h - N, u = s.fase === "klar" ? 0 : Math.min(1, s.t / Tl), aapen = s.svar && !s.svar.grunn ? 1.5 : 4 - 2.4 * u; mal(-3.2, -N, -3.2, dekk, `h = ${T_(h)} m`); bjelke(x0 - 20, x1 + 20, 16); vogn(0, 16);
-        const f = s.kraft / S, sk = f > 0.8 && !o.rolig && s.fase !== "ferdig" ? 0.05 * Math.sin(T.tid * 90) : 0; if (!s.roket) vaier(0, 15.9, sk, s.ly + N, f > 0.93 ? "#ff6a4a" : f > 0.8 ? "#ffb35a" : "#dbe3fa"); else { vaier(0, 15.9, 0.5 * Math.sin(T.tid * 5), 12.6); }
-        last("kran1", s.svar?.grunn === "roket" ? 0.2 : 0, s.ly, s.svar?.grunn === "roket" ? 0.12 : 0);
-        for (const m of [-1, 1]) { const a = m > 0 ? 4 : x0 - 20, b = m > 0 ? x1 + 20 : -4; hylle(a, dekk - 0.7, b - a, 0.7); const d = m > 0 ? aapen : -4; boks(d, dekk - 0.5, 4 - aapen, 0.3, 0.05, "#ffcd5a"); }   // luka i dekket
+      kran1(s, [x0, x1], dt) {
+        const { h, S, T: Tl } = s.p, dekk = h - N, u = s.fase === "klar" ? 0 : Math.min(1, s.t / Tl), falt = s.slo || s.roket;
+        // Luka: nesten igjen ved tiden T, og så smeller den igjen. Står kassa i åpningen, stopper lukene mot sidene av den.
+        if (s.fase === "klar") luke = 4; else if (!s.lukket && !s.svar) luke = 4 - 2.4 * u; else luke = Math.max(Math.abs(s.ly - (h - 1.15)) < N + 0.1 && s.ly < h ? 1.05 : 0, luke - (s.lukket ? 11 : 5) * dt); const aapen = luke; mal(-3.2, -N, -3.2, dekk, `h = ${T_(h)} m`); bjelke(x0 - 20, x1 + 20, 16); vogn(0, 16);
+        const f = s.kraft / S, sk = f > 0.8 && !o.rolig && s.fase !== "ferdig" ? 0.05 * Math.sin(T.tid * 90) : 0; if (!falt) vaier(0, 15.9, sk, s.ly + N, f > 0.93 ? "#ff6a4a" : f > 0.8 ? "#ffb35a" : "#dbe3fa"); else { vaier(0, 15.9, 0.4 * Math.sin(T.tid * 5), Math.max(12.6, dekk + 0.6)); vaier(0, s.ly + N, 0.35, s.ly + N + 0.5); }
+        const topp = s.slo ? h - 2.1 : h, vri = falt ? 0.16 * Math.min(1, Math.max(0, topp - s.ly) / 1.5) * Math.min(1, s.ly / 1.5) : 0; last("kran1", 0, s.ly, vri);
+        if (s.slo && !slo) { slo = true; o.medLyd((x) => x.smell()); if (!o.rolig) for (let i = 0; i < 34; i++) { const m = i % 2 ? 1 : -1; T.partikkel({ x: m * 1.1 * Math.random(), y: dekk - 0.6, vx: m * (1 + 6 * Math.random()), vy: -3 * Math.random(), liv: 0.3 + 0.5 * Math.random(), r: 0.1 + 0.08 * Math.random(), g: 8, type: i % 3 ? "ild" : "gull" }); } }
+        if (falt && s.svar && !stov) { stov = true; if (!o.rolig) for (let i = 0; i < 26; i++) { const m = i % 2 ? 1 : -1; T.partikkel({ x: m * (0.6 + 0.6 * Math.random()), y: -N + 0.15, vx: m * (1 + 4 * Math.random()), vy: 0.4 + 1.2 * Math.random(), liv: 0.7 + 0.8 * Math.random(), r: 0.3, type: "royk", brems: 1.6 }); } }
+        for (const m of [-1, 1]) { const a = m > 0 ? 4 : x0 - 20, b = m > 0 ? x1 + 20 : -4; hylle(a, dekk - 0.7, b - a, 0.7); const d = m > 0 ? aapen : -4; boks(d, dekk - 0.5, 4 - aapen, 0.3, 0.05, "#ffcd5a"); strek("#2a3356", 0.1, ...[0, 1].map((i) => [m * (aapen + 0.12), dekk - 0.45 + 0.2 * i])); }   // luka i dekket
         for (const m of [-1, 1]) lys(m * 4, dekk + 0.2, 1.2, u > 0.65 ? "255 90 70" : "125 255 178", 0.5 + 0.4 * Math.sin(T.tid * (4 + 10 * u)));
         return [4.6, s.ly, "left"];
       },
@@ -188,7 +192,7 @@
       // Kameraet: hele løftet i plassen ved siden av panelet (på mobil: over panelet)
       const f = TEKST[id].felt(s.p), h = T.b > 700 ? T.h : T.h * 0.45, k = Math.min((T.b - T.forskyv) / (f[1] - f[0]), h / (f[3] - f[2])); T.kam = { x: (f[0] + f[1]) / 2, y: (f[2] + f[3]) / 2 - (T.h - h) / (2 * k), h: T.h / k };
       if (T.b > 700) T.kam.y = Math.min(T.kam.y, f[2] + T.kam.h / 2 + 2);   // gulvet blir nederst når skjermen er høy
-      c.globalAlpha = 1; hall([f[0], f[1], T.kam.y - T.kam.h / 2, T.kam.y + T.kam.h / 2]); const merke = SCENE[id](s, f); partikler(); iMeter();
+      c.globalAlpha = 1; hall([f[0], f[1], T.kam.y - T.kam.h / 2, T.kam.y + T.kam.h / 2]); const merke = SCENE[id](s, f, dt); partikler(); iMeter();
       if (merke && !las && s.fase !== "ferdig" && (s.fase !== "klar" || id === "kran5")) skriv(TEKST[id].vis(s.verdi), merke[0], merke[1], "#ffd166", merke[2]);
       skjerm(); if (las) { c.fillStyle = "rgb(4 7 20 / .72)"; c.fillRect(0, 0, T.b, T.h); }
       const v = c.createRadialGradient(T.b / 2, T.h / 2, T.h * 0.4, T.b / 2, T.h / 2, Math.hypot(T.b, T.h) * 0.6); v.addColorStop(0, "rgb(2 4 14 / 0)"); v.addColorStop(1, "rgb(2 4 14 / .6)"); c.fillStyle = v; c.fillRect(0, 0, T.b, T.h);

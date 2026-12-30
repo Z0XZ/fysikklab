@@ -1,7 +1,7 @@
 // Siste dråpe: fysikken i motorrommet og laboratoriet i Nordlys. Ingen tegning og ingen DOM. Kjøres også i Node av bygg/tester/draape-rom.mjs.
 //
 // Motorrommet: hver skipsdel eleven har funnet, skal stilles inn med ett tall. maal(p, v) regner ut det som skjer med verdien v, delt på det som skal skje,
-// så 1 er riktig. Tallene er nye hver gang.
+// så 1 er riktig. Tallene er nye hver gang. sym og hva er størrelsen eleven skal finne, og det siste spørsmålet i sporsmal blir uthevet.
 // Laboratoriet: hver verden gir en prøve med en ukjent størrelse. Eleven måler, tegner en linje eller leser av grafen, og regner ut størrelsen.
 //   type "punkt"  punkt(p, x) gir én måling [X, Y] når bryteren står på x.   type "kurve"  kurve(p, x) gir { T, y(t) } for hele forløpet.
 //   trekk(r)      trekker tallene. r(a, b, steg). Gir null hvis tallene ikke passer, og da trekkes det på nytt.   svar(p) er den ukjente størrelsen.
@@ -17,37 +17,37 @@
   // k(x, desimaler) og t(x, siffer) skriver tall
   const MOTOR = {
     mot1: {
-      navn: "Titanplata", kort: "Trykk", hva: "Kraften fra hver bolt", enhet: "N", sporsmal: "Lufta inne i skipet presser plata utover, og utenfor er det vakuum. Hvor stor kraft må hver bolt holde med?",
+      navn: "Titanplata", kort: "Kraften fra boltene", sym: "F", hva: "kraften fra hver bolt", enhet: "N", sporsmal: "Den runde titanplata dekker et hull i skroget og er festet med bolter langs kanten. Lufta i skipet presser plata utover, og utenfor er det vakuum. Hvor stor kraft må hver bolt holde med?",
       hint: "Trykk er kraft delt på areal. Finn først kraften på hele plata. Pass på hva som er diameter, og hva som er radius.", lav: "Boltene holder ikke. Det hveser langs kanten av plata.", hoy: "Boltene er strammet for hardt, og plata bøyer seg.", ok: "Plata er helt tett.",
       tabell: (p, k) => [["Trykket i skipet, p", `${k(p.p, 1)} kPa`], ["Diameteren til plata, d", `${k(p.d, 1)} cm`], ["Antall bolter", p.n]],
       trekk: (r) => ({ p: r(70, 101, 0.5), d: r(42, 95, 0.5), n: r(6, 16, 2) }), maal: (p, v) => (p.n * v) / (p.p * 1000 * PI * (p.d / 200) ** 2),
     },
     mot2: {
-      navn: "Pumpa", kort: "Drivstoff per minutt", hva: "Effekten du setter på pumpa", enhet: "W", sporsmal: "Pumpa løfter drivstoffet opp til motoren. Hvor stor effekt må den få tilført?",
+      navn: "Pumpa", kort: "Drivstoff per minutt", sym: "P", hva: "effekten pumpa får tilført", enhet: "W", sporsmal: "Pumpa løfter drivstoffet opp til motoren, men en del av energien går tapt. Hvor stor effekt må pumpa få tilført?",
       hint: "Hvor mye energi trengs for å løfte det som pumpes på ett minutt? Bare en del av energien pumpa får, går til å løfte.", lav: "Det kommer for lite drivstoff fram.", hoy: "Det kommer for mye drivstoff, og ventilen slår ut.", ok: "Drivstoffet strømmer jevnt.",
       tabell: (p, k) => [["Drivstoff per minutt", `${p.m} kg`], ["Høyden, h", `${k(p.h, 2)} m`], ["Tyngdeakselerasjon om bord, g", `${k(p.g, 2)} m/s²`], ["Virkningsgrad", `${p.n} %`]],
       trekk: (r) => ({ m: r(300, 900, 10), h: r(2.5, 6, 0.05), g: r(3, 9, 0.05), n: r(41, 79, 1) }), maal: (p, v) => ((p.n / 100) * v * 60) / (p.g * p.h) / p.m,
     },
     mot3: {
-      navn: "Tanken", kort: "Fart", hva: "Drivstoffet som skal brennes", enhet: "kg", sporsmal: "Nordlys skal fra ro opp i farten du ser under. Hvor mye drivstoff må motoren brenne?",
+      navn: "Tanken", kort: "Fart", sym: "m", hva: "massen til drivstoffet", enhet: "kg", sporsmal: "Nordlys skal fra ro opp i farten du ser under. Hvor mye drivstoff må motoren brenne?",
       hint: "Hvor stor kinetisk energi skal skipet få? Bare en del av energien i drivstoffet blir til kinetisk energi i skipet.", lav: "Motoren slukner før Nordlys har nok fart.", hoy: "Nordlys får for stor fart.", ok: "Mengden er riktig, og ventilen er åpen.",
       tabell: (p, k) => [["Massen til Nordlys", `${p.M} tonn`], ["Farten, v", `${k(p.v, 1)} m/s`], ["Energi i drivstoffet", `${k(p.H, 1)} MJ/kg`], ["Virkningsgrad", `${k(p.n, 1)} %`]],
       trekk: (r) => ({ M: r(410, 890, 10), v: r(25, 60, 0.5), H: r(38, 46, 0.5), n: r(12, 28, 0.5) }), maal: (p, v) => (Math.sqrt((2 * (p.n / 100) * p.H * 1e6 * v) / (p.M * 1000)) / p.v) ** 2,
     },
     mot4: {
-      navn: "Spolen", kort: "Radien til banen", hva: "Magnetisk flukstetthet, B", enhet: "T", sporsmal: "Ionene i flammen skal gå i sirkel i magnetfeltet, så de ikke treffer glasset. Hvor sterkt må feltet være?",
+      navn: "Spolen", kort: "Magnetfeltet", sym: "B", hva: "den magnetiske flukstettheten", enhet: "T", sporsmal: "Ionene i flammen skal gå i sirkel i magnetfeltet, så de ikke treffer glasset. Hvor sterkt må feltet være?",
       hint: "Hvilken kraft holder ionene i sirkelbanen? Farten står vinkelrett på feltet. Husk enhetene.", lav: "Sirkelen blir for stor, og ionene treffer glasset.", hoy: "Sirkelen blir for liten, og flammen kveles.", ok: "Flammen holder seg midt i glasset.",
       tabell: (p, k) => [["Massen til ett ion", `${k(p.m, 2)} · 10⁻²⁶ kg`], ["Ladningen", "1,60 · 10⁻¹⁹ C"], ["Farten, v", `${k(p.v, 2)} · 10⁵ m/s`], ["Radien, r", `${k(p.r, 1)} cm`]],
       trekk: (r) => ({ m: r(2, 7, 0.01), v: r(1.2, 4, 0.01), r: r(12, 30, 0.1) }), maal: (p, v) => p.r / 100 / ((p.m * 1e-26 * p.v * 1e5) / (QE * v)),
     },
-    mot5: {
-      navn: "Drivstoffet", kort: "Hvor langt skipet kommer", hva: "Farten skipet må ha", enhet: "m/s", sporsmal: "Motoren slås av nær planeten. Hvor stor fart må Nordlys ha da for akkurat å slippe unna gravitasjonen?",
-      hint: "Hvor stor er den totale energien når skipet akkurat slipper unna? Se på kinetisk og potensiell energi i gravitasjonsfeltet.", lav: "Nordlys faller tilbake mot planeten.", hoy: "Nordlys slipper unna, men bruker for mye drivstoff.", ok: "Nordlys slipper akkurat unna.",
-      tabell: (p, k) => [["Massen til planeten, M", `${k(p.M, 2)} · 10²³ kg`], ["Avstanden til sentrum, r", `${k(p.r, 2)} · 10⁶ m`], ["Gravitasjonskonstanten, γ", "6,67 · 10⁻¹¹ Nm²/kg²"]],
-      trekk: (r) => ({ M: r(1.2, 8, 0.01), r: r(3, 8, 0.01) }), maal: (p, v) => v / Math.sqrt((2 * G * p.M * 1e23) / (p.r * 1e6)),
+    mot5: {   // fra sirkelbanen til den totale energien 0
+      navn: "Drivstoffet", kort: "Energien skipet får", sym: "m", hva: "massen til drivstoffet", enhet: "g", sporsmal: "Flaskene har drivstoff til fusjonsmotoren. Nordlys går i sirkelbane rundt planeten og skal helt ut av gravitasjonsfeltet. Hvor mye drivstoff trengs det minst?",
+      hint: "I sirkelbanen har skipet både kinetisk og potensiell energi. Hvor stor er den totale energien der, og hvor stor må den minst være for at skipet skal slippe helt unna?", lav: "Banen blir lengre, men Nordlys kommer tilbake til planeten.", hoy: "Nordlys slipper unna, men bruker for mye drivstoff.", ok: "Nordlys slipper akkurat unna.",
+      tabell: (p, k) => [["Massen til planeten, M", `${k(p.M, 2)} · 10²³ kg`], ["Radien til banen, r", `${k(p.r, 2)} · 10⁶ m`], ["Massen til Nordlys", `${p.m} tonn`], ["Energi til skipet fra 1 g drivstoff", `${k(p.H, 1)} GJ`], ["Gravitasjonskonstanten, γ", "6,67 · 10⁻¹¹ Nm²/kg²"]],
+      trekk: (r) => ({ M: r(1.2, 8, 0.01), r: r(3, 8, 0.01), m: r(410, 890, 10), H: r(12, 38, 0.5) }), maal: (p, v) => (v * p.H * 1e9) / ((G * p.M * 1e23 * p.m * 1000) / (2 * p.r * 1e6)),
     },
     mot6: {
-      navn: "Generatoren", kort: "Spenning", hva: "Omdreininger per sekund", enhet: "Hz", sporsmal: "Spolen i generatoren roterer i et magnetfelt. Hvor fort må den rotere for at den største spenningen blir riktig?",
+      navn: "Generatoren", kort: "Spenning", sym: "f", hva: "omdreiningene per sekund", enhet: "Hz", sporsmal: "Spolen i generatoren roterer i et magnetfelt. Hvor fort må den rotere for at den største spenningen blir riktig?",
       hint: "Fluksen gjennom spolen varierer som en cosinusfunksjon. Den induserte spenningen er størst når fluksen endrer seg raskest. Hva er vinkelfarten når du vet omdreiningene per sekund?", lav: "Spenningen er for lav, og lampene blinker svakt.", hoy: "Spenningen er for høy, og sikringen går.", ok: "Spenningen er riktig.",
       tabell: (p, k) => [["Antall vindinger, N", p.N], ["Spolen er kvadratisk, side", `${k(p.s, 1)} cm`], ["Magnetisk flukstetthet, B", `${k(p.B, 3)} T`], ["Største spenning", `${p.U} V`]],
       trekk(r) { const p = { N: r(60, 200, 10), s: r(12, 30, 0.5), B: r(0.05, 0.3, 0.005), U: r(200, 325, 5) }, f = p.U / (p.N * p.B * (p.s / 100) ** 2) / (2 * PI); return f > 8 && f < 60 ? p : null; }, maal: (p, v) => (p.N * p.B * (p.s / 100) ** 2 * 2 * PI * v) / p.U,

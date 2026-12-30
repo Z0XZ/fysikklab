@@ -9,7 +9,7 @@
 //   sett(s, v)    starter med verdien eleven skrev inn.   steg(s, dt) er bevegelsen etterpå. Den avslutter med ferdig(s, …).
 (function () {
   "use strict";
-  const DT = 1 / 480, BANE = 10;   // BANE er strekningen vogna har til å få fart
+  const DT = 1 / 480, BANE = 10, LUKE = 2.1;   // BANE er strekningen vogna har til å få fart, og LUKE er hvor langt under målet midten av kassa er når den slår i luka
   const runde = (x, n) => Number(x.toPrecision(n));
   // feil er hvor mye lasta bommer i prosent av strekningen. presis og grov er grensene. avvik ≤ 1 er en presis levering.
   function ferdig(s, grunn, feil = Infinity, presis = 1, grov = 1) { s.fase = "ferdig"; s.svar = { ok: !grunn && Math.abs(feil) <= grov, grunn: grunn || (Math.abs(feil) <= grov ? "" : feil < 0 ? "kort" : "langt"), feil, avvik: grunn || Math.abs(feil) > grov ? null : Math.abs(feil) / presis }; }
@@ -35,12 +35,13 @@
     kran1: {   // S − mg = ma
       enhet: "m/s²", maks: 30,
       trekk(r) { const p = { m: r(200, 600, 10), g: r(3, 9, 0.1), h: r(10, 14, 0.5) }, a = r(1.3, 3.6, 0.01); p.S = runde(p.m * (p.g + a), 3); p.a = p.S / p.m - p.g; p.T = runde(1.32 * Math.sqrt((2 * p.h) / p.a), 2); return p; },
-      start(s) { s.ly = 0; s.kraft = 0; }, hold(s, dt) { s.verdi += 0.7 * dt; this.steg(s, dt); }, slipp(s) { s.fase = "gaar"; }, sett(s, v) { s.verdi = v; s.fase = "gaar"; },
+      start(s) { s.ly = 0; s.kraft = 0; }, hold(s, dt) { if (!s.lukket) s.verdi += 0.7 * dt; this.steg(s, dt); }, slipp(s) { s.fase = "gaar"; }, sett(s, v) { s.verdi = v; s.fase = "gaar"; },
+      // Etter tiden T er luka lukket. Kassa går videre opp til den slår i luka, løsner og faller. Er den for treg til det, blir den hengende.
       steg(s, dt) {
-        const { m, g, S, h, T, a } = s.p; if (s.roket) { s.v -= g * dt; s.ly += s.v * dt; if (s.ly <= 0) { s.ly = 0; ferdig(s, "roket"); } return; }
+        const { m, g, S, h, T, a } = s.p; if (s.slo) { s.v -= g * dt; s.ly += s.v * dt; if (s.ly <= 0) { s.ly = 0; ferdig(s, "slo"); } return; } if (s.roket) { s.v -= g * dt; s.ly += s.v * dt; if (s.ly <= 0) { s.ly = 0; ferdig(s, "roket"); } return; }
         s.kraft = m * (g + s.verdi); if (s.kraft > S * 1.01) { s.roket = true; return; }
         s.ly += s.v * dt + (s.verdi * dt * dt) / 2; s.v += s.verdi * dt;
-        if (s.ly >= h) { s.ly = h; ferdig(s, "", 100 * Math.max(0, s.t / Math.sqrt((2 * h) / a) - 1), 3, 100); } else if (s.t > T) { s.v = 0; ferdig(s, "stengt"); }
+        if (!s.lukket && s.ly >= h) { s.ly = h; ferdig(s, "", 100 * Math.max(0, s.t / Math.sqrt((2 * h) / a) - 1), 3, 100); } else if (s.t > T) { s.lukket = true; if (s.ly >= h - LUKE) { s.ly = Math.min(s.ly, h); s.slo = true; s.v *= -0.25; } else if (s.t > T + 3) { s.v = 0; ferdig(s, "stengt"); } }
       },
     },
     kran2: {   // ½mv² = mgh
@@ -125,8 +126,8 @@
   function steg(s, dt = DT) { if (s.fase === "klar" || s.fase === "ferdig") return; s.t += dt; if (s.fase === "hold" && !LOFT[s.id].hold(s, dt)) { if (s.x >= 0 && (s.id === "kran2" || s.id === "kran3")) { s.x -= s.v * dt; s.lx = s.x; s.fase = "gaar"; } } else if (s.fase !== "hold") LOFT[s.id].steg(s, dt); }
   const hold = (s) => { if (s.fase === "klar") s.fase = "hold"; }, slipp = (s) => { if (s.fase === "hold") LOFT[s.id].slipp(s); }, sett = (s, v) => { if (s.fase === "klar") LOFT[s.id].sett(s, v); };
   const maks = (s) => s.p.maks || LOFT[s.id].maks;
-  // Etter en bom: lasta svinger videre til den faller til ro, eller faller ned i avgrunnen
-  function etter(s, dt) { if (s.id === "kran2" && !s.svar.ok && s.x >= 0) { pendel(s, dt); s.w *= 1 - 0.25 * dt; } else if (s.id === "kran6" && !s.svar.ok && s.sluppet && s.ly > -30) { s.lx += s.v * dt; s.w -= s.p.g * dt; s.ly += s.w * dt; } }
+  // Etter en bom: kassa spretter litt på gulvet, lasta svinger videre til den faller til ro, eller faller ned i avgrunnen
+  function etter(s, dt) { if (s.id === "kran1" && s.svar.grunn && s.svar.grunn !== "stengt") { if (s.ly <= 0 && s.v < 0) s.v = s.v < -0.6 ? -0.28 * s.v : 0; if (s.v || s.ly > 0) { s.v -= s.p.g * dt; s.ly = Math.max(0, s.ly + s.v * dt); } } else if (s.id === "kran2" && !s.svar.ok && s.x >= 0) { pendel(s, dt); s.w *= 1 - 0.25 * dt; } else if (s.id === "kran6" && !s.svar.ok && s.sluppet && s.ly > -30) { s.lx += s.v * dt; s.w -= s.p.g * dt; s.ly += s.w * dt; } }
   const API = { DT, BANE, etter, LOFT, trekk, ny, steg, hold, slipp, sett, maks };
   if (typeof module !== "undefined" && module.exports) module.exports = API; else window.DRAAPE_KRAN = API;
 })();

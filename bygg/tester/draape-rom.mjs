@@ -14,7 +14,7 @@ const linje = (m) => { const n = m.length, x = m.reduce((s, q) => s + q[0], 0) /
 for (const [id, M] of Object.entries(F.MOTOR)) {
   const treff = (RETT?.MOTOR[id] || []).map(() => 0);
   for (let i = 0; i < N; i++) {
-    const p = F.trekk(M, tilf); sjekk(hel(M.tabell(p, k)), `${id}: tabellen er ikke hel`); let a = 1e-6, b = 1e12; for (let j = 0; j < 120; j++) { const m = Math.sqrt(a * b); if (M.maal(p, m) < 1) a = m; else b = m; } sjekk(F.riktigMotor(id, p, a) && !F.riktigMotor(id, p, a * 1.05) && !F.riktigMotor(id, p, a * 0.94) && a > 0.01 && a < 1e5, `${id}: svaret ${a} godtas ikke`);
+    const p = F.trekk(M, tilf); sjekk(hel(M.tabell(p, k)) && M.sym && M.hva && /\. [A-ZÆØÅ][^.]*\?$/.test(M.sporsmal), `${id}: tabellen, spørsmålet eller størrelsen som skal finnes, mangler`); let a = 1e-6, b = 1e12; for (let j = 0; j < 120; j++) { const m = Math.sqrt(a * b); if (M.maal(p, m) < 1) a = m; else b = m; } sjekk(F.riktigMotor(id, p, a) && !F.riktigMotor(id, p, a * 1.05) && !F.riktigMotor(id, p, a * 0.94) && a > 0.01 && a < 1e5, `${id}: svaret ${a} godtas ikke`);
     (RETT?.MOTOR[id] || []).forEach((f, j) => { if (F.riktigMotor(id, p, Number(f(p).toPrecision(j ? 6 : 3)))) treff[j]++; });
   }
   if (RETT) { console.log(`${id}: riktig ${treff[0]}/${N}, feilmetoder som treffer ${treff.slice(1).join("/")}`); sjekk(treff[0] === N, `${id}: riktig metode godtas ikke alltid`); sjekk(treff.slice(1).every((n) => n <= 0.05 * N), `${id}: en feil metode godtas ofte`); }

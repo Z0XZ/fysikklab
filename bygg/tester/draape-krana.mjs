@@ -21,6 +21,10 @@ if (REGN) for (const k of L.KRAN) {
   console.log(`${k.id}: verste avvik ${verst.toFixed(2)}, to siffer bommer ${verst2}/${N}, feilmetoder som treffer ${treff.join("/")}, lengst ${lengst.toFixed(1)} s`);
   sjekk(treff.every((n) => n <= 0.05 * N), `${k.id}: en feil metode gir ofte presis levering`);
 }
+// Det første løftet: er kassa for sen, slår den i den lukkede luka, løsner og faller ned på gulvet, der den blir liggende
+for (let i = 0; i < 100; i++) {
+  const p = K.trekk("kran1", tilf); for (const f of [0.02, 0.3, 0.45, 0.52]) { const s = K.ny("kran1", p); K.sett(s, p.a * f); let topp = 0; while (s.fase !== "ferdig" && s.t < 60) { K.steg(s); if (s.t > p.T) topp = Math.max(topp, s.ly); } const slo = s.svar.grunn === "slo"; for (let j = 0; j < 4 / K.DT; j++) K.etter(s, K.DT); sjekk(!s.svar.ok && topp < p.h && (slo ? s.ly === 0 && s.v === 0 : s.svar.grunn === "stengt" && f === 0.02), `kran1 med ${f} av akselerasjonen: ${JSON.stringify([s.svar, topp, s.ly, p])}`); }
+}
 // For hånd: å holde inne en stund og slippe gir samme bevegelse som å skrive inn verdien (unntatt det første løftet, der kraften øker litt etter litt)
 if (REGN) for (const id of ["kran2", "kran3", "kran4", "kran5", "kran6"]) for (let i = 0; i < 40; i++) {
   const p = K.trekk(id, tilf), s = K.ny(id, p), v = REGN[id][0](p); K.hold(s); for (let j = 0; j < 40 / K.DT && s.fase !== "ferdig"; j++) { if (s.fase === "hold" && (id === "kran5" ? s.verdi <= v : s.verdi >= v)) K.slipp(s); K.steg(s); }
