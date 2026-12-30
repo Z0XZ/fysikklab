@@ -71,6 +71,10 @@ Sidene `sim/3d-*.html` bygges fra `kilder/sim/3d-*.html`. Lerretet har `data-m3=
 
 ## Filmene
 
+**Fagfilmene er skjult for tiden** (fra 30.12.2026), mens de blir gått gjennom. `SYNLIGE` øverst i `bygg/filmer.py` er bryteren: Sett den til `True` og bygg, så kommer filmene, lenkene og nyhetene tilbake overalt. Mens de er skjult, ligger alle samlet på `laerer/filmer`, som ikke er lenket til fra noe sted. Avsnittene med filmene ligger i `kilder/filmer/`, og sidene har `<!-- film:NAVN -->` der de skal stå. Testen er `tester/filmer-nettleser.mjs`. Filmene i Siste dråpe og klippene i `film/klipp/` vises som før.
+
+Filmen om spillet på `laerer/siste-draape` (`film/draape-spillet.mp4`) er opptak fra spillet. Kommandoene står øverst i `blender/spillet_film.py`. Den trenger ikke Blender, og kan tas opp på nytt når spillet endres.
+
 Filmene ligger i `film/`. Bildene fra Blender og lydfilene skal ikke inn i repoet. Knappene for språk og kapitler styres av `js/film.js`.
 
 ### Spolefilmen (`sim/generator`)

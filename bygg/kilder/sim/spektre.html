@@ -3,7 +3,7 @@ beskrivelse: Simulering med oppgaver i Fysikk 1: Finn ut hvilke grunnstoffer som
 fagside: simuleringer.html
 fag: Simuleringer
 tema: <a href="../simuleringer?tema=atommodeller">Fysikk 1 · Atommodeller</a>
-script: tegnhjelp.js,spektre.js,film.js
+script: tegnhjelp.js,spektre.js
 ---
 <h1>Hvilket grunnstoff er det?</h1>
 <p class="ingress">Hvert grunnstoff sender ut lys med sine egne bølgelengder. Linjene er som et fingeravtrykk, og med dem kan vi finne ut hva en lampe, en flamme eller en stjerne består av, uten å ta på den. Du har tolv prøver. Klarer du å finne ut hva som er i dem?</p>
@@ -46,48 +46,7 @@ script: tegnhjelp.js,spektre.js,film.js
   <li><span class="fase utfordring">Utfordring</span><div><p>Finn grunnstoffene i prøve 10, 11 og 12. Helium ble oppdaget i sollyset i 1868, nesten 30 år før det ble funnet på jorda. Hvordan var det mulig?</p></div></li>
   </ol>
 
-  <!-- film -->
-  <h2 id="film">Film: Hvordan kan vi vite hva stjernene er laget av?</h2>
-  <p>Se filmen når du har sett på spektrene i simuleringen. Filmen varer i 2 minutter og 3 sekunder, finnes med norsk eller engelsk tale og tekst, og kan også ses uten lyd.</p>
-  <figure class="sim film">
-    <div class="film-spraak" role="group" aria-label="Språk i filmen"><span>Språk:</span><button class="knapp" type="button" data-film="no" aria-pressed="true">Norsk</button><button class="knapp lys" type="button" data-film="en" aria-pressed="false" lang="en">English</button></div>
-    <video controls playsinline preload="none" width="1920" height="1080" poster="../film/spekter.webp" aria-label="Animasjon av hvitt lys som går gjennom et prisme og blir til et spekter.">
-      <source src="../film/spekter.mp4" data-no="../film/spekter.mp4" data-en="../film/spekter-en.mp4" type="video/mp4">
-    </video>
-    <div class="film-kapitler" role="group" aria-label="Hopp til en del av filmen"><button class="knapp lys" type="button" data-tid="0.00">0:00 Spørsmålet</button><button class="knapp lys" type="button" data-tid="7.87">0:07 Alle fargene</button><button class="knapp lys" type="button" data-tid="17.63">0:17 Linjespekteret</button><button class="knapp lys" type="button" data-tid="27.30">0:27 Energinivåene</button><button class="knapp lys" type="button" data-tid="36.37">0:36 Hoppet</button><button class="knapp lys" type="button" data-tid="46.90">0:46 Fargene</button><button class="knapp lys" type="button" data-tid="69.13">1:09 Fingeravtrykket</button><button class="knapp lys" type="button" data-tid="78.27">1:18 Opptak</button><button class="knapp lys" type="button" data-tid="89.17">1:29 Mørke linjer</button><button class="knapp lys" type="button" data-tid="101.00">1:41 Helium</button><button class="knapp lys" type="button" data-tid="111.83">1:51 Oppsummering</button></div>
-    <figcaption class="sim-hint">Atomet er tegnet med Bohrs modell, og avstandene er ikke i målestokk. Spredningen i prismet er tegnet større enn den er. Animasjonen er laget i Blender, og stemmen er datagenerert (ElevenLabs på norsk, Kokoro på engelsk).</figcaption>
-  </figure>
-  <details class="film-tekst">
-    <summary>Les hele teksten i filmen</summary>
-    <div data-film-tekst="no">
-      <p>Ingen har vært på en stjerne. Likevel vet vi hva stjernene er laget av. Hvordan kan vi vite det?</p>
-      <p>Hvitt lys fra en glødelampe er en blanding av alle farger. Et prisme sprer dem, og vi får et sammenhengende spekter.</p>
-      <p>Lyset fra en lampe med hydrogengass er annerledes. Her er det bare noen få, skarpe linjer. Hvor er resten av fargene?</p>
-      <p>Svaret ligger inne i atomet. Elektronet kan bare ha bestemte energier. Vi kaller dem energinivåer.</p>
-      <p>Når elektronet går ned til et lavere nivå, sender atomet ut et foton. Fotonet får akkurat den energien som atomet mister.</p>
-      <p>Et lite hopp gir et foton med lite energi, og rødt lys. Større hopp gir mer energi og kortere bølgelengde, altså blått og fiolett.</p>
-      <p>Alle hydrogenatomer har de samme nivåene. Derfor havner fotonene fra det samme hoppet på nøyaktig samme sted i spekteret.</p>
-      <p>Andre grunnstoffer har andre energinivåer, og derfor andre linjer. Spekteret er som et fingeravtrykk.</p>
-      <p>Et atom kan også ta opp et foton. Men bare hvis energien passer nøyaktig til et hopp oppover. Alle andre fotoner går rett forbi.</p>
-      <p>Ytterst i en stjerne tar atomene opp akkurat sine farger av lyset innenfra. Derfor mangler de i stjernelyset, som mørke linjer.</p>
-      <p>I spekteret til sola fant forskerne en linje som ikke passet med noe kjent stoff. De kalte det helium, etter det greske ordet for sol.</p>
-      <p>Atomer sender ut og tar opp lys med helt bestemte energier. Derfor kan vi lese av i lyset hva en stjerne er laget av.</p>
-    </div>
-    <div data-film-tekst="en" lang="en" hidden>
-      <p>Nobody has ever been to a star. Still, we know what the stars are made of. How can we know that?</p>
-      <p>White light from a glowing filament is a mixture of all colors. A prism spreads them out, and we get a continuous spectrum.</p>
-      <p>The light from a hydrogen lamp is different. Here there are only a few sharp lines. Where are the other colors?</p>
-      <p>The answer lies inside the atom. The electron can only have certain energies. We call them energy levels.</p>
-      <p>When the electron drops to a lower level, the atom emits a photon. The photon gets exactly the energy that the atom loses.</p>
-      <p>A small jump gives a photon with little energy, and red light. Larger jumps give more energy and a shorter wavelength: blue and violet.</p>
-      <p>All hydrogen atoms have the same levels. So the photons from the same jump always end up at exactly the same place in the spectrum.</p>
-      <p>Other elements have other energy levels, and therefore other lines. The spectrum is like a fingerprint.</p>
-      <p>An atom can also absorb a photon. But only if the energy exactly matches a jump upward. All other photons pass right by.</p>
-      <p>In the outer layers of a star, the atoms absorb exactly their own colors from the light inside. So these are missing from the starlight, as dark lines.</p>
-      <p>In the spectrum of the Sun, scientists found a line that matched no known element. They named it helium, after the Greek word for the Sun.</p>
-      <p>Atoms emit and absorb light with certain exact energies. That is why we can read in the light what a star is made of.</p>
-    </div>
-  </details>
+  <!-- film:spekter -->
   <!-- /film -->
 
   <details class="fasit">

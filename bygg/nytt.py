@@ -15,10 +15,14 @@
 #   fag     "f1", "f2" eller "begge" ("" hvis det gjelder hele nettstedet)
 #   tittel  kort, skrevet for lærere
 #   tekst   én til to setninger (HTML er lov, men ingen lenker: de står i sider)
+#   film    True hvis den handler om fagfilmene. Vises bare når filmene er synlige (filmer.py)
 #   sider   [(sti, lenketekst)], stiene fra rota uten .html (for eksempel "sim/dataanalyse" eller "spill/")
 #
 # Skriv nyeste øverst. Byggingen stopper hvis en dato er ugyldig, rekkefølgen er feil eller en side ikke finnes.
-import datetime, email.utils, html, os, posixpath, re
+import datetime, email.utils, html, os, posixpath, re, sys
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import filmer
 
 HER = os.path.dirname(os.path.abspath(__file__))
 ROT = os.path.dirname(HER)
@@ -26,6 +30,9 @@ DOMENE = "https://fysikklab.no/"
 DAGER_NY = 30   # brukes i js/tema.js (NY_DAGER) – endre begge steder
 
 NYTT = [
+    dict(dato="2026-12-30", type="Forbedret", fag="begge", tittel="Filmene er tatt bort mens de blir kvalitetssikret",
+         tekst="Animasjonsfilmene med tale er i en testfase og er foreløpig tatt bort fra simuleringene og temasidene. Simuleringene, 3D-modellene og de korte klippene til avstemning er som før.",
+         sider=[("simuleringer", "Simuleringer")]),
     dict(dato="2026-12-29", type="Forbedret", fag="begge", tittel="Kortere og ryddigere oversikt over simuleringene",
          tekst="Alle simuleringene står nå i en kompakt liste etter tema. Velger du et tema eller søker, ser du hva hver av dem handler om. 3D-modellene deler plass med simuleringen om det samme.",
          sider=[("simuleringer", "Simuleringer")]),
@@ -33,12 +40,12 @@ NYTT = [
          tekst="Menyen går nå rett til Fysikk 1, Fysikk 2, Oppgaver, Spill og Til læreren, og forsiden har lenke til hvert tema. Oversiktene over alle simuleringene, undervisningsoppleggene og programmeringsoppgavene står på forsiden og nederst på alle sidene. Alle gamle lenker virker som før.",
          sider=[("fysikk-1", "Fysikk 1"), ("fysikk-2", "Fysikk 2")]),
     dict(dato="2026-12-28", type="Nytt", fag="begge", tittel="Alt om et tema samlet på én side",
-         tekst="Hvert tema i Fysikk 1 og Fysikk 2 har fått sin egen side med tre steg å starte med, og så simuleringer, filmer, forsøk, oppgaver, repetisjon og spill. Velg tema på siden til faget. Oppdragene har også fått hver sin lenke, så du kan sende elevene rett til for eksempel «Mørkt på hytta».",
+         tekst="Hvert tema i Fysikk 1 og Fysikk 2 har fått sin egen side med tre steg å starte med, og så simuleringer, forsøk, oppgaver, repetisjon og spill. Velg tema på siden til faget. Oppdragene har også fått hver sin lenke, så du kan sende elevene rett til for eksempel «Mørkt på hytta».",
          sider=[("fysikk-1", "Fysikk 1"), ("fysikk-2", "Fysikk 2")]),
-    dict(dato="2026-12-27", type="Nytt", fag="f2", tittel="Tre nye filmer i Fysikk 2: sirkelbevegelse, GPS og ekvivalensprinsippet",
+    dict(dato="2026-12-27", type="Nytt", fag="f2", film=True, tittel="Tre nye filmer i Fysikk 2: sirkelbevegelse, GPS og ekvivalensprinsippet",
          tekst="Hva er det som skyver deg utover i en sving? Hvorfor trenger GPS relativitetsteori? Kan du merke forskjell på å stå på jorda og å være i en rakett? Hver film varer rundt to minutter og finnes med norsk og engelsk tale og tekst.",
          sider=[("sim/sirkelbevegelse", "Sirkelbevegelse"), ("sim/gps", "GPS"), ("sim/ekvivalensprinsippet", "Ekvivalensprinsippet")]),
-    dict(dato="2026-12-27", type="Nytt", fag="f1", tittel="Ny film i Fysikk 1: Hvor blir energien av når vogna stopper?",
+    dict(dato="2026-12-27", type="Nytt", fag="f1", film=True, tittel="Ny film i Fysikk 1: Hvor blir energien av når vogna stopper?",
          tekst="Vi følger en vogn i en berg-og-dal-bane, først uten friksjon og så med, og helt inn til atomene i skinna. Filmen har norsk og engelsk tale og tekst.",
          sider=[("sim/berg-og-dal", "Berg-og-dal-bane")]),
     dict(dato="2026-12-27", type="Nytt", fag="begge", tittel="Hva skjer nå? Fem filmklipp til avstemning",
@@ -50,25 +57,25 @@ NYTT = [
     dict(dato="2026-12-27", type="Rettet", fag="begge", tittel="Avstemningen blir stående i fullskjerm",
          tekst="Før lukket fullskjermen seg når du viste resultatet eller gikk til neste spørsmål. Nå står den til du lukker den selv.",
          sider=[("avstemning/laerer", "Avstemning i klassen")]),
-    dict(dato="2026-12-27", type="Nytt", fag="f2", tittel="To nye filmer i Fysikk 2: samtidighet og ett elektron om gangen",
+    dict(dato="2026-12-27", type="Nytt", fag="f2", film=True, tittel="To nye filmer i Fysikk 2: samtidighet og ett elektron om gangen",
          tekst="Se Einsteins tog med to lyn, først fra perrongen og så fra toget, og hvorfor begge har rett. Den andre filmen viser hvordan ett og ett elektron bygger opp et stripemønster, og hvorfor stripene forsvinner når vi måler veien. Begge finnes med norsk og engelsk tale og tekst.",
          sider=[("sim/samtidighet", "Toget og lynene"), ("sim/dobbeltspalte", "Dobbeltspalte med én partikkel om gangen")]),
-    dict(dato="2026-12-27", type="Forbedret", fag="begge", tittel="Nye figurer i filmene om kraft og motkraft og om vektløshet",
+    dict(dato="2026-12-27", type="Forbedret", fag="begge", film=True, tittel="Nye figurer i filmene om kraft og motkraft og om vektløshet",
          tekst="Astronauten og personen i heisen er tegnet på nytt. Tale, tekst og fysikk er som før.",
          sider=[("sim/rekyl", "Rekyl"), ("sim/satellittbaner", "Satellittbaner")]),
-    dict(dato="2026-12-26", type="Nytt", fag="f1", tittel="Sju nye filmer i Fysikk 1",
+    dict(dato="2026-12-26", type="Nytt", fag="f1", film=True, tittel="Sju nye filmer i Fysikk 1",
          tekst="Animasjoner i 3D på rundt to minutter hver, om det elevene ofte misforstår: om strømmen brukes opp, om drivhusgassene er et lokk, og om kraft og motkraft opphever hverandre. Se også hvordan en varmepumpe henter varme fra kald luft, hvordan vi vet hva stjernene er laget av, hvor massen blir av i kjernereaksjoner, og hvordan tilfeldige henfall gir en jevn kurve. Alle finnes med norsk og engelsk tale og tekst.",
          sider=[("sim/kretsbygger", "Kretsbygger"), ("sim/drivhuseffekten", "Drivhuseffekten foton for foton"), ("sim/rekyl", "Rekyl"), ("sim/varmepumpe", "Varmepumpe og energikvalitet"), ("sim/spektre", "Hvilket grunnstoff er det?"), ("sim/bindingsenergi", "Bindingsenergi, fusjon og fisjon"), ("sim/radioaktivt-henfall", "Radioaktivt henfall")]),
-    dict(dato="2026-12-26", type="Nytt", fag="f2", tittel="To nye filmer i Fysikk 2: vektløshet og fotoelektrisk effekt",
+    dict(dato="2026-12-26", type="Nytt", fag="f2", film=True, tittel="To nye filmer i Fysikk 2: vektløshet og fotoelektrisk effekt",
          tekst="Se hvorfor astronautene svever selv om tyngdekraften er nesten like stor på romstasjonen, med Newtons kanon og en heis i fritt fall. Den andre filmen viser hvorfor svakt blått lys slår løs elektroner når sterkt rødt lys ikke gjør det. Begge finnes med norsk og engelsk tale og tekst.",
          sider=[("sim/satellittbaner", "Satellittbaner"), ("sim/fotoelektrisk", "Fotoelektrisk effekt")]),
     dict(dato="2026-12-25", type="Forbedret", fag="begge", tittel="Oppgavegeneratoren: prefiks på N s og bedre melding om kg m/s",
          tekst="Elevene kan nå svare med prefiks på N s, for eksempel kN s. Velger de prefiks foran kg m/s, forklarer meldingen at k i kg allerede er et prefiks. Det teller fortsatt ikke som et feil forsøk.",
          sider=[("oppgaver/", "Oppgavegeneratoren")]),
-    dict(dato="2026-12-25", type="Nytt", fag="begge", tittel="Tre nye filmer: magnetisk kraft, stjernas liv og svarte hull",
+    dict(dato="2026-12-25", type="Nytt", fag="begge", film=True, tittel="Tre nye filmer: magnetisk kraft, stjernas liv og svarte hull",
          tekst="Tre animasjoner i 3D på litt over to minutter hver. Se hvorfor et magnetfelt ikke kan gi et proton større fart, hvorfor de største stjernene dør først, og hvordan lyset bøyes rundt et svart hull. Velg mellom norsk og engelsk tale og tekst, og hopp rett til den delen du vil vise.",
          sider=[("sim/magnetfelt-bane", "Ladd partikkel i magnetfelt"), ("sim/hr-diagram", "Stjernenes liv og HR-diagrammet"), ("sim/lysavboyning", "Lys som bøyes av tyngdekraften")]),
-    dict(dato="2026-12-25", type="Nytt", fag="f2", tittel="Film om induksjon: Hvorfor er spenningen størst når fluksen er null?",
+    dict(dato="2026-12-25", type="Nytt", fag="f2", film=True, tittel="Film om induksjon: Hvorfor er spenningen størst når fluksen er null?",
          tekst="En animasjon i 3D på litt over to minutter viser en spole som dreier i et magnetfelt. Vi ser langs feltlinjene fra nordpolen, og grafene for fluks og spenning tegnes i takt med spolen. Velg mellom norsk og engelsk tale og tekst. Filmen kan også vises uten lyd.",
          sider=[("sim/generator", "Generator")]),
     dict(dato="2026-12-25", type="Nytt", fag="f1", tittel="Fem nye simuleringer i Fysikk 1: varme, klima, spektre og grunnstoffer",
@@ -171,6 +178,7 @@ NYTT = [
          tekst="Formelsamling med filter, PDF-er for utskrift, nuklidetabell og interaktivt periodesystem.",
          sider=[("opplegg/formelsamling", "Formelsamlingen")]),
 ]
+NYTT = [o for o in NYTT if filmer.SYNLIGE or not o.get("film")]
 
 MERKE = {"Nytt": "Ny", "Forbedret": "Oppdatert"}
 FAGNAVN = {"f1": "Fysikk 1", "f2": "Fysikk 2", "begge": "Fysikk 1 og 2", "": ""}

@@ -113,7 +113,7 @@ def kilder(tmp):
         for f in sorted(os.listdir(os.path.join(HER, "kilder", mappe))):
             if f.endswith(".html"):
                 ut.append((mappe, f[:-5], os.path.join(HER, "kilder", mappe, f)))
-    for mod, mappe in [("begrep", "opplegg"), ("repetisjon", "opplegg"), ("formelsamling", "opplegg"), ("oppgaver", "oppgaver"), ("nytt", "laerer")]:
+    for mod, mappe in [("begrep", "opplegg"), ("repetisjon", "opplegg"), ("formelsamling", "opplegg"), ("oppgaver", "oppgaver"), ("nytt", "laerer"), ("filmer", "laerer")]:
         d = os.path.join(tmp, mod); os.makedirs(d)
         modul(mod).bygg(d)
         ut += [(mappe, f[:-5], os.path.join(d, f)) for f in sorted(os.listdir(d))]
@@ -143,6 +143,7 @@ def main():
         if not mappe: s = temasider.til_rota(s, "f1" if navn == "fysikk-1" else "f2")
         if mappe in ("programmering", "utdanningsvalg") and navn in PY_SIDER: s = aktiver(s, navn)
         s = elevark_lenke(s, mappe, navn)
+        s = modul("filmer").sett(s)
         s = uten_html(s)
         mål = os.path.join(ROT, mappe, navn + ".html")
         rel = os.path.relpath(mål, ROT)
@@ -165,6 +166,9 @@ def main():
     menyer = meny.alle(ROT, not sjekk)
     if menyer and sjekk: print("Menyen ville blitt endret i:", ", ".join(menyer))
     endret += len(menyer)
+    film = modul("filmer").handskrevne(not sjekk)
+    if film and sjekk: print("Filmene ville blitt endret i:", ", ".join(film))
+    endret += len(film)
     hand = nytt.handskrevne(not sjekk)
     if hand and sjekk: print("Nytt-boksen eller merkene ville blitt endret i:", ", ".join(hand))
     endret += len(hand) + (1 if nytt.rss(not sjekk) else 0)

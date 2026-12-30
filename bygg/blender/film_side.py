@@ -1,6 +1,6 @@
-"""Skriver filmdelen på simuleringssidene (mellom <!-- film --> og <!-- /film -->) fra manus.py og tidsplanen.
+"""Skriver filmdelene i bygg/kilder/filmer/ fra manus.py og tidsplanen. bygg/filmer.py setter dem inn på sidene når filmene er synlige.
 Kjør på nytt når manuset eller lengden på talen er endret, og bygg så sidene:  python3 bygg/blender/film_side.py && python3 bygg/bygg.py"""
-import os, re
+import os, textwrap
 from manus import FILMER
 from film_plan import plan, varighet
 ROT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
@@ -79,11 +79,10 @@ SIDER = dict(
   om="Fargene i varmekameraet og vibrasjonene i metallet er sterkt overdrevet, og atomene er tegnet mye større enn de er."))
 def tid(t): return f"{int(t) // 60}:{int(t) % 60:02d}"
 def del_(f):
-    m, sc, v = SIDER[f], plan(f), round(varighet(f)); inn = " " * 10
+    m, sc, v = SIDER[f], plan(f), round(varighet(f))
     kap = "".join(f'<button class="knapp lys" type="button" data-tid="{s["fra"]:.2f}">{tid(s["fra"])} {m["kap"][s["navn"]]}</button>' for s in sc if s["navn"] in m["kap"])
     p = lambda k: "\n".join(f"              <p>{s[k]}</p>" for s in sc)
-    return f"""{inn}<!-- film -->
-          <h2 id="film">{m['tittel']}</h2>
+    return f"""          <h2 id="film">{m['tittel']}</h2>
           <p>{m['naar']} Filmen varer i {v // 60} {'minutt' if v // 60 == 1 else 'minutter'} og {v % 60} sekunder, finnes med norsk eller engelsk tale og tekst, og kan også ses uten lyd.</p>
           <figure class="sim film">
             <div class="film-spraak" role="group" aria-label="Språk i filmen"><span>Språk:</span><button class="knapp" type="button" data-film="no" aria-pressed="true">Norsk</button><button class="knapp lys" type="button" data-film="en" aria-pressed="false" lang="en">English</button></div>
@@ -102,17 +101,9 @@ def del_(f):
 {p('en')}
             </div>
           </details>
-          <!-- /film -->
 """
 if __name__ == "__main__":
-    # Noen av sidene bygges fra bygg/kilder/ (uten innrykk og med skriptene i hodet), og andre er skrevet direkte
-    for f, m in SIDER.items():
-        kilde = os.path.join(ROT, "bygg/kilder", FILMER[f]["side"] + ".html"); fra_kilde = os.path.exists(kilde); sti = kilde if fra_kilde else os.path.join(ROT, FILMER[f]["side"] + ".html")
-        a = h = open(sti, encoding="utf-8").read(); inn = "  " if fra_kilde else " " * 10; d = "".join((l[8:] if fra_kilde else l) for l in del_(f).splitlines(True))
-        if "<!-- film -->" in h: h = re.sub(r" *<!-- film -->.*?<!-- /film -->\n", lambda _: d, h, flags=re.S)
-        else:
-            foer = next(x for x in (inn + '<aside class="spill-tips"', inn + '<details class="fasit">') if x in h); i = h.index(foer); h = h[:i] + d + "\n" + h[i:]
-        if "film.js" not in h:
-            s = re.search(rf'^script: .*{re.escape(m["script"])}$', h, re.M)[0] if fra_kilde else f'  <script src="../js/{m["script"]}"></script>\n'; assert s in h, sti; h = h.replace(s, s + (",film.js" if fra_kilde else '  <script src="../js/film.js"></script>\n'), 1)
-        if h != a: open(sti, "w", encoding="utf-8").write(h)
-        print(os.path.relpath(sti, ROT), "endret" if h != a else "uendret")
+    for f in SIDER:
+        sti = os.path.join(ROT, "bygg/kilder/filmer", f + ".html"); ny = textwrap.dedent(del_(f)); a = open(sti, encoding="utf-8").read() if os.path.exists(sti) else ""
+        if ny != a: open(sti, "w", encoding="utf-8").write(ny)
+        print(os.path.relpath(sti, ROT), "endret" if ny != a else "uendret")

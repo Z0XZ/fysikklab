@@ -6,7 +6,14 @@
     <atom:link href="https://fysikklab.no/nytt.xml" rel="self" type="application/rss+xml"/>
     <description>Nye og forbedrede ressurser for fysikklærere på fysikklab.no</description>
     <language>nb</language>
-    <lastBuildDate>Tue, 29 Dec 2026 12:00:00 +0100</lastBuildDate>
+    <lastBuildDate>Wed, 30 Dec 2026 12:00:00 +0100</lastBuildDate>
+    <item>
+      <title>Forbedret: Filmene er tatt bort mens de blir kvalitetssikret</title>
+      <link>https://fysikklab.no/simuleringer</link>
+      <guid isPermaLink="false">fysikklab-nytt-2026-12-30-filmene-er-tatt-bort-mens-de-blir-kvalitetssikret</guid>
+      <pubDate>Wed, 30 Dec 2026 12:00:00 +0100</pubDate>
+      <description>&lt;p&gt;Animasjonsfilmene med tale er i en testfase og er foreløpig tatt bort fra simuleringene og temasidene. Simuleringene, 3D-modellene og de korte klippene til avstemning er som før.&lt;/p&gt;&lt;ul&gt;&lt;li&gt;&lt;a href=&quot;https://fysikklab.no/simuleringer&quot;&gt;Simuleringer&lt;/a&gt;&lt;/li&gt;&lt;/ul&gt;</description>
+    </item>
     <item>
       <title>Forbedret: Kortere og ryddigere oversikt over simuleringene</title>
       <link>https://fysikklab.no/simuleringer</link>
@@ -26,21 +33,7 @@
       <link>https://fysikklab.no/fysikk-1</link>
       <guid isPermaLink="false">fysikklab-nytt-2026-12-28-alt-om-et-tema-samlet-pa-n-side</guid>
       <pubDate>Mon, 28 Dec 2026 12:00:00 +0100</pubDate>
-      <description>&lt;p&gt;Hvert tema i Fysikk 1 og Fysikk 2 har fått sin egen side med tre steg å starte med, og så simuleringer, filmer, forsøk, oppgaver, repetisjon og spill. Velg tema på siden til faget. Oppdragene har også fått hver sin lenke, så du kan sende elevene rett til for eksempel «Mørkt på hytta».&lt;/p&gt;&lt;ul&gt;&lt;li&gt;&lt;a href=&quot;https://fysikklab.no/fysikk-1&quot;&gt;Fysikk 1&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href=&quot;https://fysikklab.no/fysikk-2&quot;&gt;Fysikk 2&lt;/a&gt;&lt;/li&gt;&lt;/ul&gt;</description>
-    </item>
-    <item>
-      <title>Tre nye filmer i Fysikk 2: sirkelbevegelse, GPS og ekvivalensprinsippet</title>
-      <link>https://fysikklab.no/sim/sirkelbevegelse</link>
-      <guid isPermaLink="false">fysikklab-nytt-2026-12-27-tre-nye-filmer-i-fysikk-2-sirkelbevegelse-gps-og-e</guid>
-      <pubDate>Sun, 27 Dec 2026 12:00:00 +0100</pubDate>
-      <description>&lt;p&gt;Hva er det som skyver deg utover i en sving? Hvorfor trenger GPS relativitetsteori? Kan du merke forskjell på å stå på jorda og å være i en rakett? Hver film varer rundt to minutter og finnes med norsk og engelsk tale og tekst.&lt;/p&gt;&lt;ul&gt;&lt;li&gt;&lt;a href=&quot;https://fysikklab.no/sim/sirkelbevegelse&quot;&gt;Sirkelbevegelse&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href=&quot;https://fysikklab.no/sim/gps&quot;&gt;GPS&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href=&quot;https://fysikklab.no/sim/ekvivalensprinsippet&quot;&gt;Ekvivalensprinsippet&lt;/a&gt;&lt;/li&gt;&lt;/ul&gt;</description>
-    </item>
-    <item>
-      <title>Ny film i Fysikk 1: Hvor blir energien av når vogna stopper?</title>
-      <link>https://fysikklab.no/sim/berg-og-dal</link>
-      <guid isPermaLink="false">fysikklab-nytt-2026-12-27-ny-film-i-fysikk-1-hvor-blir-energien-av-nar-vogna</guid>
-      <pubDate>Sun, 27 Dec 2026 12:00:00 +0100</pubDate>
-      <description>&lt;p&gt;Vi følger en vogn i en berg-og-dal-bane, først uten friksjon og så med, og helt inn til atomene i skinna. Filmen har norsk og engelsk tale og tekst.&lt;/p&gt;&lt;ul&gt;&lt;li&gt;&lt;a href=&quot;https://fysikklab.no/sim/berg-og-dal&quot;&gt;Berg-og-dal-bane&lt;/a&gt;&lt;/li&gt;&lt;/ul&gt;</description>
+      <description>&lt;p&gt;Hvert tema i Fysikk 1 og Fysikk 2 har fått sin egen side med tre steg å starte med, og så simuleringer, forsøk, oppgaver, repetisjon og spill. Velg tema på siden til faget. Oppdragene har også fått hver sin lenke, så du kan sende elevene rett til for eksempel «Mørkt på hytta».&lt;/p&gt;&lt;ul&gt;&lt;li&gt;&lt;a href=&quot;https://fysikklab.no/fysikk-1&quot;&gt;Fysikk 1&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href=&quot;https://fysikklab.no/fysikk-2&quot;&gt;Fysikk 2&lt;/a&gt;&lt;/li&gt;&lt;/ul&gt;</description>
     </item>
     <item>
       <title>Hva skjer nå? Fem filmklipp til avstemning</title>
@@ -64,53 +57,11 @@
       <description>&lt;p&gt;Før lukket fullskjermen seg når du viste resultatet eller gikk til neste spørsmål. Nå står den til du lukker den selv.&lt;/p&gt;&lt;ul&gt;&lt;li&gt;&lt;a href=&quot;https://fysikklab.no/avstemning/laerer&quot;&gt;Avstemning i klassen&lt;/a&gt;&lt;/li&gt;&lt;/ul&gt;</description>
     </item>
     <item>
-      <title>To nye filmer i Fysikk 2: samtidighet og ett elektron om gangen</title>
-      <link>https://fysikklab.no/sim/samtidighet</link>
-      <guid isPermaLink="false">fysikklab-nytt-2026-12-27-to-nye-filmer-i-fysikk-2-samtidighet-og-ett-elektr</guid>
-      <pubDate>Sun, 27 Dec 2026 12:00:00 +0100</pubDate>
-      <description>&lt;p&gt;Se Einsteins tog med to lyn, først fra perrongen og så fra toget, og hvorfor begge har rett. Den andre filmen viser hvordan ett og ett elektron bygger opp et stripemønster, og hvorfor stripene forsvinner når vi måler veien. Begge finnes med norsk og engelsk tale og tekst.&lt;/p&gt;&lt;ul&gt;&lt;li&gt;&lt;a href=&quot;https://fysikklab.no/sim/samtidighet&quot;&gt;Toget og lynene&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href=&quot;https://fysikklab.no/sim/dobbeltspalte&quot;&gt;Dobbeltspalte med én partikkel om gangen&lt;/a&gt;&lt;/li&gt;&lt;/ul&gt;</description>
-    </item>
-    <item>
-      <title>Forbedret: Nye figurer i filmene om kraft og motkraft og om vektløshet</title>
-      <link>https://fysikklab.no/sim/rekyl</link>
-      <guid isPermaLink="false">fysikklab-nytt-2026-12-27-nye-figurer-i-filmene-om-kraft-og-motkraft-og-om-v</guid>
-      <pubDate>Sun, 27 Dec 2026 12:00:00 +0100</pubDate>
-      <description>&lt;p&gt;Astronauten og personen i heisen er tegnet på nytt. Tale, tekst og fysikk er som før.&lt;/p&gt;&lt;ul&gt;&lt;li&gt;&lt;a href=&quot;https://fysikklab.no/sim/rekyl&quot;&gt;Rekyl&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href=&quot;https://fysikklab.no/sim/satellittbaner&quot;&gt;Satellittbaner&lt;/a&gt;&lt;/li&gt;&lt;/ul&gt;</description>
-    </item>
-    <item>
-      <title>Sju nye filmer i Fysikk 1</title>
-      <link>https://fysikklab.no/sim/kretsbygger</link>
-      <guid isPermaLink="false">fysikklab-nytt-2026-12-26-sju-nye-filmer-i-fysikk-1</guid>
-      <pubDate>Sat, 26 Dec 2026 12:00:00 +0100</pubDate>
-      <description>&lt;p&gt;Animasjoner i 3D på rundt to minutter hver, om det elevene ofte misforstår: om strømmen brukes opp, om drivhusgassene er et lokk, og om kraft og motkraft opphever hverandre. Se også hvordan en varmepumpe henter varme fra kald luft, hvordan vi vet hva stjernene er laget av, hvor massen blir av i kjernereaksjoner, og hvordan tilfeldige henfall gir en jevn kurve. Alle finnes med norsk og engelsk tale og tekst.&lt;/p&gt;&lt;ul&gt;&lt;li&gt;&lt;a href=&quot;https://fysikklab.no/sim/kretsbygger&quot;&gt;Kretsbygger&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href=&quot;https://fysikklab.no/sim/drivhuseffekten&quot;&gt;Drivhuseffekten foton for foton&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href=&quot;https://fysikklab.no/sim/rekyl&quot;&gt;Rekyl&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href=&quot;https://fysikklab.no/sim/varmepumpe&quot;&gt;Varmepumpe og energikvalitet&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href=&quot;https://fysikklab.no/sim/spektre&quot;&gt;Hvilket grunnstoff er det?&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href=&quot;https://fysikklab.no/sim/bindingsenergi&quot;&gt;Bindingsenergi, fusjon og fisjon&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href=&quot;https://fysikklab.no/sim/radioaktivt-henfall&quot;&gt;Radioaktivt henfall&lt;/a&gt;&lt;/li&gt;&lt;/ul&gt;</description>
-    </item>
-    <item>
-      <title>To nye filmer i Fysikk 2: vektløshet og fotoelektrisk effekt</title>
-      <link>https://fysikklab.no/sim/satellittbaner</link>
-      <guid isPermaLink="false">fysikklab-nytt-2026-12-26-to-nye-filmer-i-fysikk-2-vektloshet-og-fotoelektri</guid>
-      <pubDate>Sat, 26 Dec 2026 12:00:00 +0100</pubDate>
-      <description>&lt;p&gt;Se hvorfor astronautene svever selv om tyngdekraften er nesten like stor på romstasjonen, med Newtons kanon og en heis i fritt fall. Den andre filmen viser hvorfor svakt blått lys slår løs elektroner når sterkt rødt lys ikke gjør det. Begge finnes med norsk og engelsk tale og tekst.&lt;/p&gt;&lt;ul&gt;&lt;li&gt;&lt;a href=&quot;https://fysikklab.no/sim/satellittbaner&quot;&gt;Satellittbaner&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href=&quot;https://fysikklab.no/sim/fotoelektrisk&quot;&gt;Fotoelektrisk effekt&lt;/a&gt;&lt;/li&gt;&lt;/ul&gt;</description>
-    </item>
-    <item>
       <title>Forbedret: Oppgavegeneratoren: prefiks på N s og bedre melding om kg m/s</title>
       <link>https://fysikklab.no/oppgaver/</link>
       <guid isPermaLink="false">fysikklab-nytt-2026-12-25-oppgavegeneratoren-prefiks-pa-n-s-og-bedre-melding</guid>
       <pubDate>Fri, 25 Dec 2026 12:00:00 +0100</pubDate>
       <description>&lt;p&gt;Elevene kan nå svare med prefiks på N s, for eksempel kN s. Velger de prefiks foran kg m/s, forklarer meldingen at k i kg allerede er et prefiks. Det teller fortsatt ikke som et feil forsøk.&lt;/p&gt;&lt;ul&gt;&lt;li&gt;&lt;a href=&quot;https://fysikklab.no/oppgaver/&quot;&gt;Oppgavegeneratoren&lt;/a&gt;&lt;/li&gt;&lt;/ul&gt;</description>
-    </item>
-    <item>
-      <title>Tre nye filmer: magnetisk kraft, stjernas liv og svarte hull</title>
-      <link>https://fysikklab.no/sim/magnetfelt-bane</link>
-      <guid isPermaLink="false">fysikklab-nytt-2026-12-25-tre-nye-filmer-magnetisk-kraft-stjernas-liv-og-sva</guid>
-      <pubDate>Fri, 25 Dec 2026 12:00:00 +0100</pubDate>
-      <description>&lt;p&gt;Tre animasjoner i 3D på litt over to minutter hver. Se hvorfor et magnetfelt ikke kan gi et proton større fart, hvorfor de største stjernene dør først, og hvordan lyset bøyes rundt et svart hull. Velg mellom norsk og engelsk tale og tekst, og hopp rett til den delen du vil vise.&lt;/p&gt;&lt;ul&gt;&lt;li&gt;&lt;a href=&quot;https://fysikklab.no/sim/magnetfelt-bane&quot;&gt;Ladd partikkel i magnetfelt&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href=&quot;https://fysikklab.no/sim/hr-diagram&quot;&gt;Stjernenes liv og HR-diagrammet&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href=&quot;https://fysikklab.no/sim/lysavboyning&quot;&gt;Lys som bøyes av tyngdekraften&lt;/a&gt;&lt;/li&gt;&lt;/ul&gt;</description>
-    </item>
-    <item>
-      <title>Film om induksjon: Hvorfor er spenningen størst når fluksen er null?</title>
-      <link>https://fysikklab.no/sim/generator</link>
-      <guid isPermaLink="false">fysikklab-nytt-2026-12-25-film-om-induksjon-hvorfor-er-spenningen-storst-nar</guid>
-      <pubDate>Fri, 25 Dec 2026 12:00:00 +0100</pubDate>
-      <description>&lt;p&gt;En animasjon i 3D på litt over to minutter viser en spole som dreier i et magnetfelt. Vi ser langs feltlinjene fra nordpolen, og grafene for fluks og spenning tegnes i takt med spolen. Velg mellom norsk og engelsk tale og tekst. Filmen kan også vises uten lyd.&lt;/p&gt;&lt;ul&gt;&lt;li&gt;&lt;a href=&quot;https://fysikklab.no/sim/generator&quot;&gt;Generator&lt;/a&gt;&lt;/li&gt;&lt;/ul&gt;</description>
     </item>
     <item>
       <title>Fem nye simuleringer i Fysikk 1: varme, klima, spektre og grunnstoffer</title>
@@ -216,6 +167,55 @@
       <guid isPermaLink="false">fysikklab-nytt-2026-12-15-fysikkspillene-startbildet-roper-ikke-svaret</guid>
       <pubDate>Tue, 15 Dec 2026 12:00:00 +0100</pubDate>
       <description>&lt;p&gt;Før eleven har svart, viser figurene i spillene verken fart, vinkel, høyde eller avstand som avslører svaret. Katapulten i Berg-og-dal-banen og Fjærkanonen i Treff målet har fått en kort teoriboks om fjærkraft og fjærenergi, siden det ikke står i alle læreverk.&lt;/p&gt;&lt;ul&gt;&lt;li&gt;&lt;a href=&quot;https://fysikklab.no/spill/berg-og-dalbane&quot;&gt;Berg-og-dal-banen&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href=&quot;https://fysikklab.no/spill/treff-maalet&quot;&gt;Treff målet&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href=&quot;https://fysikklab.no/spill/rett-i-bane&quot;&gt;Rett i bane&lt;/a&gt;&lt;/li&gt;&lt;/ul&gt;</description>
+    </item>
+    <item>
+      <title>Dataverktøy for egne måledata</title>
+      <link>https://fysikklab.no/sim/dataanalyse</link>
+      <guid isPermaLink="false">fysikklab-nytt-2026-12-11-dataverktoy-for-egne-maledata</guid>
+      <pubDate>Fri, 11 Dec 2026 12:00:00 +0100</pubDate>
+      <description>&lt;p&gt;Lim inn målinger, lineariser med ln- eller potensakser og få stigningstallet med standardusikkerhet, R² og residualplot. Del B regner gjennomsnitt og usikkerhet for gjentatte målinger. Alle forsøk med måletabell viser nå usikkerheten i stigningstallet, og kan sende punktene til verktøyet.&lt;/p&gt;&lt;ul&gt;&lt;li&gt;&lt;a href=&quot;https://fysikklab.no/sim/dataanalyse&quot;&gt;Analyser egne måledata&lt;/a&gt;&lt;/li&gt;&lt;/ul&gt;</description>
+    </item>
+    <item>
+      <title>Fem nye forsøk i Fysikk 1</title>
+      <link>https://fysikklab.no/opplegg/varmekapasitet-vannkoker</link>
+      <guid isPermaLink="false">fysikklab-nytt-2026-12-11-fem-nye-forsok-i-fysikk-1</guid>
+      <pubDate>Fri, 11 Dec 2026 12:00:00 +0100</pubDate>
+      <description>&lt;p&gt;Forsøk med måletabell, graf og eksempeldata i termofysikk, elektrisitet, atommodeller, stråling og kjernefysikk.&lt;/p&gt;&lt;ul&gt;&lt;li&gt;&lt;a href=&quot;https://fysikklab.no/opplegg/varmekapasitet-vannkoker&quot;&gt;Varmekapasitet med vannkoker&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href=&quot;https://fysikklab.no/opplegg/polspenning-batteri&quot;&gt;Polspenning og indre resistans&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href=&quot;https://fysikklab.no/opplegg/hydrogenspekteret&quot;&gt;Hydrogenspekteret&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href=&quot;https://fysikklab.no/opplegg/lys-avstand-mobil&quot;&gt;Lysstyrke og avstand med mobilen&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href=&quot;https://fysikklab.no/opplegg/terning-henfall&quot;&gt;Radioaktivt henfall med terninger&lt;/a&gt;&lt;/li&gt;&lt;/ul&gt;</description>
+    </item>
+    <item>
+      <title>Repetisjon for resten av Fysikk 1, og påstandsøkt om energi og klima</title>
+      <link>https://fysikklab.no/opplegg/repetisjon-termofysikk</link>
+      <guid isPermaLink="false">fysikklab-nytt-2026-12-11-repetisjon-for-resten-av-fysikk-1-og-pastandsokt-o</guid>
+      <pubDate>Fri, 11 Dec 2026 12:00:00 +0100</pubDate>
+      <description>&lt;p&gt;Repetisjonssider med blandede oppgaver og løsningsforslag i termofysikk, elektrisitet, atommodeller, stråling og klima og kjerner og stjerner. Påstandskortene om energi og klima er en ferdig økt for diskusjon i grupper.&lt;/p&gt;&lt;ul&gt;&lt;li&gt;&lt;a href=&quot;https://fysikklab.no/opplegg/repetisjon-termofysikk&quot;&gt;Termofysikk&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href=&quot;https://fysikklab.no/opplegg/repetisjon-elektrisitet&quot;&gt;Elektrisitet&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href=&quot;https://fysikklab.no/opplegg/repetisjon-atommodeller&quot;&gt;Atommodeller&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href=&quot;https://fysikklab.no/opplegg/repetisjon-straling-klima&quot;&gt;Stråling og klima&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href=&quot;https://fysikklab.no/opplegg/repetisjon-kjerner-stjerner&quot;&gt;Kjerner og stjerner&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href=&quot;https://fysikklab.no/opplegg/pastander-energi-klima&quot;&gt;Påstander om energi og klima&lt;/a&gt;&lt;/li&gt;&lt;/ul&gt;</description>
+    </item>
+    <item>
+      <title>Årsplan for Fysikk 1 og 2</title>
+      <link>https://fysikklab.no/laerer/arsplan</link>
+      <guid isPermaLink="false">fysikklab-nytt-2026-12-11-arsplan-for-fysikk-1-og-2</guid>
+      <pubDate>Fri, 11 Dec 2026 12:00:00 +0100</pubDate>
+      <description>&lt;p&gt;Veiledende årsplan med ressurser for hver uke. Sett startuke, ferier og prøver, så tilpasser planen seg. Planen lagres uten konto, og elevene får en egen lenke til denne uka.&lt;/p&gt;&lt;ul&gt;&lt;li&gt;&lt;a href=&quot;https://fysikklab.no/laerer/arsplan&quot;&gt;Årsplanen&lt;/a&gt;&lt;/li&gt;&lt;/ul&gt;</description>
+    </item>
+    <item>
+      <title>Fem nye fysikkspill for Fysikk 1</title>
+      <link>https://fysikklab.no/spill/la-det-bli-lys</link>
+      <guid isPermaLink="false">fysikklab-nytt-2026-12-11-fem-nye-fysikkspill-for-fysikk-1</guid>
+      <pubDate>Fri, 11 Dec 2026 12:00:00 +0100</pubDate>
+      <description>&lt;p&gt;La det bli lys (elektrisitet), Perfekt temperatur (termofysikk), Spektrallampa (atommodeller), Stjerneovnen (kjerner og stjerner) og Gullhårplaneten (stråling og klima). Elevene må regne riktig for å få poeng, og kan konkurrere om topplisten.&lt;/p&gt;&lt;ul&gt;&lt;li&gt;&lt;a href=&quot;https://fysikklab.no/spill/la-det-bli-lys&quot;&gt;La det bli lys&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href=&quot;https://fysikklab.no/spill/perfekt-temperatur&quot;&gt;Perfekt temperatur&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href=&quot;https://fysikklab.no/spill/spektrallampa&quot;&gt;Spektrallampa&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href=&quot;https://fysikklab.no/spill/stjerneovnen&quot;&gt;Stjerneovnen&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href=&quot;https://fysikklab.no/spill/gullhaarplaneten&quot;&gt;Gullhårplaneten&lt;/a&gt;&lt;/li&gt;&lt;/ul&gt;</description>
+    </item>
+    <item>
+      <title>Fysikkspill med toppliste</title>
+      <link>https://fysikklab.no/spill/</link>
+      <guid isPermaLink="false">fysikklab-nytt-2026-12-10-fysikkspill-med-toppliste</guid>
+      <pubDate>Thu, 10 Dec 2026 12:00:00 +0100</pubDate>
+      <description>&lt;p&gt;Spill der elevene regner ut svaret og ser det kjøres: Treff målet, Feltlabyrinten, Rett i bane og Berg-og-dal-banen, og Oppdrag med flere steg. Øvemodus gir nye tall hver gang. I konkurransen får eleven ett forsøk per brett. Se også «Fysikkspill i timen» på Til læreren.&lt;/p&gt;&lt;ul&gt;&lt;li&gt;&lt;a href=&quot;https://fysikklab.no/spill/&quot;&gt;Fysikkspill&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href=&quot;https://fysikklab.no/spill/treff-maalet&quot;&gt;Treff målet&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href=&quot;https://fysikklab.no/spill/feltlabyrinten&quot;&gt;Feltlabyrinten&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href=&quot;https://fysikklab.no/spill/rett-i-bane&quot;&gt;Rett i bane&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href=&quot;https://fysikklab.no/spill/berg-og-dalbane&quot;&gt;Berg-og-dal-banen&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href=&quot;https://fysikklab.no/spill/oppdrag&quot;&gt;Oppdrag&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href=&quot;https://fysikklab.no/laerer/&quot;&gt;Fysikkspill i timen&lt;/a&gt;&lt;/li&gt;&lt;/ul&gt;</description>
+    </item>
+    <item>
+      <title>Eksamensøving i Fysikk 2</title>
+      <link>https://fysikklab.no/oppgaver/eksamen</link>
+      <guid isPermaLink="false">fysikklab-nytt-2026-12-09-eksamensoving-i-fysikk-2</guid>
+      <pubDate>Wed, 09 Dec 2026 12:00:00 +0100</pubDate>
+      <description>&lt;p&gt;Udir-eksamenene V2023–V2026 med egne figurer og løsninger, og egne sammensatte oppgaver. Elevene vurderer seg selv etter løsningsforslaget.&lt;/p&gt;&lt;ul&gt;&lt;li&gt;&lt;a href=&quot;https://fysikklab.no/oppgaver/eksamen&quot;&gt;Eksamensøving&lt;/a&gt;&lt;/li&gt;&lt;/ul&gt;</description>
     </item>
   </channel>
 </rss>

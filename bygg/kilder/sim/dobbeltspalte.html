@@ -3,7 +3,7 @@ beskrivelse: Simulering med oppgaver i Fysikk 2: Send fotoner, elektroner eller 
 fagside: simuleringer.html
 fag: Simuleringer
 tema: <a href="../simuleringer?tema=kvantefysikk">Fysikk 2 · Kvantefysikk</a>
-script: dobbeltspalte.js,film.js
+script: dobbeltspalte.js
 ---
 <h1>Dobbeltspalte med én partikkel om gangen</h1>
 <p class="ingress">Send partikler én og én mot en vegg med to smale spalter. Hver partikkel treffer skjermen i ett bestemt punkt, som en partikkel. Men etter tusenvis av treff dukker det opp et stripemønster, som fra bølger. Hva skjer med klinkekuler, og hva skjer hvis vi sjekker hvilken spalte hver partikkel går gjennom?</p>
@@ -41,48 +41,7 @@ script: dobbeltspalte.js,film.js
   <li><span class="fase utfordring">Utfordring</span><div><p>Hvorfor ser vi aldri interferens med klinkekuler? Regn ut de Broglie-bølgelengden til en klinkekule på 5 g som triller med 1 m/s.</p></div></li>
   </ol>
 
-  <!-- film -->
-  <h2 id="film">Film: Hvordan kan ett og ett elektron lage et bølgemønster?</h2>
-  <p>Se filmen når du har gjettet og testet. Filmen varer i 2 minutter og 16 sekunder, finnes med norsk eller engelsk tale og tekst, og kan også ses uten lyd.</p>
-  <figure class="sim film">
-    <div class="film-spraak" role="group" aria-label="Språk i filmen"><span>Språk:</span><button class="knapp" type="button" data-film="no" aria-pressed="true">Norsk</button><button class="knapp lys" type="button" data-film="en" aria-pressed="false" lang="en">English</button></div>
-    <video controls playsinline preload="none" width="1920" height="1080" poster="../film/spalte.webp" aria-label="Animasjon av en elektronkanon som skyter elektroner mot en vegg med to spalter. Treffene på skjermen danner striper.">
-      <source src="../film/spalte.mp4" data-no="../film/spalte.mp4" data-en="../film/spalte-en.mp4" type="video/mp4">
-    </video>
-    <div class="film-kapitler" role="group" aria-label="Hopp til en del av filmen"><button class="knapp lys" type="button" data-tid="0.00">0:00 Spørsmålet</button><button class="knapp lys" type="button" data-tid="12.60">0:12 Kuler</button><button class="knapp lys" type="button" data-tid="22.53">0:22 Bølger</button><button class="knapp lys" type="button" data-tid="35.07">0:35 Ett elektron</button><button class="knapp lys" type="button" data-tid="44.97">0:44 Mange elektroner</button><button class="knapp lys" type="button" data-tid="57.63">0:57 Alltid alene</button><button class="knapp lys" type="button" data-tid="68.57">1:08 Sannsynlighet</button><button class="knapp lys" type="button" data-tid="81.77">1:21 Når vi måler veien</button><button class="knapp lys" type="button" data-tid="92.67">1:32 Et spor er nok</button><button class="knapp lys" type="button" data-tid="105.20">1:45 Bølgelengden</button><button class="knapp lys" type="button" data-tid="117.03">1:57 Klinkekuler</button><button class="knapp lys" type="button" data-tid="126.70">2:06 Oppsummering</button></div>
-    <figcaption class="sim-hint">Spaltene, bølgelengden og mønsteret er tegnet mye større enn de er. Treffene er trukket tilfeldig etter samme bølgemodell som i simuleringen. Animasjonen er laget i Blender, og stemmen er datagenerert (ElevenLabs på norsk, Kokoro på engelsk).</figcaption>
-  </figure>
-  <details class="film-tekst">
-    <summary>Les hele teksten i filmen</summary>
-    <div data-film-tekst="no">
-      <p>Vi skyter ett og ett elektron mot to smale spalter. Hvert elektron treffer i ett punkt. Likevel danner punktene striper. Hvordan går det an?</p>
-      <p>Små kuler går gjennom enten den ene eller den andre spalten. Da får vi to felt med treff, ett bak hver spalte.</p>
-      <p>Bølger går gjennom begge spaltene samtidig. Der to bølgetopper møtes, blir bølgen sterkere. Der en topp møter en bunn, slukkes den ut.</p>
-      <p>Nå sender vi ett eneste elektron. Det treffer i ett punkt, akkurat som en kule. Men ingen kan si på forhånd hvor.</p>
-      <p>Vi sender flere, fortsatt ett om gangen. Etter femti treff ser det tilfeldig ut. Men etter noen tusen kommer stripene fram, som for bølger.</p>
-      <p>Elektronene kan ikke ha påvirket hverandre, for det var aldri mer enn ett underveis. Hvert elektron følger stripemønsteret helt alene.</p>
-      <p>Elektronet beskrives av en bølge som går gjennom begge spaltene. Bølgen forteller hvor sannsynlig det er å treffe hvert sted. Der den slukkes ut, kommer det nesten ingen.</p>
-      <p>Hva om vi måler hvilken spalte elektronet går gjennom? Da finner vi det alltid i bare én av dem. Men da forsvinner stripene.</p>
-      <p>Det er ikke fordi noen ser på. Det er nok at elektronet setter et spor etter hvilken vei det gikk. Da er det ikke lenger noen interferens mellom de to veiene.</p>
-      <p>Bølgelengden er Plancks konstant delt på bevegelsesmengden. Raskere elektroner har kortere bølgelengde, og da blir stripene tettere.</p>
-      <p>En klinkekule har også en bølgelengde. Men den er så kort at stripene ville ligget altfor tett til at noen kan måle dem.</p>
-      <p>Elektronet treffer i ett punkt, som en partikkel. Men sjansen for hvor det treffer, følger en bølge.</p>
-    </div>
-    <div data-film-tekst="en" lang="en" hidden>
-      <p>We fire electrons, one at a time, at two narrow slits. Each electron hits a single point. Still, the points form stripes. How is that possible?</p>
-      <p>Small balls go through either one slit or the other. Then we get two bands of hits, one behind each slit.</p>
-      <p>Waves go through both slits at the same time. Where two crests meet, the wave gets stronger. Where a crest meets a trough, they cancel out.</p>
-      <p>Now we send one single electron. It hits a single point, just like a ball. But nobody can say in advance where.</p>
-      <p>We send more, still one at a time. After fifty hits it looks random. But after a few thousand, the stripes appear, just as for waves.</p>
-      <p>The electrons cannot have affected each other, because there was never more than one on its way. Each electron follows the pattern all by itself.</p>
-      <p>The electron is described by a wave that goes through both slits. The wave tells how likely a hit is at each place. Where it cancels out, almost none arrive.</p>
-      <p>What if we measure which slit the electron goes through? Then we always find it in only one of them. But then the stripes disappear.</p>
-      <p>It is not because somebody is watching. It is enough that the electron leaves a trace of which way it went. Then there is no longer any interference between the two paths.</p>
-      <p>The wavelength is Planck's constant divided by the momentum. Faster electrons have a shorter wavelength, and then the stripes get closer together.</p>
-      <p>A marble also has a wavelength. But it is so short that the stripes would be far too close together for anyone to measure.</p>
-      <p>The electron hits a single point, like a particle. But the chance of where it hits follows a wave.</p>
-    </div>
-  </details>
+  <!-- film:spalte -->
   <!-- /film -->
 
   <details class="fasit">

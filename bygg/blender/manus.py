@@ -90,6 +90,23 @@ FILMER = {
  ("natt", "Natt om bord. Bare broa er opplyst. En rød lampe på antenna blinker tre ganger.", "", "Men i natt fanget radioen opp noe svakt, langt der ute. Tre korte pip, og ett ord.", "But last night the radio picked up something faint, far out there. Three short beeps, and one word."),
  ("ordet", "Kameraet glir forbi Nordlys og ut mot mørket. Helt der ute blinker et lite, oransje lys. Så blir det svart.", "", "«Sørlys.»", "\"Sørlys.\""),
  ]),
+"spillet": dict(
+ start=dict(starten=1.0, pilot=.5, regn=.6, riktig=.6, kartet=.5, verdener=.5, ombord=.5, eget=.5, slutt=1.0),   # stille før og etter talen i hver scene
+ pause=dict(starten=.8, pilot=1.2, regn=1.6, riktig=1.7, kartet=1.2, verdener=1.1, ombord=1.1, eget=1.2, slutt=3.4),
+ tittel="Slik er Siste dråpe", fag="Spillet", side="laerer/siste-draape",
+ sporsmal="",
+ ide="Kort film som viser hele spillet, til lærersiden og til den første timen. Bildene er opptak fra spillet (bygg/blender/spillet_opptak.mjs), så filmen kan tas opp på nytt når spillet endres. Ingen svar på brettene vises.",
+ scener=[
+ ("starten", "Fra introfilmen: Meteoritten treffer Nordlys.", "", "Romskipet Nordlys er truffet av en meteoritt. Nesten alt drivstoffet er borte.", ""),
+ ("pilot", "Et vanlig forsøk: Dråpen bremser for sent og krasjer.", "", "Du flyr Dråpen, det lille landingsfartøyet. Du kan prøve deg på følelsen, men det går ikke alltid så bra.", ""),
+ ("regn", "Tida stanses. Pilene for fart og krefter vises.", "", "Trykk F, og tida står stille. Nå ser du kreftene, farten og massen. Regn ut når motoren må starte, og la skipet kjøre svaret ditt.", ""),
+ ("riktig", "Skipet følger planen, lander mykt og får tre stjerner.", "", "Regner du riktig, stopper skipet akkurat ved bakken. Med lite drivstoff og kort tid får du tre stjerner.", ""),
+ ("kartet", "Kartet ruller mot høyre, og nye verdener åpner seg.", "", "Stjernene åpner nye verdener. Krystallene bruker du på utstyr, som fallskjerm og smeltebrenner.", ""),
+ ("verdener", "Seks korte klipp, ett fra hver verden.", "", "I gruva svinger lasta i et tau. På Stormplaneten blåser det. Du kobler moduler på en romstasjon, smelter deg gjennom is, svinger i magnetfelt og går i bane rundt en planet.", ""),
+ ("ombord", "Skipet, krana og motorrommet.", "", "Delene du finner, skal om bord i Nordlys. Du løfter dem med krana, stiller inn motoren og undersøker prøver i laboratoriet.", ""),
+ ("eget", "Brettbyggeren: Bakken dras, og en krystall flyttes.", "", "Du kan også bygge egne brett og utfordre vennene dine. Men du må klare brettet selv før du kan dele det.", ""),
+ ("slutt", "Dråpen flyr forbi, og tittelen kommer fram.", "", "Klarer du å få Nordlys hjem? Bruk fysikken, og spar på hver dråpe.", ""),
+ ]),
 "sorlys": dict(
  tittel="Siste dråpe: sluttfilmen", fag="Spillet", side="spill/siste-draape",
  sporsmal="",

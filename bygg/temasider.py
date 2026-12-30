@@ -13,7 +13,7 @@ import html, os, re, sys
 
 HER = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HER)
-import oppgaver
+import filmer, oppgaver
 
 FAGNAVN = {"f1": "Fysikk 1", "f2": "Fysikk 2"}
 FAGSIDE = {"f1": "fysikk-1", "f2": "fysikk-2"}
@@ -66,6 +66,15 @@ TEMAER = [
     ("f2", "Kvantefysikk", "Fotoelektrisk effekt, fotoner, materiebølger og uskarphet.",
      ["film:sim/fotoelektrisk", "sim/fotoelektrisk", "oppgaver/fotoelektrisk-effekt"], dict(oppgaver=["Kvantefysikk"])),
 ]
+# Når filmene er skjult (filmer.py), begynner temaet med simuleringen, og dette forsøket eller denne simuleringen blir steg 2
+UTEN_FILM = {
+    "Krefter": "opplegg/heis-mobil", "Mekanisk energi": "opplegg/sprettball-energi", "Bevegelsesmengde og støt": "opplegg/rekyl-vogner", "Termofysikk": "opplegg/varmekapasitet-vannkoker",
+    "Elektrisitet": "opplegg/polspenning-batteri", "Atommodeller": "opplegg/hydrogenspekteret", "Stråling og klima": "sim/drivhuseffekten", "Kjerner og stjerner": "opplegg/terning-henfall",
+    "Sirkelbevegelse": "opplegg/sentripetal-mobil", "Spesiell relativitetsteori": "sim/samtidighet", "Magnetiske felt og krefter": "opplegg/magnetfelt-mobil",
+    "Elektromagnetisk induksjon": "opplegg/fallende-magnet", "Gravitasjon": "opplegg/jupiters-maner", "Generell relativitetsteori": "sim/ekvivalensprinsippet", "Kvantefysikk": "opplegg/planck-lysdioder",
+}
+if not filmer.SYNLIGE:
+    TEMAER = [(f, n, b, [s[1], UTEN_FILM[n], s[2]] if s[0].startswith("film:") else s, v) for f, n, b, s, v in TEMAER]
 # Kortene under «For hele faget» på fagsidene (fra undervisningsopplegg.html)
 HELE_FAGET = {"f1": ["oppgaver/prove", "opplegg/formelsamling", "opplegg/begrep-hva-skjer-naa"],
               "f2": ["oppgaver/prove", "oppgaver/eksamen", "opplegg/formelsamling"]}
@@ -134,15 +143,7 @@ class Samling:
     def tekst(self, sti): return ren(re.search(r'<span class="sim-kort-tittel">.*?</span><span>(.*?)</span>', self.kort[sti], re.S).group(1))
     def ikon(self, sti): return re.search(r"<svg.*?</svg>", self.kort[sti], re.S).group(0)
 
-    def film(self, sti):
-        """(spørsmålet, plakaten, minutter) for filmen på siden, eller None"""
-        s = les(self.ROT, sti)
-        m = re.search(r'<h2 id="film">Film: (.*?)</h2>', s)
-        if not m: return None
-        rest = s[m.end():]
-        tid = re.search(r"varer i (\d+) minutt(?:er)?(?: og (\d+) sekunder)?", rest)
-        plakat = re.search(r'poster="\.\./(film/[^"]+)"', rest)
-        return m.group(1), plakat.group(1), round(int(tid.group(1)) + int(tid.group(2) or 0) / 60)
+    def film(self, sti): return filmer.info(sti)      # (spørsmålet, plakaten, minutter), eller None når filmene er skjult (filmer.py)
 
 def kort(S, sti, rot, merke=""):
     a = re.sub(r'<span class="(?:fag|type)-merke[^"]*">.*?</span>', "", S.kort[sti]).replace(f'href="{sti}"', f'href="{rot}{sti}"', 1)
@@ -250,7 +251,7 @@ def fagside(S, OPPDRAG, fag):
                 f'<span>{t[2]}</span><span class="te-antall">{antall(innhold(S, OPPDRAG, t), t[3])}</span></span></a></li>')
     alt = [("simuleringer", "simuleringer"), ("undervisningsopplegg", "undervisningsopplegg"), ("programmering", "programmering"), ("oppgaver/", "oppgaver"), ("spill/", "spill")]
     return f"""tittel: {navn} – temaer – fysikklab.no
-beskrivelse: Alle temaene i {navn}, i samme rekkefølge som i årsplanen: simuleringer, filmer, forsøk, oppgaver, repetisjon og spill samlet for hvert tema.
+beskrivelse: Alle temaene i {navn}, i samme rekkefølge som i årsplanen: simuleringer, forsøk, oppgaver, repetisjon og spill samlet for hvert tema.
 fagside: {FAGSIDE[fag]}
 fag: {navn}
 tema: Temaer

@@ -14,12 +14,12 @@ PAUSE = dict(
 START_INTRO = dict(hjem=1.6, stille=.9, treff=.5, lekkasje=.6, draapen=.8, pilot=1.2, maanen=.8,
  sveis=2.0, lasta=.9, ombord=2.4, tenning=1.0, flyr=1.4, natt=1.6, ordet=3.6,
  moerkt=2.4, tennes=.9, mote=1.6, hender=2.6, plata=.9, avreise=1.0, hjemover=2.0)
-SPILL = ("intro", "hjem", "sorlys")   # filmene i Siste dråpe: hele bildet, bare norsk tale og egne lydeffekter
+SPILL = ("intro", "hjem", "sorlys", "spillet")   # filmene i Siste dråpe: hele bildet, bare norsk tale og egne lydeffekter
 def plan(film):
     fil = os.path.join(HER, f"film_tale-{film}.json"); ut, t = [], 0.0
     tale = json.load(open(fil)) if os.path.exists(fil) else {s[0]: dict(no=round(len(s[3]) / 16.3, 2), en=round(len(s[4]) / 16.3, 2)) for s in FILMER[film]["scener"]}   # før talen er lest inn: et anslag, bare til manus og prøvebilder
     for navn, ser, overskrift, no, en in FILMER[film]["scener"]:
-        st = START_INTRO[navn] if film in SPILL else START; l = tale[navn]; d = round((st + (l["no"] if film in SPILL else max(l["no"], l["en"])) + FILMER[film].get("pause", PAUSE.get(film, {})).get(navn, .7)) * FPS) / FPS
+        st = FILMER[film].get("start", START_INTRO)[navn] if film in SPILL else START; l = tale[navn]; d = round((st + (l["no"] if film in SPILL else max(l["no"], l["en"])) + FILMER[film].get("pause", PAUSE.get(film, {})).get(navn, .7)) * FPS) / FPS
         ut.append(dict(navn=navn, nr=len(ut), fra=round(t, 5), varighet=d, start=st, tale=l, overskrift=overskrift, no=no, en=en)); t += d
     return ut
 def varighet(film): s = plan(film)[-1]; return s["fra"] + s["varighet"]

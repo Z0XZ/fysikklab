@@ -15,7 +15,7 @@
       if (k.getAttribute("aria-pressed") === "true") return;
       const v = k.dataset.film, tid = film.currentTime, spilte = !film.paused, startet = film.readyState > 0;
       spraak.forEach((x) => { const pa = x === k; x.setAttribute("aria-pressed", pa); x.classList.toggle("lys", !pa); });
-      document.querySelectorAll("[data-film-tekst]").forEach((x) => { x.hidden = x.dataset.filmTekst !== v; });
+      ramme.parentElement.querySelectorAll("[data-film-tekst]").forEach((x) => { x.hidden = x.dataset.filmTekst !== v; });
       kilde.src = kilde.dataset[v]; film.poster = kilde.dataset[v].replace(".mp4", ".webp"); film.load();
       if (!startet) return;
       film.addEventListener("loadedmetadata", () => { film.currentTime = tid; }, { once: true });
