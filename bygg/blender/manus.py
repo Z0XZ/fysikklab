@@ -77,6 +77,19 @@ FILMER = {
  ("pilot", "Dråpen kobler fra, svinger rundt og tenner motoren. Nordlys blir liten bak den.", "", "Det er du som er piloten.", "You are the pilot."),
  ("maanen", "Dråpen faller mot månen. Jorda står opp over horisonten. Tittelen kommer fram.", "", "På månen under oss ligger et gammelt lager. Land forsiktig. Hver dråpe teller.", "On the moon below us, there is an old depot. Land gently. Every drop counts."),
  ]),
+"hjem": dict(
+ tittel="Siste dråpe: Nordlys flyr", fag="Spillet", side="spill/siste-draape",
+ sporsmal="",
+ ide="Slutten på Fysikk 1-delen av Siste dråpe. Vises når Nordlys er reparert. Den tar igjen bildene fra introfilmen, men nå går alt den andre veien: Hullet lukkes, Dråpen kommer hjem, lyset og motoren kommer tilbake. Til slutt åpner den for Fysikk 2 med signalet fra Sørlys.",
+ scener=[
+ ("sveis", "Nært skroget: En astronaut sveiser den siste sømmen på titanplata. Gnistene driver rett ut, for ingenting trekker dem ned. Pila og ordet «hjem» er risset inn i plata.", "", "Plata fra Gruva dekker hele hullet. Nå sveises den siste sømmen.", "The plate from the mine covers the whole hole. Now the last seam is being welded."),
+ ("lasta", "Dråpen stiger opp fra månen med to fulle drivstofftønner på siden. Luka i Nordlys lyser over den.", "", "Pumpa går, og tanken er på plass. Dråpen henter det siste drivstoffet fra lageret på månen.", "The pump is running, and the tank is in place. Dråpen brings the last fuel from the depot on the moon."),
+ ("ombord", "Dråpen glir inn gjennom luka, og dørene lukker seg. Vinduene langs skroget tennes ett etter ett.", "", "Så er alle om bord.", "And then everyone is on board."),
+ ("tenning", "Bak motorene. De hoster én gang, og en gang til. Så tenner de for fullt.", "", "Motoren har ikke gått siden meteoritten traff. Én gang til. Der!", "The engine has not run since the meteorite hit. One more time. There!"),
+ ("flyr", "Nordlys akselererer forbi kameraet med lys i alle vinduer. Den nye plata skinner i sola. Tittelen «Nordlys flyr!» kommer fram.", "", "Nordlys flyr igjen. Det er din fortjeneste, pilot.", "Nordlys flies again. That is thanks to you, pilot."),
+ ("natt", "Natt om bord. Bare broa er opplyst. En rød lampe på antenna blinker tre ganger.", "", "Men i natt fanget radioen opp noe svakt, langt der ute. Tre korte pip, og ett ord.", "But last night the radio picked up something faint, far out there. Three short beeps, and one word."),
+ ("ordet", "Kameraet glir forbi Nordlys og ut mot mørket. Helt der ute blinker et lite, oransje lys. Så blir det svart.", "", "«Sørlys.»", "\"Sørlys.\""),
+ ]),
 "sorlys": dict(
  tittel="Siste dråpe: sluttfilmen", fag="Spillet", side="spill/siste-draape",
  sporsmal="",

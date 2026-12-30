@@ -4,7 +4,7 @@
 (function () {
   "use strict";
   const E = window.DRAAPE_EGNE, D = window.DRAAPE, LAGER = "fl-draape-egne", MAKS_MINE = 12, MAKS_HENTET = 20, MAKS_VERDENER = 8;
-  // o: { BR (tellingen, draape-beryktet.js), T, el, modus(), sett(modus), velg(bane), meny() }
+  // o: { laast(element): "" eller hva som må klares først, BR (tellingen, draape-beryktet.js), T, el, modus(), sett(modus), velg(bane), meny() }
   function lag(o) {
     const { $, komma, hent, lagre } = Sim, { T, BR } = o, G = T.tegner, lag_ = hent(LAGER, null) || {}, ok = (e) => e && typeof e.id === "string" && e.brett;
     // mine: { id, brett, beste: { t, brukt, spor }, tatt: [bool × 3] }. hentet: { id, brett, krav, beste (byggerens tur), min: { st, t, brukt, kry, spor } }
@@ -56,13 +56,16 @@
       ["elek", "Elektrisk felt", (b) => b.felt[0] === 1, (b, p) => { b.felt = p ? [1, 80, 160, 400] : AV; }], ["mag", "Magnetfelt", (b) => b.felt[0] === 2, (b, p) => { b.felt = p ? [2, 80, 160, 50] : AV; }],
       ["is", "Is over landingen", (b) => b.is[0], (b, p) => { b.is = p ? [600, -30, 30] : AV; if (p) b.last = AV; }], ["last", "Last i tau", (b) => b.last[0], (b, p) => { b.last = p ? [400, (b.start[0] + b.mal) / 2] : AV; if (p) b.is = AV; }]];
     const utstyrListe = (b) => [b.skjerm && "fallskjerm", b.felt[0] && "batteri", b.is[0] && "smeltebrenner"].filter(Boolean);
+    // Elementene åpnes etter hvert som eleven klarer brettene de hører til. Et element som alt er på brettet, kan endres og fjernes.
+    const stengt = ([id, , paa], b) => (paa(b) ? "" : o.laast(id));
+    const laaste = (b) => { const l = EL.filter((x) => stengt(x, b)); return l.length ? `<ul class="rs-laaste" aria-label="Elementer du ikke har åpnet">${l.map((x) => `<li data-laast="${x[0]}"><b><span aria-hidden="true">🔒</span> ${x[1]}</b> <small>${stengt(x, b)}</small></li>`).join("")}</ul>` : ""; };
     function elementer(b) {
       const f = b.felt, u = utstyrListe(b), tung = b.last[0] && (1000 + b.last[0]) * b.g > 0.93 * D.SKIP.F;
-      return `<div class="rs-valg" role="group" aria-label="Elementer">${EL.map(([id, n, paa]) => `<button type="button" data-el="${id}" aria-pressed="${!!paa(b)}">${n}</button>`).join("")}</div>
+      return `<div class="rs-valg" role="group" aria-label="Elementer">${EL.filter((x) => !stengt(x, b)).map(([id, n, paa]) => `<button type="button" data-el="${id}" aria-pressed="${!!paa(b)}">${n}</button>`).join("")}</div>
         ${b.luft ? skyver("luft", "Tettheten til lufta", b.luft, 0.5, 3, 0.1, "kg/m³", 1) : ""}${b.vind[0] ? skyver("vind", "Vind mot høyre", b.vind[0], -20, 20, 1, "m/s") : ""}${f[0] ? (f[0] === 1 ? skyver("felt", "Elektrisk feltstyrke", f[3], 100, 800, 50, "N/C") : skyver("felt", "Magnetisk flukstetthet", f[3], 10, 100, 5, "T")) : ""}
         ${b.is[0] ? skyver("ism", "Massen til isen", b.is[0], 200, 1200, 50, "kg") + skyver("isT", "Temperaturen i isen", b.is[1], -100, -5, 5, "°C") + skyver("isd", "Dybden under isen", b.is[2], 15, 40, 1, "m") : ""}${b.last[0] ? skyver("last", "Massen til lasta", b.last[0], 100, 800, 50, "kg") : ""}
         ${tung ? '<p class="rs-leses">Motoren er for svak til å løfte så mye. Velg mindre masse eller mindre tyngdeakselerasjon.</p>' : ""}${b.vind[0] || f[0] || b.last[0] ? `<p class="rs-dempet">Dra i ${[b.vind[0] && "vindgrensa", f[0] && "kantene på feltet", b.last[0] && "lasta"].filter(Boolean).join(" og ")} på bildet.</p>` : ""}
-        <h3>Slik skal brettet klares</h3>${b.luft ? `<label class="rs-auto"><input type="checkbox" data-s="skjerm"${b.skjerm ? " checked" : ""}> Skipet har fallskjerm</label>` : ""}<label class="rs-auto"><input type="checkbox" data-s="kun"${b.kun ? " checked" : ""}> Bare utregning: tastene er av</label>
+        ${laaste(b)}<h3>Slik skal brettet klares</h3>${b.luft ? `<label class="rs-auto"><input type="checkbox" data-s="skjerm"${b.skjerm ? " checked" : ""}> Skipet har fallskjerm</label>` : ""}<label class="rs-auto"><input type="checkbox" data-s="kun"${b.kun ? " checked" : ""}> Bare utregning: tastene er av</label>
         <p class="rs-dempet">${u.length ? `Utstyr på brettet: ${u.join(", ")}. Alle som flyr brettet, låner det.` : "Brettet trenger ikke utstyr fra hangaren."}</p>`;
     }
     const knapp = (id, tekst, lys, av) => `<button type="button" class="rs-knapp${lys ? " lys" : ""}" data-b="${id}"${av ? " disabled" : ""}>${tekst}</button>`;
@@ -111,7 +114,7 @@
     $("rs-bygg").addEventListener("click", (h) => {
       const b = h.target.closest("button"); if (!b) return; if (b.dataset.b !== "slett") slett = false;
       if (b.dataset.b) GJOR[b.dataset.b](); else if (b.dataset.fane) { fane = b.dataset.fane; panel(); $("rs-bygg").querySelector(`[data-fane="${fane}"]`).focus({ preventScroll: true }); } else if (b.dataset.verden) velgVerden([...L.verdener, ...L.hentetV].find((v) => v.id === b.dataset.verden));
-      else if (b.dataset.el) { const q = EL.find((x) => x[0] === b.dataset.el), paa = !q[2](valgt.brett); husk(); endre((x) => q[3](x, paa)); $("rs-bygg").querySelector(`[data-el="${q[0]}"]`).focus({ preventScroll: true }); }
+      else if (b.dataset.el) { const q = EL.find((x) => x[0] === b.dataset.el), paa = !q[2](valgt.brett); husk(); endre((x) => q[3](x, paa)); ($("rs-bygg").querySelector(`[data-el="${q[0]}"]`) || $("rs-bygg").querySelector("[data-fane=el]")).focus({ preventScroll: true }); }
       else if (Object.keys(GJORV).some((k) => k in b.dataset)) { const k = Object.keys(GJORV).find((x) => x in b.dataset); GJORV[k](b.dataset[k]); if (k !== "vfly") { lagreL(); velgVerden(verden); $("rs-bygg-tittel").focus({ preventScroll: true }); } }
       else if (b.dataset.id) { const id = b.dataset.id; velgBrett(finn(id)); $("rs-bygg").querySelector(`[data-id="${id}"]`).focus({ preventScroll: true }); }
     });

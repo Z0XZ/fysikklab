@@ -43,15 +43,28 @@ await Promise.all([
     await p.locator("#rs-frie").click(); await p.waitForTimeout(150); await p.evaluate(() => document.querySelector("#rs-kart-knapp").click()); await p.waitForTimeout(200); sjekk(await modus(p) === "meny" && await kap(p) === 2, "frie oppdrag flytter kartet");
     await p.setViewportSize({ width: 1920, height: 1080 }); await p.waitForTimeout(300); sjekk(await kap(p) === 2 && Math.abs(await x(p) - 1250 * 1080 / 768) < 4, "kartet flytter seg når vinduet endres");
     await p.locator("#rs-rad [data-nordlys]").click(); sjekk(await modus(p) === "skip" && await p.locator("#rs-rad").isHidden() && await p.locator("#rs-kap").isHidden(), "den faste raden vises om bord");
+    for (const [w, h] of [[1920, 1080], [1366, 768]]) {   // markeringen av broa følger skroget
+      await p.setViewportSize({ width: w, height: h }); await p.waitForTimeout(250); const r = await p.locator('[data-rom="broa"]').boundingBox(), s = await p.evaluate(({ x, y, width: b, height: h }) => [[0.5, 0.5], [0.95, 0.49], [0.03, 0.95], [0.9, 0.08], [0.9, 0.92]].map(([u, v]) => !!document.elementFromPoint(x + b * u, y + h * v)?.closest('[data-rom="broa"]')), r);
+      sjekk(s.join() === "true,true,true,false,false", `broa reagerer utenfor omrisset på ${w} × ${h}: ${s}`); await p.mouse.move(r.x + r.width / 2, r.y + r.height / 2); sjekk(await p.evaluate(() => getComputedStyle(document.querySelector(".rs-ett-rom.broa path")).stroke !== "none" && getComputedStyle(document.querySelector(".rs-ett-rom.broa")).boxShadow === "none"), "broa markeres ikke riktig");
+    }
+    await p.locator('[data-rom="broa"]').click(); sjekk(await modus(p) === "meny", "broa fører ikke til stjernekartet");
   })(),
   (async () => {   // Nordlys flytter seg til kapittel 2 når skipet er reparert, og kartet åpnes der etter filmen
     const p = await maskin({ "fl-draape": { ...FERDIG, ...Object.fromEntries(KRAN.map((k) => [k, g(3)])) }, "fl-draape-hjem": 0, "fl-draape-sted": "rommet" }), flyr = await p.evaluate(() => DRAAPE_SPILL.H.regler.flyr()); sjekk(flyr, "Nordlys skulle vært reparert i testen");
     await p.keyboard.press("Escape"); if (await modus(p) === "intro") await p.keyboard.press("Escape"); await p.waitForTimeout(300); await bilde(p, "kap2"); sjekk(await modus(p) === "meny" && await kap(p) === 2, `kapittel 2 åpnes ikke når Nordlys flyr (${await modus(p)}, ${await kap(p)})`);
-    const r = await p.locator(".rs-nordlys").boundingBox(); sjekk(r.x > 0 && r.x < 300, "Nordlys er ikke i kapittel 2"); await p.locator(".rs-nordlys").click(); sjekk(await modus(p) === "skip", "Nordlys på kartet kan ikke trykkes på");
+    const r = await p.locator(".rs-nordlys").boundingBox(); sjekk(r.x > 300 && r.x < 700, "Nordlys er ikke midt i kapittel 2"); await p.locator(".rs-nordlys").click(); sjekk(await modus(p) === "skip", "Nordlys på kartet kan ikke trykkes på");
   })(),
   (async () => {   // en elev som har spilt før kartet ble delt i kapitler, og bonusbrettene
     const p = await maskin({ "fl-draape": FERDIG }), t = await p.textContent('[data-sted="ekstra1"]'), u = await p.textContent('[data-sted="ekstra3"]'); sjekk(/Bonusbrett/.test(t) && await p.locator('[data-sted="ekstra1"] button[data-i="14"]').isEnabled(), "Månehoppet er ikke åpent med 30 krystaller"); sjekk(/Finn 36 krystaller/.test(u), "kravet til Innover vises ikke");
     sjekk(/10\/45/.test(await p.textContent("[data-kap='0']")) && /0\/24/.test(await p.textContent("[data-kap='1']")), "stjernene per kapittel er feil: " + await p.textContent("#rs-kap")); const q = await maskin(); sjekk(/0 av 3 deler/.test(await q.textContent(".rs-nordlys")) && await q.locator("#rs-rad button:disabled").count() === 3, "raden er ikke stengt for en ny elev");
+  })(),
+  (async () => {   // brettene er nummerert i hver verden, Fysikk 2 er merket, og tallene øverst følger kapitlet
+    const p = await maskin({ "fl-draape": FERDIG }, "?aapne=alt"), tall = (v) => p.locator(`[data-sted="${v}"] .rs-node button`).allTextContents(), antall = () => p.textContent("#rs-antall");
+    for (const v of await p.evaluate(() => DRAAPE_LAGER.VERDENER.map((q) => q.id).filter((q) => q !== "ekstra"))) { const t = await tall(v); sjekk(t.length > 1 && t.every((q, i) => q === String(i + 1)), `brettene i ${v} er nummerert ${t}`); }
+    sjekk((await tall("ekstra1")).join() === "✦" && /Isplaneten 2: To lag is/.test(await p.getAttribute('button[data-i="20"]', "aria-label")), "symbolet på bonusbrettet eller navnet for skjermlesere er feil");
+    const f2 = await p.evaluate(() => [...document.querySelectorAll("#rs-baner .rs-fag")].map((e) => e.closest("[data-sted]").dataset.sted).sort().join()); sjekk(f2 === "ekstra2,ekstra3,magnet,planet,vrak", "Fysikk 2-merkene står på " + f2);
+    await p.locator("[data-kap='0']").click(); await ro(p); sjekk(/Kapittel 1.*10\/45.*30\/45/.test(await antall()), "tallene for kapittel 1 er feil: " + await antall()); await p.locator("[data-kap='1']").click(); await ro(p); sjekk(/Kapittel 2.*0\/24/.test(await antall()), "tallene følger ikke kapitlet: " + await antall());
+    await p.locator("[data-kap='2']").click(); await ro(p); sjekk(/I alt.*10\/69/.test(await antall()), "det siste kapitlet skal vise tallene i alt: " + await antall());
   })(),
   (async () => {   // mobil: alt kan nås, og kartet kan rulles med pilene
     const p = await maskin({}, "?aapne=alt", { width: 390, height: 844 }, { hasTouch: true }); let n = 0; while (await p.locator("#rs-kart-h").isVisible() && n++ < 20) { await p.locator("#rs-kart-h").click(); await ro(p); } sjekk(n > 5 && n < 20 && await kap(p) === 3, `pilene når ikke fram på mobil (${n})`);

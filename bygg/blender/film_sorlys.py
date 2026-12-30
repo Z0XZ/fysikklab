@@ -54,14 +54,18 @@ def hender(o):
         A.g.location = (-x, .06, -.05 + .05 * math.sin(.8 * i)); B.g.location = (x, -.06, .10 * (1 - u) + .05 * math.sin(.8 * i)); A.g.rotation_euler = (.10 * (1 - u), -.16 * (1 - u) - .03, .10 * (1 - et)); B.g.rotation_euler = (-.12 * (1 - u), .14 * (1 - u) + .03, math.pi - .10 * (1 - et)); A.arm(.25 + .72 * st - .10 * et, .5 * math.sin(1.0 * i)); B.arm(.20 + .77 * st - .10 * et, .5 * math.sin(1.1 * i + 1))
         az, el, av = bane([(o.fra - 1, -78, 3, 7.2), (o.til + 1, -98, 8, 5.4)], t); s.se(rundt(az, el, av, (0, 0, .15)), (0, 0, .15), 36); blaff(t); s.merker = {}
     return s, sett
-def plata(o):
-    s = ny((.0009, .0014, .0042)); s.stjerner(1800, seed=12); sk, mo, ti, me = s.stoff((.50, .55, .68), .55, .34), s.stoff((.045, .055, .12), .6, .4), s.stoff((.36, .37, .41), .9, .36), s.stoff((.62, .64, .68), .95, .25)
+def titanplate(s):
+    """Skroget til Nordlys på nært hold, med titanplata fra Gruva. Gir tilbake gruppa med plata."""
+    sk, mo, ti, me = s.stoff((.50, .55, .68), .55, .34), s.stoff((.045, .055, .12), .6, .4), s.stoff((.36, .37, .41), .9, .36), s.stoff((.62, .64, .68), .95, .25)
     m = prins(ti); n, l = ti.node_tree.nodes, ti.node_tree.links; tk = node(ti, "ShaderNodeTexCoord"); mp = node(ti, "ShaderNodeMapping"); mp.inputs["Scale"].default_value = (1, 2, 60); no = node(ti, "ShaderNodeTexNoise"); no.inputs["Scale"].default_value = 3; no.inputs["Detail"].default_value = 6; l.new(tk.outputs["Object"], mp.inputs[0]); l.new(mp.outputs[0], no.inputs["Vector"]); r = rampe(ti, (.3, (.22, .22, .22)), (.7, (.50, .50, .50))); l.new(no.outputs[0], r.inputs[0]); l.new(r.outputs[0], m["Roughness"])   # børstet metall
     g = gr(s, (1.0, 0, 0)); R = 11.5; s.dreid([(R, -14), (R, 14)], sk, 200, (R, 0, 0), g).rotation_euler = (math.radians(90), 0, 0); [s.ror([(R - (R + .01) * math.cos(w), y, (R + .01) * math.sin(w)) for w in np.linspace(-.6, .6, 60)], .03, mo, forelder=g) for y in (-4.2, 3.6)]
     p = gr(s, (.985, .0, .35)); s.boks((.06, 3.4, 2.3), (.02, 0, 0), ti, .02, p); [s.kule(.06, (-.012, y, z), me, 20, p) for y in np.linspace(-1.55, 1.55, 6) for z in (-1.0, 1.0)]; [s.kule(.06, (-.012, y, z), me, 20, p) for y in (-1.55, 1.55) for z in (-.33, .33)]
     ri = s.stoff((.95, .93, .88), .7, .25, .55, (1, .80, .50)); ry = lambda a, b, w=.022: s.ror([(-.014, *a), (-.014, *b)], w, ri, forelder=p)   # sett fra −x peker +y mot høyre bare hvis vi speiler: høyre er −y
     ry((.95, .30), (-.75, .34)); ry((-.75, .34), (-.36, .60)); ry((-.75, .34), (-.38, .06)); ry((.93, .285), (.40, .305), .015)
     t = bpy.data.curves.new("hjem", "FONT"); t.body = "hjem"; t.size = .62; t.align_x = "CENTER"; t.align_y = "CENTER"; t.extrude = .004; t.offset = -.002; t.font = bpy.data.fonts.load("/System/Library/Fonts/Supplemental/Bradley Hand Bold.ttf"); h = s.nytt("hjem", t, ri, p); h.location = (-.018, -.42, -.42); h.rotation_euler = (math.radians(90), 0, math.radians(-90))
+    return p
+def plata(o):
+    s = ny((.0009, .0014, .0042)); s.stjerner(1800, seed=12); titanplate(s)
     A = Astronaut(s); s.lampe((-7, 5, 6), (0, 0, 0), 2.7, .01, (1, .95, .88), True); s.lampe((-3, -6, -2), (0, 0, 0), .8, .5, (.35, .70, 1), True); s.lampe((-2.4, 2.6, 2.0), (1, 0, .3), 60, 1.0, (1, .85, .6))
     def sett(t):
         i = t - o.fra; u = 1 - (1 - klem(i / 3.6)) ** 2; A.g.location = (-1.25 + 1.16 * u, 1.22, -.42 + .03 * math.sin(.9 * i)); A.g.rotation_euler = (.04, .03, -.12); A.arm(.35 + .45 * u, .4 * math.sin(.9 * i)); A.hj.rotation_euler = (0, -.12, -.40)

@@ -108,13 +108,18 @@
   const Y = (terreng, x) => { let best = -Infinity; const p = terreng[0]; for (let i = 0, j = p.length - 1; i < p.length; j = i++) { const [a, b] = p[i], [e, f] = p[j]; if (a > x !== e > x) best = Math.max(best, b + ((f - b) * (x - a)) / (e - a)); } return best; };
   function brett(b, P, stier, bakvegg) {
     if (b.planet) return planetbrett(b, P, stier); if (P.rom) return steinbrett(b, P, stier);
-    const f = b.felt, u = [f[0] - 115, f[1] + 115, f[2] - 26, f[3] + 45], B = u[1] - u[0], H = u[3] - u[2], r = Math.min(8, Math.sqrt(4.6e6 / (B * H))), k = lerret(B * r, H * r), hule = !!b.bakvegg, kr = [];
+    const f = b.felt, u = [f[0] - 115, f[1] + 115, f[2] - 26, f[3] + 45], B = u[1] - u[0], H = u[3] - u[2], r = Math.min(8, Math.sqrt(4.6e6 / (B * H))), kr = [];
     for (let i = 0; i < 90 && kr.length < 26; i++) {   // kratere et stykke inne i fjellet
       const x = u[0] + B * tilf(i + 31), y = u[2] + H * tilf(i + 77), s = 2 + 6 * tilf(i + 5) ** 2, inni = (a, c) => b.terreng.some((p) => D.inni(p, a, c));
       if ([[0, 0], [-1.5, 0], [1.5, 0], [0, 1.2], [0, -1.2]].every(([a, c]) => inni(x + a * s, y + c * s)) && kr.every(([a, c, q]) => Math.hypot(a - x, c - y) > 1.6 * (q + s))) kr.push([x, y, s]);
     }
-    const topp = Math.min(f[3], hule ? 110 : 75);
-    mal(k, stier, u, r, { topp, bunn: u[2], farger: [[0, bland(P.fjell[0], P.kant, 0.08)], [0.55, bland(P.fjell[0], P.fjell[1], 0.55)], [1, P.fjell[1]]], fliser: [[88, 0.55, 30], [27, 0.32, 210]], kratere: P.lagdelt || P.malm ? [] : kr, malm: P.malm && kr, aarer: Array.isArray(P.malm) ? P.malm : undefined, lag: P.lagdelt || P.malm, lys: P.kant,
+    // Utenfor banen er berget malt på samme måte, men grovere: så langt ut skipet kan komme, og det kameraet ser derfra
+    const [a, e, , o] = D.grenser(b), lukket = b.bakvegg && b.bakvegg[0][0] <= -200 && b.bakvegg[1][1] >= 200, v = [a - 110, e + 220, u[2], lukket ? u[3] : o + 50];
+    return { ...berg(b, P, stier, bakvegg, u, r, kr), utsnitt: u, ytre: b.hele ? null : () => ({ ...berg(b, P, stier, bakvegg, v, Math.min(r, Math.sqrt(3e6 / ((v[1] - v[0]) * (v[3] - v[2])))), kr), utsnitt: v }) };
+  }
+  function berg(b, P, stier, bakvegg, u, r, kr) {
+    const f = b.felt, B = u[1] - u[0], H = u[3] - u[2], k = lerret(B * r, H * r), topp = Math.min(f[3], b.bakvegg ? 110 : 75);
+    mal(k, stier, u, r, { topp, bunn: f[2] - 26, farger: [[0, bland(P.fjell[0], P.kant, 0.08)], [0.55, bland(P.fjell[0], P.fjell[1], 0.55)], [1, P.fjell[1]]], fliser: [[88, 0.55, 30], [27, 0.32, 210]], kratere: P.lagdelt || P.malm ? [] : kr, malm: P.malm && kr, aarer: Array.isArray(P.malm) ? P.malm : undefined, lag: P.lagdelt || P.malm, lys: P.kant,
       kant: [["rgb(0 0 0 / .55)", -7, 5, 14], [P.kant + "70", 4, 4.5, 11], [P.kant + "90", 1.2, 1.4, 2.4], [P.kant + "55", 0, 0, 1.6]] });
     let vegg = null;
     if (bakvegg) {   // bergveggen bak hulrommet, med skygge fra fjellet foran
@@ -122,7 +127,7 @@
       c.globalCompositeOperation = "source-atop"; c.setTransform(q, 0, 0, -q, -u[0] * q, u[3] * q); VEGG[grunnbrett(b)]?.(c);
       c.shadowColor = "rgb(0 0 0 / .85)"; c.shadowBlur = 13 * q; c.shadowOffsetX = 5 * q; c.shadowOffsetY = 6 * q; c.fillStyle = "#000"; for (const p of stier) c.fill(p); vegg = v;
     }
-    return { fjell: k, vegg, utsnitt: u };
+    return { fjell: k, vegg };
   }
   // Asteroidene på Romstasjonen: runde av lyset, med kratere
   function steinbrett(b, P, stier) {

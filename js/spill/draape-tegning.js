@@ -47,7 +47,7 @@
     const HJUL = ["255 80 80", "255 160 50", "250 230 80", "90 230 120", "80 160 255", "180 110 255"];
     const drakt = () => window.DRAAPE_DRAKTER[t.utseende.drakt?.id];
     const flamme = () => { const f = t.utseende.flamme.f, d = drakt(); if (d?.flamme && t.utseende.flamme.id === "oransje") return d.flamme; if (f) return f; const i = Math.floor(t.tid * 5); return [HJUL[i % 6], HJUL[i % 6], HJUL[(i + 1) % 6], "255 255 245"]; };
-    let bane = null, P = null, stier = null, kanter = null, bakvegg = null, lagstier = [], pynt = [], vignett = null, himmel = null, malt = null, lynet = false;   // malt: bildene fra draape-landskap.js for brettet
+    let bane = null, P = null, stier = null, kanter = null, bakvegg = null, lagstier = [], pynt = [], vignett = null, himmel = null, malt = null, lynet = false, fart = [0, 0];   // malt: bildene fra draape-landskap.js for brettet
     const STJ = Array.from({ length: 190 }, (_, i) => [tilf(i), tilf(i + 500), 0.4 + 1.5 * tilf(i + 900) ** 3, tilf(i + 1300) * TAU]);
 
     t.tilpass = () => {
@@ -65,8 +65,10 @@
 
     // Kantene av fjellet uten strekene der to stykker ligger inntil hverandre
     const kantene = (terreng) => { const n = (a, b) => [a, b].map((q) => q.join()).sort().join("|"), ant = {}, hver = (f) => terreng.forEach((p) => p.forEach((a, i) => f(a, p[(i + 1) % p.length]))); hver((a, b) => { const q = n(a, b); ant[q] = (ant[q] || 0) + 1; }); const k = new Path2D(); hver((a, b) => { if (ant[n(a, b)] < 2) { k.moveTo(...a); k.lineTo(...b); } }); return [k]; };
+    // Berget og veggene bak fortsetter til siden, så kanten av brettet aldri synes. Fysikken er den samme, for skipet kommer aldri så langt.
+    const lengre = (poly, m) => { const a = Math.min(...poly.map((q) => q[0])), b = Math.max(...poly.map((q) => q[0])), ute = (q) => (q[0] === b && b >= m ? 1 : q[0] === a && a <= -m ? -1 : 0), n = poly.length; return poly.flatMap((q, i) => { const s = ute(q), p = [q[0] + 500 * s, q[1]]; if (!s) return [q]; const f = ute(poly[(i + n - 1) % n]) !== s, e = ute(poly[(i + 1) % n]) !== s; return [...(f ? [q] : []), p, ...(e ? [q] : [])]; }); };
     t.settBane = (b, lett) => {   // lett: uten de malte bildene, mens eleven drar i bakken i brettbyggeren
-      bane = b; P = PALETT[b.palett] || PALETT[b.id] || PALETT[b.prove] || PALETT[b.verden]; if (lett) P = { ...P, maalt: false }; if (b.bakvegg && !P.vegg) P = { ...P, vegg: [P.fjell[1], "#05070f"] }; stier = b.terreng.map(sti); kanter = b.terreng.length > 1 && !P.rom ? kantene(b.terreng) : stier; bakvegg = b.bakvegg ? sti(b.bakvegg) : null; t.partikler = []; t.ringer = []; himmel = malt = null;
+      bane = b; P = PALETT[b.palett] || PALETT[b.id] || PALETT[b.prove] || PALETT[b.verden]; if (lett) P = { ...P, maalt: false }; if (b.bakvegg && !P.vegg) P = { ...P, vegg: [P.fjell[1], "#05070f"] }; { const terr = b.terreng.map((p) => lengre(p, 400)); stier = terr.map(sti); kanter = terr.length > 1 && !P.rom ? kantene(terr) : stier; bakvegg = b.bakvegg ? sti(lengre(b.bakvegg, 200)) : null; } t.partikler = []; t.ringer = []; himmel = malt = null;
       // Fjellrekker i bakgrunnen
       lagstier = P.lag.map((_, n) => { const p = new Path2D(); p.moveTo(-700, -300); for (let x = -700; x <= 900; x += 9) { const q = x / (70 - 14 * n) + n * 11; p.lineTo(x, 44 - 15 * n + 17 * Math.sin(q) + 9 * Math.sin(q * 2.7 + 1) + 5 * Math.sin(q * 6.1) + 4 * (tilf(x + n * 77) - 0.5)); } p.lineTo(900, -300); p.closePath(); return p; });
       // Små krystaller og steiner langs fjellkantene
@@ -114,14 +116,34 @@
     const rekke = (n) => { const f = 0.12 + 0.17 * n, s = (t.h / 150) * (1 + ((t.kam.h > 0 ? 150 / t.kam.h : 1) - 1) * f * 0.6) * t.px; c.setTransform(s, 0, 0, -s, ((t.b - t.forskyv) / 2) * t.px - t.kam.x * f * s, (t.h * 0.97 + (t.kam.y - 55) * f * 1.6 * (t.h / 150)) * t.px); };
     const lukket = () => !!bane.bakvegg && bane.bakvegg[0][0] <= -200 && bane.bakvegg[1][1] >= 200;   // ei grotte med tak. Hullene under isen er åpne mot himmelen
     function maltBakgrunn() {
-      malt ||= { ...L.brett(bane, P, stier, bakvegg), ting: L.paaBakken(bane) }; if (!himmel) himmel = L.himmel(P, t.b, t.h, flekk);
+      if (!malt) { const m = (malt = { ...L.brett(bane, P, stier, bakvegg), ting: L.paaBakken(bane) }); if (m.ytre) { const lag = m.ytre; m.ytre = null; setTimeout(() => { if (malt === m) m.ytre = lag(); }, 500); } }   // det ytre berget males etterpå, så brettet vises med en gang
+      if (!himmel) himmel = L.himmel(P, t.b, t.h, flekk);
       if (lukket()) { c.fillStyle = P.topp; c.fillRect(0, 0, t.b, t.h); return; }   // inne i ei grotte synes ikke himmelen
       const rom = t.b * 0.125; c.drawImage(himmel, Math.max(-2 * rom, Math.min(0, -rom - (t.kam.x - (bane.felt[0] + bane.felt[1]) / 2) * 0.4)), 0, t.b * 1.25, t.h);
+      const over = Math.min(1, Math.max(0, t.kam.y - bane.felt[3] + 10) / 160); if (over && !P.rom && !P.storm) { c.globalAlpha = 0.72 * over; c.fillStyle = P.topp; c.fillRect(0, 0, t.b, t.h); c.globalAlpha = 1; }   // himmelen blir mørkere høyt oppe
       if (P.storm) { L.skyer(c, t.b, t.h, t.tid, t.kam.x, t.kam.y); if (lynet) L.lyn(c, t.b, t.h, t.tid, flekk); }
       else { c.fillStyle = "#fff"; for (const [x, y, r, f] of STJ) { if (r < 0.6) continue; c.globalAlpha = 0.5 + 0.4 * Math.sin(t.tid * 1.6 + f); const sx = (((x * t.b * 1.2 - t.kam.x * 0.4) % t.b) + t.b) % t.b, sy = y * t.h * 0.7 + t.kam.y * 0.2; c.beginPath(); c.arc(sx, sy, r * 0.85, 0, TAU); c.fill(); } c.globalAlpha = 1; }
       if (P.foto) { const [id, fx, fy, fr] = P.foto, f = L.foto(id), r = t.h * fr; if (f) { c.imageSmoothingQuality = "high"; c.drawImage(f, t.b * fx - t.kam.x * 0.35 - r, t.h * fy + t.kam.y * 0.2 - r, 2 * r, 2 * r); c.fillStyle = "rgb(2 8 18 / .32)"; c.beginPath(); c.arc(t.b * fx - t.kam.x * 0.35, t.h * fy + t.kam.y * 0.2, r * 0.862, 0, TAU); c.fill(); } }   // dempet, så ingen tror de kan treffe den
       else if (!P.storm && !bane.planet) jorda(t.b * 0.76 - t.kam.x * 0.7, t.h * 0.27 + t.kam.y * 0.35, t.h * 0.105);
-      L.rekker(P).forEach((q, n) => { rekke(n); bilde(q.k, q.utsnitt); }); skjerm();
+      L.rekker(P).forEach((q, n) => { rekke(n); bilde(q.k, q.utsnitt); }); if (!P.rom) luftrom(); skjerm();
+    }
+    // Støvet svever i ro i lufta, så det viser hvor skipet er på vei når ingenting annet er i nærheten. Over banen kommer høydene også, og en strek der brettet slutter.
+    function luftrom() {
+      const [x0, x1, , y1] = bane.felt, R = 13, hb = (t.kam.h / 2) * (t.b / t.h) + 4, hh = t.kam.h / 2 + 4, mx = t.kam.x + t.forskyv / 2 / k(), [a0, a1, , b1] = D.grenser(bane); iMeter(); c.lineCap = "round"; c.strokeStyle = P.storm ? "#fff0c8" : "#dfe9ff";
+      for (let i = Math.floor((mx - hb) / R); i * R < mx + hb; i++) for (let j = Math.floor((t.kam.y - hh) / R); j * R < t.kam.y + hh; j++) {
+        const n = i * 37.7 + j * 11.3, x = (i + tilf(n)) * R, y = (j + tilf(n + 5)) * R, ute = Math.max(y - y1, x0 - x, x - x1, 0); c.globalAlpha = (0.13 + 0.4 * Math.min(1, ute / 40)) * (0.5 + 0.5 * tilf(n + 9)); c.lineWidth = 0.28 + 0.34 * tilf(n + 7) ** 2;
+        c.beginPath(); c.moveTo(x, y); c.lineTo(x - fart[0] * 0.045 + 0.01, y - fart[1] * 0.045); c.stroke();
+      }
+      c.globalAlpha = 1; if (bane.hele) return; const til = t.kam.y + hh; c.lineWidth = 0.22; c.strokeStyle = P.kant + "50"; c.setLineDash([1.2, 3]);
+      const merker = []; for (let y = Math.ceil((y1 + 5) / 50) * 50; y < Math.min(til, b1); y += 50) { c.beginPath(); c.moveTo(mx - hb, y); c.lineTo(mx + hb, y); c.stroke(); merker.push(y); }
+      c.strokeStyle = "rgb(255 140 120 / .75)"; c.lineWidth = 0.5; c.setLineDash([3, 2.4]); c.beginPath(); c.moveTo(a0, -60); c.lineTo(a0, b1); c.lineTo(a1, b1); c.lineTo(a1, -60); c.stroke(); c.setLineDash([]);
+      skjerm(); for (const y of merker) skriv(`${y} m`, (t.b - t.forskyv) * 0.8, Y(y) - 5, "#c3cde8"); if (b1 < til) skriv("Brettet slutter her", (t.b - t.forskyv) / 2, Y(b1) - 9, "#ffb3a5");
+    }
+    // En pil ved kanten av skjermen mot noe som er utenfor bildet
+    function kantpil(x, y, tekst, farge) {
+      const B = t.b - t.forskyv, u = X(x), v = Y(y); if (u > 0 && u < B && v > 0 && v < t.h) return;
+      const px = Math.max(46, Math.min(B - 46, u)), py = Math.max(t.h * 0.2, Math.min(t.h * 0.84, v)), a = Math.atan2(v - py, u - px); c.save(); c.translate(px, py); c.rotate(a); c.fillStyle = farge; c.strokeStyle = "#0b1024"; c.lineWidth = 3; c.lineJoin = "round"; c.beginPath(); c.moveTo(22, 0); c.lineTo(-10, -14); c.lineTo(-4, 0); c.lineTo(-10, 14); c.closePath(); c.stroke(); c.fill(); c.restore();
+      skriv(tekst, px > B - 120 ? px + 14 : px < 120 ? px - 14 : px, py + (py > t.h * 0.7 ? -26 : 38), farge, px > B - 120 ? "right" : px < 120 ? "left" : "center");
     }
     function bakgrunn() {
       skjerm(); if (P.maalt) return maltBakgrunn();
@@ -148,19 +170,19 @@
     function terreng(s) {
       const [, , y0, y1] = bane.felt;
       iMeter();
-      if (bakvegg && malt) bilde(malt.vegg, malt.utsnitt);
+      const helt = malt && (P.rom || X(malt.utsnitt[0]) <= 0 && X(malt.utsnitt[1]) >= t.b && Y(malt.utsnitt[3]) <= 0 && Y(malt.utsnitt[2]) >= t.h), ytre = !helt && malt?.ytre;   // utenfor bildet av banen brukes det ytre berget
+      if (ytre && bakvegg) bilde(ytre.vegg, ytre.utsnitt); if (bakvegg && malt) bilde(malt.vegg, malt.utsnitt);
       else if (bakvegg) {
         const g = c.createLinearGradient(0, y1, 0, y0); g.addColorStop(0, P.vegg[0]); g.addColorStop(1, P.vegg[1]); c.fillStyle = g; c.fill(bakvegg);
         c.save(); c.clip(bakvegg); c.lineWidth = 0.8; c.strokeStyle = P.kant + "14"; for (let i = 0; i < 26; i++) { const y = y0 + i * 6.5; c.beginPath(); for (let x = -60; x <= 260; x += 10) c.lineTo(x, y + 3 * Math.sin(x / 17 + i * 2) + 2 * tilf(x + i)); c.stroke(); } c.restore();
       }
       felt(); if (bane.planet) lufthav();
       const pl = bane.planet, g = pl ? c.createRadialGradient(-pl.R * 0.4, pl.R * 0.5, 2, 0, 0, pl.R * 1.1) : c.createLinearGradient(0, Math.min(y1, 85), 0, y0); g.addColorStop(0, P.fjell[0]); g.addColorStop(1, P.fjell[1]);
-      const helt = malt && (P.rom || X(malt.utsnitt[0]) <= 0 && X(malt.utsnitt[1]) >= t.b && Y(malt.utsnitt[3]) <= 0 && Y(malt.utsnitt[2]) >= t.h);   // på svært brede skjermer rekker ikke bildet helt ut
       if (malt) {   // steinene og tingene tegnes først, så fjellet dekker foten av dem
         for (const q of malt.ting) { c.save(); c.translate(q.x, q.y); c.rotate(q.v); q.tegn(c, t.tid); c.restore(); }
         if (!bakvegg && !P.rom) for (const q of pynt) { c.save(); c.translate(q.x, q.y); c.rotate(q.v - Math.PI / 2); L.stein(c, P, q.s * 0.85, q.x); c.restore(); }
         if (!helt) { c.fillStyle = g; for (const p of stier) c.fill(p); }
-        bilde(malt.fjell, malt.utsnitt);
+        if (ytre) bilde(ytre.fjell, ytre.utsnitt); bilde(malt.fjell, malt.utsnitt);
       }
       else for (const p of stier) {
         c.fillStyle = g; c.fill(p); c.save(); c.clip(p); c.lineJoin = "round";
@@ -255,10 +277,11 @@
     function felt() {   // tegnes bak fjellet
       const [x0, x1, y0, y1] = bane.felt; c.lineCap = "round";
       if (bane.sone) {
-        const { E } = bane.sone, a = Math.max(bane.sone.x0, x0 - 40), b = Math.min(bane.sone.x1, x1 + 40), f = E ? "120 255 200" : "150 190 255"; c.fillStyle = `rgb(${f} / .07)`; c.fillRect(a, y0 - 20, b - a, y1 - y0 + 60);
-        c.strokeStyle = `rgb(${f} / .5)`; c.lineWidth = 0.4; c.setLineDash([2, 2.5]); for (const x of [a, b]) { c.beginPath(); c.moveTo(x, y0 - 20); c.lineTo(x, y1 + 40); c.stroke(); } c.setLineDash([]);
+        const { E } = bane.sone, ut = bane.hele || lukket() ? 40 : 260, a = Math.max(bane.sone.x0, x0 - ut), b = Math.min(bane.sone.x1, x1 + ut), topp = y1 + ut, hb = (t.kam.h / 2) * (t.b / t.h) + 14, mx = t.kam.x + t.forskyv / 2 / k(), hh = t.kam.h / 2 + 14, f = E ? "120 255 200" : "150 190 255"; c.fillStyle = `rgb(${f} / .07)`; c.fillRect(a, y0 - 20, b - a, topp - y0 + 20);
+        c.strokeStyle = `rgb(${f} / .5)`; c.lineWidth = 0.4; c.setLineDash([2, 2.5]); for (const x of [a, b]) { c.beginPath(); c.moveTo(x, y0 - 20); c.lineTo(x, topp); c.stroke(); } c.setLineDash([]);
         c.strokeStyle = `rgb(${f} / .34)`; c.lineWidth = 0.45;
-        for (let x = a + 7; x < b; x += 13) for (let y = y0; y < y1 + 10; y += 13) {
+        for (let x = a + 7; x < b; x += 13) if (Math.abs(x - mx) < hb) for (let y = y0; y < topp - 30; y += 13) {
+          if (Math.abs(y - t.kam.y) > hh) continue;
           if (E) piler(x, y + ((t.tid * 5 + x) % 13), 0, 6);   // feltet oppover
           else { c.beginPath(); c.arc(x, y, 1.9, 0, TAU); c.moveTo(x - 1.3, y - 1.3); c.lineTo(x + 1.3, y + 1.3); c.moveTo(x - 1.3, y + 1.3); c.lineTo(x + 1.3, y - 1.3); c.stroke(); }   // feltet inn i skjermen
         }
@@ -414,7 +437,7 @@
     t.tegn = (o) => {
       if (!t.b || !bane) return; const s = o.s, kam = { ...t.kam };
       if (t.rist > 0 && !o.rolig) { t.kam.x += (Math.random() - 0.5) * 7 * t.rist ** 2; t.kam.y += (Math.random() - 0.5) * 7 * t.rist ** 2; }
-      lynet = !o.rolig && !o.pause; bakgrunn(); terreng(s);
+      fart = s && s.status === "flyr" && !o.pause && !o.rolig ? [s.vx, s.vy] : [0, 0]; lynet = !o.rolig && !o.pause; bakgrunn(); terreng(s);
       if (o.spok) {   // spøkelset med sporet det nettopp har fløyet
         const { p, sti: q } = o.spok; iMeter(); c.lineCap = "round"; c.lineWidth = 0.5; for (let i = 1; i < q.length; i++) { c.strokeStyle = `rgb(150 235 255 / ${(0.55 * i) / q.length})`; c.beginPath(); c.moveTo(q[i - 1][0], q[i - 1][1] + D.TYNGDEPUNKT); c.lineTo(q[i][0], q[i][1] + D.TYNGDEPUNKT); c.stroke(); } skip(...p, false, true);
       }
@@ -429,6 +452,10 @@
       if (o.pause && s) krefter(s, o.gass);
       if (o.linjal) linjal(o.linjal);
       if (o.lapp) skriv(o.lapp[0], X(s.x) + 7 * k(), Y(s.y + 7), o.lapp[1], "left");
+      if (s?.status === "flyr") {
+        const [x0, x1, , y1] = bane.felt, m = bane.plasser.find((p) => p.mal);
+        if (bane.hele) kantpil(s.x, s.y + D.TYNGDEPUNKT, "Dråpen er her", "#ffd166"); else if (m && (s.x < x0 - 30 || s.x > x1 + 30 || s.y > y1 + 30)) kantpil((m.x0 + m.x1) / 2, m.y + 2, "Landingsplassen", "#ffcd5a");
+      }
       if (t.glimt > 0 && !o.rolig) { c.fillStyle = `rgb(255 236 200 / ${0.5 * t.glimt})`; c.fillRect(0, 0, t.b, t.h); }
       t.kam = kam;
     };

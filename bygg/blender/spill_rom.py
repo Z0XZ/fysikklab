@@ -171,4 +171,80 @@ def forsok(id):
     elif id == "vrak":
         s.boks((4.0, .5, .12), (0, 0, .16), s.staal, .02); [s.boks((.3, .7, .1), (x, 0, .05), s.mork, .02) for x in (-1.7, 1.7)]; s.boks((1.1, .16, 1.15), (.35, .42, .80), s.rod, .04); skap(s, 1.5, -.75, 1.0, .65); M["bane0"] = (-1.7, 0, .75); M["bane1"] = (1.7, 0, .75); M["felt0"] = (-.2, 0, .75); M["felt1"] = (.9, 0, .75); M["hoyde"] = (0, 0, 1.15); M["skinne"] = (0, 0, .24)
     s.ta(f"{ut}/lab-{id}")
-for h in hva or ["motor", "hylle"] + REKKE: {"motor": motor, "hylle": hylle}.get(h, lambda h=h: forsok(h))(); print("FERDIG", h, flush=True)
+# ---------- Hangaren og kranhallen ----------
+# Bakgrunner til js/spill/draape-interior.js (hangar og hall). Kameraet ser rett fram, så meterne i spillet stemmer i planet y = 0, der skipet og lasta tegnes.
+def bred(meter, hoyde, midt, avstand):
+    """Et bredt bilde som dekker meter × hoyde i planet y = 0, med midten i høyden midt."""
+    s = sc(); r = s.S.render; r.resolution_y = 600 if SNAR else 1200; r.resolution_x = round(r.resolution_y * meter / hoyde); s.kam.location = (0, -avstand, midt); s.kam.rotation_euler = (pi / 2, 0, 0); s.kam.data.lens = 36 * avstand / meter; return s
+def plater(s, a, b, z0, z1, y, B=4.0, H=5.0, hull=()):
+    """Veggplater med nagler. hull er firkanter (x0, x1, z0, z1) uten plater."""
+    m = [s.stoff(tuple(c * k for c in (.13, .17, .29)), .35, .48) for k in (.82, 1, 1.16)]; ri = 0
+    for i in range(math.floor(a / B), math.ceil(b / B)):
+        for j in range(math.floor(z0 / H), math.ceil(z1 / H)):
+            x, z = (i + .5) * B, (j + .5) * H
+            if any(p < x < q and u < z < v for p, q, u, v in hull): continue
+            k = (i * 7 + j * 13) % 11; s.boks((B - .10, .3, H - .10), (x, y, z), m[k % 3], .07)
+            for e in (-1, 1): [s.kule(.075, (x + e * (B / 2 - .3), y - .16, z + f * H), s.staal, 8) for f in (-.44, -.15, .15, .44)]
+            if k in (2, 9): s.boks((2.0, .12, 1.3), (x, y - .15, z + .8), s.mork, .05); [s.boks((1.8, .10, .09), (x, y - .22, z + .35 + .22 * q), s.lyst, .02) for q in range(5)]
+            if k == 5: s.boks((1.6, .16, 1.0), (x, y - .15, z + .3), s.svart, .06); [s.boks((.16, .06, .12), (x - .5 + .33 * q, y - .25, z + .1 + .36 * w), s.lys_stoff(((.05, .8, .9), (1, .55, .1), (.1, .9, .4))[(q + w) % 3], 1.6), .02) for q in range(4) for w in range(2)]
+def himmel_ute(s, seed=5, st_=1.0):
+    m = bpy.data.materials.new("natt"); m.use_nodes = True; n, l = m.node_tree.nodes, m.node_tree.links; n.clear(); k, no, r, e, u = (n.new("ShaderNode" + q) for q in ("TexCoord", "TexNoise", "ValToRGB", "Emission", "OutputMaterial")); no.inputs["Scale"].default_value = .020; no.inputs["Detail"].default_value = 5; l.new(k.outputs["Object"], no.inputs[0]); l.new(no.outputs[0], r.inputs[0]); q = r.color_ramp.elements; q[0].position, q[1].position = .38, .72; q[0].color, q[1].color = (.002, .004, .016, 1), (.020, .035, .13, 1); l.new(r.outputs[0], e.inputs[0]); l.new(e.outputs[0], u.inputs[0]); s.flate([(-400, 260, -250), (400, 260, -250), (400, 260, 250), (-400, 260, 250)], [(0, 1, 2, 3)], m)
+    g = np.random.default_rng(seed); st = s.lys_stoff((.85, .92, 1), 5)
+    for _ in range(420 if st_ == 1 else 1100): s.kule(st_ * (.16 + .30 * g.random() ** 4), (g.uniform(-130, 130), 250, g.uniform(-60, 90)), st, 6)
+def maane_ute(s, sted, R, styrke):
+    import film_intro as FI; o = FI.maane(s, sted, R, 3); x, y, z = sted; s.lampe((x - 2.6 * R, y - 2.2 * R, z + 2.2 * R), sted, styrke * R * R, R * .1, (1, .96, .90)); return o
+def tonne(s, x, y, z, f, r=.8, h=2.2): kant_(s.dreid([(0, 0), (r - .05, 0), (r, .05), (r, h - .05), (r - .05, h), (0, h)], f, 48, (x, y, z))); [ring(s, r + .01, .06, f, (x, y, z + h * q), "z", 40) for q in (.03, .35, .65, .97)]
+def kasse(s, x, y, z, a=1.7):
+    t = tekstur(s.stoff((.42, .22, .09), 0, .7), 5 / a, (.25, .12, .045), (.52, .29, .12), .3); d = s.stoff((.24, .12, .05), 0, .7); s.boks((a * .94, a * .94, a * .94), (x, y, z + a / 2), t, .03); e = a / 2; w = a * .12
+    for u in (-1, 1): [s.boks(st, (x + p, y + q, z + e + r), d, .02) for st, p, q, r in (((a, w, w), 0, -e + w / 3, u * (e - w / 2)), ((w, w, a), u * (e - w / 2), -e + w / 3, 0), ((w, a, w), u * (e - w / 2), 0, e - w / 2))]
+    q = s.boks((a * 1.15, w * .7, w), (x, y - e + w / 3, z + e), d, .02); q.rotation_euler = (0, .78, 0)
+def hangar():
+    """Porten ut mot rommet, hyller til venstre og benk til høyre. Golvet ligger i z = 2 i spillet, og Dråpen henger over ringen."""
+    s = bred(64, 26, 11, 44); G, Y = 2.0, 13.0; himmel_ute(s); maane_ute(s, (62, 200, -8), 44, 75)
+    P = [(-10.2, 4.0), (-10.2, 17.4), (-7, 20.6), (7, 20.6), (10.2, 17.4), (10.2, 4.0)]; k = 1.32   # porten er lenger bak enn skipet, så den må være større for å se like stor ut
+    P = [(x * k, 11 + (z - 11) * k + (.9 if z < 5 else 0)) for x, z in P]; plater(s, -48, 48, 0, 30, Y, hull=[(-15, 15, 0, 25)])
+    def rundt(ut, y0, y1, mat):
+        c = Vector((0, 0, 12)); A = [Vector((x, y0, z)) for x, z in P]; U = [Vector((x * (1 + ut / 13.4), y0, 12 + (z - 12) * (1 + ut / 11))) for x, z in P]; n = len(P); p = [*A, *U] + [q + Vector((0, y1 - y0, 0)) for q in (*A, *U)]; f = []
+        for i in range(n): j = (i + 1) % n; f += [(i, j, n + j, n + i), (2 * n + i, 2 * n + j, j, i), (n + i, n + j, 3 * n + j, 3 * n + i)]
+        o = s.flate(p, f, mat); return o
+    rundt(3.6, Y - .6, Y + 2, s.mork); rundt(1.5, Y - 1.5, Y + 2, s.lyst); rundt(.35, Y - 1.8, Y + 2, s.svart); blaa = s.lys_stoff((.12, .55, 1), 3.2)
+    s.ror([(x * .985, Y - 1.75, 12 + (z - 12) * .985) for x, z in P], .10, blaa, True)
+    for m in (-1, 1): [(s.boks((.5, .3, .9), (m * 14.35, Y - 1.6, z), s.svart, .08), s.boks((.26, .2, .6), (m * 14.35, Y - 1.75, z), blaa, .06)) for z in np.arange(5.5, 18, 2.6)]
+    # gulvet med ring, skinner og gule felt
+    go = tekstur(s.stoff((.08, .10, .17), .55, .34), .5, (.055, .072, .125), (.105, .13, .21), .05); s.boks((100, 60, .4), (0, -14, G - .2), go, 0); [s.boks((.08, 60, .02), (x, -14, G + .005), s.svart, 0) for x in range(-48, 49, 4)]; [s.boks((100, .08, .02), (0, y, G + .005), s.svart, 0) for y in range(-24, 13, 4)]
+    ring(s, 6.0, .10, s.gul, (0, 0, G + .03), "z", 96); ring(s, 4.6, .05, s.lys_stoff((1, .62, .12), 1.6), (0, 0, G + .03), "z", 96)
+    for i in range(-30, 31): o = s.boks((.75, 1.1, .02), (i * 1.6, Y - 3.0, G + .012), s.gul, 0); o.rotation_euler = (0, 0, -.5)
+    # taket med dragere, kranbanen og rør
+    for x in (-24, -12, 12, 24): s.boks((1.1, 1.4, 30), (x * 1.18, Y - .9, 14), s.lyst, .12); s.boks((.28, .1, 22), (x * 1.18, Y - 1.65, 12), s.oransje, .03)
+    s.boks((100, 1.0, 1.1), (0, 2.4, 22.6), s.lyst, .08); s.boks((100, .3, .25), (0, 1.8, 22.9), s.gul, .03); s.boks((100, .3, .25), (0, 1.8, 22.2), s.gul, .03)
+    for z, r, m in ((26.0, .42, s.kobber), (24.8, .28, s.lyst)): s.ror([(-50, Y - 1.8, z), (50, Y - 1.8, z)], r, m); [ring(s, r * 1.2, .09, s.staal, (x, Y - 1.8, z)) for x in range(-48, 49, 6)]
+    # Venstre: reol. Høyre: benk og verktøy. Lenger ut: flere kasser, for brede skjermer
+    ro_, gr_ = s.stoff((.42, .03, .05), .3, .35), s.stoff((.03, .27, .24), .3, .35); X = -20.5; yr = 6
+    for z in (G + 3.9, G + 7.8, G + 11.7): s.boks((9.4, 3, .25), (X, yr, z), s.lyst, .04)
+    for x in (-4.6, 0, 4.6): [s.boks((.3, .3, 12.4), (X + x, yr + y, G + 6.2), s.oransje, .04) for y in (-1.4, 1.4)]
+    for z, L in ((G, (kasse, tonne, tonne, kasse)), (G + 4.03, (tonne, kasse, kasse, tonne)), (G + 7.93, (kasse, kasse, tonne))):
+        for i, q in enumerate(L): x = X - 3.4 + 2.25 * i; kasse(s, x, yr - .3, z, 1.75) if q is kasse else tonne(s, x, yr - .3, z, (ro_, gr_)[(i + int(z)) % 2], .85, 2.3)
+    kasse(s, -12.6, 3, G, 2.1); tonne(s, -15.2, 1.6, G, ro_, .9, 2.4)
+    X = 20.5; s.boks((9.6, 2.6, .35), (X, yr, G + 3.4), s.staal, .05); s.boks((9.2, 2.2, 3.2), (X, yr + .1, G + 1.6), s.mork, .06); [s.boks((2.8, .14, .85), (X - 3 + 3 * i, yr - 1.05, G + .7 + 1.0 * j), s.vegg, .05) for i in range(3) for j in range(3)]; [s.boks((1.0, .12, .10), (X - 3 + 3 * i, yr - 1.18, G + .9 + 1.0 * j), s.staal, .03) for i in range(3) for j in range(3)]
+    s.boks((9.2, .2, 5.2), (X, yr + 1.5, G + 7.2), s.svart, .08)
+    for i, h in enumerate((2.6, 2.0, 3.1, 1.8, 2.5, 2.1)): x = X - 3.8 + 1.5 * i; s.ror([(x, yr + 1.2, G + 9.2), (x, yr + 1.2, G + 9.2 - h * .55)], .13, s.staal); s.ror([(x, yr + 1.2, G + 9.2 - h * .55), (x, yr + 1.2, G + 9.2 - h)], .22, s.oransje if i % 2 else s.gul)
+    q = s.boks((3.0, .25, 2.0), (X + 1.6, yr, G + 4.8), s.svart, .08); s.boks((2.7, .06, 1.7), (X + 1.6, yr - .15, G + 4.8), s.lys_stoff((.02, .16, .20), 1.2), .03); s.ror([(X + .5 + .2 * i, yr - .22, G + 4.8 + .5 * math.sin(1.1 * i) * math.exp(-.12 * i)) for i in range(12)], .035, s.lys_stoff((.2, 1, .5), 4)); kasse(s, X - 2.6, yr, G + 3.58, 1.4)
+    [kasse(s, m * (28.5 + 2.4 * i), 5, G + 2.2 * j, 2.1) for m in (-1, 1) for i in range(3) for j in range(3 - i)]
+    # lys: varme spotter ned i ringen, kaldt lys fra porten
+    s.lampe((0, -9, 24.5), (0, 0, G), 2300, 3, (1, .90, .76)); [s.lampe((x, -9, 24), (x * 1.05, 5, G + 3), 2600, 3.5, (.80, .88, 1)) for x in (-24, -12, 12, 24)]; s.lampe((0, Y + 3, 12), (0, -10, 8), 1500, 12, (.30, .55, 1)); s.lampe((0, -40, 20), (0, 10, 8), 3200, 16, (.45, .58, 1)); s.ta(f"{ut}/hangar")
+def kran():
+    """Veggen i kranhallen, med to koøyer. Gulv, bjelker, last og mål tegnes av spillet, for de er ulike i hvert løft."""
+    s = bred(52, 20, 10, 60); Y = 2.4; R = 2.75; himmel_ute(s, 8, .55); KO = (-5.4, 5.4); Z = 12.0; maane_ute(s, (19.5, 120, 14.5), 8.5, 75)
+    # veggplata med to runde hull: to striper av firkanter rundt hvert hull
+    m = tekstur(s.stoff((.13, .17, .29), .35, .48), .35, (.105, .14, .25), (.155, .20, .335), .04); n = 64
+    for x0 in KO:
+        A = [(R * math.cos(2 * pi * i / n), R * math.sin(2 * pi * i / n)) for i in range(n)]; K = [(3.6 * a / max(abs(a), abs(b)), 3.6 * b / max(abs(a), abs(b))) for a, b in A]; s.flate([(x0 + a, Y, Z + b) for a, b in A] + [(x0 + a, Y, Z + b) for a, b in K], [(i, (i + 1) % n, n + (i + 1) % n, n + i) for i in range(n)], m)
+        o = s.dreid([(R - .25, -.5), (R + .55, -.5), (R + .62, -.40), (R + .62, 0), (R - .25, .9), (R - .32, .9), (R - .32, -.4), (R - .25, -.5)], s.lyst, 96, (x0, Y, Z), akse="z"); o.rotation_euler = (-pi / 2, 0, 0); bolter(s, R + .18, 16, (x0, Y - .5, Z), s.staal, .13); ring(s, R - .34, .06, s.lys_stoff((.12, .50, 1), 1.6), (x0, Y - .1, Z), "y"); gl = s.dreid([(0, 0), (R, 0)], s.stoff((.55, .75, 1), 0, .03, alfa=.05), 64, (x0, Y + .3, Z)); gl.rotation_euler = (pi / 2, 0, 0)
+    for a, b, c, d in ((-40, KO[0] - 3.6, -4, 26), (KO[0] + 3.6, KO[1] - 3.6, -4, 26), (KO[1] + 3.6, 40, -4, 26), (KO[0] - 3.6, KO[0] + 3.6, -4, Z - 3.6), (KO[0] - 3.6, KO[0] + 3.6, Z + 3.6, 26), (KO[1] - 3.6, KO[1] + 3.6, -4, Z - 3.6), (KO[1] - 3.6, KO[1] + 3.6, Z + 3.6, 26)): s.flate([(a, Y, c), (b, Y, c), (b, Y, d), (a, Y, d)], [(0, 1, 2, 3)], m)
+    plater(s, -36, 36, -2, 24, Y - .02, 3.6, 4.0, [(x - 3.7, x + 3.7, Z - 3.9, Z + 3.9) for x in KO])
+    for x in (-23, -12.6, 12.6, 23): s.boks((1.1, 1.0, 30), (x, Y - .7, 10), s.lyst, .10); s.boks((.26, .1, 30), (x, Y - 1.25, 10), s.mork, .02); [s.kule(.10, (x + e, Y - 1.22, z), s.staal, 8) for e in (-.38, .38) for z in np.arange(.5, 20, 1.5)]
+    for z, r, q in ((6.6, .30, s.lyst), (5.75, .18, s.kobber)): s.ror([(-40, Y - 1.5, z), (40, Y - 1.5, z)], r, q); [ring(s, r * 1.2, .07, s.staal, (x, Y - 1.5, z)) for x in np.arange(-36, 37, 4.5)]
+    lys_ = s.lys_stoff((.85, .93, 1), 5)
+    for x in (-17.8, -9, 0, 9, 17.8): s.boks((2.6, .5, .25), (x, -.4, 19.3), s.svart, .05); s.boks((2.3, .4, .08), (x, -.4, 19.14), lys_, .02); s.lampe((x, -.8, 19.0), (x, Y + .3, 9), 330, 1.6, (.80, .89, 1))
+    s.lampe((0, -40, 14), (0, 0, 9), 1500, 18, (.42, .55, 1)); s.lampe((0, -6, -2), (0, Y, 5), 260, 9, (1, .62, .30)); s.ta(f"{ut}/kran")
+for h in hva or ["motor", "hylle"] + REKKE: {"motor": motor, "hylle": hylle, "hangar": hangar, "kran": kran}.get(h, lambda h=h: forsok(h))(); print("FERDIG", h, flush=True)

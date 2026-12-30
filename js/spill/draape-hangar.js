@@ -14,15 +14,21 @@
     // ---------- Kartet: det som står under en stengt verden, og linja øverst ----------
     function laas(v) {
       const n = h.okter[v.id] || 0, m = R.okter(v.id), krav = R.stjernekrav(), har = R.stjerner();
-      return har < krav && !n ? `<small class="gul">Krever ${krav} stjerner</small>` : `<span class="rs-prikker" role="img" aria-label="${n} av ${m} økter er gjort">${Array.from({ length: m }, (_, i) => `<i${i < n ? ' class="paa"' : ""}></i>`).join("")}</span><small class="gul">Ta økt ${n + 1} av ${m}</small>`;
+      return har < krav && !n ? `<small class="gul">Krever ${krav} ★, du har ${har}</small>` : `<span class="rs-prikker" role="img" aria-label="${n} av ${m} økter er gjort">${Array.from({ length: m }, (_, i) => `<i${i < n ? ' class="paa"' : ""}></i>`).join("")}</span><small class="gul">Ta økt ${n + 1} av ${m}</small>`;
     }
     // Under en åpen verden: den neste økta og hva den åpner. Tom når brettet før ikke er klart, og når alle øktene er tatt.
     const nesteOkt = (v) => (!R.harOkt(v.id) || R.oktHindring(v.id) ? "" : `Økt ${(h.okter[v.id] || 0) + 1} åpner ${R.oktGir(v.id)}`);
+    // Tallene øverst gjelder kapitlet eleven ser på: { navn, alle } eller null for hele spillet. Verdenene åpnes av stjernene i alt.
+    function visAntall(k) {
+      const alle = k ? k.alle : o.BANER, n = alle.length, st = alle.reduce((a, b) => a + (o.beste[b.id]?.st || []).filter(Boolean).length, 0), kry = alle.reduce((a, b) => a + (o.beste[b.id]?.kry || 0), 0);
+      $("rs-antall").title = `I hele spillet: ${R.stjerner()} stjerner, ${R.funnet()} krystaller og ${R.gullringer()} gullringer`;
+      $("rs-antall").innerHTML = `<span class="rs-tall">${k ? k.navn : "I alt"}</span><span class="rs-tall"><b>★ ${st}</b>/${3 * n} stjerner</span><span class="rs-tall is"><b>◆ ${kry}</b>/${3 * n} krystaller</span><span class="rs-tall"><b>◎ ${alle.filter((b) => R.gull(b.id)).length}</b>/${n}<span class="skjult-tekst"> gullringer</span></span>`;
+    }
     function visStatus() {
       const navn = o.aapnet.includes("alt") ? "alle brettene" : o.aapnet.map((x) => (x === "krana" ? "krana" : x === "uke" ? "ukens oppdrag" : x === "frie" ? "frie oppdrag" : x === "motor" ? "motorrommet" : x === "lab" ? "laboratoriet" : L.VERDEN[x]?.navn || L.KRAN.find((k) => k.id === x)?.navn) || o.BANER.find((b) => b.id === x).navn).join(", ");
-      $("rs-status").innerHTML = `<span class="rs-tall"><b>★ ${R.stjerner()}</b>/${3 * o.BANER.length} stjerner</span><span class="rs-tall is"><b>◆ ${R.funnet()}</b>/${3 * o.BANER.length} krystaller</span><span class="rs-tall" title="Gullringer"><b>◎ ${R.gullringer()}</b>/${o.BANER.length}</span><button type="button" class="rs-knapp" id="rs-til-hangar">Hangaren ${krystall(`${R.saldo()} å bruke`)}</button>`
+      $("rs-status").innerHTML = `<span class="rs-antall" id="rs-antall"></span><button type="button" class="rs-knapp" id="rs-til-hangar">Hangaren ${krystall(`${R.saldo()} å bruke`)}</button>`
         + `<button type="button" class="rs-knapp lys" id="rs-til-trening"${R.oktIdag() ? " disabled" : ""}>${R.oktIdag() ? R.gjort() : `Dagens trening ${krystall("+" + L.LONN)}`}</button>${navn ? `<span class="rs-aapnet">Læreren har åpnet ${navn}. Det gjelder til du lukker siden.</span>` : R.nesteMaal() ? `<span class="rs-aapnet maal">${R.nesteMaal()}</span>` : ""}`;
-      $("rs-til-hangar").onclick = hangar; $("rs-til-trening").onclick = () => skole("");
+      visAntall(null); $("rs-til-hangar").onclick = hangar; $("rs-til-trening").onclick = () => skole("");
     }
 
     // ---------- Hangaren ----------
@@ -103,7 +109,7 @@
     }
     $("rs-se-intro").onclick = o.intro; $("rs-se-hjem").onclick = o.hjem; $("rs-se-sorlys").onclick = o.sorlys;
     $("rs-skole-meny").onclick = o.meny;
-    return { taPaa(id) { h.valgt.drakt = id; lagreH(); kle(); }, regler: R, h, lagre: lagreH, laas, nesteOkt, visStatus, hangar, logg, skole, ut, brenner: () => prov?.gruppe === "flamme" || Math.sin(o.T.tid * 0.9) > 0.1 };
+    return { taPaa(id) { h.valgt.drakt = id; lagreH(); kle(); }, regler: R, h, lagre: lagreH, laas, nesteOkt, visStatus, visAntall, hangar, logg, skole, ut, brenner: () => prov?.gruppe === "flamme" || Math.sin(o.T.tid * 0.9) > 0.1 };
   }
   window.DRAAPE_HANGAR = { lag };
 })();

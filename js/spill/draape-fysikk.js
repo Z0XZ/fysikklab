@@ -287,6 +287,8 @@
   }
   // Massen motoren skyver på, og høyden til det som skal settes ned
   const masse = (s) => SKIP.m + (s.last?.festet ? s.last.m : 0) + (s.modul?.festet ? s.modul.m : 0);
+  // Så langt ut kommer skipet før det er borte: [x0, x1, y0, y1]
+  const grenser = ({ felt: [x0, x1, y0, y1] }) => [x0 - 130, x1 + 130, y0 - 130, y1 + 160];
   const hoyde = (s) => (s.last?.festet ? s.last.y - LAST : s.y);
   const vind = (bane, y) => (bane.vind || []).reduce((v, w) => (y >= w.y ? w.vx : v), 0);
   const plasser = (bane, s) => (s.hull?.length ? bane.plasser.filter((p) => !s.hull.includes(p)) : bane.plasser);
@@ -540,8 +542,7 @@
       if (p) { s.nedslag = { vy: Math.max(0, -s.vy), vx: Math.abs(s.vx), vinkel: Math.abs(s.vinkel) }; Object.assign(s, { y: p.y, vx: 0, vy: 0, vinkel: 0, status: "landet" }); if (s.program) ferdig(s); return; }
     }
     if (k.some(([x, y]) => bane.terreng.some((t) => inni(t, x, y)))) { s.nedslag = { vy: -s.vy, vx: Math.abs(s.vx) }; return krasj(s, "fjell"); }
-    const [x0, x1, , y1] = bane.felt;
-    if (s.x < x0 - 130 || s.x > x1 + 130 || s.y > y1 + 160 || (!bane.g && (s.y < bane.felt[2] - 130))) krasj(s, "borte");
+    const [a0, a1, b0, b1] = grenser(bane); if (s.x < a0 || s.x > a1 || s.y > b1 || (!bane.g && s.y < b0)) krasj(s, "borte");
   }
   function krasj(s, grunn) { s.status = "krasj"; s.grunn = grunn; s.gass = false; if (s.program) ferdig(s); }
 
@@ -601,6 +602,6 @@
     return { x: d.x + d.vx * u + 0.5 * d.ax * u * u, y: d.y + d.vy * u + 0.5 * d.ay * u * u, vx: d.vx + d.ax * u, vy: d.vy + d.ay * u };
   }
 
-  const API = { SKIP, BANER, DT, TYNGDEPUNKT, TAU_LENGDE, LAST, LUFT, MODUL, KOBLING, GAMMA, masse, hoyde, vind, iSone, stasjon, krefter, snordrag, plasser, spenning, demp, iFelt, STOFF, stoff, harTrekk, nyIs, ismasse, smeltevarme, aks, ny, steg, sett, igjen, stjerner, beregn, ved, punkter, inni };
+  const API = { grenser, SKIP, BANER, DT, TYNGDEPUNKT, TAU_LENGDE, LAST, LUFT, MODUL, KOBLING, GAMMA, masse, hoyde, vind, iSone, stasjon, krefter, snordrag, plasser, spenning, demp, iFelt, STOFF, stoff, harTrekk, nyIs, ismasse, smeltevarme, aks, ny, steg, sett, igjen, stjerner, beregn, ved, punkter, inni };
   if (typeof module !== "undefined" && module.exports) module.exports = API; else window.DRAAPE = API;
 })();

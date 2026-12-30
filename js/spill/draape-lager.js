@@ -37,6 +37,8 @@
     { id: "frost", navn: "Frostmånen", om: "Smelting av ukjent is", fag: "f1", okter: [["fa1", "vk3", "vk2"], ["fa2", "fa1", "vk4"]] },   // to økter, for det er ikke noe løft her
     { id: "ekstra", navn: "Bonusbrettene", om: "Finn krystaller på brettene" },
   ];
+  // Elementene i brettbyggeren, og brettet som åpner hvert av dem. Bakken, tyngden og starten er alltid med.
+  const BYGG_AAPNES = { luft: "storm1", vind: "storm2", elek: "magnet1", mag: "magnet2", is: "is1", last: "gruve2" };
   const VERDEN = Object.fromEntries(VERDENER.map((v) => [v.id, v]));
 
   // ---------- Varene i hangaren. VARER er bare utseende og endrer ikke fysikken. Første valg i hver gruppe er gratis. ----------
@@ -173,6 +175,7 @@
     // Frie oppdrag. rekke er antallet på rad med dette.
     R.frie = () => ({ klart: beste.frie?.brukt || 0, best: beste.frie ? beste.frie.t : 0 });
     R.frittKlart = (rekke) => { const g = R.frie(); beste.frie = { st: [true, true, true], t: Math.max(1, g.best, rekke), brukt: g.klart + 1, kry: 0 }; };
+    R.byggStengt = (el) => { const b = BANER.find((q) => q.id === BYGG_AAPNES[el]); return !b || alt || beste[b.id] || aapnet.includes(b.id) || aapnet.includes(b.verden) ? "" : `Klar «${b.navn}» (${VERDEN[b.verden].navn}) først`; };
     R.frieStengt = () => (alt || aapnet.includes("frie") || R.verdenKlar("maanen") ? "" : "Klar Månen først");
     // Brettene oppdragene kan hentes fra. Isen på Frostmånen må være målt.
     R.frieBrett = () => BANER.filter((b) => (alt || beste[b.id] || aapnet.includes(b.id) || aapnet.includes(b.verden) || (aapnet.includes("frie") && b.verden === "maanen")) && (b.verden !== "frost" || R.maalt(b.id === "kald1" ? "lab-gul" : "lab-blaa"))).map((b) => b.id);
