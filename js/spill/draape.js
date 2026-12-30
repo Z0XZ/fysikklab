@@ -19,6 +19,8 @@
   const radius = () => Math.hypot(s.x, s.y + D.TYNGDEPUNKT);   // avstanden til sentrum av planeten
   const antall = (st) => (st || []).filter(Boolean).length;
   // Brettene i kapittel 3 og 4 har en mekanisme i tillegg til skipet (draape-verdener.js). mek() er funksjonene til den på dette brettet, eller null. Lyset og kjelken på egne brett (bane.tillegg) virker på samme måte.
+  // Den grønne streken på drivstoffmåleren: { maks, vis }, eller null når ingen stjerne gjelder drivstoff. Et eget brett har ikke krav før den som lagde det, har klart det.
+  const gasskrav = () => (bane.mek ? D.MEK[bane.mek].gasskrav?.(bane, s) || null : bane.krav.drivstoff < bane.tank ? { maks: bane.krav.drivstoff, vis: true } : null);
   const mek = () => (bane.mek ? D.MEK[bane.mek] : bane.tillegg ? D.TILLEGG : null), egne = () => (bane.tillegg ? s.program?.type === "slipp" : mek()?.sett) && !["skra", "vent", "landing", "fart"].includes(s.program?.type);   // egne: programmet styres av mekanismen, og tastene avbryter det ikke
   const nyttSvar = (type) => (bane.mek ? mek().svar.includes(type) : type === "varm" && D.harTrekk(bane));   // tallene er nye i hvert forsøk, så dette steget må regnes ut på nytt
 
@@ -305,7 +307,7 @@
       else if (varslet) sier ??= "";
     }
     if (sier !== null) skriv("rs-beskjed", sier); varslet = !!sier;
-    const d = D.igjen(bane, s); skriv("rs-d", `${komma(d, 1)} s`); $("rs-stolpe").style.width = (100 * d) / bane.tank + "%"; $("rs-grense").hidden = !!bane.mek && !bane.gassmaks; $("rs-grense").style.left = 100 * (1 - (bane.gassmaks || bane.krav.drivstoff) / bane.tank) + "%"; $("rs-stolpe").closest(".rs-tank").hidden = bane.tank === 1; $("rs-stolpe").closest(".rs-tank").classList.toggle("lav", d < 0.25 * bane.tank);
+    const d = D.igjen(bane, s); skriv("rs-d", `${komma(d, 1)} s`); $("rs-stolpe").style.width = (100 * d) / bane.tank + "%"; const gk = gasskrav(), g = $("rs-grense"); g.hidden = !gk?.vis; if (gk?.vis) { g.style.left = 100 * (1 - gk.maks / bane.tank) + "%"; g.classList.toggle("over", s.brukt > gk.maks + 1e-4); } skriv("rs-gasskrav", !gk ? "uten krav" : gk.vis ? "" : "regn ut kravet"); $("rs-gasskrav").hidden = !!gk?.vis; $("rs-stolpe").closest(".rs-tank").hidden = bane.tank === 1; $("rs-stolpe").closest(".rs-tank").classList.toggle("lav", d < 0.25 * bane.tank);
   }
 
   // ---------- Fysikkpausen ----------

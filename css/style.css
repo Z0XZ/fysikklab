@@ -1791,7 +1791,10 @@ body:has(.rs) :is(.topp, .bunn, .hopp) { display: none; }
 #rs-kry { color: var(--rs-is); letter-spacing: .12em; }
 .rs-stolpe { position: relative; width: clamp(6em, 16vw, 15em); height: .6em; border-radius: 1em; background: rgb(140 165 220 / .22); }
 .rs-stolpe i { position: absolute; inset: 0 auto 0 0; border-radius: 1em; background: linear-gradient(90deg, var(--rs-ild), var(--rs-gul)); box-shadow: 0 0 .8em rgb(255 150 70 / .7); }
-.rs-stolpe b { position: absolute; top: -.25em; bottom: -.25em; width: 2px; background: var(--rs-gr); }
+.rs-stolpe b { position: absolute; top: -.35em; bottom: -.35em; width: 3px; margin-left: -1.5px; border-radius: 2px; background: var(--rs-gr); box-shadow: 0 0 0 1.5px rgb(8 14 34 / .85); } .rs-stolpe b.over { background: #ff9b8a; }
+#rs-gasskrav { font-size: .92em; }
+/* På smale PC-skjermer og projektorer: måleren flytter seg til siden for regnepanelet */
+@media (min-width: 701px) and (max-width: 1200px) { .rs[data-modus="pause"] .rs-hud { right: 24em; } .rs[data-modus="pause"] .rs-maal { display: none; } }
 .rs-tank.lav { border-color: var(--rs-ild); } .rs-tank.lav b { color: #ff9b8a; }
 .rs-prove-knapp { position: absolute; right: 1.3em; top: calc(50% + 3.4em); } .rs-ringtall { color: var(--rs-gul); font-weight: 700; }
 .rs-regn-knapp { position: absolute; right: 1.3em; top: 50%; transform: translateY(-50%); }

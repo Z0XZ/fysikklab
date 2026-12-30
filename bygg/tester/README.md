@@ -49,6 +49,7 @@ Chrome ligger på standardplassen på Mac. På en annen maskin setter du stien m
 | `draape-prove-nettleser.mjs` | Regneprøvene i Chrome: alle fløyet gjennom regnepanelet, nye tall i hvert forsøk, tastene av, gullringen og draktene. |
 | `draape-lager.mjs` | Siste dråpe: hva som åpner verdenene, brettene, krana og bonusbrettene, krystallene, utstyret, gullringene, prisene, historien og lagringskoden. Oppgavene i øktene finnes i oppgavegeneratoren. |
 | `draape-hangar-nettleser.mjs` | Siste dråpe i Chrome: opplæringen, en ny elev som løser økter og flyr mellom dem, regnepanelet som åpner seg selv, utstyret, gullringen, kartet og rommene i Nordlys, hangaren, sluttfilmene og flytting av framgangen til en annen maskin. `node draape-hangar-nettleser.mjs 3 5` kjører bare del 3 og 5. |
+| `draape-maaler-nettleser.mjs` | Siste dråpe i Chrome: drivstoffmåleren på alle brettene. Den grønne streken står inne i stolpen der drivstoffet gir en stjerne, og ellers står det hvorfor den mangler |
 | `draape-kant-nettleser.mjs` | Siste dråpe i Chrome: å fly ut av hvert brett. Berget og lufta fortsetter, spillet sier fra, forsøket slutter ved grensa, og tom tank får en beskjed |
 | `draape-kart-nettleser.mjs` | Siste dråpe i Chrome: stjernekartet med kapitler på fem skjermstørrelser og mobil, rulling med piler, taster, hjul, mus og faner, og at kartet åpnes der eleven var sist |
 | `draape-forste-nettleser.mjs` | Siste dråpe for en ny elev: hvor man begynner, introtekstene på Månen, og veien videre når det siste brettet på Månen er klart |

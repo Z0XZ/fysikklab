@@ -424,7 +424,7 @@
       skjerm(); c.fillStyle = "rgb(6 20 52 / .5)"; c.fillRect(0, 0, t.b, t.h); const strek = () => { c.lineWidth = 1; c.strokeStyle = "rgb(127 231 255 / .17)"; };
       const [x0, y0] = t.tilBane(0, t.h), [x1, y1] = t.tilBane(t.b - t.forskyv, 0);
       for (let x = Math.ceil(x0 / 20) * 20; x <= x1; x += 20) { strek(); c.beginPath(); c.moveTo(X(x), 0); c.lineTo(X(x), t.h); c.stroke(); }
-      for (let y = Math.ceil(y0 / 20) * 20; y <= y1; y += 20) { strek(); c.beginPath(); c.moveTo(0, Y(y)); c.lineTo(t.b - t.forskyv, Y(y)); c.stroke(); if (y >= 0 && Y(y) > t.h * 0.12 && Y(y) < t.h - 24) skriv(`${y} m`, 10, Y(y), "#9fdcf0", "left"); }
+      for (let y = Math.ceil(y0 / 20) * 20; y <= y1; y += 20) { strek(); c.beginPath(); c.moveTo(0, Y(y)); c.lineTo(t.b - t.forskyv, Y(y)); c.stroke(); if (y >= 0 && Y(y) > t.h * 0.12 && Y(y) < Math.min(t.h - 24, (t.tavle || t.h) - 12)) skriv(`${y} m`, 10, Y(y), "#9fdcf0", "left"); } t.tavle = 0;   // tavla nederst til venstre settes på nytt når den tegnes
     }
     function merke(h, tekst, x0, x1) {
       const y = Y(h), a = x0 == null ? 0 : X(x0), b = x1 == null ? t.b : X(x1); c.strokeStyle = "#7dffb2"; c.lineWidth = 2; c.setLineDash([10, 7]); c.beginPath(); c.moveTo(a, y); c.lineTo(b, y); c.stroke(); c.setLineDash([]);

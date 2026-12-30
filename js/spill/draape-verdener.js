@@ -11,6 +11,7 @@
 //   steg(b, s, styring)  før skipet flyttes. Gir true når mekanismen tok hele steget selv
 //   etter(b, s)          etter at skipet er flyttet
 //   resultat(b, s)       de to siste stjernene: [{ navn, verdi, krav, ok, del }], der del er hvor stor del av kravet som er brukt (høyst 1 når det holder)
+//   gasskrav(b, s)       kravet til drivstoff, når en av stjernene gjelder det: { maks, vis }. maks er sekunder med gass. vis er false så lenge kravet ville røpet svaret.
 //   krefter(b, s)        pilene i pausen, [navn, x, y] i newton, der de ikke er de vanlige
 //   rader, hud, sier, svar, graf   det som vises i panelet, øverst på skjermen, som beskjed, etter et STRAKS-program og etter forsøket
 (function () {
@@ -62,6 +63,7 @@
         return true;
       },
       etter(b, s) { const m = s.m; if (m.port < 1 && s.status === "flyr" && D.punkter(s).some(([x, y]) => x > HEIS.x[0] && x < HEIS.x[1] && y > HEIS.port * m.port)) { s.nedslag = {}; H.krasj(s, "portheis"); } },
+      gasskrav: (b) => (b.prove ? null : { maks: b.gassmaks, vis: true }),
       resultat(b, s) {
         const m = s.m, q = b.tall, tid = { navn: "Heisen", verdi: `${k(m.tid, 1)} s`, krav: `høyst ${k(q.T, 1)} s`, ok: m.rakk && !b.laant, del: m.tid / (q.T * 1.01) };
         return [b.prove ? { navn: "Farten til heisen", verdi: `${k(m.v0, 2)} m/s`, krav: `høyst ${k(HEIS.maks, 2)} m/s`, ok: m.nod !== "brems", del: m.v0 / HEIS.maks } : { navn: "Drivstoff", verdi: `${k(s.brukt, 2)} s`, krav: `høyst ${k(b.gassmaks, 2)} s`, ok: s.brukt <= b.gassmaks, del: s.brukt / b.gassmaks }, tid];
@@ -92,8 +94,9 @@
         if (s.status !== "staar") return false;
         s.t += DT; s.gass = false; s.y = m.y; if (for_ === "venter") { m.fase = "gaar"; m.nod = "svak"; m.v = NODFART; m.t0 = s.t; m.R = 0; m.v0 = 0; } if (m.fase === "oppe") { m.sent = true; lande(s); } return true;   // skipet står på plattforma og blir med opp
       },
+      gasskrav: (b, s) => ({ maks: 1.09 * b.tall.gass, vis: s.brukt > 0 }),   // før bremsingen ville streken vist hvor lenge motoren skal være på
       resultat(b, s) {
-        const m = s.m, q = b.tall, maks = 1.09 * q.gass; return [{ navn: "Drivstoff", verdi: `${k(s.brukt, 2)} s`, krav: `høyst ${k(maks, 2)} s`, ok: s.brukt <= maks, del: s.brukt / maks },
+        const m = s.m, q = b.tall, maks = this.gasskrav(b, s).maks; return [{ navn: "Drivstoff", verdi: `${k(s.brukt, 2)} s`, krav: `høyst ${k(maks, 2)} s`, ok: s.brukt <= maks, del: s.brukt / maks },
           { navn: "Plattforma oppe", verdi: m.sent ? "for sent" : `${k(m.oppe ?? s.t, 1)} s`, krav: m.sent ? "før skipet lander" : `før ${k(s.t, 1)} s`, ok: !m.sent, del: m.sent ? 2 : Math.min(1, (m.oppe ?? s.t) / s.t) }];
       },
       rader(b, s) { const q = b.tall; return s.m.fase !== "venter" ? null : { vanlig: true, rader: [["Spenning i batteriet, ε", `${q.E} V`], ["Indre resistans, R<sub>i</sub>", `${k(q.Ri)} Ω`], ["Lysene, i parallell, R<sub>L</sub>", `${q.RL} Ω`], ["Strøm i heismotoren, I", `${k(q.I)} A`], ["Resistans i motoren, R<sub>m</sub>", `${k(q.Rm)} Ω`], ["Masse til plattforma", `${q.M} kg`], ["Plattforma skal opp", `${k(q.L)} m`], ["Største fart til plattforma", `${k(PLATT.maks, 2)} m/s`]] }; },
@@ -130,8 +133,9 @@
         if (b.midt) { const a = midten(b, s.t) + b.midt / 2; if (D.punkter(s).some(([px, py]) => ((px - a) / (b.midt / 2 + 1)) ** 2 + ((py - 38) / 11) ** 2 < 1)) { s.nedslag = {}; H.krasj(s, "fjell"); return; } }
         if (b.prove && s.x > b.slutt + 1) lande(s);
       },
+      gasskrav: (b, s) => ({ maks: ((b.prove ? 1.1 / 2 : 1.06) * 2 * b.tall.v) / A0, vis: s.x > b.slutt }),   // farten kan leses av kravet, så streken kommer først når skipet er ute av lyset
       resultat(b, s) {
-        const m = s.m, q = b.tall, gass = b.prove ? 2 * s.brukt : s.brukt, maks = ((b.prove ? 1.1 : 1.06) * 2 * q.v) / A0;   // ringen tar imot litt før farten er null, så dette svarer til 10 % for stor fart
+        const m = s.m, n = b.prove ? 2 : 1, gass = n * s.brukt, maks = n * this.gasskrav(b, s).maks;   // ringen tar imot litt før farten er null, så dette svarer til 10 % for stor fart
         return [{ navn: b.prove ? "Drivstoff med bremsing" : "Drivstoff", verdi: `${k(gass, 2)} s`, krav: `høyst ${k(maks, 2)} s`, ok: gass <= maks, del: gass / maks }, { navn: "Varmeskjoldet", verdi: `${k(m.topp, 0)} °C`, krav: b.laant ? "ditt eget skjold" : `høyst ${SKJOLD.maks} °C`, ok: !m.brent && !b.laant, del: b.laant ? 2 : (m.topp - SKJOLD.T0) / (SKJOLD.maks + 4 - SKJOLD.T0) }];
       },
       rader(b, s) {
@@ -243,6 +247,7 @@
         const m = s.m; if (s.status !== "flyr") return; if (!m.dor && D.punkter(s).some(([x]) => x >= DOR)) { s.nedslag = { vy: s.vx }; H.krasj(s, m.lam && !m.I ? "dorstrom" : "dor"); return; }
         if (s.x > DOR + 9) lande(s);
       },
+      gasskrav: (b) => (b.alarm ? null : { maks: 0.2, vis: true }),
       resultat(b, s) {
         const m = s.m, en = { navn: "Bølgelengder prøvd", verdi: String(m.forsok), krav: "høyst 1" };
         if (b.alarm) return [{ navn: "Alarmen", verdi: m.alarm ? "gikk" : "stille", krav: "stille", ok: !m.alarm, del: m.alarm ? 2 : 1 }, { ...en, ok: m.forsok === 1 && !m.alarm, del: m.alarm ? 2 : m.forsok }];
