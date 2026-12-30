@@ -18,7 +18,7 @@
 // Motorrommet (MOTOR): hver skipsdel som er funnet, kan stilles inn og gir ett krystall. De tre fra Fysikk 1 starter motoren, og alle seks gir full kraft.
 // Laboratoriet (PROVER): hver verden som er klar, gir en prøve å undersøke. Et riktig forsøk teller som dagens trening. Resultatene ligger sammen med brettene:
 // brukt er det eleven målte, og resten er 1. Noen varer i hangaren er gaver fra rommene (gave).
-// Læreren kan åpne alt eller noe med en lenke: ?aapne=alt, ?aapne=rommet, ?aapne=krana, ?aapne=motor, ?aapne=lab, ?aapne=uke, ?aapne=frie eller ?aapne=rom1,gruva. Det gjelder til siden lukkes.
+// Læreren kan åpne alt eller noe med en kode (se draape-nokkel.js). Den som er logget inn med lærernøkkelen, og alle på localhost, kan skrive det rett i adressen: ?aapne=alt, ?aapne=rommet, ?aapne=krana, ?aapne=motor, ?aapne=lab, ?aapne=uke, ?aapne=frie eller ?aapne=rom1,gruva. Det gjelder til siden lukkes.
 (function () {
   "use strict";
   const OKTER = 3, PER_OKT = 3, LONN = 2;

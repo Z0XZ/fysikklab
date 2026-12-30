@@ -131,12 +131,27 @@
   // ---------- Brettoversikten og lenkene ----------
   const adresse = (q) => `${/^https?:/.test(location.protocol) && !/fysikklab\.no$/.test(location.hostname) ? location.origin : "https://fysikklab.no"}/spill/siste-draape${q}`;
   $("dk-verdener").insertAdjacentHTML("beforeend", REKKE.map((id) => { const v = L.VERDEN[id]; return `<tbody><tr class="dk-verden"><th colspan="5" scope="colgroup">${v.navn}${v.fag ? ` · Fysikk ${v.fag === "f1" ? 1 : 2}` : ""}</th></tr>${BANER.filter((b) => b.verden === id).map((b) => { const u = L.UTSTYR.filter((x) => b.typer.includes(x.id)).map((x) => x.navn.toLowerCase()); return `<tr><td><label><input type="checkbox" value="${b.id}" data-verden="${id}"> ${esc(b.navn)}</label></td><td>${OM[b.id]}</td><td>${lenkeSide(b)}</td><td>${MIN[b.id] || 10} min</td><td>${u.join(", ")}</td></tr>`; }).join("")}</tbody>`; }).join(""));
-  function visLenke() {
+  // Lenkene lages på serveren og krever lærernøkkelen (js/spill/draape-nokkel.js)
+  const N = window.DRAAPE_NOKKEL, ANNET = { krana: "krana", motor: "motorrommet", lab: "laboratoriet", frie: "frie oppdrag", uke: "ukens oppdrag", alt: "hele spillet" };
+  const navnPaa = (id) => ANNET[id] || L.VERDEN[id]?.navn || BANER.find((b) => b.id === id)?.navn || id, lenkeTil = (k) => adresse(`?kode=${k}`), si = (t) => { $("dk-inn-svar").textContent = t; };
+  let lenker = [];
+  function valgtNaa() {
+    const annet = [...$("dk-annet").querySelectorAll("input:checked")].map((x) => x.value); if (annet.includes("alt")) return ["alt"];
     const v = [...$("dk-verdener").querySelectorAll("input:checked")], ut = [];
     for (const id of REKKE) { const her = v.filter((x) => x.dataset.verden === id).map((x) => x.value), n = BANER.filter((b) => b.verden === id).length; if (her.length === n && L.VERDEN[id].okter) ut.push(id); else ut.push(...her); }
-    $("dk-lenke").value = ut.length ? adresse(`?aapne=${ut.join(",")}`) : ""; $("dk-kopi-lenke").disabled = !ut.length;
+    return [...ut, ...annet];
   }
-  $("dk-verdener").addEventListener("change", visLenke); $("dk-kopi-lenke").addEventListener("click", (e) => kopier($("dk-lenke").value, e.target)); visLenke();
+  function visLenke() { const ut = valgtNaa(); $("dk-valgt").textContent = ut.length ? `Åpner ${ut.map(navnPaa).join(", ")}.` : "Kryss av for det du vil åpne."; $("dk-lag").disabled = !ut.length; $("dk-lenke").value = ""; $("dk-kopi-lenke").disabled = true; }
+  function visLenker() { $("dk-lenkene").innerHTML = lenker.map((q, i) => `<li><code>${esc(q.kode)}</code> ${esc(q.aapne.split(",").map(navnPaa).join(", "))} <span class="dempet">til og med ${esc(N.dato(q.til))}</span> <button type="button" class="knapp lys liten" data-kopier="${i}">Kopier</button> <button type="button" class="knapp lys liten" data-slett="${i}">Slett</button></li>`).join("") || `<li class="dempet">Ingen</li>`; }
+  async function visInne() {
+    const inne = !!N.nokkel; $("dk-inn").hidden = inne; $("dk-inne").hidden = !inne; for (const x of $("dk-verdener").querySelectorAll("input")) x.disabled = !inne; if (!inne) return;
+    try { lenker = await N.rpc("fl_draape_kodene", { p_nokkel: N.nokkel }); visLenker(); } catch (e) { if (/ikke riktig/.test(e.message)) { N.ut(); visInne(); si("Lærernøkkelen virker ikke lenger. Logg inn med den nye."); } else si(N.feiltekst(e)); }
+  }
+  $("dk-inn").addEventListener("submit", async (e) => { e.preventDefault(); si("Sjekker nøkkelen …"); try { const ok = await N.inn($("dk-nokkel").value, $("dk-husk").checked); si(ok ? "" : "Nøkkelen er ikke riktig."); if (ok) { $("dk-nokkel").value = ""; visInne(); } } catch (f) { si(N.feiltekst(f)); } });
+  $("dk-ut").addEventListener("click", () => { N.ut(); lenker = []; visInne(); si("Du er logget ut."); });
+  $("dk-lag").addEventListener("click", async () => { $("dk-lag").disabled = true; si(""); try { const q = await N.rpc("fl_draape_kode_lag", { p_nokkel: N.nokkel, p_aapne: valgtNaa().join(","), p_dager: +$("dk-varer").value }); lenker.unshift(q); visLenker(); $("dk-lenke").value = lenkeTil(q.kode); $("dk-kopi-lenke").disabled = false; } catch (e) { si(N.feiltekst(e)); } $("dk-lag").disabled = !valgtNaa().length; });
+  $("dk-lenkene").addEventListener("click", async (e) => { const d = e.target.dataset, q = lenker[d.kopier ?? d.slett]; if (!q) return; if (d.kopier !== undefined) { kopier(lenkeTil(q.kode), e.target); return; } if (!confirm(`Slette koden ${q.kode}? Da slutter lenken å virke med en gang.`)) return; try { await N.rpc("fl_draape_kode_slett", { p_nokkel: N.nokkel, p_kode: q.kode }); lenker = lenker.filter((x) => x !== q); visLenker(); } catch (f) { si(N.feiltekst(f)); } });
+  for (const id of ["dk-verdener", "dk-annet"]) $(id).addEventListener("change", visLenke); $("dk-kopi-lenke").addEventListener("click", (e) => kopier($("dk-lenke").value, e.target)); visLenke(); visInne();
   $("dk-dele-lenke").value = adresse("?del=1"); $("dk-kopi-dele").addEventListener("click", (e) => kopier($("dk-dele-lenke").value, e.target));
   visRediger(); oppdater();
 })();

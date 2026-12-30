@@ -2,7 +2,7 @@
 //
 // Alt telles først bare i nettleseren (fl-draape-tall). Det som sendes:
 //   1. Har eleven laget en kode, sendes et sammendrag uten navn. Læreren henter det på laerer/siste-draape (js/draape-klasse.js).
-//   2. For alle sendes antall forsøk per brett, som legges rett til en sum. Åpner læreren brett med ?aapne=, telles ingenting i summen.
+//   2. For alle sendes antall forsøk per brett, som legges rett til en sum. Åpner læreren brett med en kode, telles ingenting i summen.
 // Formatet på sammendraget står i lagData og leses av les() i js/draape-klasse.js. Endres det, må v økes og begge filene endres.
 (function () {
   "use strict";

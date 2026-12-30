@@ -60,10 +60,11 @@ export async function nettleser() {
 }
 // Sender sidene fra repoet (adresser uten .html, som på fysikklab.no) og Supabase-kallene til PGlite.
 // Objekter (ikke lister) sendes som jsonb, og parametere som heter noe i UUID, som uuid (som i Supabase).
+// valg.adr: en annen adresse enn ADR, når siden ikke skal tro at den kjører på din egen maskin.
 // valg.mangler(): gir 404 som når SQL-en ikke er kjørt i Supabase.
 const UUID = new Set(["p_hemmelig", "p_elev"]);
 export async function rute(ctx, db, valg = {}) {
-  await ctx.route("http://localhost:8765/**", async (route) => {
+  await ctx.route((valg.adr || ADR) + "/**", async (route) => {
     const u = new URL(route.request().url()); let sti = ROT + decodeURIComponent(u.pathname);
     if (sti.endsWith("/")) sti += "index.html";
     if (!fs.existsSync(sti) && fs.existsSync(sti + ".html")) sti += ".html";

@@ -38,7 +38,15 @@ with
     ('draape-klasse.sql', 'fl_draape_send(text,uuid,jsonb)', 'da5ab10ae1c4989ece95125c025d0d2a', true),
     ('draape-klasse.sql', 'fl_draape_slett(text,uuid)', '0f069c08d253ef938bfb0e941cbe3875', true),
     ('draape-klasse.sql', 'fl_draape_tell(jsonb)', 'f8b7ede66aacc4d0c3f6f18be7d8bbd3', true),
-    ('draape-klasse.sql', 'fl_draape_vansker()', '032d20d70c0022feeb8ff21260f34c22', true)
+    ('draape-klasse.sql', 'fl_draape_vansker()', '032d20d70c0022feeb8ff21260f34c22', true),
+    ('draape-nokkel.sql', 'fl_draape_fasit_hent(text)', 'a0d859e471ec70508b3fbf890ac05f81', true),
+    ('draape-nokkel.sql', 'fl_draape_fasit_lagre(text,text)', '0e086a99c99b915756c373d551e838ac', true),
+    ('draape-nokkel.sql', 'fl_draape_inn(text)', '0dd924739dc20af3c15095026e3e516d', true),
+    ('draape-nokkel.sql', 'fl_draape_kode(text)', '4eec500066b0d0f2320fd467adedbdf1', true),
+    ('draape-nokkel.sql', 'fl_draape_kode_lag(text,text,integer)', '5b12ee3f2726ced762900ae26c94106d', true),
+    ('draape-nokkel.sql', 'fl_draape_kode_slett(text,text)', 'a78195e59aabb953e3819da0b8f5181a', true),
+    ('draape-nokkel.sql', 'fl_draape_kodene(text)', '88a5fc56eaa5d557f5ae6ef94d9a7a63', true),
+    ('draape-nokkel.sql', 'fl_draape_laerer_ok(text)', '71e85abb62489ea9598659cd4f2b0070', false)
   ),
   tabeller(fil, tabell, kolonner) as (values
     ('avstemning.sql', 'fl_deltakere', 'elev,kom,okt_id'),
@@ -50,7 +58,10 @@ with
     ('draape.sql', 'fl_draape_brett', 'beryktet,hemmelig,id,laget'),
     ('draape.sql', 'fl_draape_forsok', 'brett,elev,klart,sist'),
     ('draape-klasse.sql', 'fl_draape_elever', 'data,hemmelig,kode,laget,sist'),
-    ('draape-klasse.sql', 'fl_draape_vanskegrad', 'brett,elever,elever_klart,forsok,klart')
+    ('draape-klasse.sql', 'fl_draape_vanskegrad', 'brett,elever,elever_klart,forsok,klart'),
+    ('draape-nokkel.sql', 'fl_draape_fasit', 'endret,id,tekst'),
+    ('draape-nokkel.sql', 'fl_draape_koder', 'aapne,kode,laget,til'),
+    ('draape-nokkel.sql', 'fl_draape_laerer', 'hash,laget')
   ),
   funn as (
     select f.fil, f.signatur as navn, p.oid is not null as finnes,
@@ -68,7 +79,7 @@ with
     where to_regclass('public.fl_treff_runder') is not null and not exists (select 1 from pg_constraint
       where conrelid = to_regclass('public.fl_treff_runder') and conname = 'fl_treff_runder_bane_check' and pg_get_constraintdef(oid) like '%straling%')
   )
-select fil, case fil when 'avstemning.sql' then 'Avstemning i klassen' when 'meldinger.sql' then 'Meld fra om feil' when 'arsplan.sql' then 'Lagrede årsplaner' when 'spill.sql' then 'Konkurranser og topplister' when 'draape.sql' then 'Beryktede brett i Siste dråpe' when 'draape-klasse.sql' then 'Klasseoversikten i Siste dråpe' end as brukes_til,
+select fil, case fil when 'avstemning.sql' then 'Avstemning i klassen' when 'meldinger.sql' then 'Meld fra om feil' when 'arsplan.sql' then 'Lagrede årsplaner' when 'spill.sql' then 'Konkurranser og topplister' when 'draape.sql' then 'Beryktede brett i Siste dråpe' when 'draape-klasse.sql' then 'Klasseoversikten i Siste dråpe' when 'draape-nokkel.sql' then 'Lærernøkkel, fasit og koder i Siste dråpe' end as brukes_til,
   case when count(feil) = 0 then 'OK' when not bool_or(finnes) then 'MANGLER' else 'KJØR PÅ NYTT' end as status,
   case when bool_or(finnes) then coalesce(string_agg(feil, '; ' order by feil), '') else 'fila er ikke kjørt' end as detaljer
 from funn group by fil order by fil;

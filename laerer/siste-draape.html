@@ -104,10 +104,27 @@
 
         <div class="tekst opplegg dk-bred">
           <h2>Brett og tema</h2>
-          <p>Vanligvis åpner elevene verdenene selv, ved å samle stjerner og løse oppgaver. Vil du bruke et bestemt brett i timen, krysser du av her og gir elevene lenken. Brettene er da åpne til de lukker siden, og de trenger ikke å kjøpe utstyr. Det de klarer, blir lagret. Tida er et anslag for to elever som regner sammen og skal lande for første gang.</p>
-          <p class="dk-rad dk-lenkerad"><label for="dk-lenke">Lenke</label> <input id="dk-lenke" class="dk-adresse" readonly placeholder="Kryss av for brett i tabellen"> <button type="button" class="knapp liten" id="dk-kopi-lenke">Kopier</button></p>
+          <p>Vanligvis åpner elevene verdenene selv, ved å samle stjerner og løse oppgaver. Vil du bruke et bestemt brett i timen, kan du krysse av her og lage en lenke til elevene. Da er brettene åpne for dem som har lenken, helt til den går ut, og de trenger ikke å kjøpe utstyr. Det de klarer, blir lagret. Tida er et anslag for to elever som regner sammen og skal lande for første gang.</p>
+          <form id="dk-inn" class="dk-rad">
+            <label for="dk-nokkel">Lærernøkkel</label> <input id="dk-nokkel" type="password" class="dk-adresse" autocomplete="off" spellcheck="false">
+            <label><input type="checkbox" id="dk-husk"> Husk meg på denne maskinen</label>
+            <button class="knapp liten">Logg inn</button>
+            <span class="dempet">Bare den som har nøkkelen, kan lage lenker som åpner brett. Bruk ikke «Husk meg» på en maskin andre også bruker.</span>
+          </form>
+          <p id="dk-inn-svar" role="status"></p>
+          <div id="dk-inne" hidden>
+            <p class="dk-rad">Du er logget inn. <a id="dk-alt" href="../spill/siste-draape?aapne=alt">Åpne spillet med alt åpent og fasit</a> <button type="button" class="knapp lys liten" id="dk-ut">Logg ut</button></p>
+            <p class="dk-rad" id="dk-annet">Kryss av for brett i tabellen nedenfor. Du kan også åpne <label><input type="checkbox" value="krana"> krana</label> <label><input type="checkbox" value="motor"> motorrommet</label> <label><input type="checkbox" value="lab"> laboratoriet</label> <label><input type="checkbox" value="frie"> frie oppdrag</label> <label><input type="checkbox" value="uke"> ukens oppdrag</label> <label><input type="checkbox" value="alt"> hele spillet</label></p>
+            <div class="dk-rad dk-lenkerad">
+              <span id="dk-valgt">Kryss av for det du vil åpne.</span>
+              <label for="dk-varer">Varer</label> <select id="dk-varer"><option value="1">ut dagen</option><option value="8" selected>én uke</option><option value="31">en måned</option><option value="200">200 dager</option></select>
+              <button type="button" class="knapp liten" id="dk-lag" disabled>Lag lenke</button>
+              <input id="dk-lenke" class="dk-adresse" readonly aria-label="Lenken til elevene" placeholder="Lenken kommer her"> <button type="button" class="knapp liten" id="dk-kopi-lenke" disabled>Kopier</button>
+            </div>
+            <h3>Lenker som virker nå</h3>
+            <ul id="dk-lenkene" class="dk-liste"></ul>
+          </div>
           <div class="tabell-ramme" tabindex="0" role="region" aria-label="Brett og tema"><table id="dk-verdener" class="dk-tabell"><thead><tr><th scope="col">Brett</th><th scope="col">Fysikken</th><th scope="col">Temaside</th><th scope="col">Tid</th><th scope="col">Utstyr</th></tr></thead></table></div>
-          <p>Andre lenker: <code>?aapne=alt</code> åpner alt, <code>?aapne=krana</code> åpner løftene i krana, <code>?aapne=motor</code> motorrommet, <code>?aapne=lab</code> laboratoriet, <code>?aapne=frie</code> frie oppdrag og <code>?aapne=uke</code> ukens oppdrag. Flere kan stå etter hverandre med komma mellom.</p>
         </div>
 
         <div class="tekst opplegg">
@@ -142,13 +159,13 @@
             <li>5 minutter: Vis brettet på tavla. Hvilke krefter virker, og hva er bevart? La elevene diskutere før noen flyr.</li>
             <li>20 minutter: Elevene løser brettet i par. De som blir ferdige, tar regneprøven, som får nye tall i hvert forsøk.</li>
             <li>10 minutter: To par viser hvordan de regnet. Se i klasseoversikten hvilke steg som var vanskelige.</li>
-            <li>10 minutter: Alle prøver <strong>frie oppdrag</strong>, og ser hvor mange de klarer på rad. De åpnes når Månen er klar, eller når du legger til <code>,frie</code> i lenken.</li>
+            <li>10 minutter: Alle prøver <strong>frie oppdrag</strong>, og ser hvor mange de klarer på rad. De åpnes når Månen er klar, eller når du krysser av for dem i lenken.</li>
           </ol>
           <h3>Over tid</h3>
           <ul>
             <li><strong>Ukens oppdrag</strong> har de samme tallene for alle. Det passer som en fast start på uka, der elevene sammenlikner resultatene.</li>
             <li><strong>Dagens trening</strong> er tre korte oppgaver fra temaene eleven har åpnet. Det er grei repetisjon når noen er tidlig ferdig.</li>
-            <li>I <strong>brettbyggeren</strong> lager elevene egne brett til hverandre. Luft, vind, felt, is, last, stjernelys og kjelke åpnes når eleven har klart brettet elementet hører til, men alle kan fly brett fra andre. Med <code>?aapne=alt</code> er alle elementene åpne. Be dem regne ut løsningen før de deler lenken.</li>
+            <li>I <strong>brettbyggeren</strong> lager elevene egne brett til hverandre. Luft, vind, felt, is, last, stjernelys og kjelke åpnes når eleven har klart brettet elementet hører til, men alle kan fly brett fra andre. Åpner du hele spillet med en lenke, er alle elementene åpne. Be dem regne ut løsningen før de deler lenken.</li>
           </ul>
           <h2>Greit å vite</h2>
           <ul>
@@ -189,6 +206,7 @@
   <script src="../js/spill/draape-fysikk.js"></script>
   <script src="../js/spill/draape-lager.js"></script>
   <script src="../js/jk-api.js"></script>
+  <script src="../js/spill/draape-nokkel.js"></script>
   <script src="../js/draape-klasse.js"></script>
 </body>
 </html>

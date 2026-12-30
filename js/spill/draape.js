@@ -1,7 +1,7 @@
 // Siste dråpe (fysikklab.no/spill/siste-draape): spilløkka, menyen, styringen og fysikkpausen.
 // Fysikken og banene er i draape-fysikk.js, tegningen i draape-tegning.js, reglene for opplåsing og krystaller i draape-lager.js, kartet og
 // rommene i draape-kart.js, krana i draape-krana.js, og hangaren, loggboka og oppgaveøktene i draape-hangar.js. Beste forsøk lagres bare i nettleseren, men kan flyttes med lagringskoden.
-(() => {
+DRAAPE_NOKKEL.start((tilgang) => {   // tilgang: det læreren har åpnet (se draape-nokkel.js)
   const D = DRAAPE, { SKIP, BANER } = D, { $, komma, hent, lagre } = Sim;
   const app = $("rs"), el = $("rs-lerret"), T = DRAAPE_TEGNING.lag(el), LAGER = "fl-draape", rolig = matchMedia("(prefers-reduced-motion: reduce)").matches;
   let beste = hent(LAGER, {});   // { baneid: { st: [bool, bool, bool], t, brukt, kry, spor: [t, x, y, vinkel, …] } }
@@ -12,9 +12,9 @@
   let spor = [], logg = null, linjal = null, akk = 0, slutttid = 0, krasjer = 0, bom = 0, bomPaa = "", tegnet = false;
   let plan = [], valgt = 0, kjores = false, fri = 0, styrt = false;   // flyplanen (se under), og hvor lenge skipet har fløyet uten program siden forrige steg
   const trykk = { venstre: false, hoyre: false, gass: false }, slipp = () => { for (const k in trykk) trykk[k] = false; };
-  // Lenken fra læreren: ?aapne=alt, eller id-ene til verdener og brett med komma mellom. Gjelder bare til siden lukkes.
-  const aapnet = (new URLSearchParams(location.search).get("aapne") || "").toLowerCase().split(",").filter((x) => x === "alt" || x === "krana" || ["uke", "motor", "lab", "frie"].includes(x) || DRAAPE_LAGER.KRAN.some((k) => k.id === x) || DRAAPE_LAGER.VERDEN[x]?.okter || BANER.some((b) => b.id === x));
-  const H = DRAAPE_HANGAR.lag({ velg: (b) => velg(b), T, BANER, beste, aapnet, lagreBeste: () => lagre(LAGER, beste), sett: (m) => sett(m), meny: () => meny(), skip: () => gaa("skip"), intro: () => intro(), film: (n) => film(n), oppgave: (mal, hva) => DE.oppgave(mal, hva) }), R = H.regler;
+  // Det læreren har åpnet: alt, eller id-ene til verdener og brett med komma mellom. Gjelder bare til siden lukkes.
+  const aapnet = tilgang.aapne.toLowerCase().split(",").filter((x) => x === "alt" || x === "krana" || ["uke", "motor", "lab", "frie"].includes(x) || DRAAPE_LAGER.KRAN.some((k) => k.id === x) || DRAAPE_LAGER.VERDEN[x]?.okter || BANER.some((b) => b.id === x));
+  const H = DRAAPE_HANGAR.lag({ velg: (b) => velg(b), T, BANER, beste, aapnet, tilgang, lagreBeste: () => lagre(LAGER, beste), sett: (m) => sett(m), meny: () => meny(), skip: () => gaa("skip"), intro: () => intro(), film: (n) => film(n), oppgave: (mal, hva) => DE.oppgave(mal, hva) }), R = H.regler;
   const DE = DRAAPE_DELING.lag({ R, beste, h: H.h, BANER, KRAN: DRAAPE_LAGER.KRAN, aapnet, idag: () => DRAAPE_LAGER.idag(), sett: (m) => sett(m), ut: (forste) => (forste ? begynn() : meny()) });   // tellingen, og koden til læreren
   const radius = () => Math.hypot(s.x, s.y + D.TYNGDEPUNKT);   // avstanden til sentrum av planeten
   const antall = (st) => (st || []).filter(Boolean).length;
@@ -555,4 +555,4 @@
   if ((delt && !deltBane) || (deltV && !nyVerden)) { $("rs-status").insertAdjacentHTML("beforeend", `<span class="rs-aapnet" id="rs-delt-feil">Lenken er ødelagt. Be om å få den på nytt.</span>`); }
   if (Object.keys(BR.M).length) setTimeout(() => BR.oppdater(), 1500);   // er noen av brettene til eleven blitt beryktet siden sist?
   requestAnimationFrame(bilde);
-})();
+});

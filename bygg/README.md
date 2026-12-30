@@ -73,6 +73,17 @@ Sidene `sim/3d-*.html` bygges fra `kilder/sim/3d-*.html`. Lerretet har `data-m3=
 
 **Fagfilmene er skjult for tiden** (fra 30.12.2026), mens de blir gått gjennom. `SYNLIGE` øverst i `bygg/filmer.py` er bryteren: Sett den til `True` og bygg, så kommer filmene, lenkene og nyhetene tilbake overalt. Mens de er skjult, ligger alle samlet på `laerer/filmer`, som ikke er lenket til fra noe sted. Avsnittene med filmene ligger i `kilder/filmer/`, og sidene har `<!-- film:NAVN -->` der de skal stå. Testen er `tester/filmer-nettleser.mjs`. Filmene i Siste dråpe og klippene i `film/klipp/` vises som før.
 
+### Lærernøkkelen i Siste dråpe
+
+På nettsiden åpner `?aapne=…` bare brett for den som er logget inn med lærernøkkelen på `laerer/siste-draape`. På localhost virker det som før. Elevene får lenker med kode (`?kode=…`), som læreren lager på samme side, og som går ut av seg selv. Fasiten ligger i Supabase og sendes bare ut sammen med riktig nøkkel. Verken nøkkelen eller fasiten skal inn i repoet.
+
+1. Kjør `supabase/draape-nokkel.sql` i SQL Editor i Supabase.
+2. `python3 bygg/laerernokkel.py ny` lager nøkkelen, legger den i nøkkelringen på Mac-en og kopierer en SQL-linje. Kjør linja i SQL Editor.
+3. `python3 bygg/laerernokkel.py fasit` laster opp fasiten. Gjør det på nytt når den er endret.
+4. `python3 bygg/laerernokkel.py kopier` kopierer nøkkelen, så den kan limes inn på lærersiden.
+
+Er nøkkelen kommet på avveie, lager du en ny på samme måte (punkt 2). Da slutter den gamle å virke. Lenkene elevene har fått, virker fortsatt.
+
 Filmen om spillet på `laerer/siste-draape` (`film/draape-spillet.mp4`) er opptak fra spillet. Kommandoene står øverst i `blender/spillet_film.py`. Den trenger ikke Blender, og kan tas opp på nytt når spillet endres.
 
 Filmene ligger i `film/`. Bildene fra Blender og lydfilene skal ikke inn i repoet. Knappene for språk og kapitler styres av `js/film.js`.
