@@ -41,8 +41,8 @@ def buk(s, L=5200): return s.lampe((-5, 0, -11.9), (-5, 0, -30), L, 9, (1, .60, 
 def lasta(o):
     s = ny(); s.stjerner(2600, seed=9, str_=1.15); g = gr(s); H = nordlys(s, g, 0, .3, False, 1.0); lys_i(H, .22); plate_paa(s, g); d = gr(s); fl, li = fart_opp(s, d, .8); maane(s, (-70, 460, -215), 250, 3); buk(s); sollys(s, 2.6, .5)
     def sett(t):
-        i = t - o.fra; u = 1 - (1 - klem(i / (o.varighet + 1.5))) ** 1.7; p = Vector((27 - 30 * u, -34 + 31 * u, -66 + 36 * u)); d.location = p; d.rotation_euler = (math.radians(-10 * (1 - u)), math.radians(-24 * (1 - u)), math.radians(-14)); flammer(fl, li, t, .95 - .55 * u)
-        k = i / o.varighet; s.se((44 - 14 * k, -92 + 8 * k, -52 + 8 * k), (6 - 6 * k, 0, -32 + 12 * k), 32); s.merker = {}
+        i = t - o.fra; u = 1 - (1 - klem(i / (o.varighet + 1.5))) ** 1.7; p = Vector((27 - 30 * u, -34 + 31 * u, -59 + 29 * u)); d.location = p; d.rotation_euler = (math.radians(-10 * (1 - u)), math.radians(-24 * (1 - u)), math.radians(-14)); flammer(fl, li, t, .95 - .55 * u)
+        k = i / o.varighet; s.se((44 - 14 * k, -92 + 8 * k, -52 + 8 * k), (6 - 6 * k, 0, -37 + 17 * k), 32); s.merker = {}
     return s, sett
 def ombord(o):
     s = ny(); s.stjerner(2600, seed=9, str_=1.15); g = gr(s); H = nordlys(s, g, 0, 1, False, 1.0, hver=True); lys_i(H, .1); plate_paa(s, g); d = gr(s); fart_opp(s, d, 0); maane(s, (-110, 460, -235), 230, 3); L = buk(s); sollys(s, 1.7, .55); v = sorted(H["hver"], key=lambda q: q[0]); T = np.linspace(o.varighet - 4.4, o.varighet - 1.4, len(v))
@@ -56,7 +56,7 @@ def trekk(i, T0):
     """Hvor kraftig motoren brenner: to host, og så for fullt fra T0."""
     a = max(0, 1 - abs(i - T0 + 3.0) / .28) * .45; b = max(0, 1 - abs(i - T0 + 1.4) / .36) * .65; return max(a, b, 1.15 * mellom(i, T0, T0 + .25) - .15 * mellom(i, T0 + .25, T0 + 1.0))
 def tenning(o):
-    s = ny(); s.stjerner(2600, seed=4, str_=1.15); g = gr(s, (0, 0, 0), (0, 0, 0)); H = nordlys(s, g, 1, 1); plate_paa(s, g); maane(s, (110, 600, -215), 235, 5); sollys(s, 1.6, .5); T0 = o.varighet - 2.7; kjerner = [q for q in g.children if q.type == "MESH" and len(q.data.vertices) and abs(q.location.x) < 1e-6 and all(-47.6 < v.co.x + q.location.x < -47.3 for v in q.data.vertices)]
+    s = ny(); s.stjerner(2600, seed=4, str_=1.15); g = gr(s, (0, 0, 0), (0, 0, 0)); H = nordlys(s, g, 1, 1); plate_paa(s, g); maane(s, (110, 600, -215), 235, 5); sollys(s, 1.6, .5); T0 = 4.75; kjerner = [q for q in g.children if q.type == "MESH" and len(q.data.vertices) and abs(q.location.x) < 1e-6 and all(-47.6 < v.co.x + q.location.x < -47.3 for v in q.data.vertices)]
     ly = []
     for y, z in ((-5, -6), (-5, 6), (5, -6), (5, 6)): d = bpy.data.lights.new("m", "POINT"); d.color = (.35, .65, 1); d.shadow_soft_size = 1.5; q = s.nytt("m", d); q.location = (-58, y, z); ly.append(d)
     def sett(t):
@@ -66,7 +66,7 @@ def tenning(o):
 def flyr(o):
     s = ny(); s.stjerner(3000, seed=33, str_=1.15); g = gr(s); H = nordlys(s, g, 1, 1); plate_paa(s, g); m = maane(s, (50, 560, -190), 215, 3); sollys(s, 3.4, .45)
     def sett(t):
-        i = t - o.fra; x = -118 + 9 * i + 3.4 * i * i; g.location = (x, 0, 0); g.rotation_euler = (math.radians(5), math.radians(-3), 0); brenn(H, t, 1); a = mellom(i, 0, 4.5); s.se((26, -104 + 10 * a, -20), (x * .80 - 2, 0, 4), 30 + 6 * mellom(i, 4, o.varighet)); s.merker = {}
+        i = t - o.fra; x = -118 + 9 * i + 3.4 * i * i; g.location = (x, 0, 0); g.rotation_euler = (math.radians(5), math.radians(-3), 0); brenn(H, t, 1); a = mellom(i, 0, 4.5); s.se((26, -104 + 10 * a, -20), (x * .80 - 2, 0, 4 + 8 * mellom(i, 3.8, 6.0)), 30 + 6 * mellom(i, 4, o.varighet)); s.merker = {}
     return s, sett
 def natt(o):
     s = ny((.0008, .0013, .0045)); s.stjerner(2600, seed=9, str_=1.25); g = gr(s, (0, 0, 0), (2, 0, 6)); H = nordlys(s, g, 1, .2, hver=True); lys_i(H, .12); [setattr(e, "default_value", 3.0 if k >= len(H["hver"]) - 6 else .03) for k, (x, e) in enumerate(H["hver"])]; sollys(s, .75, .38); me = s.stoff((.5, .54, .66), .85, .3)
@@ -78,7 +78,7 @@ def natt(o):
 def ordet(o):
     s = ny((.0008, .0013, .0045)); s.stjerner(3600, seed=21, str_=1.2); r = Vector((.35, 1, .10)).normalized(); g = gr(s); g.rotation_mode = "QUATERNION"; g.rotation_quaternion = r.to_track_quat("X", "Z"); H = nordlys(s, g, 1, .5); lys_i(H, .5); hoy = r.cross(Vector((0, 0, 1))).normalized(); opp = hoy.cross(r); M = r * 3400 + hoy * 420 + opp * 260; s.lampe((-300, -200, 160), (0, 0, 0), .9, .01, (.80, .88, 1), True); a = Glod(s, SORLYS[0], 9); b = Glod(s, SORLYS[2], 8)
     def sett(t):
-        i = t - o.fra; u = myk(i / o.varighet); p = sum(math.exp(-((i - 1.7 - .62 * k) / .16) ** 2) for k in range(3)); svart = 1 - mellom(i, o.varighet - 1.1, o.varighet - .1); g.location = r * 90 + hoy * (-46) + opp * (-16); a.sett(M, 70 + 70 * p, (2.0 + 9.0 * p) * svart); b.sett(M * 1.02, 380 + 200 * p, (.03 + .09 * p) * svart); brenn(H, t, .9)
+        i = t - o.fra; u = myk(i / o.varighet); p = sum(math.exp(-((i - 1.7 - .62 * k) / .16) ** 2) for k in range(3)); svart = 1 - mellom(i, o.varighet - 1.1, o.varighet - .1); g.location = r * 90 + hoy * (-46) + opp * (-16); a.sett(M, 70 + 70 * p, (1.6 + 4.0 * p) * svart); b.sett(M * 1.02, 380 + 200 * p, (.02 + .035 * p) * svart); brenn(H, t, .9)
         s.se(-r * (60 - 95 * u) + opp * (14 - 4 * u) + hoy * (-6 * (1 - u)), r * 1000 + hoy * (30 + 80 * u) + opp * (30 + 40 * u), 32 + 6 * u); s.merker = {}
     return s, sett
 OPPTAK = [(n, n, f) for n, f in (("sveis", sveis), ("lasta", lasta), ("ombord", ombord), ("tenning", tenning), ("flyr", flyr), ("natt", natt), ("ordet", ordet))]

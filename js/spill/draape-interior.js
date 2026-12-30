@@ -57,14 +57,21 @@
   }
   const vegg = (c, omr) => { const [a, b, y0, y1] = omr; fyll(c, overgang(c, 0, y1, 0, y0, "#0d1530", "#1b2650", "#2c3969"), a, y0, b - a, y1 - y0); plater(c, omr); slitt(c, omr); };
   // Hallen der krana står. felt er det løftet bruker, og omr er alt som synes på skjermen.
+  // Bakgrunnene fra Blender (film/spill/hangar.webp og kran.webp, laget med bygg/blender/spill_rom.py). Er bildet ikke lastet, males veggen her.
+  function foto(c, id, [a, b, y0, y1], x, y, B, H) {
+    const f = window.DRAAPE_LANDSKAP.foto(id); if (!f) return false;
+    fyll(c, "#0a1226", a, y0, b - a, y1 - y0); c.save(); c.imageSmoothingQuality = "high"; c.translate(x, y + H); c.scale(1, -1); c.drawImage(f, 0, 0, B, H); c.restore(); return true;
+  }
   function hall(c, flekk, omr, [x0, x1, y0, y1], nr) {
+    const hel = omr[3] - omr[2]; if (foto(c, "kran", omr, (x0 + x1 - 2.6 * hel) / 2, omr[2], 2.6 * hel, hel)) return;
     const [a, b] = omr, H = y1 - y0; vegg(c, omr); ror(c, a, b, y0 + H * 0.36, 0.22); ror(c, a, b, y0 + H * 0.36 - 0.62, 0.13, ["#6e4e48", "#46323a", "#1c1626"]);
     for (const m of [0.24, 0.66]) vindu(c, flekk, x0 + (x1 - x0) * m, y0 + H * 0.6, H * 0.13, nr * 2 + (m > 0.5), m > 0.5 !== nr % 2 > 0);
     for (const m of [0.1, 0.5, 0.9]) lampe(c, x0 + (x1 - x0) * m, omr[3] - 0.7, y0, 5); c.fillStyle = overgang(c, 0, y0 + H * 0.3, 0, y0, "rgb(3 6 20 / 0)", "rgb(3 6 20 / .42)"); c.fillRect(a, omr[2], b - a, y0 + H * 0.3 - omr[2]);
   }
   // Hangaren: porten ut mot rommet, hyller på sidene og plassen Dråpen står på. b er halve bredden som synes.
   function hangar(c, flekk, b) {
-    const omr = [-b, b, -3, 25]; vegg(c, omr); ror(c, -b, b, 22.9, 0.3); ror(c, -b, b, 22, 0.16, ["#6e4e48", "#46323a", "#1c1626"]);
+    const omr = [-b, b, -3, 25]; if (foto(c, "hangar", omr, -32, -2, 64, 26)) return;
+    vegg(c, omr); ror(c, -b, b, 22.9, 0.3); ror(c, -b, b, 22, 0.16, ["#6e4e48", "#46323a", "#1c1626"]);
     const port = (m) => { const x = 10.2 + m, u = 20.4 + m, n = 4.4 - m, k = 3.2 + m * 0.4; c.beginPath(); for (const [p, q] of [[-x + k, u], [x - k, u], [x, u - k], [x, n], [-x, n], [-x, u - k]]) c.lineTo(p, q); c.closePath(); };
     port(1.15); c.fillStyle = "rgb(2 5 18 / .5)"; c.fill(); port(0.9); c.fillStyle = overgang(c, -9, 21, 9, 4, "#8593c2", "#46537f", "#1c2546"); c.fill(); port(0.32); c.fillStyle = "#0b1024"; c.fill(); c.save(); port(0); c.clip(); utsikt(c, flekk, 0, 12.4, 10.5, 3, [8.4, 5, 5.6], 0.5, 0.55);
     c.strokeStyle = "rgb(110 200 255 / .5)"; c.lineWidth = 0.5; port(0); c.stroke(); c.globalCompositeOperation = "lighter"; c.fillStyle = overgang(c, 0, 4.4, 0, 9, "rgb(90 170 255 / .2)", "rgb(90 170 255 / 0)"); c.fillRect(-12, 4, 24, 6); c.restore();
@@ -95,7 +102,7 @@
     plate(d) { fyll(d, "#3a4778", 0, 0, 8, 10); d.translate(0, 10); d.scale(1, -1); plater(d, [0, 8, 0, 10]); },
   }, bilder = {}, monster = new WeakMap();
   function flisen(c, id, x, y, b, h) {   // fyller et rektangel med flisa
-    if (!bilder[id]) { const k = (bilder[id] = document.createElement("canvas")); k.width = 8 * 32; k.height = 10 * 32; const d = k.getContext("2d"); d.scale(32, 32); FLIS[id](d); }
+    if (!bilder[id]) { const k = (bilder[id] = document.createElement("canvas")); k.width = 8 * 32; k.height = 10 * 32; const d = k.getContext("2d"); d.scale(32, 32); FLIS[id](d); d.setTransform(1, 0, 0, 1, 0, 0); d.globalCompositeOperation = "color"; d.globalAlpha = 0.75; fyll(d, "#2f4c74", 0, 0, k.width, k.height); d.globalCompositeOperation = "source-over"; d.globalAlpha = id === "plate" ? 0.38 : 0.12; fyll(d, "#0a1424", 0, 0, k.width, k.height); }   // samme stålblå som veggen fra Blender
     let m = monster.get(c); if (!m) monster.set(c, (m = {})); m[id] ||= c.createPattern(bilder[id], "repeat"); c.save(); c.beginPath(); c.rect(x, y, b, h); c.clip(); c.translate(0, y + h); c.scale(1 / 32, -1 / 32); c.fillStyle = m[id]; c.fillRect(x * 32, 0, b * 32, h * 32); c.restore();
   }
   function gulv(c, x0, x1, y, dyp = 40) {

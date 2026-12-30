@@ -109,7 +109,7 @@
     }
     // Hallen er et ferdig bilde for hvert løft. Kameraet står stille, så det males bare på nytt når løftet eller skjermen endres.
     function hall(felt) {
-      iMeter(); const [a, y1] = T.tilBane(0, 0), [b, y0] = T.tilBane(T.b, T.h); bakgrunn(c, [id, T.kam.x, T.kam.y, T.kam.h, T.forskyv, s.p.x].join(), (d) => { I.hall(d, flekk, [a, b, y0, y1], felt, +id.slice(4)); FAST[id]?.(d, s.p, felt); });
+      iMeter(); const [a, y1] = T.tilBane(0, 0), [b, y0] = T.tilBane(T.b, T.h); bakgrunn(c, [id, T.kam.x, T.kam.y, T.kam.h, T.forskyv, s.p.x, !!window.DRAAPE_LANDSKAP.foto("kran")].join(), (d) => { I.hall(d, flekk, [a, b, y0, y1], felt, +id.slice(4)); FAST[id]?.(d, s.p, felt); });
     }
     function vaier(x0, y0, x1, y1, farge = "#dbe3fa") { strek("#0b1024", 0.2, [x0, y0], [x1, y1]); strek(farge, 0.11, [x0, y0], [x1, y1]); }
     function last(hva, x, y, a = 0) { c.save(); c.translate(x, y); c.rotate(a); I.last(c, flekk, hva, T.tid); c.restore(); }   // midten i (x, y), dreid med vinkelen a

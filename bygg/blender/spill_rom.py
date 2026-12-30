@@ -1,6 +1,6 @@
 """Rommene i Siste dråpe som er laget i Blender: motorrommet, prøvehylla i laboratoriet og de elleve forsøkene. Legges i film/spill/ som WebP av spill_rom.sh.
 
-  /Applications/Blender.app/Contents/MacOS/Blender -b --factory-startup -P bygg/blender/spill_rom.py -- UTMAPPE [motor,hylle,maanen,gruva,…]
+  /Applications/Blender.app/Contents/MacOS/Blender -b --factory-startup -P bygg/blender/spill_rom.py -- UTMAPPE [motor,hylle,hangar,kran,maanen,gruva,…]
 
 Alt som beveger seg, tegnes av spillet oppå bildene (js/spill/draape-motor.js og draape-lab.js). Merkene (s.merker) blir til punkter i bildet, så
 tegningen treffer. Motorrommet og hylla rendres både med og uten delene, og spillet setter sammen det eleven har funnet. SNAR=1 gir små prøvebilder."""
@@ -247,4 +247,4 @@ def kran():
     lys_ = s.lys_stoff((.85, .93, 1), 5)
     for x in (-17.8, -9, 0, 9, 17.8): s.boks((2.6, .5, .25), (x, -.4, 19.3), s.svart, .05); s.boks((2.3, .4, .08), (x, -.4, 19.14), lys_, .02); s.lampe((x, -.8, 19.0), (x, Y + .3, 9), 330, 1.6, (.80, .89, 1))
     s.lampe((0, -40, 14), (0, 0, 9), 1500, 18, (.42, .55, 1)); s.lampe((0, -6, -2), (0, Y, 5), 260, 9, (1, .62, .30)); s.ta(f"{ut}/kran")
-for h in hva or ["motor", "hylle"] + REKKE: {"motor": motor, "hylle": hylle, "hangar": hangar, "kran": kran}.get(h, lambda h=h: forsok(h))(); print("FERDIG", h, flush=True)
+for h in hva or ["motor", "hylle", "hangar", "kran"] + REKKE: {"motor": motor, "hylle": hylle, "hangar": hangar, "kran": kran}.get(h, lambda h=h: forsok(h))(); print("FERDIG", h, flush=True)

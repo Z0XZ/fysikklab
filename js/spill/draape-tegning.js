@@ -462,7 +462,7 @@
     // Hangaren: Dråpen henger i krana foran porten ut mot rommet (bakgrunnen er i draape-interior.js). Flammen brenner svakt når flamme er sann.
     t.hangar = (brenn) => {
       if (!t.b) return; const I = window.DRAAPE_INTERIOR; t.kam = { x: 0, y: 11.5, h: 25 }; let g; iMeter();
-      (t.hangarbilde ||= I.fast())(c, "hangar" + t.forskyv, (d) => I.hangar(d, flekk, Math.max(X(0), t.b - X(0)) / k() + 1));
+      (t.hangarbilde ||= I.fast())(c, "hangar" + t.forskyv + !!L.foto("hangar"), (d) => I.hangar(d, flekk, Math.max(X(0), t.b - X(0)) / k() + 1));
       c.globalCompositeOperation = "lighter"; c.globalAlpha = 0.28; c.drawImage(flekk("120 160 255"), -9, 2, 18, 18); if (brenn) { c.globalAlpha = 0.5; c.drawImage(flekk(flamme()[0]), -9, -3, 18, 11); } c.globalAlpha = 1; c.globalCompositeOperation = "source-over";
       const y = 9.5 + 0.12 * Math.sin(t.tid * 1.3); c.strokeStyle = "#0b1024"; c.lineWidth = 0.35; for (const m of [-1, 1]) { c.beginPath(); c.moveTo(m * 1.9, y + 5); c.lineTo(m * 0.7, 21.6); c.stroke(); } c.strokeStyle = "#8c9ac6"; c.lineWidth = 0.15; for (const m of [-1, 1]) { c.beginPath(); c.moveTo(m * 1.9, y + 5); c.lineTo(m * 0.7, 21.6); c.stroke(); } c.fillStyle = "#0b1024"; c.fillRect(-0.36, 21, 0.72, 5); c.fillStyle = "#6d7ba9"; c.fillRect(-0.24, 21, 0.48, 5); I.vogn(c, 0, 21.6);
       skip(0, y, 0, brenn ? "vis" : false); skjerm(); g = c.createRadialGradient(t.b / 2, t.h / 2, t.h * 0.4, t.b / 2, t.h / 2, Math.hypot(t.b, t.h) * 0.6); g.addColorStop(0, "rgb(2 4 14 / 0)"); g.addColorStop(1, "rgb(2 4 14 / .7)"); c.fillStyle = g; c.fillRect(0, 0, t.b, t.h);

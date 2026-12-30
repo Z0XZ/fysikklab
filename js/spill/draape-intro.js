@@ -1,7 +1,7 @@
 // Siste dråpe: introen som spilles første gang noen åpner spillet, avslutningen når Nordlys er reparert (HJEM), og tegningen av moderskipet Nordlys.
 // Fire scener på én tidslinje: reisen, treffet, Dråpen kobler fra, og månen. Den siste scenen er det første brettet, så spillet begynner der introen slutter.
 // En ny scene er en ny linje i SCENER og en gren i tegn(). HJEM er slutten på Fysikk 1 og SORLYS slutten på Fysikk 2.
-// Introfilmen (film/draape-intro.mp4, laget med bygg/blender/film_intro.py) vises i stedet for de tre første scenene, og sluttfilmen (film/draape-sorlys.mp4, film_sorlys.py) i stedet for scenene i SORLYS. Kommer den ikke fram, eller vil eleven ha lite bevegelse, brukes scenene her.
+// Introfilmen (film/draape-intro.mp4, laget med bygg/blender/film_intro.py) vises i stedet for de tre første scenene, «Nordlys flyr» (film/draape-hjem.mp4, film_hjem.py) i stedet for scenene i HJEM, og sluttfilmen (film/draape-sorlys.mp4, film_sorlys.py) i stedet for scenene i SORLYS. Kommer den ikke fram, eller vil eleven ha lite bevegelse, brukes scenene her.
 (function () {
   "use strict";
   const TAU = Math.PI * 2;
@@ -22,7 +22,7 @@
     { fra: 14.5, tekst: "Nå setter vi kursen hjem, to skip side om side. Dråpen flyr først. Takk for turen, pilot." },
   ];
   const TITTEL = new Map([[SCENER, "Siste <span>dråpe</span>"], [HJEM, "Nordlys <span>flyr!</span>"], [SORLYS, "Sørlys <span>svarer</span>"]]);
-  const VIDEO = new Map([[SCENER, ["draape-intro", "Animasjon: Romskipet Nordlys blir truffet av en meteoritt, og det lille landingsfartøyet Dråpen flyr mot månen. Teksten som leses, står i bildet."],], [SORLYS, ["draape-sorlys", "Animasjon: Lysene tennes i romskipet Sørlys. Mannskapene fra Sørlys og Nordlys møtes i rommet, og de to skipene flyr hjem sammen med Dråpen først. Teksten som leses, står i bildet."]]]);
+  const VIDEO = new Map([[SCENER, ["draape-intro", "Animasjon: Romskipet Nordlys blir truffet av en meteoritt, og det lille landingsfartøyet Dråpen flyr mot månen. Teksten som leses, står i bildet."],], [HJEM, ["draape-hjem", "Animasjon: Titanplata sveises fast på Nordlys, og Dråpen kommer om bord med det siste drivstoffet. Motoren tenner, og Nordlys flyr. Til slutt fanger radioen opp tre pip og ordet Sørlys. Teksten som leses, står i bildet."]], [SORLYS, ["draape-sorlys", "Animasjon: Lysene tennes i romskipet Sørlys. Mannskapene fra Sørlys og Nordlys møtes i rommet, og de to skipene flyr hjem sammen med Dråpen først. Teksten som leses, står i bildet."]]]);
   const mykt = (a, b, t) => { const u = Math.max(0, Math.min(1, (t - a) / (b - a))); return u * u * (3 - 2 * u); };
 
   // Nordlys sett fra siden, 100 m langt med nesa mot høyre og sentrum i (0, 0). Tegnes i meter med y oppover.

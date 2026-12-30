@@ -109,7 +109,7 @@ Kommandoene står øverst i hver fil. Når tidene endres, må også tidene på k
 | `ekvivalens` | `sim/ekvivalensprinsippet` | `film_ekvivalens.py` |
 | `energi` | `sim/berg-og-dal` | `film_energi.py`, `film_energi_tid.py` og `energi_fysikk.py` (regner ut bevegelsen) |
 | `intro` | `spill/siste-draape` (bare på norsk, `film/draape-intro.mp4`) | `film_intro.py`, og lyden i `film_lyd.py` |
-| `hjem` | `spill/siste-draape` («Nordlys flyr», slutten på Fysikk 1; bare manus og prøvebilder så langt) | `film_hjem.py` |
+| `hjem` | `spill/siste-draape` («Nordlys flyr», slutten på Fysikk 1, bare på norsk, `film/draape-hjem.mp4`) | `film_hjem.py`, og lyden i `film_lyd.py` |
 | `sorlys` | `spill/siste-draape` (sluttfilmen, bare på norsk, `film/draape-sorlys.mp4`) | `film_sorlys.py`, og lyden i `film_lyd.py` |
 
 `spill_bilder.py` lager bildene av Sørlys og den magnetiske planeten til brettet «Strøm til Sørlys» (`film/spill/`).

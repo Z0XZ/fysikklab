@@ -56,7 +56,7 @@ def jobb(a): im = lag(*a); return im.tobytes(), sorted(T.MANGLER)
 def lydspor(film, sp, ut):
     P = plan(film); x = np.zeros(round(varighet(film) * TAKT), np.float32)
     for q in P: w = wave.open(os.path.join(LYD, film, sp, q["navn"] + ".wav")); y = np.frombuffer(w.readframes(w.getnframes()), "<i2").astype(np.float32) / 32768; a = round((q["fra"] + q["start"]) * TAKT); y = y[:len(x) - a]; x[a:a + len(y)] += y
-    if film in SPILL: import film_lyd; x = (film_lyd.bland if film == "intro" else film_lyd.bland_sorlys)(x, P, TAKT)
+    if film in SPILL: import film_lyd; x = dict(intro=film_lyd.bland, hjem=film_lyd.bland_hjem, sorlys=film_lyd.bland_sorlys)[film](x, P, TAKT)
     kan = 1 if x.ndim == 1 else x.shape[1]
     with wave.open(ut, "wb") as w: w.setparams((kan, 2, TAKT, 0, "NONE", "")); w.writeframes((np.clip(x, -1, 1) * 32767).astype("<i2").tobytes())
 if __name__ == "__main__":
