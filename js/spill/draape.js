@@ -53,7 +53,7 @@
     T.forskyv = bredde();
     if (m !== "kjorer") { slipp(); medLyd((x) => x.motor(false)); }
     if (m !== "pause") linjal = null;
-    beskjed(m === "klar" && bane.prove ? `${bane.intro}\nTastene er av ${bane.fritt ? "på frie oppdrag" : "i regneprøven"}. Trykk F og regn ut.` : m === "klar" && !LA.steg ? (bane.verden !== "maanen" || bane.uke ? `${bane.intro}\n${bane.kun ? "Tastene er av på dette brettet. Trykk F og regn ut." : utenUtstyr() || TIPS[bane.program]}` : matchMedia("(pointer: coarse)").matches ? "Trykk på skjermen for å starte" : krasjer >= 2 ? "↑ gass   ·   Vanskelig? Trykk F og regn ut når motoren må starte" : "↑ gass   ·   ← → roter   ·   F stopper tida, så du kan regne") : "");
+    beskjed(m === "klar" && bane.prove ? `${bane.intro}\nTastene er av ${bane.fritt ? "på frie oppdrag" : "i regneprøven"}. Trykk F og regn ut.` : m === "klar" && !LA.steg ? (bane.verden !== "maanen" || bane.uke ? `${bane.intro}\n${bane.kun ? "Tastene er av på dette brettet. Trykk F og regn ut." : utenUtstyr() || TIPS[bane.program]}` : (beste[bane.id] || krasjer >= 2 ? "" : `${bane.intro}\n`) + (matchMedia("(pointer: coarse)").matches ? "Trykk på skjermen for å starte" : krasjer >= 2 ? "↑ gass   ·   Vanskelig? Trykk F og regn ut når motoren må starte" : "↑ gass   ·   ← → roter   ·   F stopper tida, så du kan regne")) : "");
     if (m === "klar" && !bane.prove && !LA.steg && ventende().length && !matchMedia("(pointer: coarse)").matches) beskjed(`${$("rs-beskjed").textContent}\nEnter kjører planen din igjen, og F åpner den.`);
     tegnet = false;
   }
@@ -113,7 +113,7 @@
     const r = kanProves() && !R.prove(bane.id) ? `<button type="button" class="rs-knapp lys" id="rs-til-prove">Ta regneprøven <kbd>N</kbd></button>` : "";
     const g = beste[bane.id], n = 3 - antall(g.st), k = 3 - g.kry; if (R.gull(bane.id)) return `<p class="rs-gull">Gullring! Du har alle stjernene og krystallene, og regneprøven er bestått.</p>`;
     if (R.solv(bane.id)) return `<p>Sølvring! Regneprøven gjør den til gull.</p>${r}`;
-    return `<p>Til gullringen mangler du ${[n && `${n} ${n > 1 ? "stjerner" : "stjerne"}`, k && `${k} ${k > 1 ? "krystaller" : "krystall"}`].filter(Boolean).join(" og ")}${R.prove(bane.id) ? "" : " og regneprøven"}.</p>${r}`;
+    return `<p>Til gullringen mangler du ${[n && `${n} ${n > 1 ? "stjerner" : "stjerne"}`, k && `${k} ${k > 1 ? "krystaller" : "krystall"}`, !R.prove(bane.id) && "regneprøven"].filter(Boolean).join(", ").replace(/, ([^,]*)$/, " og $1")}.</p>${r}`;
   }
   const kravTabell = () => {
     const v = s.nedslag?.vy, rad = (navn, x, krav, bra) => `<span>${navn}</span><b>${x}</b><span>${bra ? "✓" : "–"} ${krav}</span>`;
@@ -157,14 +157,16 @@
       if (bane.uke) for (const id of R.uker()) if (id !== bane.id) delete beste[id].spor;   // bare denne ukas flyging trengs til spøkelset
       lagre(LAGER, beste); const n = bane.uke ? 2 : 1, ok = (x) => (x ? "✓" : "–");
       topp = `<div class="rs-stjerner" role="img" aria-label="${antall(st)} av 3 stjerner">${st.map((x, i) => `<span class="${x ? "paa" : ""}" style="animation-delay:${0.15 + 0.22 * i}s">★</span>`).join("")}</div><h2>${ny && g ? "Ny rekord!" : antall(st) === 3 ? (bane.maal === "land" ? "Perfekt landing!" : "Perfekt!") : { land: "Landet!", lever: "Levert!", koble: "Koblet på!", ring: "Framme!", runde: "Én runde!", strom: "Sørlys har strøm!" }[bane.maal]}</h2>`
-        + `<div class="rs-krav"><span>Drivstoff</span><b>${komma(s.brukt, n)} s</b><span>${ok(st[1])} høyst ${komma(bane.krav.drivstoff, n)} s</span><span>Tid</span><b>${komma(s.t, n)} s</b><span>${ok(st[2])} høyst ${komma(bane.krav.tid, n)} s</span>${bane.uke ? `<span>Resultat</span><b>${komma(DRAAPE_LAGER.sumUke(s), 2)} s</b><span>${ny ? "gass + tid" : `best: ${komma(DRAAPE_LAGER.sumUke(g), 2)} s`}</span>` : `<span>Krystaller</span><b>${kry} av 3</b><span>${kry === 3 ? "✓ alle" : beste[bane.id].kry > kry ? `best: ${beste[bane.id].kry}` : "– høyst 3"}</span>`}</div>${bane.uke ? "" : gullring() + nyDrakt(ringer)}${bane.uke ? `<p>Lavest resultat er best. Alle har de samme tallene denne uka.</p><button type="button" class="rs-knapp lys" id="rs-del-uke">Kopier resultatet</button>` : ""}` + R.logg().filter((l) => !sider.includes(l.id)).map((l) => `<div class="rs-ny-logg"><h3>Ny side i loggboka: ${l.tittel}</h3><p>${l.tekst}</p>${l.id === "hjem" || l.id === "sorlys" ? `<button type="button" class="rs-knapp" id="rs-se-slutt">${l.id === "hjem" ? "Se Nordlys fly" : "Se sluttfilmen"}</button>` : ""}</div>`).join("");
+        + `<div class="rs-krav"><span>Drivstoff</span><b>${komma(s.brukt, n)} s</b><span>${ok(st[1])} høyst ${komma(bane.krav.drivstoff, n)} s</span><span>Tid</span><b>${komma(s.t, n)} s</b><span>${ok(st[2])} høyst ${komma(bane.krav.tid, n)} s</span>${bane.uke ? `<span>Resultat</span><b>${komma(DRAAPE_LAGER.sumUke(s), 2)} s</b><span>${ny ? "gass + tid" : `best: ${komma(DRAAPE_LAGER.sumUke(g), 2)} s`}</span>` : `<span>Krystaller</span><b>${kry} av 3</b><span>${kry === 3 ? "✓ alle" : beste[bane.id].kry > kry ? `best: ${beste[bane.id].kry}` : `– mangler ${3 - kry}`}</span>`}</div>${bane.uke ? "" : gullring() + nyDrakt(ringer)}${bane.uke ? `<p>Lavest resultat er best. Alle har de samme tallene denne uka.</p><button type="button" class="rs-knapp lys" id="rs-del-uke">Kopier resultatet</button>` : ""}` + R.logg().filter((l) => !sider.includes(l.id)).map((l) => `<div class="rs-ny-logg"><h3>Ny side i loggboka: ${l.tittel}</h3><p>${l.tekst}</p>${l.id === "hjem" || l.id === "sorlys" ? `<button type="button" class="rs-knapp" id="rs-se-slutt">${l.id === "hjem" ? "Se Nordlys fly" : "Se sluttfilmen"}</button>` : ""}</div>`).join("");
     } else { if (bane.egen) BY.krasj(bane.id); krasjer++; if (s.grunn !== "startplass") { T.smell(s); medLyd((x) => x.smell()); } topp = `<h2>${s.grunn === "strom" ? "For lite energi" : s.grunn === "startplass" ? "For kort" : "Krasj!"}</h2><p>${GRUNN[s.grunn](s.nedslag || {})}</p>${bane.fritt ? frittSvar(false) : bane.prove ? "<p>Neste forsøk får nye tall.</p>" : ""}`; }
     $("rs-slutt-innhold").innerHTML = topp + (greidd ? "" : tipsKort()); if ($("rs-del-uke")) $("rs-del-uke").onclick = () => { const g = beste[bane.id], t = `Siste dråpe, uke ${bane.uke}: ${[0, 1, 2].map((i) => (g.st[i] ? "★" : "☆")).join("")} ${komma(DRAAPE_LAGER.sumUke(g), 2)} s`; (navigator.clipboard?.writeText(t) || Promise.reject()).then(() => { $("rs-del-uke").textContent = "Kopiert"; }, () => { $("rs-del-uke").textContent = t; }); };
     if ($("rs-til-prove")) $("rs-til-prove").onclick = () => prov(bane.id);
     if ($("rs-til-bygg")) $("rs-til-bygg").onclick = () => bygg(bane.id);
     if ($("rs-ta-drakt")) $("rs-ta-drakt").onclick = (e) => { H.taPaa(e.target.dataset.id); e.target.textContent = "Dråpen har den på"; e.target.disabled = true; };
     if ($("rs-se-slutt")) $("rs-se-slutt").onclick = R.motte() ? sorlys : hjem; $("rs-graf-slutt").innerHTML = graf();
-    const n = etter(); $("rs-neste").hidden = !landet || !n; $("rs-igjen").classList.toggle("lys", landet && !!n); $("rs-igjen").firstChild.textContent = bane.fritt ? "Neste oppdrag " : IGJEN;
+    const n = etter(), tilKart = landet && !n && !bane.uke && !bane.prove && !bane.egen, videre = landet && (!!n || tilKart), maal = tilKart && R.nesteMaal();   // siste brett i en verden: vis veien videre på kartet
+    if (maal) $("rs-slutt-innhold").insertAdjacentHTML("beforeend", `<p class="rs-gull">${maal}</p>`);
+    $("rs-neste").hidden = !videre; $("rs-neste").firstChild.textContent = tilKart ? "Til kartet " : "Neste brett "; $("rs-til-meny").hidden = tilKart; $("rs-igjen").classList.toggle("lys", videre); $("rs-igjen").firstChild.textContent = bane.fritt ? "Neste oppdrag " : IGJEN;
     slutttid = performance.now(); sett("slutt");
   }
 
@@ -464,7 +466,7 @@
   const TAST = { ArrowLeft: "venstre", a: "venstre", ArrowRight: "hoyre", d: "hoyre", ArrowUp: "gass", w: "gass" }, navn = (e) => (e.key.length === 1 ? e.key.toLowerCase() : e.key);
   function bruk(t, ned) { if (bareRegning()) { if (ned && modus === "klar") pause(); return; } if (ned && (modus === "klar" || modus === "pause")) kjor(); trykk[t] = ned && modus === "kjorer"; }
   function etter() { if (bane.egen) return BY.neste(bane.id); if (bane.uke || bane.prove) return null; const b = BANER[BANER.indexOf(bane) + 1]; return b && !R.stengt(b) ? b : null; }   // det neste brettet, hvis det er åpent
-  const neste = () => { const b = etter(); if (b && b.egen) BY.gaaTil(b.id); if (b) velg(b); };
+  const neste = () => { const b = etter(); if (b && b.egen) BY.gaaTil(b.id); if (b) velg(b); else meny(); };
   document.addEventListener("keydown", (e) => {
     if (e.ctrlKey || e.metaKey || e.altKey) return;
     const k = navn(e), t = TAST[k], felt = e.target.closest?.("input:not([type=checkbox]), select"), paaKnapp = e.target.closest?.("button, a, summary, input");
@@ -483,7 +485,7 @@
     else if (k === "f") { if (!e.repeat) veksle(); }
     else if (k === "h") veksleFull();
     else if (k === "Enter" && !paaKnapp && modus === "klar" && !bane.prove && !LA.steg && ventende().length) { e.preventDefault(); kjorPlan(); }
-    else if (k === "Enter" && !paaKnapp && modus === "slutt" && !$("rs-slutt").hidden) { if ($("rs-neste").hidden) igjen(); else neste(); }
+    else if (k === "Enter" && !paaKnapp && modus === "slutt" && !$("rs-slutt").hidden) { e.preventDefault(); if ($("rs-neste").hidden) igjen(); else neste(); }
   });
   document.addEventListener("keyup", (e) => { if (modus === "krana") KR.tastOpp(navn(e)); const t = TAST[navn(e)]; if (t) trykk[t] = false; });
   document.addEventListener("visibilitychange", () => { if (document.hidden) { pause(); if (I.iFilm) $("rs-film-video").pause(); } });

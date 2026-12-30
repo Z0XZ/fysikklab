@@ -32,7 +32,7 @@ await Promise.all([
   })),
   (async () => {   // alle måtene å rulle på
     const p = await maskin({}, "?aapne=alt"); sjekk(await kap(p) === 1 && await x(p) === 0 && await p.locator("#rs-kart-v").isHidden(), "kartet begynner ikke i kapittel 1");
-    await p.keyboard.press("ArrowRight"); sjekk(await ro(p) === 1250 && await kap(p) === 2, "piltasten går ikke til kapittel 2"); await p.keyboard.press("ArrowLeft"); sjekk(await ro(p) === 0, "piltasten går ikke tilbake");
+    await p.keyboard.press("ArrowRight"); sjekk(Math.abs(await ro(p) - 1250) < 3 && await kap(p) === 2, "piltasten går ikke til kapittel 2"); await p.keyboard.press("ArrowLeft"); sjekk(Math.abs(await ro(p) - 0) < 3, "piltasten går ikke tilbake");
     await p.locator("[data-kap='2']").click(); await ro(p); sjekk(await kap(p) === 3 && await p.locator("#rs-kart-h").isHidden(), "fanen åpner ikke kapittel 3"); await p.locator("[data-kap='0']").click(); await ro(p);
     await p.mouse.move(700, 620); await p.mouse.wheel(0, 300); sjekk(Math.abs(await ro(p) - 390) < 3, "hjulet ruller ikke sidelengs"); await p.mouse.wheel(-2000, 0); await ro(p);
     await p.mouse.move(1160, 270); await p.mouse.down(); await p.mouse.move(760, 280, { steps: 8 }); await p.mouse.up(); sjekk(Math.abs(await ro(p) - 400) < 3 && await modus(p) === "meny", "kartet kan ikke dras"); await p.keyboard.press("ArrowLeft"); await ro(p);

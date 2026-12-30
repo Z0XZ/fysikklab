@@ -42,7 +42,7 @@ robots: noindex
     <ul id="dk-vansker"></ul>
 
     <h3>Elevene</h3>
-    <div class="dk-rad"><label for="dk-sorter">Sorter etter <select id="dk-sorter"><option value="navn">navn</option><option value="klart">brett klart</option><option value="tid">spilletid</option><option value="sist">sist spilt</option></select></label> <button type="button" class="knapp lys liten" id="dk-kopi-tabell">Kopier til Excel</button></div>
+    <div class="dk-rad"><label for="dk-sorter">Sorter etter <select id="dk-sorter"><option value="navn">navn</option><option value="klart">brett klart</option><option value="tid">spilletid</option><option value="sist">sist spilt</option><option value="fast">hvem som står fast</option></select></label> <button type="button" class="knapp lys liten" id="dk-kopi-tabell">Kopier til Excel</button></div>
     <div class="tabell-ramme" tabindex="0" role="region" aria-label="Elevene"><table class="dk-tabell"><thead><tr><th scope="col">Elev</th><th scope="col">Sist spilt</th><th scope="col">Spilletid</th><th scope="col">Siste 7 dager</th><th scope="col">Brett klart</th><th scope="col">Stjerner</th><th scope="col">Regneprøver</th><th scope="col">Økter</th><th scope="col">Står fast på</th></tr></thead><tbody id="dk-elever"></tbody></table></div>
 
     <h3>Elev for elev, brett for brett</h3>
@@ -76,14 +76,23 @@ robots: noindex
 
 <div class="tekst opplegg dk-bred">
   <h2>Brett og tema</h2>
-  <p>Vanligvis åpner elevene verdenene selv, ved å samle stjerner og løse oppgaver. Vil du bruke et bestemt brett i timen, krysser du av her og gir elevene lenken. Brettene er da åpne til de lukker siden, og de trenger ikke å kjøpe utstyr. Det de klarer, blir lagret.</p>
+  <p>Vanligvis åpner elevene verdenene selv, ved å samle stjerner og løse oppgaver. Vil du bruke et bestemt brett i timen, krysser du av her og gir elevene lenken. Brettene er da åpne til de lukker siden, og de trenger ikke å kjøpe utstyr. Det de klarer, blir lagret. Tida er et anslag for to elever som regner sammen og skal lande for første gang.</p>
   <p class="dk-rad dk-lenkerad"><label for="dk-lenke">Lenke</label> <input id="dk-lenke" class="dk-adresse" readonly placeholder="Kryss av for brett i tabellen"> <button type="button" class="knapp liten" id="dk-kopi-lenke">Kopier</button></p>
-  <div class="tabell-ramme" tabindex="0" role="region" aria-label="Brett og tema"><table id="dk-verdener" class="dk-tabell"><thead><tr><th scope="col">Brett</th><th scope="col">Fysikken</th><th scope="col">Temaside</th><th scope="col">Utstyr</th></tr></thead></table></div>
+  <div class="tabell-ramme" tabindex="0" role="region" aria-label="Brett og tema"><table id="dk-verdener" class="dk-tabell"><thead><tr><th scope="col">Brett</th><th scope="col">Fysikken</th><th scope="col">Temaside</th><th scope="col">Tid</th><th scope="col">Utstyr</th></tr></thead></table></div>
   <p>Andre lenker: <code>?aapne=alt</code> åpner alt, <code>?aapne=krana</code> åpner løftene i krana, <code>?aapne=motor</code> motorrommet, <code>?aapne=lab</code> laboratoriet, <code>?aapne=frie</code> frie oppdrag og <code>?aapne=uke</code> ukens oppdrag. Flere kan stå etter hverandre med komma mellom.</p>
 </div>
 
 <div class="tekst opplegg">
   <h2>Forslag til økter</h2>
+  <h3>45 minutter: Den første timen</h3>
+  <p>Elevene trenger PC med tastatur, penn og papir. Kalkulator ligger i spillet. Hodetelefoner er fint, men ikke nødvendig.</p>
+  <ol>
+    <li><strong>5 minutter:</strong> Gi elevene lenken til koden (øverst på siden). De trykker «Lag en kode», sender den til deg og ser introfilmen.</li>
+    <li><strong>10 minutter:</strong> Alle tar opplæringen på «Rett ned» og prøver å lande på følelsen.</li>
+    <li><strong>10 minutter:</strong> Stopp klassen. Tegn kreftene på skipet sammen, og la elevene regne ut hvor høyt over bakken motoren må starte. De skriver inn svaret og ser om skipet stopper ved bakken.</li>
+    <li><strong>15 minutter:</strong> Videre til «Over fjellet», to og to. Her må de bremse farten sidelengs mens skipet faller. De som blir ferdige, tar regneprøven på «Rett ned».</li>
+    <li><strong>5 minutter:</strong> Vis klasseoversikten med navnene skjult. Hvor mange landet, og hva var vanskeligst?</li>
+  </ol>
   <h3>15 minutter: Hvor sent kan du bremse?</h3>
   <ol>
     <li>Alle åpner spillet og tar opplæringen på «Rett ned». Den tar noen minutter.</li>

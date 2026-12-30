@@ -26,7 +26,7 @@
     }
     function visStatus() {
       const navn = o.aapnet.includes("alt") ? "alle brettene" : o.aapnet.map((x) => (x === "krana" ? "krana" : x === "uke" ? "ukens oppdrag" : x === "frie" ? "frie oppdrag" : x === "motor" ? "motorrommet" : x === "lab" ? "laboratoriet" : L.VERDEN[x]?.navn || L.KRAN.find((k) => k.id === x)?.navn) || o.BANER.find((b) => b.id === x).navn).join(", ");
-      $("rs-status").innerHTML = `<span class="rs-antall" id="rs-antall"></span><button type="button" class="rs-knapp" id="rs-til-hangar">Hangaren ${krystall(`${R.saldo()} å bruke`)}</button>`
+      $("rs-status").innerHTML = `<span class="rs-antall" id="rs-antall"></span><button type="button" class="rs-knapp${R.saldo() ? "" : " lys"}" id="rs-til-hangar">Hangaren ${krystall(`${R.saldo()} å bruke`)}</button>`
         + `<button type="button" class="rs-knapp lys" id="rs-til-trening"${R.oktIdag() ? " disabled" : ""}>${R.oktIdag() ? R.gjort() : `Dagens trening ${krystall("+" + L.LONN)}`}</button>${navn ? `<span class="rs-aapnet">Læreren har åpnet ${navn}. Det gjelder til du lukker siden.</span>` : R.nesteMaal() ? `<span class="rs-aapnet maal">${R.nesteMaal()}</span>` : ""}`;
       visAntall(null); $("rs-til-hangar").onclick = hangar; $("rs-til-trening").onclick = () => skole("");
     }

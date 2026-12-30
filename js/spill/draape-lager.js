@@ -90,7 +90,7 @@
   // ---------- Historien: én side i loggboka for hver verden der alle brettene er klart ----------
   const LOGG = [
     { id: "start", tittel: "Dag 1", tekst: "En meteoritt slo hull i Nordlys, og nesten alt drivstoffet lakk ut i rommet. Mannskapet er trygt, men skipet kommer ingen vei. Det eneste som kan fly, er det lille landingsfartøyet Dråpen. Det er du som er pilot. På månen under oss ligger et gammelt lager." },
-    { id: "maanen", tittel: "Månen", tekst: "Lageret var nesten tomt. Innerst sto en radio som fortsatt virket, og den fanget opp signaler fra fem steder. I Gruva, på Stormplaneten og på Romstasjonen finnes det vi trenger for å få Nordlys til å fly. De to andre signalene er svakere og kommer lenger utefra." },
+    { id: "maanen", tittel: "Månen", tekst: "Lageret var nesten tomt. Innerst sto en radio som fortsatt virket, og den fanget opp signaler fra flere steder. I Gruva, på Stormplaneten og på Romstasjonen finnes det vi trenger for å få Nordlys til å fly. De andre signalene er svakere og kommer lenger utefra." },
     { id: "gruva", tittel: "Gruva", tekst: "Plata du hentet, er av titan. Den dekker hullet i Nordlys med god margin. På baksiden har noen risset inn en pil og ordet «hjem». Ingen her om bord har gjort det." },
     { id: "stormen", tittel: "Stormplaneten", tekst: "I dalen, der det er vindstille, sto en værstasjon med en pumpe som passer til tanken vår. Loggen i stasjonen var ført hver dag i elleve år. Siste linje: «Fikk napp på radioen. Drar nå.»" },
     { id: "rommet", tittel: "Romstasjonen", tekst: "Modulene er på plass, og stasjonen har strøm igjen. Som takk fikk vi en ny tank. Den er tom, men den er tett. Stasjonen kjente igjen pila fra plata: Den er merket til et skip som het Sørlys." },
@@ -230,7 +230,7 @@
       const apne = VERDENER.filter((v) => v.id !== "ekstra" && egen(v.id)), b = apne.flatMap((v) => i(v.id)).find((q) => !R.stengt(q) && !beste[q.id] && !R.manglerUtstyr(q).length);
       if (b) return `Neste: Klar «${b.navn}»`;
       const o = apne.find((v) => v.okter && R.harOkt(v.id) && !R.oktHindring(v.id)); if (o) return `Neste: Ta økt ${gjort(o.id) + 1} på ${o.navn}, så åpner du ${R.oktGir(o.id)}`;
-      const ny = VERDENER.some((v) => v.okter && !egen(v.id)), n = R.stjernekrav() - R.stjerner(); if (ny) return n > 0 ? `${n} ${n > 1 ? "stjerner" : "stjerne"} til, så kan du åpne en ny verden. Fly et brett igjen, og regn ut når motoren må gå` : "Du kan åpne en ny verden. Velg en med hengelås";
+      const ny = VERDENER.some((v) => v.okter && !egen(v.id)), uten = VERDENER.filter((v) => v.okter && v.fag === "f1" && !egen(v.id) && !i(v.id).some((q) => R.manglerUtstyr(q).length)).map((v) => v.navn), n = R.stjernekrav() - R.stjerner(); if (ny) return n > 0 ? `${n} ${n > 1 ? "stjerner" : "stjerne"} til, så kan du åpne en ny verden. Fly et brett igjen, og regn ut når motoren må gå` : `Du kan åpne en ny verden. ${uten.length > 1 ? `${uten.slice(0, -1).join(", ")} og ${uten.at(-1)}` : uten[0] || "Velg en med hengelås"}${uten.length ? " krever ikke utstyr" : ""}`;
       const u = apne.flatMap((v) => i(v.id)).find((q) => !beste[q.id] && !R.stengt(q)); return u ? `«${u.navn}» krever utstyr fra hangaren` : "";
     };
     R.fullfor = (v) => { if (v) h.okter[v] = Math.min(okter(v), gjort(v) + 1); else { h.trening++; h.dag = idag(); } h.okt = null; };

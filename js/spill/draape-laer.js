@@ -4,7 +4,7 @@
   "use strict";
   // knapp: går videre når den trykkes. valg: et spørsmål der det første svaret er riktig. Uten dem går steget videre når eleven har gjort det (se draape.js).
   const STEG = {
-    maal: { tittel: "Målet", tekst: "Land trygt. På hvert brett kan du ta <b class=\"gul\">3 stjerner ★</b> og <b class=\"is\">3 krystaller ◆</b>. Stjernene åpner nye verdener. Krystallene kjøper utstyr du trenger senere. Du kan ta dem i hver sin runde, og har du alt, får brettet en sølvring. Regner du riktig med nye tall, blir den til gull.", knapp: "Jeg er klar" },
+    maal: { tittel: "Målet", tekst: "Land trygt. På hvert brett kan du ta <b class=\"gul\">3 stjerner ★</b> og <b class=\"is\">3 krystaller ◆</b>. Stjernene åpner nye verdener. Krystallene kjøper utstyr du trenger senere. Du kan ta dem i hver sin runde.", knapp: "Jeg er klar" },
     gass: { tittel: "Gi gass", tekst: "Hold <kbd>↑</kbd> i et halvt sekund for å starte motoren. Med <kbd>←</kbd> og <kbd>→</kbd> roterer du skipet.", mobil: "Trykk på skjermen for å starte. Hold så <b>Gass</b> i et halvt sekund. Med pilene roterer du skipet." },
     fart: { tittel: "Fartsgrensene", tekst: "Tida står stille. Se på boksen med farten øverst. Tallet er rødt når du er for rask til å lande. Hvor stor kan farten nedover høyst være når du lander?", valg: ["3 m/s", "10 m/s", "20 m/s"], feil: "Se etter «høyst» i boksen øverst." },
     regn: { tittel: "Du kan regne", tekst: "Du er tilbake i starten, og tida står stille. Du trenger ikke å gjette når motoren skal starte. Trykk på <b>Regn ut</b> til høyre, eller <kbd>F</kbd>." },
