@@ -3,7 +3,8 @@
 // Alt telles først bare i nettleseren (fl-draape-tall). Det som sendes:
 //   1. Har eleven laget en kode, sendes et sammendrag uten navn. Læreren henter det på laerer/siste-draape (js/draape-klasse.js).
 //   2. For alle sendes antall forsøk per brett, som legges rett til en sum. Åpner læreren brett med en kode, telles ingenting i summen.
-// Formatet på sammendraget står i lagData og leses av les() i js/draape-klasse.js. Endres det, må v økes og begge filene endres.
+// Formatet på sammendraget står i lagData og leses av les() i js/draape-klasse.js. Endres det, må v økes og begge filene endres. Et nytt felt som kan mangle, går bra uten.
+// inn er antall brett som er hentet inn med lagringskoden fra en annen maskin. Læreren trenger det for å forstå brett med stjerner, men uten forsøk.
 (function () {
   "use strict";
   const LAGER = "fl-draape-tall", TEGN = "ABCDEFGHJKMNPQRSTUVWXYZ23456789", DAGER = 60, PAUSE = 60;   // sekunder uten taster eller mus før tida slutter å telle
@@ -15,14 +16,14 @@
     const b = {}, antall = (st) => (st || []).filter(Boolean).length;
     for (const q of BANER) { const n = t.b[q.id], g = beste[q.id]; if (n || g) b[q.id] = [...[0, 1, 2, 3, 4, 5].map((i) => heltall(n?.[i])), antall(g?.st), g?.kry || 0, beste["ny-" + q.id] ? 1 : 0]; }
     const f = R.frie();
-    return { v: 1, b, m: t.m, sek: heltall(t.sek), dager: Object.fromEntries(Object.entries(t.dager).sort().slice(-DAGER).map(([d, n]) => [d, heltall(n)])), okter: h.okter, trening: h.trening, frie: [f.klart, Math.round(f.best)], kran: R.kranstjerner(), kranmaks: 3 * KRAN.length };
+    return { v: 1, b, m: t.m, sek: heltall(t.sek), dager: Object.fromEntries(Object.entries(t.dager).sort().slice(-DAGER).map(([d, n]) => [d, heltall(n)])), okter: h.okter, trening: h.trening, frie: [f.klart, Math.round(f.best)], kran: R.kranstjerner(), kranmaks: 3 * KRAN.length, ...(t.inn ? { inn: heltall(t.inn) } : {}) };
   }
 
   // o: { R, beste, h, BANER, KRAN, aapnet, sett(modus), ut(), idag() }
   function lag(o) {
     const { $, hent, lagre } = Sim, l = obj(hent(LAGER, null)), rpc = (n, d) => (typeof JK_API !== "undefined" ? JK_API.rpc(n, d) : Promise.reject(new Error("Får ikke kontakt med serveren.")));
     // b: { brett: [avsluttede forsøk, klart, sekunder, forsøk før det første klarte, prøver, beståtte prøver] }. m: { oppgavemal: [prøvd, bommet, løst] }. ko: det som skal legges til summen for alle.
-    const t = { b: obj(l.b), m: obj(l.m), sek: +l.sek || 0, dager: obj(l.dager), ko: obj(l.ko), kode: /^[A-HJ-KM-NP-Z2-9]{8}$/.test(l.kode) ? l.kode : "", hemmelig: l.hemmelig || "", endret: !!l.endret, sendt: +l.sendt || 0 };
+    const t = { b: obj(l.b), m: obj(l.m), sek: +l.sek || 0, dager: obj(l.dager), ko: obj(l.ko), inn: heltall(l.inn), kode: /^[A-HJ-KM-NP-Z2-9]{8}$/.test(l.kode) ? l.kode : "", hemmelig: l.hemmelig || "", endret: !!l.endret, sendt: +l.sendt || 0 };
     let sistRort = performance.now(), sistLagret = 0, sistForsok = -1e9, sender = false, forste = false;
     const skriv = () => { sistLagret = performance.now(); lagre(LAGER, t); };
     for (const e of ["pointerdown", "pointermove", "keydown", "wheel", "touchstart"]) addEventListener(e, () => { sistRort = performance.now(); }, { passive: true });
@@ -45,6 +46,9 @@
     }
     // Oppgavene i øktene. hva: 0 prøvd, 1 bommet, 2 løst
     function oppgave(mal, hva) { const n = (t.m[mal] = Array.isArray(t.m[mal]) ? t.m[mal] : [0, 0, 0]); n[hva]++; t.endret = true; skriv(); }
+
+    // Eleven har hentet inn n nye brett med lagringskoden
+    function hentet(n) { if (!n) return; t.inn += n; t.endret = true; skriv(); }
 
     async function send() {
       const d = lagData(t, o.R, o.beste, o.h, o.BANER, o.KRAN); t.endret = false;
@@ -70,7 +74,7 @@
         ? `<p>Gi denne koden til læreren din:</p><p class="rs-delekode" id="rs-delekode">${visKode(t.kode)}</p><div class="rs-rad"><button type="button" class="rs-knapp" data-d="kopier">Kopier koden</button><button type="button" class="rs-knapp lys" data-d="ut">${forste ? "Start spillet" : "Til kartet"}</button></div>
            <p class="rs-dempet">${t.sendt ? `Sist sendt ${new Date(t.sendt).toLocaleString("nb-NO", { day: "numeric", month: "long", hour: "2-digit", minute: "2-digit" })}. ` : ""}Tallene oppdateres av seg selv når du spiller, så du trenger bare å gi koden én gang. Bytter du maskin, lager du en ny kode der.</p>`
         : `<p>Du kan la læreren din se hvor langt du har kommet, så hen vet hva dere bør jobbe med. Det er frivillig.</p><div class="rs-rad"><button type="button" class="rs-knapp" data-d="lag"${venter ? " disabled" : ""}>Lag en kode</button><button type="button" class="rs-knapp lys" data-d="ut">${forste ? "Spill uten å dele" : "Til kartet"}</button></div>`;
-      e.innerHTML += `<p class="rs-leses" role="status">${svar}</p><h3>Dette ser læreren</h3><ul><li>hvilke brett du har prøvd og klart, og hvor mange forsøk og hvor lang tid du brukte</li><li>stjerner, krystaller og regneprøver</li><li>hvilke typer oppgaver du bommet på i øktene</li><li>hvor mye du har spilt hver dag</li></ul><p class="rs-dempet">Navnet ditt sendes ikke. Læreren må vite hvem som har hvilken kode, så gi den bare til læreren. Tallene slettes når du slutter å dele, eller når du ikke har spilt på 200 dager.</p>${t.kode ? `<button type="button" class="rs-lenke" data-d="slutt">Slutt å dele, og slett tallene</button>` : ""}`;
+      e.innerHTML += `<p class="rs-leses" role="status">${svar}</p><h3>Dette ser læreren</h3><ul><li>hvilke brett du har prøvd og klart, og hvor mange forsøk og hvor lang tid du brukte</li><li>stjerner, krystaller og regneprøver</li><li>hvilke typer oppgaver du bommet på i øktene</li><li>hvor mye du har spilt hver dag</li><li>hvor mange brett du har hentet inn med en lagringskode</li></ul><p class="rs-dempet">Navnet ditt sendes ikke. Læreren må vite hvem som har hvilken kode, så gi den bare til læreren. Tallene slettes når du slutter å dele, eller når du ikke har spilt på 200 dager.</p>${t.kode ? `<button type="button" class="rs-lenke" data-d="slutt">Slutt å dele, og slett tallene</button>` : ""}`;
     }
     function apne(foer) { forste = !!foer; svar = ""; o.sett("deling"); vis(); $("rs-deling").scrollTop = 0; $("rs-deling-tittel").focus({ preventScroll: true }); if (t.kode && t.endret) sendAlt(); }
     $("rs-deling").addEventListener("click", async (h) => {
@@ -87,7 +91,7 @@
       vis();
     });
     if (t.kode && t.endret || Object.keys(t.ko).length) setTimeout(sendAlt, 3000);
-    return { tikk, resultat, oppgave, apne, sendAlt, t, get kode() { return t.kode; } };
+    return { tikk, resultat, oppgave, hentet, apne, sendAlt, t, get kode() { return t.kode; } };
   }
   const API = { lag, lagData, visKode, TEGN };
   if (typeof module !== "undefined" && module.exports) module.exports = API; else window.DRAAPE_DELING = API;

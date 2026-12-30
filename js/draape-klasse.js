@@ -42,13 +42,24 @@
     for (const [id, n] of Object.entries(obj(d.m)).slice(0, 200)) if (/^[a-z]{1,8}\d{0,3}$/.test(id) && Array.isArray(n)) mal[id] = [tall(n[0]), tall(n[1]), tall(n[2])];
     for (const [dag, n] of Object.entries(obj(d.dager)).slice(0, 100)) if (/^\d{4}-\d\d-\d\d$/.test(dag)) dager[dag] = tall(n, 86400);
     const alle = Object.values(brett), t = Date.parse(sist);
-    return { brett, mal, dager, sek: tall(d.sek), okter: Object.values(obj(d.okter)).reduce((a, n) => a + tall(n, 9), 0) + tall(d.trening, 999), frie: tall(d.frie?.[0], 99999), sist: Number.isFinite(t) ? t : 0,
+    return { brett, mal, dager, sek: tall(d.sek), inn: tall(d.inn, 999), okter: Object.values(obj(d.okter)).reduce((a, n) => a + tall(n, 9), 0) + tall(d.trening, 999), frie: tall(d.frie?.[0], 99999), sist: Number.isFinite(t) ? t : 0,
       antall: alle.filter((x) => x.st).length, stjerner: alle.reduce((a, x) => a + x.st, 0), kry: alle.reduce((a, x) => a + x.kry, 0), prover: alle.filter((x) => x.prove).length };
   }
   const idag = (n = 0) => { const d = new Date(); d.setDate(d.getDate() - n); return L.idag(d); };
   const uka = (e) => Object.entries(e.dager).reduce((a, [d, n]) => a + (d > idag(7) ? n : 0), 0);
   // Brettet eleven står fast på: minst 5 forsøk uten å klare det. Er det flere, det med flest forsøk.
   const fast = (e) => ORDNET.filter((b) => e.brett[b.id] && !e.brett[b.id].st && e.brett[b.id].forsok >= 5).sort((a, b) => e.brett[b.id].forsok - e.brett[a.id].forsok)[0] || null;
+  // Tall det er verdt å spørre eleven om. Lagringen ligger hos eleven og kan endres, men det finnes også vanlige forklaringer, så dette er bare et hint.
+  //   uten:  stjerner på brett der spillet aldri har talt en landing. Hver landing telles, også med lenke fra læreren.
+  //   kode:  det samme, men brettene er hentet inn med lagringskoden. Vanlig når eleven har byttet maskin.
+  //   raskt: tre stjerner, og all tid på brettet (lesing, regning og alle forsøk) er knapt nok til flygingen. Tida er brettets tidskrav + 5 s, eller 15 s der brettet ikke har et slikt krav.
+  const MANGE = 3, KNAPT = (b) => (b.mek ? 15 : (b.krav0 || b.krav).tid + 5);
+  function uvanlig(e) {
+    const ut = [], uten = ORDNET.filter((b) => e.brett[b.id]?.st && !e.brett[b.id].klart), raskt = ORDNET.filter((b) => { const n = e.brett[b.id]; return n?.st === 3 && n.klart && n.foer && n.sek < KNAPT(b); });
+    if (raskt.length >= MANGE) ut.push({ type: "raskt", brett: raskt });
+    if (uten.length >= MANGE) ut.push({ type: e.inn >= uten.length ? "kode" : "uten", brett: uten, st: uten.reduce((a, b) => a + e.brett[b.id].st, 0) });
+    return ut;
+  }
   const median = (l) => { const s = [...l].sort((a, b) => a - b), n = s.length; return n ? (s[(n - 1) >> 1] + s[n >> 1]) / 2 : 0; };
   // Ett tall per brett for hele klassen. foer er forsøkene til og med det første som gikk bra. Elever som ikke har klart det, teller med alle forsøkene sine.
   function perBrett(elever, alle = {}) {
@@ -61,7 +72,7 @@
   function vanskeligst(elever, alle) { const n = elever.length < 8 ? 2 : 3; return perBrett(elever, alle).filter((r) => r.provd >= n && (r.klart < r.provd || r.forsok >= 4)).map((r) => ({ ...r, poeng: (1 - r.klart / r.provd) * 10 + Math.min(15, r.forsok) })).filter((r) => r.poeng >= 4).sort((a, b) => b.poeng - a.poeng).slice(0, 3); }
   function perMal(elever) { const ut = {}; for (const e of elever) for (const [id, n] of Object.entries(e.mal)) { const u = (ut[id] = ut[id] || { id, provd: 0, bom: 0, elever: 0 }); u.provd += n[0]; u.bom += Math.min(n[0], n[1]); if (n[0]) u.elever++; } return Object.values(ut).filter((u) => u.provd >= 3).sort((a, b) => b.bom / b.provd - a.bom / a.provd); }
 
-  const API = { OM, SIDE, ORDNET, lesListe, les, fast, perBrett, vanskeligst, perMal, median };
+  const API = { OM, SIDE, ORDNET, lesListe, les, fast, uvanlig, perBrett, vanskeligst, perMal, median };
   if (NODE) { module.exports = API; return; }
 
   // ---------- Siden ----------
@@ -99,6 +110,10 @@
     const fastTall = (e) => { const f = e.d && fast(e.d); return f ? e.d.brett[f.id].forsok : e.d ? 0 : -1; };
     const ord = { navn: (a, b) => navnet(a, a.i).localeCompare(navnet(b, b.i), "nb", { numeric: true }), klart: (a, b) => (b.d?.antall ?? -1) - (a.d?.antall ?? -1), tid: (a, b) => (b.d?.sek ?? -1) - (a.d?.sek ?? -1), sist: (a, b) => (b.d?.sist ?? 0) - (a.d?.sist ?? 0), fast: (a, b) => fastTall(b) - fastTall(a) }[sorter]; liste.sort(ord);
     $("dk-elever").innerHTML = liste.map((e) => { const d = e.d, f = d && fast(d); return `<tr><th scope="row">${esc(navnet(e, e.i))}</th>${d ? `<td>${d.sek || d.antall ? naar(d.sist) : "ikke ennå"}</td><td>${tid(d.sek)}</td><td>${tid(uka(d))}</td><td>${d.antall}</td><td>${d.stjerner}</td><td>${d.prover}</td><td>${d.okter}</td><td>${f ? `${esc(f.navn)} (${d.brett[f.id].forsok} forsøk)` : ""}</td>` : `<td colspan="8" class="dempet">${hentet ? "Fant ingen tall. Sjekk koden, eller be eleven lage en ny." : ""}</td>`}</tr>`; }).join("");
+    // Uvanlige tall. Lukket fra start, så det ikke havner på projektoren.
+    const rare = liste.map((e) => ({ e, u: e.d ? uvanlig(e.d) : [] })).filter((x) => x.u.length), navneliste = (l) => l.slice(0, 5).join(", ") + (l.length > 5 ? ` og ${l.length - 5} til` : "");
+    const FORKLAR = { raskt: (q, d) => `Tre stjerner på ${q.brett.length} brett der tida knapt rekker til flygingen: ${navneliste(q.brett.map((b) => `${b.navn} (${d.brett[b.id].sek} s)`))}.`, uten: (q) => `${q.st} stjerner på ${q.brett.length} brett der spillet ikke har talt noen landing: ${navneliste(q.brett.map((b) => b.navn))}.`, kode: (q) => `${q.brett.length} brett er hentet inn med en lagringskode: ${navneliste(q.brett.map((b) => b.navn))}.` };
+    $("dk-uvanlig").hidden = !rare.length; $("dk-uvanlig-antall").textContent = rare.length === 1 ? "1 elev" : `${rare.length} elever`; $("dk-uvanlig-liste").innerHTML = rare.map(({ e, u }) => `<li><strong>${esc(navnet(e, e.i))}</strong><ul>${u.map((q) => `<li>${esc(FORKLAR[q.type](q, e.d))}</li>`).join("")}</ul></li>`).join("");
     // Rutenettet: elever × brett
     const celle = (e, b) => { const n = e.d?.brett[b.id], hva = !n || (!n.forsok && !n.st) ? "ikke prøvd" : n.st ? `klart, ${n.st} av 3 stjerner${n.foer ? `, forsøk nr. ${n.foer}` : ""}${n.prove ? ", regneprøven bestått" : ""}` : `${n.forsok} forsøk, ikke klart`, k = !n || (!n.forsok && !n.st) ? "" : n.st ? "klart" : n.forsok >= 5 ? "fast" : "provd"; return `<td class="${k}" title="${esc(`${navnet(e, e.i)}, ${b.navn}: ${hva}`)}"><span aria-hidden="true">${k === "klart" ? `${n.st}★${n.prove ? "✓" : ""}` : k ? n.forsok : "·"}</span><span class="skjult-tekst">${hva}</span></td>`; };
     $("dk-rute").innerHTML = `<thead><tr><th scope="col">Elev</th>${ORDNET.map((b) => `<th scope="col"><span>${esc(b.navn)}</span></th>`).join("")}</tr></thead><tbody>${liste.map((e) => `<tr><th scope="row">${esc(navnet(e, e.i))}</th>${ORDNET.map((b) => celle(e, b)).join("")}</tr>`).join("")}</tbody>`;

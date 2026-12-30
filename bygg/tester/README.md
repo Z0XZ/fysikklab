@@ -53,7 +53,7 @@ Chrome ligger på standardplassen på Mac. På en annen maskin setter du stien m
 | `draape-kant-nettleser.mjs` | Siste dråpe i Chrome: å fly ut av hvert brett. Berget og lufta fortsetter, spillet sier fra, forsøket slutter ved grensa, og tom tank får en beskjed |
 | `draape-kart-nettleser.mjs` | Siste dråpe i Chrome: stjernekartet med kapitler på fem skjermstørrelser og mobil, rulling med piler, taster, hjul, mus og faner, og at kartet åpnes der eleven var sist |
 | `draape-forste-nettleser.mjs` | Siste dråpe for en ny elev: hvor man begynner, introtekstene på Månen, og veien videre når det siste brettet på Månen er klart |
-| `draape-deling.mjs` | Siste dråpe: tipsene, neste steg på kartet, `draape-klasse.sql`, koden eleven deler med læreren, og klasseoversikten på `laerer/siste-draape` |
+| `draape-deling.mjs` | Siste dråpe: tipsene, neste steg på kartet, `draape-klasse.sql`, koden eleven deler med læreren, klasseoversikten på `laerer/siste-draape` og «Uvanlige tall» |
 | `draape-nokkel.mjs` | Siste dråpe: lærernøkkelen, fasiten på serveren og lenkene med kode (`draape-nokkel.sql`, `laerernokkel.py`). Kjører på en liksomadresse som ikke er localhost, og sjekker at `?aapne=` ikke åpner noe uten nøkkelen, og at elever aldri får fasiten. `node draape-nokkel.mjs elev` eller `laerer` kjører den ene halvdelen. |
 | `draape-nettleser.mjs` | Siste dråpe i Chrome: taster, pause, regnestykker, brennprogram, landing, krasj, lagring og alle verdenene. |
 | `feilmetoder.mjs` | Vanlige feil gir minst 5 % avvik (0 poeng), og godkjente alternative metoder gir full pott. Nye brett bør få sine typiske feil i tabellen her. |

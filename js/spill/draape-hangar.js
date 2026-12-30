@@ -68,7 +68,7 @@
     $("rs-kopier").onclick = () => { const f = $("rs-kode"); f.select(); (navigator.clipboard?.writeText(f.value) || Promise.reject()).then(() => melding("Koden er kopiert. Lim den inn i et dokument eller en e-post til deg selv."), () => melding("Trykk Ctrl + C for å kopiere koden.")); };
     $("rs-kode-skjema").addEventListener("submit", (e) => {
       e.preventDefault(); const inn = L.lesKode($("rs-kode-inn").value, o.BANER); if (!inn.ok) { melding(inn.grunn); return; }
-      L.slaaSammen(o.beste, h, inn); lagreH(); o.lagreBeste(); prov = null; kle(); visLogg(); $("rs-kode-inn").value = ""; melding("Framgangen er hentet inn. Det beste fra begge maskinene er tatt vare på.");
+      const nye = o.BANER.filter((b) => inn.beste[b.id] && !o.beste[b.id]).length; L.slaaSammen(o.beste, h, inn); lagreH(); o.lagreBeste(); o.hentet?.(nye); prov = null; kle(); visLogg(); $("rs-kode-inn").value = ""; melding("Framgangen er hentet inn. Det beste fra begge maskinene er tatt vare på.");
     });
 
     // ---------- Øktene med oppgaver. v er verdenen som skal åpnes, eller "" for dagens trening ----------

@@ -14,7 +14,7 @@ DRAAPE_NOKKEL.start((tilgang) => {   // tilgang: det læreren har åpnet (se dra
   const trykk = { venstre: false, hoyre: false, gass: false }, slipp = () => { for (const k in trykk) trykk[k] = false; };
   // Det læreren har åpnet: alt, eller id-ene til verdener og brett med komma mellom. Gjelder bare til siden lukkes.
   const aapnet = tilgang.aapne.toLowerCase().split(",").filter((x) => x === "alt" || x === "krana" || ["uke", "motor", "lab", "frie"].includes(x) || DRAAPE_LAGER.KRAN.some((k) => k.id === x) || DRAAPE_LAGER.VERDEN[x]?.okter || BANER.some((b) => b.id === x));
-  const H = DRAAPE_HANGAR.lag({ velg: (b) => velg(b), T, BANER, beste, aapnet, tilgang, lagreBeste: () => lagre(LAGER, beste), sett: (m) => sett(m), meny: () => meny(), skip: () => gaa("skip"), intro: () => intro(), film: (n) => film(n), oppgave: (mal, hva) => DE.oppgave(mal, hva) }), R = H.regler;
+  const H = DRAAPE_HANGAR.lag({ velg: (b) => velg(b), T, BANER, beste, aapnet, tilgang, lagreBeste: () => lagre(LAGER, beste), sett: (m) => sett(m), meny: () => meny(), skip: () => gaa("skip"), intro: () => intro(), film: (n) => film(n), oppgave: (mal, hva) => DE.oppgave(mal, hva), hentet: (n) => DE.hentet(n) }), R = H.regler;
   const DE = DRAAPE_DELING.lag({ R, beste, h: H.h, BANER, KRAN: DRAAPE_LAGER.KRAN, aapnet, idag: () => DRAAPE_LAGER.idag(), sett: (m) => sett(m), ut: (forste) => (forste ? begynn() : meny()) });   // tellingen, og koden til læreren
   const radius = () => Math.hypot(s.x, s.y + D.TYNGDEPUNKT);   // avstanden til sentrum av planeten
   const antall = (st) => (st || []).filter(Boolean).length;

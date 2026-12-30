@@ -44,6 +44,16 @@ robots: noindex
     <h3>Elevene</h3>
     <div class="dk-rad"><label for="dk-sorter">Sorter etter <select id="dk-sorter"><option value="navn">navn</option><option value="klart">brett klart</option><option value="tid">spilletid</option><option value="sist">sist spilt</option><option value="fast">hvem som står fast</option></select></label> <button type="button" class="knapp lys liten" id="dk-kopi-tabell">Kopier til Excel</button></div>
     <div class="tabell-ramme" tabindex="0" role="region" aria-label="Elevene"><table class="dk-tabell"><thead><tr><th scope="col">Elev</th><th scope="col">Sist spilt</th><th scope="col">Spilletid</th><th scope="col">Siste 7 dager</th><th scope="col">Brett klart</th><th scope="col">Stjerner</th><th scope="col">Regneprøver</th><th scope="col">Økter</th><th scope="col">Står fast på</th></tr></thead><tbody id="dk-elever"></tbody></table></div>
+    <details id="dk-uvanlig" hidden><summary>Uvanlige tall: <span id="dk-uvanlig-antall"></span></summary>
+      <p>Her står tall det kan være verdt å spørre eleven om. De er ikke et bevis på juks.</p>
+      <ul id="dk-uvanlig-liste"></ul>
+      <p>Vanlige forklaringer:</p>
+      <ul>
+        <li><strong>Hentet inn med en lagringskode:</strong> Eleven har oftest byttet maskin. Koden kan også komme fra en annen elev.</li>
+        <li><strong>Svært kort tid:</strong> Eleven kan ha fått svarene av andre, eller regnet mens spillet lå bak et annet vindu. Den tida telles ikke.</li>
+        <li><strong>Ingen landing er talt:</strong> Lagringen i nettleseren kan være endret, eller eleven kan ha hatt spillet åpent i to faner samtidig.</li>
+      </ul>
+    </details>
 
     <h3>Elev for elev, brett for brett</h3>
     <p class="dk-forklaring"><span class="klart">2★</span> klart, med antall stjerner (✓ betyr at regneprøven også er bestått) <span class="provd">3</span> antall forsøk, ikke klart <span class="fast">7</span> fem forsøk eller mer, ikke klart</p>
@@ -68,7 +78,7 @@ robots: noindex
       <li>Elevene velger selv om de vil dele. Spillet sender ingen navn, og navnene du skriver her, lagres bare i denne nettleseren.</li>
       <li>På serveren ligger bare koden, tallene og tidspunktet. Den som har en kode, kan lese tallene til eleven, så ikke del lista med andre.</li>
       <li>Eleven kan slette tallene sine i spillet. Ellers slettes de når eleven ikke har spilt på 200 dager.</li>
-      <li>Tallene kommer fra nettleseren til eleven og kan endres av den som vil jukse. Bruk dem til å se hva dere bør jobbe med, ikke til vurdering.</li>
+      <li>Tallene kommer fra nettleseren til eleven og kan endres av den som vil jukse. Bruk dem til å se hva dere bør jobbe med, ikke til vurdering. Skiller noen tall seg ut, står det «Uvanlige tall» under elevlista. En elev som kan programmere, kan unngå det.</li>
       <li>En elev som bytter maskin, lager en ny kode der.</li>
     </ul>
   </details>
