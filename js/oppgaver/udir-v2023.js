@@ -74,7 +74,7 @@
     forklaring: "Avstanden mellom stjernene er 2r, mens baneradien er r: γm²/(2r)² = mv²/r. Det gir v² = γm/(4r)." });
   P.push({ sp: `En satellitt med fart <i>v</i> har høyden <i>h</i> over jordoverflata. Jordradien er <i>R</i>, og jordmassen er <i>M</i>. Farten <i>v</i> er parallell med jordoverflata og er gitt ved ${fm(`<i>v</i> = ${rot(br("3γ<i>M</i>", "<i>R</i> + <i>h</i>"))}`)}.<br>Hva er riktig?`,
     valg: ["Satellitten unnslipper jordas gravitasjonsfelt.", "Satellitten går i sirkelbane rundt jorda.", "Satellitten går i ellipsebane rundt jorda.", "Satellitten kolliderer med jorda."], riktig: 0, kap: KAP.grav,
-    forklaring: "Unnslippingsfarten i avstanden r = R + h er √(2γM/r). Satellitten har v² = 3γM/r > 2γM/r, så den mekaniske energien er positiv, og den unnslipper." });
+    forklaring: "Unnslipningsfarten i avstanden r = R + h er √(2γM/r). Satellitten har v² = 3γM/r > 2γM/r, så den mekaniske energien er positiv, og den unnslipper." });
   U.v2023_1 = P;
 })();
 

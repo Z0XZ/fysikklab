@@ -291,7 +291,7 @@
         feil: [[Math.sqrt(g * h), "Energibevaring gir ½mv² = mgh, så v = √(2gh)."]] },
       { nr: "b", sp: "Ta hensyn til at gravitasjonsfeltet er inhomogent, og bestem hvor stor fart gjenstanden treffer jordoverflata med.", symbol: "v", svar: v3b, enhet: "m/s", sif: 3, poeng: 2.5, kap: KAP.grav, godta: [871, 873],
         losning: ["Den potensielle energien i gravitasjonsfeltet er E<sub>p</sub> = −γMm/r. Energibevaring fra r = R + h til r = R:", "−γMm/(R + h) + 0 = −γMm/R + ½mv²", "v = √(2γM(1/R − 1/(R + h))) = √(2 · 6,67 · 10⁻¹¹ · 5,97 · 10²⁴ · (1/6,371 · 10⁶ − 1/6,410 · 10⁶)) m/s = 872 m/s."],
-        feil: [[Math.sqrt(2 * G * M / R), "Det er unnslippingsfarten. Gjenstanden starter i høyden h, så bruk 1/R − 1/(R + h)."]] },
+        feil: [[Math.sqrt(2 * G * M / R), "Det er unnslipningsfarten. Gjenstanden starter i høyden h, så bruk 1/R − 1/(R + h)."]] },
       { nr: "c", sp: "Kommenter sammenhengen mellom svarene på oppgave a og b.", forklar: true, poeng: 1, kap: KAP.grav,
         punkter: [["Svarene er nesten like, men b gir litt lavere fart", 0.5], ["Gravitasjonsfeltstyrken avtar med høyden. 39 km er lite sammenlignet med jordradien, så g endrer seg lite (omtrent 1 %), og konstant g er en god tilnærming", 0.5]],
         losning: ["Svarene er nesten like: 875 m/s med konstant g og 872 m/s med det inhomogene feltet.", "Gravitasjonsfeltstyrken avtar med avstanden fra sentrum. Oppe i 39 km høyde er den litt mindre enn 9,81 m/s², så gjenstanden får litt mindre fart når vi tar hensyn til det.", "Høyden er bare omtrent 0,6 % av jordradien, så g endrer seg bare med omtrent 1 % gjennom fallet. Da er konstant g en god tilnærming."] },

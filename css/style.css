@@ -208,6 +208,18 @@ html.har-fullskjerm.tavlemodus { font-size: max(125%, 2vh); }
 .fs-panel .sim-panel-del + .sim-panel-del { border-left: 0; border-top: 1px solid var(--rute); }
 /* Startknappen ligger fast nederst når panelet er lengre enn skjermen */
 .fs-panel > .fs-start { position: sticky; bottom: 0; z-index: 2; padding: .6rem 1rem .75rem; background: var(--flate); border-top: 1px solid var(--rute); }
+.fs-mer {
+  position: absolute; left: 50%; bottom: 100%; transform: translate(-50%, 45%); padding: .15rem .8rem .2rem; font: 600 .8125rem/1.3 var(--sans);
+  color: var(--blekk); background: var(--papir); border: 1px solid var(--rute-sterk); border-radius: 99px; cursor: pointer;
+}
+.fs-mer::after { content: " ↓"; } .fs-mer:hover { color: var(--papir); background: var(--blekk); border-color: var(--blekk); } .fs-mer[hidden] { display: none; }
+.fs-start:has(> .fs-mer:not([hidden]))::before { content: ""; position: absolute; inset: auto 0 100%; height: 2.6rem; pointer-events: none; background: linear-gradient(transparent, var(--flate) 70%); }
+/* Panelet får ikke plass i vinduet: mindre luft, så flere av kontrollene synes */
+.tett > .fs-panel .sim-tall { padding: .45rem 1rem; gap: .25rem .8rem; grid-template-columns: repeat(auto-fit, minmax(6.6rem, 1fr)); }
+.tett > .fs-panel .sim-tall dt { font-size: .72rem; line-height: 1.2; overflow-wrap: anywhere; } .tett > .fs-panel .sim-tall dd { font-size: .86rem; line-height: 1.25; }
+.tett > .fs-panel .sim-styring { padding: .5rem 1rem; gap: .45rem 1rem; } .tett > .fs-panel .sim-styring input[type="range"] { margin-top: .1rem; }
+.tett > .fs-panel .sim-styring select { margin-top: .15rem; padding-block: .2rem; }
+.tett > .fs-panel > .fs-start { padding: .45rem 1rem; gap: .35rem; } .tett > .fs-panel .knapp { padding: .3rem .75rem; font-size: .9rem; }
 .fs-lerret .graf-forklaring { padding-block: .4rem; }
 .fs-stabel.sim.fullskjerm { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); }
 .fs-stabel > .fs-panel { border-left: 0; border-top: 1px solid var(--rute); }

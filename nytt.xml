@@ -6,7 +6,14 @@
     <atom:link href="https://fysikklab.no/nytt.xml" rel="self" type="application/rss+xml"/>
     <description>Nye og forbedrede ressurser for fysikklærere på fysikklab.no</description>
     <language>nb</language>
-    <lastBuildDate>Wed, 30 Dec 2026 12:00:00 +0100</lastBuildDate>
+    <lastBuildDate>Thu, 31 Dec 2026 12:00:00 +0100</lastBuildDate>
+    <item>
+      <title>Forbedret: Flere kontroller synes på små skjermer</title>
+      <link>https://fysikklab.no/simuleringer</link>
+      <guid isPermaLink="false">fysikklab-nytt-2026-12-31-flere-kontroller-synes-pa-sma-skjermer</guid>
+      <pubDate>Thu, 31 Dec 2026 12:00:00 +0100</pubDate>
+      <description>&lt;p&gt;På PC-er med lav skjerm står tallene og kontrollene i simuleringene tettere, så flere av dem synes med en gang. Ligger det flere under startknappen, viser knappen «Flere valg» vei.&lt;/p&gt;&lt;ul&gt;&lt;li&gt;&lt;a href=&quot;https://fysikklab.no/simuleringer&quot;&gt;Simuleringer&lt;/a&gt;&lt;/li&gt;&lt;/ul&gt;</description>
+    </item>
     <item>
       <title>Forbedret: Filmene er tatt bort mens de blir kvalitetssikret</title>
       <link>https://fysikklab.no/simuleringer</link>
@@ -209,13 +216,6 @@
       <guid isPermaLink="false">fysikklab-nytt-2026-12-10-fysikkspill-med-toppliste</guid>
       <pubDate>Thu, 10 Dec 2026 12:00:00 +0100</pubDate>
       <description>&lt;p&gt;Spill der elevene regner ut svaret og ser det kjøres: Treff målet, Feltlabyrinten, Rett i bane og Berg-og-dal-banen, og Oppdrag med flere steg. Øvemodus gir nye tall hver gang. I konkurransen får eleven ett forsøk per brett. Se også «Fysikkspill i timen» på Til læreren.&lt;/p&gt;&lt;ul&gt;&lt;li&gt;&lt;a href=&quot;https://fysikklab.no/spill/&quot;&gt;Fysikkspill&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href=&quot;https://fysikklab.no/spill/treff-maalet&quot;&gt;Treff målet&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href=&quot;https://fysikklab.no/spill/feltlabyrinten&quot;&gt;Feltlabyrinten&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href=&quot;https://fysikklab.no/spill/rett-i-bane&quot;&gt;Rett i bane&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href=&quot;https://fysikklab.no/spill/berg-og-dalbane&quot;&gt;Berg-og-dal-banen&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href=&quot;https://fysikklab.no/spill/oppdrag&quot;&gt;Oppdrag&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href=&quot;https://fysikklab.no/laerer/&quot;&gt;Fysikkspill i timen&lt;/a&gt;&lt;/li&gt;&lt;/ul&gt;</description>
-    </item>
-    <item>
-      <title>Eksamensøving i Fysikk 2</title>
-      <link>https://fysikklab.no/oppgaver/eksamen</link>
-      <guid isPermaLink="false">fysikklab-nytt-2026-12-09-eksamensoving-i-fysikk-2</guid>
-      <pubDate>Wed, 09 Dec 2026 12:00:00 +0100</pubDate>
-      <description>&lt;p&gt;Udir-eksamenene V2023–V2026 med egne figurer og løsninger, og egne sammensatte oppgaver. Elevene vurderer seg selv etter løsningsforslaget.&lt;/p&gt;&lt;ul&gt;&lt;li&gt;&lt;a href=&quot;https://fysikklab.no/oppgaver/eksamen&quot;&gt;Eksamensøving&lt;/a&gt;&lt;/li&gt;&lt;/ul&gt;</description>
     </item>
   </channel>
 </rss>

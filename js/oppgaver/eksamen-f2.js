@@ -165,7 +165,7 @@
   } });
 
   mal({ id: "x2-fotoelektrisk-data", tittel: "Fotoelektrisk effekt: bestem Plancks konstant", eksamen: { del: 2, kap: [KAP.kvant], typer: ["data", "regning", "forklaring"], temaer: ["fotoelektrisk-effekt"] }, lag(r, K) {
-    const W = r.tall(1.5, 2.0, 2) * K.e;                         // løsrivingsarbeidet, i J
+    const W = r.tall(1.5, 2.0, 2) * K.e;                         // løsrivningsarbeidet, i J
     const lam = [365, 405, 436, 546, 578];                       // nm, linjer fra en kvikksølvlampe
     const U = lam.map((l) => Math.round(((K.h * K.c) / (l * 1e-9) - W) / K.e * stoy(r, 0.015) * 100) / 100);
     r.krev(U.every((u) => u > 0.05));
@@ -178,13 +178,13 @@
         { sp: "Forklar hvorfor stoppespenningen gir den største kinetiske energien til elektronene som blir slått løs.", forklar: true,
           punkter: ["Feltet bremser elektronene og gjør arbeidet −eU. Ved stoppespenningen når akkurat ingen elektroner fram, også de raskeste stoppes: eU = E<sub>k,maks</sub>"],
           losning: ["Spenningen gir et felt som bremser elektronene. Når spenningen er så stor at strømmen akkurat blir null, stoppes også de raskeste elektronene. Da har feltet gjort arbeidet eU på dem, så eU = E<sub>k,maks</sub>."] },
-        { sp: "Vis at U = (h/e)·f − W/e, der W er løsrivingsarbeidet. Hvilken graf bør du lage for å finne h?", forklar: true,
+        { sp: "Vis at U = (h/e)·f − W/e, der W er løsrivningsarbeidet. Hvilken graf bør du lage for å finne h?", forklar: true,
           punkter: ["Einsteins likning hf = W + E<sub>k,maks</sub> med E<sub>k,maks</sub> = eU gir U = (h/e)·f − W/e", "U som funksjon av frekvensen f = c/λ blir en rett linje med stigningstall h/e"],
           losning: ["Energien til et foton går til å løsrive elektronet og til kinetisk energi: hf = W + E<sub>k,maks</sub> = W + eU.", "Vi deler på e: U = (h/e)·f − W/e. Regner vi om bølgelengdene til frekvenser med f = c/λ og lager en graf med U som funksjon av f, blir det en rett linje med stigningstall h/e og konstantledd −W/e."] },
         { sp: "Bruk målingene til å bestemme Plancks konstant h.", symbol: "h", svar: h, enhet: "J s", sif: 2, poeng: 2,
           losning: [`Frekvensene er f = c/λ: ${f.map((x) => T(x, 3)).join(", ")} Hz`, `Lineær regresjon av U mot f gir U = ${T(a, 3)} V/Hz · f ${b < 0 ? "−" : "+"} ${T(Math.abs(b), 3)} V`, `h = e · stigningstallet = 1,60 · 10⁻¹⁹ C · ${T(a, 3)} V s = ${ME(h, 2, "J s")}`],
           feil: [[a, "Stigningstallet er h/e. Gang med e for å finne h."]] },
-        { sp: "Bestem løsrivingsarbeidet for metallet. Oppgi svaret i elektronvolt.", symbol: "W", svar: We, enhet: "eV", sif: 2, poeng: 1,
+        { sp: "Bestem løsrivningsarbeidet for metallet. Oppgi svaret i elektronvolt.", symbol: "W", svar: We, enhet: "eV", sif: 2, poeng: 1,
           losning: [`Konstantleddet er −W/e = ${T(b, 3)} V, så W = ${ME(We, 2, "eV")}`] },
         { sp: "Hva er den største bølgelengden som kan slå løs elektroner fra metallet?", symbol: "λ₀", svar: l0, enhet: "m", sif: 2, poeng: 1,
           losning: [`Grensefrekvensen er der U = 0: f₀ = (W/e)/(h/e) = ${T(f0, 3)} Hz`, `λ₀ = c/f₀ = ${ME(l0, 2, "m")}`] },
@@ -995,12 +995,12 @@
   mal({ id: "x1-fotoelektrisk", tittel: "Fotoner og fotoelektrisk effekt", eksamen: { del: 1, kap: [KAP.kvant], typer: ["regning", "forklaring"], temaer: ["fotoelektrisk-effekt"] }, lag(r) {
     const [lam, E] = r.velg([[310, 4.0], [413, 3.0], [496, 2.5], [620, 2.0]]), W = r.velg([1.5, 2.0, 2.5, 3.0].filter((w) => w < E - 0.2)), Ek = E - W;
     return {
-      tekst: `Lys med bølgelengden ${lam} nm treffer en metallplate. Løsrivingsarbeidet for metallet er ${String(W).replace(".", ",")} eV. Du kan bruke at hc = 1240 eV · nm.`,
+      tekst: `Lys med bølgelengden ${lam} nm treffer en metallplate. Løsrivningsarbeidet for metallet er ${String(W).replace(".", ",")} eV. Du kan bruke at hc = 1240 eV · nm.`,
       deler: [
         { sp: "Hvor stor energi har hvert foton?", symbol: "E", svar: E, enhet: "eV", sif: 2, poeng: 1,
           losning: [`E = hc/λ = 1240 eV · nm / ${lam} nm = ${ME(E, 2, "eV")}`], feil: [[lam / 1240, "E = hc/λ: del hc på bølgelengden."]] },
         { sp: "Hvor stor er den største kinetiske energien til elektronene som blir slått løs?", symbol: "E<sub>k</sub>", svar: Ek, enhet: "eV", sif: 2, poeng: 1,
-          losning: [`E<sub>k,maks</sub> = hf − W = ${T(E, 2)} eV − ${String(W).replace(".", ",")} eV = ${ME(Ek, 2, "eV")}`], feil: [[E + W, "Løsrivingsarbeidet går med til å slå løs elektronet: E<sub>k</sub> = hf − W."]] },
+          losning: [`E<sub>k,maks</sub> = hf − W = ${T(E, 2)} eV − ${String(W).replace(".", ",")} eV = ${ME(Ek, 2, "eV")}`], feil: [[E + W, "Løsrivningsarbeidet går med til å slå løs elektronet: E<sub>k</sub> = hf − W."]] },
         { sp: "Forklar to resultater fra forsøk med fotoelektrisk effekt som ikke kan forklares med at lys er bølger.", forklar: true,
           punkter: ["Det finnes en grensefrekvens: under den blir ingen elektroner slått løs, uansett hvor sterkt lyset er", "Den største kinetiske energien avhenger av frekvensen og ikke av intensiteten (og elektronene slås løs med en gang)"],
           losning: ["Med en bølgemodell skulle sterkt nok lys av alle frekvenser kunne slå løs elektroner. Men under grensefrekvensen skjer det ingenting, uansett intensitet.", "Med en bølgemodell skulle sterkere lys gitt raskere elektroner. Men den største kinetiske energien avhenger bare av frekvensen. Sterkere lys gir bare flere elektroner.", "Elektronene blir også slått løs med en gang, uten noen forsinkelse mens energien samles opp. Alt dette forklares med at lyset består av fotoner med energien hf."] },

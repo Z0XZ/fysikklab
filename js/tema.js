@@ -24,6 +24,9 @@
   }
 
   document.addEventListener("DOMContentLoaded", () => {
+    // Årstallet i bunnteksten følger kalenderen. Det som står i HTML-en, gjelder bare uten JavaScript.
+    const c = [...document.querySelectorAll("footer span")].find((e) => /^© \d{4}/.test(e.textContent)), aar = new Date().getFullYear();
+    if (c && aar > 2026) c.firstChild.data = c.firstChild.data.replace(/\d{4}/, aar);
     oppdaterKnapp();
     document.getElementById("tema-knapp").addEventListener("click", () => {
       const nytt = gjeldende() === "mork" ? "lys" : "mork";

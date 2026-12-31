@@ -52,7 +52,7 @@ const tlAar = (h) => (h.aar < 0 ? `${h.ca ? "ca. " : ""}${-h.aar} f.Kr.` : `${h.
     if (TL_MAKS - TL_MIN < 2 * halv) sentrum = (TL_MIN + TL_MAKS) / 2;
   }
   let startet = false;
-  function startVisning() { if (startet || !l.b) return; startet = true; ppa = (l.b - 60) / (2030 - 1530); sentrum = 1780; begrens(); }
+  function startVisning() { if (startet || !l.b) return; startet = true; ppa = l.b / 340; sentrum = 1835; begrens(); }   // 1665–2005: Newton til venstre, og alt fra 1900 til 1980 får plass
 
   // ---------- Tegning av tidslinjen ----------
   function steg(spenn) { for (const s of [1, 2, 5, 10, 20, 25, 50, 100, 200, 250, 500, 1000]) if (spenn / s <= 12) return s; return 2000; }
@@ -175,7 +175,7 @@ const tlAar = (h) => (h.aar < 0 ? `${h.ca ? "ca. " : ""}${-h.aar} f.Kr.` : `${h.
       : '<li class="tl-ingen">Ingen ressurser på fysikklab.no til denne hendelsen ennå.</li>';
     animStart = performance.now();
     const x = xAv(h.aar);
-    if (sentrer || x < 60 || x > l.b - 220) {
+    if (startet && (sentrer || x < 60 || x > l.b - 220)) {
       const fra = sentrum, til = h.aar + (l.b * 0.15) / ppa, t0 = performance.now();
       cancelAnimationFrame(glid);
       const gå = (n) => { const u = Math.min(1, (n - t0) / 350), e = u * (2 - u); sentrum = fra + (til - fra) * e; tegn(); if (u < 1) glid = requestAnimationFrame(gå); };
@@ -198,7 +198,7 @@ const tlAar = (h) => (h.aar < 0 ? `${h.ca ? "ca. " : ""}${-h.aar} f.Kr.` : `${h.
   requestAnimationFrame(loop);
 
   oppdaterFilter();
-  velg(valgt, true);
+  velg(valgt, false);
 })();
 
 // ---------- Små animasjoner til hendelsene ----------

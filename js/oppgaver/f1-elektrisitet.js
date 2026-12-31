@@ -301,7 +301,7 @@
       figur: FIG.krets({ type: "parallell", n: 3 }),
       deler: [
         { sp: "Hvor stor er strømmen gjennom R₃?", symbol: "I₃", svar: I3, enhet: "A", sif: 2,
-          hint: "Kirchhoffs 1. lov: Strømmen inn i et forgreiningspunkt er lik strømmen ut.",
+          hint: "Kirchhoffs 1. lov: Strømmen inn i et forgreningspunkt er lik strømmen ut.",
           losning: [`I = I₁ + I₂ + I₃ gir I₃ = ${It.t} A − ${I1.t} A − ${I2.t} A = ${ME(I3, 2, "A")}`],
           feil: [[It / 3, "Strømmen deler seg ikke likt. Bruk Kirchhoffs 1. lov."], [It - I1, "Trekk fra begge de andre strømmene."]] },
         { sp: "Finn resistansen R₃.", symbol: "R₃", svar: R3, enhet: "Ω", sif: 2,

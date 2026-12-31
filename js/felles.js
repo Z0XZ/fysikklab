@@ -246,7 +246,8 @@ const Sim = (() => {
   //                kontrollene samtidig. Overskriften står over og hjelpeteksten under.
   //   fullskjerm   som spalter, men figuren fyller skjermen (Fullscreen API, eller hele vinduet der det mangler)
   // Bredden på lerretene regnes ut slik at de får plass i høyden, og resten av bredden går til panelet.
-  // Startknappen (.fs-start) ligger fast nederst i vinduet når panelet er langt.
+  // Startknappen (.fs-start) ligger fast nederst i vinduet når panelet er langt. Får ikke panelet plass, blir det tettere (.tett),
+  // og ligger det fortsatt kontroller bak startknappen, kommer knappen «Flere valg» over den.
   const SPALTER_FRA = 1000;   // vindusbredden (px) der spaltene begynner
   const MIN_LERRET = 620;     // lerretene blir ikke smalere enn dette i spalter, selv om de da er høyere enn vinduet
   function oppsett() {
@@ -325,6 +326,17 @@ const Sim = (() => {
       const kanSpalter = !fig.querySelector(".forhold-tidslinje");
       let modus = "flyt", over = null, venstre = null, hoyre = null, under = null;
       const ro = new ResizeObserver(() => fest());
+      const mer = document.createElement("button");
+      mer.type = "button"; mer.className = "fs-mer"; mer.textContent = "Flere valg"; mer.hidden = true;
+      // Hvor mange piksler kontrollene nederst i panelet ligger bak startknappen
+      function skjult() {
+        if (!start || !hoyre || !hoyre.contains(start)) return 0;
+        const k = [...hoyre.querySelectorAll("input, select, button")].filter((e) => !start.contains(e) && e.getClientRects().length);
+        return Math.max(0, ...k.map((e) => e.getBoundingClientRect().bottom)) - start.getBoundingClientRect().top;
+      }
+      const visMer = () => { mer.hidden = skjult() <= 4; };
+      mer.addEventListener("click", () => (modus === "fullskjerm" ? hoyre : window).scrollBy({ top: skjult() + 12, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }));
+      window.addEventListener("scroll", visMer, { passive: true });
 
       function ordne(ny, topp) {
         if (ny === modus && !topp) return;
@@ -333,7 +345,7 @@ const Sim = (() => {
         for (const b of barn) fig.append(b);
         for (const d of [over, venstre, hoyre, under]) d?.remove();
         over = venstre = hoyre = under = null;
-        fig.classList.remove("spalter");
+        fig.classList.remove("spalter", "tett"); mer.remove();
         for (const p of ["--fs-b", "--fs-p", "width", "margin-left"]) fig.style.removeProperty(p);
         modus = ny;
         if (modus === "flyt") return;
@@ -348,7 +360,8 @@ const Sim = (() => {
           else hoyre.append(b);
           forst = false;
         }
-        if (start) barn.find((b) => b.contains(startHjem)).after(start);
+        if (start) { barn.find((b) => b.contains(startHjem)).after(start); start.prepend(mer); }
+        hoyre.addEventListener("scroll", visMer, { passive: true });
         fig.append(...[over, venstre, hoyre, under].filter((d) => d && (d.childElementCount || d === venstre || d === hoyre)));
         fordel();
         ro.disconnect(); ro.observe(hoyre);
@@ -360,6 +373,7 @@ const Sim = (() => {
       };
       function fordel() {
         if (modus === "flyt" || !fig.getClientRects().length) return;
+        fig.classList.remove("tett");
         const full = modus === "fullskjerm", rem = parseFloat(getComputedStyle(rot).fontSize);
         const W = full ? innerWidth : Math.min(rot.clientWidth - 3 * rem, 1600), H = innerHeight - (full ? 2 : 1.5) * rem, luft = full ? 2 * rem : 0;
         const staaende = full && innerWidth <= innerHeight;   // stående skjerm: panelet under
@@ -393,11 +407,18 @@ const Sim = (() => {
           const pv = parseFloat(stil.paddingLeft), innhold = plass.width - pv - parseFloat(stil.paddingRight);
           fig.style.width = bredde + "px";
           fig.style.marginLeft = (innhold - bredde) / 2 + "px";
-          fest();
         }
+        fest();
       }
       // Panelet følger med når siden rulles, hvis hele panelet får plass i vinduet
-      function fest() { if (hoyre && modus === "spalter") hoyre.classList.toggle("fast", hoyre.scrollHeight < innerHeight); }
+      // Panelet kan vokse etter at siden er lastet. Derfor kan det bli tettere her, men det blir bare romsligere igjen i fordel().
+      function fest() {
+        if (!hoyre) return;
+        const full = modus === "fullskjerm", topp = full ? 0 : fig.getBoundingClientRect().top + (over ? over.offsetHeight : 0) + scrollY;
+        if (!fig.classList.contains("fs-stabel") && topp + hoyre.scrollHeight > innerHeight + 2) fig.classList.add("tett");
+        if (!full) hoyre.classList.toggle("fast", hoyre.scrollHeight < innerHeight);
+        visMer();
+      }
 
       const fs = fullskjermknapp(fig, { inn: (topp) => ordne("fullskjerm", topp), ut: () => { modus = "byttes"; velg(); } });
       const velg = () => { if (!fs.aktiv) ordne(kanSpalter && rot.clientWidth >= SPALTER_FRA ? "spalter" : "flyt"); };
