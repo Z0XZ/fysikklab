@@ -182,6 +182,19 @@ Prototype av et rømningsspill. Siden er ikke lenket fra noe sted, og den er sat
 - Rommet åpner seg når Mørkerommet er løst i samme nettleser, eller med de to årstallene fra linsa.
 - `node bygg/tester/laas-bly-nettleser.mjs` spiller gjennom rommet, med de samme delene som for de andre rommene.
 
+**Rom 5, Maskinen**, er finalen:
+
+- `js/spill/laas-maskin.js` er rommet med gåtene, tekstene, slutten, diplomet og oppsettet for 3D. `js/spill/laas-maskin-tall.js` lager tallene: drivhjulet, kjølevannet, vognene, årsringen, datoene og reglene for bryterne. Kjør `node bygg/tester/laas-maskin.mjs` når du endrer noe der.
+- `js/spill/laas-maskin-bilder.js` tegner alt på de blanke arkene, også viserne, vannet i glasset, termometeret og skyggen i vinduet. Penselen er fra `laas-moerke-bilder.js`.
+- De fire delene og antallet døgn hentes fra lagringen til de andre rommene (`hent()`). Mangler noe, finnes det kopier i skapet med reservedeler, og døgnene trekkes på nytt. Endrer du `halv()` i `laas-bly-tall.js`, følger Maskinen etter.
+- Ting i 3D flyttes og dreies med `LAAS.tre().flytt(node, [dx, dy, dz], akse, grader, hoyde)`, og ark som endrer seg hele tida, tegnes med `LAAS.tre().flate(navn, [nøkkel, tegning])`. `plasser()` setter alt på plass i hvert bilde, og `finale()` styrer slutten. Tidene står i `TID`.
+- Rommet har to slags lys: `-r` (rolig) og `-g` (maskinen går). I `-g` er alt på plass og døra åpen. Skiftet tar `lystid` sekunder.
+- `bygg/blender/laas_maskin.py -- UTMAPPE` lager bildene, og `bygg/blender/laas_maskin3d.py -- UTMAPPE/3d 3d` baker rommet. Kjør dem etter tur. `bygg/laas_maskin.py UTMAPPE` gjør alt om til WebP i `film/laas/maskin/` og skriver `js/spill/laas-maskin-data.js`.
+- `film/laas/maskin/forside.webp` på forsiden er et skjermbilde av rommet vist som bilde, for `foran-r` har blanke ark. Ta et nytt hvis veggen foran endres.
+- Diplomet tegnes i nettleseren, og kan skrives ut eller lagres. Det har ikke navn, og ingenting sendes.
+- Rommet åpner seg når Blyrommet er løst i samme nettleser, eller med de to årstallene fra blykapselen.
+- `node bygg/tester/laas-maskin-nettleser.mjs` spiller gjennom rommet, med de samme delene som for de andre rommene, og `finale`.
+
 ### Tidsmaskinen (`sim/tidsmaskinen`)
 
 Hvert store stopp er én fil, `js/tid/AAR.js`. Øverst i `js/tid/maskin.js` står det hva fila må inneholde. Årstallet må finnes i `js/tidslinje-data.js`. Nytt stopp:

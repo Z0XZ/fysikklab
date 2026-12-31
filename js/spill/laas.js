@@ -1,6 +1,6 @@
 // «Det låste laboratoriet»: rammen rundt rommene. Den viser rommet, nærbildene, sekken, notatboka og hintene, og husker hvor langt gruppa er kommet.
 //
-// Hvert rom er sin egen fil (laas-kontoret.js, laas-tavle.js, laas-moerke.js, laas-bly.js) som kaller LAAS.rom({…}). Siden har en boks med data-rom="id" for hvert rom.
+// Hvert rom er sin egen fil (laas-kontoret.js, laas-tavle.js, laas-moerke.js, laas-bly.js, laas-maskin.js) som kaller LAAS.rom({…}). Siden har en boks med data-rom="id" for hvert rom.
 //
 //   id, navn               navnet i lagringen og overskriften
 //   inn, neste             teksten på startknappen, og id-en til rommet som kommer etter

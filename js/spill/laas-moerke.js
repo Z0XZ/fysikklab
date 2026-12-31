@@ -58,7 +58,7 @@
     merk(); return merk;
   }
   const riste = (api, el) => { api.lyd("feil"); if (!api.rolig) el.animate([0, -.5, .5, 0].map((x) => ({ transform: `translateX(${x}%)` })), 220); };
-  LAAS.hjelp = { styr, lerretOver, tallhjul, riste };   // brukes også i Blyrommet
+  LAAS.hjelp = { styr, lerretOver, tallhjul, riste };   // brukes også i Blyrommet og Maskinen
   // Arket som er belyst, men ikke ferdig, tåler bare rødt lys
   function oedelagt(api, tekst) { const st = api.st; st.m.ark = null; st.omg.forst = (st.omg.forst || 0) + 1; api.feil("forst"); api.lagre(); api.lyd("feil"); api.vis(); api.si(`${tekst} Dere må ta et nytt ark, og ei ny lapp har rullet ned på veggen.`, "feil"); }
   const LYSTRAFF = { groenn: "Det grønne lyset traff arket, og nå er det svart over det hele.", blaa: "Det blå lyset traff arket, og nå er det svart over det hele." };

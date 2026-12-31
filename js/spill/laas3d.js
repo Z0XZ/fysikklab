@@ -1,4 +1,4 @@
-// Rommene i «Det låste laboratoriet» i 3D. Flatene og lyset er bakt i Blender (bygg/blender/laas3d.py, laas_tavle3d.py, laas_moerke3d.py og laas_bly3d.py), så her tegnes bare ferdige bilder på flatene. Lastes av laas.js.
+// Rommene i «Det låste laboratoriet» i 3D. Flatene og lyset er bakt i Blender (bygg/blender/laas3d.py, laas_tavle3d.py, laas_moerke3d.py, laas_bly3d.py og laas_maskin3d.py), så her tegnes bare ferdige bilder på flatene. Lastes av laas.js.
 // Mål er i meter med z opp, som i Blender: x mot høyre, y inn i rommet, fra døra og bort. Retningen 0 ser mot skrivebordet, og øker mot høyre.
 import * as THREE from "../m3d/three/three.module.min.js";
 const V = (x, y, z) => new THREE.Vector3(x, z, -y), klem = (x, a, b) => Math.max(a, Math.min(b, x)), myk = (u) => u * u * (3 - 2 * u), OYE = 1.62, FOV = 56, RUTE = .1, KROPP = .2, SNU = Math.PI * 2;
@@ -14,6 +14,7 @@ const vinkel = (a) => a - SNU * Math.round(a / SNU);
 //   plansjer   { p, b, h, vri }: flater der vis(st).plansjer legger tegninger ([nøkkel, tegn(g, b, h)])
 //   skyv       { node: [x, y, z] }: hvor langt noden flyttes når vis(st).skyv[node] er sann
 //   snurrer    { node: runder per sekund } rundt x-aksen når strømmen er på, og vis(st).visere { node: grader } for viserne på veggen foran
+//   lystid     sekundene det tar å gå fra det ene lyset til det andre (0,5 hvis den ikke står)
 //   rom        [x0, y0, x1, y1] for veggene, og mur: hvor høyt murstein eller fliser går, og om de er på alle veggene
 // o: { mappe, rolig, rom (se LAAS.rom), alt, pek(id, punkt), velg(id), brukt(), tomt("tak" | "vegg" | "mur"), matte(id) }
 export async function start(boks, o) {
@@ -91,7 +92,7 @@ export async function start(boks, o) {
   function flytt(dx, dy) { const x = P.x + dx, y = P.y + dy; if (kan(x, y)) { P.x = x; P.y = y; } else if (kan(x, P.y)) P.x = x; else if (kan(P.x, y)) P.y = y; else if (!kan(P.x, P.y)) [P.x, P.y] = naermest(P.x, P.y); }
 
   // ---------- Peke, dra og klikke ----------
-  const straale = new THREE.Raycaster(), W = new THREE.Vector2(), bokser = []; for (const [id, q] of Object.entries(R.steder)) for (const b of q.bokser || q.noder.map((n) => D.noder.find((k) => k.n === n)).filter(Boolean).map((k) => k.boks)) bokser.push([id, new THREE.Box3().setFromPoints([V(...b.slice(0, 3)), V(...b.slice(3))])]); for (const b of R.stenger) bokser.push([null, new THREE.Box3().setFromPoints([V(...b.slice(0, 3)), V(...b.slice(3))])]);
+  const straale = new THREE.Raycaster(), W = new THREE.Vector2(), bokser = [], hjemme = {}; for (const [id, q] of Object.entries(R.steder)) for (const [n, b] of q.bokser ? q.bokser.map((b) => [null, b]) : q.noder.map((n) => D.noder.find((k) => k.n === n)).filter(Boolean).map((k) => [k.n, k.boks])) { const B = new THREE.Box3().setFromPoints([V(...b.slice(0, 3)), V(...b.slice(3))]); bokser.push([id, B]); if (n) hjemme[n] = [B, B.clone()]; } for (const b of R.stenger) bokser.push([null, new THREE.Box3().setFromPoints([V(...b.slice(0, 3)), V(...b.slice(3))])]);
   function treff(e) { stillKamera(); kam.updateMatrixWorld(); const r = c.getBoundingClientRect(); W.set((e.clientX - r.left) / r.width * 2 - 1, 1 - (e.clientY - r.top) / r.height * 2); straale.setFromCamera(W, kam); const u = straale.ray; let d = 1e9, id = null, q = new THREE.Vector3(); for (const [n, b] of bokser) if (u.intersectBox(b, q)) { const k = q.distanceTo(u.origin); if (k < d) { d = k; id = n; } } let gulv = null; if (u.direction.y < -.02) { const t = -u.origin.y / u.direction.y; if (t < d) { gulv = [u.origin.x + u.direction.x * t, -(u.origin.z + u.direction.z * t)]; id = null; if (gulv[0] < VEGG[0] - .05 || gulv[0] > VEGG[2] + .05 || gulv[1] > VEGG[3] + .13 || gulv[1] < VEGG[1] - .15) gulv = null; } }
     // Traff strålen bare taket eller en vegg? Murstein er det nederst foran og bak
     let tomt = null; if (!id && !gulv) { const k = (r, p, a, b) => (r > 0 ? (b - p) / r : r < 0 ? (a - p) / r : 1e9), tx = k(u.direction.x, u.origin.x, VEGG[0], VEGG[2]), ty = k(u.direction.z, u.origin.z, -VEGG[3], -VEGG[1]), tz = k(u.direction.y, u.origin.y, -1, R.hoyde || 3.05); tomt = tz < Math.min(tx, ty) ? "tak" : (ty < tx || MUR[1]) && u.origin.y + u.direction.y * Math.min(tx, ty) < MUR[0] ? "mur" : "vegg"; }
@@ -112,7 +113,7 @@ export async function start(boks, o) {
     for (const [n, q] of Object.entries(R.aapner)) { const G = N[n], U = N[q.til], ja = !!t.aapne[n]; if (ja && !G.aapen && !forste && !q.straks && !o.rolig) svinger.push({ G, U, q, t: 0 }); else if (!svinger.some((k) => k.G === G)) { G.visible = !ja; U.visible = ja; if (n === "bilde4") { const h = D.hengsler.bilde4; ark[3].hengsel.rotation.y = ja ? q.vinkel * Math.PI / 180 : 0; ark[3].hengsel.position.copy(V(h[0], h[1] - (ja ? .02 : 0), h[2])); } } G.aapen = ja; }
     for (const n of Object.keys(N)) if (!R.aapner[n] && !Object.values(R.aapner).some((q) => q.til === n)) N[n].visible = !t.skjult.includes(n); (t.motiv || []).forEach((id, i) => { ark[i].material.map = hent(id); ark[i].material.needsUpdate = true; }); gang.visible = !!t.aapne.dor && !svinger.some((k) => k.q.til === "dor_ut"); 
     if (tre) { vektTil = [0, 1, 2].map((i) => (i === LYSNR[t.lys] ? 1 : 0)); if (forste || o.rolig) farget.vekt.value.set(...vektTil); const F = FILTER[t.lykt] || [[0, 0, 0], [0, 0, 0]]; farget.filt.value.set(...F[0]); farget.vist.value.set(...F[1]); roterer = true;
-      for (const [n, q] of Object.entries(flater)) { const f = t.flater[n]; q.m.visible = !!f && (!q.eier || N[q.eier].visible); if (f) q.m.material.uniforms.t.value = arket(f, q); } glanser.forEach((q, i) => { const [a, f] = t.glans[i] || [0]; q.material.opacity = a; if (f) q.material.color.set(f); });
+      for (const [n, q] of Object.entries(flater)) { const f = t.flater[n]; q.m.visible = !!f && (!q.eier || N[q.eier].visible); q.naa = null; if (f) q.m.material.uniforms.t.value = arket(f, q); } glanser.forEach((q, i) => { const [a, f] = t.glans[i] || [0]; q.til = a; if (forste || o.rolig) q.material.opacity = a; if (f) q.material.color.set(f); });
       for (const [n, f] of Object.entries(t.farger || {})) { if (f) { egne[n] ||= new THREE.MeshBasicMaterial(); egne[n].color.set(f); N[n].nett.material = egne[n]; } else if (egne[n]) { delete egne[n]; N[n].nett.material = stoff[N[n].nett.userData.lag]; } }
     } else if (t.lys !== undefined) { lysTil = t.lys ? 1 : 0; if (forste || o.rolig) lys.paa.value = lysTil; roterer = !!t.lys; }
     for (const [n, q] of Object.entries(skyver)) { q.til = Number((t.skyv && t.skyv[n]) || 0); if (forste || o.rolig) q.na = q.til; } for (const [n, a] of Object.entries(t.visere || {})) { const q = (visere[n] ||= { na: a }); q.til = a; if (forste || o.rolig) q.na = a; }
@@ -121,11 +122,22 @@ export async function start(boks, o) {
   // Lyset som går på, viserne som slår ut, bolten som glir og vifta som snurrer
   const vp = new THREE.Vector3();
   function strom(dt) {
-    if (tre) ["x", "y", "z"].forEach((k, i) => { const v = farget.vekt.value, d = vektTil[i] - v[k]; if (d) { v[k] = Math.abs(d) < .01 ? vektTil[i] : v[k] + Math.sign(d) * Math.min(Math.abs(d), dt / .5); nytt = true; } });
+    if (tre) ["x", "y", "z"].forEach((k, i) => { const v = farget.vekt.value, d = vektTil[i] - v[k]; if (d) { v[k] = Math.abs(d) < .01 ? vektTil[i] : v[k] + Math.sign(d) * Math.min(Math.abs(d), dt / (R.lystid || .5)); nytt = true; } }); for (const { til = 0, material: m } of tre ? glanser : []) if (m.opacity !== til) { m.opacity += klem(til - m.opacity, -dt / (R.lystid || .5), dt / (R.lystid || .5)); nytt = true; }
     if (lys.paa.value !== lysTil) { lys.paa.value = klem(lys.paa.value + (lysTil > lys.paa.value ? 1 : -1) * dt / .6, 0, 1); nytt = true; }
     for (const [n, q] of Object.entries(skyver)) { if (q.na !== q.til) { q.na = q.til > q.na ? Math.min(q.til, q.na + dt / .35) : Math.max(q.til, q.na - dt / .35); nytt = true; } const u = myk(q.na); N[n].position.copy(q.fra).add(vp.copy(V(...q.v)).multiplyScalar(u)); }
     for (const [n, q] of Object.entries(visere)) { if (Math.abs(q.na - q.til) > .05) { q.na += (q.til - q.na) * Math.min(1, dt * 5); nytt = true; } N[n].rotation.z = -q.na * Math.PI / 180; }
     if (roterer && !o.rolig) for (const [n, f] of Object.entries(R.snurrer || {}).filter(([n]) => N[n])) { N[n].rotation.x = (N[n].rotation.x + f * SNU * dt) % SNU; vp.copy(N[n].position).project(kam); if (vp.z < 1 && Math.abs(vp.x) < 1.15 && Math.abs(vp.y) < 1.2) nytt = true; }
+  }
+  // Rommet kan flytte en node selv, for hvert bilde: d er veien fra plassen sin i meter, og v er grader om hengselet, rundt aksen «x», «y» eller «z». hoyde strekker den nedover. Arkene på noden følger med
+  const AKSER = { x: new THREE.Vector3(1, 0, 0), y: new THREE.Vector3(0, 0, -1), z: new THREE.Vector3(0, 1, 0) };
+  function flyttNode(n, d = [0, 0, 0], akse = "z", v = 0, hoyde = 1) {
+    const G = N[n], k = [...d, akse, v, hoyde].join(); if (!G || G.flyttet === k) return; G.flyttet = k; const h = V(...(D.hengsler[n] || [0, 0, 0])), til = h.clone().add(V(...d)); G.position.copy(til); G.quaternion.setFromAxisAngle(AKSER[akse], v * Math.PI / 180); G.scale.y = hoyde;
+    for (const q of Object.values(flater)) if (q.eier === n) { q.m.quaternion.copy(G.quaternion); q.m.position.copy(til).sub(h.clone().applyQuaternion(G.quaternion)); } if (hjemme[n]) hjemme[n][0].copy(hjemme[n][1]).translate(V(...d)); nytt = true;
+  }
+  // Tegner ett ark på nytt uten å røre resten av rommet. Brukes til det som skifter hele tida
+  function nyFlate(n, [id, tegn]) {
+    const q = flater[n]; if (q.naa === id) return; q.naa = id; if (!q.egen) { const k = document.createElement("canvas"), b = klem(q.b * 900, 200, lett ? 420 : 640); k.width = Math.round(b); k.height = Math.round(b * q.H / q.b); q.egen = new THREE.CanvasTexture(k); q.egen.colorSpace = THREE.SRGBColorSpace; q.egen.anisotropy = 4; }
+    const k = q.egen.image, g = k.getContext("2d"); g.setTransform(1, 0, 0, 1, 0, 0); g.fillStyle = "#fff"; g.fillRect(0, 0, k.width, k.height); tegn(g, k.width, k.height); q.egen.needsUpdate = true; q.m.material.uniforms.t.value = q.egen; q.m.visible = true; nytt = true;
   }
   // Tingen rører litt på seg når den blir undersøkt: snurr (en hel runde), vugg (fram og tilbake på foten) eller nykk (ut og inn igjen, i meter)
   function roer(id) {
@@ -139,7 +151,7 @@ export async function start(boks, o) {
   const punkt = (id) => { const q = R.steder[id], b = new THREE.Box3(); for (const [n, k] of bokser) if (n === id) b.union(k); b.getCenter(maal); if (q.lapp) maal.copy(V(...q.lapp)); else maal.y = b.max.y; maal.project(kam); return maal.z > 1 ? null : [(maal.x + 1) / 2, (1 - maal.y) / 2]; };
 
   const ut = {
-    lerret: c, vis, roer, pek(id) { fokus = id; pek(id); }, seMot(id) { const q = R.steder[id]; gaaTil(P.x, P.y, q.se, .6); },
+    lerret: c, vis, roer, flytt: flyttNode, flate: nyFlate, pek(id) { fokus = id; pek(id); }, seMot(id) { const q = R.steder[id]; gaaTil(P.x, P.y, q.se, .6); },
     // Går bort til tingen. Løftet gir false hvis eleven gjorde noe annet underveis
     gaa: (id) => { const q = R.steder[id]; return gaaTil(...q.staa, q.se); }, dykk(id) { dykk = D.kamera[id] ? id : null; if (o.rolig) dybde = dykk ? 1 : 0; },
     tast(e, ned) { const k = NED[e.key]; if (!k) return false; if (ned && gang_) gang_.ferdig(false); taster[k] = ned; if (ned) o.brukt(); return true; }, knapp(k, ned) { if (ned && gang_) gang_.ferdig(false); taster[k] = ned; if (ned) o.brukt(); }, slipp() { for (const k of Object.keys(taster)) taster[k] = false; },
@@ -154,13 +166,14 @@ export async function start(boks, o) {
       if (aktiv && !drar && !gang_ && mus) { const t = treff(mus); if (kanSlaas) { lys.sikte.value.copy(t.mot); siktet = true; nytt = true; } pek(t.id || fokus); const p = t.gulv && kan(...t.gulv) ? t.gulv : null; if (merke.visible !== !!p) nytt = true; merke.visible = !!p; if (p) { merke.position.copy(V(p[0], p[1], .022)); nytt = true; } c.style.cursor = t.id || p ? "pointer" : "grab"; mus = null; }
       if (!nytt || skjult) return false; nytt = false; stillKamera(); if (kanSlaas) { if (!siktet || drar || gang_ || !aktiv) { kam.getWorldDirection(lys.sikte.value); siktet = false; } lys.hode.value.copy(kam.position); const p = lys.paa.value; for (const q of taklys) q.material.opacity = .55 * p; if (lyktlys) lyktlys.material.opacity = .5 - .4 * p; for (const m of plansjer) m.material.color.setScalar(.12 + .88 * p); } tegner.render(S, kam); o.pek(paa && aktiv && !drar ? paa : null, paa ? punkt(paa) : null); return true;   // true når det ble tegnet et nytt bilde
     },
-    stopp() { slutt = true; for (const G of Object.values(N)) G.nett.geometry.dispose(); for (const q of Object.values(flater)) { q.m.geometry.dispose(); q.m.material.dispose(); } [...lagene.flat(), ...Object.values(ferdige), glans, gangskinn, ...Object.values(motiv)].forEach((t) => t.dispose()); tegner.dispose(); if (tegner.forceContextLoss) tegner.forceContextLoss(); c.remove(); },
+    stopp() { slutt = true; for (const G of Object.values(N)) G.nett.geometry.dispose(); for (const q of Object.values(flater)) { q.m.geometry.dispose(); q.m.material.dispose(); if (q.egen) q.egen.dispose(); } [...lagene.flat(), ...Object.values(ferdige), glans, gangskinn, ...Object.values(motiv)].forEach((t) => t.dispose()); tegner.dispose(); if (tegner.forceContextLoss) tegner.forceContextLoss(); c.remove(); },
     // Hvor det pekes: strålen fra øyet gjennom musa, midten av bildet når musa er borte, eller rett mot tingen som er valgt med Tab
     sikt() { stillKamera(); kam.updateMatrixWorld(); const m = new THREE.Vector3(); if (fokus) m.copy(V(...R.steder[fokus].se)).sub(kam.position).normalize(); else { straale.setFromCamera(musplass || new THREE.Vector2(), kam); m.copy(straale.ray.direction); } return { fra: [P.x, P.y, OYE], mot: [m.x, -m.z, m.y] }; },
     // Til testene
-    maal: () => ({ x: P.x, y: P.y, r: vinkel(P.r), h: P.h, gaar: !!gang_, paa, dybde, svinger: svinger.length, lys: tre ? farget.vekt.value.toArray() : lys.paa.value, lykt: farget.filt.value.toArray(), flater: Object.keys(flater).filter((n) => flater[n].m.visible), roerer: roerer.length, synlig: Object.keys(N).filter((n) => N[n].visible) }), still(x, y, r, h = 0) { Object.assign(P, { x, y, r, h }); nytt = true; }, vei, kan,
+    maal: () => ({ x: P.x, y: P.y, r: vinkel(P.r), h: P.h, gaar: !!gang_, paa, dybde, svinger: svinger.length, lys: tre ? farget.vekt.value.toArray() : lys.paa.value, lykt: farget.filt.value.toArray(), flater: Object.keys(flater).filter((n) => flater[n].m.visible), roerer: roerer.length, flyttet: Object.fromEntries(Object.keys(N).filter((n) => N[n].flyttet).map((n) => [n, N[n].flyttet])), synlig: Object.keys(N).filter((n) => N[n].visible) }), still(x, y, r, h = 0) { Object.assign(P, { x, y, r, h }); nytt = true; }, vei, kan,
     // Et punkt på skjermen der tingen kan klikkes på, og hvor mange av 1500 punkter som treffer den
-    synlig(id) { const r = c.getBoundingClientRect(), P_ = []; for (let j = 0; j < 30; j++) for (let i = 0; i < 50; i++) { const p = [(i + .5) / 50, (j + .5) / 30]; if (treff({ clientX: r.left + p[0] * r.width, clientY: r.top + p[1] * r.height }).id === id) P_.push(p); } return [P_[Math.floor(P_.length / 2)] || null, P_.length]; },
+    synlig(id) { const r = c.getBoundingClientRect(), P_ = []; for (let j = 0; j < 30; j++) for (let i = 0; i < 50; i++) { const p = [(i + .5) / 50, (j + .5) / 30]; if (treff({ clientX: r.left + p[0] * r.width, clientY: r.top + p[1] * r.height }).id === id) P_.push(p); } const m = [0, 1].map((k) => P_.reduce((s, p) => s + p[k], 0) / P_.length), d = (p) => Math.hypot(p[0] - m[0], p[1] - m[1]) - P_.filter((q) => Math.abs(q[0] - p[0]) < .03 && Math.abs(q[1] - p[1]) < .05).length;   // helst et punkt med tingen rundt på alle kanter
+      return [P_.sort((a, b) => d(a) - d(b))[0] || null, P_.length]; },
     punkt: (id) => { stillKamera(); kam.updateMatrixWorld(); const q = new THREE.Vector3(...V(...R.steder[id].se).toArray()).project(kam); return [(q.x + 1) / 2, (1 - q.y) / 2]; }, tall: () => tegner.info.render,
   };
   ut.stoerrelse(); return ut;

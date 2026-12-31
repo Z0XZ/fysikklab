@@ -1,9 +1,9 @@
 tittel: Det låste laboratoriet (prototype) – fysikkspill – fysikklab.no
-beskrivelse: Et rømningsspill i fysikk for to eller tre elever. Let, mål og regn dere ut av de fire første rommene i laboratoriet til lektor Falk.
+beskrivelse: Et rømningsspill i fysikk for to eller tre elever. Let, mål og regn dere ut av de fem rommene i laboratoriet til lektor Falk.
 fagside: spill/index.html
 fag: Fysikkspill
 tema: Det låste laboratoriet
-script: spill/laas-tall.js,spill/laas-data.js,spill/laas-tavle-tall.js,spill/laas-tavle-data.js,spill/laas-moerke-tall.js,spill/laas-moerke-bilder.js,spill/laas-moerke-data.js,spill/laas-bly-tall.js,spill/laas-bly-bilder.js,spill/laas-bly-data.js,spill/laas.js,spill/laas-kontoret.js,spill/laas-tavle.js,spill/laas-moerke.js,spill/laas-bly.js
+script: spill/laas-tall.js,spill/laas-data.js,spill/laas-tavle-tall.js,spill/laas-tavle-data.js,spill/laas-moerke-tall.js,spill/laas-moerke-bilder.js,spill/laas-moerke-data.js,spill/laas-bly-tall.js,spill/laas-bly-bilder.js,spill/laas-bly-data.js,spill/laas-maskin-tall.js,spill/laas-maskin-bilder.js,spill/laas-maskin-data.js,spill/laas.js,spill/laas-kontoret.js,spill/laas-tavle.js,spill/laas-moerke.js,spill/laas-bly.js,spill/laas-maskin.js
 robots: noindex
 ---
 <h1>Det låste laboratoriet</h1>
@@ -57,10 +57,24 @@ robots: noindex
   </form>
 </div>
 <p>Atommodeller, atomkjernen, stråling og fusjon. Halveringstid og strålingstyper er repetisjon fra naturfag.</p>
+
+<h2>Rom 5: Maskinen</h2>
+<div data-rom="maskinen">
+  <div class="ll-forside">
+    <img src="../film/laas/maskin/forside.webp" width="1920" height="1080" loading="lazy" alt="Maskinen: et stort hjul med et lodd, en rund port med åtte ruter, en spole av kobber og en vanntank.">
+    <div class="ll-knapper"><button type="button" class="knapp" data-fortsett hidden>Fortsett der dere slapp</button><button type="button" class="knapp" data-start hidden>Gå inn til Maskinen</button></div>
+  </div>
+  <form class="ll-laasform" data-laas hidden>
+    <p>Rommet åpner seg når dere er ute av Blyrommet. Har dere byttet PC? Skriv de to årstallene fra blykapselen, det eldste først.</p>
+    <p><label for="ll-aarstall5">Årstallene</label> <input id="ll-aarstall5" inputmode="numeric" autocomplete="off" maxlength="12"> <button type="submit" class="knapp">Lås opp</button></p>
+    <p role="status"></p>
+  </form>
+</div>
+<p>Energioverganger, virkningsgrad, effekt og varme, og bevaring av bevegelsesmengde. Dette er det siste rommet.</p>
 <div id="ll" class="ll" hidden></div>
 
 <h2>Om spillet</h2>
-<p>Dette er en prototype av de fire første rommene. Den passer for to eller tre elever på samme PC, og bruker stoff fra Fysikk 1. Hver gruppe får sine egne tall.</p>
+<p>Dette er en prototype med fem rom. Den passer for to eller tre elever på samme PC, og bruker stoff fra Fysikk 1. Hver gruppe får sine egne tall.</p>
 <h2>Slik spiller dere</h2>
 <ul>
   <li>Dra med musa for å se dere rundt i rommet. Klikk på gulvet for å gå dit, eller bruk piltastene. Med <kbd>W</kbd>, <kbd>A</kbd>, <kbd>S</kbd> og <kbd>D</kbd> går dere uten å snu.</li>
@@ -70,6 +84,7 @@ robots: noindex
   <li>I Tavlerommet er det mørkt til å begynne med. Lommelykta lyser dit musa peker.</li>
   <li>I Mørkerommet lyser det rødt til å begynne med. Finner dere ei lykt med filtre, velger dere farge med <kbd>R</kbd>, <kbd>G</kbd> og <kbd>B</kbd>.</li>
   <li>I Blyrommet kan dere finne en geigerteller. Den måler der musa peker, og viser tallet nederst til høyre. <kbd>G</kbd> slår den av og på. Slå gjerne på lyden øverst, så hører dere den tikke.</li>
+  <li>I Maskinen trenger dere de fire delene og årstallene fra de andre rommene. Har dere glemt en del, finnes det en kopi i rommet.</li>
   <li>Det dere finner og måler, havner i notatboka. Der kan dere også skrive selv.</li>
   <li>Dere trenger kalkulator. Det lønner seg å regne før dere prøver, for tallene kan bli byttet hvis dere tar feil flere ganger.</li>
   <li><kbd>H</kbd> gir hint. Det første hintet til hver gåte er gratis. Tar dere flere, koster det stjerner, men dere får alltid minst én.</li>
@@ -95,6 +110,11 @@ robots: noindex
   <li>Henfallene på filmen er de som faktisk skjer, i riktig rekkefølge. Men det kan gå alt fra mikrosekunder til mange år mellom dem. Falk har klippet filmen.</li>
   <li>Ingen kan sikte en alfapartikkel mot ett bestemt atom. Banene på brettet er likevel regnet ut med Coulombs lov, og brettet er i riktig målestokk. Elektronbanene på Rutherford-plakaten er bare en vanlig måte å tegne på.</li>
   <li>Fusjon krever millioner av grader. Stjerneovnen er ren fantasi, men energien er riktig regnet.</li>
+  <li>Energien i drivhjulet er liten, omtrent som når man løfter en voksen kvart meter til én halv meter. Den ville ikke drevet en ekte maskin lenge.</li>
+  <li>I kjølevannet går all varmen til vannet. I virkeligheten ville kobberet i en så stor spole tatt opp mye av den, og noe ville gått ut i rommet.</li>
+  <li>Skinna er helt uten friksjon. Ei luftputeskinne kommer nær. Støtet vises litt saktere enn det ville gått.</li>
+  <li>Lysbildene er tegnet for spillet. Kula i renna er ikke tegnet etter en ekte tegning av Galilei, og avstandene mellom jorda og månen er ikke i målestokk.</li>
+  <li>Å reise framover i tid er ekte fysikk, men effekten er ørliten for alt vi klarer å bygge. Å hoppe over flere uker krever nesten lysfart. Tidsmaskinen er ren fantasi.</li>
   <li>I virkeligheten er det bare læreren som håndterer radioaktive kilder, med tang og god avstand.</li>
 </ul>
 <h2>Kilder</h2>
@@ -156,4 +176,12 @@ robots: noindex
   <li><a href="https://en.wikipedia.org/wiki/Uranium_glass">Wikipedia: Uranium glass</a>. Glassene på hylla.</li>
   <li><a href="https://orau.org/health-physics-museum/collection/consumer/food/no-salt.html">ORAU: Potassium chloride</a>. Boksen med salt.</li>
   <li><a href="https://snl.no/thorium">Store norske leksikon: thorium</a>. Løvøya og Tor.</li>
+  <li><a href="https://www.aps.org/apsnews/2015/06/joule-mechanical-equivalent-heat">APS News: Joule and the mechanical equivalent of heat</a>. Loddet som varmer vann.</li>
+  <li><a href="https://www.aps.org/apsnews/2008/12/emilie-du-chatelet">APS News: Émilie du Châtelet</a>. Kulene i leira og v².</li>
+  <li><a href="https://www.aps.org/apsnews/2012/03/bohr-model-atom-rutherford">APS News: Bohr’s model of the atom</a>. Bohr hos Rutherford.</li>
+  <li><a href="https://en.wikipedia.org/wiki/Joint_European_Torus">Wikipedia: Joint European Torus</a>. Fusjon på jorda.</li>
+  <li><a href="https://en.wikipedia.org/wiki/Hafele%E2%80%93Keating_experiment">Wikipedia: Hafele–Keating experiment</a>. Klokkene som fløy jorda rundt.</li>
+  <li><a href="https://www.guinnessworldrecords.com/world-records/most-time-spent-in-space">Guinness World Records: Most time spent in space</a>. Hvor lenge noen har vært i rommet.</li>
+  <li><a href="https://snl.no/varmekapasitet">Store norske leksikon: varmekapasitet</a>. Varmen i kjølevannet.</li>
+  <li><a href="https://snl.no/virkningsgrad">Store norske leksikon: virkningsgrad</a>. Tapet i drivhjulet.</li>
 </ul>

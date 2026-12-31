@@ -1,0 +1,25 @@
+// Tallene til Maskinen i «Det låste laboratoriet» (js/spill/laas-maskin-tall.js): riktig utregning gir alltid riktig svar, vanlige feil aldri, og nye tall er nye.
+import path from "path"; import { createRequire } from "module"; import { ROT, sjekk, slutt } from "./felles.mjs";
+const T = createRequire(import.meta.url)(path.join(ROT, "js/spill/laas-maskin-tall.js")), DEL = ["hjertet", "hjul", "vann", "vogn", "ring", "start"], sett = Object.fromEntries([...DEL, "retur"].map((k) => [k, new Set()])), g = 9.81, cm = (h) => Math.round(h * 100) / 100, halv = (h) => Math.round(h * 200) / 200;
+sjekk(T.PROEVER.length === 1345 && T.KJOELING.length === 413 && T.STOET.length === 75 && T.REKKER.length === 20 && T.REGELPAR.length === 194, `like mange utvalg som i planen: ${[T.PROEVER, T.KJOELING, T.STOET, T.REKKER, T.REGELPAR].map((l) => l.length)}`);
+// Drivhjulet: regnet slik en elev gjør det, med avrundet virkningsgrad og med g = 9,81. De som glemmer tapet eller snur brøken, får feil
+for (const q of T.PROEVER) { const eta = Math.round(q.e / (q.mp * g * q.hp) * 100) / 100; sjekk(T.hjulsvar(cm(q.E / eta / (q.m * g)), q) === "ok", `hjulet, avrundet virkningsgrad: ${JSON.stringify(q)}`); sjekk(T.hjulsvar(cm(q.E / (q.m * g)), q) === "lite" && T.hjulsvar(cm(q.E * eta / (q.m * g)), q) === "lite" && T.hjulsvar(q.hp, q) !== "ok", "hjulet, feil"); }
+// Kjølevannet: tiendels liter, og vann til feil temperatur er aldri godt nok
+for (const q of T.KJOELING) { const Q = 110 * q.I * q.t * 60, L = Math.round(Q / (4180 * (q.b - q.a)) * 10) / 10; sjekk(T.vannsvar(L, q) === "ok" && T.vannsvar(Math.round(Q / (4200 * (q.b - q.a)) * 10) / 10, q) === "ok", `vannet: ${JSON.stringify(q)}`); for (const f of [Q / (4180 * q.b), Q / (4180 * (q.a + q.b)), Q / 60 / (4180 * (q.b - q.a))]) sjekk(T.vannsvar(Math.round(f * 10) / 10, q) !== "ok", "vannet, feil"); sjekk(Math.abs(T.sluttemp(q.m, q) - q.b) < 1e-9, "sluttemperaturen"); }
+// Vognene: støtet regnet ut fra bevegelsesmengde. Bevart bevegelsesenergi i støtet gir feil
+for (const q of T.STOET) { const v1 = Math.round((q.m1 + q.m2) * q.v / q.m1 * 100) / 100, h = v1 * v1 / (2 * g); sjekk(T.vognsvar(halv(h), q) === "ok", `vogna, halve centimeter: ${JSON.stringify(q)}`); sjekk(T.vognsvar(halv(Math.round(v1 * v1 / 20 * 1000) / 1000), q) === "ok", `vogna med g = 10: ${JSON.stringify(q)}`); sjekk(T.vognsvar(halv((q.m1 + q.m2) * q.v ** 2 / (2 * g * q.m1)), q) === "lite" && T.vognsvar(halv(q.v ** 2 / (2 * g)), q) === "lite", "vogna, feil"); }
+sjekk(T.EKTE.map((n) => T.AAR[n]).join() === "1638,1687,1820,1827,1859,1896,1911,1913" && new Set(Object.values(T.AAR)).size === 12, "årstallene på de fire delene, eldst først");
+for (const q of T.REGELPAR) sjekk(T.REKKER.filter((p) => T.passer(p, q.regler)).length === 1 && T.passer(q.svar, [...q.regler, ...T.FASTE]), "bare én rekkefølge"); sjekk(new Set(T.REGELPAR.map((q) => q.svar.join())).size === 20, "alle rekkefølgene kan komme");
+const nr = ({ dag, mnd }) => Date.UTC(2027, mnd, dag) / 864e5;
+for (let fro = 1; fro <= 1500; fro++) {
+  for (let n = 0; n < 4; n++) {
+    const hvor = `frø ${fro}, omgang ${n}`, q = Object.fromEntries(DEL.map((k) => [k, T[k](fro, n)])), f = n ? Object.fromEntries(DEL.map((k) => [k, T[k](fro, n - 1)])) : null; for (const k of DEL) { sett[k].add(JSON.stringify(q[k])); sjekk(q[k], `${hvor}: ${k} mangler`); }
+    const l = []; T.EKTE.forEach((a, k) => { l[T.rutenr(q.ring, k)] = a; }); sjekk(l.filter(Boolean).length === 8 && T.ringOk(l, q.ring) && !T.ringOk([...l].reverse(), q.ring), `${hvor}: ringen`); sjekk(new Set(q.ring.bord).size === 12, `${hvor}: lysbordet`); if (!f) continue;
+    sjekk(T.hjulsvar(cm(f.hjul.h), q.hjul) !== "ok" || Math.abs(f.hjul.h / q.hjul.h - 1) > .08, `${hvor}: gammel høyde på loddet`); sjekk(T.vannsvar(Math.round(f.vann.m * 10) / 10, q.vann) !== "ok", `${hvor}: gammel vannmengde`); sjekk(T.vognsvar(halv(f.vogn.h), q.vogn) !== "ok" && q.vogn.m1 === f.vogn.m1, `${hvor}: gammel høyde på vogna`); sjekk(!T.ringOk(l, f.ring) && q.ring.bord.join() === f.ring.bord.join(), `${hvor}: gammel ring`); sjekk(q.start.svar.join() !== f.start.svar.join(), `${hvor}: gammel rekkefølge`);
+  }
+  for (const d of [0, 32, 11, 139]) { const q = T.retur(fro, d), n = nr(q.til) - nr(q.fra); sett.retur.add(`${q.n}`); sjekk(n === q.n && (!d || n === d) && q.fra.mnd > 1 && q.til.mnd < 12 && q.fra.mnd < q.til.mnd, `frø ${fro}: ${n} døgn mellom ${JSON.stringify(q)}`); }
+}
+const N = Object.fromEntries(Object.entries(sett).map(([k, v]) => [k, v.size])); for (const [k, m] of Object.entries({ hjertet: 3000, hjul: 800, vann: 350, vogn: 45, ring: 3000, retur: 16, start: 150 })) sjekk(N[k] >= m, `lite variasjon i ${k}: ${N[k]}`);
+// Det siste brevet: Padalka har vært 879 døgn i rommet. Farten gjør klokka saktere, og svakere tyngde gjør den litt raskere
+{ const c = 299792458, R = 6.371e6, r = R + 4.1e5, GM = 3.986e14, v = Math.sqrt(GM / r), s = 879 * 86400 * (v * v / 2 / c ** 2 - GM / c ** 2 * (1 / R - 1 / r)); sjekk(s > .015 && s < .025, `omtrent 0,02 sekunder: ${s}`); }
+console.log(`  ulike utgaver: ${JSON.stringify(N)}`); slutt("Maskinen, tallene");
