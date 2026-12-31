@@ -20,7 +20,7 @@ const VISNINGER = {
 const UNNTAK = { "sim/tidslinje": "tidslinja er bredere enn skjermen og dras sidelengs" };
 const UTEN_FIGUR = ["spill/index"];
 const bare = process.env.SIDER?.split(","), vis = process.env.VIS?.split(",");
-const sider = ["sim", "spill"].flatMap((m) => fs.readdirSync(path.join(ROT, m)).filter((f) => f.endsWith(".html") && f !== "siste-draape.html" && f !== "tidsmaskinen.html").map((f) => `${m}/${f.slice(0, -5)}`))   // Siste dråpe og tidsmaskinen fyller alltid hele vinduet og har egne tester
+const sider = ["sim", "spill"].flatMap((m) => fs.readdirSync(path.join(ROT, m)).filter((f) => f.endsWith(".html") && !["siste-draape.html", "tidsmaskinen.html", "det-laaste-laboratoriet.html"].includes(f)).map((f) => `${m}/${f.slice(0, -5)}`))   // Disse tre fyller alltid hele vinduet og har egne tester
   .filter((s) => !UTEN_FIGUR.includes(s) && (!bare || bare.some((b) => s.includes(b))));
 
 // Rekkefølgen på alt i figurene, uten fullskjermknappen

@@ -141,6 +141,20 @@ Kommandoene står øverst i hver fil. Når tidene endres, må også tidene på k
 
 `opplegg/begrep-hva-skjer-naa` har fem korte klipp uten lyd, i `film/klipp/`. `klipp.py` rendrer dem, `klipp_fysikk.py` regner ut bevegelsen, og `klipp_sett.py` legger på bokstavene og lager mp4-filen. Spørsmålene og stopptidene står i `begrep.py`. `js/klipp.js` stanser klippet på stopptiden, både på siden og på tavla i avstemningen.
 
+### Det låste laboratoriet (`spill/det-laaste-laboratoriet`)
+
+Prototype av et rømningsspill. Siden er ikke lenket fra noe sted, og den er satt til `noindex`.
+
+- `js/spill/laas.js` er rammen: rommet, nærbildene, sekken, notatboka, hintene, stjernene og lagringen. Øverst i fila står det hva et rom må ha.
+- `js/spill/laas-kontoret.js` er det første rommet, med alle gåtene og tekstene.
+- Alt i rommet kan undersøkes. Tingene som bare er til å lete i, står i `PYNT` i `laas-kontoret.js`: navn, hvor man går, og teksten. De lyser likt som de viktige, så ingen ser forskjell. `SMAA` er de tre smålappene som hjelper, men ikke trengs. En ny ting må være sin egen node i `navn()` i `laas3d.py`. `bygg/laas.py` regner ut hvor den er på bildene.
+- `js/spill/laas-tall.js` lager tallene til hver gruppe. Kjør `node bygg/tester/laas.mjs` når du endrer noe der.
+- `js/spill/laas3d.js` viser rommet i 3D med three.js fra `js/m3d/three/`. Uten WebGL, eller når eleven velger «Vis som bilde», brukes bildene `rom` og `bak`.
+- Bildene lages med `bygg/blender/laas.py -- BILDEMAPPE`, og 3D-rommet med `bygg/blender/laas3d.py -- BILDEMAPPE/3d 3d` (et par minutter hver). Etterpå kjører du `python3 bygg/laas.py BILDEMAPPE`, som skriver `film/laas/` og `js/spill/laas-data.js`.
+- 3D-rommet har lyset bakt inn i tre bilder, så nettleseren regner ikke lys. Endrer du rommet i `laas.py`, må begge skriptene kjøres på nytt. Flytter du noe, må også `tre` i `laas-kontoret.js` rettes (hvor man går, hva man kan klikke på, og hva man ikke kan gå gjennom).
+- Et nytt rom er en ny fil som kaller `LAAS.rom({…})`.
+- På egen maskin står fasiten for gruppa nederst i hintvinduet. Den vises ikke på fysikklab.no.
+
 ### Tidsmaskinen (`sim/tidsmaskinen`)
 
 Hvert store stopp er én fil, `js/tid/AAR.js`. Øverst i `js/tid/maskin.js` står det hva fila må inneholde. Årstallet må finnes i `js/tidslinje-data.js`. Nytt stopp:
