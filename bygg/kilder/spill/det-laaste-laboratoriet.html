@@ -1,9 +1,9 @@
 tittel: Det låste laboratoriet (prototype) – fysikkspill – fysikklab.no
-beskrivelse: Et rømningsspill i fysikk for to eller tre elever. Let, mål og regn dere ut av Kontoret og Tavlerommet til lektor Falk.
+beskrivelse: Et rømningsspill i fysikk for to eller tre elever. Let, mål og regn dere ut av Kontoret, Tavlerommet og Mørkerommet til lektor Falk.
 fagside: spill/index.html
 fag: Fysikkspill
 tema: Det låste laboratoriet
-script: spill/laas-tall.js,spill/laas-data.js,spill/laas-tavle-tall.js,spill/laas-tavle-data.js,spill/laas.js,spill/laas-kontoret.js,spill/laas-tavle.js
+script: spill/laas-tall.js,spill/laas-data.js,spill/laas-tavle-tall.js,spill/laas-tavle-data.js,spill/laas-moerke-tall.js,spill/laas-moerke-bilder.js,spill/laas-moerke-data.js,spill/laas.js,spill/laas-kontoret.js,spill/laas-tavle.js,spill/laas-moerke.js
 robots: noindex
 ---
 <h1>Det låste laboratoriet</h1>
@@ -29,10 +29,24 @@ robots: noindex
   </form>
 </div>
 <p>Effekt, magnetfeltet rundt en ledning, Ohms lov, og serie- og parallellkobling.</p>
+
+<h2>Rom 3: Mørkerommet</h2>
+<div data-rom="moerkerommet">
+  <div class="ll-forside">
+    <img src="../film/laas/moerke/foran-r.webp" width="1920" height="1080" loading="lazy" alt="Mørkerommet i rødt lys: et lesebord med et brev, en benk med fire skåler, ark på ei snor og ei tung dør.">
+    <div class="ll-knapper"><button type="button" class="knapp" data-fortsett hidden>Fortsett der dere slapp</button><button type="button" class="knapp" data-start hidden>Gå inn i Mørkerommet</button></div>
+  </div>
+  <form class="ll-laasform" data-laas hidden>
+    <p>Rommet åpner seg når dere er ute av Tavlerommet. Har dere byttet PC? Skriv de to årstallene fra spolen, det eldste først.</p>
+    <p><label for="ll-aarstall3">Årstallene</label> <input id="ll-aarstall3" inputmode="numeric" autocomplete="off" maxlength="12"> <button type="submit" class="knapp">Lås opp</button></p>
+    <p role="status"></p>
+  </form>
+</div>
+<p>Lys og farger, spektre, stråling fra stjerner og energinivåene i hydrogen.</p>
 <div id="ll" class="ll" hidden></div>
 
 <h2>Om spillet</h2>
-<p>Dette er en prototype av de to første rommene. Den passer for to eller tre elever på samme PC, og bruker stoff fra Fysikk 1. Hver gruppe får sine egne tall.</p>
+<p>Dette er en prototype av de tre første rommene. Den passer for to eller tre elever på samme PC, og bruker stoff fra Fysikk 1. Hver gruppe får sine egne tall.</p>
 <h2>Slik spiller dere</h2>
 <ul>
   <li>Dra med musa for å se dere rundt i rommet. Klikk på gulvet for å gå dit, eller bruk piltastene. Med <kbd>W</kbd>, <kbd>A</kbd>, <kbd>S</kbd> og <kbd>D</kbd> går dere uten å snu.</li>
@@ -40,6 +54,7 @@ robots: noindex
   <li>Alt i rommet kan undersøkes, men ikke alt er viktig. Se nøye etter. Noen steder ligger det en lapp som kan hjelpe dere.</li>
   <li>Går det tregt på PC-en, kan dere velge «Vis som bilde» øverst. Da er rommet flate bilder, og dere snur dere med en knapp. Gåtene er de samme.</li>
   <li>I Tavlerommet er det mørkt til å begynne med. Lommelykta lyser dit musa peker.</li>
+  <li>I Mørkerommet lyser det rødt til å begynne med. Finner dere ei lykt med filtre, velger dere farge med <kbd>R</kbd>, <kbd>G</kbd> og <kbd>B</kbd>.</li>
   <li>Det dere finner og måler, havner i notatboka. Der kan dere også skrive selv.</li>
   <li>Dere trenger kalkulator. Det lønner seg å regne før dere prøver, for tallene kan bli byttet hvis dere tar feil flere ganger.</li>
   <li><kbd>H</kbd> gir hint. Det første hintet til hver gåte er gratis. Tar dere flere, koster det stjerner, men dere får alltid minst én.</li>
@@ -54,6 +69,12 @@ robots: noindex
   <li>Stålkula faller med luftmotstand, men den er så tung at det nesten ikke merkes.</li>
   <li>Kompassnåla regnes ut fra strømmen dere fant og fra jordas magnetfelt. Vi har satt den vannrette delen av jordfeltet til 15 µT, omtrent som i Norge. Røret og armeringen i en ekte vegg ville forstyrret nåla mer.</li>
   <li>Batteriet og instrumentene er regnet som ideelle, og motstandene har samme resistans hele tida. Lyspæra følger en forenklet kurve.</li>
+  <li>Fotografiene i Mørkerommet er ikke de ekte bildene. De er tegnet for spillet. Motivene og årstallene er ekte.</li>
+  <li>Fargene på plakaten og filtrene er perfekte. Med ekte filtre og ekte trykkfarger ville man skimtet sifrene i alle tre fargene. Lykta er også mye sterkere enn den røde lampa.</li>
+  <li>Plansjen viser bare de sterkeste linjene til hvert stoff. Et ekte spektrum har flere, og de er ikke like sterke.</li>
+  <li>Kurvene på stjerneplatene er regnet ut som om stjernene var helt svarte legemer. Alle kurvene er gjort like høye. En varm stjerne stråler egentlig mye mer.</li>
+  <li>På skjermen er avstanden mellom nivåene riktig, men aksen er brutt nederst. Tonic lyser svakere i virkeligheten enn i spillet.</li>
+  <li>Kildene er ikke enige om hvorfor det røde bildet til Maxwell ble så godt. De oppgir også ulikt år for pendelklokka til Huygens.</li>
 </ul>
 <h2>Kilder</h2>
 <ul>
@@ -72,4 +93,27 @@ robots: noindex
   <li><a href="https://en.wikipedia.org/wiki/Michael_Faraday">Wikipedia: Michael Faraday</a>. De to spolene på jernringen.</li>
   <li><a href="https://en.wikipedia.org/wiki/Joule_heating">Wikipedia: Joule heating</a>. Ledningen i vannet og varmen.</li>
   <li><a href="https://www.ssb.no/energi-og-industri/artikler-og-publikasjoner/det-lyste-dog-som-en-stjerne--28461">Statistisk sentralbyrå: Det lyste dog som en stjerne</a>. Gatelysene i Hammerfest.</li>
+  <li><a href="https://www.hrc.utexas.edu/niepce-heliograph/">Harry Ransom Center: The Niépce Heliograph</a>. Det eldste kamerabildet som er bevart.</li>
+  <li><a href="https://en.wikipedia.org/wiki/View_from_the_Window_at_Le_Gras">Wikipedia: View from the Window at Le Gras</a>. Året for bildet til Niépce.</li>
+  <li><a href="https://www.thamesandhudson.com/blogs/all-news-features/six-milestones-of-early-photography">Thames &amp; Hudson: Six milestones of early photography</a>. Daguerres metode, januar 1839.</li>
+  <li><a href="https://www.astronomy.com/today-in-the-history-of-astronomy/april-2-1845-the-first-photo-of-the-sun/">Astronomy: The first photo of the Sun</a>. Fizeau og Foucault, 1845.</li>
+  <li><a href="https://www.vam.ac.uk/articles/colour-photography">Victoria and Albert Museum: Colour photography</a>. Maxwell og de tre filtrene.</li>
+  <li><a href="https://www.mdpi.com/2571-9408/6/2/54">Heritage (2023) om fargefotografiet til Maxwell</a>. Hvor godt fargene ble skilt.</li>
+  <li><a href="https://history.aip.org/exhibits/cosmology/tools/tools-spectroscopy.htm">American Institute of Physics: Spectroscopy</a>. Bildet av spekteret til Vega, 1872.</li>
+  <li><a href="https://www.aps.org/apsnews/2001/11/1895-roentgens-discovery-xrays">APS News: Röntgen’s discovery of X-rays</a>. Hånda med ringen.</li>
+  <li><a href="https://eclipse-history.wp.st-andrews.ac.uk/the-controversial-british-led-eclipse-expeditions-of-1919-that-validated-general-relativity/">University of St Andrews: The eclipse expeditions of 1919</a>. Solformørkelsen.</li>
+  <li><a href="https://en.wikipedia.org/wiki/Photo_51">Wikipedia: Photo 51</a>. Røntgenbildet av DNA.</li>
+  <li><a href="https://www.nationalgeographic.com/science/article/earthrise-apollo-8-photo-at-50-how-it-changed-the-world">National Geographic: Earthrise</a>. Jorda over månen, 1968.</li>
+  <li><a href="https://mathshistory.st-andrews.ac.uk/Biographies/Huygens/">MacTutor: Christiaan Huygens</a>. Pendelklokka.</li>
+  <li><a href="https://www.cabinet.ox.ac.uk/node/4307">University of Oxford: Cabinet</a>. Galileis tegninger av månen.</li>
+  <li><a href="https://www.aps.org/apsnews/2024/02/william-herschel-invisible-light">APS News: William Herschel and invisible light</a>. Infrarødt lys, 1800.</li>
+  <li><a href="https://www.sciencehistory.org/education/scientific-biographies/gustav-kirchhoff/">Science History Institute: Gustav Kirchhoff</a>. Spektroskopet.</li>
+  <li><a href="https://www.aps.org/apsnews/2018/05/this-month-in-physics-history">APS News: Kirchhoff and Bunsen</a>. Cesium og rubidium.</li>
+  <li><a href="https://physicstoday.aip.org/news/helium-discovered">Physics Today: Helium discovered</a>. Den gule linja, 1868 og 1895.</li>
+  <li><a href="https://en.wikipedia.org/wiki/Annie_Jump_Cannon">Wikipedia: Annie Jump Cannon</a>. Antallet stjerner hun sorterte.</li>
+  <li><a href="https://library.cfa.harvard.edu/cecilia-payne-gaposchkin/education-and-doctoral-thesis">Center for Astrophysics, Harvard: Cecilia Payne-Gaposchkin</a>. Avhandlingen fra 1925.</li>
+  <li><a href="https://en.wikipedia.org/wiki/Rydberg_formula">Wikipedia: Rydberg formula</a>. Balmer og Bohr.</li>
+  <li><a href="https://physics.nist.gov/PhysRefData/Handbook/Tables/mercurytable2.htm">NIST: Strong Lines of Mercury</a>. Bølgelengdene til linjene.</li>
+  <li><a href="https://www.emsdiasum.com/docs/technical/datasheet/ilford/paperhobbyist.pdf">Ilford: datablad for fotopapir</a>. Skålene og den røde lampa.</li>
+  <li><a href="https://www.scientificamerican.com/article/shining-science-explore-glow-in-the-dark-water/">Scientific American: Glow-in-the-dark water</a>. Tonic i UV-lys.</li>
 </ul>

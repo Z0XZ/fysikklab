@@ -163,6 +163,15 @@ Prototype av et rømningsspill. Siden er ikke lenket fra noe sted, og den er sat
 - Rommet åpner seg når Kontoret er løst i samme nettleser, eller med de to årstallene fra svinghjulet. På egen maskin er det alltid åpent.
 - `node bygg/tester/laas-tavle-nettleser.mjs` spiller gjennom rommet. Skriv en eller flere deler bak, for eksempel `3d` eller `bilde,tast`, for å kjøre bare dem.
 
+**Rom 3, Mørkerommet**, er også bygd slik:
+
+- `js/spill/laas-moerke.js` er rommet med gåtene, tekstene og oppsettet for 3D. `js/spill/laas-moerke-tall.js` lager tallene: plakaten, fotografiene, belysningen, skålene, lampene, pilene og stjernene. Kjør `node bygg/tester/laas-moerke.mjs` når du endrer noe der.
+- Alt som er trykt, skrevet eller fotografert, er blanke ark i Blender. `js/spill/laas-moerke-bilder.js` tegner innholdet i nettleseren, og det legges på arkene både i 3D og på bildene. En ny tekst krever derfor ikke nye bilder.
+- Rommet har tre slags lys, og hver vegg og hvert lag i 3D har tre bilder: `-h` (hvitt), `-r` (rødt) og `-u` (UV). Fargelykta viser bare rødt, grønt eller blått fra det hvite bildet. I nærbildene gjør SVG-filtrene øverst i `laas-moerke.js` det samme, så et siffer på plakaten blir borte av seg selv i feil lys.
+- `bygg/blender/laas_moerke.py -- UTMAPPE` lager bildene (rundt sju minutter), og `bygg/blender/laas_moerke3d.py -- UTMAPPE/3d 3d` baker rommet (rundt fem). Skriv `vegger,ut,hoyre` til slutt for å lage bare én vegg på nytt. Kjør dem etter tur. `bygg/laas_moerke.py UTMAPPE` gjør alt om til WebP i `film/laas/moerke/` og skriver `js/spill/laas-moerke-data.js`.
+- Rommet åpner seg når Tavlerommet er løst i samme nettleser, eller med de to årstallene fra spolen.
+- `node bygg/tester/laas-moerke-nettleser.mjs` spiller gjennom rommet, med de samme delene som for Tavlerommet.
+
 ### Tidsmaskinen (`sim/tidsmaskinen`)
 
 Hvert store stopp er én fil, `js/tid/AAR.js`. Øverst i `js/tid/maskin.js` står det hva fila må inneholde. Årstallet må finnes i `js/tidslinje-data.js`. Nytt stopp:

@@ -1,4 +1,4 @@
-"""Felles for laas.py og laas_tavle.py: fra merkene i Blender til felter på bildene i «Det låste laboratoriet»."""
+"""Felles for laas.py, laas_tavle.py og laas_moerke.py: fra merkene i Blender til felter på bildene i «Det låste laboratoriet»."""
 from PIL import Image, ImageFilter
 Image.MAX_IMAGE_PIXELS = None
 def lagre_i(ut): return lambda im, n, q=84: im.save(f"{ut}/{n}.webp", "WEBP", quality=q, method=6)
