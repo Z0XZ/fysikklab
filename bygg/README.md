@@ -141,6 +141,17 @@ Kommandoene står øverst i hver fil. Når tidene endres, må også tidene på k
 
 `opplegg/begrep-hva-skjer-naa` har fem korte klipp uten lyd, i `film/klipp/`. `klipp.py` rendrer dem, `klipp_fysikk.py` regner ut bevegelsen, og `klipp_sett.py` legger på bokstavene og lager mp4-filen. Spørsmålene og stopptidene står i `begrep.py`. `js/klipp.js` stanser klippet på stopptiden, både på siden og på tavla i avstemningen.
 
+### Tidsmaskinen (`sim/tidsmaskinen`)
+
+Hvert store stopp er én fil, `js/tid/AAR.js`. Øverst i `js/tid/maskin.js` står det hva fila må inneholde. Årstallet må finnes i `js/tidslinje-data.js`. Nytt stopp:
+
+1. Lag bildene i `bygg/blender/tidsmaskin.py`: `Blender -b --factory-startup -P bygg/blender/tidsmaskin.py -- UTMAPPE navn1,navn2` (`SNAR=1` foran gir små prøvebilder).
+2. `python3 bygg/tidsmaskin.py UTMAPPE` lager webp-filene og skriver `js/tid/data.js`. Uten mappe skrives bare `data.js`. En fil `bygg/tidsmaskin-NAVN.json` blir til `TID.NAVN`.
+3. Legg fila inn i `script:` i `bygg/kilder/sim/tidsmaskinen.html`, og svaret på regneoppgaven i lærerteksten der. Fasiten til stoppet skrives i `js/tid/fasit.js`.
+4. Legg oppsettet inn i `css/style.css` (`.tm-AAR .tm-ser`), og en gjennomspilling i `bygg/tester/tidsmaskinen-nettleser.mjs`.
+
+Målingene fra LIGO (`bygg/tidsmaskin-ligo.json`) er åpne data fra gwosc.org. Pulsene til 1967 (`bygg/tidsmaskin-bell.json`) er lest av fra figur 1a i Hewish m.fl., Nature 217 (1968).
+
 ## Forsøkssidene
 
 Hvert forsøk har en faktaboks rett etter ingressen (`<aside class="forsok-info">`) med tidsbruk, arbeidsform, utstyr og simulering, og en tom `<nav class="innholdsliste">`. `felles.js` fyller innholdslisten med alle h2 på siden. Skriv `data-tid="15 min"` på en h2 for å vise tidsbruken til den delen, både i lista og ved overskriften. På undervisningsopplegg.html har hvert kort `data-type` (`forsok`, `okt`, `repetisjon` eller `begrepstest`) og et synlig typemerke, og filteret lager en egen rad for typene.

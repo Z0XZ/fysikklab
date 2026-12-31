@@ -61,6 +61,7 @@ if (!rask && chrome) steg.push(
   ["Hent deg inn i Chrome", () => kjor("Hent deg inn i Chrome", "node", ["hent-nettleser.mjs"])],
   ["Lag prøve og tidligere eksamener i Chrome", () => kjor("Lag prøve og tidligere eksamener i Chrome", "node", ["prove-nettleser.mjs"])],
   ["Oppsettet av Udir-settene på skjerm og papir", () => kjor("Oppsettet av Udir-settene på skjerm og papir", "node", ["oppsett-nettleser.mjs"])],
+  ["Tidsmaskinen i Chrome", () => kjor("Tidsmaskinen i Chrome", "node", ["tidsmaskinen-nettleser.mjs"])],
   ["Søk, Vis for klassen og innstillinger i Chrome", () => kjor("Søk, Vis for klassen og innstillinger i Chrome", "node", ["verktoy-nettleser.mjs"])],
   ["Tekst i figurene og sidebredde på mobil i Chrome", () => kjor("Tekst i figurene og sidebredde på mobil i Chrome", "node", ["mobil-nettleser.mjs"])],
   ["Figur, kontroller og fullskjerm på PC og projektor i Chrome", () => kjor("Figur, kontroller og fullskjerm på PC og projektor i Chrome", "node", ["klasserom-nettleser.mjs"])],

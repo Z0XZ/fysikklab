@@ -30,6 +30,9 @@ DOMENE = "https://fysikklab.no/"
 DAGER_NY = 30   # brukes i js/tema.js (NY_DAGER) – endre begge steder
 
 NYTT = [
+    dict(dato="2026-12-31", type="Nytt", fag="begge", tittel="Tidsmaskinen: gjør de avgjørende forsøkene selv",
+         tekst="Elevene reiser i tid, ser det forskerne så, noterer og avgjør hvilken forklaring som passer. Det er fjorten store stopp, fra Jupiters måner i 1610 til gravitasjonsbølgene i 2015. Newton, Einstein, Birkeland, Lise Meitner og Jocelyn Bell er med. Hvert stopp har en fasitknapp. Hvert stopp tar 15–25 minutter og har kilder, regneoppgave og en liste over hva som er forenklet. De andre hendelsene er korte stopp.",
+         sider=[("sim/tidsmaskinen", "Tidsmaskinen"), ("sim/tidslinje", "Fysikkens historie")]),
     dict(dato="2026-12-31", type="Forbedret", fag="begge", tittel="Flere kontroller synes på små skjermer",
          tekst="På PC-er med lav skjerm står tallene og kontrollene i simuleringene tettere, så flere av dem synes med en gang. Ligger det flere under startknappen, viser knappen «Flere valg» vei.",
          sider=[("simuleringer", "Simuleringer")]),

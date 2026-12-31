@@ -1,0 +1,101 @@
+tittel: Tidsmaskinen – fysikklab.no
+beskrivelse: Reis i tid og gjør fjorten avgjørende forsøk selv, fra Jupiters måner i 1610 til gravitasjonsbølgene i 2015. Med kilder og regneoppgaver. For Fysikk 1 og Fysikk 2.
+fagside: simuleringer.html
+fag: Simuleringer
+tema: <a href="../simuleringer?tema=introduksjon-til-fysikk">Fysikk 1 og 2 · Fysikkens historie</a>
+script: tidslinje-data.js,tidslinje-anim.js,tid/data.js,tid/1610.js,tid/1638.js,tid/1687.js,tid/1801.js,tid/1831.js,tid/1845.js,tid/1903.js,tid/1905.js,tid/1911.js,tid/1919.js,tid/1938.js,tid/1967.js,tid/1989.js,tid/2015.js,tid/fasit.js,tid/maskin.js
+---
+<h1>Tidsmaskinen</h1>
+<p class="ingress">Reis i tid gjennom over 2000 år med fysikk. På de store stoppene går du ut av maskinen og gjør forsøket selv: Du ser det de så, noterer det du finner, og avgjør hvilken forklaring som passer.</p>
+
+<div class="tm-forside">
+  <img src="../film/tid/forside.webp" width="1600" height="900" alt="Førerplassen i tidsmaskinen: messing og tre, årstallsteller, kart over hendelsene, en spak og Galileis hage i Padova utenfor vinduet.">
+  <button type="button" class="knapp" id="tm-aapne" data-tm="">Start tidsmaskinen</button>
+</div>
+<div id="tm" class="tm" hidden></div>
+
+<h2>De store stoppene</h2>
+<p>Lenkene går rett til stoppet, så du kan sende dem til klassen.</p>
+<ul id="tm-store"></ul>
+<p>De andre hendelsene er korte stopp med forklaring, en liten animasjon og lenker til simuleringer og forsøk. Vil du bare slå opp noe, er <a href="tidslinje">den vanlige tidslinja</a> raskere.</p>
+<h3>Slik styrer du</h3>
+<ul>
+  <li><kbd>←</kbd> og <kbd>→</kbd> går til forrige og neste hendelse.</li>
+  <li><kbd>↓</kbd> og <kbd>↑</kbd> går til forrige og neste store stopp.</li>
+  <li><kbd>Enter</kbd> går ut på et stort stopp, og <kbd>Esc</kbd> går tilbake til maskinen.</li>
+  <li>Du kan også dra i spaken eller klikke på kartet.</li>
+  <li>Lynet på kartet viser at aksen hopper over nesten 1800 år, fra Arkimedes til Kopernikus. Resten er bare omtrent i målestokk, for hendelsene ligger tett på 1900-tallet.</li>
+</ul>
+
+<section class="oppgaver" aria-labelledby="oppgaver-tittel">
+  <h2 id="oppgaver-tittel">Oppgaver</h2>
+  <ol class="oppgaveliste">
+  <li><span class="fase tipp">Gjett</span><div><p>Velg et stort stopp. Hva trodde folk den gangen? Hvorfor var det rimelig å tro det?</p></div></li>
+  <li><span class="fase test">Undersøk</span><div><p>Gjør forsøket ferdig. Hvilken av notatene dine var det som avgjorde hvilken forklaring du valgte?</p></div></li>
+  <li><span class="fase forklar">Forklar</span><div><p>Forklar for en annen hvorfor de to andre forklaringene ikke passer. Bruk notatene dine, ikke det du har lært fra før.</p></div></li>
+  <li><span class="fase utfordring">Utfordring</span><div><p>Les lista «Er det slik det var?» til slutt i stoppet. Velg én forenkling. Hva ville vært annerledes for forskeren den gangen?</p></div></li>
+  </ol>
+
+  <details class="fasit">
+    <summary>Løsningsforslag og tips til læreren</summary>
+    <ol>
+      <li><ul>
+        <li><strong>1610:</strong> Alt på himmelen ser ut til å gå rundt oss, og vi merker ikke at jorda beveger seg.</li>
+        <li><strong>1638:</strong> En stein faller fortere enn en fjær, og farten ser jevn ut når fallet er kort.</li>
+        <li><strong>1687:</strong> Ting på jorda faller, men månen blir der oppe. Det ser ut som om himmelen har egne lover.</li>
+        <li><strong>1801:</strong> Lys gir skarpe skygger, slik små partikler ville gjort. Newton mente også at lys var partikler.</li>
+        <li><strong>1831:</strong> Strøm gir magnetisme så lenge den går. Da er det rimelig å vente at en magnet gir strøm så lenge den er der.</li>
+        <li><strong>1845:</strong> Varme flytter seg fra varme til kalde ting, som om den var et stoff.</li>
+        <li><strong>1903:</strong> Nordlyset så ut som noe som skjedde i lufta selv, for eksempel en gass som lyste eller støv som brant.</li>
+        <li><strong>1905:</strong> Youngs striper viser at lys er bølger. Da burde sterkere lys gi elektronene mer energi.</li>
+        <li><strong>1911:</strong> Atomet er nøytralt og inneholder elektroner. Da må det også ha positiv ladning, og ingen visste hvor den satt.</li>
+        <li><strong>1919:</strong> Newtons lov hadde passet med nesten alle målinger i over 200 år.</li>
+        <li><strong>1938:</strong> Alle kjernereaksjoner man kjente, endret kjernen bare litt. Da måtte stoffene ligge nær uran i periodesystemet.</li>
+        <li><strong>1967:</strong> Så jevne pulser likner noe som er laget av mennesker, og ingen kjente til stjerner som blinket så fort.</li>
+        <li><strong>1989:</strong> Hvert elektron treffer ett sted, slik en liten kule gjør.</li>
+        <li><strong>2015:</strong> Bølgene er uhyre svake, og det finnes mange andre ting som kan riste en detektor.</li>
+      </ul></li>
+      <li><ul>
+        <li><strong>1610:</strong> Avstandene mellom stjernene endrer seg, og stjernene følger med Jupiter.</li>
+        <li><strong>1638:</strong> En firedel av renna tar halve tida.</li>
+        <li><strong>1687:</strong> Månen faller like langt på ett minutt som eplet på ett sekund. Trekket er altså 60² ganger svakere, 60 ganger så langt unna.</li>
+        <li><strong>1801:</strong> Stripene i skyggen blir borte når den ene kanten sperres.</li>
+        <li><strong>1831:</strong> Viseren står i ro når magneten ligger stille, og jernringen gir utslag uten at noe beveger seg.</li>
+        <li><strong>1845:</strong> Vannet blir nesten ikke varmere uten lodd, og temperaturen stiger like mye for hvert fall.</li>
+        <li><strong>1903:</strong> Ringen har mørkt inni, og den blir mindre når magneten blir sterkere.</li>
+        <li><strong>1905:</strong> Halvt lys gir samme stoppspenning, og høyere frekvens gir høyere. Den rette linja går ikke gjennom origo.</li>
+        <li><strong>1911:</strong> De fleste alfapartiklene går rett gjennom, men noen få blir bøyd av i store vinkler.</li>
+        <li><strong>1919:</strong> Stjernene nær sola har flyttet seg omtrent dobbelt så langt som Newtons lov gir.</li>
+        <li><strong>1938:</strong> Stoffet fra uranet er jevnt fordelt i skålene, slik barium er. Barium har 56 protoner, og da mangler det 36. Energien passer bare når kjernen deler seg i to store biter.</li>
+        <li><strong>1967:</strong> Signalet kommer nesten fire minutter tidligere for hvert døgn, slik stjernene gjør. Pulsene kommer helt jevnt og er svært korte.</li>
+        <li><strong>1989:</strong> Stripene er like tydelige når det er hundrevis av kilometer mellom elektronene.</li>
+        <li><strong>2015:</strong> Tidsforskjellen er mindre enn 10 ms, og frekvensen er for lav til å komme fra to nøytronstjerner så kort tid før kollisjonen.</li>
+      </ul></li>
+      <li>Hver forklaring faller på minst ett notat. Se etter at eleven peker på et bestemt notat, og ikke bare sier hva som er riktig.</li>
+      <li>Her finnes ingen fasit. Et godt svar sier hva forenklingen skjuler, for eksempel at Galilei måtte gjenta målingene mange ganger, eller at Faraday lette i flere uker.</li>
+    </ol>
+    <p>Alle de store stoppene har også en «Fasit»-knapp øverst. Den viser hva elevene skal finne, riktig forklaring og hele utregningen, del for del.</p>
+    <p><strong>Bruk i timen:</strong> Ett stort stopp tar 15–25 minutter. La gjerne elevene gjøre stoppet før de lærer loven, så har de noe å knytte den til. Hvert stopp har en regneoppgave til slutt, og svaret får eleven tilbakemelding på. Notatene ligger i nettleseren til fanen lukkes, så elevene bør ikke lukke den midt i.</p>
+    <p><strong>Svar på regneoppgavene:</strong></p>
+    <ul>
+      <li>1610: 16,7 døgn. Alt mellom 15 og 18,5 døgn godtas.</li>
+      <li>1638: Akselerasjonen langs renna regnes ut fra elevens egen måling. Uten målefeil er den 0,58 m/s² når enden er løftet 1 alen, og 1,17 m/s² når den er løftet 2 alen.</li>
+      <li>1687: 4π² · 3,84 · 10⁸ m / (27,3 · 86 400 s)² = 2,72 mm/s².</li>
+      <li>1801: Bølgelengden regnes ut fra elevens egen måling. Uten målefeil er den 650 nm med rødt glass, 470 nm med blått og rundt 560 nm uten glass.</li>
+      <li>1831: 90 · 3,0 · 10⁻⁵ Wb / 0,15 s = 18 mV.</li>
+      <li>1845: 26,3 kg · 9,81 m/s² · 1,60 m · 20 / (6,32 kg · 0,313 K) = 4,17 · 10³ J/(kg·K).</li>
+      <li>1903: r = mv / (eB) = 0,89 mm, med v = 2,51 · 10⁷ m/s.</li>
+      <li>1905: Plancks konstant regnes ut fra elevens egne målinger. Med første og siste farge blir den 6,49 · 10⁻³⁴ Js uten målefeil.</li>
+      <li>1911: 3 · 10⁻¹² / 10⁻⁸ · 100 m = 3 cm.</li>
+      <li>1919: 4GM / (c²r) = 8,5 · 10⁻⁶ rad = 1,75″.</li>
+      <li>1938: 0,1859 u · 931,5 MeV/u = 173 MeV.</li>
+      <li>1967: 3,00 · 10⁸ m/s · 0,016 s = 4,8 · 10⁶ m = 4800 km.</li>
+      <li>1989: p = 1,21 · 10⁻²² kg·m/s og λ = 5,5 pm. Relativistisk blir det 5,4 pm, og det godtas også.</li>
+      <li>2015: 3,0 · 1,99 · 10³⁰ kg · (3,00 · 10⁸ m/s)² = 5,4 · 10⁴⁷ J.</li>
+    </ul>
+  </details>
+</section>
+
+<h2>Kilder</h2>
+<p>Hvert stopp har også en liste over hva som er forenklet. Den finner du under «Kilder» inne i stoppet.</p>
+<div id="tm-kilder"></div>

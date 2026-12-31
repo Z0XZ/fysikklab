@@ -2,12 +2,12 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://fysikklab.no/avstemning/</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://fysikklab.no/avstemning/laerer</loc><lastmod>2026-12-29</lastmod></url>
-  <url><loc>https://fysikklab.no/fysikk-1</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://fysikklab.no/fysikk-1</loc><lastmod>2026-12-31</lastmod></url>
   <url><loc>https://fysikklab.no/fysikk-2</loc><lastmod>2026-12-30</lastmod></url>
   <url><loc>https://fysikklab.no/</loc><lastmod>2026-12-31</lastmod></url>
   <url><loc>https://fysikklab.no/joulekalender/2025</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://fysikklab.no/joulekalender/</loc><lastmod>2026-12-29</lastmod></url>
-  <url><loc>https://fysikklab.no/laerer/arsplan</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://fysikklab.no/laerer/arsplan</loc><lastmod>2026-12-31</lastmod></url>
   <url><loc>https://fysikklab.no/laerer/</loc><lastmod>2026-12-31</lastmod></url>
   <url><loc>https://fysikklab.no/laerer/nytt</loc><lastmod>2026-12-31</lastmod></url>
   <url><loc>https://fysikklab.no/om-meg</loc><lastmod>2026-12-31</lastmod></url>
@@ -258,7 +258,8 @@
   <url><loc>https://fysikklab.no/sim/stromhuske</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://fysikklab.no/sim/svart-legeme</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://fysikklab.no/sim/syklotron</loc><lastmod>2026-12-29</lastmod></url>
-  <url><loc>https://fysikklab.no/sim/tidslinje</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://fysikklab.no/sim/tidslinje</loc><lastmod>2026-12-31</lastmod></url>
+  <url><loc>https://fysikklab.no/sim/tidsmaskinen</loc><lastmod>2026-12-31</lastmod></url>
   <url><loc>https://fysikklab.no/sim/to-baner</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://fysikklab.no/sim/tog-og-tunnel</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://fysikklab.no/sim/trappelop</loc><lastmod>2026-12-29</lastmod></url>
@@ -269,7 +270,7 @@
   <url><loc>https://fysikklab.no/sim/videoanalyse</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://fysikklab.no/sim/vogn-og-lodd</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://fysikklab.no/sim/vognstot</loc><lastmod>2026-12-29</lastmod></url>
-  <url><loc>https://fysikklab.no/simuleringer</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://fysikklab.no/simuleringer</loc><lastmod>2026-12-31</lastmod></url>
   <url><loc>https://fysikklab.no/spill/berg-og-dalbane</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://fysikklab.no/spill/feltlabyrinten</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://fysikklab.no/spill/gullhaarplaneten</loc><lastmod>2026-12-29</lastmod></url>
@@ -289,7 +290,7 @@
   <url><loc>https://fysikklab.no/tema/elektromagnetisk-induksjon</loc><lastmod>2026-12-30</lastmod></url>
   <url><loc>https://fysikklab.no/tema/generell-relativitetsteori</loc><lastmod>2026-12-30</lastmod></url>
   <url><loc>https://fysikklab.no/tema/gravitasjon</loc><lastmod>2026-12-30</lastmod></url>
-  <url><loc>https://fysikklab.no/tema/introduksjon-til-fysikk</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://fysikklab.no/tema/introduksjon-til-fysikk</loc><lastmod>2026-12-31</lastmod></url>
   <url><loc>https://fysikklab.no/tema/kjerner-og-stjerner</loc><lastmod>2026-12-30</lastmod></url>
   <url><loc>https://fysikklab.no/tema/krefter</loc><lastmod>2026-12-30</lastmod></url>
   <url><loc>https://fysikklab.no/tema/kvantefysikk</loc><lastmod>2026-12-30</lastmod></url>
