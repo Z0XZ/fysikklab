@@ -159,7 +159,7 @@ Prototype av et rømningsspill. Siden er ikke lenket fra noe sted, og den er sat
 
 - `js/spill/laas-tavle.js` er rommet med gåtene, tekstene, tegningene på koblingsbordet og oppsettet for 3D. `js/spill/laas-tavle-tall.js` lager tallene: effektene, ledningen bak flisene, kompassnåla, navnene og låsen. Kjør `node bygg/tester/laas-tavle.mjs` når du endrer noe der.
 - Rommet er mørkt til sikringen er på plass. Derfor har hvert lag i 3D og hver vegg to bilder, med og uten strøm (`-paa`/`-av` og `-m`). Lommelykta viser det lyse bildet der musa peker.
-- `bygg/blender/laas_tavle.py -- UTMAPPE` lager bildene, og `bygg/blender/laas_tavle3d.py -- UTMAPPE/3d 3d` baker rommet i 3D. Kjør dem etter tur, ikke samtidig. `bygg/laas_tavle.py UTMAPPE` gjør alt om til WebP i `film/laas/tavle/` og skriver `js/spill/laas-tavle-data.js`. `bygg/laas_felles.py` er det som er likt for de to rommene.
+- `bygg/blender/laas_tavle.py -- UTMAPPE` lager bildene, og `bygg/blender/laas_tavle3d.py -- UTMAPPE/3d 3d` baker rommet i 3D. Kjør dem etter tur, ikke samtidig. `bygg/laas_tavle.py UTMAPPE` gjør alt om til WebP i `film/laas/tavle/` og skriver `js/spill/laas-tavle-data.js`. `bygg/laas_felles.py` er det som er likt for rommene.
 - Rommet åpner seg når Kontoret er løst i samme nettleser, eller med de to årstallene fra svinghjulet. På egen maskin er det alltid åpent.
 - `node bygg/tester/laas-tavle-nettleser.mjs` spiller gjennom rommet. Skriv en eller flere deler bak, for eksempel `3d` eller `bilde,tast`, for å kjøre bare dem.
 
@@ -171,6 +171,16 @@ Prototype av et rømningsspill. Siden er ikke lenket fra noe sted, og den er sat
 - `bygg/blender/laas_moerke.py -- UTMAPPE` lager bildene (rundt sju minutter), og `bygg/blender/laas_moerke3d.py -- UTMAPPE/3d 3d` baker rommet (rundt fem). Skriv `vegger,ut,hoyre` til slutt for å lage bare én vegg på nytt. Kjør dem etter tur. `bygg/laas_moerke.py UTMAPPE` gjør alt om til WebP i `film/laas/moerke/` og skriver `js/spill/laas-moerke-data.js`.
 - Rommet åpner seg når Tavlerommet er løst i samme nettleser, eller med de to årstallene fra spolen.
 - `node bygg/tester/laas-moerke-nettleser.mjs` spiller gjennom rommet, med de samme delene som for Tavlerommet.
+
+**Rom 4, Blyrommet**, er også bygd slik:
+
+- `js/spill/laas-bly.js` er rommet med gåtene, tekstene og oppsettet for 3D. `js/spill/laas-bly-tall.js` lager tallene: nøklene, klokka, kildene, prøven, filmen, gullkjernen og reaksjonene. Kjør `node bygg/tester/laas-bly.mjs` når du endrer noe der.
+- `js/spill/laas-bly-bilder.js` tegner alt som er trykt, skrevet eller fotografert, på de samme blanke arkene som i Mørkerommet. Penselen er fra `laas-moerke-bilder.js`.
+- Geigertelleren måler der musa peker. `api.sikt()` i `laas.js` gir strålen fra øyet, og `maal()` i `laas-bly.js` finner det første faste den treffer. Målingen vises i `api.hud`. Styrkene står i `takt()`.
+- Rommet har to slags lys, og hver vegg og hvert lag i 3D har to bilder: `-h` (vanlig) og `-o` (når ovnen er tent). I `-o` er alle skap åpne, for da er alt løst.
+- `bygg/blender/laas_bly.py -- UTMAPPE` lager bildene, og `bygg/blender/laas_bly3d.py -- UTMAPPE/3d 3d` baker rommet (rundt sju minutter). Kjør dem etter tur. `bygg/laas_bly.py UTMAPPE` gjør alt om til WebP i `film/laas/bly/` og skriver `js/spill/laas-bly-data.js`.
+- Rommet åpner seg når Mørkerommet er løst i samme nettleser, eller med de to årstallene fra linsa.
+- `node bygg/tester/laas-bly-nettleser.mjs` spiller gjennom rommet, med de samme delene som for de andre rommene.
 
 ### Tidsmaskinen (`sim/tidsmaskinen`)
 

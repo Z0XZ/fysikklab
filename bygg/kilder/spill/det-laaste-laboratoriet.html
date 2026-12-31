@@ -1,9 +1,9 @@
 tittel: Det låste laboratoriet (prototype) – fysikkspill – fysikklab.no
-beskrivelse: Et rømningsspill i fysikk for to eller tre elever. Let, mål og regn dere ut av Kontoret, Tavlerommet og Mørkerommet til lektor Falk.
+beskrivelse: Et rømningsspill i fysikk for to eller tre elever. Let, mål og regn dere ut av de fire første rommene i laboratoriet til lektor Falk.
 fagside: spill/index.html
 fag: Fysikkspill
 tema: Det låste laboratoriet
-script: spill/laas-tall.js,spill/laas-data.js,spill/laas-tavle-tall.js,spill/laas-tavle-data.js,spill/laas-moerke-tall.js,spill/laas-moerke-bilder.js,spill/laas-moerke-data.js,spill/laas.js,spill/laas-kontoret.js,spill/laas-tavle.js,spill/laas-moerke.js
+script: spill/laas-tall.js,spill/laas-data.js,spill/laas-tavle-tall.js,spill/laas-tavle-data.js,spill/laas-moerke-tall.js,spill/laas-moerke-bilder.js,spill/laas-moerke-data.js,spill/laas-bly-tall.js,spill/laas-bly-bilder.js,spill/laas-bly-data.js,spill/laas.js,spill/laas-kontoret.js,spill/laas-tavle.js,spill/laas-moerke.js,spill/laas-bly.js
 robots: noindex
 ---
 <h1>Det låste laboratoriet</h1>
@@ -43,10 +43,24 @@ robots: noindex
   </form>
 </div>
 <p>Lys og farger, spektre, stråling fra stjerner og energinivåene i hydrogen.</p>
+
+<h2>Rom 4: Blyrommet</h2>
+<div data-rom="blyrommet">
+  <div class="ll-forside">
+    <img src="../film/laas/bly/foran-h.webp" width="1920" height="1080" loading="lazy" alt="Blyrommet: et lesebord med et brev, benker med måleutstyr, en stor ovn av kobber og ei kobberdør.">
+    <div class="ll-knapper"><button type="button" class="knapp" data-fortsett hidden>Fortsett der dere slapp</button><button type="button" class="knapp" data-start hidden>Gå inn i Blyrommet</button></div>
+  </div>
+  <form class="ll-laasform" data-laas hidden>
+    <p>Rommet åpner seg når dere er ute av Mørkerommet. Har dere byttet PC? Skriv de to årstallene fra linsa, det eldste først.</p>
+    <p><label for="ll-aarstall4">Årstallene</label> <input id="ll-aarstall4" inputmode="numeric" autocomplete="off" maxlength="12"> <button type="submit" class="knapp">Lås opp</button></p>
+    <p role="status"></p>
+  </form>
+</div>
+<p>Atommodeller, atomkjernen, stråling og fusjon. Halveringstid og strålingstyper er repetisjon fra naturfag.</p>
 <div id="ll" class="ll" hidden></div>
 
 <h2>Om spillet</h2>
-<p>Dette er en prototype av de tre første rommene. Den passer for to eller tre elever på samme PC, og bruker stoff fra Fysikk 1. Hver gruppe får sine egne tall.</p>
+<p>Dette er en prototype av de fire første rommene. Den passer for to eller tre elever på samme PC, og bruker stoff fra Fysikk 1. Hver gruppe får sine egne tall.</p>
 <h2>Slik spiller dere</h2>
 <ul>
   <li>Dra med musa for å se dere rundt i rommet. Klikk på gulvet for å gå dit, eller bruk piltastene. Med <kbd>W</kbd>, <kbd>A</kbd>, <kbd>S</kbd> og <kbd>D</kbd> går dere uten å snu.</li>
@@ -55,6 +69,7 @@ robots: noindex
   <li>Går det tregt på PC-en, kan dere velge «Vis som bilde» øverst. Da er rommet flate bilder, og dere snur dere med en knapp. Gåtene er de samme.</li>
   <li>I Tavlerommet er det mørkt til å begynne med. Lommelykta lyser dit musa peker.</li>
   <li>I Mørkerommet lyser det rødt til å begynne med. Finner dere ei lykt med filtre, velger dere farge med <kbd>R</kbd>, <kbd>G</kbd> og <kbd>B</kbd>.</li>
+  <li>I Blyrommet kan dere finne en geigerteller. Den måler der musa peker, og viser tallet nederst til høyre. <kbd>G</kbd> slår den av og på. Slå gjerne på lyden øverst, så hører dere den tikke.</li>
   <li>Det dere finner og måler, havner i notatboka. Der kan dere også skrive selv.</li>
   <li>Dere trenger kalkulator. Det lønner seg å regne før dere prøver, for tallene kan bli byttet hvis dere tar feil flere ganger.</li>
   <li><kbd>H</kbd> gir hint. Det første hintet til hver gåte er gratis. Tar dere flere, koster det stjerner, men dere får alltid minst én.</li>
@@ -75,6 +90,12 @@ robots: noindex
   <li>Kurvene på stjerneplatene er regnet ut som om stjernene var helt svarte legemer. Alle kurvene er gjort like høye. En varm stjerne stråler egentlig mye mer.</li>
   <li>På skjermen er avstanden mellom nivåene riktig, men aksen er brutt nederst. Tonic lyser svakere i virkeligheten enn i spillet.</li>
   <li>Kildene er ikke enige om hvorfor det røde bildet til Maxwell ble så godt. De oppgir også ulikt år for pendelklokka til Huygens.</li>
+  <li>Kildene i Blyrommet er laget for spillet. Ekte kilder gir ofte flere typer stråling samtidig. Ett minutt går også mye fortere enn i virkeligheten.</li>
+  <li>Bare viserne på den skjulte klokka har radium. På ekte klokker var ofte tallene malt også. Skyggen på fotoplata er skarpere enn en stein ville gitt.</li>
+  <li>Henfallene på filmen er de som faktisk skjer, i riktig rekkefølge. Men det kan gå alt fra mikrosekunder til mange år mellom dem. Falk har klippet filmen.</li>
+  <li>Ingen kan sikte en alfapartikkel mot ett bestemt atom. Banene på brettet er likevel regnet ut med Coulombs lov, og brettet er i riktig målestokk. Elektronbanene på Rutherford-plakaten er bare en vanlig måte å tegne på.</li>
+  <li>Fusjon krever millioner av grader. Stjerneovnen er ren fantasi, men energien er riktig regnet.</li>
+  <li>I virkeligheten er det bare læreren som håndterer radioaktive kilder, med tang og god avstand.</li>
 </ul>
 <h2>Kilder</h2>
 <ul>
@@ -116,4 +137,23 @@ robots: noindex
   <li><a href="https://physics.nist.gov/PhysRefData/Handbook/Tables/mercurytable2.htm">NIST: Strong Lines of Mercury</a>. Bølgelengdene til linjene.</li>
   <li><a href="https://www.emsdiasum.com/docs/technical/datasheet/ilford/paperhobbyist.pdf">Ilford: datablad for fotopapir</a>. Skålene og den røde lampa.</li>
   <li><a href="https://www.scientificamerican.com/article/shining-science-explore-glow-in-the-dark-water/">Scientific American: Glow-in-the-dark water</a>. Tonic i UV-lys.</li>
+  <li><a href="https://www-nds.iaea.org/relnsd/vcharthtml/VChartHTML.html">IAEA: LiveChart of Nuclides</a>. Halveringstider, henfall, atommasser, bindingsenergier og nuklidekartet.</li>
+  <li><a href="https://www.aps.org/apsnews/2008/02/becquerel-discovers-radioactivity">APS News: Becquerel discovers radioactivity</a>. Fotoplatene i skuffen.</li>
+  <li><a href="https://www.earthmagazine.org/article/benchmarks-henri-becquerel-discovers-radioactivity-february-26-1896">Earth Magazine: Henri Becquerel</a>. Korset av kobber.</li>
+  <li><a href="https://www.aps.org/apsnews/2004/12/curies-1898-discover-radium">APS News: The Curies discover radium</a>. Polonium og radium.</li>
+  <li><a href="https://www.nobelprize.org/womenwhochangedscience/stories/marie-curie">Nobelprisen: Marie Curie</a>. De to nobelprisene.</li>
+  <li><a href="https://snl.no/Ellen_Gleditsch">Store norske leksikon: Ellen Gleditsch</a>. Årene i Paris og halveringstida til radium.</li>
+  <li><a href="https://www.nist.gov/blogs/taking-measure/new-jerseys-radium-girls-and-nist-trained-scientist-who-came-their-aid">NIST: New Jersey’s Radium Girls</a>. Kvinnene som malte urskiver.</li>
+  <li><a href="https://en.wikipedia.org/wiki/Radium_dial">Wikipedia: Radium dial</a>. Maling som slutter å lyse.</li>
+  <li><a href="https://www.nobelprize.org/prizes/physics/1927/wilson/biographical/">Nobelprisen: C.T.R. Wilson</a>. Tåkekammeret.</li>
+  <li><a href="https://en.wikipedia.org/wiki/Cloud_chamber">Wikipedia: Cloud chamber</a>. Sporene fra alfa og beta.</li>
+  <li><a href="https://en.wikipedia.org/wiki/Paul_Ulrich_Villard">Wikipedia: Paul Villard</a>. Navnene alfa, beta og gamma.</li>
+  <li><a href="https://sciencedemonstrations.fas.harvard.edu/presentations/α-β-γ-penetration-and-shielding">Harvard: α, β, γ Penetration and Shielding</a>. Det som stanser strålingen.</li>
+  <li><a href="https://history.aip.org/exhibits/rutherford/sections/alpha-particles-atom.html">American Institute of Physics: Alpha Particles and the Atom</a>. Gullfolien og kjernen.</li>
+  <li><a href="https://www.aps.org/apsnews/2007/12/december-1938-discovery-nuclear-fission">APS News: Discovery of nuclear fission</a>. Meitner og Frisch.</li>
+  <li><a href="https://www.nobelprize.org/prizes/physics/1967/bethe/facts/">Nobelprisen: Hans Bethe</a>. Energien i stjernene.</li>
+  <li><a href="https://imagine.gsfc.nasa.gov/educators/elements/imagine/05.html">NASA: How the elements are made</a>. Hvorfor fusjonen stopper ved jern.</li>
+  <li><a href="https://en.wikipedia.org/wiki/Uranium_glass">Wikipedia: Uranium glass</a>. Glassene på hylla.</li>
+  <li><a href="https://orau.org/health-physics-museum/collection/consumer/food/no-salt.html">ORAU: Potassium chloride</a>. Boksen med salt.</li>
+  <li><a href="https://snl.no/thorium">Store norske leksikon: thorium</a>. Løvøya og Tor.</li>
 </ul>

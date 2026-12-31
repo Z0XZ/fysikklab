@@ -70,5 +70,5 @@ const LAAS_MOERKE_BILDER = (() => {
   };
   const foto = (id) => paa(900, (g, H) => { g.save(); g.translate(40, 40); g.beginPath(); g.rect(0, 0, 820, 560); g.clip(); MOTIV[id][1](g); g.restore(); skriv(g, MOTIV[id][0], 450, H - 66, 52, { font: HAAND, a: "center", fet: true, maks: 800 }); });
 
-  return { brev, BREV, plakat, FARGENAVN, TEGN, PLATE, hjulmerke, lapp, BAD, oppskrift, ur, husk, prove, spekterbilde, plansje, stjerne, skjult, foto, MOTIV, farge };
+  return { brev, BREV, plakat, FARGENAVN, TEGN, PLATE, hjulmerke, lapp, BAD, oppskrift, ur, husk, prove, spekterbilde, plansje, stjerne, skjult, foto, MOTIV, farge, pensel: { paa, skriv, rund, strek, flate, SV, HAAND, REN, TAU } };
 })();
