@@ -1,27 +1,45 @@
 tittel: Det låste laboratoriet (prototype) – fysikkspill – fysikklab.no
-beskrivelse: Et rømningsspill i fysikk for to eller tre elever. Finn lappen, mål dybden av brønnen og massen av kassa, og kom dere ut av kontoret til lektor Falk.
+beskrivelse: Et rømningsspill i fysikk for to eller tre elever. Let, mål og regn dere ut av Kontoret og Tavlerommet til lektor Falk.
 fagside: spill/index.html
 fag: Fysikkspill
 tema: Det låste laboratoriet
-script: spill/laas-tall.js,spill/laas-data.js,spill/laas.js,spill/laas-kontoret.js
+script: spill/laas-tall.js,spill/laas-data.js,spill/laas-tavle-tall.js,spill/laas-tavle-data.js,spill/laas.js,spill/laas-kontoret.js,spill/laas-tavle.js
 robots: noindex
 ---
 <h1>Det låste laboratoriet</h1>
-<p class="ingress">Lektor Falk er borte, og døra til kontoret har gått i lås bak dere. Let, mål og regn dere ut.</p>
+<p class="ingress">Lektor Falk er borte, og døra har gått i lås bak dere. Let, mål og regn dere ut, ett rom om gangen.</p>
 
-<div class="ll-forside">
+<h2>Rom 1: Kontoret</h2>
+<div class="ll-forside" data-rom="kontoret">
   <img src="../film/laas/rom.webp" width="1920" height="1080" alt="Kontoret til lektor Falk: bokhylle, brønn, fire bilder, skrivebord, grønt skap, tung dør, talje og ei vogn på skinner.">
-  <div class="ll-knapper"><button type="button" class="knapp" id="ll-fortsett" hidden>Fortsett der dere slapp</button><button type="button" class="knapp" id="ll-start">Gå inn på kontoret</button></div>
+  <div class="ll-knapper"><button type="button" class="knapp" id="ll-fortsett" data-fortsett hidden>Fortsett der dere slapp</button><button type="button" class="knapp" id="ll-start" data-start>Gå inn på kontoret</button></div>
 </div>
+<p>Fritt fall, Newtons lover og energi.</p>
+
+<h2>Rom 2: Tavlerommet</h2>
+<div data-rom="tavlerommet">
+  <div class="ll-forside">
+    <img src="../film/laas/tavle/foran-m.webp" width="1920" height="1080" loading="lazy" alt="Tavlerommet i mørket: Ei lykt og et brev på en kabeltrommel, og ei stor marmortavle bak.">
+    <div class="ll-knapper"><button type="button" class="knapp" data-fortsett hidden>Fortsett der dere slapp</button><button type="button" class="knapp" data-start hidden>Gå inn i Tavlerommet</button></div>
+  </div>
+  <form class="ll-laasform" data-laas hidden>
+    <p>Rommet åpner seg når dere er ute av Kontoret. Har dere byttet PC? Skriv de to årstallene fra svinghjulet, det eldste først.</p>
+    <p><label for="ll-aarstall">Årstallene</label> <input id="ll-aarstall" inputmode="numeric" autocomplete="off" maxlength="12"> <button type="submit" class="knapp">Lås opp</button></p>
+    <p role="status"></p>
+  </form>
+</div>
+<p>Effekt, magnetfeltet rundt en ledning, Ohms lov, og serie- og parallellkobling.</p>
 <div id="ll" class="ll" hidden></div>
 
-<p>Dette er en prototype av det første rommet. Den passer for to eller tre elever på samme PC, og bruker fritt fall, Newtons lover og energi fra Fysikk 1. Hver gruppe får sine egne tall.</p>
+<h2>Om spillet</h2>
+<p>Dette er en prototype av de to første rommene. Den passer for to eller tre elever på samme PC, og bruker stoff fra Fysikk 1. Hver gruppe får sine egne tall.</p>
 <h2>Slik spiller dere</h2>
 <ul>
   <li>Dra med musa for å se dere rundt i rommet. Klikk på gulvet for å gå dit, eller bruk piltastene. Med <kbd>W</kbd>, <kbd>A</kbd>, <kbd>S</kbd> og <kbd>D</kbd> går dere uten å snu.</li>
   <li>Klikk på det dere vil se nærmere på. Ting lyser når musa er over dem. <kbd>Tab</kbd> og <kbd>Enter</kbd> virker også.</li>
   <li>Alt i rommet kan undersøkes, men ikke alt er viktig. Se nøye etter. Noen steder ligger det en lapp som kan hjelpe dere.</li>
-  <li>Går det tregt på PC-en, kan dere velge «Vis som bilde» øverst. Da er rommet to bilder, og dere snur dere med en knapp. Gåtene er de samme.</li>
+  <li>Går det tregt på PC-en, kan dere velge «Vis som bilde» øverst. Da er rommet flate bilder, og dere snur dere med en knapp. Gåtene er de samme.</li>
+  <li>I Tavlerommet er det mørkt til å begynne med. Lommelykta lyser dit musa peker.</li>
   <li>Det dere finner og måler, havner i notatboka. Der kan dere også skrive selv.</li>
   <li>Dere trenger kalkulator. Det lønner seg å regne før dere prøver, for tallene kan bli byttet hvis dere tar feil flere ganger.</li>
   <li><kbd>H</kbd> gir hint. Det første hintet til hver gåte er gratis. Tar dere flere, koster det stjerner, men dere får alltid minst én.</li>
@@ -30,10 +48,12 @@ robots: noindex
 
 <h2>Hva er sant, og hva er diktet opp?</h2>
 <ul>
-  <li>Lektor Falk, kontoret og alle innretningene er diktet opp.</li>
-  <li>Det som står i bøkene om Galilei, Newton og Halley, er fortalt med våre ord etter kildene under.</li>
+  <li>Lektor Falk, rommene og alle innretningene er diktet opp.</li>
+  <li>Det som står i bøkene om fysikere og historiske hendelser, er fortalt med våre ord etter kildene under.</li>
   <li>Vogna er regnet som masseløs, og taljen har ingen friksjon når kassa slippes. All energien går til bolten.</li>
   <li>Stålkula faller med luftmotstand, men den er så tung at det nesten ikke merkes.</li>
+  <li>Kompassnåla regnes ut fra strømmen dere fant og fra jordas magnetfelt. Vi har satt den vannrette delen av jordfeltet til 15 µT, omtrent som i Norge. Røret og armeringen i en ekte vegg ville forstyrret nåla mer.</li>
+  <li>Batteriet og instrumentene er regnet som ideelle, og motstandene har samme resistans hele tida. Lyspæra følger en forenklet kurve.</li>
 </ul>
 <h2>Kilder</h2>
 <ul>
@@ -45,4 +65,11 @@ robots: noindex
   <li><a href="https://plato.stanford.edu/entries/galileo/">Stanford Encyclopedia of Philosophy: Galileo Galilei</a>. Husarresten og boka fra 1638.</li>
   <li><a href="https://www.scientificamerican.com/blog/observations/did-galileo-truly-say-and-yet-it-moves-a-modern-detective-story/">Scientific American: Did Galileo Truly Say, «And Yet It Moves»?</a> Når ordene til dommerne først ble trykt.</li>
   <li><a href="https://en.wikipedia.org/wiki/And_yet_it_moves">Wikipedia: And yet it moves</a>. At ordene ikke står i papirene fra rettssaken.</li>
+  <li><a href="https://www.aps.org/apsnews/2006/03/this-month-in-physics-history">APS News: Volta describes the electric battery</a>. Galvani, froskelårene og Voltas stabel.</li>
+  <li><a href="https://www.aps.org/apsnews/2008/07/1820-oersted-electromagnetism">APS News: Oersted and electromagnetism</a>. Forelesningen og kompassnåla.</li>
+  <li><a href="https://mathshistory.st-andrews.ac.uk/Biographies/Ampere/">MacTutor: André-Marie Ampère</a>. Kreftene mellom ledninger.</li>
+  <li><a href="https://mathshistory.st-andrews.ac.uk/Biographies/Ohm/">MacTutor: Georg Simon Ohm</a>. Boka fra 1827 og Copley-medaljen.</li>
+  <li><a href="https://en.wikipedia.org/wiki/Michael_Faraday">Wikipedia: Michael Faraday</a>. De to spolene på jernringen.</li>
+  <li><a href="https://en.wikipedia.org/wiki/Joule_heating">Wikipedia: Joule heating</a>. Ledningen i vannet og varmen.</li>
+  <li><a href="https://www.ssb.no/energi-og-industri/artikler-og-publikasjoner/det-lyste-dog-som-en-stjerne--28461">Statistisk sentralbyrå: Det lyste dog som en stjerne</a>. Gatelysene i Hammerfest.</li>
 </ul>

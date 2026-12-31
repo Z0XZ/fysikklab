@@ -249,7 +249,7 @@
   const rundt = (q) => { const [x, y] = tre.steder[q.id].se, a = Math.atan2(x + .3, y + 1.9); return a < 0 ? a + 2 * Math.PI : a; }, felt = [...viktig, ...pyntfelt].sort((a, b) => rundt(a) - rundt(b));
 
   LAAS.rom({
-    id: "kontoret", navn: "Kontoret", vegger: [{ bilde: "rom", alt: "Kontoret til lektor Falk: bokhylle, brønn med elektromagnet, fire bilder, skrivebord, skap, dør, talje og ei vogn på skinner." }, { bilde: "bak", alt: "Den andre veggen i kontoret: en frakk på knagg, ei krittavle, en skjenk, en veggklokke, en lenestol og noen kasser." }],
+    id: "kontoret", navn: "Kontoret", inn: "Gå inn på kontoret", neste: "tavlerommet", vegger: [{ bilde: "rom", alt: "Kontoret til lektor Falk: bokhylle, brønn med elektromagnet, fire bilder, skrivebord, skap, dør, talje og ei vogn på skinner." }, { bilde: "bak", alt: "Den andre veggen i kontoret: en frakk på knagg, ei krittavle, en skjenk, en veggklokke, en lenestol og noen kasser." }],
     tomt: { tak: "Mørke bjelker og litt spindelvev.", vegg: "Bare en vegg. Det høres ikke hult ut når dere banker.", mur: "Murstein. Ingen av dem er løse.", gulv: "Gulvplankene ligger fast." }, tall, felt, naer, ting, tre,
     start: "Døra smalt igjen bak dere, og bolten gikk i lås. Se dere rundt. Det ligger noe på skrivebordet.",
     biter: (st, t) => {
@@ -277,6 +277,6 @@
     logg: [["lapp", "Lappen hel"], ["nokkel", "Nøkkelen funnet"], ["kule", "Stålkula funnet"], ["tid", "Målt i brønnen"], ["vogn", "Målt med vogna"], ["apent", "Skapet åpnet"], ["dor", "Døra åpnet"]],
     regnskap: (st) => [["Falks smålapper", `${Object.keys(SMAA).filter((n) => F(st, n)).length} av ${Object.keys(SMAA).length}`]],
     fasit: (st, t) => `<ul><li>Bildene: ${t.bilder.map((q) => (T.PAASTANDER[q].holder ? "holder" : "holder ikke")).join(", ")}</li><li>Brønnen: ½ · 9,81 · ${komma(t.tid, 2)}² = ${komma(.5 * G * t.tid ** 2, 1)} m, altså ${t.dybde}</li><li>Vogna: (${t.trekk} − ${t.friksjon}) / ${komma(t.a, 1)} = ${t.masse} kg</li><li>Koden: ${t.kode}</li><li>Heisen: ${t.bolt.E} / (${t.masse} · 9,81) = ${komma(t.bolt.min, 2)} m, høyst ${komma(t.bolt.hoyst, 2)} m</li></ul>`,
-    slutt: (st, t) => `<p>På svinghjulet er to årstall risset inn: 1638 og 1687. Skriv dem ned. Falk har nok en grunn til det.</p><h3>Fysikken dere brukte</h3><ul><li><b>Brønnen:</b> Fritt fall fra ro. <i>s</i> = ½<i>gt</i>² ga ${t.dybde} m.</li><li><b>Vogna:</b> Ved jevn fart var trekket lik friksjonen. Ved fullt trekk var Σ<i>F</i> = <i>ma</i>, og det ga ${t.masse} kg.</li><li><b>Bolten:</b> Energien <i>mgh</i> måtte være minst ${t.bolt.E} J.</li></ul><p>Neste rom er Tavlerommet. Det er ikke laget ennå.</p>`,
+    slutt: (st, t) => `<p>På svinghjulet er to årstall risset inn: 1638 og 1687. Skriv dem ned. Falk har nok en grunn til det.</p><h3>Fysikken dere brukte</h3><ul><li><b>Brønnen:</b> Fritt fall fra ro. <i>s</i> = ½<i>gt</i>² ga ${t.dybde} m.</li><li><b>Vogna:</b> Ved jevn fart var trekket lik friksjonen. Ved fullt trekk var Σ<i>F</i> = <i>ma</i>, og det ga ${t.masse} kg.</li><li><b>Bolten:</b> Energien <i>mgh</i> måtte være minst ${t.bolt.E} J.</li></ul><p>Bak døra går en trapp ned til neste rom, Tavlerommet. Der er det mørkt.</p>`,
   });
 })();

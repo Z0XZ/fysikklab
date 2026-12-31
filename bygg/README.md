@@ -155,6 +155,14 @@ Prototype av et rømningsspill. Siden er ikke lenket fra noe sted, og den er sat
 - Et nytt rom er en ny fil som kaller `LAAS.rom({…})`.
 - På egen maskin står fasiten for gruppa nederst i hintvinduet. Den vises ikke på fysikklab.no.
 
+**Rom 2, Tavlerommet**, er bygd på samme måte:
+
+- `js/spill/laas-tavle.js` er rommet med gåtene, tekstene, tegningene på koblingsbordet og oppsettet for 3D. `js/spill/laas-tavle-tall.js` lager tallene: effektene, ledningen bak flisene, kompassnåla, navnene og låsen. Kjør `node bygg/tester/laas-tavle.mjs` når du endrer noe der.
+- Rommet er mørkt til sikringen er på plass. Derfor har hvert lag i 3D og hver vegg to bilder, med og uten strøm (`-paa`/`-av` og `-m`). Lommelykta viser det lyse bildet der musa peker.
+- `bygg/blender/laas_tavle.py -- UTMAPPE` lager bildene, og `bygg/blender/laas_tavle3d.py -- UTMAPPE/3d 3d` baker rommet i 3D. Kjør dem etter tur, ikke samtidig. `bygg/laas_tavle.py UTMAPPE` gjør alt om til WebP i `film/laas/tavle/` og skriver `js/spill/laas-tavle-data.js`. `bygg/laas_felles.py` er det som er likt for de to rommene.
+- Rommet åpner seg når Kontoret er løst i samme nettleser, eller med de to årstallene fra svinghjulet. På egen maskin er det alltid åpent.
+- `node bygg/tester/laas-tavle-nettleser.mjs` spiller gjennom rommet. Skriv en eller flere deler bak, for eksempel `3d` eller `bilde,tast`, for å kjøre bare dem.
+
 ### Tidsmaskinen (`sim/tidsmaskinen`)
 
 Hvert store stopp er én fil, `js/tid/AAR.js`. Øverst i `js/tid/maskin.js` står det hva fila må inneholde. Årstallet må finnes i `js/tidslinje-data.js`. Nytt stopp:

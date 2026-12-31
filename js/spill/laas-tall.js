@@ -36,6 +36,6 @@ const LAAS_TALL = (() => {
     for (let i = 1; i <= n; i++) { r = terning(fro, 37, i); let ny; do { const a = Math.floor(r() * 4), b = (a + 1 + Math.floor(r() * 3)) % 4, rest = alle.filter((q) => !l.includes(q)), c = velg(r, rest), d = velg(r, rest.filter((q) => q !== c)); ny = [...l]; ny[a] = c; ny[b] = d; } while (!ok(ny) || ny.every((q, k) => PAASTANDER[q].holder === PAASTANDER[l[k]].holder)); l = ny; }
     return l;
   }
-  return { G, maal, bolt, slipp, bilder, PAASTANDER, falltid, fall, DYBDER, VOGNER };
+  return { G, maal, bolt, slipp, bilder, PAASTANDER, falltid, fall, DYBDER, VOGNER, terning, velg };
 })();
 if (typeof module !== "undefined") module.exports = LAAS_TALL;
