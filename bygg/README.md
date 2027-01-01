@@ -195,7 +195,17 @@ Prototype av et rømningsspill. Siden er ikke lenket fra noe sted, og den er sat
 - Rommet åpner seg når Blyrommet er løst i samme nettleser, eller med de to årstallene fra blykapselen.
 - `node bygg/tester/laas-maskin-nettleser.mjs` spiller gjennom rommet, med de samme delene som for de andre rommene, og `finale`.
 
-**Lærersiden** (`laerer/det-laaste-laboratoriet`)
+**Det stengte observatoriet** (`spill/det-stengte-observatoriet`, Fysikk 2)
+
+- Bruker den samme spillmotoren (`laas.js` og `laas3d.js`). Det som er felles for de fem rommene, står i `js/spill/obs-hjelp.js`, og alle tallene i `js/spill/obs-tall.js`. Hvert rom har én fil: `obs-verkstedet.js`, `obs-kuppelen.js`, `obs-magnetkjelleren.js`, `obs-lysrommet.js` og `obs-klokketaarnet.js`.
+- Observatoriet, satellitten Ravn og Runa Storm er oppdiktet. Det som står i bøkene om virkelige fysikere, skal ha kilde. Kilden står i boka, på spillsiden og i «Fakta og kilder» på lærersiden. `laas-laerer-nettleser.mjs` sier fra hvis en kilde mangler.
+- Blender: `bygg/blender/obs_felles.py` har veggene, lyset og kameraene, og hvert rom har sitt eget skript (`obs_verksted.py`, `obs_kuppel.py`, `obs_kjeller.py`, `obs_lys.py`, `obs_taarn.py`). Kjør `blender -b --factory-startup -P obs_verksted.py -- UTMAPPE`, ett rom om gangen. `vegger`, `ut`, `naer` eller `geo` til slutt lager bare den delen. `python3 bygg/obs.py verkstedet UTMAPPE` gjør bildene om til WebP i `film/laas/obs-verkstedet/` og skriver `js/spill/obs-verkstedet-data.js`.
+- Siden er ikke lenket fra resten av nettsiden, og har `noindex`.
+
+**Lærersidene** (`laerer/det-laaste-laboratoriet` og `laerer/det-stengte-observatoriet`)
+
+- Begge bruker `js/laas-laerer.js`. `data-spill` på `#lt-rom` sier hvilket spill det gjelder.
+- «Fakta og kilder» viser hvor i rommet en påstand står, og hvor den er hentet fra. Endrer du en tekst i et rom, må du rette her også.
 
 - Hver gruppe har sine egne tall. `js/spill/laas-kode.js` lager en gruppekode av rommet, frøet og hvor mange ganger tallene er byttet. Den står i hintvinduet. `js/laas-laerer.js` leser koden og viser fasiten med tallene til gruppa.
 - Fasiten og hintene hentes fra filene til rommene, så de er alltid like spillet. Får en gåte et nytt navn i `st.omg`, må det også inn i `ROM` i `laas-kode.js`. Legg nye navn til sist, ellers betyr gamle koder noe annet.

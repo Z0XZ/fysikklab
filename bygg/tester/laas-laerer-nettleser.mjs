@@ -1,14 +1,15 @@
-// Lærersiden til Det låste laboratoriet i Chrome: Koden fra hintvinduet gir den samme fasiten som spillet, og ingenting vises uten lærernøkkelen.
-//   node laas-laerer-nettleser.mjs fasit|inn   kjører bare den ene delen.   BILDER=mappe lagrer skjermbilder.
+// Lærersidene til Det låste laboratoriet og Det stengte observatoriet i Chrome: Koden fra hintvinduet gir den samme fasiten som spillet, og ingenting vises uten lærernøkkelen.
+//   node laas-laerer-nettleser.mjs fasit|inn|obs   kjører bare den ene delen (obs er fasiten til Det stengte observatoriet).
+//   BILDER=mappe lagrer skjermbilder.
 import crypto from "crypto"; import { nettleser, database, rute, ADR, sjekk, slutt } from "./felles.mjs";
 const del = process.argv[2], B = process.env.BILDER, UTE = "https://fysikklab.test", SPILL = "/spill/det-laaste-laboratoriet", SIDE = "/laerer/det-laaste-laboratoriet", br = await nettleser();
 async function ny(x, adr) { const s = await x.newPage(); s.setDefaultTimeout(15000); s.on("pageerror", (e) => sjekk(false, `JavaScript-feil på ${adr}: ${e.message}`)); await s.goto(adr); return s; }
 const bilde = (s, n) => B && s.screenshot({ path: `${B}/${n}.png`, fullPage: true }), synlig = (s, id) => s.locator(id).isVisible();
 const flat = (t) => t.replace(/\s+/g, " ").trim(), bred = (s) => s.evaluate(() => document.documentElement.scrollWidth - innerWidth);
 
-if (del !== "inn") {   // På localhost er siden åpen. Koden hentes fra hintvinduet i hvert rom, med tilfeldige tall
+if (!del || del === "fasit") {   // På localhost er siden åpen. Koden hentes fra hintvinduet i hvert rom, med tilfeldige tall
   const x = await br.newContext({ viewport: { width: 1366, height: 768 } }); await rute(x); await x.addInitScript(() => localStorage.setItem("fl-laas-visning", "bilde")); const l = await ny(x, ADR + SIDE); await l.waitForSelector("#lt-inne:not([hidden])"); sjekk(!(await synlig(l, "#lt-inn")) && !(await synlig(l, "#lt-ut")), "innloggingen skal være skjult på localhost"); let foer = ""; const koder = [];
-  const s = await ny(x, ADR + SPILL), ROM = await s.evaluate(() => LAAS_KODE.ROM);
+  const s = await ny(x, ADR + SPILL), ROM = await s.evaluate(() => LAAS_KODE.ROM.slice(0, 5));
   for (const [id, gaater] of ROM) for (let i = 0; i < 4; i++) {
     const st = { v: 1, fro: 1 + Math.floor(Math.random() * 999999), omg: Object.fromEntries(gaater.map((g) => [g, i === 3 ? 9 : i && Math.floor(Math.random() * 4)])), f: { brev: 1 }, m: id === "maskinen" ? { dogn: [0, 12, 45, 139][i] } : {}, sek: 99, hint: {}, naar: {}, feil: {}, notat: "" };
     await s.evaluate(([id, st]) => localStorage.setItem("fl-laas-" + id, JSON.stringify(st)), [id, st]); await s.reload(); await s.click(`[data-rom="${id}"] [data-fortsett]`); await s.waitForSelector("#ll-felter button"); await s.keyboard.press("h"); await s.waitForSelector(".ll-kode");
@@ -24,7 +25,7 @@ if (del !== "inn") {   // På localhost er siden åpen. Koden hentes fra hintvin
   await l.setViewportSize({ width: 375, height: 740 }); sjekk(await bred(l) <= 0, "siden er for bred på mobil"); await bilde(l, "laerer-mobil"); await x.close();
 }
 
-if (del !== "fasit") {   // På nettsiden må læreren logge inn
+if (!del || del === "inn") {   // På nettsiden må læreren logge inn
   const N = "PRQV-EEEE-2222-3333-4444-5555-6666", db = await database(["draape-klasse.sql", "draape-nokkel.sql"]); await db.query("insert into fl_draape_laerer (hash) values ($1)", [crypto.createHash("sha256").update(N.replaceAll("-", "")).digest("hex")]); let mangler = false;
   const maskin = async (lager = {}) => { const x = await br.newContext({ viewport: { width: 1366, height: 768 } }); await rute(x, db, { adr: UTE, mangler: () => mangler }); await x.addInitScript((l) => { for (const k in l) if (!localStorage.getItem(k)) localStorage.setItem(k, l[k]); }, { "fl-laas-visning": "bilde", ...lager }); return x; }, svar = (s, r) => s.waitForFunction((r) => new RegExp(r).test(document.getElementById("lt-inn-svar").textContent), r);
   const aapne = (s) => s.locator("[data-start]:visible").count(), status = async (s) => { await s.waitForFunction(() => { const p = document.querySelector(".ll-laerer"); return p && !/Åpner/.test(p.textContent); }); return s.textContent(".ll-laerer"); };
@@ -38,4 +39,19 @@ if (del !== "fasit") {   // På nettsiden må læreren logge inn
   const y = await maskin({ "fl-draape-nokkel": "gjettet" }), g = await ny(y, UTE + SIDE); await svar(g, "virker ikke lenger"); sjekk(await synlig(g, "#lt-inn") && !(await synlig(g, "#lt-inne")), "en gjettet nøkkel åpner siden"); const gs = await ny(y, `${UTE}${SPILL}?aapne=alt`); sjekk(/bare for læreren/.test(await status(gs)) && await aapne(gs) === 1, "en gjettet nøkkel åpner rommene"); await y.close();
   const z = await maskin({ "fl-draape-nokkel": N.replaceAll("-", "") }); mangler = true; const u2 = await ny(z, UTE + SIDE); await svar(u2, "ikke satt opp"); sjekk(!(await synlig(u2, "#lt-inne")), "siden åpnes når serveren ikke svarer riktig"); await z.close();
 }
-await br.close(); slutt("Lærersiden til Det låste laboratoriet");
+if (!del || del === "obs") {   // Fysikk 2: de samme prøvene for de fem andre rommene, kodene på feil side, og kildene
+  const x = await br.newContext({ viewport: { width: 1366, height: 768 } }); await rute(x); await x.addInitScript(() => localStorage.setItem("fl-laas-visning", "bilde")); const l = await ny(x, ADR + "/laerer/det-stengte-observatoriet"); await l.waitForSelector("#lt-inne:not([hidden])"); const s = await ny(x, ADR + "/spill/det-stengte-observatoriet"), ROM = await s.evaluate(() => LAAS_KODE.ROM.slice(5)); let foer = "", sist = "";
+  for (const [id, gaater] of ROM) for (let i = 0; i < 3; i++) {
+    const st = { v: 1, fro: 1 + Math.floor(Math.random() * 999999), omg: Object.fromEntries(gaater.map((g) => [g, i === 2 ? 9 : i && Math.floor(Math.random() * 4)])), f: { brev: 1 }, m: id === "klokketaarnet" ? { dogn: [193, 207, 220][i] } : {}, sek: 99, hint: {}, naar: {}, feil: {}, notat: "" };
+    await s.evaluate(([id, st]) => localStorage.setItem("fl-laas-" + id, JSON.stringify(st)), [id, st]); await s.reload(); await s.click(`[data-rom="${id}"] [data-fortsett]`); await s.waitForSelector("#ll-felter button"); await s.keyboard.press("h"); await s.waitForSelector(".ll-kode"); const kode = sist = await s.textContent(".ll-kode"), fasit = flat(await s.locator(".ll-lokalt ul").first().innerHTML()); if (!i && B) await s.screenshot({ path: `${B}/hint-${id}.png` });
+    await l.fill("#lt-kode", kode); await l.keyboard.press("Enter"); const svar = flat(await l.locator("#lt-svar > ul").first().innerHTML()); sjekk(svar === fasit && !/undefined|NaN/.test(svar), `${id} (${kode}): lærersiden viser\n    ${svar}\n  men spillet har\n    ${fasit}`); sjekk(svar !== foer, `${id}: samme fasit som for forrige kode`); foer = svar; if (!i && id === "kuppelen") await bilde(l, "laerer-obs-fasit");
+  }
+  const ukjent = await s.evaluate(async () => { const ut = [], t = await (await fetch("../js/spill/obs-tall.js")).text(); for (const [id, g] of LAAS_KODE.ROM.slice(5)) { const f = t.slice(t.indexOf(`function ${id}(`), t.indexOf("return {", t.indexOf(`function ${id}(`))); for (const m of f.matchAll(/(?:rekke|utvalg)\(st, \d+, "([a-z]+)"/g)) if (!g.includes(m[1])) ut.push(`${id}: ${m[1]}`); } return ut; }); sjekk(!ukjent.length, "koden mangler nye tall for: " + ukjent);
+  const r = l.locator("#lt-rom > details"), aar = await r.locator("p").allTextContents(); sjekk(await r.count() === 5 && /åpent fra start/.test(aar[0]) && ["1638 og 1673", "1609 og 1798", "1831 og 1897", "1905 og 1927"].every((a, i) => aar[i + 1].includes(a)), "årstallene: " + aar);
+  // Koden fra det ene spillet hører ikke hjemme på siden til det andre
+  const f1 = await ny(x, ADR + SIDE); await f1.waitForSelector("#lt-inne:not([hidden])"); await f1.fill("#lt-kode", sist); await f1.keyboard.press("Enter"); sjekk(/Det stengte observatoriet/.test(await f1.textContent("#lt-feil")) && await f1.locator('#lt-feil a[href="det-stengte-observatoriet"]').count() === 1 && !(await f1.textContent("#lt-svar")), "kode fra feil spill: " + await f1.textContent("#lt-feil"));
+  // Alle kildene i bøkene og lappene står under «Fakta og kilder», og på spillsiden
+  const kilder = await s.evaluate(async () => { const ut = new Set(), ekte = LAAS.rom; for (const q of LAAS_KODE.ROM.slice(5)) { const t = await (await fetch(`../js/spill/obs-${q[0]}.js`)).text(), W = (n) => "https://en.wikipedia.org/wiki/" + n, NOB = "https://www.nobelprize.org/prizes/physics/", AIP = "https://history.aip.org/exhibits/"; for (const m of t.matchAll(/\bW\("([^"]+)"\)/g)) ut.add(W(m[1])); for (const m of t.matchAll(/NOB \+ "([^"]+)"/g)) ut.add(NOB + m[1]); for (const m of t.matchAll(/AIP \+ "([^"]+)"/g)) ut.add(AIP + m[1]); for (const m of t.matchAll(/MAC\("([^"]+)"\)/g)) ut.add(`https://mathshistory.st-andrews.ac.uk/Biographies/${m[1]}/`); for (const m of t.matchAll(/", "(https:[^"]+)"\]/g)) ut.add(m[1]); } return [...ut]; }), paa = async (q) => new Set(await q.locator("a[href^='http']").evaluateAll((a) => a.map((e) => decodeURI(e.href)))); for (const q of [l, s]) { const h = await paa(q); const mangler = kilder.filter((k) => !h.has(decodeURI(new URL(k).href))); sjekk(kilder.length > 30 && !mangler.length, `${q.url()} mangler kildene ${mangler}`); }
+  await l.locator("details.lt-fakta summary").nth(1).click(); await bilde(l, "laerer-obs-fakta"); await l.setViewportSize({ width: 375, height: 740 }); sjekk(await bred(l) <= 0, "siden er for bred på mobil"); await x.close();
+}
+await br.close(); slutt("Lærersidene til rømningsspillene");

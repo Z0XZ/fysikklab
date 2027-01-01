@@ -1,0 +1,167 @@
+tittel: Det stengte observatoriet (prototype) – fysikkspill – fysikklab.no
+beskrivelse: Et rømningsspill i Fysikk 2 for to til fire elever. Regn dere gjennom de fem rommene i observatoriet på Stormheia, og svar på signalet fra satellitten Ravn.
+fagside: spill/index.html
+fag: Fysikkspill
+tema: Det stengte observatoriet
+script: spill/laas-kode.js,spill/laas.js,spill/obs-tall.js,spill/obs-hjelp.js,spill/obs-verkstedet-data.js,spill/obs-verkstedet.js,spill/obs-kuppelen-data.js,spill/obs-kuppelen.js,spill/obs-magnetkjelleren-data.js,spill/obs-magnetkjelleren.js,spill/obs-lysrommet-data.js,spill/obs-lysrommet.js,spill/obs-klokketaarnet-data.js,spill/obs-klokketaarnet.js
+robots: noindex
+---
+<h1>Det stengte observatoriet</h1>
+<p class="ingress">Satellitten Ravn har vært stille siden 1994. I natt sendte den et signal. Regn dere opp gjennom observatoriet på Stormheia, og svar før den går ned bak horisonten.</p>
+
+<h2>Rom 1: Verkstedet</h2>
+<div data-rom="verkstedet">
+  <div class="ll-forside">
+    <img src="../film/laas/obs-verkstedet/foran-r.webp" width="1920" height="1080" alt="Verkstedet i svakt lys: en lang benk med en rampe og en loop, og en generator med to kuler på armer.">
+    <div class="ll-knapper"><button type="button" class="knapp" data-fortsett hidden>Fortsett der dere slapp</button><button type="button" class="knapp" data-start>Gå inn i Verkstedet</button></div>
+  </div>
+</div>
+<p>Skrått kast, krefter i sirkelbevegelse og energi. Dere trenger ikke noe annet enn bevegelse, krefter og energi her.</p>
+
+<h2>Rom 2: Kuppelen</h2>
+<div data-rom="kuppelen">
+  <div class="ll-forside">
+    <img src="../film/laas/obs-kuppelen/foran-r.webp" width="1920" height="1080" loading="lazy" alt="Kuppelen i rødt lys, med et teleskop midt i rommet.">
+    <div class="ll-knapper"><button type="button" class="knapp" data-fortsett hidden>Fortsett der dere slapp</button><button type="button" class="knapp" data-start hidden>Gå opp i Kuppelen</button></div>
+  </div>
+  <form class="ll-laasform" data-laas hidden>
+    <p>Rommet åpner seg når dere er ute av Verkstedet. Har dere byttet PC? Skriv de to årstallene fra Drivmodulen, det eldste først.</p>
+    <p><label for="ob-aarstall2">Årstallene</label> <input id="ob-aarstall2" inputmode="numeric" autocomplete="off" maxlength="12"> <button type="submit" class="knapp">Lås opp</button></p>
+    <p role="status"></p>
+  </form>
+</div>
+<p>Gravitasjon, sirkelbaner, Keplers lover og energi i gravitasjonsfeltet.</p>
+
+<h2>Rom 3: Magnetkjelleren</h2>
+<div data-rom="magnetkjelleren">
+  <div class="ll-forside">
+    <img src="../film/laas/obs-magnetkjelleren/foran-r.webp" width="1920" height="1080" loading="lazy" alt="Magnetkjelleren i halvmørke, med store spoler og en generator.">
+    <div class="ll-knapper"><button type="button" class="knapp" data-fortsett hidden>Fortsett der dere slapp</button><button type="button" class="knapp" data-start hidden>Gå ned i Magnetkjelleren</button></div>
+  </div>
+  <form class="ll-laasform" data-laas hidden>
+    <p>Rommet åpner seg når dere er ute av Kuppelen. Har dere byttet PC? Skriv de to årstallene fra Banemodulen, det eldste først.</p>
+    <p><label for="ob-aarstall3">Årstallene</label> <input id="ob-aarstall3" inputmode="numeric" autocomplete="off" maxlength="12"> <button type="submit" class="knapp">Lås opp</button></p>
+    <p role="status"></p>
+  </form>
+</div>
+<p>Elektriske og magnetiske felt, ladde partikler i felt, og induksjon.</p>
+
+<h2>Rom 4: Lysrommet</h2>
+<div data-rom="lysrommet">
+  <div class="ll-forside">
+    <img src="../film/laas/obs-lysrommet/foran-r.webp" width="1920" height="1080" loading="lazy" alt="Lysrommet i mørket, med en laser og et gitter på en lang benk.">
+    <div class="ll-knapper"><button type="button" class="knapp" data-fortsett hidden>Fortsett der dere slapp</button><button type="button" class="knapp" data-start hidden>Gå inn i Lysrommet</button></div>
+  </div>
+  <form class="ll-laasform" data-laas hidden>
+    <p>Rommet åpner seg når dere er ute av Magnetkjelleren. Har dere byttet PC? Skriv de to årstallene fra Kraftmodulen, det eldste først.</p>
+    <p><label for="ob-aarstall4">Årstallene</label> <input id="ob-aarstall4" inputmode="numeric" autocomplete="off" maxlength="12"> <button type="submit" class="knapp">Lås opp</button></p>
+    <p role="status"></p>
+  </form>
+</div>
+<p>Interferens, fotoelektrisk effekt, fotoner og bølgeegenskapene til elektroner.</p>
+
+<h2>Rom 5: Klokketårnet</h2>
+<div data-rom="klokketaarnet">
+  <div class="ll-forside">
+    <img src="../film/laas/obs-klokketaarnet/foran-r.webp" width="1920" height="1080" loading="lazy" alt="Klokketårnet om natta, med urverket, senderen og den store urskiva.">
+    <div class="ll-knapper"><button type="button" class="knapp" data-fortsett hidden>Fortsett der dere slapp</button><button type="button" class="knapp" data-start hidden>Gå opp i Klokketårnet</button></div>
+  </div>
+  <form class="ll-laasform" data-laas hidden>
+    <p>Rommet åpner seg når dere er ute av Lysrommet. Har dere byttet PC? Skriv de to årstallene fra Lysmodulen, det eldste først.</p>
+    <p><label for="ob-aarstall5">Årstallene</label> <input id="ob-aarstall5" inputmode="numeric" autocomplete="off" maxlength="12"> <button type="submit" class="knapp">Lås opp</button></p>
+    <p role="status"></p>
+  </form>
+</div>
+<p>Spesiell og generell relativitetsteori.</p>
+<div id="ll" class="ll" hidden></div>
+
+<h2>Om spillet</h2>
+<p>Dette er en prototype med fem rom. Den passer for to til fire elever på samme PC, og bruker stoff fra Fysikk 2. Det første rommet handler om kast, sirkelbevegelse og energi, så der kan alle være med fra start. Hver gruppe får sine egne tall.</p>
+<h2>Slik spiller dere</h2>
+<ul>
+  <li>Dra med musa for å se dere rundt i rommet. Klikk på gulvet for å gå dit, eller bruk piltastene. Med <kbd>W</kbd>, <kbd>A</kbd>, <kbd>S</kbd> og <kbd>D</kbd> går dere uten å snu.</li>
+  <li>Klikk på det dere vil se nærmere på. Ting lyser når musa er over dem. <kbd>Tab</kbd> og <kbd>Enter</kbd> virker også.</li>
+  <li>Alt i rommet kan undersøkes, men ikke alt er viktig. Les brevet fra Runa først. Det ligger på bordet i hvert rom.</li>
+  <li>I de fleste rommene kan dere ta gåtene i den rekkefølgen dere vil. Er dere flere, kan dere regne på hver deres.</li>
+  <li>Bøkene i hylla forteller om fysikken, og har formlene dere trenger. Under hver bok står kilden.</li>
+  <li>Går det tregt på PC-en, kan dere velge «Vis som bilde» øverst. Da er rommet flate bilder, og dere snur dere med en knapp. Gåtene er de samme.</li>
+  <li>I Lysrommet sitter det en lysbryter på veggen til venstre. Noe der inne er lettest å se i mørket.</li>
+  <li>Det dere finner og måler, havner i notatboka. Der kan dere også skrive selv.</li>
+  <li>Dere trenger kalkulator og papir. Det lønner seg å regne før dere prøver, for tallene kan bli byttet hvis dere tar feil flere ganger.</li>
+  <li><kbd>H</kbd> gir hint. Det første hintet til hver gåte er gratis. Tar dere flere, koster det stjerner, men dere får alltid minst én.</li>
+  <li>I hintvinduet står det også en gruppekode. Den kan læreren bruke til å se hvilke tall dere har.</li>
+  <li>Når dere er ute av et rom, får dere en modul med to årstall. Skriv dem ned. De åpner neste rom på en annen PC.</li>
+  <li>Spillet lagres i nettleseren, så dere kan fortsette neste time på samme PC.</li>
+</ul>
+
+<h2>Hva er sant, og hva er diktet opp?</h2>
+<ul>
+  <li>Stormheia, Runa Storm, lektor Falk og satellitten Ravn er diktet opp. Det samme er alle innretningene.</li>
+  <li>En satellitt som våkner etter mange år, er ikke diktet opp. Det skjedde med AO-7 i 2002. Boka om den står i Verkstedet.</li>
+  <li>Det som står i bøkene om fysikere og historiske hendelser, er fortalt med våre ord etter kildene under.</li>
+  <li>I Verkstedet er det ingen luftmotstand og ingen friksjon. Vogna er regnet som en liten kloss som sklir, ikke som hjul som ruller.</li>
+  <li>Massene, radiene og banene i Kuppelen er ekte tall fra NASA. Vi regner banene som sirkler og månene som mye lettere enn planetene. Newtons kanon har verken fjell eller luft i veien.</li>
+  <li>I Kuppelen går tida mye fortere enn i virkeligheten. En måne bruker dager på en runde.</li>
+  <li>Oljedråpene i Magnetkjelleren har vi gitt pene tall. Ekte dråper skjelver og driver, og oppdriften i lufta må også regnes med.</li>
+  <li>Feltene er regnet som like sterke overalt mellom platene og magnetene. Ionene har alle mistet nøyaktig ett elektron.</li>
+  <li>Motspenningen i fotocella gir løsrivingsarbeidet til metallet direkte. I et ekte forsøk må man også ta hensyn til metallet i den andre elektroden.</li>
+  <li>Prikkene fra laseren er tegnet tydeligere enn de ville vært, særlig dem langt ut til siden. Plasseringen er regnet ut.</li>
+  <li>Toget og skipet går nær lysfarten bare på tavlene. Så fort har ingen kjørt et tog.</li>
+  <li>Klokka på Ravn er regnet ut med både fart og tyngde. Vi har regnet med sirkelbane og sett bort fra at jorda snurrer.</li>
+</ul>
+
+<h2>Kilder</h2>
+<p>Under hver bok i spillet står kilden til den boka. Her er alle samlet.</p>
+<ul>
+  <li><a href="https://mathshistory.st-andrews.ac.uk/Biographies/Galileo/">MacTutor: Galileo</a>. To nye vitenskaper.</li>
+  <li><a href="https://mathshistory.st-andrews.ac.uk/Biographies/Huygens/">MacTutor: Huygens</a>. Pendeluret.</li>
+  <li><a href="https://mathshistory.st-andrews.ac.uk/Biographies/Tartaglia/">MacTutor: Tartaglia</a>. Den nye vitenskapen.</li>
+  <li><a href="https://en.wikipedia.org/wiki/Centrifugal_governor">Wikipedia: Centrifugal governor</a>. Dampmaskinens vokter.</li>
+  <li><a href="https://en.wikipedia.org/wiki/Vertical_loop">Wikipedia: Vertical loop</a>. Opp ned.</li>
+  <li><a href="https://www.amsat.org/two-way-satellites/ao-7/">AMSAT: AO-7</a>. Satellitten som våknet, Slutten.</li>
+  <li><a href="https://en.wikipedia.org/wiki/AMSAT-OSCAR_7">Wikipedia: AMSAT-OSCAR 7</a>. Satellitten som våknet.</li>
+  <li><a href="https://mathshistory.st-andrews.ac.uk/Biographies/Kepler/">MacTutor: Kepler</a>. Planetenes lover.</li>
+  <li><a href="https://en.wikipedia.org/wiki/Sidereus_Nuncius">Wikipedia: Sidereus Nuncius</a>. Budbringer fra stjernene.</li>
+  <li><a href="https://en.wikipedia.org/wiki/Newton%27s_cannonball">Wikipedia: Newton’s cannonball</a>. Kanonen på fjellet.</li>
+  <li><a href="https://en.wikipedia.org/wiki/Cavendish_experiment">Wikipedia: Cavendish experiment</a>. Å veie jorda.</li>
+  <li><a href="https://en.wikipedia.org/wiki/Sputnik_1">Wikipedia: Sputnik 1</a>. Pip fra rommet.</li>
+  <li><a href="https://nssdc.gsfc.nasa.gov/planetary/factsheet/">NASA: Planetary Fact Sheet</a>. Tabellen på veggen.</li>
+  <li><a href="https://nssdc.gsfc.nasa.gov/planetary/factsheet/joviansatfact.html">NASA: Jupiter</a>. Platene.</li>
+  <li><a href="https://nssdc.gsfc.nasa.gov/planetary/factsheet/saturniansatfact.html">NASA: Saturn</a>. Platene.</li>
+  <li><a href="https://nssdc.gsfc.nasa.gov/planetary/factsheet/uraniansatfact.html">NASA: Uranus</a>. Platene.</li>
+  <li><a href="https://nssdc.gsfc.nasa.gov/planetary/factsheet/neptuniansatfact.html">NASA: Neptun</a>. Platene.</li>
+  <li><a href="https://nssdc.gsfc.nasa.gov/planetary/factsheet/asteroidfact.html">NASA: Asteroid Fact Sheet</a>. Planetmaskinen.</li>
+  <li><a href="https://en.wikipedia.org/wiki/Electromagnetic_induction">Wikipedia: Electromagnetic induction</a>. Ringen av jern.</li>
+  <li><a href="https://en.wikipedia.org/wiki/Emil_Lenz">Wikipedia: Emil Lenz</a>. Den sta strømmen.</li>
+  <li><a href="https://history.aip.org/exhibits/electron/jjhome.htm">American Institute of Physics</a>. Strålene i røret.</li>
+  <li><a href="https://en.wikipedia.org/wiki/Oil_drop_experiment">Wikipedia: Oil drop experiment</a>. Dråper av olje.</li>
+  <li><a href="https://en.wikipedia.org/wiki/J._J._Thomson">Wikipedia: J.J. Thomson</a>. To slags neon.</li>
+  <li><a href="https://en.wikipedia.org/wiki/Francis_William_Aston">Wikipedia: Francis William Aston</a>. To slags neon.</li>
+  <li><a href="https://www.nobelprize.org/prizes/chemistry/1922/summary/">Nobelprisen i kjemi 1922</a>. To slags neon.</li>
+  <li><a href="https://history.aip.org/exhibits/lawrence/first.htm">American Institute of Physics</a>. Rundt og rundt.</li>
+  <li><a href="https://www-nds.iaea.org/relnsd/vcharthtml/VChartHTML.html">IAEA: LiveChart of Nuclides</a>. Spektrometeret.</li>
+  <li><a href="https://en.wikipedia.org/wiki/Phosphorescence">Wikipedia: Phosphorescence</a>. Den lille lappen.</li>
+  <li><a href="https://en.wikipedia.org/wiki/Young%27s_interference_experiment">Wikipedia: Young’s interference experiment</a>. To spalter.</li>
+  <li><a href="https://www.nobelprize.org/prizes/physics/1918/planck/facts/">Nobelprisen i fysikk 1918</a>. Porsjoner.</li>
+  <li><a href="https://en.wikipedia.org/wiki/Photoelectric_effect">Wikipedia: Photoelectric effect</a>. Lyset slår løs.</li>
+  <li><a href="https://www.nobelprize.org/prizes/physics/1921/summary/">Nobelprisen i fysikk 1921</a>. Lyset slår løs.</li>
+  <li><a href="https://www.nobelprize.org/prizes/physics/1927/compton/facts/">Nobelprisen i fysikk 1927</a>. Lys med bevegelsesmengde.</li>
+  <li><a href="https://en.wikipedia.org/wiki/Davisson%E2%80%93Germer_experiment">Wikipedia: Davisson–Germer experiment</a>. Alt er bølger.</li>
+  <li><a href="https://www.nobelprize.org/prizes/physics/1929/broglie/facts/">Nobelprisen i fysikk 1929</a>. Alt er bølger.</li>
+  <li><a href="https://en.wikipedia.org/wiki/Uncertainty_principle">Wikipedia: Uncertainty principle</a>. Det uskarpe.</li>
+  <li><a href="https://www.hitachi.com/rd/research/materials/quantum/doubleslit/index.html">Hitachi: Double-slit experiment</a>. Én om gangen.</li>
+  <li><a href="https://en.wikipedia.org/wiki/Double-slit_experiment">Wikipedia: Double-slit experiment</a>. Én om gangen.</li>
+  <li><a href="http://hyperphysics.phy-astr.gsu.edu/hbase/Tables/photoelec.html">HyperPhysics: Work functions</a>. Fotocella.</li>
+  <li><a href="https://www.ige.ch/en/about-us/the-history-of-the-ipi/einstein">Det sveitsiske patentkontoret</a>. Patentkontoret.</li>
+  <li><a href="https://en.wikipedia.org/wiki/Special_relativity">Wikipedia: Special relativity</a>. Patentkontoret.</li>
+  <li><a href="https://en.wikipedia.org/wiki/Experimental_testing_of_time_dilation">Wikipedia: Experimental testing of time dilation</a>. Partikler fra verdensrommet.</li>
+  <li><a href="https://en.wikipedia.org/wiki/Muon">Wikipedia: Muon</a>. Myonene.</li>
+  <li><a href="https://en.wikipedia.org/wiki/Hafele%E2%80%93Keating_experiment">Wikipedia: Hafele–Keating experiment</a>. Klokker på flytur.</li>
+  <li><a href="https://en.wikipedia.org/wiki/Pound%E2%80%93Rebka_experiment">Wikipedia: Pound–Rebka experiment</a>. Tyngde og tid.</li>
+  <li><a href="https://www.nist.gov/news-events/news/2010/09/nist-clock-experiment-demonstrates-your-head-older-your-feet">NIST</a>. Tyngde og tid.</li>
+  <li><a href="https://www.astronomy.ohio-state.edu/pogge.1/Ast162/Unit5/gps.html">Ohio State University</a>. Klokkene i GPS.</li>
+  <li><a href="https://en.wikipedia.org/wiki/Michelson%E2%80%93Morley_experiment">Wikipedia: Michelson–Morley experiment</a>. Farten som ikke endret seg.</li>
+  <li><a href="https://en.wikipedia.org/wiki/PSR_B1919%2B21">Wikipedia: PSR B1919+21</a>. Små grønne menn.</li>
+  <li><a href="https://science.nasa.gov/mission/voyager/golden-record-contents/">NASA: Golden Record</a>. Små grønne menn.</li>
+  <li><a href="https://en.wikipedia.org/wiki/Morse_code">Wikipedia: Morse code</a>. Morsetavla.</li>
+</ul>

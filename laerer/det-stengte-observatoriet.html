@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="nb">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Det stengte observatoriet for læreren – fysikklab.no</title>
+  <meta name="description" content="Slik bruker du rømningsspillet Det stengte observatoriet i Fysikk 2: hva elevene regner på i hvert rom, spørsmål til samtalen, fasit til hver gruppe og kilder.">
+  <meta name="robots" content="noindex">
+  <script src="../js/tema.js"></script>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="icon" href="../favicon.ico" sizes="32x32">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png">
+</head>
+<body>
+  <a class="hopp" href="#innhold">Hopp til innholdet</a>
+  <header class="topp">
+    <div class="ramme">
+      <a class="logo" href="../">fysikklab<span>.no</span></a>
+      <nav aria-label="Hovedmeny"><ul class="meny">
+        <li><a href="../fysikk-1">Fysikk 1</a></li>
+        <li><a href="../fysikk-2">Fysikk 2</a></li>
+        <li><a href="../oppgaver/">Oppgaver</a></li>
+        <li><a href="../spill/">Spill</a></li>
+        <li><a href="../laerer/" aria-current="true">Til læreren</a></li>
+      </ul></nav>
+      <button id="tema-knapp" class="tema-knapp" type="button" aria-label="Bytt mellom lys og mørk modus">
+        <svg class="ikon-sol" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9L7 7M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg>
+        <svg class="ikon-mane" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg>
+      </button>
+    </div>
+  </header>
+  <main id="innhold">
+    <section class="side sim-side">
+      <div class="ramme">
+        <p class="brodsmuler"><a href="../laerer/">Til læreren</a> / Det stengte observatoriet</p>
+        <h1>Det stengte observatoriet for læreren</h1>
+        <p class="ingress">I <a href="../spill/det-stengte-observatoriet">Det stengte observatoriet</a> har satellitten Ravn våknet etter mange år. Elevene må måle og regne seg gjennom fem rom for å svare den. Alt bygger på Fysikk 2. Her ser du hva de møter i hvert rom, og du kan slå opp fasiten til hver gruppe.</p>
+
+        <div class="tekst opplegg dk-bred">
+          <h2>Fasit til en gruppe</h2>
+          <p>Hver gruppe får sine egne tall. Be elevene trykke <kbd>H</kbd> eller «Hint». Nederst i vinduet står en gruppekode, for eksempel i formen ABCD-EF. Skriv den inn her, så får du svarene med tallene deres. Det koster ikke stjerner å åpne vinduet.</p>
+          <noscript><p class="jk-merknad">Fasiten trenger JavaScript.</p></noscript>
+          <form id="lt-inn" class="dk-rad" hidden>
+            <label for="lt-nokkel">Lærernøkkel</label> <input id="lt-nokkel" type="password" class="dk-adresse" autocomplete="off" spellcheck="false">
+            <label><input type="checkbox" id="lt-husk"> Husk meg på denne maskinen</label>
+            <button class="knapp liten">Logg inn</button>
+            <span class="dempet">Nøkkelen er den samme som i Siste dråpe. Bruk ikke «Husk meg» på en maskin andre også bruker.</span>
+          </form>
+          <p id="lt-inn-svar" role="status"></p>
+          <div id="lt-inne" hidden>
+            <form id="lt-skjema" class="dk-rad">
+              <label for="lt-kode">Gruppekode</label> <input id="lt-kode" class="lt-kode" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="30">
+              <button class="knapp liten">Vis fasit</button>
+            </form>
+            <p id="lt-feil" role="alert"></p>
+            <div id="lt-svar" class="lt-svar" aria-live="polite"></div>
+            <div id="lt-sist" hidden><p>Koder du har slått opp:</p><div id="lt-sist-liste" class="dk-rad"></div></div>
+            <ul>
+              <li>Koden gjelder ett rom. Gruppa får en ny når de går til neste rom.</li>
+              <li>Etter flere feil svar kan en gåte få nye tall. Da endrer koden seg også, så be om den på nytt.</li>
+            </ul>
+            <h3>Hint og årstall for hvert rom</h3>
+            <p>Hvert rom åpnes av to årstall fra rommet før. Gi elevene årstallene hvis de skal begynne midt i spillet, eller har byttet PC.</p>
+            <div id="lt-rom" data-spill="observatoriet"></div>
+            <p class="dk-rad"><a href="../spill/det-stengte-observatoriet?aapne=alt">Åpne spillet med alle rommene og fasit</a> <button type="button" class="knapp lys liten" id="lt-ut">Logg ut</button></p>
+          </div>
+
+          <h2>Rommene</h2>
+          <div class="tabell-ramme" tabindex="0" role="region" aria-label="Rommene"><table class="dk-tabell lt-rom">
+            <thead><tr><th scope="col">Rom</th><th scope="col">Dette regner elevene på</th><th scope="col">I læreplanen</th><th scope="col">Historien</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">1. Verkstedet</th><td>Retningen til kraftsummen, skrått kast, kjeglependel, loop med energibevaring</td><td>Bevegelse i to dimensjoner, krumlinjet bevegelse</td><td>Galilei, Huygens, Tartaglia og Watt</td></tr>
+              <tr><th scope="row">2. Kuppelen</th><td>Massen til en planet, Keplers tredje lov, banefart, energi i gravitasjonsfeltet</td><td>Krefter i felt, energibevaring i gravitasjonelle sentralfelt</td><td>Kepler, Galilei, Newton og Cavendish</td></tr>
+              <tr><th scope="row">3. Magnetkjelleren</th><td>Millikans forsøk, strømvekt, generator, elektroner i magnetfelt, massespektrometer, Lenz’ lov</td><td>Elektriske og magnetiske felt, induksjon</td><td>Faraday, Lenz, Thomson, Millikan og Lawrence</td></tr>
+              <tr><th scope="row">4. Lysrommet</th><td>Gitter, fotoelektrisk effekt, bølgelengden til elektroner, interferens med enkeltpartikler, fotoner per sekund</td><td>Kvanteobjekter og klassiske objekter</td><td>Young, Planck, Einstein, Compton, de Broglie og Heisenberg</td></tr>
+              <tr><th scope="row">5. Klokketårnet</th><td>Tidsforlengelse, lengdekontraksjon, påstander om relativitet, klokka på en satellitt</td><td>Spesiell og generell relativitetsteori</td><td>Einstein, Michelson og Morley, Pound og Rebka, Bell</td></tr>
+            </tbody>
+          </table></div>
+          <p>Kolonnen om læreplanen er vår korte oppsummering. Se <a href="https://www.udir.no/lk20/fys01-02/kompetansemaal-og-vurdering/kv467">kompetansemålene hos Udir</a>.</p>
+
+          <h2>Når passer hvert rom?</h2>
+          <ul>
+            <li><b>Verkstedet</b> passer tidlig på året. Elevene trenger bare kast, sirkelbevegelse og energi.</li>
+            <li>De andre rommene krever at elevene har vært gjennom stoffet i tabellen. Bøkene i hylla har formlene, men de erstatter ikke undervisningen.</li>
+            <li>Rommene må ikke tas i rekkefølge. Gi elevene årstallene til det rommet som passer, så hopper de over resten.</li>
+          </ul>
+
+          <h2>Slik bruker du spillet i timen</h2>
+          <ol>
+            <li>Prøv rommet selv først. Spillet er nytt, og vi vet ikke ennå hvor lang tid hvert rom tar i en klasse.</li>
+            <li>La to til fire elever dele én PC. De trenger papir og kalkulator.</li>
+            <li>I Kuppelen, Lysrommet og Klokketårnet er flere gåter åpne samtidig. Da kan gruppa dele seg og regne hver for seg.</li>
+            <li>Be dem skrive ned de to årstallene når de er ute av et rom. Med dem kan de fortsette på en annen PC.</li>
+            <li>Ta en felles samtale til slutt. Under er det ett spørsmål til hvert rom.</li>
+          </ol>
+          <ul>
+            <li>Spillet lagres i nettleseren. Gruppa kan fortsette neste time på samme PC, men ikke i et privat vindu.</li>
+            <li>Går det tregt i 3D, kan de velge «Vis som bilde» øverst. Gåtene er de samme.</li>
+            <li>Det første hintet til hver gåte er gratis. Flere hint koster stjerner, men gruppa får alltid minst én.</li>
+            <li>Å gjette lønner seg ikke, for tallene kan bli byttet etter flere feil svar.</li>
+          </ul>
+
+          <h2>Spørsmål til samtalen etterpå</h2>
+          <details><summary>Verkstedet: Hvorfor har ikke massen til kulene noe å si for hvor høyt regulatoren svinger?</summary><p>Både tyngden og kraften som trengs inn mot aksen, er proporsjonale med massen. Da forkortes den bort: tan <i>α</i> = <i>ω</i>²<i>r</i>/<i>g</i>.</p></details>
+          <details><summary>Kuppelen: En satellitt lavt over jorda går fortere enn en som er høyt oppe. Likevel koster det energi å komme høyere. Hvordan henger det sammen?</summary><p>Den kinetiske energien blir mindre når banen blir større, men den potensielle energien øker dobbelt så mye. Den totale energien, −<i>GMm</i>/(2<i>r</i>), øker altså med radien.</p></details>
+          <details><summary>Magnetkjelleren: Hvor kommer den elektriske energien fra når en generator gir strøm?</summary><p>Strømmen i spolen gir en kraft som bremser den, slik Lenz’ lov sier. Noe må derfor gjøre arbeid for å holde den i gang. Gikk strømmen andre veien, ville spolen skyve seg selv fortere og fortere, og energien ville ikke vært bevart.</p></details>
+          <details><summary>Lysrommet: Elektronene kommer ett om gangen. Hva er det da som interfererer?</summary><p>Kvantemekanikken beskriver hvert elektron med en bølge som går gjennom begge spaltene. Bølgen gir sannsynligheten for hvor elektronet treffer. Ett treff viser ingenting, men etter mange treff kommer mønsteret fram. Finner vi ut hvilken spalte elektronet gikk gjennom, forsvinner stripene.</p></details>
+          <details><summary>Klokketårnet: Klokkene i GPS går for fort, men klokka på Ravn går for sakte. Hvorfor?</summary><p>Farten gjør at klokka taper tid, og høyden gjør at den vinner. Høyt oppe er farten liten, og forskjellen i tyngdepotensial er stor. Da vinner høyden. Lavt over jorda er det omvendt. De to virkningene er like store når radien i banen er en og en halv jordradius.</p></details>
+
+          <h2 id="fakta">Fakta og kilder</h2>
+          <p>Vi har kontrollert påstandene i bøkene og lappene mot disse kildene. Er du usikker på noe, kan du slå det opp her. «Hvor» er navnet på boka, lappen eller tingen i rommet.</p>
+          <details class="lt-fakta"><summary>Verkstedet</summary><div class="tabell-ramme" tabindex="0" role="region" aria-label="Fakta og kilder: Verkstedet"><table class="dk-tabell">
+            <thead><tr><th scope="col">Hvor</th><th scope="col">Påstand</th><th scope="col">Kilde</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">To nye vitenskaper</th><td>Galilei viste i 1638 at banen i et kast er en parabel.</td><td><a href="https://mathshistory.st-andrews.ac.uk/Biographies/Galileo/">MacTutor: Galileo</a></td></tr>
+              <tr><th scope="row">Pendeluret</th><td>«Horologium Oscillatorium» fra 1673, med lovene for sentrifugalkraften.</td><td><a href="https://mathshistory.st-andrews.ac.uk/Biographies/Huygens/">MacTutor: Huygens</a></td></tr>
+              <tr><th scope="row">Den nye vitenskapen</th><td>Tartaglia, «Nova Scientia» fra 1537 og de første skytetabellene.</td><td><a href="https://mathshistory.st-andrews.ac.uk/Biographies/Tartaglia/">MacTutor: Tartaglia</a></td></tr>
+              <tr><th scope="row">Dampmaskinens vokter</th><td>Watt brukte regulatoren i 1788. Før det ble den brukt i møller.</td><td><a href="https://en.wikipedia.org/wiki/Centrifugal_governor">Wikipedia: Centrifugal governor</a></td></tr>
+              <tr><th scope="row">Opp ned</th><td>Loopen til Werner Stengel, 1976.</td><td><a href="https://en.wikipedia.org/wiki/Vertical_loop">Wikipedia: Vertical loop</a></td></tr>
+              <tr><th scope="row">Satellitten som våknet</th><td>AO-7 ble skutt opp 15. november 1974, ble stille i 1981 og ble hørt igjen 21. juni 2002.</td><td><a href="https://www.amsat.org/two-way-satellites/ao-7/">AMSAT: AO-7</a>, <a href="https://en.wikipedia.org/wiki/AMSAT-OSCAR_7">Wikipedia: AMSAT-OSCAR 7</a></td></tr>
+            </tbody>
+          </table></div></details>
+          <details class="lt-fakta"><summary>Kuppelen</summary><div class="tabell-ramme" tabindex="0" role="region" aria-label="Fakta og kilder: Kuppelen"><table class="dk-tabell">
+            <thead><tr><th scope="col">Hvor</th><th scope="col">Påstand</th><th scope="col">Kilde</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Planetenes lover</th><td>Keplers lover fra 1609 og 1619.</td><td><a href="https://mathshistory.st-andrews.ac.uk/Biographies/Kepler/">MacTutor: Kepler</a></td></tr>
+              <tr><th scope="row">Budbringer fra stjernene</th><td>De fire lyspunktene ved Jupiter, 1610.</td><td><a href="https://en.wikipedia.org/wiki/Sidereus_Nuncius">Wikipedia: Sidereus Nuncius</a></td></tr>
+              <tr><th scope="row">Kanonen på fjellet</th><td>Newtons tankeforsøk, trykt i 1728.</td><td><a href="https://en.wikipedia.org/wiki/Newton%27s_cannonball">Wikipedia: Newton’s cannonball</a></td></tr>
+              <tr><th scope="row">Å veie jorda</th><td>Cavendish i 1797 og 1798, tallet 5,448 og John Michell.</td><td><a href="https://en.wikipedia.org/wiki/Cavendish_experiment">Wikipedia: Cavendish experiment</a></td></tr>
+              <tr><th scope="row">Pip fra rommet</th><td>Sputnik 1: 96,2 minutter, 215 km og 939 km.</td><td><a href="https://en.wikipedia.org/wiki/Sputnik_1">Wikipedia: Sputnik 1</a></td></tr>
+              <tr><th scope="row">Tabellen på veggen</th><td>Masse og radius til planetene og månen.</td><td><a href="https://nssdc.gsfc.nasa.gov/planetary/factsheet/">NASA: Planetary Fact Sheet</a></td></tr>
+              <tr><th scope="row">Platene</th><td>Banene til månene.</td><td><a href="https://nssdc.gsfc.nasa.gov/planetary/factsheet/joviansatfact.html">NASA: Jupiter</a>, <a href="https://nssdc.gsfc.nasa.gov/planetary/factsheet/saturniansatfact.html">Saturn</a>, <a href="https://nssdc.gsfc.nasa.gov/planetary/factsheet/uraniansatfact.html">Uranus</a>, <a href="https://nssdc.gsfc.nasa.gov/planetary/factsheet/neptuniansatfact.html">Neptun</a></td></tr>
+              <tr><th scope="row">Planetmaskinen</th><td>Omløpstid og avstand til småplanetene.</td><td><a href="https://nssdc.gsfc.nasa.gov/planetary/factsheet/asteroidfact.html">NASA: Asteroid Fact Sheet</a></td></tr>
+            </tbody>
+          </table></div></details>
+          <details class="lt-fakta"><summary>Magnetkjelleren</summary><div class="tabell-ramme" tabindex="0" role="region" aria-label="Fakta og kilder: Magnetkjelleren"><table class="dk-tabell">
+            <thead><tr><th scope="col">Hvor</th><th scope="col">Påstand</th><th scope="col">Kilde</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Ringen av jern</th><td>Faraday i 1831.</td><td><a href="https://en.wikipedia.org/wiki/Electromagnetic_induction">Wikipedia: Electromagnetic induction</a></td></tr>
+              <tr><th scope="row">Den sta strømmen</th><td>Lenz, født i Tartu, og loven fra 1834.</td><td><a href="https://en.wikipedia.org/wiki/Emil_Lenz">Wikipedia: Emil Lenz</a></td></tr>
+              <tr><th scope="row">Strålene i røret</th><td>Thomson i 1897.</td><td><a href="https://history.aip.org/exhibits/electron/jjhome.htm">American Institute of Physics</a></td></tr>
+              <tr><th scope="row">Dråper av olje</th><td>Millikan og Fletcher fra 1909, og svaret 1,592 · 10<sup>−19</sup> C.</td><td><a href="https://en.wikipedia.org/wiki/Oil_drop_experiment">Wikipedia: Oil drop experiment</a></td></tr>
+              <tr><th scope="row">To slags neon</th><td>Thomson i 1912, og Aston i 1919.</td><td><a href="https://en.wikipedia.org/wiki/J._J._Thomson">Wikipedia: J.J. Thomson</a>, <a href="https://en.wikipedia.org/wiki/Francis_William_Aston">Wikipedia: Francis William Aston</a>, <a href="https://www.nobelprize.org/prizes/chemistry/1922/summary/">Nobelprisen i kjemi 1922</a></td></tr>
+              <tr><th scope="row">Rundt og rundt</th><td>Den første syklotronen: januar 1931, 4,5 tommer og 80 000 eV.</td><td><a href="https://history.aip.org/exhibits/lawrence/first.htm">American Institute of Physics</a></td></tr>
+              <tr><th scope="row">Spektrometeret</th><td>Isotopene i gåta finnes i naturen.</td><td><a href="https://www-nds.iaea.org/relnsd/vcharthtml/VChartHTML.html">IAEA: LiveChart of Nuclides</a></td></tr>
+            </tbody>
+          </table></div></details>
+          <details class="lt-fakta"><summary>Lysrommet</summary><div class="tabell-ramme" tabindex="0" role="region" aria-label="Fakta og kilder: Lysrommet"><table class="dk-tabell">
+            <thead><tr><th scope="col">Hvor</th><th scope="col">Påstand</th><th scope="col">Kilde</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Den lille lappen</th><td>Fosforescens: Lyset som kommer ut, har lengre bølgelengde.</td><td><a href="https://en.wikipedia.org/wiki/Phosphorescence">Wikipedia: Phosphorescence</a></td></tr>
+              <tr><th scope="row">To spalter</th><td>Young på begynnelsen av 1800-tallet, og Newtons partikler.</td><td><a href="https://en.wikipedia.org/wiki/Young%27s_interference_experiment">Wikipedia: Young’s interference experiment</a></td></tr>
+              <tr><th scope="row">Porsjoner</th><td>Planck i 1900.</td><td><a href="https://www.nobelprize.org/prizes/physics/1918/planck/facts/">Nobelprisen i fysikk 1918</a></td></tr>
+              <tr><th scope="row">Lyset slår løs</th><td>Hertz i 1887, Einstein i 1905 og målingene til Millikan. Nobelprisen for 1921.</td><td><a href="https://en.wikipedia.org/wiki/Photoelectric_effect">Wikipedia: Photoelectric effect</a>, <a href="https://www.nobelprize.org/prizes/physics/1921/summary/">Nobelprisen i fysikk 1921</a></td></tr>
+              <tr><th scope="row">Lys med bevegelsesmengde</th><td>Compton gjorde forsøket i 1922. Artikkelen kom i 1923.</td><td><a href="https://www.nobelprize.org/prizes/physics/1927/compton/facts/">Nobelprisen i fysikk 1927</a></td></tr>
+              <tr><th scope="row">Alt er bølger</th><td>De Broglie i 1924. Davisson og Germer i 1927, 54 V og 0,167 nm.</td><td><a href="https://en.wikipedia.org/wiki/Davisson%E2%80%93Germer_experiment">Wikipedia: Davisson–Germer experiment</a>, <a href="https://www.nobelprize.org/prizes/physics/1929/broglie/facts/">Nobelprisen i fysikk 1929</a></td></tr>
+              <tr><th scope="row">Det uskarpe</th><td>Heisenberg i 1927.</td><td><a href="https://en.wikipedia.org/wiki/Uncertainty_principle">Wikipedia: Uncertainty principle</a></td></tr>
+              <tr><th scope="row">Én om gangen</th><td>Elektroner én og én hos Hitachi. Helium i 1991 og C<sub>60</sub> i 1999.</td><td><a href="https://www.hitachi.com/rd/research/materials/quantum/doubleslit/index.html">Hitachi: Double-slit experiment</a>, <a href="https://en.wikipedia.org/wiki/Double-slit_experiment">Wikipedia: Double-slit experiment</a></td></tr>
+              <tr><th scope="row">Fotocella</th><td>Løsrivingsarbeidet til metallene. Verdiene varierer litt mellom tabeller.</td><td><a href="http://hyperphysics.phy-astr.gsu.edu/hbase/Tables/photoelec.html">HyperPhysics: Work functions</a></td></tr>
+            </tbody>
+          </table></div></details>
+          <details class="lt-fakta"><summary>Klokketårnet</summary><div class="tabell-ramme" tabindex="0" role="region" aria-label="Fakta og kilder: Klokketårnet"><table class="dk-tabell">
+            <thead><tr><th scope="col">Hvor</th><th scope="col">Påstand</th><th scope="col">Kilde</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Patentkontoret</th><td>Einstein arbeidet på patentkontoret i Bern fra 1902 til 1909.</td><td><a href="https://www.ige.ch/en/about-us/the-history-of-the-ipi/einstein">Det sveitsiske patentkontoret</a>, <a href="https://en.wikipedia.org/wiki/Special_relativity">Wikipedia: Special relativity</a></td></tr>
+              <tr><th scope="row">Partikler fra verdensrommet</th><td>Rossi og Hall, og Frisch og Smith: 563, 412 og 27 myoner i timen.</td><td><a href="https://en.wikipedia.org/wiki/Experimental_testing_of_time_dilation">Wikipedia: Experimental testing of time dilation</a></td></tr>
+              <tr><th scope="row">Myonene</th><td>Levetida 2,20 µs, og omtrent ett myon per kvadratcentimeter per minutt ved bakken.</td><td><a href="https://en.wikipedia.org/wiki/Muon">Wikipedia: Muon</a></td></tr>
+              <tr><th scope="row">Klokker på flytur</th><td>Hafele og Keating i 1971: 59 ns tapt og 273 ns vunnet.</td><td><a href="https://en.wikipedia.org/wiki/Hafele%E2%80%93Keating_experiment">Wikipedia: Hafele–Keating experiment</a></td></tr>
+              <tr><th scope="row">Tyngde og tid</th><td>Pound og Rebka, og høydeforskjellen 22,5 m. De foreslo forsøket i 1959, og la fram målingen i 1960.</td><td><a href="https://en.wikipedia.org/wiki/Pound%E2%80%93Rebka_experiment">Wikipedia: Pound–Rebka experiment</a></td></tr>
+              <tr><th scope="row">Tyngde og tid</th><td>Atomklokkene som merket 33 cm.</td><td><a href="https://www.nist.gov/news-events/news/2010/09/nist-clock-experiment-demonstrates-your-head-older-your-feet">NIST</a></td></tr>
+              <tr><th scope="row">Klokkene i GPS</th><td>7, 45 og 38 mikrosekunder i døgnet, og omtrent 10 km feil.</td><td><a href="https://www.astronomy.ohio-state.edu/pogge.1/Ast162/Unit5/gps.html">Ohio State University</a></td></tr>
+              <tr><th scope="row">Farten som ikke endret seg</th><td>Michelson og Morley i 1887.</td><td><a href="https://en.wikipedia.org/wiki/Michelson%E2%80%93Morley_experiment">Wikipedia: Michelson–Morley experiment</a></td></tr>
+              <tr><th scope="row">Små grønne menn</th><td>Jocelyn Bell, LGM-1 og den første pulsaren i 1967. Den slår hvert 1,337 sekund.</td><td><a href="https://en.wikipedia.org/wiki/PSR_B1919%2B21">Wikipedia: PSR B1919+21</a></td></tr>
+              <tr><th scope="row">Små grønne menn</th><td>Voyager-platene med hilsener på 55 språk.</td><td><a href="https://science.nasa.gov/mission/voyager/golden-record-contents/">NASA: Golden Record</a></td></tr>
+              <tr><th scope="row">Morsetavla</th><td>Det internasjonale morsealfabetet, med de norske tegnene for Æ, Ø og Å.</td><td><a href="https://en.wikipedia.org/wiki/Morse_code">Wikipedia: Morse code</a></td></tr>
+              <tr><th scope="row">Slutten</th><td>AO-7 våknet etter 21 år.</td><td><a href="https://www.amsat.org/two-way-satellites/ao-7/">AMSAT: AO-7</a></td></tr>
+            </tbody>
+          </table></div></details>
+
+          <h2>Personvern</h2>
+          <p>Elevene trenger ikke å logge inn, og spillet sender ingenting om dem. Alt lagres i nettleseren deres. Gruppekoden inneholder bare tall om gåtene. Når du logger inn, sjekkes lærernøkkelen på serveren, men kodene du slår opp, blir ikke sendt noe sted.</p>
+          <p>Tallene regnes ut i nettleseren. En elev som kan programmere, kan derfor finne fasiten uten nøkkelen.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="bunn">
+    <div class="ramme">
+      <span>© 2026 fysikklab.no · <a href="../om-meg">Om fysikklab.no</a></span>
+      <nav class="bunn-lenker" aria-label="Alt av én type"><a href="../simuleringer">Simuleringer</a> · <a href="../undervisningsopplegg">Undervisningsopplegg</a> · <a href="../programmering">Programmering</a></nav>
+      <span>Ingen innlogging, informasjonskapsler eller sporing.</span>
+    </div>
+  </footer>
+  <script src="../js/felles.js"></script>
+  <script src="../js/jk-api.js"></script>
+  <script src="../js/spill/draape-nokkel.js"></script>
+  <script src="../js/spill/laas-kode.js"></script>
+  <script src="../js/laas-laerer.js"></script>
+</body>
+</html>

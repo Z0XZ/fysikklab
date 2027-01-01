@@ -1,5 +1,6 @@
-// Lærersiden til «Det låste laboratoriet» (laerer/det-laaste-laboratoriet). Læreren skriver gruppekoden og får fasiten med tallene til den gruppa.
-// Fasiten og hintene kommer fra de samme filene som spillet bruker (js/spill/laas-*.js), så de kan ikke bli ulike. Filene hentes først når læreren er logget inn, eller på localhost.
+// Lærersidene til «Det låste laboratoriet» og «Det stengte observatoriet» (laerer/det-laaste-laboratoriet og laerer/det-stengte-observatoriet). Læreren skriver gruppekoden og får fasiten med tallene til den gruppa.
+// Siden sier hvilket spill det gjelder: <div id="lt-rom" data-spill="laboratoriet"> eller «observatoriet».
+// Fasiten og hintene kommer fra de samme filene som spillet bruker (js/spill/laas-*.js og obs-*.js), så de kan ikke bli ulike. Filene hentes først når læreren er logget inn, eller på localhost.
 // Innloggingen er den samme som for Siste dråpe (js/spill/draape-nokkel.js). Koden lages og leses i js/spill/laas-kode.js. Ingenting om gruppene sendes eller lagres.
 "use strict";
 // Rommene kaller LAAS.rom({…}) når de lastes. Her trenger vi bare det de sier om seg selv, ikke selve spillet.
@@ -9,7 +10,10 @@ const LAAS = (() => {
 })();
 (() => {
   const $ = (id) => document.getElementById("lt-" + id), N = window.DRAAPE_NOKKEL, mappe = document.currentScript.src.replace(/[^/]*$/, "") + "spill/";
-  const FILER = ["laas-tall", "laas-data", "laas-tavle-tall", "laas-tavle-data", "laas-moerke-tall", "laas-moerke-bilder", "laas-moerke-data", "laas-bly-tall", "laas-bly-bilder", "laas-bly-data", "laas-maskin-tall", "laas-maskin-bilder", "laas-maskin-data", "laas-kontoret", "laas-tavle", "laas-moerke", "laas-bly", "laas-maskin"];
+  const OBS_ROM = ["verkstedet", "kuppelen", "magnetkjelleren", "lysrommet", "klokketaarnet"], SPILL = {
+    laboratoriet: { navn: "Det låste laboratoriet", side: "det-laaste-laboratoriet", filer: ["laas-tall", "laas-data", "laas-tavle-tall", "laas-tavle-data", "laas-moerke-tall", "laas-moerke-bilder", "laas-moerke-data", "laas-bly-tall", "laas-bly-bilder", "laas-bly-data", "laas-maskin-tall", "laas-maskin-bilder", "laas-maskin-data", "laas-kontoret", "laas-tavle", "laas-moerke", "laas-bly", "laas-maskin"] },
+    observatoriet: { navn: "Det stengte observatoriet", side: "det-stengte-observatoriet", filer: ["obs-tall", "obs-hjelp", ...OBS_ROM.flatMap((r) => [`obs-${r}-data`, `obs-${r}`])] },
+  }, spill = $("rom").dataset.spill, FILER = SPILL[spill].filer, annet = SPILL[spill === "observatoriet" ? "laboratoriet" : "observatoriet"];
   const si = (t) => { $("inn-svar").textContent = t; }, rom = (id) => LAAS.ROM.find((r) => r.id === id), aar = (k) => `${k.slice(0, 4)} og ${k.slice(4)}`;
   // dkode er satt, så Maskinen ikke leter etter tall i lagringen på denne PC-en
   const tilstand = (k) => ({ v: 1, fro: k.fro, omg: k.omg, f: {}, m: { dogn: k.dogn, dkode: [0, 0, 0], har: {}, skilt: [], deler: [], ring: [], rekke: [] }, hint: {}, naar: {}, feil: {}, notat: "" });
@@ -25,7 +29,7 @@ const LAAS = (() => {
     $("rom").innerHTML = LAAS.ROM.map((r) => `<details><summary>${r.navn}</summary>${r.kode ? `<p>Årstallene som åpner rommet: <strong>${aar(r.kode)}</strong></p>` : "<p>Dette rommet er åpent fra start.</p>"}${hintene(r)}</details>`).join(""); si(N.lokalt ? "Du er på egen maskin, så siden er åpen uten innlogging." : ""); $("inne").hidden = false;
   }
   function slaaOpp(tekst) {
-    const k = LAAS_KODE.les(tekst), r = k && rom(k.id); if (!r) { $("svar").innerHTML = ""; $("feil").textContent = tekst.trim() ? "Koden stemmer ikke. Sjekk at alle tegnene er med. Koden har aldri tallene 0 og 1 eller bokstavene I, L og O." : "Skriv inn koden til gruppa."; return; }
+    const k = LAAS_KODE.les(tekst), r = k && rom(k.id); if (k && !r) { $("svar").innerHTML = ""; $("feil").innerHTML = `Koden hører til «${annet.navn}». Slå den opp på <a href="${annet.side}">lærersiden til det spillet</a>.`; return; } if (!r) { $("svar").innerHTML = ""; $("feil").textContent = tekst.trim() ? "Koden stemmer ikke. Sjekk at alle tegnene er med. Koden har aldri tallene 0 og 1 eller bokstavene I, L og O." : "Skriv inn koden til gruppa."; return; }
     const st = tilstand(k), kode = tekst.toUpperCase().replace(/[\s-]/g, "").replace(/(.{4})(?=.)/g, "$1-"); $("feil").textContent = "";
     $("svar").innerHTML = `<h3>${r.navn} <span class="dempet">${kode}</span></h3>${r.fasit(st, r.tall(st))}<details><summary>Hintene i dette rommet</summary>${hintene(r)}</details>`;
     const i = slaattOpp.findIndex((q) => q.kode === kode); if (i >= 0) slaattOpp.splice(i, 1); slaattOpp.unshift({ kode, navn: r.navn }); slaattOpp.length = Math.min(12, slaattOpp.length);
