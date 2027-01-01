@@ -29,6 +29,7 @@
 "use strict";
 const LAAS = (() => {
   const mappe = document.currentScript.src.replace(/js\/spill\/[^/]*$/, ""), rolig = matchMedia("(prefers-reduced-motion: reduce)").matches, lokalt = ["localhost", "127.0.0.1"].includes(location.hostname), BETALT = [3, 1];   // stjerner: tre uten betalte hint, to med høyst tre, ellers én
+  let aapent = lokalt;   // alle rommene åpne og fasit i hintvinduet: på egen maskin, eller for en innlogget lærer (nederst)
   const klem = (x, a, b) => Math.max(a, Math.min(b, x)), komma = (x, n) => x.toFixed(n).replace(".", ","), bilde = (n) => (n.startsWith("data:") ? n : `${mappe}film/laas/${(R && R.mappe) || ""}${n}.webp`), plass = (f) => `left:${f[0] * 100}%;top:${f[1] * 100}%;width:${f[2] * 100}%;height:${f[3] * 100}%`, klokke = (s) => `${s >= 60 ? Math.floor(s / 60) + " min " : ""}${s % 60} s`;
   const ROM = [], data = () => R.data || LAAS_DATA, veggbilde = (v) => (typeof v.bilde === "function" ? v.bilde(st) : v.bilde); let R = null, st = null, naer = null, naerId = null, apen = false, ferdig = false, utloeser = null; const rot = document.getElementById("ll"), $ = (s) => rot.querySelector("#ll-" + s);
 
@@ -131,11 +132,12 @@ const LAAS = (() => {
   function lukkNaer(stille) { if (!naer) return; if (naer.lukk) naer.lukk(); naer = naerId = null; $("naer").hidden = true; $("naerinni").innerHTML = ""; $("rom").inert = false; if (T3) T3.aktiv(true); vis(); if (T3 && stille !== true && !medTast) { T3.lerret.focus({ preventScroll: true }); } else if (stille !== true) { const b = $("felter").querySelector(`[data-id="${utloeser}"]`); if (b) b.focus({ preventScroll: true }); } }
 
   // ---------- Hint ----------
+  const gruppekode = () => `<p class="ll-lite">Gruppekode til læreren: <b class="ll-kode">${LAAS_KODE.lag(R.id, st)}</b></p>`;
   function hint() {
-    const l = R.gaater.filter((q) => q.aapen(st) && !q.loest(st)); if (!l.length) { api.ark("<h2>Hint</h2><p>Dere har funnet alt i dette rommet. Gå ut gjennom døra.</p>"); return; }
+    const l = R.gaater.filter((q) => q.aapen(st) && !q.loest(st)); if (!l.length) { api.ark("<h2>Hint</h2><p>Dere har funnet alt i dette rommet. Gå ut gjennom døra.</p>" + gruppekode()); return; }
     const tegn = (q) => {
       const n = q ? st.hint[q.id] || 0 : 0, d = $("ark"), inni = d.querySelector(".ll-arkinni");
-      inni.innerHTML = `<h2>Hint</h2><p>Hva står dere fast på?</p><div class="ll-velg" role="group">${l.map((p) => `<button type="button" class="ll-kn" data-g="${p.id}" aria-pressed="${p === q}">${p.navn}</button>`).join("")}</div>${q ? `<ol class="ll-hintliste">${q.hint.slice(0, n).map((h) => `<li>${h}</li>`).join("")}</ol>${n < 3 ? `<button type="button" class="ll-kn" data-neste>${n ? `Vis hint ${n + 1}` : "Vis første hint (gratis)"}</button>${n ? `<p class="ll-lite">${betalt() === 0 ? "Det første hintet dere betaler for, koster én stjerne. De to neste er med i prisen." : betalt() < BETALT[0] ? `Dere kan ta ${BETALT[0] - betalt()} til uten å miste flere stjerner.` : stjerner() > 1 ? "Dette koster en stjerne til. Etter det koster ikke hint mer." : "Hint koster ikke mer nå."}</p>` : ""}` : "<p class=\"ll-lite\">Dette var det siste hintet.</p>"}` : ""}${lokalt ? `<details class="ll-lokalt"><summary>Fasit (vises bare på egen maskin)</summary>${R.fasit(st, api.tall)}</details>` : ""}`;
+      inni.innerHTML = `<h2>Hint</h2><p>Hva står dere fast på?</p><div class="ll-velg" role="group">${l.map((p) => `<button type="button" class="ll-kn" data-g="${p.id}" aria-pressed="${p === q}">${p.navn}</button>`).join("")}</div>${q ? `<ol class="ll-hintliste">${q.hint.slice(0, n).map((h) => `<li>${h}</li>`).join("")}</ol>${n < 3 ? `<button type="button" class="ll-kn" data-neste>${n ? `Vis hint ${n + 1}` : "Vis første hint (gratis)"}</button>${n ? `<p class="ll-lite">${betalt() === 0 ? "Det første hintet dere betaler for, koster én stjerne. De to neste er med i prisen." : betalt() < BETALT[0] ? `Dere kan ta ${BETALT[0] - betalt()} til uten å miste flere stjerner.` : stjerner() > 1 ? "Dette koster en stjerne til. Etter det koster ikke hint mer." : "Hint koster ikke mer nå."}</p>` : ""}` : "<p class=\"ll-lite\">Dette var det siste hintet.</p>"}` : ""}${gruppekode()}${aapent ? `<details class="ll-lokalt"><summary>Fasit (vises bare ${lokalt ? "på egen maskin" : "når du er logget inn som lærer"})</summary>${R.fasit(st, api.tall)}</details>` : ""}`;
       inni.querySelectorAll("[data-g]").forEach((b) => { b.onclick = () => tegn(l.find((p) => p.id === b.dataset.g)); }); const neste = inni.querySelector("[data-neste]"); if (neste) neste.onclick = () => { st.hint[q.id] = n + 1; lagre(); vis(); tegn(q); lyd("papir"); };
     };
     api.ark(""); tegn(l.length === 1 ? l[0] : null); $("ark").querySelector("button").focus();
@@ -145,7 +147,7 @@ const LAAS = (() => {
   let klokka = null, naerTid = 0, sist3D = 0, tregt = 0, bildeId = 0, forrige = 0; const klare = {}, igang = () => { const s = les(); return !!s && !s.f.ferdig && (s.sek > 20 || Object.keys(s.f).length > 0); };
   // Rom som er løst i denne nettleseren, eller åpnet med kode
   const FERDIG = "fl-laas-ferdig", loeste = () => { try { return JSON.parse(localStorage.getItem(FERDIG)) || {}; } catch { return {}; } }, merkLoest = (id) => { try { localStorage.setItem(FERDIG, JSON.stringify({ ...loeste(), [id]: 1 })); } catch { /* uten lagring */ } };
-  const laast = (d) => { if (!d.etter || loeste()[d.etter] || lokalt) return false; try { const s = JSON.parse(localStorage.getItem("fl-laas-" + d.etter)); return !(s && s.f && s.f.ferdig); } catch { return true; } };
+  const laast = (d) => { if (!d.etter || loeste()[d.etter] || aapent) return false; try { const s = JSON.parse(localStorage.getItem("fl-laas-" + d.etter)); return !(s && s.f && s.f.ferdig); } catch { return true; } };
   function loekke(t) { if (!apen) return; const dt = Math.min(.05, (t - forrige) / 1000 || 0); forrige = t; if (T3) { const ekte = Math.min(.25, (t - sist3D) / 1000 || 0); if (T3.tegn(ekte, !!naer && performance.now() - naerTid > 450) && ekte > .08) { if (++tregt === 25) api.si("Går det tregt? Velg «Vis som bilde» øverst. Gåtene er de samme."); } } sist3D = t; if (R.tegn) R.tegn(api, t / 1000, dt); if (naer && naer.tegn) naer.tegn(t / 1000, dt); bildeId = requestAnimationFrame(loekke); }
   function aapne(d, fortsett) {
     R = d; st = (fortsett && les()) || nyRunde(); apen = true; ferdig = false; naer = naerId = pekt = null; vegg = 0; T3 = null; bygg(); rot.hidden = false; document.documentElement.classList.add("ll-apen"); $("egne").value = st.notat; if (lydPaa) { $("lyd").setAttribute("aria-pressed", "true"); $("lyd").textContent = "Lyd på"; } lagre(); vis(); stoerrelse(); forrige = performance.now(); bildeId = requestAnimationFrame(loekke);
@@ -160,6 +162,12 @@ const LAAS = (() => {
   // Forsiden: en boks for hvert rom, med startknapp, og en lås hvis rommet før ikke er løst
   const boks = (d) => document.querySelector(`[data-rom="${d.id}"]`), start = (d) => { const f = R; R = d; const i = igang(); if (i && !confirm("Vil dere starte på nytt? Da slettes det dere har funnet, og dere får nye tall.")) { R = f; return; } aapne(d, false); };
   function forside() { const f = R; for (const d of ROM) { R = d; const e = boks(d), l = laast(d), g = igang(), laas = e.querySelector("[data-laas]"); e.querySelector("[data-fortsett]").hidden = l || !g; e.querySelector("[data-start]").hidden = l; e.querySelector("[data-start]").textContent = g ? "Start på nytt" : d.inn; if (laas) laas.hidden = !l; } R = f; }
+
+  // ?aapne=alt åpner alle rommene og viser fasiten for den som er logget inn på lærersiden. Nøkkelen er den samme som i Siste dråpe (draape-nokkel.js), og sjekkes på serveren
+  (async () => {
+    if (lokalt || new URLSearchParams(location.search).get("aapne") !== "alt") return; const p = document.createElement("p"), skript = (f) => new Promise((ja, nei) => { const s = document.createElement("script"); s.src = mappe + "js/" + f; s.onload = ja; s.onerror = () => nei(new Error("Får ikke kontakt med serveren.")); document.head.append(s); }); p.setAttribute("role", "status"); p.className = "ll-laerer"; document.querySelector("[data-rom]").before(p); p.textContent = "Åpner rommene …";
+    try { await skript("jk-api.js"); await skript("spill/draape-nokkel.js"); const N = window.DRAAPE_NOKKEL; aapent = !!N.nokkel && (await N.rpc("fl_draape_inn", { p_nokkel: N.nokkel })) === true; p.textContent = aapent ? "Du er logget inn som lærer. Alle rommene er åpne, og fasiten står i hintvinduet." : "Denne lenken er bare for læreren. Logg inn på lærersiden først."; } catch (e) { p.textContent = window.DRAAPE_NOKKEL ? DRAAPE_NOKKEL.feiltekst(e) : e.message; } forside();
+  })();
 
   document.addEventListener("keydown", (e) => {
     if (!apen || $("ark").open || e.metaKey || e.ctrlKey || e.altKey) return; const skriver = /^(TEXTAREA|INPUT)$/.test(e.target.tagName) && e.target.type !== "range"; if (skriver && e.key !== "Escape") return;

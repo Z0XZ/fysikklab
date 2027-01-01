@@ -195,6 +195,14 @@ Prototype av et rømningsspill. Siden er ikke lenket fra noe sted, og den er sat
 - Rommet åpner seg når Blyrommet er løst i samme nettleser, eller med de to årstallene fra blykapselen.
 - `node bygg/tester/laas-maskin-nettleser.mjs` spiller gjennom rommet, med de samme delene som for de andre rommene, og `finale`.
 
+**Lærersiden** (`laerer/det-laaste-laboratoriet`)
+
+- Hver gruppe har sine egne tall. `js/spill/laas-kode.js` lager en gruppekode av rommet, frøet og hvor mange ganger tallene er byttet. Den står i hintvinduet. `js/laas-laerer.js` leser koden og viser fasiten med tallene til gruppa.
+- Fasiten og hintene hentes fra filene til rommene, så de er alltid like spillet. Får en gåte et nytt navn i `st.omg`, må det også inn i `ROM` i `laas-kode.js`. Legg nye navn til sist, ellers betyr gamle koder noe annet.
+- Læreren logger inn med den samme lærernøkkelen som i Siste dråpe (`bygg/supabase/draape-nokkel.sql`). På localhost er siden åpen. Er læreren logget inn, åpner `?aapne=alt` alle rommene i spillet og viser fasiten i hintvinduet.
+- Tallene regnes ut i nettleseren, så en elev som kan programmere, kan finne fasiten uten nøkkelen.
+- Siden har `robots: noindex` og ingen lenker hit, som spillet. Ta bort begge deler når spillet blir publisert.
+
 ### Tidsmaskinen (`sim/tidsmaskinen`)
 
 Hvert store stopp er én fil, `js/tid/AAR.js`. Øverst i `js/tid/maskin.js` står det hva fila må inneholde. Årstallet må finnes i `js/tidslinje-data.js`. Nytt stopp:

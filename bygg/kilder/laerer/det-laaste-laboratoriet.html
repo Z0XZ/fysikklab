@@ -1,0 +1,78 @@
+tittel: Det låste laboratoriet for læreren – fysikklab.no
+beskrivelse: Slik bruker du rømningsspillet Det låste laboratoriet i timen: hva elevene regner på i hvert rom, forslag til samtale etterpå, og fasit til hver gruppe.
+fagside: laerer/index.html
+fag: Til læreren
+tema: Det låste laboratoriet
+script: jk-api.js,spill/draape-nokkel.js,spill/laas-kode.js,laas-laerer.js
+robots: noindex
+---
+<h1>Det låste laboratoriet for læreren</h1>
+<p class="ingress">I <a href="../spill/det-laaste-laboratoriet">Det låste laboratoriet</a> er elevene låst inne hos lektor Falk. De må lete, måle og regne for å komme seg videre gjennom fem rom. Alt bygger på Fysikk 1. Her ser du hva de møter i hvert rom, og du kan slå opp fasiten til hver gruppe.</p>
+
+<div class="tekst opplegg dk-bred">
+  <h2>Fasit til en gruppe</h2>
+  <p>Hver gruppe får sine egne tall. Be elevene trykke <kbd>H</kbd> eller «Hint». Nederst i vinduet står en gruppekode, for eksempel i formen ABCD-EF. Skriv den inn her, så får du svarene med tallene deres. Det koster ikke stjerner å åpne vinduet.</p>
+  <noscript><p class="jk-merknad">Fasiten trenger JavaScript.</p></noscript>
+  <form id="lt-inn" class="dk-rad" hidden>
+    <label for="lt-nokkel">Lærernøkkel</label> <input id="lt-nokkel" type="password" class="dk-adresse" autocomplete="off" spellcheck="false">
+    <label><input type="checkbox" id="lt-husk"> Husk meg på denne maskinen</label>
+    <button class="knapp liten">Logg inn</button>
+    <span class="dempet">Nøkkelen er den samme som i Siste dråpe. Bruk ikke «Husk meg» på en maskin andre også bruker.</span>
+  </form>
+  <p id="lt-inn-svar" role="status"></p>
+  <div id="lt-inne" hidden>
+    <form id="lt-skjema" class="dk-rad">
+      <label for="lt-kode">Gruppekode</label> <input id="lt-kode" class="lt-kode" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="30">
+      <button class="knapp liten">Vis fasit</button>
+    </form>
+    <p id="lt-feil" role="alert"></p>
+    <div id="lt-svar" class="lt-svar" aria-live="polite"></div>
+    <div id="lt-sist" hidden><p>Koder du har slått opp:</p><div id="lt-sist-liste" class="dk-rad"></div></div>
+    <ul>
+      <li>Koden gjelder ett rom. Gruppa får en ny når de går til neste rom.</li>
+      <li>Etter flere feil svar kan en gåte få nye tall. Da endrer koden seg også, så be om den på nytt.</li>
+    </ul>
+    <h3>Hint og årstall for hvert rom</h3>
+    <p>Hvert rom åpnes av to årstall fra rommet før. Gi elevene årstallene hvis de skal begynne midt i spillet, eller har byttet PC.</p>
+    <div id="lt-rom"></div>
+    <p class="dk-rad"><a href="../spill/det-laaste-laboratoriet?aapne=alt">Åpne spillet med alle rommene og fasit</a> <button type="button" class="knapp lys liten" id="lt-ut">Logg ut</button></p>
+  </div>
+
+  <h2>Rommene</h2>
+  <div class="tabell-ramme" tabindex="0" role="region" aria-label="Rommene"><table class="dk-tabell lt-rom">
+    <thead><tr><th scope="col">Rom</th><th scope="col">Dette regner elevene på</th><th scope="col">I læreplanen</th><th scope="col">Historien</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">1. Kontoret</th><td>Fritt fall, friksjon og Newtons andre lov, stillingsenergi</td><td>Rettlinjet bevegelse, krefter og energi</td><td>Galilei og Newton</td></tr>
+      <tr><th scope="row">2. Tavlerommet</th><td>Effekt og strøm, resistans, serie- og parallellkobling</td><td>Spenning, strøm og effekt i kretser</td><td>Ørsted, Ampère, Ohm og Faraday</td></tr>
+      <tr><th scope="row">3. Mørkerommet</th><td>Belysning og avstand, spektre, Wiens lov, energinivåene i hydrogen</td><td>Stråling fra varme legemer, atommodeller</td><td>Maxwell, Bunsen og Kirchhoff, Cannon og Payne, Bohr</td></tr>
+      <tr><th scope="row">4. Blyrommet</th><td>Halveringstid, henfall, massesvinn og <i>E</i> = <i>mc</i>²</td><td>Atommodeller, fusjon og grunnstoffene i stjernene</td><td>Becquerel, Curie, Gleditsch, Rutherford og Meitner</td></tr>
+      <tr><th scope="row">5. Maskinen</th><td>Virkningsgrad, elektrisk energi til varme, bevaring av bevegelsesmengde og energi</td><td>Bevaringslover, energioverganger og varme</td><td>Årstall fra alle rommene</td></tr>
+    </tbody>
+  </table></div>
+  <p>Kolonnen om læreplanen er vår korte oppsummering. Se <a href="https://www.udir.no/lk20/fys01-02/kompetansemaal-og-vurdering/kv466">kompetansemålene hos Udir</a>. Magnetfeltet rundt en ledning i Tavlerommet, og halveringstid og strålingstyper i Blyrommet, er ikke nevnt i målene for Fysikk 1. Spillet forklarer det elevene trenger.</p>
+
+  <h2>Slik bruker du spillet i timen</h2>
+  <ol>
+    <li>Prøv rommet selv først. Spillet er nytt, og vi vet ikke ennå hvor lang tid hvert rom tar i en klasse.</li>
+    <li>La to eller tre elever dele én PC. De trenger papir og kalkulator.</li>
+    <li>Be dem skrive ned de to årstallene når de er ute av et rom. Med dem kan de fortsette på en annen PC.</li>
+    <li>Ta en felles samtale til slutt. Under er det ett spørsmål til hvert rom.</li>
+  </ol>
+  <ul>
+    <li>Spillet lagres i nettleseren. Gruppa kan fortsette neste time på samme PC, men ikke i et privat vindu.</li>
+    <li>Går det tregt i 3D, kan de velge «Vis som bilde» øverst. Gåtene er de samme.</li>
+    <li>Det første hintet til hver gåte er gratis. Flere hint koster stjerner, men gruppa får alltid minst én.</li>
+    <li>Å gjette lønner seg ikke, for tallene kan bli byttet etter flere feil svar.</li>
+  </ul>
+
+  <h2>Spørsmål til samtalen etterpå</h2>
+  <details><summary>Kontoret: Hvorfor faller ei tung og ei lett kule like fort når vi ser bort fra luftmotstanden?</summary><p>Tyngdekraften er større på den tunge kula, men den trenger også en større kraft for å få samme akselerasjon. Massen forkortes bort: <i>a</i> = <i>mg</i>/<i>m</i> = <i>g</i>.</p></details>
+  <details><summary>Tavlerommet: Hvorfor øker strømmen gjennom sikringen når vi kobler til flere apparater?</summary><p>Apparatene står i parallell, så alle får hele spenningen og trekker sin egen strøm. Strømmene legges sammen i sikringen. Resistansen i hele kretsen blir mindre for hvert apparat.</p></details>
+  <details><summary>Mørkerommet: Hvorfor sender en gass ut bare noen få farger, mens en glødetråd sender ut alle?</summary><p>I en tynn gass er atomene nesten alene. Elektronene hopper mellom bestemte nivåer, og hvert hopp gir én bestemt bølgelengde. I en glødetråd sitter atomene tett og påvirker hverandre. Da er det ikke lenger bare noen få energier som er mulige, og spekteret blir sammenhengende.</p></details>
+  <details><summary>Blyrommet: Hvordan kan vi få energi både når lette kjerner smelter sammen og når tunge kjerner deler seg?</summary><p>I begge tilfellene ligger de nye kjernene nærmere jern og nikkel, der bindingsenergien per kjernepartikkel er størst. Massen etterpå er litt mindre enn før, og forskjellen er blitt til energi.</p></details>
+  <details><summary>Maskinen: Vognene mister bevegelsesenergi i støtet. Hvor blir den av?</summary><p>Den blir til indre energi i vognene, og litt lyd. Den totale energien er bevart, men ikke bevegelsesenergien. Bevegelsesmengden er bevart fordi summen av de ytre kreftene på vognene er null.</p></details>
+
+  <h2>Personvern</h2>
+  <p>Elevene trenger ikke å logge inn, og spillet sender ingenting om dem. Alt lagres i nettleseren deres. Gruppekoden inneholder bare tall om gåtene. Når du logger inn, sjekkes lærernøkkelen på serveren, men kodene du slår opp, blir ikke sendt noe sted.</p>
+  <p>Tallene regnes ut i nettleseren. En elev som kan programmere, kan derfor finne fasiten uten nøkkelen.</p>
+</div>
